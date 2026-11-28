@@ -55,7 +55,8 @@ img{max-width:100%;display:block}
 .top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;align-items:center;gap:10px;padding-block:12px;background:rgba(25,46,51,.82);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);margin-inline:-16px;padding-inline:16px;border-bottom:1px solid var(--filet)}
 .top img{height:28px;width:auto}
 .brand{display:grid;line-height:1.1;min-width:0}
-.brand b{font-family:var(--display);font-weight:700;font-size:15px;letter-spacing:.16em;text-transform:uppercase}
+.brand b{font-family:var(--display);font-weight:700;font-size:15px;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top>*{flex:none}.top>.brand{flex:0 1 auto}body.athlete .brand small{display:none}
 .brand small{font-size:11px;color:var(--doux);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .top .pill{margin-left:auto;font-size:12px;font-weight:600;padding:8px 12px;border-radius:999px;background:var(--lueur);border:1px solid var(--filet);text-decoration:none;white-space:nowrap}
 
@@ -1740,8 +1741,8 @@ function majSession(){
 function appliquerRole(){
   var w=$('#who-link');document.body.dataset.role=MOI.role;prepaCarte();suiviCarte();missionsCarte();motCarte();var sa=$('#acc-suivi-app');if(sa)sa.hidden=!(MOI.role==='eleve'&&MOI.eleve&&MOI.eleve.test);msgCarte();progCarte();renderMotifs();rgVerifie();
   if(MOI.role==='coach'&&['','#','#accueil','#appel','#demarrer','#formation','#ressources'].indexOf(location.hash)>=0)location.hash='#coach';
-  var horsCoach=!!((APERCU||MOI.athlete)&&MOI.vrai==='coach');document.body.classList.toggle('apercu',horsCoach);$('#apercu').hidden=!horsCoach;
-  var amp=$('#acc-moi-prepa');if(amp&&!MOI.athlete)amp.hidden=true;if(MOI.athlete){$('#apercu-t').textContent='Mon espace athlète';prepaCharge()}
+  var horsCoach=!!((APERCU||MOI.athlete)&&MOI.vrai==='coach');document.body.classList.toggle('apercu',horsCoach&&!MOI.athlete);document.body.classList.toggle('athlete',!!MOI.athlete);$('#apercu').hidden=!(horsCoach&&!MOI.athlete);
+  var amp=$('#acc-moi-prepa');if(amp&&!MOI.athlete)amp.hidden=true;if(MOI.athlete)prepaCharge();
   if(APERCU&&MOI.vrai==='coach')$('#apercu-t').textContent='Aperçu '+(APERCU.role==='visiteur'?'visiteur':'élève · '+((MOI.eleve&&MOI.eleve.prenom)||APERCU.email||'type'))+' · lecture seule';
   delete w.dataset.sortie;
   if(horsCoach){w.textContent='Revenir en coach';w.href='#coach';w.dataset.sortie='1'}
