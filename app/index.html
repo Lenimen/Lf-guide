@@ -313,6 +313,13 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 .cp-d{font-size:12px;font-weight:700;color:var(--creme);letter-spacing:.02em}.cp-it .soft{font-size:13px}
 .cp-b{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:4px}.cp-b a{font-size:12px;color:var(--creme)}
 .cp-t{font-size:11px;padding:2px 8px;border-radius:999px;border:1px solid var(--filet);color:var(--doux)}.cp-t.ok{color:var(--petrole);background:var(--creme);border-color:transparent}.cp-t.ko{color:#e8a598;border-color:rgba(232,165,152,.4)}
+.rg-fond{position:fixed;inset:0;z-index:95;background:rgba(10,20,22,.82);display:flex;align-items:flex-end;justify-content:center;padding:max(16px,env(safe-area-inset-top)) 16px 0}
+.rg-boite{background:var(--carte);border:1px solid var(--filet);border-radius:20px 20px 0 0;max-width:560px;width:100%;max-height:100%;overflow:auto;padding:20px 18px calc(18px + env(safe-area-inset-bottom,0px));overflow-wrap:anywhere}
+.rg-boite p{font-size:14px;line-height:1.45;margin:0 0 10px}.rg-boite a{color:var(--creme)}
+.rg-ok{display:flex;gap:10px;align-items:flex-start;padding:12px;margin:6px 0 12px;border-radius:14px;border:1px solid var(--filet);font-size:14px;font-weight:600;cursor:pointer}.rg-ok input{width:20px;height:20px;flex:none;margin-top:1px;accent-color:var(--creme)}
+.rg-boite .btn[disabled]{opacity:.45;cursor:not-allowed}
+body.rg-ouvert{overflow:hidden}
+#pa-rg-b{flex-wrap:wrap;gap:8px}
 .pg-ton{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0}.pg-ton span{font-size:12px;padding:3px 8px;border-radius:999px;border:1px solid var(--filet);white-space:nowrap}
 .nu-g{display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr)) auto;gap:6px;align-items:center;font-size:12px;margin-top:8px}.nu-g input{min-width:0;appearance:none;-webkit-appearance:none}.nu-s{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:8px;text-align:center;font-size:11px;color:var(--doux)}.nu-s button{all:unset;cursor:pointer;padding:6px 0;border-radius:8px;background:var(--creme);color:#192E33;font-weight:700;font-size:11px;text-align:center}.nu-s button.off{background:transparent;color:var(--creme);border:1px solid var(--filet)}
 .rg-m{border-top:1px solid var(--filet);padding:8px 0}.rg-m textarea{min-height:140px}
@@ -868,6 +875,22 @@ footer{font-size:11px;color:var(--doux);text-align:center;padding-top:4px}
   </main>
 
   <!-- ============ PARAMÈTRES (élève) ============ -->
+  <div class="rg-fond" id="rg" hidden role="dialog" aria-modal="true" aria-labelledby="rg-t"><div class="rg-boite">
+    <div class="eyebrow">Avant d'aller plus loin</div>
+    <h2 id="rg-t" style="margin:4px 0 8px">Tes données dans l'app</h2>
+    <p>Pour suivre tes progrès ici, l'app enregistre ce que tu y mets : poids, mensurations, photos de progression, bilans, séances, ressenti et messages. Ce sont des données de santé.</p>
+    <p><b>Qui en est responsable.</b> LF Coaching, Leni Fauconnier, Rue de Mons-Lez-Liège 316, 4400 Flémalle, Belgique (BCE 1033.759.781). Contact : <a href="mailto:leni@thelfmethod.com">leni@thelfmethod.com</a>.</p>
+    <p><b>Pourquoi.</b> Seulement pour ton accompagnement : adapter ton programme, ta nutrition et tes retours. Rien n'est vendu. Rien n'est publié sans ton accord séparé (les cases « image » de ton contrat).</p>
+    <p><b>Sur quelle base.</b> Ton consentement explicite, que tu donnes ici en cochant la case. Tes coordonnées et tes paiements, eux, sont traités parce qu'ils sont nécessaires à ton contrat.</p>
+    <p><b>Qui y a accès.</b> Leni. Pour faire tourner l'app, elle fait appel à des prestataires qui traitent les données seulement pour son compte : Supabase (hébergement de l'app, serveurs à Francfort, en Europe) et des outils d'aide à la préparation des retours, dont l'IA Claude d'Anthropic, qui n'utilise pas tes données pour s'entraîner. Quand un prestataire est établi hors de l'Union européenne, le transfert est encadré par les clauses contractuelles types de la Commission européenne.</p>
+    <p><b>Combien de temps.</b> Pendant ton accompagnement, puis 3 ans maximum, sauf si tu demandes leur suppression avant. Les factures sont gardées le temps imposé par la loi comptable.</p>
+    <p><b>Tes droits.</b> Tu peux voir, corriger, télécharger ou supprimer tes données, limiter leur utilisation ou t'y opposer, en écrivant à leni@thelfmethod.com. Tu peux retirer ton accord à tout moment dans Paramètres, aussi simplement que tu l'as donné : ce qui a été fait avant reste valable, et l'app arrête d'enregistrer tes données de santé. Tu peux aussi te plaindre auprès de l'Autorité de protection des données (<a href="https://www.autoriteprotectiondonnees.be" target="_blank" rel="noopener">autoriteprotectiondonnees.be</a>).</p>
+    <label class="rg-ok"><input type="checkbox" id="rg-c"><span>J'accepte que LF Coaching traite mes données de santé (poids, mensurations, photos, bilans, séances) pour mon accompagnement.</span></label>
+    <p class="soft" id="rg-err" style="font-size:13px;color:#e8a598" hidden></p>
+    <button class="btn block" type="button" id="rg-oui" disabled>J'accepte et je continue</button>
+    <button class="btn ghost block" type="button" id="rg-tard" style="margin-top:8px">Plus tard</button>
+    <p class="soft" style="font-size:12px;margin:10px 0 0">Plus tard : tu gardes la formation, les guides et ton programme. Seuls les écrans qui enregistrent ta santé restent fermés.</p>
+  </div></div>
   <main class="view" id="v-parametres" hidden>
     <div class="page-head">
       <div class="eyebrow">Espace élève</div>
@@ -894,6 +917,11 @@ footer{font-size:11px;color:var(--doux);text-align:center;padding-top:4px}
         <label><input type="radio" name="pa-freq" value="app"><span>Seulement dans l'app</span></label>
       </div>
       <p class="soft" style="font-size:13px">Quand il y a plusieurs nouveautés, elles arrivent ensemble dans une seule notification, vers 18 h.</p>
+    </div>
+    <div class="card" id="pa-rg" hidden>
+      <div class="eyebrow">Mes données</div>
+      <p class="soft" id="pa-rg-d" style="font-size:14px;margin:4px 0 10px"></p>
+      <div class="row" id="pa-rg-b"></div>
     </div>
     <p class="soft" id="pa-moi" style="font-size:13px"></p>
   </main>
@@ -1694,7 +1722,7 @@ function majSession(){
   }).catch(function(){}).then(appliquerRole);
 }
 function appliquerRole(){
-  var w=$('#who-link');document.body.dataset.role=MOI.role;prepaCarte();suiviCarte();missionsCarte();motCarte();var sa=$('#acc-suivi-app');if(sa)sa.hidden=!(MOI.role==='eleve'&&MOI.eleve&&MOI.eleve.test);msgCarte();progCarte();renderMotifs();
+  var w=$('#who-link');document.body.dataset.role=MOI.role;prepaCarte();suiviCarte();missionsCarte();motCarte();var sa=$('#acc-suivi-app');if(sa)sa.hidden=!(MOI.role==='eleve'&&MOI.eleve&&MOI.eleve.test);msgCarte();progCarte();renderMotifs();rgVerifie();
   if(MOI.role==='coach'&&['','#','#accueil','#appel','#demarrer','#formation','#ressources'].indexOf(location.hash)>=0)location.hash='#coach';
   document.body.classList.toggle('apercu',!!(APERCU&&MOI.vrai==='coach'));$('#apercu').hidden=!(APERCU&&MOI.vrai==='coach');
   if(APERCU&&MOI.vrai==='coach')$('#apercu-t').textContent='Aperçu '+(APERCU.role==='visiteur'?'visiteur':'élève · '+((MOI.eleve&&MOI.eleve.prenom)||APERCU.email||'type'))+' · lecture seule';
@@ -1971,6 +1999,29 @@ function progLecture(pe){return '<div class="card"><div class="eyebrow">Mon prog
     return '<div class="su-ex"><b>'+esc(e.n)+'</b>'+musc(e)+'<div class="soft" style="font-size:13px;overflow-wrap:anywhere">'+esc(/×|x\s*\d/i.test(String(e.s||''))?e.s:(e.s||'–')+' × '+(e.r||'–'))+(e.int?' · '+esc(e.int):'')+(e.rep?' · repos '+esc(e.rep):'')+(e.reg?'<br>Réglage : '+esc(e.reg):'')+(e.note?'<br>'+esc(e.note):'')+'</div></div>'})+'</details>'}).join('')+'</div>'}
 function progCarte(){var c=$('#acc-prog');if(!c)return;c.hidden=true;if(!(MOI.role==='eleve'&&MOI.email&&sb&&!(MOI.eleve&&MOI.eleve.test)))return;
   sb.from('programmes').select('id',{count:'exact',head:true}).eq('email',MOI.email).eq('type','entrainement').then(function(r){c.hidden=!(r&&r.count)},function(){})}
+/* Consentement RGPD données de santé (art. 7 et 9.2.a), texte validé le 28/11 (doc https://claude.ai/artifact/KyiXtyDj9DEhRChgkwqsGa).
+   Journal append-only dans la table consentements. RG_OUVERT=false : écran montré aux faux élèves seulement, jusqu'à la bascule (après relecture juriste). */
+var RG_V=1,RG_OUVERT=false,RG=null;
+function rgConcerne(){return !!(sb&&MOI.role==='eleve'&&MOI.email&&!(APERCU&&MOI.vrai==='coach')&&(RG_OUVERT||(MOI.eleve&&MOI.eleve.test)))}
+function rgCharge(){if(!rgConcerne()){RG=null;return Promise.resolve(null)}
+  return sb.from('consentements').select('version,accepte,cree_le').eq('email',MOI.email).eq('objet','sante').order('cree_le',{ascending:false}).limit(1).then(function(r){RG=(r&&r.data&&r.data[0])||{aucun:1};return RG},function(){RG=null;return null})}
+function rgVerifie(){rgCharge().then(function(e){if(!e)return;var tard=false;try{tard=sessionStorage.getItem('lf-rg-tard')==='1'}catch(x){}
+  var ok=e.accepte&&e.version>=RG_V,retire=e.accepte===false;if(!ok&&!retire&&!tard)rgOuvre()})}
+function rgOuvre(){var o=$('#rg');if(!o)return;$('#rg-c').checked=false;$('#rg-oui').disabled=true;$('#rg-err').hidden=true;o.hidden=false;document.body.classList.add('rg-ouvert')}
+function rgFerme(){$('#rg').hidden=true;document.body.classList.remove('rg-ouvert')}
+function rgEcrit(oui){return sb.from('consentements').insert({email:MOI.email,objet:'sante',version:RG_V,accepte:oui,agent:(navigator.userAgent||'').slice(0,200)}).then(function(r){if(r&&r.error)throw r.error;RG={version:RG_V,accepte:oui,cree_le:new Date().toISOString()};return RG})}
+function rgParams(){var c=$('#pa-rg');if(!c)return;var vis=rgConcerne()||(APERCU&&MOI.vrai==='coach'&&MOI.role==='eleve');c.hidden=!vis;if(!vis)return;
+  var d=$('#pa-rg-d'),b=$('#pa-rg-b');if(APERCU&&MOI.vrai==='coach'){d.textContent='Ici, l\'élève voit l\'état de son accord pour ses données de santé et peut le retirer.';b.innerHTML='';return}
+  (RG?Promise.resolve(RG):rgCharge()).then(function(e){e=e||{aucun:1};var dt=e.cree_le?new Date(e.cree_le).toLocaleDateString('fr-BE',{day:'numeric',month:'long',year:'numeric'}):'';
+    if(e.accepte){d.textContent='Tu as accepté le traitement de tes données de santé le '+dt+'. Tu peux retirer ton accord quand tu veux : l\'app arrête alors d\'enregistrer tes données de santé.';b.innerHTML='<button class="btn ghost small" type="button" data-rg="retire">Retirer mon accord</button>'}
+    else{d.textContent=(e.accepte===false?'Tu as retiré ton accord le '+dt+'. ':'Tu n\'as pas encore donné ton accord. ')+'Sans accord, rien de ta santé n\'est enregistré dans l\'app.';b.innerHTML='<button class="btn ghost small" type="button" data-rg="lire">Lire et donner mon accord</button>'}
+    b.insertAdjacentHTML('beforeend','<a class="btn ghost small" href="mailto:leni@thelfmethod.com?subject=Mes%20donn%C3%A9es">Demander mes données</a>')})}
+document.addEventListener('change',function(e){if(e.target.id==='rg-c')$('#rg-oui').disabled=!e.target.checked});
+document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('#rg-oui,#rg-tard,[data-rg]');if(!t)return;
+  if(t.id==='rg-tard'){try{sessionStorage.setItem('lf-rg-tard','1')}catch(x){}rgFerme();return}
+  if(t.id==='rg-oui'){if(!$('#rg-c').checked)return;t.disabled=true;rgEcrit(true).then(function(){rgFerme();rgParams()},function(){t.disabled=false;var m=$('#rg-err');m.textContent='Pas enregistré (connexion ?). Réessaie dans un instant.';m.hidden=false});return}
+  var a=t.getAttribute('data-rg');if(a==='lire'){rgOuvre();return}
+  if(a==='retire'){t.disabled=true;rgEcrit(false).then(rgParams,function(){t.disabled=false})}});
 /* Messagerie (Leni 28/11, étape 1 : texte + photos). Table messages ; faux élèves seulement avant la bascule (déclencheur).
    La notification sur le téléphone ne montre jamais le contenu (titre seul). Sobre : un fil, une zone d'écriture. */
 var MSG_T=null,MSG_CO=null,MSG_PH={};
@@ -2660,7 +2711,7 @@ function route(){
   if(FICHES[v])chargerFiche(v);
   if(v==='coach'){coachRendu();ctRendu()}
   if(v==='notifs'){notifsRendu();compterNotifs()}
-  if(v==='parametres')paramsRendu();
+  if(v==='parametres'){paramsRendu();rgParams()}
   if(v==='demarrer'||v==='formation'){autoEtapes();syncFormation()}
   if(PILE[PILE.length-2]===v)PILE.pop();else if(PILE[PILE.length-1]!==v)PILE.push(v);
   majRetour();majLecon(v);
