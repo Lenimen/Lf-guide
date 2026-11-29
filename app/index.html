@@ -381,7 +381,7 @@ body.rg-ouvert{overflow:hidden}
 .ja-q{flex:none;min-width:3.4em;font-weight:600;font-size:14px;text-decoration:underline dotted;text-underline-offset:3px}.ja-n{min-width:0;display:flex;flex-direction:column}.ja-n b{font-weight:600}.ja-n small{color:var(--doux);font-size:12px}
 .ja-ed{margin:6px 0 0;padding:12px;border:1px dashed var(--filet);border-radius:12px}.ja-ed .q{margin-top:8px}.ja-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.ja-2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.ja-qa>input{width:100%}
 .ja-edb{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}/* ja-bt et pas ja-b : ja-b est déjà la carte des macros, la collision écrasait les cartes et faisait déborder la page à droite (Leni 29/11) */
-.ja-bt{display:inline-flex;align-items:center;gap:5px;padding:7px 10px;border-radius:10px;border:1px solid var(--filet);background:transparent;color:var(--creme);font:inherit;font-size:13px;-webkit-appearance:none;appearance:none}.ja-bt svg{width:15px;height:15px}
+.ja-bt{display:inline-flex;align-items:center;gap:5px;padding:7px 10px;border-radius:10px;border:1px solid var(--filet);background:transparent;color:var(--creme);font:inherit;font-size:13px;-webkit-appearance:none;appearance:none}.ja-bt svg{width:15px;height:15px}.ja-bt.on svg{fill:currentColor}.ja-bt.on{border-color:var(--creme)}
 /* #ja est une carte en grille : sans colonne bornée, un long nom d'aliment élargissait toute la colonne au-delà de l'écran (Leni 29/11) */
 #ja{grid-template-columns:minmax(0,1fr)}#ja>*{min-width:0}.ja-n{flex:1 1 auto}.ja-n b,.ja-n small{overflow-wrap:anywhere}
 .ja-x{width:36px;height:36px;border-radius:99px;border:1px solid var(--filet);background:transparent;color:var(--creme);display:flex;align-items:center;justify-content:center;-webkit-appearance:none;appearance:none;padding:0}
@@ -2420,6 +2420,7 @@ function suiviRendu(){var box=$('#su-body');if(!box)return;var vrai=!(MOI.eleve&
     var champ=function(q,i){var t=/\(1-5\)/.test(q)?'n5':(/\((photo|vidéo)\)/.test(q)?'f':(/\((kg|%)\)|séances|pas par|minutes/i.test(q)?'nb':'tx'));
       return '<label class="q" data-sq="'+i+'" data-t="'+t+'"><span>'+esc(q.replace(/\s*\((1-5|photo|vidéo)\)/,''))+'</span>'+
         (t==='n5'?'<div class="su-n5">'+[1,2,3,4,5].map(function(n){return '<button type="button" data-n5="'+n+'">'+n+'</button>'}).join('')+'</div>':t==='f'?'<input type="file" accept="'+(/vidéo/.test(q)?'video/*':'image/*')+'" multiple>':t==='nb'?(/^poids/i.test(q)&&moyB?'<input type="text" inputmode="decimal" value="'+String(Math.round(moyB*10)/10).replace('.',',')+'"><small class="soft" style="display:block;font-size:12px;margin-top:4px">Moyenne de tes '+pB.length+' pesée'+(pB.length>1?'s':'')+' des 7 derniers jours, calculée toute seule.</small>':(/^séances/i.test(q)&&seB?'<input type="text" inputmode="decimal" value="'+seB+'"><small class="soft" style="display:block;font-size:12px;margin-top:4px">Compté tout seul depuis ton carnet (7 derniers jours).</small>':'<input type="text" inputmode="decimal" placeholder="'+(/^séances/i.test(q)?'Ex. 4 / 5':/%/.test(q)?'Ex. 90':/pas/i.test(q)?'Ex. 9000':/minutes/i.test(q)?'Ex. 30':'Ex. 79,2')+'">')):'<textarea maxlength="600"></textarea>')+'</label>'};
+    setTimeout(suDieteAuto,0);
     var bil='<div class="card"><div class="eyebrow">Bilan de la semaine'+(fait?' · envoyé ✓':'')+'</div>'+(rep?'<p class="bi-ia" style="margin-top:8px"><em>La réponse de Leni · semaine du '+jourCourt(rep.semaine_du)+'</em>'+esc(rep.reponse)+'</p>':'')+(fait?'<p class="soft" style="margin:6px 0 0">Leni te répond en vidéo sous 24 h.</p>':'<p class="su-reste" id="su-reste"></p><div class="stack" id="su-form">'+qs.map(champ).join('')+'</div><button class="btn" type="button" id="su-envoi" style="margin-top:10px">Envoyer mon bilan à Leni</button>')+'</div>';
     var cor=function(n){var l=ex.filter(function(e){return e.exercice===n&&(e.correction||e.synthese)});if(!l.length)return '';return '<details class="su-bulle"><summary>'+l.length+' correction'+(l.length>1?'s':'')+' des semaines passées</summary>'+l.map(function(e){return '<p><small class="soft">'+jourCourt(e.cree_le)+'</small> '+esc(e.correction||'')+(e.synthese?' <span class="soft">· résumé : '+esc(e.synthese)+'</span>':'')+'</p>'}).join('')+'</details>'};
     var prog='<div class="card" id="su-prog"><div class="eyebrow">Mon programme'+(pe?' · v'+pe.version:'')+'</div>'+progMenu(pes,pe,'prog')+(pe?progOnglets((pe.contenu.jours||[]),function(j){return progApercu(pe.contenu.jours||[],j)}):'<p class="soft" style="margin:6px 0 0">Leni prépare ton programme.</p>')+'</div>';
@@ -2609,6 +2610,11 @@ $('#su-body').addEventListener('input',suReste);
 var JA={jour:null,pn:null,lignes:[],mes:null,repas:null,choix:null};
 function jaJour(){return JA.jour||new Date().toISOString().slice(0,10)}
 function jaCible(){var c=JA.pn&&JA.pn.contenu;if(!c||!c.on)return null;var d=new Date(jaJour()+'T12:00:00'),jd=(d.getDay()+6)%7,on=(c.jours||[])[jd]!=='off',m=on?c.on:c.off;return {on:on,kcal:kcal(m),p:m.p,g:m.g,l:m.l}}
+/* % de diète du bilan (Leni 29/11) : calculé depuis le journal des 7 derniers jours face aux objectifs du jour (ON/OFF), modifiable */
+function jaCibleJ(j){var c=JA.pn&&JA.pn.contenu;if(!c||!c.on)return null;var d=new Date(j+'T12:00:00'),jd=(d.getDay()+6)%7,on=(c.jours||[])[jd]!=='off',m=on?c.on:c.off;return {kcal:kcal(m),p:m.p,g:m.g,l:m.l}}
+function dieteScore(L){var J={};L.forEach(function(x){(J[x.jour]||(J[x.jour]=[])).push(x)});var sc=[];Object.keys(J).forEach(function(j){var c=jaCibleJ(j);if(!c)return;var t=jaTot(J[j]),e=[];['kcal','p','g','l'].forEach(function(k){if(c[k]>0)e.push(Math.min(1,Math.abs(t[k]-c[k])/c[k]))});if(e.length)sc.push(100*(1-e.reduce(function(a,b){return a+b},0)/e.length))});return sc.length?{pc:Math.round(sc.reduce(function(a,b){return a+b},0)/sc.length),n:sc.length}:null}
+function suDieteAuto(){var l=$$('#su-form [data-sq]').filter(function(x){return /^diète/i.test(($('span',x)||{}).textContent||'')})[0];if(!l||!sb||!MOI.email||!(JA.pn&&JA.pn.contenu&&JA.pn.contenu.on))return;var inp=$('input',l);if(!inp||inp.value)return;
+  var dB=new Date(Date.now()-6*864e5).toISOString().slice(0,10);sb.from('journal_alim').select('jour,kcal,p,g,l').eq('email',MOI.email).gte('jour',dB).then(function(r){var s=dieteScore((r&&r.data)||[]);if(!s||inp.value)return;inp.value=String(s.pc);if(!$('.su-auto',l)){var m=document.createElement('small');m.className='soft su-auto';m.style.cssText='display:block;font-size:12px;margin-top:4px';m.textContent='Calculé tout seul depuis ton journal ('+s.n+' jour'+(s.n>1?'s':'')+' remplis), face à tes objectifs. Tu peux le changer.';l.appendChild(m)}})}
 function jaTot(L){return L.reduce(function(a,x){a.kcal+=+x.kcal||0;a.p+=+x.p||0;a.g+=+x.g||0;a.l+=+x.l||0;return a},{kcal:0,p:0,g:0,l:0})}
 function jaBarre(nom,v,c,u){var pc=c?Math.min(100,Math.round(v/c*100)):0,re=c?Math.round(c-v):null;return '<div class="ja-b"><div><b>'+nom+'</b><span>'+Math.round(v)+(c?' / '+Math.round(c):'')+' '+u+'</span></div><i><em style="width:'+pc+'%"'+(c&&v>c*1.05?' class="trop"':'')+'></em></i>'+(re!==null?'<small>'+(re>=0?'reste '+re+' '+u:'+'+(-re)+' '+u+' au-dessus'):'')+'</small></div>'}
 /* Carte « Ma nutrition » : suit le jour choisi dans le journal ; toucher un jour de la semaine change de jour (Leni 29/11) */
@@ -2627,21 +2633,23 @@ function jaDupForm(n,noms){var j=jaJour(),d=new Date(j+'T12:00:00');d.setDate(d.
   return '<div class="ja-ed"><b>Dupliquer '+esc(n)+'</b><div class="ja-2"><label class="q"><span>Vers</span><select data-jad="repas">'+noms.map(function(x){return '<option'+(x===n?' selected':'')+'>'+esc(x)+'</option>'}).join('')+'</select></label><label class="q"><span>Jour</span><select data-jad="jour"><option value="'+j+'">Ce jour</option><option value="'+dm+'">Jour suivant</option></select></label></div>'+
   '<div class="ja-edb"><button type="button" class="btn small" data-jadupok="'+esc(n)+'">Dupliquer</button><button type="button" class="btn ghost small" data-jadup="'+esc(n)+'">Annuler</button></div></div>'}
 /* Plats enregistrés (Leni 29/11) : un repas gardé avec ses aliments et grammages, rajouté ensuite en un geste depuis « + Ajouter » */
-function jaPlForm(n,l){var nom=l.slice(0,2).map(function(x){return String(x.nom||'').split(' · ')[0]}).join(' + ')+(l.length>2?' …':'');
+function jaPlForm(n,l){/* Nom proposé : le repas + son aliment principal (le plus calorique), pour distinguer deux plats du même repas (Leni 29/11) */var pr=l.slice().sort(function(a,b){return (b.kcal||0)-(a.kcal||0)})[0],nom=n+(pr&&pr.nom?' · '+String(pr.nom).split(' · ')[0].toLowerCase():'');
   return '<div class="ja-ed"><b>Enregistrer comme plat</b><label class="q"><span>Nom du plat</span><input type="text" data-japln maxlength="60" value="'+esc(nom)+'"></label><small class="soft">'+l.length+' aliment'+(l.length>1?'s':'')+' avec leurs grammages. Tu le retrouves dans « + Ajouter ».</small>'+
   '<div class="ja-edb"><button type="button" class="btn small" data-japlok="'+esc(n)+'">Enregistrer</button><button type="button" class="btn ghost small" data-japl="'+esc(n)+'">Annuler</button></div></div>'}
+function jaSig(L){return (L||[]).map(function(x){return x.nom+'|'+(+x.qte||0)}).sort().join('#')}
+function jaPlDeja(l){var s=jaSig(l);return !!s&&(JA.plats||[]).some(function(p){return jaSig(p.items)===s})}
 function jaPlats(){if(JA.plats)return Promise.resolve(JA.plats);return sb.from('plats').select('*').eq('email',MOI.email).order('nom').then(function(r){JA.plats=(r&&r.data)||[];return JA.plats})}
 function jaPlTot(p){var t=jaTot(p.items||[]);return Math.round(t.kcal)+' kcal · P '+Math.round(t.p)+' · G '+Math.round(t.g)+' · L '+Math.round(t.l)}
 function jaNum(v){var x=parseFloat(String(v||'').replace(',','.'));return isNaN(x)?null:x}
-function jaRendu(){var box=$('#ja');if(!box||!sb||!MOI.email)return;var j=jaJour(),nc=$('#su-nut');if(nc&&JA.pn&&JA.pn.contenu&&JA.pn.contenu.on){var t0=document.createElement('div');t0.innerHTML=nutHtml(JA.pn,JA.pns,j);nc.replaceWith(t0.firstChild)}
+function jaRendu(){var box=$('#ja');if(!box||!sb||!MOI.email)return;if(!JA.plats&&!JA.plCh){JA.plCh=1;jaPlats().then(function(){jaRendu()},function(){JA.plats=[]})}var j=jaJour(),nc=$('#su-nut');if(nc&&JA.pn&&JA.pn.contenu&&JA.pn.contenu.on){var t0=document.createElement('div');t0.innerHTML=nutHtml(JA.pn,JA.pns,j);nc.replaceWith(t0.firstChild)}
   sb.from('journal_alim').select('*').eq('email',MOI.email).eq('jour',j).order('id').then(function(r){JA.lignes=(r&&r.data)||[];var L=JA.lignes,t=jaTot(L),c=jaCible(),auj=j===new Date().toISOString().slice(0,10);
     var noms=[];L.forEach(function(x){if(noms.indexOf(x.repas)<0)noms.push(x.repas)});['Repas 1','Repas 2','Repas 3','Repas 4','Repas 5'].forEach(function(n){if(noms.indexOf(n)<0)noms.push(n)});
     noms.sort(function(a,b){var na=+(a.match(/\d+/)||[99])[0],nb2=+(b.match(/\d+/)||[99])[0];if(/déj/i.test(a))na=0;if(/déj/i.test(b))nb2=0;return na-nb2||a.localeCompare(b)});
     box.innerHTML='<div class="ja-nav"><button type="button" class="btn ghost small" data-jaj="-1" aria-label="Jour précédent">‹</button><b>'+(auj?'Aujourd\'hui':jourCourt(j))+(c?' · jour '+(c.on?'ON':'OFF'):'')+'</b><button type="button" class="btn ghost small" data-jaj="1" aria-label="Jour suivant"'+(auj?' disabled':'')+'>›</button></div>'+
       jaBarre('Calories',t.kcal,c&&c.kcal,'kcal')+'<div class="ja-3">'+jaBarre('Protéines',t.p,c&&c.p,'g')+jaBarre('Glucides',t.g,c&&c.g,'g')+jaBarre('Lipides',t.l,c&&c.l,'g')+'</div>'+
       noms.map(function(n){var l=L.filter(function(x){return x.repas===n}),tt=jaTot(l);return '<div class="ja-r"><div class="ja-rh"><b>'+esc(n)+'</b><span class="soft">'+(l.length?Math.round(tt.kcal)+' kcal · P '+Math.round(tt.p)+' · G '+Math.round(tt.g)+' · L '+Math.round(tt.l):'')+'</span></div>'+
-        l.map(function(x){return jaLigne(x,noms)}).join('')+(JA.qa===n?jaRapide(n):'')+(JA.dup===n?jaDupForm(n,noms):'')+(JA.pl===n?jaPlForm(n,l):'')+
-        '<div class="ja-act"><button type="button" class="btn ghost small" data-jaadd="'+esc(n)+'">+ Ajouter</button><button type="button" class="ja-bt" data-jaqa="'+esc(n)+'" aria-label="Ajout rapide dans '+esc(n)+'">'+IC.eclair+'<span>Rapide</span></button>'+(l.length?'<button type="button" class="ja-bt" data-jadup="'+esc(n)+'" aria-label="Dupliquer '+esc(n)+'">'+IC.copie+'<span>Dupliquer</span></button><button type="button" class="ja-bt" data-japl="'+esc(n)+'" aria-label="Enregistrer '+esc(n)+' comme plat">'+IC.signet+'<span>Enregistrer</span></button>':'<button type="button" class="lien" data-jacopie="'+esc(n)+'">Copier la veille</button>')+'</div></div>'}).join('')+
+        l.map(function(x){return jaLigne(x,noms)}).join('')+(JA.qa===n?jaRapide(n):'')+(JA.dup===n?jaDupForm(n,noms):'')+(JA.pl===n?jaPlForm(n,l):'')+(JA.plo===n?'<div class="ja-ed"><b>Ajouter un plat à '+esc(n)+'</b>'+(JA.plats||[]).map(function(p){return '<button type="button" class="ja-res" data-japlat="'+p.id+'"><span><b>'+esc(p.nom)+'</b><small class="soft"> · '+(p.items||[]).length+' aliment'+((p.items||[]).length>1?'s':'')+'</small></span><small class="soft">'+jaPlTot(p)+'</small></button>'}).join('')+'</div>':'')+
+        '<div class="ja-act"><button type="button" class="btn ghost small" data-jaadd="'+esc(n)+'">+ Ajouter</button>'+((JA.plats||[]).length?'<button type="button" class="ja-bt'+(JA.plo===n?' on':'')+'" data-japlo="'+esc(n)+'">'+IC.signet+'<span>Mes plats</span></button>':'')+'<button type="button" class="ja-bt" data-jaqa="'+esc(n)+'" aria-label="Ajout rapide dans '+esc(n)+'">'+IC.eclair+'<span>Rapide</span></button>'+(l.length?'<button type="button" class="ja-bt" data-jadup="'+esc(n)+'" aria-label="Dupliquer '+esc(n)+'">'+IC.copie+'<span>Dupliquer</span></button><button type="button" class="ja-bt'+(jaPlDeja(l)?' on':'')+'" data-japl="'+esc(n)+'" aria-label="Enregistrer '+esc(n)+' comme plat">'+IC.signet+'<span>'+(jaPlDeja(l)?'Enregistré':'Enregistrer')+'</span></button>':'<button type="button" class="lien" data-jacopie="'+esc(n)+'">Copier la veille</button>')+'</div></div>'}).join('')+
       '<p class="soft" style="font-size:11px;margin:8px 0 0">Base d\'aliments : Open Food Facts et tes aliments à toi.</p>'})}
 function jaSync(){var t=jaTot(JA.lignes),o={email:MOI.email,jour:jaJour(),kcal:Math.round(t.kcal),prot:Math.round(t.p),gluc:Math.round(t.g),lip:Math.round(t.l),adherence:'macros'};sb.from('suivi_jour').upsert(o).then(function(){})}
 function jaMes(){if(JA.mes)return Promise.resolve(JA.mes);return sb.from('aliments').select('*').eq('email',MOI.email).order('nom').then(function(r){JA.mes=(r&&r.data)||[];return JA.mes})}
@@ -2682,10 +2690,11 @@ document.addEventListener('click',function(e){var t=e.target;
   var ed=t.closest('[data-jaedit]');if(ed){var ie=+ed.getAttribute('data-jaedit');JA.ed=JA.ed===ie?null:ie;JA.qa=JA.dup=null;jaRendu();return}
   var qa=t.closest('[data-jaqa]');if(qa){var nq=qa.getAttribute('data-jaqa');JA.qa=JA.qa===nq?null:nq;JA.ed=JA.dup=null;jaRendu();if(JA.qa)setTimeout(function(){var i0=$('#ja [data-jaq=nom]');if(i0)i0.focus()},300);return}
   var du=t.closest('[data-jadup]');if(du){var nd=du.getAttribute('data-jadup');JA.dup=JA.dup===nd?null:nd;JA.ed=JA.qa=JA.pl=null;jaRendu();return}
+  var po=t.closest('[data-japlo]');if(po){var nq=po.getAttribute('data-japlo');JA.plo=JA.plo===nq?null:nq;JA.repas=nq;JA.ed=JA.qa=JA.dup=JA.pl=null;jaRendu();return}
   var pq=t.closest('[data-japl]');if(pq){var np=pq.getAttribute('data-japl');JA.pl=JA.pl===np?null:np;JA.ed=JA.qa=JA.dup=null;jaRendu();return}
   var pk=t.closest('[data-japlok]');if(pk){var bp=pk.closest('.ja-ed'),sr=pk.getAttribute('data-japlok'),nm=($('[data-japln]',bp).value||'').trim();if(!nm){toast('Donne un nom au plat');return}
     var IT=JA.lignes.filter(function(x){return x.repas===sr}).map(function(x){return {nom:x.nom,code:x.code||null,qte:x.qte,kcal:x.kcal,p:x.p,g:x.g,l:x.l}});if(!IT.length)return;
-    sb.from('plats').upsert({email:MOI.email,nom:nm,items:IT},{onConflict:'email,nom'}).then(function(r){if(r&&r.error){toast('Erreur, réessaie');return}JA.pl=null;JA.plats=null;toast('Plat « '+nm+' » enregistré');jaRendu()});return}
+    sb.from('plats').upsert({email:MOI.email,nom:nm,items:IT},{onConflict:'email,nom'}).then(function(r){if(r&&r.error){toast('Erreur, réessaie');return}JA.pl=null;JA.plats=null;toast('Plat « '+nm+' » enregistré');jaPlats().then(jaRendu,jaRendu)});return}
   var sv=t.closest('[data-jasave]');if(sv){var is=+sv.getAttribute('data-jasave'),x0=JA.lignes.filter(function(l){return l.id===is})[0],bx=sv.closest('.ja-ed');if(!x0||!bx)return;var g=function(k){var i=$('[data-jae='+k+']',bx);return i?i.value:null},u={repas:g('repas')||x0.repas};
     if(x0.qte){var nq2=jaNum(g('qte'));if(!(nq2>0)){toast('Indique la quantité en grammes');return}var fq=nq2/(+x0.qte),r1=function(v){return Math.round((+v||0)*fq*10)/10};u.qte=nq2;u.kcal=r1(x0.kcal);u.p=r1(x0.p);u.g=r1(x0.g);u.l=r1(x0.l)}
     else{['p','g','l'].forEach(function(k){u[k]=jaNum(g(k))||0});u.kcal=jaNum(g('kcal'));if(u.kcal==null)u.kcal=Math.round(4*u.p+4*u.g+9*u.l)}
@@ -2697,7 +2706,7 @@ document.addEventListener('click',function(e){var t=e.target;
   var x2=t.closest('[data-jadel]');if(x2){var id=+x2.getAttribute('data-jadel');sb.from('journal_alim').delete().eq('id',id).then(function(r){if(r&&r.error){toast('Erreur, réessaie');return}JA.lignes=JA.lignes.filter(function(l){return l.id!==id});JA.ed=null;jaSync();toast('Retiré');jaRendu()});return}
   var rs=t.closest('[data-jares]');if(rs){jaChoisit(JA_RES[+rs.getAttribute('data-jares')]);return}
   var pa=t.closest('[data-japlat]');if(pa){var P=(JA.plats||[]).filter(function(p){return p.id===+pa.getAttribute('data-japlat')})[0];if(!P||!(P.items||[]).length)return;var LP=P.items.map(function(x){return {email:MOI.email,jour:jaJour(),repas:JA.repas,nom:x.nom,code:x.code||null,qte:x.qte,kcal:x.kcal,p:x.p,g:x.g,l:x.l}});
-    sb.from('journal_alim').insert(LP).select().then(function(r){if(r&&r.error){toast('Erreur, réessaie');return}JA.lignes=JA.lignes.concat((r&&r.data)||LP);jaFerme();jaSync();toast(P.nom+' ajouté');jaRendu()});return}
+    sb.from('journal_alim').insert(LP).select().then(function(r){if(r&&r.error){toast('Erreur, réessaie');return}JA.lignes=JA.lignes.concat((r&&r.data)||LP);JA.plo=null;jaFerme();jaSync();toast(P.nom+' ajouté');jaRendu()});return}
   if(t.closest('#ja-scan-b')){jaScan();return}
   if(t.closest('#ja-ok')){jaAjoute();return}
   if(t.closest('#ja-retour')){$('#ja-pas2').hidden=true;$('#ja-pas1').hidden=false;return}
@@ -3171,6 +3180,7 @@ var POS_REST=false;
   document.addEventListener('focusout',function(){setTimeout(function(){if(!champ(document.activeElement)){document.body.classList.remove('clavier');window.scrollTo(window.scrollX,window.scrollY)}},120)});
   if(window.visualViewport)visualViewport.addEventListener('resize',function(){if(visualViewport.height>innerHeight*.85&&!champ(document.activeElement))document.body.classList.remove('clavier')})})();
 function route(){
+  var Y0=location.hash===ROUTE_H?scrollY:0;if(Y0>0)document.body.style.minHeight=document.documentElement.scrollHeight+'px';
   if(location.hash==='#visite'){location.replace('#accueil');setTimeout(vsDemarre,350);return}
   var v=(location.hash||'').replace('#',''),su=v.match(/^suivi-(entrainement|nutrition|bilan)$/);if(su){SU_ONG=su[1];v='suivi'}else if(v==='suivi')SU_ONG=null;if(VUES.indexOf(v)<0)v='accueil';
   if(MOI.role==='coach'&&['accueil','appel','demarrer','formation','ressources','suivi'].indexOf(v)>=0){location.replace('#coach');return}
@@ -3205,8 +3215,10 @@ function route(){
   if(v==='suivi')suiviRendu();
   if(v==='competitions')cpRendu();
   clearInterval(MSG_T);if(v==='messages'){msgEleve();MSG_T=setInterval(function(){if(!document.hidden)msgEleve(1)},20000)}
-  if(location.hash!==ROUTE_H){ROUTE_H=location.hash;remonter()}
+  if(location.hash!==ROUTE_H){ROUTE_H=location.hash;remonter()}else garderHauteur(Y0);
 }
+/* Même page redessinée (contenu rechargé) : on garde la hauteur de page le temps que le contenu revienne, sinon le navigateur remonte */
+function garderHauteur(y){var b=document.body;if(!(y>0)){b.style.minHeight='';return}if(Math.abs(scrollY-y)>3)scrollTo(0,y);var n=0,iv=setInterval(function(){n++;if(Math.abs(scrollY-y)>3&&n<6)scrollTo(0,y);if(n>25){clearInterval(iv);b.style.minHeight=''}},100);['touchstart','wheel'].forEach(function(ev){addEventListener(ev,function(){n=Math.max(n,6)},{once:true,passive:true})})}
 var ROUTE_H=null;
 /* Chaque page s'ouvre tout en haut, sous l'en-tête (Safari peut rétablir l'ancienne position après le changement de page) */
 try{history.scrollRestoration='manual'}catch(e){}
@@ -3253,8 +3265,9 @@ document.addEventListener('click',function(e){
 window.addEventListener('hashchange',route);
 appliquerRole();
 /* L'écran d'ouverture part dès que la session est connue (au plus tard 3 s), et reste au moins le temps d'une animation */
-(function(){var t0=Date.now(),fin=function(){var d=document.getElementById('splash');if(!d||d.dataset.f)return;d.dataset.f=1;setTimeout(function(){d.classList.add('out');setTimeout(function(){d.remove()},350)},Math.max(0,500-(Date.now()-t0)))};Promise.resolve(majSession()).then(fin,fin);setTimeout(fin,3000)})();
-if(sb)sb.auth.onAuthStateChange(function(ev){if(ev==='SIGNED_IN'||ev==='SIGNED_OUT')majSession()});
+(function(){var t0=Date.now(),fin=function(){var d=document.getElementById('splash');if(!d||d.dataset.f)return;d.dataset.f=1;setTimeout(function(){d.classList.add('out');setTimeout(function(){d.remove()},350)},Math.max(0,300-(Date.now()-t0)))};Promise.resolve(majSession()).then(fin,fin);setTimeout(fin,3000)})();
+/* Au retour depuis les apps récentes, Supabase renvoie SIGNED_IN pour le même compte : on ne recharge plus la page (Leni 29/11 : petite animation de rechargement, hauteur perdue sur Nutrition) */
+if(sb)sb.auth.onAuthStateChange(function(ev,ses){var em=((ses&&ses.user&&ses.user.email)||'').toLowerCase();if(ev==='SIGNED_OUT'||(ev==='SIGNED_IN'&&em!==(MOI.email||'')))majSession()});
 
 /* Installation */
 (function(){
