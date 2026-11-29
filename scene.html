@@ -207,10 +207,11 @@ body{background:#192E33;margin:0}
           <div class="cat"><b>Men's Physique</b><span>Short de bain. On juge le haut du corps : épaules larges, taille fine, forme en V. Les jambes ne sont pas jugées. Peu de poses.</span></div>
           <div class="cat"><b>Classic Physique</b><span>Lignes, proportions et taille fine, tout le corps jugé. Poses classiques, vacuum compris.</span></div>
           <div class="cat"><b>Bodybuilding</b><span>Le plus de masse, de densité et de condition. Toutes les poses imposées, plus une routine libre.</span></div>
-          <div class="cat"><b>Bikini</b><span>Lignes et silhouette équilibrée, muscle peu marqué. Présentation et marche comptent beaucoup.</span></div>
-          <div class="cat"><b>Figure, Fit Body</b><span>Plus de muscle et de définition, épaules et dos dessinés.</span></div>
-          <div class="cat"><b>Women's Physique, Bodybuilding</b><span>Le plus de masse musculaire et de condition, avec des poses de bodybuilding.</span></div>
-          <p><b>Comment choisir.</b> D'abord ton goût : la catégorie que tu as envie de présenter. Ensuite ta ligne : le Classic Physique va souvent aux physiques longilignes, le Bodybuilding aux physiques plus compacts. Puis ton niveau : le Bodybuilding demande plus de masse musculaire. Et si ton bas du corps n'est pas au niveau, ce sera Men's Physique.</p>
+          <p><b>Chez les femmes, les catégories changent selon la fédération.</b></p>
+          <div class="cat"><b>WNBF</b><span>De la moins à la plus musclée : Bikini (lignes douces, épaules, dos et fessiers dessinés), Figure (plus de muscle, forme en X, physique sec et ferme), Fit Body (encore plus de muscle, symétrie et posing notés), Women's Bodybuilding.</span></div>
+          <div class="cat"><b>NPC</b><span>De la moins à la plus musclée : Fit Model (moins de muscle qu'en bikini), Bikini, Wellness (bas du corps plus développé), Figure (haut et bas équilibrés), Women's Physique, Women's Bodybuilding.</span></div>
+          <p class="soft small">Attention aux faux amis : le Fit Body de la WNBF est une catégorie très musclée, alors que le Fit Model de la NPC est la moins musclée. Et la WNBF n'a pas de Wellness.</p>
+          <p><b>Comment choisir.</b> D'abord ton goût : la catégorie que tu as envie de présenter. Ensuite ta ligne : le Classic Physique va souvent aux physiques longilignes, le Bodybuilding aux physiques plus compacts. Puis ton niveau : le Bodybuilding demande plus de masse musculaire. Et si ton bas du corps n'est pas au niveau, ce sera Men's Physique. Chez les femmes, même logique : le goût, puis ta masse musculaire et l'équilibre entre le haut et le bas du corps.</p>
           <p class="soft small">Il existe aussi des classes par âge (junior, masters), par taille ou par poids, et souvent une classe débutants. Elles permettent de te mesurer à des athlètes comparables.</p>
         </div></details>
         <details><summary><b>2</b>Les fédérations</summary><div class="fiche">
@@ -291,7 +292,8 @@ body{background:#192E33;margin:0}
 
   /* ---------- Les questions ---------- */
   var CAT_H=[["mp","Men's Physique","Haut du corps, forme en V, short de bain",IMG+"mp-face.jpg"],["cp","Classic Physique","Lignes, proportions, poses classiques",IMG+"cp-double-biceps-face.jpg"],["bb","Bodybuilding","Masse, densité, toutes les poses",IMG+"bb-double-biceps-face.jpg"]];
-  var CAT_F=[["bikini","Bikini","Lignes et silhouette équilibrée, muscle peu marqué"],["figure","Figure, Fit Body","Plus de muscle et de définition, épaules et dos dessinés"],["wp","Women's Physique, Bodybuilding","Le plus de masse musculaire et de condition"]];
+  // Femmes : on choisit un type de physique, le nom de la catégorie dépend ensuite de la fédération (WNBF et NPC n'ont pas les mêmes, Leni 29/11).
+  var CAT_F=[["legere","Tonique, peu de muscle","Une base de muscle qui donne de la forme, sans plus"],["bikini","Lignes et galbe","Épaules rondes, fessiers dessinés, lignes douces"],["bas","Bas du corps dominant","Hanches, fessiers et cuisses développés, bonnes épaules"],["equil","Plus de muscle, équilibré","Haut et bas du corps au même niveau, forme en X"],["muscle","Très musclée","Le plus de masse musculaire et de condition"]];
   var Q=[
     {t:"Tu concours chez les hommes ou chez les femmes ?",h:"Les catégories ne sont pas les mêmes.",g:[{k:"sexe",o:[["h","Hommes"],["f","Femmes"]]}]},
     {t:"Quel âge as-tu ?",h:"Il existe des classes junior et masters selon les fédérations.",g:[{k:"age",o:[["m18","Moins de 18 ans"],["18-22","18 à 22 ans"],["23-39","23 à 39 ans"],["40+","40 ans et plus"]]}]},
@@ -306,6 +308,9 @@ body{background:#192E33;margin:0}
       {k:"ligne",l:"Ma ligne",o:[["longi","Longiligne","Membres longs, silhouette élancée"],["brevi","Bréviligne","Plus compact, plus trapu"],["entre","Entre les deux ou je ne sais pas"]]},
       {k:"masse",l:"Ma masse musculaire",o:[["peu","Encore légère"],["ok","Correcte"],["bcp","Importante pour mon gabarit"]]},
       {k:"bas",l:"Mon bas du corps",o:[["ok","Au niveau du haut"],["retard","En retard sur le haut"],["non","Peu ou pas travaillé"]]}]},
+    {only:function(){return S.a.sexe==='f'},t:"Et ton physique aujourd'hui ?",h:"Le goût passe en premier. Ta masse et ta répartition affinent ensuite le choix.",g:[
+      {k:"masse",l:"Ma masse musculaire",o:[["peu","Encore légère"],["ok","Correcte"],["bcp","Importante pour mon gabarit"]]},
+      {k:"repart",l:"Ma répartition",o:[["bas","Mon bas du corps domine"],["equil","Haut et bas équilibrés"],["haut","Mon haut du corps domine"]]}]},
     {t:"Où en es-tu avec les produits dopants ?",h:"Cette réponse reste sur ton téléphone, elle ne m'est pas envoyée. Elle sert seulement à savoir quelles fédérations te sont ouvertes.",g:[{k:"nat",o:[["tjs","Je n'en ai jamais pris"],["10+","J'ai arrêté depuis 10 ans ou plus"],["-10","J'ai arrêté depuis moins de 10 ans"],["now","J'en prends actuellement"]]}]},
     {t:"Où vis-tu, et jusqu'où irais-tu pour un show ?",h:"",g:[
       {k:"pays",l:"Je vis en",o:[["BE","Belgique"],["FR","France"],["LU","Luxembourg"],["CH","Suisse"],["XX","Ailleurs"]],row:1},
@@ -433,13 +438,28 @@ body{background:#192E33;margin:0}
     var cats={mp:["Men's Physique","On juge le haut du corps : épaules, dos, taille fine. Les jambes ne sont pas jugées et il y a peu de poses à apprendre. Travaille en priorité tes poses de face, de dos et tes transitions."],
       cp:["Classic Physique","Tout le corps est jugé, sur les lignes et les proportions. Il te faut des jambes au niveau du haut, une taille fine et des poses classiques propres, vacuum compris."],
       bb:["Bodybuilding","C'est la catégorie qui demande le plus de masse, de densité et de condition, sur tout le corps. Tu présentes toutes les poses imposées et une routine libre."],
-      bikini:["Bikini","Les juges regardent les lignes, l'équilibre de la silhouette et la présentation. Les poses et la marche se travaillent autant que le physique."],
-      figure:["Figure ou Fit Body","Plus de muscle et de définition qu'en bikini, avec des épaules et un dos dessinés. Le nom exact dépend de la fédération."],
-      wp:["Women's Physique ou Bodybuilding","La catégorie qui demande le plus de masse musculaire et de condition, avec des poses de bodybuilding."]};
+      // Femmes, par famille : [nom WNBF, nom NPC, texte]. Sources : WNBF Judging Criteria and Rules 2026 (2.1.1 à 2.1.4, 2.4.2, 2.4.3) et règles officielles NPC (npcnewsonline.com), lues le 29/11/2026.
+      legere:["Bikini","Fit Model","Une base de muscle qui donne de la forme au corps, avec moins de muscle qu'en bikini : c'est le Fit Model de la NPC. La WNBF n'a pas cette catégorie, la plus proche y est le Bikini."],
+      bikini:["Bikini","Bikini","Les juges regardent l'équilibre et la présentation : épaules rondes, fessiers et dos dessinés, lignes douces sur les jambes. Trop de muscle ou trop de sèche fait perdre des points. Les poses et la marche se travaillent autant que le physique."],
+      bas:["Bikini ou Figure","Wellness","Le Wellness de la NPC récompense un bas du corps plus développé (hanches, fessiers, cuisses) avec un peu plus de muscle qu'en bikini, sans être aussi sèche qu'en figure. La WNBF n'a pas de Wellness : tu y montes en Bikini si ta masse reste modérée, en Figure si tu as plus de muscle."],
+      equil:["Figure","Figure","Plus de muscle qu'en bikini, avec le haut et le bas du corps équilibrés : épaules galbées, dos large, cuisses dessinées, forme en X. Le physique est sec et ferme, sans aller jusqu'aux stries."],
+      muscle:["Fit Body","Women's Physique","Ce sont les catégories les plus musclées. En WNBF, le Fit Body vient juste avant le Women's Bodybuilding et note surtout la symétrie et le posing. En NPC, l'équivalent est le Women's Physique, puis le Women's Bodybuilding."]};
     // Critères de Leni (29/11/2026), dans l'ordre : 1) le goût ; 2) la ligne (classic plutôt longiligne, bodybuilding plutôt bréviligne) ;
     // 3) le niveau (le bodybuilding demande plus de masse) ; 4) pas de bas du corps = Men's Physique.
-    var c=a.cat,hes=(c==='nsp'),pre="",post="";
-    if(f){if(hes){c='bikini';pre="Tu hésites : pour une première scène, c'est souvent la porte d'entrée la plus simple. "}}
+    var c=a.cat;if(!cats[c]||(f!==!!cats[c][2]))c='nsp';
+    var hes=(c==='nsp'),pre="",post="";
+    if(f){
+      if(hes){
+        if(a.masse==='bcp'&&a.repart!=='bas'){c='equil';pre="Tu hésites : avec ta masse musculaire et un physique équilibré, c'est la catégorie qui te correspond souvent le mieux. "}
+        else if(a.repart==='bas'&&a.masse!=='peu'){c='bas';pre="Tu hésites : avec un bas du corps dominant et de la masse, c'est le type de physique qui te correspond souvent le mieux. "}
+        else{c='bikini';pre="Tu hésites : pour une première scène, c'est souvent la porte d'entrée la plus simple. "}
+      }else{
+        if((c==='equil'||c==='muscle')&&a.masse==='peu')post=" Cette catégorie demande plus de masse : avec une masse encore légère, prévois une vraie phase de construction ou une première scène en Bikini.";
+        else if((c==='legere'||c==='bikini')&&a.masse==='bcp')post=" Avec ta masse musculaire, le Figure peut mieux te mettre en valeur : trop de muscle est pénalisé en bikini.";
+        else if(c==='equil'&&a.repart==='bas')post=" Avec un bas du corps dominant, regarde aussi le Wellness si tu concours en NPC.";
+        else if(c==='bas'&&a.repart==='haut')post=" Ton haut du corps domine : le Figure, qui demande un physique équilibré, peut mieux te convenir.";
+      }
+    }
     else{
       var sansBas=(a.bas==='retard'||a.bas==='non');
       if(sansBas){
@@ -457,8 +477,12 @@ body{background:#192E33;margin:0}
         else if(c==='cp'&&a.ligne==='brevi')post=" Avec une ligne plus compacte, le Bodybuilding peut aussi te mettre en valeur : fais les deux séries de poses et compare.";
       }
     }
-    $('r-cat').textContent=cats[c][0];
-    $('r-cat-p').textContent=pre+cats[c][1]+post;
+    // Nom de la catégorie selon la fédération ouverte (WNBF en priorité, sinon NPC Natural)
+    var nom=cats[c][0],txt=cats[c][1],autre="";
+    if(f){var W=cats[c][0],N=cats[c][1];txt=cats[c][2];
+      nom=r.wnbf?W:N}
+    $('r-cat').textContent=nom;
+    $('r-cat-p').textContent=pre+txt+post+autre;
     $('r-cat-n').textContent="C'est ton point de départ, pas un verdict. Vérifie aussi que ta fédération propose cette catégorie, et regarde les classes "+(a.age==='m18'?"teen ou junior":a.age==='18-22'?"junior":(a.age==='40+'?"masters":"débutants"))+".";
 
     // 2. Fédération
@@ -497,7 +521,7 @@ body{background:#192E33;margin:0}
     }
     if(r.mineur)wn=(wn?wn+" ":"")+"Monter sur scène avant 18 ans, c'est tout à fait possible : regarde la classe teen ou junior de ta fédération et l'âge minimum dans son règlement.";
     if(r.dope)head="Catégorie et posing d'abord";
-    sub=cats[c][0]+" · "+$('r-fed').textContent;
+    sub=nom+" · "+$('r-fed').textContent;
     $('r-when').textContent=when;$('r-when-p').textContent=wp;$('r-when-n').textContent=wn;$('r-when-n').hidden=!wn;
     $('r-head').textContent=head;$('r-sub').textContent=sub;
 
@@ -552,7 +576,7 @@ body{background:#192E33;margin:0}
     S.prenom=pr;S.ok=1;save();
     var r=road(),a=S.a;
     // La réponse sur les produits n'est jamais envoyée.
-    var d={type:'scene',prenom:pr,email:em,instagram:ig,sexe:a.sexe==='f'?'femme':'homme',age:a.age,anciennete:a.anc,seances:a.seances,taille:a.taille||'',poids:a.poids||'',seche:a.seche,gout:a.cat,categorie:$('r-cat').textContent,ligne:a.ligne||'',masse:a.masse||'',bas_du_corps:a.bas||'',pays:a.pays,voyage:a.voyage,quand:a.quand,echeance:$('r-when').textContent,source:SRC,consentement:'oui'};
+    var d={type:'scene',prenom:pr,email:em,instagram:ig,sexe:a.sexe==='f'?'femme':'homme',age:a.age,anciennete:a.anc,seances:a.seances,taille:a.taille||'',poids:a.poids||'',seche:a.seche,gout:a.cat,categorie:$('r-cat').textContent,ligne:a.ligne||'',masse:a.masse||'',bas_du_corps:a.bas||'',repartition:a.repart||'',pays:a.pays,voyage:a.voyage,quand:a.quand,echeance:$('r-when').textContent,source:SRC,consentement:'oui'};
     if(LIVE){var b=new URLSearchParams();for(var k in d)b.append(k,d[k]==null?'':d[k]);
       try{fetch(HOOK,{method:'POST',mode:'no-cors',body:b}).catch(function(){})}catch(err){}}
   });
