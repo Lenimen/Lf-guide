@@ -1,0 +1,587 @@
+<!-- Outil gratuit « Ta première compète : par où commencer » : test d'orientation en 8 ou 9 questions, feuille de route (catégorie, fédération, échéance, shows vérifiés, budget, étapes) puis 6 fiches. Chargé par la page guide Systeme.io avec ?g=scene, ou ouvert seul. Les shows viennent de calendrier-competitions/shows-2027.csv (dossier du projet), shows en Europe, ceux dont la date n'est pas confirmée par la fédération sont marqués : mettre à jour le tableau SHOWS quand le calendrier bouge. -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Ta première compète</title>
+<style>/* Outfit hébergée par l'app, contours fusionnés : la police variable de Google Fonts dessinait mal certaines lettres sur Mac (« a » coupé, Leni 28/11) */@font-face{font-family:'Outfit';font-style:normal;font-weight:400;font-display:swap;src:url(https://app.thelfmethod.com/fonts/outfit-400.woff2) format('woff2')}@font-face{font-family:'Outfit';font-style:normal;font-weight:500;font-display:swap;src:url(https://app.thelfmethod.com/fonts/outfit-500.woff2) format('woff2')}@font-face{font-family:'Outfit';font-style:normal;font-weight:600;font-display:swap;src:url(https://app.thelfmethod.com/fonts/outfit-600.woff2) format('woff2')}@font-face{font-family:'Outfit';font-style:normal;font-weight:700;font-display:swap;src:url(https://app.thelfmethod.com/fonts/outfit-700.woff2) format('woff2')}@font-face{font-family:'Outfit';font-style:normal;font-weight:800;font-display:swap;src:url(https://app.thelfmethod.com/fonts/outfit-800.woff2) format('woff2')}@font-face{font-family:'Outfit';font-style:normal;font-weight:900;font-display:swap;src:url(https://app.thelfmethod.com/fonts/outfit-900.woff2) format('woff2')}</style>
+<style>
+/* THE LF METHOD : pétrole + crème en aplats (marque/DA.md). Un seul thème sombre, comme hub.html et potentiel.html.
+   Injectée dans Systeme.io par le chargeur : les styles de html/body sont perdus et la page hôte centre le texte en serif.
+   Donc tout est porté par .lfs (le conteneur) et chaque sélecteur est préfixé par .lfs. */
+body{background:#192E33;margin:0}
+.lfs{
+  --paper:#192E33; --deep:#122E33; --sheet:#213B41; --ink:#EBE3D0; --card:#E5DDC7; --ink-soft:#AEB9B2; --line:#3A5359;
+  --display:"Outfit","Avenir Next","Century Gothic",Arial,sans-serif;
+  --body:Verdana,Geneva,"DejaVu Sans",sans-serif;
+  color-scheme:dark;
+  background:var(--paper);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.6;text-align:left;
+  -webkit-text-size-adjust:100%;overflow-wrap:break-word;
+}
+.lfs *,.lfs *::before,.lfs *::after{box-sizing:border-box}
+.lfs [hidden]{display:none!important}
+.lfs .wrap{max-width:720px;margin:0 auto;padding:0 16px 64px}
+.lfs p,.lfs small,.lfs label,.lfs li,.lfs span,.lfs div,.lfs b,.lfs summary{font-family:inherit;text-align:inherit}
+.lfs h1,.lfs h2,.lfs h3{font-family:var(--display);text-transform:uppercase;letter-spacing:.04em;line-height:1.08;text-wrap:balance;margin:0;color:var(--ink);text-align:left}
+.lfs p{margin:0;max-width:65ch;color:inherit}
+.lfs a{color:var(--ink)}
+.lfs ul,.lfs ol{margin:0;padding-left:20px;display:grid;gap:6px}
+.lfs .label{font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:bold;color:var(--ink-soft)}
+.lfs :focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.lfs .soft{color:var(--ink-soft)}
+.lfs .small{font-size:13px;line-height:1.5}
+
+.lfs .top{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:18px 0;border-bottom:2px solid var(--ink)}
+.lfs .brand{font-family:var(--display);font-weight:600;font-size:13px;letter-spacing:.18em}
+.lfs .hero{display:grid;gap:16px;padding:32px 0 8px}
+.lfs .hero h1{font-size:clamp(34px,9.5vw,60px);font-weight:700}
+.lfs .hero h1 em{font-style:normal;background:var(--ink);color:var(--paper);display:inline-block;line-height:.86;padding:.1em .08em .02em}
+.lfs .lede{color:var(--ink-soft)}
+.lfs .gets{list-style:none;padding:0;display:grid;gap:0;border-top:1px solid var(--line)}
+.lfs .gets li{display:flex;gap:12px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--line)}
+.lfs .gets b{font-family:var(--display);font-weight:800;font-size:18px;min-width:22px}
+
+.lfs section{padding:28px 0 0;display:grid;gap:14px}
+.lfs h2{font-size:clamp(22px,6vw,30px);font-weight:700}
+.lfs h3{font-size:17px;font-weight:700;letter-spacing:.05em}
+.lfs .box{background:var(--deep);border:1px solid var(--line);padding:18px 16px;display:grid;gap:16px}
+.lfs .btn{display:block;width:100%;font:700 15px var(--display);letter-spacing:.08em;text-transform:uppercase;text-align:center;text-decoration:none;padding:15px 16px;min-height:52px;cursor:pointer;border:2px solid var(--ink);border-radius:0;margin:0}
+.lfs .btn.solid{background:var(--ink);color:var(--paper)}
+.lfs .btn.ghost{background:transparent;color:var(--ink)}
+.lfs .btn:disabled{opacity:.45;cursor:default}
+.lfs .link{background:none;border:0;padding:8px 0;margin:0;color:var(--ink-soft);font:13px var(--body);text-decoration:underline;cursor:pointer;text-align:left}
+
+/* Test */
+.lfs .bar{height:4px;background:var(--line)}
+.lfs .bar i{display:block;height:4px;background:var(--ink);width:0;transition:width .25s}
+.lfs .qhead{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.lfs .q h2{font-size:clamp(20px,5.6vw,26px)}
+.lfs .grp{display:grid;gap:8px}
+.lfs .opts{display:grid;gap:8px}
+.lfs .opt{display:grid;gap:2px;width:100%;text-align:left;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:0;padding:13px 14px;min-height:52px;cursor:pointer;margin:0;font:15px var(--body)}
+.lfs .opt b{font-family:var(--display);font-weight:700;font-size:15px;letter-spacing:.06em;text-transform:uppercase}
+.lfs .opt span{font-size:13px;color:var(--ink-soft);line-height:1.45}
+.lfs .opt[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.lfs .opt[aria-pressed=true] span{color:var(--paper)}
+.lfs .opts.pics{grid-template-columns:repeat(3,1fr)}
+.lfs .opts.pics .opt{padding:0 0 10px;align-content:start;gap:8px}
+.lfs .opts.pics img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;object-position:top}
+.lfs .opts.pics b,.lfs .opts.pics span{padding:0 8px}
+.lfs .opts.pics b{font-size:12px}
+.lfs .opts.pics span{font-size:12px}
+.lfs .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.lfs .f{display:grid;gap:6px;min-width:0}
+.lfs .f label{font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:bold;color:var(--ink-soft)}
+.lfs input[type=number],.lfs input[type=text],.lfs input[type=email]{width:100%;font:16px var(--body);color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:0;padding:12px;min-height:48px;-webkit-appearance:none;appearance:none;margin:0;text-align:left}
+.lfs input:focus{outline:2px solid var(--ink);outline-offset:0;border-color:var(--ink)}
+.lfs .consent{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--ink-soft)}
+.lfs .consent input{margin-top:3px;accent-color:var(--ink);flex:none}
+.lfs .msg{font-size:13px;min-height:1.4em}
+
+/* Feuille de route */
+.lfs .big{background:var(--card);color:var(--paper);padding:22px 18px;display:grid;gap:10px}
+.lfs .big *{color:var(--paper)}
+.lfs .big .label{opacity:.75}
+.lfs .big h2{font-size:clamp(26px,7.5vw,40px)}
+.lfs .step{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;padding:18px 0;border-top:1px solid var(--line)}
+.lfs .step>b{font-family:var(--display);font-weight:800;font-size:30px;line-height:1;grid-row:span 9}
+.lfs .step>*:not(b){grid-column:2}
+.lfs .step .v{font-family:var(--display);font-weight:700;font-size:20px;letter-spacing:.04em;text-transform:uppercase;line-height:1.15}
+.lfs .shows{list-style:none;padding:0;display:grid;gap:8px}
+.lfs .shows li{border:1px solid var(--line);background:var(--deep);padding:12px;display:grid;gap:2px}
+.lfs .shows .d{font-family:var(--display);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.lfs .shows .t{font-size:12px;color:var(--ink-soft)}
+.lfs .shows li.nc{border-style:dashed}
+.lfs .shows li.more{border:0;background:none;padding:0}
+.lfs .shows li.more details,.lfs .shows li.more details:last-of-type{border:0}
+.lfs .shows li.more summary{font-size:13px;padding:10px 0;letter-spacing:.08em}
+.lfs .shows li.more summary::after{font-size:18px}
+.lfs .offer{border:2px solid var(--ink);padding:18px 16px;display:grid;gap:12px}
+.lfs details{border-top:1px solid var(--line)}
+.lfs details:last-of-type{border-bottom:1px solid var(--line)}
+.lfs summary{cursor:pointer;list-style:none;display:flex;gap:14px;align-items:baseline;padding:16px 0;font-family:var(--display);font-weight:700;font-size:17px;letter-spacing:.05em;text-transform:uppercase}
+.lfs summary::-webkit-details-marker{display:none}
+.lfs summary b{font-weight:800;font-size:22px;min-width:24px}
+.lfs summary::after{content:"+";margin-left:auto;font-weight:400;font-size:22px}
+.lfs details[open] summary::after{content:"−"}
+.lfs .fiche{display:grid;gap:12px;padding:0 0 18px}
+.lfs .cat{border-left:3px solid var(--ink);padding-left:12px;display:grid;gap:2px}
+.lfs .cat b{font-family:var(--display);letter-spacing:.05em;text-transform:uppercase}
+.lfs footer{margin-top:28px;padding-top:16px;border-top:1px solid var(--line);font-size:12px;color:var(--ink-soft);line-height:1.5}
+@media (max-width:420px){.lfs .opts.pics b{font-size:11px;letter-spacing:.02em}}
+</style>
+
+<div class="lfs" id="lfs">
+<div class="wrap">
+  <div class="top"><span class="brand">THE LF METHOD</span><span class="label">Gratuit</span></div>
+
+  <!-- Accueil -->
+  <div id="s-home">
+    <div class="hero">
+      <div class="label">Bodybuilding naturel · première scène</div>
+      <h1>Ta première compète : <em>par où commencer</em></h1>
+      <p class="lede">Catégories, fédérations, tests antidopage, posing, durée d'une prépa : au début, on n'y comprend rien, et c'est normal. Réponds à quelques questions, tu repars avec ta feuille de route.</p>
+    </div>
+    <ul class="gets">
+      <li><b>1</b><span>La catégorie qui te correspond le mieux pour démarrer</span></li>
+      <li><b>2</b><span>La fédération à viser, et pourquoi</span></li>
+      <li><b>3</b><span>Une échéance réaliste, avec des shows aux dates vérifiées</span></li>
+      <li><b>4</b><span>Le vrai budget d'une compète</span></li>
+      <li><b>5</b><span>Tes prochaines étapes, puis 6 fiches pour comprendre le reste</span></li>
+    </ul>
+    <section>
+      <button class="btn solid" id="go" type="button">Faire le test · 3 minutes</button>
+      <p class="soft small">Par Leni Fauconnier, athlète naturel en compétition (champion BIFBB Men's Physique -23, 4e WNBF bodybuilding junior) et coach.</p>
+    </section>
+  </div>
+
+  <!-- Test -->
+  <div id="s-quiz" hidden>
+    <section class="q">
+      <div class="bar"><i id="bar"></i></div>
+      <div class="qhead"><span class="label" id="qn"></span><button class="link" id="back" type="button">Question précédente</button></div>
+      <h2 id="qt" tabindex="-1"></h2>
+      <p class="soft small" id="qh"></p>
+      <div id="qb" style="display:grid;gap:18px"></div>
+      <button class="btn solid" id="next" type="button" hidden>Continuer</button>
+    </section>
+  </div>
+
+  <!-- Inscription -->
+  <div id="s-gate" hidden>
+    <section>
+      <div class="big">
+        <div class="label">C'est prêt</div>
+        <h2>Ta feuille de route est calculée</h2>
+        <p>Catégorie, fédération, échéance réaliste, shows, budget et prochaines étapes. Dis-moi où te l'envoyer et elle s'affiche tout de suite.</p>
+      </div>
+      <form class="box" id="gate" novalidate>
+        <div class="f"><label for="g-prenom">Prénom</label><input type="text" id="g-prenom" autocomplete="given-name"></div>
+        <div class="f"><label for="g-email">E-mail</label><input type="email" id="g-email" autocomplete="email" inputmode="email"></div>
+        <div class="f"><label for="g-ig">Pseudo Instagram (facultatif)</label><input type="text" id="g-ig" autocapitalize="none" placeholder="@"></div>
+        <input type="text" id="g-hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+        <label class="consent" for="g-ok"><input type="checkbox" id="g-ok"> J'accepte que LF Coaching garde mes réponses et m'envoie des emails (conseils, contenus, offres). Désinscription en un clic à tout moment.</label>
+        <button class="btn solid" type="submit">Voir ma feuille de route</button>
+        <p class="msg" id="g-msg" role="status"></p>
+      </form>
+      <button class="link" id="back2" type="button">Modifier mes réponses</button>
+    </section>
+  </div>
+
+  <!-- Feuille de route -->
+  <div id="s-road" hidden>
+    <section>
+      <div class="big">
+        <div class="label" id="r-hello">Ta feuille de route</div>
+        <h2 id="r-head"></h2>
+        <p id="r-sub"></p>
+      </div>
+    </section>
+    <section style="gap:0">
+      <div class="step"><b>1</b><span class="label">Ta catégorie</span><span class="v" id="r-cat"></span><p id="r-cat-p"></p><p class="soft small" id="r-cat-n"></p></div>
+      <div class="step"><b>2</b><span class="label">Ta fédération</span><span class="v" id="r-fed"></span><p id="r-fed-p"></p><p class="soft small" id="r-fed-n"></p></div>
+      <div class="step"><b>3</b><span class="label">Ton échéance réaliste</span><span class="v" id="r-when"></span><p id="r-when-p"></p><p class="soft small" id="r-when-n"></p>
+        <ul class="shows" id="r-shows"></ul><p class="soft small" id="r-shows-n"></p></div>
+      <div class="step"><b>4</b><span class="label">Ton budget compète</span><span class="v">275 à 510 €</span>
+        <p>Licence de la fédération (50 à 100 €), inscription au show (100 à 185 € par catégorie), test antidopage (45 à 75 €, souvent en liquide le jour J) et tan (80 à 150 €). Compte environ 400 €, sans le trajet, l'hôtel ni la tenue de scène.</p></div>
+      <div class="step"><b>5</b><span class="label">Tes prochaines étapes</span><ol id="r-steps"></ol></div>
+    </section>
+
+    <section id="r-offer-wrap">
+      <div class="offer">
+        <div class="label" id="o-label">Sur scène en 2027</div>
+        <h2 id="o-h">Je paie ta compète</h2>
+        <p id="o-p">Si on prépare ta compète ensemble et que tu montes sur scène en 2027, je te rembourse tes frais (licence, inscription, test antidopage, tan) jusqu'à 400 €. Le prix de la compète ne doit pas être la raison qui t'empêche de monter.</p>
+        <p class="soft small" id="o-c">Conditions : prépa ensemble, fédération naturelle testée, remboursé sur reçus après la scène.</p>
+        <p class="small" id="o-m" hidden>Tu as moins de 18 ans : un parent valide le contrat avec toi. <a data-src href="https://lfauconnier27.systeme.io/5e2d6ea8?g=parents" target="_blank" rel="noopener">La page à lui montrer</a>.</p>
+        <a class="btn solid" id="cta-dm" href="https://ig.me/m/leni_fit_" target="_blank" rel="noopener">Écris-moi SCÈNE en DM</a>
+        <a class="btn ghost" id="cta-app" href="https://lfauconnier27.systeme.io/98dd870d?source=outil-scene" target="_blank" rel="noopener">Candidater à un appel découverte</a>
+        <p class="soft small">Ta feuille de route dit quoi viser et quand. Le comment (ton plan de prépa, tes calories, ta dernière semaine, la correction de ton posing), on le construit ensemble.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="label">Pour comprendre le reste</div>
+      <h2>Les 6 fiches</h2>
+      <div>
+        <details><summary><b>1</b>Les catégories</summary><div class="fiche">
+          <p>Une catégorie, c'est un type de physique et une façon de le présenter. Les noms et les règles changent un peu d'une fédération à l'autre : lis toujours le règlement de la tienne.</p>
+          <div class="cat"><b>Men's Physique</b><span>Short de bain. On juge le haut du corps : épaules larges, taille fine, forme en V. Les jambes ne sont pas jugées. Peu de poses.</span></div>
+          <div class="cat"><b>Classic Physique</b><span>Lignes, proportions et taille fine, tout le corps jugé. Poses classiques, vacuum compris.</span></div>
+          <div class="cat"><b>Bodybuilding</b><span>Le plus de masse, de densité et de condition. Toutes les poses imposées, plus une routine libre.</span></div>
+          <p><b>Chez les femmes, les catégories changent selon la fédération.</b></p>
+          <div class="cat"><b>WNBF</b><span>De la moins à la plus musclée : Bikini (lignes douces, épaules, dos et fessiers dessinés), Figure (plus de muscle, forme en X, physique sec et ferme), Fit Body (encore plus de muscle, symétrie et posing notés), Women's Bodybuilding.</span></div>
+          <div class="cat"><b>NPC</b><span>De la moins à la plus musclée : Fit Model (moins de muscle qu'en bikini), Bikini, Wellness (bas du corps plus développé), Figure (haut et bas équilibrés), Women's Physique, Women's Bodybuilding.</span></div>
+          <p class="soft small">Attention aux faux amis : le Fit Body de la WNBF est une catégorie très musclée, alors que le Fit Model de la NPC est la moins musclée. Et la WNBF n'a pas de Wellness.</p>
+          <p><b>Comment choisir.</b> D'abord ton goût : la catégorie que tu as envie de présenter. Ensuite ta ligne : le Classic Physique va souvent aux physiques longilignes, le Bodybuilding aux physiques plus compacts. Puis ton niveau : le Bodybuilding demande plus de masse musculaire. Et si ton bas du corps n'est pas au niveau, ce sera Men's Physique. Chez les femmes, même logique : le goût, puis ta masse musculaire et l'équilibre entre le haut et le bas du corps.</p>
+          <p class="soft small">Il existe aussi des classes par âge (junior, masters), par taille ou par poids, et souvent une classe débutants. Elles permettent de te mesurer à des athlètes comparables.</p>
+        </div></details>
+        <details><summary><b>2</b>Les fédérations</summary><div class="fiche">
+          <p>Toutes les fédérations dites naturelles ne testent pas de la même façon. C'est la première chose à regarder, avant la date et le lieu.</p>
+          <ul>
+            <li><b>WNBF</b> : polygraphe pour chaque athlète avant le show, test d'urine pour les vainqueurs de classe, 10 ans sans stéroïdes exigés. C'est là que je concours.</li>
+            <li><b>NPC Natural</b> : sur un show régional, soit les vainqueurs sont testés par urine, soit la moitié des athlètes passe au polygraphe. Le règlement demande 3 ans sans stéroïdes.</li>
+            <li><b>Les autres</b> (INBA, Physique Mania et ses fédérations nationales, etc.) : les méthodes varient, lis le règlement.</li>
+          </ul>
+          <p>Les 3 questions à poser à n'importe quelle fédération : qui est testé (tout le monde ou seulement les vainqueurs), comment (polygraphe, urine, les deux) et depuis combien de temps il faut être sans produit.</p>
+        </div></details>
+        <details><summary><b>3</b>Le déroulé d'une prépa</summary><div class="fiche">
+          <ol>
+            <li><b>La construction.</b> Tu prends du muscle, avec un programme, un carnet de séance et une alimentation suivie. Ce n'est pas une pause : si tu veux concourir, tu es sérieux toute l'année.</li>
+            <li><b>La sèche.</b> La plupart du temps 16 à 24 semaines au naturel. Plus long seulement si tu pars de très loin, avec des pauses de diète et des phases où on remonte les calories.</li>
+            <li><b>Les dernières semaines.</b> Idéalement tu es prêt en avance : tu remontes un peu les calories, tu évacues la fatigue et tu arrives serein.</li>
+            <li><b>Le jour J.</b> Pesée ou mesure, test antidopage, tan, passage devant les juges, puis les finales.</li>
+            <li><b>L'après.</b> On remonte progressivement. Cette phase se prépare autant que la sèche.</li>
+          </ol>
+          <p>Prévois toujours plus large que trop court. Et une prépa bien menée ne t'oblige pas à souffrir : tout s'adapte à ton emploi du temps.</p>
+        </div></details>
+        <details><summary><b>4</b>Le posing</summary><div class="fiche">
+          <p>Sur scène, on ne juge pas ton physique, on juge ce que tu en montres. Le posing est une compétence technique qui demande des mois : poses imposées, transitions, routine libre, tenir les poses sous la fatigue.</p>
+          <ul>
+            <li>Commence aujourd'hui, pas à 8 semaines du show.</li>
+            <li>Travaille-le tous les jours, même 10 minutes après ta séance. Le faire seulement le jour du bilan ne suffit pas.</li>
+            <li>Filme-toi et fais-toi corriger : on ne voit pas ses propres erreurs.</li>
+          </ul>
+          <a class="btn ghost" data-src href="https://lfauconnier27.systeme.io/5e2d6ea8?g=posing" target="_blank" rel="noopener">Ouvrir le guide posing gratuit</a>
+        </div></details>
+        <details><summary><b>5</b>Ce que ça coûte vraiment</summary><div class="fiche">
+          <ul>
+            <li>Licence de la fédération : 50 à 100 €</li>
+            <li>Inscription au show : 100 à 185 € par catégorie</li>
+            <li>Test antidopage (polygraphe) : 45 à 75 €, souvent en liquide le jour J</li>
+            <li>Tan : 80 à 150 €</li>
+          </ul>
+          <p>Total : 275 à 510 €, environ 400 € en moyenne. Ce qu'on oublie : une 2e catégorie, le trajet, l'hôtel, la tenue de scène.</p>
+        </div></details>
+        <details><summary><b>6</b>Choisir un coach</summary><div class="fiche">
+          <p>Pour une première compète, bien choisir la personne qui te prépare et bien communiquer avec elle change tout. Les 6 questions à lui poser :</p>
+          <ol>
+            <li>As-tu déjà concouru ou préparé des athlètes en fédération naturelle testée ?</li>
+            <li>Comment se passe le suivi : à quelle fréquence, sous quelle forme, en combien de temps tu réponds ?</li>
+            <li>Qui corrige mon posing, et comment ?</li>
+            <li>Le plan s'adapte-t-il à mon emploi du temps et à mon matériel ?</li>
+            <li>M'expliques-tu le pourquoi de chaque décision ?</li>
+            <li>Que se passe-t-il après la scène ?</li>
+          </ol>
+          <p class="soft small">À fuir : une date ou un résultat promis sans avoir vu ton physique, un plan identique pour tout le monde, aucune question sur ta santé ou ton quotidien.</p>
+        </div></details>
+      </div>
+    </section>
+
+    <section>
+      <button class="link" id="redo" type="button">Refaire le test</button>
+      <footer>Outil informatif : il t'oriente, il ne remplace ni le règlement de ta fédération ni un avis médical. Les dates de shows ont été relevées le 28/11/2026, celles marquées « date non confirmée » ne viennent pas encore de la fédération, et toutes peuvent changer : vérifie toujours sur leur site avant de t'inscrire. © THE LF METHOD · Leni Fauconnier · @leni_fit_</footer>
+    </section>
+  </div>
+</div>
+</div>
+
+<script>
+(function(){
+  var root=document.getElementById('lfs');
+  function $(id){return document.getElementById(id)}
+  var KEY='lf-scene-v1',S={};
+  try{S=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){S={}}
+  S.a=S.a||{};
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+
+  // Source : ?source=xxx de la page, ajoutée aux liens sortants (comme hub.html et potentiel.html)
+  var src='';try{var q=new URLSearchParams(location.search).get('source');if(q&&/^[\w-]{1,40}$/.test(q))src=q}catch(e){}
+  var SRC=(src?src+'-':'')+'outil-scene';
+  root.querySelectorAll('#cta-app,a[data-src]').forEach(function(a){try{var u=new URL(a.href);u.searchParams.set('source',SRC);a.href=u.toString()}catch(e){}});
+
+  var IMG='https://cdn.jsdelivr.net/gh/lenimen/lf-guide@main/media/posing/';
+
+  /* ---------- Les questions ---------- */
+  var CAT_H=[["mp","Men's Physique","Haut du corps, forme en V, short de bain",IMG+"mp-face.jpg"],["cp","Classic Physique","Lignes, proportions, poses classiques",IMG+"cp-double-biceps-face.jpg"],["bb","Bodybuilding","Masse, densité, toutes les poses",IMG+"bb-double-biceps-face.jpg"]];
+  // Femmes : on choisit un type de physique, le nom de la catégorie dépend ensuite de la fédération (WNBF et NPC n'ont pas les mêmes, Leni 29/11).
+  var CAT_F=[["legere","Tonique, peu de muscle","Une base de muscle qui donne de la forme, sans plus"],["bikini","Lignes et galbe","Épaules rondes, fessiers dessinés, lignes douces"],["bas","Bas du corps dominant","Hanches, fessiers et cuisses développés, bonnes épaules"],["equil","Plus de muscle, équilibré","Haut et bas du corps au même niveau, forme en X"],["muscle","Très musclée","Le plus de masse musculaire et de condition"]];
+  var Q=[
+    {t:"Tu concours chez les hommes ou chez les femmes ?",h:"Les catégories ne sont pas les mêmes.",g:[{k:"sexe",o:[["h","Hommes"],["f","Femmes"]]}]},
+    {t:"Quel âge as-tu ?",h:"Il existe des classes junior et masters selon les fédérations.",g:[{k:"age",o:[["m18","Moins de 18 ans"],["18-22","18 à 22 ans"],["23-39","23 à 39 ans"],["40+","40 ans et plus"]]}]},
+    {t:"Où en es-tu à l'entraînement ?",h:"",g:[
+      {k:"anc",l:"Je m'entraîne sérieusement depuis",o:[["0","Moins d'un an"],["1","1 à 3 ans"],["3","3 à 5 ans"],["5","Plus de 5 ans"]]},
+      {k:"seances",l:"Séances par semaine",o:[["3","3 ou moins"],["4","4"],["5","5"],["6","6 ou plus"]],row:1}]},
+    {t:"Où en es-tu physiquement aujourd'hui ?",h:"Sois honnête, c'est ce qui fixe la durée de ta prépa.",g:[
+      {k:"seche",o:[["sec","Assez sec","Mes abdos sont visibles sans contracter fort"],["moyen","Entre les deux","Un peu de gras, on devine mes abdos"],["gras","Du gras à perdre","Mes abdos ne sont pas visibles"],["loin","Beaucoup de poids à perdre","Je pars de loin, en net surpoids"]]},
+      {k:"mesures",num:1}]},
+    {t:"Quel physique t'attire le plus ?",h:"Le premier critère, c'est ton goût : la catégorie que tu as envie de présenter.",g:[{k:"cat",cat:1}]},
+    {only:function(){return S.a.sexe!=='f'},t:"Et ton physique aujourd'hui ?",h:"Le goût passe en premier. Ta ligne, ta masse et ton bas du corps affinent ensuite le choix.",g:[
+      {k:"ligne",l:"Ma ligne",o:[["longi","Longiligne","Membres longs, silhouette élancée"],["brevi","Bréviligne","Plus compact, plus trapu"],["entre","Entre les deux ou je ne sais pas"]]},
+      {k:"masse",l:"Ma masse musculaire",o:[["peu","Encore légère"],["ok","Correcte"],["bcp","Importante pour mon gabarit"]]},
+      {k:"bas",l:"Mon bas du corps",o:[["ok","Au niveau du haut"],["retard","En retard sur le haut"],["non","Peu ou pas travaillé"]]}]},
+    {only:function(){return S.a.sexe==='f'},t:"Et ton physique aujourd'hui ?",h:"Le goût passe en premier. Ta masse et ta répartition affinent ensuite le choix.",g:[
+      {k:"masse",l:"Ma masse musculaire",o:[["peu","Encore légère"],["ok","Correcte"],["bcp","Importante pour mon gabarit"]]},
+      {k:"repart",l:"Ma répartition",o:[["bas","Mon bas du corps domine"],["equil","Haut et bas équilibrés"],["haut","Mon haut du corps domine"]]}]},
+    {t:"Où en es-tu avec les produits dopants ?",h:"Cette réponse reste sur ton téléphone, elle ne m'est pas envoyée. Elle sert seulement à savoir quelles fédérations te sont ouvertes.",g:[{k:"nat",o:[["tjs","Je n'en ai jamais pris"],["10+","J'ai arrêté depuis 10 ans ou plus"],["-10","J'ai arrêté depuis moins de 10 ans"],["now","J'en prends actuellement"]]}]},
+    {t:"Où vis-tu, et jusqu'où irais-tu pour un show ?",h:"",g:[
+      {k:"pays",l:"Je vis en",o:[["BE","Belgique"],["FR","France"],["LU","Luxembourg"],["CH","Suisse"],["XX","Ailleurs"]],row:1},
+      {k:"voyage",l:"Pour ma première compète",o:[["pres","Le plus près possible"],["europe","Prêt à voyager en Europe"]]}]},
+    {t:"Quand te vois-tu sur scène ?",h:"Dis ce que tu as en tête, je te dirai si c'est réaliste.",g:[{k:"quand",o:[["print","Au printemps 2027"],["aut","À l'automne 2027"],["2028","En 2028"],["nsp","Je ne sais pas encore"]]}]}
+  ];
+  var i=0;
+
+  function show(id){['s-home','s-quiz','s-gate','s-road'].forEach(function(s){$(s).hidden=(s!==id)});try{root.scrollIntoView({block:'start'})}catch(e){}}
+  function btn(v,label,sub,pressed){var b=document.createElement('button');b.type='button';b.className='opt';b.setAttribute('aria-pressed',pressed?'true':'false');b.dataset.v=v;var s=document.createElement('b');s.textContent=label;b.appendChild(s);if(sub){var x=document.createElement('span');x.textContent=sub;b.appendChild(x)}return b}
+  function done(q){return (q.only&&!q.only())||q.g.every(function(g){return g.num||S.a[g.k]})}
+  function act(){return Q.filter(function(q){return !q.only||q.only()})}
+
+  function render(){
+    var A=act(),q=Q[i],n=A.indexOf(q);$('qn').textContent='Question '+(n+1)+' sur '+A.length;$('bar').style.width=(n/A.length*100)+'%';
+    $('qt').textContent=q.t;$('qh').textContent=q.h||'';$('qh').hidden=!q.h;$('back').hidden=(n===0);
+    var box=$('qb');box.innerHTML='';
+    var multi=q.g.length>1;
+    q.g.forEach(function(g){
+      var w=document.createElement('div');w.className='grp';
+      if(g.l){var l=document.createElement('span');l.className='label';l.textContent=g.l;w.appendChild(l)}
+      if(g.num){
+        w.innerHTML='<span class="label">Facultatif</span><div class="two"><div class="f"><label for="n-taille">Taille (cm)</label><input type="number" id="n-taille" inputmode="numeric" min="130" max="220"></div><div class="f"><label for="n-poids">Poids (kg)</label><input type="number" id="n-poids" inputmode="decimal" min="35" max="200"></div></div>';
+        box.appendChild(w);
+        ['taille','poids'].forEach(function(k){var e=$('n-'+k);e.value=S.a[k]||'';e.oninput=function(){S.a[k]=e.value;save()}});
+        return;
+      }
+      var opts=g.o,o=document.createElement('div');o.className='opts';
+      if(g.cat){
+        opts=(S.a.sexe==='f'?CAT_F:CAT_H).concat([["nsp","Je ne sais pas encore","Je découvre, aide-moi à choisir"]]);
+        if(S.a.sexe!=='f'){
+          var p=document.createElement('div');p.className='opts pics';
+          CAT_H.forEach(function(c){var b=btn(c[0],c[1],c[2],S.a.cat===c[0]);var im=document.createElement('img');im.src=c[3];im.alt='Leni en '+c[1];im.loading='lazy';b.insertBefore(im,b.firstChild);p.appendChild(b)});
+          w.appendChild(p);opts=[opts[opts.length-1]];
+        }
+      }
+      if(g.row){o.style.gridTemplateColumns='repeat(auto-fit,minmax(120px,1fr))'}
+      opts.forEach(function(c){o.appendChild(btn(c[0],c[1],c[2],S.a[g.k]===c[0]))});
+      w.appendChild(o);box.appendChild(w);
+      w.addEventListener('click',function(e){
+        var b=e.target.closest('.opt');if(!b)return;
+        S.a[g.k]=b.dataset.v;save();
+        w.querySelectorAll('.opt').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+        if(!multi){setTimeout(next,160)}else{$('next').disabled=!done(q)}
+      });
+    });
+    $('next').hidden=!multi;$('next').disabled=!done(q);
+    try{$('qt').focus({preventScroll:true})}catch(e){}
+  }
+  function next(){
+    if(!done(Q[i]))return;
+    var j=i+1;while(j<Q.length&&Q[j].only&&!Q[j].only())j++;
+    if(j<Q.length){i=j;render();return}
+    $('bar').style.width='100%';
+    if(S.ok){road()}else{show('s-gate')}
+  }
+  $('go').onclick=function(){i=0;show('s-quiz');render()};
+  $('next').onclick=next;
+  $('back').onclick=function(){var j=i-1;while(j>0&&Q[j].only&&!Q[j].only())j--;if(j>=0){i=j;render()}};
+  $('back2').onclick=function(){i=Q.length-1;show('s-quiz');render()};
+  $('redo').onclick=function(){i=0;show('s-quiz');render()};
+
+  /* ---------- Les shows : Europe, source officielle uniquement (calendrier du projet, relevé du 28/11/2026) ---------- */
+  // [date ISO, libellé de date, nom, lieu, pays, fédération, test, note]
+  var T_WNBF="Polygraphe pour chaque athlète, urine pour les vainqueurs",T_PM="Fédération naturelle, méthode de test à lire dans le règlement";
+  // 9e champ : 1 = date non confirmée (calendrier non officiel, mois seul ou édition précédente). Leni 29/11 : on les affiche quand même, en le disant.
+  var NC="Date non confirmée";
+  var SHOWS=[
+    ["2027-04-09","9 au 11 avril 2027","Deutsche Meisterschaft + Newcomer","Walsrode","DE","GNBF",T_PM,NC,1],
+    ["2027-04-18","18 avril 2027","Natural Legends Cup","Purmerend","NL","WNBF Netherlands",T_WNBF,""],
+    ["2027-04-23","23 et 24 avril 2027","Open Dutch Championships","Ede","NL","INBA Netherlands",T_PM,NC,1],
+    ["2027-05-15","Mai 2027, jour non annoncé","Natural Show","Le Perray-en-Yvelines","FR","AFBBN",T_PM,NC,1],
+    ["2027-05-23","23 mai 2027","Physique Mania Grand Prix","Bredene","BE","NCOBB",T_PM,"Pré-inscription jusqu'au 10 mai"],
+    ["2027-05-28","28 et 29 mai 2027","Wellness Cup","Rimini","IT","AINBB",T_PM,"Calendrier prévisionnel"],
+    ["2027-05-29","29 mai 2027","European Powerfit Natural Cup","Bratislava","SK","SANK",T_PM,NC,1],
+    ["2027-06-04","4 au 6 juin 2027","European Championships Physique Mania","Valence","ES","Physique Mania",T_PM,"Sur qualification"],
+    ["2027-06-05","5 juin 2027","NaturAllStars International Championship","Budapest","HU","INBA Hungary",T_PM,NC,1],
+    ["2027-06-05","5 et 6 juin 2027","Grand Prix Zeus Natural Force","Florence","IT","NBFI",T_PM,NC,1],
+    ["2027-06-06","6 juin 2027","First Timers & Novice Championships","lieu à venir","UK","WNBF UK",T_WNBF,"Réservé aux débutants"],
+    ["2027-06-26","26 juin 2027","Compétition WNBF Belgium","lieu à venir","BE","WNBF Belgium",T_WNBF,""],
+    ["2027-06-26","26 et 27 juin 2027","Inter Natural Cup","Watten (Nord)","FR","AFBBN",T_PM,"Calendrier prévisionnel"],
+    ["2027-07-03","3 et 4 juillet 2027","Grand Prix Excellent Natural Body","Pomezia","IT","NBFI",T_PM,NC,1],
+    ["2027-07-24","24 et 25 juillet 2027","The Night of the Natural","Pérouse","IT","AINBB",T_PM,"Calendrier prévisionnel"],
+    ["2027-08-28","28 et 29 août 2027","Grand Prix Physique Natural Classic","Bussolengo","IT","NBFI",T_PM,NC,1],
+    ["2027-09-15","Septembre 2027, jour non annoncé","European Championships Pro-Am","Tarragone","ES","WNBF Europe",T_WNBF,NC+" · Critères de qualification à venir",1],
+    ["2027-09-17","17 au 19 septembre 2027","International German Championship + Newcomer","Kamen","DE","GNBF",T_PM,NC,1],
+    ["2027-09-18","18 et 19 septembre 2027","Grand Prix Rome Natural Gladiator","Rome","IT","NBFI",T_PM,NC,1],
+    ["2027-09-24","24 et 25 septembre 2027","Open Grand Prix of the Netherlands","Ede","NL","INBA Netherlands",T_PM,NC,1],
+    ["2027-09-24","24 et 25 septembre 2027","Victoria Natural Cup","Košice","SK","SANK",T_PM,NC,1],
+    ["2027-09-25","Fin septembre 2027, date non annoncée","Heroes Cup","Montargis","FR","WNBF France",T_WNBF,NC+" · En 2026 : 26 et 27 septembre",1],
+    ["2027-10-01","1er et 2 octobre 2027","Grand Prix de France","Saint-Brice-sous-Forêt","FR","INBA France",T_PM,NC,1],
+    ["2027-10-08","8 au 10 octobre 2027","Campionato Nazionale + International Championship","Florence","IT","NBFI",T_PM,NC,1],
+    ["2027-10-09","9 et 10 octobre 2027","SuperNaturals Open International","lieu à venir","UK","WNBF UK",T_WNBF,"Sans qualification"],
+    ["2027-10-09","9 et 10 octobre 2027","The Best Natural in Show","Brendola","IT","AINBB",T_PM,"Calendrier prévisionnel"],
+    ["2027-10-16","16 octobre 2027","Natural Rise","Budapest","HU","INBA Hungary",T_PM,NC,1],
+    ["2027-10-16","16 et 17 octobre 2027","Natural Cup","Montady (Hérault)","FR","AFBBN",T_PM,"Calendrier prévisionnel"],
+    ["2027-10-23","23 octobre 2027","Belgian Championships","Bredene","BE","NCOBB",T_PM,""],
+    ["2027-10-23","23 octobre 2027","Monaco Open International Championships","Monaco","MC","WNBF",T_WNBF,"Conditions d'inscription à vérifier"],
+    ["2027-10-30","30 octobre 2027","DFAC European Championships","Erding, près de Munich","DE","DFAC",T_PM,""]
+  ];
+  var PAYS={BE:"Belgique",FR:"France",NL:"Pays-Bas",UK:"Royaume-Uni",IT:"Italie",MC:"Monaco",DE:"Allemagne",ES:"Espagne",SK:"Slovaquie",HU:"Hongrie"};
+  // Pays « près de chez moi » : le sien puis les voisins
+  var PRES={BE:["BE","FR","NL","DE"],FR:["FR","BE","MC"],LU:["BE","FR","DE"],CH:["FR","IT","DE"],XX:[]};
+
+  /* ---------- Le calcul ---------- */
+  var MOIS=["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
+  function compute(){
+    var a=S.a,r={};
+    // Durée de sèche (Leni 29/11/2026 : 16 à 24 semaines la plupart du temps ; plus long seulement si la personne part de très loin, avec diet breaks et phases où on remonte les calories) + 2 semaines de marge
+    r.sem={sec:16,moyen:20,gras:24}[a.seche]||44;
+    var d=new Date();d.setDate(d.getDate()+(r.sem+2)*7);r.tot=d;
+    r.totTxt=(/^[ao]/.test(MOIS[d.getMonth()])?"d'":"de ")+MOIS[d.getMonth()]+' '+d.getFullYear();
+    r.debutant=(a.anc==='0');
+    r.d2028=r.debutant||d.getFullYear()>2027||(d.getFullYear()===2027&&d.getMonth()>=10);
+    r.mineur=(a.age==='m18');r.dope=(a.nat==='now');r.wnbf=(a.nat==='tjs'||a.nat==='10+');
+    return r;
+  }
+  function li(ol,html){var e=document.createElement('li');e.innerHTML=html;ol.appendChild(e)}
+
+  function road(){
+    var a=S.a,r=compute(),f=(a.sexe==='f');
+    $('r-hello').textContent=S.prenom?('Ta feuille de route, '+S.prenom):'Ta feuille de route';
+
+    // 1. Catégorie
+    var cats={mp:["Men's Physique","On juge le haut du corps : épaules, dos, taille fine. Les jambes ne sont pas jugées et il y a peu de poses à apprendre. Travaille en priorité tes poses de face, de dos et tes transitions."],
+      cp:["Classic Physique","Tout le corps est jugé, sur les lignes et les proportions. Il te faut des jambes au niveau du haut, une taille fine et des poses classiques propres, vacuum compris."],
+      bb:["Bodybuilding","C'est la catégorie qui demande le plus de masse, de densité et de condition, sur tout le corps. Tu présentes toutes les poses imposées et une routine libre."],
+      // Femmes, par famille : [nom WNBF, nom NPC, texte]. Sources : WNBF Judging Criteria and Rules 2026 (2.1.1 à 2.1.4, 2.4.2, 2.4.3) et règles officielles NPC (npcnewsonline.com), lues le 29/11/2026.
+      legere:["Bikini","Fit Model","Une base de muscle qui donne de la forme au corps, avec moins de muscle qu'en bikini : c'est le Fit Model de la NPC. La WNBF n'a pas cette catégorie, la plus proche y est le Bikini."],
+      bikini:["Bikini","Bikini","Les juges regardent l'équilibre et la présentation : épaules rondes, fessiers et dos dessinés, lignes douces sur les jambes. Trop de muscle ou trop de sèche fait perdre des points. Les poses et la marche se travaillent autant que le physique."],
+      bas:["Bikini ou Figure","Wellness","Le Wellness de la NPC récompense un bas du corps plus développé (hanches, fessiers, cuisses) avec un peu plus de muscle qu'en bikini, sans être aussi sèche qu'en figure. La WNBF n'a pas de Wellness : tu y montes en Bikini si ta masse reste modérée, en Figure si tu as plus de muscle."],
+      equil:["Figure","Figure","Plus de muscle qu'en bikini, avec le haut et le bas du corps équilibrés : épaules galbées, dos large, cuisses dessinées, forme en X. Le physique est sec et ferme, sans aller jusqu'aux stries."],
+      muscle:["Fit Body","Women's Physique","Ce sont les catégories les plus musclées. En WNBF, le Fit Body vient juste avant le Women's Bodybuilding et note surtout la symétrie et le posing. En NPC, l'équivalent est le Women's Physique, puis le Women's Bodybuilding."]};
+    // Critères de Leni (29/11/2026), dans l'ordre : 1) le goût ; 2) la ligne (classic plutôt longiligne, bodybuilding plutôt bréviligne) ;
+    // 3) le niveau (le bodybuilding demande plus de masse) ; 4) pas de bas du corps = Men's Physique.
+    var c=a.cat;if(!cats[c]||(f!==!!cats[c][2]))c='nsp';
+    var hes=(c==='nsp'),pre="",post="";
+    if(f){
+      if(hes){
+        if(a.masse==='bcp'&&a.repart!=='bas'){c='equil';pre="Tu hésites : avec ta masse musculaire et un physique équilibré, c'est la catégorie qui te correspond souvent le mieux. "}
+        else if(a.repart==='bas'&&a.masse!=='peu'){c='bas';pre="Tu hésites : avec un bas du corps dominant et de la masse, c'est le type de physique qui te correspond souvent le mieux. "}
+        else{c='bikini';pre="Tu hésites : pour une première scène, c'est souvent la porte d'entrée la plus simple. "}
+      }else{
+        if((c==='equil'||c==='muscle')&&a.masse==='peu')post=" Cette catégorie demande plus de masse : avec une masse encore légère, prévois une vraie phase de construction ou une première scène en Bikini.";
+        else if((c==='legere'||c==='bikini')&&a.masse==='bcp')post=" Avec ta masse musculaire, le Figure peut mieux te mettre en valeur : trop de muscle est pénalisé en bikini.";
+        else if(c==='equil'&&a.repart==='bas')post=" Avec un bas du corps dominant, regarde aussi le Wellness si tu concours en NPC.";
+        else if(c==='bas'&&a.repart==='haut')post=" Ton haut du corps domine : le Figure, qui demande un physique équilibré, peut mieux te convenir.";
+      }
+    }
+    else{
+      var sansBas=(a.bas==='retard'||a.bas==='non');
+      if(sansBas){
+        if(c==='cp'||c==='bb')pre="Tu préfères le "+cats[c][0]+", mais ces catégories jugent tout le corps et ton bas du corps n'est pas encore au niveau. Pour une première scène, pars en Men's Physique et construis tes jambes pour y venir ensuite. ";
+        else if(hes)pre="Ton bas du corps n'est pas encore au niveau du haut : le Men's Physique, où les jambes ne sont pas jugées, est ta catégorie de départ. ";
+        c='mp';
+      }else if(hes){
+        if(a.ligne==='longi'){c='cp';pre="Tu hésites : avec une ligne longiligne et un bas du corps au niveau, le Classic Physique te correspond souvent le mieux. "}
+        else if(a.ligne==='brevi'&&a.masse!=='peu'){c='bb';pre="Tu hésites : avec une ligne plus compacte et de la masse, le Bodybuilding te correspond souvent le mieux. "}
+        else if(a.ligne==='brevi'){c='cp';pre="Tu hésites : ta ligne compacte irait vers le Bodybuilding, mais il demande plus de masse. Commence en Classic Physique. "}
+        else{c='mp';pre="Tu hésites : pour une première scène, c'est souvent la porte d'entrée la plus simple. "}
+      }else{
+        if(c==='bb'&&a.masse==='peu')post=" Le Bodybuilding est la catégorie qui demande le plus de masse : avec une masse encore légère, prévois une vraie phase de construction ou une première scène en Classic Physique.";
+        else if(c==='bb'&&a.ligne==='longi')post=" Ta ligne longiligne colle souvent mieux au Classic Physique : fais les deux séries de poses et compare.";
+        else if(c==='cp'&&a.ligne==='brevi')post=" Avec une ligne plus compacte, le Bodybuilding peut aussi te mettre en valeur : fais les deux séries de poses et compare.";
+      }
+    }
+    // Nom de la catégorie selon la fédération ouverte (WNBF en priorité, sinon NPC Natural)
+    var nom=cats[c][0],txt=cats[c][1],autre="";
+    if(f){var W=cats[c][0],N=cats[c][1];txt=cats[c][2];
+      nom=r.wnbf?W:N}
+    $('r-cat').textContent=nom;
+    $('r-cat-p').textContent=pre+txt+post+autre;
+    $('r-cat-n').textContent="C'est ton point de départ, pas un verdict. Vérifie aussi que ta fédération propose cette catégorie, et regarde les classes "+(a.age==='m18'?"teen ou junior":a.age==='18-22'?"junior":(a.age==='40+'?"masters":"débutants"))+".";
+
+    // 2. Fédération
+    if(r.dope){
+      $('r-fed').textContent="Pas en fédération naturelle";
+      $('r-fed-p').textContent="Les fédérations naturelles testées te sont fermées tant que tu prends des produits, et mon accompagnement est 100 % naturel. Le reste de cette feuille de route (catégorie, posing, déroulé) reste valable.";
+      $('r-fed-n').textContent="";
+    }else if(r.wnbf){
+      $('r-fed').textContent="WNBF en priorité";
+      $('r-fed-p').textContent="C'est la fédération naturelle la plus stricte sur les tests : polygraphe pour chaque athlète avant le show, et test d'urine pour les vainqueurs. C'est là que je concours."+(a.pays==='BE'?" En Belgique, la licence se prend chez WNBF Belgium.":"");
+      $('r-fed-n').textContent="Autres options selon ton pays : NPC Natural, ou les fédérations du réseau Physique Mania (NCOBB en Belgique, AFBBN en France). Lis à chaque fois qui est testé et comment (fiche 2).";
+    }else{
+      $('r-fed').textContent="Une fédération au délai plus court";
+      $('r-fed-p').textContent="La WNBF demande 10 ans sans stéroïdes : elle ne t'est pas ouverte aujourd'hui. D'autres fédérations ont un délai plus court, par exemple 3 ans en NPC Natural.";
+      $('r-fed-n').textContent="Lis le règlement antidopage avant de t'inscrire, substance par substance : les délais ne sont pas les mêmes.";
+    }
+
+    // 3. Échéance
+    var head,sub,when,wp,wn="";
+    if(r.debutant){
+      when="Plutôt 2028";head="Construis d'abord, vise 2028";
+      wp="Avec moins d'un an d'entraînement sérieux, ta priorité est de prendre du muscle. Une première scène se joue sur ce que tu as construit avant la sèche.";
+      wn="Rien ne t'empêche de commencer le posing et d'aller voir un show en 2027 pour comprendre comment ça se passe.";
+    }else if(r.d2028){
+      when="Fin 2027 au plus tôt, plutôt 2028";head="Prends le temps de bien faire";
+      wp="Tu pars de loin : compte près d'un an, avec des pauses de diète et des phases où on remonte les calories, pour arriver en condition sans y laisser ton muscle. Tu peux être prêt à partir "+r.totTxt+".";
+    }else{
+      when="À partir "+r.totTxt;
+      head=(r.sem>24?"Vise l'automne 2027, pas avant":(r.tot.getMonth()<=5?"Prêt pour une scène au printemps 2027":"Prêt pour une scène à l'automne 2027"));
+      wp="Depuis ton point de départ, compte "+(r.sem>24?"près d'un an, avec des pauses de diète et des phases où on remonte les calories":"environ "+r.sem+" semaines de sèche, plus une marge")+" : mieux vaut être prêt en avance que courir après la date. Tu peux viser un show à partir "+r.totTxt+".";
+      if(a.anc==='1')wn="Entre 1 et 3 ans d'entraînement, tout dépend de la masse musculaire déjà construite : ça se vérifie sur photos avant de fixer une date.";
+    }
+    if(!r.debutant){
+      if(a.quand==='print'&&(r.d2028||r.tot.getMonth()>5))wn=(wn?wn+" ":"")+"Le printemps 2027 serait trop court depuis ton point de départ : une sèche précipitée, c'est du muscle perdu et une condition qui n'y est pas.";
+      if(a.quand==='2028'&&!r.d2028)wn=(wn?wn+" ":"")+"Tu visais 2028 : bonne nouvelle, 2027 est jouable si tu le veux.";
+    }
+    if(r.mineur)wn=(wn?wn+" ":"")+"Monter sur scène avant 18 ans, c'est tout à fait possible : regarde la classe teen ou junior de ta fédération et l'âge minimum dans son règlement.";
+    if(r.dope)head="Catégorie et posing d'abord";
+    sub=nom+" · "+$('r-fed').textContent;
+    $('r-when').textContent=when;$('r-when-p').textContent=wp;$('r-when-n').textContent=wn;$('r-when-n').hidden=!wn;
+    $('r-head').textContent=head;$('r-sub').textContent=sub;
+
+    // Shows : après la date réaliste, dans la zone choisie, fédération ouverte
+    var ul=$('r-shows');ul.innerHTML='';var note='';
+    if(!r.dope&&!r.d2028){
+      var zone=(a.voyage==='pres')?PRES[a.pays]:null;
+      var L=SHOWS.filter(function(s){return new Date(s[0])>=r.tot&&(!zone||zone.indexOf(s[4])>-1)&&(r.wnbf||s[5].indexOf('WNBF')<0)});
+      // Les 3 mis en avant : son pays d'abord, dates confirmées d'abord, puis par date. Le reste dans « Voir les autres shows ».
+      L.sort(function(x,y){var hx=(x[4]===a.pays?0:1),hy=(y[4]===a.pays?0:1);var qx=/qualification/.test(x[7])&&!/Sans/.test(x[7])?1:0,qy=/qualification/.test(y[7])&&!/Sans/.test(y[7])?1:0;return qx-qy||hx-hy||((x[8]||0)-(y[8]||0))||(x[0]<y[0]?-1:1)});
+      var bd=function(x,y){return x[0]<y[0]?-1:1},top=L.slice(0,3).sort(bd),rest=L.slice(3).sort(bd);
+      var item=function(s){var e=document.createElement('li');
+        e.innerHTML='<span class="d"></span><span></span><span class="t"></span>';
+        e.children[0].textContent=s[1];e.children[1].textContent=s[2]+' · '+s[5]+' · '+s[3]+(PAYS[s[4]]&&s[3].indexOf('Monaco')<0?', '+PAYS[s[4]]:'');
+        e.children[2].textContent=s[6]+(s[7]?' · '+s[7]:'');if(s[8])e.className='nc';return e};
+      top.forEach(function(s){ul.appendChild(item(s))});
+      if(rest.length){var more=document.createElement('li');more.className='more';var dt=document.createElement('details'),sm=document.createElement('summary');
+        sm.textContent='Voir les '+rest.length+' autres shows';dt.appendChild(sm);var u2=document.createElement('ul');u2.className='shows';rest.forEach(function(s){u2.appendChild(item(s))});dt.appendChild(u2);more.appendChild(dt);ul.appendChild(more)}
+      note=L.length?"Relevé du 28/11/2026. « Date non confirmée » : la fédération n'a pas encore publié la date elle-même, elle vient d'un calendrier non officiel ou de l'édition précédente. D'autres shows seront annoncés début 2027 : vérifie toujours sur le site de la fédération avant de t'inscrire.":"Aucun show ne correspond encore à tes critères : beaucoup de fédérations publient leur calendrier 2027 en janvier. Écris-moi, je te dirai ce qui sort.";
+    }else if(!r.dope){note="Les calendriers 2028 ne sont pas encore publiés. En attendant, va voir un show en 2027 : c'est la meilleure façon de comprendre.";}
+    $('r-shows-n').textContent=note;$('r-shows-n').hidden=!note;
+
+    // 5. Étapes
+    var ol=$('r-steps');ol.innerHTML='';
+    li(ol,"<b>Lis le règlement</b> de ta fédération : catégories, poses, tenue, tests.");
+    li(ol,"<b>Commence le posing aujourd'hui</b>, 10 minutes après tes séances."+(f?"":" Le guide posing gratuit te montre chaque pose (fiche 4)."));
+    li(ol,r.debutant||r.d2028?"<b>Installe tes bases</b> : programme suivi, carnet de séance, alimentation pesée, photos et pesées chaque semaine.":"<b>Fixe ta date et compte à rebours</b>, avec une marge de quelques semaines.");
+    li(ol,"<b>Fais vérifier ton point de départ</b> par quelqu'un qui a l'œil : masse musculaire, points forts, catégorie.");
+    li(ol,"<b>Ne pars pas seul</b>, surtout la première fois (fiche 6).");
+
+    // Offre : pas pour qui prend des produits. Mineurs : offre affichée, un parent valide le contrat (Leni 29/11 : les teens sur scène, c'est OK).
+    $('r-offer-wrap').hidden=r.dope;$('o-m').hidden=!r.mineur;
+    var tard=(r.debutant||r.d2028);
+    $('o-label').textContent=tard?"Et maintenant":"Sur scène en 2027";
+    $('o-h').textContent=tard?"On regarde ton point de départ":"Je paie ta compète";
+    $('o-p').textContent=tard?"Une première scène se prépare bien avant la sèche : c'est le muscle construit maintenant qui fera la différence le jour J. Écris-moi, on regarde où tu en es et ce qu'il te faut pour y arriver.":"Si on prépare ta compète ensemble et que tu montes sur scène en 2027, je te rembourse tes frais (licence, inscription, test antidopage, tan) jusqu'à 400 €. Le prix de la compète ne doit pas être la raison qui t'empêche de monter.";
+    $('o-c').hidden=tard;
+    show('s-road');
+    return r;
+  }
+
+  /* ---------- Inscription : même webhook Make que le guide, type=scene ---------- */
+  var HOOK='https://hook.eu1.make.com/yuj106tsuw4yoglspqcu4ee14zmbcmn1';
+  // N'envoie que depuis la page publique (Systeme.io) : les aperçus et tests ne créent pas d'inscrits.
+  var LIVE=false&&/systeme\.io$|thelfmethod\.com$/.test(location.hostname); /* À RALLUMER (retirer « false&& ») quand la route type=scene existe dans le scénario Make 7754855 et que Leni a validé l'outil */
+  $('gate').addEventListener('submit',function(e){
+    e.preventDefault();
+    var pr=$('g-prenom').value.trim(),em=$('g-email').value.trim().toLowerCase(),ig=$('g-ig').value.trim().replace(/^@/,''),m=$('g-msg');
+    if($('g-hp').value)return;
+    if(!pr||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){m.textContent='Il me faut ton prénom et un mail valide.';return}
+    if(!$('g-ok').checked){m.textContent='Coche la case pour que je puisse t\'envoyer ta feuille de route.';return}
+    S.prenom=pr;S.ok=1;save();
+    var r=road(),a=S.a;
+    // La réponse sur les produits n'est jamais envoyée.
+    var d={type:'scene',prenom:pr,email:em,instagram:ig,sexe:a.sexe==='f'?'femme':'homme',age:a.age,anciennete:a.anc,seances:a.seances,taille:a.taille||'',poids:a.poids||'',seche:a.seche,gout:a.cat,categorie:$('r-cat').textContent,ligne:a.ligne||'',masse:a.masse||'',bas_du_corps:a.bas||'',repartition:a.repart||'',pays:a.pays,voyage:a.voyage,quand:a.quand,echeance:$('r-when').textContent,source:SRC,consentement:'oui'};
+    if(LIVE){var b=new URLSearchParams();for(var k in d)b.append(k,d[k]==null?'':d[k]);
+      try{fetch(HOOK,{method:'POST',mode:'no-cors',body:b}).catch(function(){})}catch(err){}}
+  });
+
+  // Retour sur la page : la feuille de route déjà débloquée se rouvre directement
+  if(S.ok&&Q.every(done)){road()}
+})();
+</script>
