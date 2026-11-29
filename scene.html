@@ -1,4 +1,4 @@
-<!-- Outil gratuit « Ta première compète : par où commencer » : test d'orientation en 8 ou 9 questions, feuille de route (catégorie, fédération, échéance, shows vérifiés, budget, étapes) puis 6 fiches. Chargé par la page guide Systeme.io avec ?g=scene, ou ouvert seul. Les shows viennent de calendrier-competitions/shows-2027.csv (dossier du projet), lignes « verifie_source_officielle » en Europe uniquement : mettre à jour le tableau SHOWS quand le calendrier bouge. -->
+<!-- Outil gratuit « Ta première compète : par où commencer » : test d'orientation en 8 ou 9 questions, feuille de route (catégorie, fédération, échéance, shows vérifiés, budget, étapes) puis 6 fiches. Chargé par la page guide Systeme.io avec ?g=scene, ou ouvert seul. Les shows viennent de calendrier-competitions/shows-2027.csv (dossier du projet), shows en Europe, ceux dont la date n'est pas confirmée par la fédération sont marqués : mettre à jour le tableau SHOWS quand le calendrier bouge. -->
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Ta première compète</title>
@@ -89,6 +89,11 @@ body{background:#192E33;margin:0}
 .lfs .shows li{border:1px solid var(--line);background:var(--deep);padding:12px;display:grid;gap:2px}
 .lfs .shows .d{font-family:var(--display);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
 .lfs .shows .t{font-size:12px;color:var(--ink-soft)}
+.lfs .shows li.nc{border-style:dashed}
+.lfs .shows li.more{border:0;background:none;padding:0}
+.lfs .shows li.more details,.lfs .shows li.more details:last-of-type{border:0}
+.lfs .shows li.more summary{font-size:13px;padding:10px 0;letter-spacing:.08em}
+.lfs .shows li.more summary::after{font-size:18px}
 .lfs .offer{border:2px solid var(--ink);padding:18px 16px;display:grid;gap:12px}
 .lfs details{border-top:1px solid var(--line)}
 .lfs details:last-of-type{border-bottom:1px solid var(--line)}
@@ -262,7 +267,7 @@ body{background:#192E33;margin:0}
 
     <section>
       <button class="link" id="redo" type="button">Refaire le test</button>
-      <footer>Outil informatif : il t'oriente, il ne remplace ni le règlement de ta fédération ni un avis médical. Les dates de shows viennent des sources officielles des fédérations (relevé du 28/11/2026) et peuvent changer : vérifie toujours sur leur site avant de t'inscrire. © THE LF METHOD · Leni Fauconnier · @leni_fit_</footer>
+      <footer>Outil informatif : il t'oriente, il ne remplace ni le règlement de ta fédération ni un avis médical. Les dates de shows ont été relevées le 28/11/2026, celles marquées « date non confirmée » ne viennent pas encore de la fédération, et toutes peuvent changer : vérifie toujours sur leur site avant de t'inscrire. © THE LF METHOD · Leni Fauconnier · @leni_fit_</footer>
     </section>
   </div>
 </div>
@@ -366,23 +371,44 @@ body{background:#192E33;margin:0}
   /* ---------- Les shows : Europe, source officielle uniquement (calendrier du projet, relevé du 28/11/2026) ---------- */
   // [date ISO, libellé de date, nom, lieu, pays, fédération, test, note]
   var T_WNBF="Polygraphe pour chaque athlète, urine pour les vainqueurs",T_PM="Fédération naturelle, méthode de test à lire dans le règlement";
+  // 9e champ : 1 = date non confirmée (calendrier non officiel, mois seul ou édition précédente). Leni 29/11 : on les affiche quand même, en le disant.
+  var NC="Date non confirmée";
   var SHOWS=[
+    ["2027-04-09","9 au 11 avril 2027","Deutsche Meisterschaft + Newcomer","Walsrode","DE","GNBF",T_PM,NC,1],
     ["2027-04-18","18 avril 2027","Natural Legends Cup","Purmerend","NL","WNBF Netherlands",T_WNBF,""],
+    ["2027-04-23","23 et 24 avril 2027","Open Dutch Championships","Ede","NL","INBA Netherlands",T_PM,NC,1],
+    ["2027-05-15","Mai 2027, jour non annoncé","Natural Show","Le Perray-en-Yvelines","FR","AFBBN",T_PM,NC,1],
     ["2027-05-23","23 mai 2027","Physique Mania Grand Prix","Bredene","BE","NCOBB",T_PM,"Pré-inscription jusqu'au 10 mai"],
     ["2027-05-28","28 et 29 mai 2027","Wellness Cup","Rimini","IT","AINBB",T_PM,"Calendrier prévisionnel"],
+    ["2027-05-29","29 mai 2027","European Powerfit Natural Cup","Bratislava","SK","SANK",T_PM,NC,1],
+    ["2027-06-04","4 au 6 juin 2027","European Championships Physique Mania","Valence","ES","Physique Mania",T_PM,"Sur qualification"],
+    ["2027-06-05","5 juin 2027","NaturAllStars International Championship","Budapest","HU","INBA Hungary",T_PM,NC,1],
+    ["2027-06-05","5 et 6 juin 2027","Grand Prix Zeus Natural Force","Florence","IT","NBFI",T_PM,NC,1],
     ["2027-06-06","6 juin 2027","First Timers & Novice Championships","lieu à venir","UK","WNBF UK",T_WNBF,"Réservé aux débutants"],
     ["2027-06-26","26 juin 2027","Compétition WNBF Belgium","lieu à venir","BE","WNBF Belgium",T_WNBF,""],
     ["2027-06-26","26 et 27 juin 2027","Inter Natural Cup","Watten (Nord)","FR","AFBBN",T_PM,"Calendrier prévisionnel"],
+    ["2027-07-03","3 et 4 juillet 2027","Grand Prix Excellent Natural Body","Pomezia","IT","NBFI",T_PM,NC,1],
     ["2027-07-24","24 et 25 juillet 2027","The Night of the Natural","Pérouse","IT","AINBB",T_PM,"Calendrier prévisionnel"],
+    ["2027-08-28","28 et 29 août 2027","Grand Prix Physique Natural Classic","Bussolengo","IT","NBFI",T_PM,NC,1],
+    ["2027-09-15","Septembre 2027, jour non annoncé","European Championships Pro-Am","Tarragone","ES","WNBF Europe",T_WNBF,NC+" · Critères de qualification à venir",1],
+    ["2027-09-17","17 au 19 septembre 2027","International German Championship + Newcomer","Kamen","DE","GNBF",T_PM,NC,1],
+    ["2027-09-18","18 et 19 septembre 2027","Grand Prix Rome Natural Gladiator","Rome","IT","NBFI",T_PM,NC,1],
+    ["2027-09-24","24 et 25 septembre 2027","Open Grand Prix of the Netherlands","Ede","NL","INBA Netherlands",T_PM,NC,1],
+    ["2027-09-24","24 et 25 septembre 2027","Victoria Natural Cup","Košice","SK","SANK",T_PM,NC,1],
+    ["2027-09-25","Fin septembre 2027, date non annoncée","Heroes Cup","Montargis","FR","WNBF France",T_WNBF,NC+" · En 2026 : 26 et 27 septembre",1],
+    ["2027-10-01","1er et 2 octobre 2027","Grand Prix de France","Saint-Brice-sous-Forêt","FR","INBA France",T_PM,NC,1],
+    ["2027-10-08","8 au 10 octobre 2027","Campionato Nazionale + International Championship","Florence","IT","NBFI",T_PM,NC,1],
     ["2027-10-09","9 et 10 octobre 2027","SuperNaturals Open International","lieu à venir","UK","WNBF UK",T_WNBF,"Sans qualification"],
     ["2027-10-09","9 et 10 octobre 2027","The Best Natural in Show","Brendola","IT","AINBB",T_PM,"Calendrier prévisionnel"],
+    ["2027-10-16","16 octobre 2027","Natural Rise","Budapest","HU","INBA Hungary",T_PM,NC,1],
     ["2027-10-16","16 et 17 octobre 2027","Natural Cup","Montady (Hérault)","FR","AFBBN",T_PM,"Calendrier prévisionnel"],
     ["2027-10-23","23 octobre 2027","Belgian Championships","Bredene","BE","NCOBB",T_PM,""],
-    ["2027-10-23","23 octobre 2027","Monaco Open International Championships","Monaco","MC","WNBF",T_WNBF,"Conditions d'inscription à vérifier"]
+    ["2027-10-23","23 octobre 2027","Monaco Open International Championships","Monaco","MC","WNBF",T_WNBF,"Conditions d'inscription à vérifier"],
+    ["2027-10-30","30 octobre 2027","DFAC European Championships","Erding, près de Munich","DE","DFAC",T_PM,""]
   ];
-  var PAYS={BE:"Belgique",FR:"France",NL:"Pays-Bas",UK:"Royaume-Uni",IT:"Italie",MC:"Monaco"};
+  var PAYS={BE:"Belgique",FR:"France",NL:"Pays-Bas",UK:"Royaume-Uni",IT:"Italie",MC:"Monaco",DE:"Allemagne",ES:"Espagne",SK:"Slovaquie",HU:"Hongrie"};
   // Pays « près de chez moi » : le sien puis les voisins
-  var PRES={BE:["BE","FR","NL"],FR:["FR","BE","MC"],LU:["BE","FR"],CH:["FR","IT"],XX:[]};
+  var PRES={BE:["BE","FR","NL","DE"],FR:["FR","BE","MC"],LU:["BE","FR","DE"],CH:["FR","IT","DE"],XX:[]};
 
   /* ---------- Le calcul ---------- */
   var MOIS=["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
@@ -480,13 +506,17 @@ body{background:#192E33;margin:0}
     if(!r.dope&&!r.d2028){
       var zone=(a.voyage==='pres')?PRES[a.pays]:null;
       var L=SHOWS.filter(function(s){return new Date(s[0])>=r.tot&&(!zone||zone.indexOf(s[4])>-1)&&(r.wnbf||s[5].indexOf('WNBF')<0)});
-      L.sort(function(x,y){var hx=(x[4]===a.pays?0:1),hy=(y[4]===a.pays?0:1);return hx-hy||(x[0]<y[0]?-1:1)});
-      L=L.slice(0,3).sort(function(x,y){return x[0]<y[0]?-1:1});
-      L.forEach(function(s){var e=document.createElement('li');
+      // Les 3 mis en avant : son pays d'abord, dates confirmées d'abord, puis par date. Le reste dans « Voir les autres shows ».
+      L.sort(function(x,y){var hx=(x[4]===a.pays?0:1),hy=(y[4]===a.pays?0:1);var qx=/qualification/.test(x[7])&&!/Sans/.test(x[7])?1:0,qy=/qualification/.test(y[7])&&!/Sans/.test(y[7])?1:0;return qx-qy||hx-hy||((x[8]||0)-(y[8]||0))||(x[0]<y[0]?-1:1)});
+      var bd=function(x,y){return x[0]<y[0]?-1:1},top=L.slice(0,3).sort(bd),rest=L.slice(3).sort(bd);
+      var item=function(s){var e=document.createElement('li');
         e.innerHTML='<span class="d"></span><span></span><span class="t"></span>';
         e.children[0].textContent=s[1];e.children[1].textContent=s[2]+' · '+s[5]+' · '+s[3]+(PAYS[s[4]]&&s[3].indexOf('Monaco')<0?', '+PAYS[s[4]]:'');
-        e.children[2].textContent=s[6]+(s[7]?' · '+s[7]:'');ul.appendChild(e)});
-      note=L.length?"Dates lues sur les sources officielles des fédérations le 28/11/2026. D'autres shows seront annoncés début 2027 : vérifie toujours sur le site de la fédération.":"Aucun show vérifié ne correspond encore à tes critères : beaucoup de fédérations publient leur calendrier 2027 en janvier. Écris-moi, je te dirai ce qui sort.";
+        e.children[2].textContent=s[6]+(s[7]?' · '+s[7]:'');if(s[8])e.className='nc';return e};
+      top.forEach(function(s){ul.appendChild(item(s))});
+      if(rest.length){var more=document.createElement('li');more.className='more';var dt=document.createElement('details'),sm=document.createElement('summary');
+        sm.textContent='Voir les '+rest.length+' autres shows';dt.appendChild(sm);var u2=document.createElement('ul');u2.className='shows';rest.forEach(function(s){u2.appendChild(item(s))});dt.appendChild(u2);more.appendChild(dt);ul.appendChild(more)}
+      note=L.length?"Relevé du 28/11/2026. « Date non confirmée » : la fédération n'a pas encore publié la date elle-même, elle vient d'un calendrier non officiel ou de l'édition précédente. D'autres shows seront annoncés début 2027 : vérifie toujours sur le site de la fédération avant de t'inscrire.":"Aucun show ne correspond encore à tes critères : beaucoup de fédérations publient leur calendrier 2027 en janvier. Écris-moi, je te dirai ce qui sort.";
     }else if(!r.dope){note="Les calendriers 2028 ne sont pas encore publiés. En attendant, va voir un show en 2027 : c'est la meilleure façon de comprendre.";}
     $('r-shows-n').textContent=note;$('r-shows-n').hidden=!note;
 
