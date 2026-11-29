@@ -136,12 +136,44 @@ for(const w of [390,320,820,1280,1920,2560,'390-app-installee']){
               document.querySelectorAll('#lfa textarea[placeholder]').forEach(t=>{if([...t.attributes].length>3)o.push('texte d\'aide coupé : « '+t.placeholder+' »')});return o});
             pbs.push(...new Set(r2));
             if(i===3)await p.screenshot({path:path.join(OUT,nom+'-lecon.png'),fullPage:true});
-            const nx=await p.$('#lfa-next');if(!nx||await nx.isDisabled())break;await nx.click();await p.waitForTimeout(150);}
+            const nx=await p.$('#lfa-next');if(!nx||await nx.isDisabled())break;try{await nx.click({timeout:4000})}catch(e){await p.screenshot({path:path.join(OUT,nom+'-suivant-bloque.png')});pbs.push('bouton « Suivant » de la leçon recouvert ('+((String(e.message).match(/<div class="[^"]*">/)||[''])[0])+', écran '+(i+1)+')');break}await p.waitForTimeout(150);}
         }
         const r=await p.evaluate(async()=>{const o=[];if(document.getElementById('retour').hidden)o.push('pas de flèche retour dans le sous-écran');else{document.getElementById('retour').click();await new Promise(r=>setTimeout(r,150));if(!document.getElementById('retour').hidden)o.push('la flèche retour ne ramène pas à l\'onglet')}return o});
         await p.waitForTimeout(200);pbs.push(...r.map(x=>x+' ('+v+')'));}
       if(pbs.length){pb++;log('✗ '+nom+' : '+pbs.join(' ; '))}else log('✓ '+nom);
     }
+    /* carnet de séances (Leni 29/11) : séance lancée, saisie gardée sur le téléphone, ✓ lance le repos, rien ne déborde, « Terminer » vide la séance ; poids du jour en tête du bilan */
+    if(role==='eleve'){const o=[];await p.evaluate(()=>{localStorage.removeItem('lf-seance-cours');document.body.classList.add('athlete');location.hash='#suivi-entrainement';route()});await p.waitForTimeout(700);
+      const go=await p.$('#cs [data-cs-go]');if(!go)o.push('carnet de séances absent de l\'onglet Entraînement');else{await go.click();await p.waitForTimeout(300);
+        const r=await p.evaluate(async()=>{const o=[],c=document.getElementById('cs');if(!c||!c.querySelector('[data-cs-r]'))return ['séance lancée sans champs de saisie'];
+          const kg=c.querySelector('[data-cs-kg]'),rp=c.querySelector('[data-cs-r]');kg.value='80';kg.dispatchEvent(new Event('input',{bubbles:true}));rp.value='8';rp.dispatchEvent(new Event('input',{bubbles:true}));
+          const sv=JSON.parse(localStorage.getItem('lf-seance-cours')||'null');if(!sv||sv.exos[0].series[0].reps!==8)o.push('saisie non gardée sur le téléphone');
+          location.hash='#suivi-bilan';route();await new Promise(r=>setTimeout(r,400));location.hash='#suivi-entrainement';route();await new Promise(r=>setTimeout(r,600));
+          const c2=document.getElementById('cs');if(!c2||(c2.querySelector('[data-cs-r]')||{}).value!=='8')o.push('séance en cours perdue en changeant d\'onglet');
+          c2.querySelector('[data-cs-ok]').click();await new Promise(r=>setTimeout(r,300));const W=innerWidth;
+          if(!document.querySelector('#cs .cs-s.ok'))o.push('✓ ne marque pas la série');const rb=document.getElementById('cs-repos');if(!rb||rb.hidden)o.push('minuteur de repos absent après ✓');else{const b=rb.getBoundingClientRect(),t=document.querySelector('.tabs').getBoundingClientRect();if(b.right>W+1||b.left<0||b.bottom>innerHeight)o.push('minuteur de repos hors de l\'écran');if(t.width<W*.9?false:b.bottom>t.top+1)o.push('minuteur de repos sous la barre d\'onglets')}
+          document.querySelectorAll('#cs .cs-s').forEach(s=>{const r=s.getBoundingClientRect(),cr=document.getElementById('cs').getBoundingClientRect();if(r.right>cr.right+1)o.push('ligne de série qui déborde de la carte')});
+          return [...new Set(o)]});o.push(...r);await p.screenshot({path:path.join(OUT,w+'-eleve-carnet.png'),fullPage:true});
+        await p.click('#cs [data-cs-fin]');await p.waitForTimeout(400);if(await p.evaluate(()=>!!localStorage.getItem('lf-seance-cours')))o.push('« Terminer la séance » ne vide pas la séance en cours');
+        await p.evaluate(()=>{const b=document.getElementById('cs-repos');if(b)b.hidden=true;localStorage.removeItem('lf-seances-attente')});}
+      await p.evaluate(()=>{location.hash='#suivi-bilan';route()});await p.waitForTimeout(600);
+      if(await p.evaluate(()=>{const c=document.querySelector('#su-body .card');return !c||c.id!=='su-pj'||!c.querySelector('[data-selles]')}))o.push('poids du jour absent du haut de l\'onglet Bilan (avec selles avant/après)');
+      if(o.length){pb++;log('✗ '+w+'-eleve-carnet : '+o.join(' ; '))}else log('✓ '+w+'-eleve-carnet');}
+    /* visite guidée (remplace la vidéo tuto, Leni 29/11) : chaque étape montre sa cible EN ENTIER, la bulle reste dans l'écran sans la cacher, et la fin coche l'étape */
+    if(role==='eleve'){const o=[];await p.evaluate(()=>{delete done.tuto;location.hash='#visite';route()});await p.waitForTimeout(900);
+      const n=await p.evaluate(()=>VS?VS.e.length:0);if(!n)o.push('la visite ne démarre pas');
+      for(let i=0;i<n;i++){await p.waitForTimeout(700);
+        const r=await p.evaluate(()=>{const o=[],st=VS.e[VS.i],W=innerWidth,H=innerHeight,b=document.getElementById('vs-bulle').getBoundingClientRect(),sp=document.getElementById('vs-spot'),el=vsCible(st);
+          if(st.sel.length&&!el)o.push('cible introuvable');
+          if(b.left<0||b.top<0||b.right>W+1||b.bottom>H+1)o.push('bulle hors de l\'écran');
+          if(el){const t=el.getBoundingClientRect(),s=sp.getBoundingClientRect();if(t.top<s.top-1||t.bottom>s.bottom+1||t.left<s.left-1||t.right>s.right+1)o.push('surlignage qui coupe la cible');
+            if(!(b.bottom<=s.top+1||b.top>=s.bottom-1)&&!(b.right<=s.left+1||b.left>=s.right-1)&&s.height<H*.6)o.push('bulle posée sur la cible')}
+          return o.map(x=>'étape '+(VS.i+1)+' « '+st.t+' » : '+x)});
+        o.push(...r);if(i===1||i===n-1)await p.screenshot({path:path.join(OUT,w+'-eleve-visite-'+(i+1)+'.png')});
+        await p.click('#vs-suiv');}
+      await p.waitForTimeout(400);const fin=await p.evaluate(()=>({vs:!!VS,cache:document.getElementById('vs').hidden,tuto:!!done.tuto}));
+      if(n&&(fin.vs||!fin.cache))o.push('la visite ne se ferme pas à la fin');if(n&&!fin.tuto)o.push('l\'étape « visite guidée » ne se coche pas à la fin');
+      if(o.length){pb++;log('✗ '+w+'-eleve-visite : '+o.join(' ; '))}else log('✓ '+w+'-eleve-visite ('+n+' étapes)');}
   }
   /* Vue visiteur : chaque onglet et chaque bouton doit produire une réaction visible (page, fenêtre, message). */
   if(w===390){
