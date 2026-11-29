@@ -2305,7 +2305,7 @@ function coReperes(x){var re=x._re||[];if(!x.test&&!re.length)return '';
 var JRS=['L','M','M','J','V','S','D'];
 function pgExo(e){var v=function(k){return esc(e[k]===null||e[k]===undefined?'':String(e[k]))},ta=function(k,lab,cl,ph){return '<label class="pg-f '+cl+'"><span>'+lab+'</span><textarea data-pe="'+k+'" rows="1"'+(ph?' placeholder="'+ph+'"':'')+' aria-label="'+lab+'">'+v(k)+'</textarea></label>'};
   return '<div class="pg-e"'+(e.rtfin?' data-rtfin="'+esc(e.rtfin)+'"':'')+'>'+ta('n','Exercice','l4','')+ta('s','Séries','l2','3')+ta('r','Reps','','')+ta('rep','Repos','',"2'30")+
-    '<label class="pg-f l2"><span>Intensité</span><textarea data-pe="int" rows="1" placeholder="RIR 2 ou Échec + partielles" aria-label="Intensité">'+esc(intens(e))+'</textarea></label>'+ta('reg','Réglage machine','l2 lw','')+ta('m','Muscle ciblé','l2','')+ta('mi','Indirect','l2','')+ta('note','Note','l4','')+
+    '<label class="pg-f l2"><span>Intensité</span><textarea data-pe="int" rows="1" placeholder="RIR 0-2, Échec ou Échec + partielles" aria-label="Intensité">'+esc(intens(e))+'</textarea></label>'+ta('reg','Réglage machine','l2 lw','')+ta('m','Muscle ciblé','l2','')+ta('mi','Indirect','l2','')+ta('note','Note','l4','')+
     '<label class="pg-f l4 pg-ck"><input type="checkbox" data-pe="ss"'+(e.ss?' checked':'')+'> Superset avec l\'exercice suivant</label>'+ta('rt','Fourchette temporaire (2 semaines)','l4','12-15')+
     (e.rtfin?'<small class="soft" style="grid-column:1/-1">Temporaire jusqu\'au '+jourCourt(e.rtfin)+'</small>':'')+'</div>'}
 /* Idées de Leni (28/11, programme de Maxime) : total de séries par séance, muscle ciblé, supersets, volume par muscle */
