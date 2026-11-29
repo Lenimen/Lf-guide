@@ -186,6 +186,7 @@ body{background:#192E33;margin:0}
         <h2 id="o-h">Je paie ta compète</h2>
         <p id="o-p">Si on prépare ta compète ensemble et que tu montes sur scène en 2027, je te rembourse tes frais (licence, inscription, test antidopage, tan) jusqu'à 400 €. Le prix de la compète ne doit pas être la raison qui t'empêche de monter.</p>
         <p class="soft small" id="o-c">Conditions : prépa ensemble, fédération naturelle testée, remboursé sur reçus après la scène.</p>
+        <p class="small" id="o-m" hidden>Tu as moins de 18 ans : un parent valide le contrat avec toi. <a data-src href="https://lfauconnier27.systeme.io/5e2d6ea8?g=parents" target="_blank" rel="noopener">La page à lui montrer</a>.</p>
         <a class="btn solid" id="cta-dm" href="https://ig.me/m/leni_fit_" target="_blank" rel="noopener">Écris-moi SCÈNE en DM</a>
         <a class="btn ghost" id="cta-app" href="https://lfauconnier27.systeme.io/98dd870d?source=outil-scene" target="_blank" rel="noopener">Candidater à un appel découverte</a>
         <p class="soft small">Ta feuille de route dit quoi viser et quand. Le comment (ton plan de prépa, tes calories, ta dernière semaine, la correction de ton posing), on le construit ensemble.</p>
@@ -347,7 +348,7 @@ body{background:#192E33;margin:0}
     if(!done(Q[i]))return;
     if(i<Q.length-1){i++;render();return}
     $('bar').style.width='100%';
-    if(S.a.age==='m18'||S.ok){road()}else{show('s-gate')}
+    if(S.ok){road()}else{show('s-gate')}
   }
   $('go').onclick=function(){i=0;show('s-quiz');render()};
   $('next').onclick=next;
@@ -406,7 +407,7 @@ body{background:#192E33;margin:0}
     if(hes)c=f?'bikini':'mp';
     $('r-cat').textContent=cats[c][0];
     $('r-cat-p').textContent=(hes?"Tu hésites : pour une première scène, c'est souvent la porte d'entrée la plus simple. ":"")+cats[c][1];
-    $('r-cat-n').textContent="C'est ton point de départ, pas un verdict : ta structure et tes points forts peuvent t'orienter ailleurs. Vérifie aussi que ta fédération propose cette catégorie, et regarde les classes "+(a.age==='18-22'?"junior":(a.age==='40+'?"masters":"débutants"))+".";
+    $('r-cat-n').textContent="C'est ton point de départ, pas un verdict : ta structure et tes points forts peuvent t'orienter ailleurs. Vérifie aussi que ta fédération propose cette catégorie, et regarde les classes "+(a.age==='m18'?"teen ou junior":a.age==='18-22'?"junior":(a.age==='40+'?"masters":"débutants"))+".";
 
     // 2. Fédération
     if(r.dope){
@@ -442,7 +443,7 @@ body{background:#192E33;margin:0}
       if(a.quand==='print'&&(r.d2028||r.tot.getMonth()>5))wn=(wn?wn+" ":"")+"Le printemps 2027 serait trop court depuis ton point de départ : une sèche précipitée, c'est du muscle perdu et une condition qui n'y est pas.";
       if(a.quand==='2028'&&!r.d2028)wn=(wn?wn+" ":"")+"Tu visais 2028 : bonne nouvelle, 2027 est jouable si tu le veux.";
     }
-    if(r.mineur)wn=(wn?wn+" ":"")+"Tu as moins de 18 ans : vérifie l'âge minimum dans le règlement de la fédération et parles-en avec tes parents avant de te lancer.";
+    if(r.mineur)wn=(wn?wn+" ":"")+"Monter sur scène avant 18 ans, c'est tout à fait possible : regarde la classe teen ou junior de ta fédération et l'âge minimum dans son règlement.";
     if(r.dope)head="Catégorie et posing d'abord";
     sub=cats[c][0]+" · "+$('r-fed').textContent;
     $('r-when').textContent=when;$('r-when-p').textContent=wp;$('r-when-n').textContent=wn;$('r-when-n').hidden=!wn;
@@ -471,8 +472,8 @@ body{background:#192E33;margin:0}
     li(ol,"<b>Fais vérifier ton point de départ</b> par quelqu'un qui a l'œil : masse musculaire, points forts, catégorie.");
     li(ol,"<b>Ne pars pas seul</b>, surtout la première fois (fiche 6).");
 
-    // Offre : pas pour les mineurs ni pour qui prend des produits
-    $('r-offer-wrap').hidden=(r.mineur||r.dope);
+    // Offre : pas pour qui prend des produits. Mineurs : offre affichée, un parent valide le contrat (Leni 29/11 : les teens sur scène, c'est OK).
+    $('r-offer-wrap').hidden=r.dope;$('o-m').hidden=!r.mineur;
     var tard=(r.debutant||r.d2028);
     $('o-label').textContent=tard?"Et maintenant":"Sur scène en 2027";
     $('o-h').textContent=tard?"On regarde ton point de départ":"Je paie ta compète";
