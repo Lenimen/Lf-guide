@@ -220,7 +220,7 @@ body{background:#192E33;margin:0}
         <details><summary><b>3</b>Le déroulé d'une prépa</summary><div class="fiche">
           <ol>
             <li><b>La construction.</b> Tu prends du muscle, avec un programme, un carnet de séance et une alimentation suivie. Ce n'est pas une pause : si tu veux concourir, tu es sérieux toute l'année.</li>
-            <li><b>La sèche.</b> En général 16 à 24 semaines au naturel, et 16, c'est rarement assez. Si tu as beaucoup de gras à perdre, compte plutôt un an.</li>
+            <li><b>La sèche.</b> La plupart du temps 16 à 24 semaines au naturel. Plus long seulement si tu pars de très loin, avec des pauses de diète et des phases où on remonte les calories.</li>
             <li><b>Les dernières semaines.</b> Idéalement tu es prêt en avance : tu remontes un peu les calories, tu évacues la fatigue et tu arrives serein.</li>
             <li><b>Le jour J.</b> Pesée ou mesure, test antidopage, tan, passage devant les juges, puis les finales.</li>
             <li><b>L'après.</b> On remonte progressivement. Cette phase se prépare autant que la sèche.</li>
@@ -294,7 +294,7 @@ body{background:#192E33;margin:0}
       {k:"anc",l:"Je m'entraîne sérieusement depuis",o:[["0","Moins d'un an"],["1","1 à 3 ans"],["3","3 à 5 ans"],["5","Plus de 5 ans"]]},
       {k:"seances",l:"Séances par semaine",o:[["3","3 ou moins"],["4","4"],["5","5"],["6","6 ou plus"]],row:1}]},
     {t:"Où en es-tu physiquement aujourd'hui ?",h:"Sois honnête, c'est ce qui fixe la durée de ta prépa.",g:[
-      {k:"seche",o:[["sec","Assez sec","Mes abdos sont visibles sans contracter fort"],["moyen","Entre les deux","Un peu de gras, on devine mes abdos"],["gras","Pas mal de gras à perdre","Mes abdos ne sont pas visibles"]]},
+      {k:"seche",o:[["sec","Assez sec","Mes abdos sont visibles sans contracter fort"],["moyen","Entre les deux","Un peu de gras, on devine mes abdos"],["gras","Du gras à perdre","Mes abdos ne sont pas visibles"],["loin","Beaucoup de poids à perdre","Je pars de loin, en net surpoids"]]},
       {k:"mesures",num:1}]},
     {t:"Quel physique t'attire le plus ?",h:"Le premier critère, c'est ton goût : la catégorie que tu as envie de présenter.",g:[{k:"cat",cat:1}]},
     {only:function(){return S.a.sexe!=='f'},t:"Et ton physique aujourd'hui ?",h:"Le goût passe en premier. Ta ligne, ta masse et ton bas du corps affinent ensuite le choix.",g:[
@@ -388,8 +388,8 @@ body{background:#192E33;margin:0}
   var MOIS=["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
   function compute(){
     var a=S.a,r={};
-    // Durée de sèche (méthode de Leni : 16 à 24 semaines en général, 16 rarement assez ; beaucoup de gras = plutôt un an) + 2 semaines de marge
-    r.sem=a.seche==='sec'?16:(a.seche==='moyen'?24:44);
+    // Durée de sèche (Leni 29/11/2026 : 16 à 24 semaines la plupart du temps ; plus long seulement si la personne part de très loin, avec diet breaks et phases où on remonte les calories) + 2 semaines de marge
+    r.sem={sec:16,moyen:20,gras:24}[a.seche]||44;
     var d=new Date();d.setDate(d.getDate()+(r.sem+2)*7);r.tot=d;
     r.totTxt=(/^[ao]/.test(MOIS[d.getMonth()])?"d'":"de ")+MOIS[d.getMonth()]+' '+d.getFullYear();
     r.debutant=(a.anc==='0');
@@ -458,11 +458,11 @@ body{background:#192E33;margin:0}
       wn="Rien ne t'empêche de commencer le posing et d'aller voir un show en 2027 pour comprendre comment ça se passe.";
     }else if(r.d2028){
       when="Fin 2027 au plus tôt, plutôt 2028";head="Prends le temps de bien faire";
-      wp="Avec pas mal de gras à perdre, compte près d'un an de sèche progressive pour arriver en condition sans y laisser ton muscle. Tu peux être prêt à partir "+r.totTxt+".";
+      wp="Tu pars de loin : compte près d'un an, avec des pauses de diète et des phases où on remonte les calories, pour arriver en condition sans y laisser ton muscle. Tu peux être prêt à partir "+r.totTxt+".";
     }else{
       when="À partir "+r.totTxt;
       head=(r.sem>24?"Vise l'automne 2027, pas avant":(r.tot.getMonth()<=5?"Prêt pour une scène au printemps 2027":"Prêt pour une scène à l'automne 2027"));
-      wp="Depuis ton point de départ, compte "+(r.sem>24?"près d'un an de sèche progressive":"environ "+r.sem+" semaines de sèche, plus une marge")+" : mieux vaut être prêt en avance que courir après la date. Tu peux viser un show à partir "+r.totTxt+".";
+      wp="Depuis ton point de départ, compte "+(r.sem>24?"près d'un an, avec des pauses de diète et des phases où on remonte les calories":"environ "+r.sem+" semaines de sèche, plus une marge")+" : mieux vaut être prêt en avance que courir après la date. Tu peux viser un show à partir "+r.totTxt+".";
       if(a.anc==='1')wn="Entre 1 et 3 ans d'entraînement, tout dépend de la masse musculaire déjà construite : ça se vérifie sur photos avant de fixer une date.";
     }
     if(!r.debutant){
