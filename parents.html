@@ -134,10 +134,23 @@ details{border:1px solid var(--line)}
       <button type="button" data-n="3" aria-pressed="true">3 fois</button>
     </div>
     <div class="grid2">
-      <div class="cell"><span class="label">Ce que ça représente</span><span class="big" id="permonth">150 €</span><p>par mois d'accompagnement</p></div>
+      <div class="cell"><span class="label">Ce que ça représente</span><span class="big" id="permonth">200 €</span><p>par mois d'accompagnement</p></div>
       <div class="sched" id="sched"></div>
     </div>
     <p class="small">Paiement par virement ou par carte via Stripe. Facture au nom de votre choix.</p>
+  </section>
+
+  <section class="block">
+    <h2>Et après les 6 mois ?</h2>
+    <p>Rien ne se renouvelle tout seul. À la fin des 6 mois d'accompagnement, vous décidez ensemble :</p>
+    <div class="card">
+      <ul>
+        <li><strong>Arrêter</strong>, sans frais ni préavis.</li>
+        <li><strong>Continuer l'accompagnement complet</strong>, au même tarif de 200 € par mois.</li>
+        <li><strong>Passer au suivi en autonomie, à 50 € par mois</strong> : un bilan par mois, l'accès à l'application conservé, et je reste disponible pour les questions.</li>
+      </ul>
+    </div>
+    <p class="small">Le suivi en autonomie vient à la suite des 6 mois d'accompagnement, il ne les remplace pas : il s'adresse à quelqu'un qui a déjà appris à gérer son entraînement et son alimentation.</p>
   </section>
 
   <section class="block">
@@ -175,7 +188,7 @@ details{border:1px solid var(--line)}
 
 <script>
 (function(){
-  var PRIX=900; /* tarif de l'accompagnement 6 mois : passer à 1200 le jour où le prix change */
+  var PRIX=1200; /* tarif de l'accompagnement 6 mois (1 200 € depuis le 12/10/2026, fiche offre de référence) */
   var MOIS=6;
   var qs=new URLSearchParams(location.search);
   var prenom=(qs.get('prenom')||'').trim().slice(0,30);

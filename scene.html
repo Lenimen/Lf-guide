@@ -566,7 +566,7 @@ body{background:#192E33;margin:0}
   /* ---------- Inscription : même webhook Make que le guide, type=scene ---------- */
   var HOOK='https://hook.eu1.make.com/yuj106tsuw4yoglspqcu4ee14zmbcmn1';
   // N'envoie que depuis la page publique (Systeme.io) : les aperçus et tests ne créent pas d'inscrits.
-  var LIVE=/systeme\.io$|thelfmethod\.com$/.test(location.hostname);
+  var LIVE=false&&/systeme\.io$|thelfmethod\.com$/.test(location.hostname); /* À RALLUMER (retirer « false&& ») quand la route type=scene existe dans le scénario Make 7754855 et que Leni a validé l'outil */
   $('gate').addEventListener('submit',function(e){
     e.preventDefault();
     var pr=$('g-prenom').value.trim(),em=$('g-email').value.trim().toLowerCase(),ig=$('g-ig').value.trim().replace(/^@/,''),m=$('g-msg');
