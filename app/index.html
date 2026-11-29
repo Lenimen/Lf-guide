@@ -330,6 +330,15 @@ body.rg-ouvert{overflow:hidden}
 .pjt-tabs button b{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pjt-tabs button small{font-size:11px;color:var(--doux)}
 .pjt-tabs button[aria-selected=true]{background:var(--creme);color:var(--petrole);border-color:transparent}.pjt-tabs button[aria-selected=true] small{color:var(--petrole);opacity:.75}
 .pjt-n{font-size:12px;margin:6px 0 2px}
+.ja-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.ja-b{margin:6px 0}.ja-b>div{display:flex;justify-content:space-between;gap:8px;font-size:13px}.ja-b i{display:block;height:7px;border-radius:9px;background:rgba(235,227,208,.12);margin:4px 0 2px;overflow:hidden}.ja-b em{display:block;height:100%;background:var(--creme);border-radius:9px}.ja-b em.trop{background:#E8935A}.ja-b small{font-size:11px;color:var(--doux)}
+.ja-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.ja-3 .ja-b>div{flex-direction:column;gap:0}
+.ja-r{border-top:1px solid var(--filet);margin-top:12px;padding-top:10px}.ja-rh{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:14px}.ja-rh span{font-size:12px}
+.ja-i{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;font-size:14px;padding:6px 0;overflow-wrap:anywhere}.ja-i .lien{padding:4px 6px}
+.ja-act{display:flex;gap:12px;align-items:center;margin-top:6px}
+.ja-boite{min-height:70vh}.ja-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.ja-liste{margin-top:8px}.ja-sec{font-size:12px;margin:12px 0 4px}.ja-res{display:grid;gap:2px;width:100%;text-align:left;background:transparent;border:0;border-bottom:1px solid var(--filet);color:var(--creme);font:inherit;padding:9px 2px;cursor:pointer;overflow-wrap:anywhere}
+.ja-scan video{width:100%;max-height:240px;border-radius:14px;background:#000;object-fit:cover;margin-top:10px}
 .pg-ton{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0}.pg-ton span{font-size:12px;padding:3px 8px;border-radius:999px;border:1px solid var(--filet);white-space:nowrap}
 .nu-g{display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr)) auto;gap:6px;align-items:center;font-size:12px;margin-top:8px}.nu-g input{min-width:0;appearance:none;-webkit-appearance:none}.nu-s{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:8px;text-align:center;font-size:11px;color:var(--doux)}.nu-s button{all:unset;cursor:pointer;padding:6px 0;border-radius:8px;background:var(--creme);color:#192E33;font-weight:700;font-size:11px;text-align:center}.nu-s button.off{background:transparent;color:var(--creme);border:1px solid var(--filet)}
 .rg-m{border-top:1px solid var(--filet);padding:8px 0}.rg-m textarea{min-height:140px}
@@ -557,6 +566,10 @@ main.view>.back{display:none} /* remplacé par la flèche retour de l'en-tête *
 body[data-role=coach] .tabs a{display:none}
 body[data-role=coach] .tabs a.tab-coach,body[data-role=coach] .tabs a.tab-co{display:grid}
 body[data-role=coach] .tabs nav{grid-template-columns:repeat(3,1fr)}
+/* Mode athlète (Leni 29/11) : ses onglets à elle à la place d'Appel / Démarrer / Formation */
+.tabs a.tab-ath{display:none}
+body.athlete .tabs a.tab-ath{display:grid}
+body.athlete .tabs a[data-tab=appel],body.athlete .tabs a[data-tab=demarrer],body.athlete .tabs a[data-tab=formation]{display:none}
 /* ===== Vue ordinateur (1200 px et plus) : menu à gauche à la place de la barre du bas =====
    Le contrôle avant mise en ligne teste 1280, 1920 et 2560 px et refuse une barre en bas ou un espace coach étroit. */
 @media (min-width:1200px){
@@ -570,6 +583,7 @@ body[data-role=coach] .tabs nav{grid-template-columns:repeat(3,1fr)}
   .tabs a[aria-current="page"]{background:rgba(235,227,208,.1)}
   .tabs a[aria-current="page"] .ti{background:none}
   body[data-role=coach] .tabs a.tab-coach,body[data-role=coach] .tabs a.tab-co{display:flex}
+  body.athlete .tabs a.tab-ath{display:flex}
   .wrap{max-width:820px;padding-bottom:64px}
   .apercu-barre{bottom:16px!important;left:calc(var(--menu-l) + 16px)!important}
   body.apercu main.view{padding-bottom:0}
@@ -1168,9 +1182,20 @@ footer{font-size:11px;color:var(--doux);text-align:center;padding-top:4px}
   <a href="#formation" data-tab="formation"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg></span>Formation</a>
   <a href="#coach" data-tab="coach" class="tab-coach"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg></span>Mes élèves</a>
   <a href="#coach" data-vue-choix class="tab-co"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span>Vue élève</a>
+  <a href="#suivi-entrainement" data-tab="suivi-entrainement" class="tab-ath"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 12h20M5 8v8M8 6v12M16 6v12M19 8v8"/></svg></span>Entraînement</a>
+  <a href="#suivi-nutrition" data-tab="suivi-nutrition" class="tab-ath"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3v8a3 3 0 0 0 6 0V3M7 3v18M17 3c-2 2-3 5-3 8h4v10"/></svg></span>Nutrition</a>
+  <a href="#suivi-bilan" data-tab="suivi-bilan" class="tab-ath"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></span>Bilan</a>
   <a href="#ressources" data-tab="ressources"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span>Ressources</a>
 </nav></div>
 <div class="toast" id="toast" role="status"></div>
+<div class="rg-fond" id="ja-fond" hidden><div class="rg-boite ja-boite" role="dialog" aria-modal="true" aria-labelledby="ja-t">
+  <div class="ja-top"><h3 id="ja-t" style="margin:0">Ajouter</h3><button type="button" class="lien" id="ja-x" aria-label="Fermer">Fermer</button></div>
+  <div id="ja-pas1"><div class="row"><input type="search" id="ja-q" placeholder="Chercher un aliment" aria-label="Chercher un aliment" autocomplete="off"><button type="button" class="btn ghost small" id="ja-scan-b">Scanner</button></div>
+    <div class="ja-scan" id="ja-scan" hidden><video id="ja-video" playsinline muted></video><p class="soft" id="ja-scan-t"></p></div>
+    <div id="ja-res" class="ja-liste"></div></div>
+  <div id="ja-pas2" hidden><p style="margin:8px 0 4px"><b id="ja-nom"></b></p><label class="q"><span>Quantité (g)</span><input type="text" inputmode="decimal" id="ja-g"></label><p class="soft" id="ja-calc" style="margin:6px 0 12px"></p>
+    <button type="button" class="btn block" id="ja-ok">Ajouter</button><button type="button" class="lien" id="ja-retour" style="margin-top:10px">‹ Autre aliment</button></div>
+</div></div>
 <div class="apercu-barre" id="apercu" hidden role="status"><span id="apercu-t">Aperçu</span><button type="button" id="apercu-x">Revenir en coach</button></div>
 <div class="voile" id="verrou" hidden role="dialog" aria-modal="true" aria-labelledby="verrou-t">
   <div class="card">
@@ -2329,10 +2354,74 @@ function suiviRendu(){var box=$('#su-body');if(!box)return;var vrai=!(MOI.eleve&
       '<p class="soft" style="font-size:11px;margin:6px 0 0">Enregistré tout seul.</p></div>';
     var po=me.filter(function(x){return x.poids}).map(function(x){return {d:x.jour,v:x.poids}});
     var poids='<div class="card"><div class="eyebrow">Mon poids</div>'+(po.length>1?courbe(po,'Ta courbe de poids'):'<p class="soft" style="margin:6px 0 0">Ta courbe apparaît dès 2 pesées.</p>')+'<div class="row"><input type="text" id="su-poids" inputmode="decimal" placeholder="Poids du jour (kg)" aria-label="Poids du jour"><button class="btn ghost small" type="button" id="su-poids-ok">Ajouter</button></div></div>';
-    box.innerHTML='<div class="su-mode" role="group" aria-label="Affichage"><button type="button" data-mode="normal" class="'+(av?'':'on')+'">Normal</button><button type="button" data-mode="avance" class="'+(av?'on':'')+'">Avancé</button></div>'+bil+jour+prog+nut+poids;
+    var sec=SU_ONG,TS={entrainement:['Mon entraînement','Ton programme, une séance à la fois.'],nutrition:['Ma nutrition','Ce que tu manges aujourd\'hui, repas par repas, face à tes objectifs.'],bilan:['Mon bilan','Ton bilan de la semaine et ta courbe de poids.']};
+    if(sec&&ph){$('h1',ph).textContent=TS[sec][0];$('.lede',ph).textContent=TS[sec][1]}
+    var corps=sec==='entrainement'?prog:sec==='nutrition'?nut+'<div id="ja" class="card"><p class="soft">Chargement…</p></div>'+jour:sec==='bilan'?bil+poids:bil+jour+prog+nut+poids;
+    box.innerHTML='<div class="su-mode" role="group" aria-label="Affichage"><button type="button" data-mode="normal" class="'+(av?'':'on')+'">Normal</button><button type="button" data-mode="avance" class="'+(av?'on':'')+'">Avancé</button></div>'+corps;
+    if(sec==='nutrition'){JA.pn=pn||null;jaRendu()}
     suReste()})}
 function suReste(){var r=$('#su-reste');if(!r)return;var n=$$('#su-form [data-sq]').filter(function(l){var t=l.getAttribute('data-t');if(t==='n5')return !$('.on',l);var i=$('input,textarea',l);return t==='f'?!(i.files&&i.files.length):!i.value.trim()}).length;r.textContent=n?'Il te reste '+n+' réponse'+(n>1?'s':'')+' à remplir.':'Tout est rempli, tu peux envoyer.'}
 $('#su-body').addEventListener('input',suReste);
+
+/* ===== Journal alimentaire (Leni 29/11) : repas par repas, base Open Food Facts + « Mes aliments », scan du code-barres.
+   Open Food Facts ne reçoit que le texte cherché ou le code-barres, jamais qui cherche. Réservé aux faux élèves et au mode athlète avant la bascule. ===== */
+var JA={jour:null,pn:null,lignes:[],mes:null,repas:null,choix:null};
+function jaJour(){return JA.jour||new Date().toISOString().slice(0,10)}
+function jaCible(){var c=JA.pn&&JA.pn.contenu;if(!c||!c.on)return null;var d=new Date(jaJour()+'T12:00:00'),jd=(d.getDay()+6)%7,on=(c.jours||[])[jd]!=='off',m=on?c.on:c.off;return {on:on,kcal:kcal(m),p:m.p,g:m.g,l:m.l}}
+function jaTot(L){return L.reduce(function(a,x){a.kcal+=+x.kcal||0;a.p+=+x.p||0;a.g+=+x.g||0;a.l+=+x.l||0;return a},{kcal:0,p:0,g:0,l:0})}
+function jaBarre(nom,v,c,u){var pc=c?Math.min(100,Math.round(v/c*100)):0,re=c?Math.round(c-v):null;return '<div class="ja-b"><div><b>'+nom+'</b><span>'+Math.round(v)+(c?' / '+Math.round(c):'')+' '+u+'</span></div><i><em style="width:'+pc+'%"'+(c&&v>c*1.05?' class="trop"':'')+'></em></i>'+(re!==null?'<small>'+(re>=0?'reste '+re+' '+u:'+'+(-re)+' '+u+' au-dessus'):'')+'</small></div>'}
+function jaRendu(){var box=$('#ja');if(!box||!sb||!MOI.email)return;var j=jaJour();
+  sb.from('journal_alim').select('*').eq('email',MOI.email).eq('jour',j).order('id').then(function(r){JA.lignes=(r&&r.data)||[];var L=JA.lignes,t=jaTot(L),c=jaCible(),auj=j===new Date().toISOString().slice(0,10);
+    var noms=[];L.forEach(function(x){if(noms.indexOf(x.repas)<0)noms.push(x.repas)});['Repas 1','Repas 2','Repas 3','Repas 4','Repas 5'].forEach(function(n){if(noms.indexOf(n)<0)noms.push(n)});
+    noms.sort(function(a,b){var na=+(a.match(/\d+/)||[99])[0],nb2=+(b.match(/\d+/)||[99])[0];if(/déj/i.test(a))na=0;if(/déj/i.test(b))nb2=0;return na-nb2||a.localeCompare(b)});
+    box.innerHTML='<div class="ja-nav"><button type="button" class="btn ghost small" data-jaj="-1" aria-label="Jour précédent">‹</button><b>'+(auj?'Aujourd\'hui':jourCourt(j))+(c?' · jour '+(c.on?'ON':'OFF'):'')+'</b><button type="button" class="btn ghost small" data-jaj="1" aria-label="Jour suivant"'+(auj?' disabled':'')+'>›</button></div>'+
+      jaBarre('Calories',t.kcal,c&&c.kcal,'kcal')+'<div class="ja-3">'+jaBarre('Protéines',t.p,c&&c.p,'g')+jaBarre('Glucides',t.g,c&&c.g,'g')+jaBarre('Lipides',t.l,c&&c.l,'g')+'</div>'+
+      noms.map(function(n){var l=L.filter(function(x){return x.repas===n}),tt=jaTot(l);return '<div class="ja-r"><div class="ja-rh"><b>'+esc(n)+'</b><span class="soft">'+(l.length?Math.round(tt.kcal)+' kcal · P '+Math.round(tt.p)+' · G '+Math.round(tt.g)+' · L '+Math.round(tt.l):'')+'</span></div>'+
+        l.map(function(x){return '<div class="ja-i"><span>'+esc(x.nom)+'<small class="soft"> · '+nb(x.qte,0)+' g</small></span><span class="soft">'+Math.round(x.kcal||0)+' kcal</span><button type="button" class="lien" data-jadel="'+x.id+'" aria-label="Retirer '+esc(x.nom)+'">✕</button></div>'}).join('')+
+        '<div class="ja-act"><button type="button" class="btn ghost small" data-jaadd="'+esc(n)+'">+ Ajouter</button>'+(l.length?'':'<button type="button" class="lien" data-jacopie="'+esc(n)+'">Copier la veille</button>')+'</div></div>'}).join('')+
+      '<p class="soft" style="font-size:11px;margin:8px 0 0">Base d\'aliments : Open Food Facts et tes aliments à toi.</p>'})}
+function jaSync(){var t=jaTot(JA.lignes),o={email:MOI.email,jour:jaJour(),kcal:Math.round(t.kcal),prot:Math.round(t.p),gluc:Math.round(t.g),lip:Math.round(t.l),adherence:'macros'};sb.from('suivi_jour').upsert(o).then(function(){})}
+function jaMes(){if(JA.mes)return Promise.resolve(JA.mes);return sb.from('aliments').select('*').eq('email',MOI.email).order('nom').then(function(r){JA.mes=(r&&r.data)||[];return JA.mes})}
+function jaOuvre(repas){JA.repas=repas;JA.choix=null;var f=$('#ja-fond');f.hidden=false;$('#ja-t').textContent='Ajouter à '+repas;$('#ja-q').value='';$('#ja-pas2').hidden=true;$('#ja-pas1').hidden=false;jaMes().then(function(){jaCherche('')});setTimeout(function(){$('#ja-q').focus()},50)}
+function jaFerme(){$('#ja-fond').hidden=true;jaScanStop()}
+function offVers(p){var n=p.nutriments||{},nom=p.product_name_fr||p.product_name||'',mq=Array.isArray(p.brands)?p.brands[0]:(p.brands||'').split(',')[0];
+  return {nom:nom,marque:mq||'',code:p.code||null,kcal:+n['energy-kcal_100g']||0,p:+n.proteins_100g||0,g:+n.carbohydrates_100g||0,l:+n.fat_100g||0,portion:+p.serving_quantity||null,source:'off'}}
+function jaItem(a,i){return '<button type="button" class="ja-res" data-jares="'+i+'"><span><b>'+esc(a.nom)+'</b>'+(a.marque?'<small class="soft"> · '+esc(a.marque)+'</small>':'')+'</span><small class="soft">'+Math.round(a.kcal)+' kcal · P '+nb(a.p,0)+' · G '+nb(a.g,0)+' · L '+nb(a.l,0)+' /100 g</small></button>'}
+var JA_RES=[],JA_T=null,JA_N=0;
+function jaCherche(q){q=(q||'').trim();var low=q.toLowerCase(),mes=(JA.mes||[]).filter(function(a){return !low||(a.nom+' '+(a.marque||'')).toLowerCase().indexOf(low)>=0}).slice(0,low?12:20);
+  JA_RES=mes.slice();var box=$('#ja-res');box.innerHTML=(mes.length?'<p class="soft ja-sec">Mes aliments</p>'+mes.map(jaItem).join(''):'')+(low.length>=2?'<p class="soft ja-sec" id="ja-off-t">Open Food Facts · recherche…</p><div id="ja-off"></div>':(mes.length?'':'<p class="soft">Tape le nom d\'un aliment ou scanne son code-barres.</p>'));
+  clearTimeout(JA_T);if(low.length<2)return;var n=++JA_N;JA_T=setTimeout(function(){fetch('https://search.openfoodfacts.org/search?q='+encodeURIComponent(q)+'&page_size=15&langs=fr&fields=code,product_name,product_name_fr,brands,nutriments,serving_quantity').then(function(r){return r.json()}).then(function(d){if(n!==JA_N)return;
+    var L=(d.hits||[]).map(offVers).filter(function(a){return a.nom&&a.kcal}),dep=JA_RES.length;JA_RES=JA_RES.concat(L);var t=$('#ja-off-t');if(t)t.textContent='Open Food Facts'+(L.length?'':' · aucun résultat');var o=$('#ja-off');if(o)o.innerHTML=L.map(function(a,i){return jaItem(a,dep+i)}).join('')}).catch(function(){var t=$('#ja-off-t');if(t)t.textContent='Open Food Facts injoignable, réessaie.'})},350)}
+function jaChoisit(a){JA.choix=a;$('#ja-pas1').hidden=true;$('#ja-pas2').hidden=false;jaScanStop();$('#ja-nom').textContent=a.nom+(a.marque?' · '+a.marque:'');var g=$('#ja-g');g.value=a.portion?String(+a.portion):'100';jaCalc();setTimeout(function(){g.focus();g.select()},50)}
+function jaCalc(){var a=JA.choix;if(!a)return;var q=parseFloat(($('#ja-g').value||'').replace(',','.'))||0,f=q/100;$('#ja-calc').textContent=Math.round(a.kcal*f)+' kcal · P '+nb(a.p*f,1)+' · G '+nb(a.g*f,1)+' · L '+nb(a.l*f,1)}
+function jaAjoute(){var a=JA.choix,q=parseFloat(($('#ja-g').value||'').replace(',','.'));if(!a||!(q>0)){toast('Indique la quantité en grammes');return}var f=q/100,r1=function(x){return Math.round(x*10)/10};
+  var o={email:MOI.email,jour:jaJour(),repas:JA.repas,nom:a.nom+(a.marque?' · '+a.marque:''),code:a.code||null,qte:q,kcal:r1(a.kcal*f),p:r1(a.p*f),g:r1(a.g*f),l:r1(a.l*f)};
+  sb.from('journal_alim').insert(o).then(function(r){if(r&&r.error){toast('Erreur, réessaie');return}
+    if(!a.id){sb.from('aliments').upsert({email:MOI.email,nom:a.nom,marque:a.marque||null,code:a.code,kcal:a.kcal,p:a.p,g:a.g,l:a.l,portion:q,source:a.source||'off'},{onConflict:'email,nom',ignoreDuplicates:true}).then(function(){JA.mes=null})}
+    jaFerme();toast('Ajouté');JA.lignes.push(o);jaSync();jaRendu()})}
+/* Scan : BarcodeDetector quand le téléphone l'a, sinon ZXing chargé à la demande */
+var JA_SC=null;
+function jaScan(){var v=$('#ja-video'),z=$('#ja-scan');z.hidden=false;$('#ja-scan-t').textContent='Vise le code-barres…';
+  var trouve=function(code){if(!code)return;jaScanStop();$('#ja-scan-t').textContent='Code '+code+', recherche…';var m=(JA.mes||[]).filter(function(a){return a.code===code})[0];if(m){jaChoisit(m);return}
+    fetch('https://world.openfoodfacts.org/api/v2/product/'+code+'.json?fields=code,product_name,product_name_fr,brands,nutriments,serving_quantity').then(function(r){return r.json()}).then(function(d){if(d&&d.product){var a=offVers(Object.assign({code:code},d.product));if(a.nom){jaChoisit(a);return}}z.hidden=false;$('#ja-scan-t').textContent='Produit inconnu d\'Open Food Facts ('+code+'). Cherche-le par son nom.'}).catch(function(){$('#ja-scan-t').textContent='Pas de réseau, réessaie.'})};
+  if(window.BarcodeDetector){navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}}).then(function(st){JA_SC={st:st};v.srcObject=st;v.play();var det=new BarcodeDetector({formats:['ean_13','ean_8','upc_a','upc_e']});
+    var tour=function(){if(!JA_SC)return;det.detect(v).then(function(c){if(c&&c[0])trouve(c[0].rawValue);else JA_SC.t=setTimeout(tour,250)}).catch(function(){JA_SC.t=setTimeout(tour,400)})};tour()}).catch(function(){$('#ja-scan-t').textContent='Caméra refusée : autorise-la dans les réglages du téléphone.'});return}
+  var go=function(){try{var rd=new ZXingBrowser.BrowserMultiFormatReader();rd.decodeFromVideoDevice(undefined,v,function(res,err,ctl){if(ctl&&!JA_SC)JA_SC={ctl:ctl};else if(ctl)JA_SC.ctl=ctl;if(res)trouve(res.getText())}).then(function(ctl){JA_SC={ctl:ctl}}).catch(function(){$('#ja-scan-t').textContent='Caméra refusée : autorise-la dans les réglages du téléphone.'})}catch(e){$('#ja-scan-t').textContent='Scan indisponible sur ce téléphone.'}};
+  if(window.ZXingBrowser)go();else{var sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/@zxing/browser@0.1.5/umd/zxing-browser.min.js';sc.onload=go;sc.onerror=function(){$('#ja-scan-t').textContent='Scan indisponible (réseau).'};document.head.appendChild(sc)}}
+function jaScanStop(){var z=$('#ja-scan');if(z)z.hidden=true;if(!JA_SC)return;try{if(JA_SC.st)JA_SC.st.getTracks().forEach(function(t){t.stop()});if(JA_SC.ctl)JA_SC.ctl.stop();clearTimeout(JA_SC.t)}catch(e){}JA_SC=null}
+document.addEventListener('click',function(e){var t=e.target;
+  var d=t.closest('[data-jaj]');if(d){var x=new Date(jaJour()+'T12:00:00');x.setDate(x.getDate()+(+d.getAttribute('data-jaj')));JA.jour=x.toISOString().slice(0,10);jaRendu();return}
+  var a=t.closest('[data-jaadd]');if(a){jaOuvre(a.getAttribute('data-jaadd'));return}
+  var c=t.closest('[data-jacopie]');if(c){var rp=c.getAttribute('data-jacopie'),y=new Date(jaJour()+'T12:00:00');y.setDate(y.getDate()-1);
+    sb.from('journal_alim').select('nom,code,qte,kcal,p,g,l').eq('email',MOI.email).eq('jour',y.toISOString().slice(0,10)).eq('repas',rp).then(function(r){var L=(r&&r.data)||[];if(!L.length){toast('Rien dans ce repas la veille');return}
+      sb.from('journal_alim').insert(L.map(function(x){return Object.assign({},x,{email:MOI.email,jour:jaJour(),repas:rp})})).then(function(r2){if(r2&&r2.error){toast('Erreur, réessaie');return}JA.lignes=JA.lignes.concat(L);jaSync();toast(L.length+' aliment'+(L.length>1?'s':'')+' copié'+(L.length>1?'s':''));jaRendu()})});return}
+  var x2=t.closest('[data-jadel]');if(x2){var id=+x2.getAttribute('data-jadel');sb.from('journal_alim').delete().eq('id',id).then(function(r){if(r&&r.error){toast('Erreur, réessaie');return}JA.lignes=JA.lignes.filter(function(l){return l.id!==id});jaSync();jaRendu()});return}
+  var rs=t.closest('[data-jares]');if(rs){jaChoisit(JA_RES[+rs.getAttribute('data-jares')]);return}
+  if(t.closest('#ja-scan-b')){jaScan();return}
+  if(t.closest('#ja-ok')){jaAjoute();return}
+  if(t.closest('#ja-retour')){$('#ja-pas2').hidden=true;$('#ja-pas1').hidden=false;return}
+  if(t.closest('#ja-x')||t.id==='ja-fond'){jaFerme();return}});
+document.addEventListener('input',function(e){if(e.target.id==='ja-q')jaCherche(e.target.value);if(e.target.id==='ja-g')jaCalc()});
 /* Suivi du jour (eau, pas, sommeil, compléments) : enregistré tout seul, sans bouton (reco Fitbrothers) */
 var SJT=null;function sjSauve(){clearTimeout(SJT);SJT=setTimeout(function(){var c=$('#su-jour');if(!c||!MOI.email)return;var o={email:MOI.email,jour:new Date().toISOString().slice(0,10)};
   $$('[data-sj]',c).forEach(function(i){var v=parseFloat((i.value||'').replace(',','.'));o[i.getAttribute('data-sj')]=isNaN(v)?null:(i.getAttribute('data-sj')==='pas'?Math.round(v):v)});
@@ -2734,8 +2823,9 @@ function stat(type,cible){
 }
 (function(){var j=new Date().toISOString().slice(0,10);if(store('lf-visite')!==j){store('lf-visite',j);setTimeout(function(){stat('visite',(location.hash||'#accueil').slice(1)||'accueil')},1500)}})();
 document.addEventListener('click',function(e){var a=e.target.closest('[data-ev]');if(a)stat('clic',a.getAttribute('data-ev'))});
+var SU_ONG=null;
 function route(){
-  var v=(location.hash||'').replace('#','');if(VUES.indexOf(v)<0)v='accueil';
+  var v=(location.hash||'').replace('#',''),su=v.match(/^suivi-(entrainement|nutrition|bilan)$/);if(su){SU_ONG=su[1];v='suivi'}else if(v==='suivi')SU_ONG=null;if(VUES.indexOf(v)<0)v='accueil';
   if(MOI.role==='coach'&&['accueil','appel','demarrer','formation','ressources'].indexOf(v)>=0){location.replace('#coach');return}
   if(VUES_ELEVE.indexOf(v)>=0&&!aAcces()){apresCx=v;v='connexion'}
   if(v==='coach'&&MOI.role!=='coach')v=MOI.role==='ouvert'?'accueil':'connexion';
@@ -2745,7 +2835,7 @@ function route(){
   $('#cx-form').hidden=!$('#cx-refus').hidden||!$('#cx-code').hidden;
   VUES.forEach(function(k){var el=$('#v-'+k);if(el)el.hidden=(k!==v)});document.body.dataset.vue=v;$('#v-fiche').hidden=!FICHES[v];$('#v-outil').hidden=!OUTILS[v];
   if(OUTILS[v])ouvrirOutil(v);
-  var t=TAB_DE[v]||v;if(v==='guides'&&!aAcces())t='ressources';
+  var t=TAB_DE[v]||v;if(v==='guides'&&!aAcces())t='ressources';if(v==='suivi'&&SU_ONG)t='suivi-'+SU_ONG;
   $$('.tabs a').forEach(function(a){if(a.getAttribute('data-tab')===t)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   if(MOI.role==='ouvert'&&VUES_ELEVE.indexOf(v)>=0)store('lf-eleve',true);
   $('#parr-accueil').hidden=!(MOI.role==='eleve'||MOI.role==='coach'||(MOI.role==='ouvert'&&store('lf-eleve')));
