@@ -1,4 +1,4 @@
-<!-- Outil gratuit « Ta première compète : par où commencer » : test d'orientation en 8 questions, feuille de route (catégorie, fédération, échéance, shows vérifiés, budget, étapes) puis 6 fiches. Chargé par la page guide Systeme.io avec ?g=scene, ou ouvert seul. Les shows viennent de calendrier-competitions/shows-2027.csv (dossier du projet), lignes « verifie_source_officielle » en Europe uniquement : mettre à jour le tableau SHOWS quand le calendrier bouge. -->
+<!-- Outil gratuit « Ta première compète : par où commencer » : test d'orientation en 8 ou 9 questions, feuille de route (catégorie, fédération, échéance, shows vérifiés, budget, étapes) puis 6 fiches. Chargé par la page guide Systeme.io avec ?g=scene, ou ouvert seul. Les shows viennent de calendrier-competitions/shows-2027.csv (dossier du projet), lignes « verifie_source_officielle » en Europe uniquement : mettre à jour le tableau SHOWS quand le calendrier bouge. -->
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Ta première compète</title>
@@ -113,7 +113,7 @@ body{background:#192E33;margin:0}
     <div class="hero">
       <div class="label">Bodybuilding naturel · première scène</div>
       <h1>Ta première compète : <em>par où commencer</em></h1>
-      <p class="lede">Catégories, fédérations, tests antidopage, posing, durée d'une prépa : au début, on n'y comprend rien, et c'est normal. Réponds à 8 questions, tu repars avec ta feuille de route.</p>
+      <p class="lede">Catégories, fédérations, tests antidopage, posing, durée d'une prépa : au début, on n'y comprend rien, et c'est normal. Réponds à quelques questions, tu repars avec ta feuille de route.</p>
     </div>
     <ul class="gets">
       <li><b>1</b><span>La catégorie qui te correspond le mieux pour démarrer</span></li>
@@ -205,6 +205,7 @@ body{background:#192E33;margin:0}
           <div class="cat"><b>Bikini</b><span>Lignes et silhouette équilibrée, muscle peu marqué. Présentation et marche comptent beaucoup.</span></div>
           <div class="cat"><b>Figure, Fit Body</b><span>Plus de muscle et de définition, épaules et dos dessinés.</span></div>
           <div class="cat"><b>Women's Physique, Bodybuilding</b><span>Le plus de masse musculaire et de condition, avec des poses de bodybuilding.</span></div>
+          <p><b>Comment choisir.</b> D'abord ton goût : la catégorie que tu as envie de présenter. Ensuite ta ligne : le Classic Physique va souvent aux physiques longilignes, le Bodybuilding aux physiques plus compacts. Puis ton niveau : le Bodybuilding demande plus de masse musculaire. Et si ton bas du corps n'est pas au niveau, ce sera Men's Physique.</p>
           <p class="soft small">Il existe aussi des classes par âge (junior, masters), par taille ou par poids, et souvent une classe débutants. Elles permettent de te mesurer à des athlètes comparables.</p>
         </div></details>
         <details><summary><b>2</b>Les fédérations</summary><div class="fiche">
@@ -295,7 +296,11 @@ body{background:#192E33;margin:0}
     {t:"Où en es-tu physiquement aujourd'hui ?",h:"Sois honnête, c'est ce qui fixe la durée de ta prépa.",g:[
       {k:"seche",o:[["sec","Assez sec","Mes abdos sont visibles sans contracter fort"],["moyen","Entre les deux","Un peu de gras, on devine mes abdos"],["gras","Pas mal de gras à perdre","Mes abdos ne sont pas visibles"]]},
       {k:"mesures",num:1}]},
-    {t:"Quel physique t'attire le plus ?",h:"C'est le point de départ. Ta structure et tes points forts trancheront ensuite.",g:[{k:"cat",cat:1}]},
+    {t:"Quel physique t'attire le plus ?",h:"Le premier critère, c'est ton goût : la catégorie que tu as envie de présenter.",g:[{k:"cat",cat:1}]},
+    {only:function(){return S.a.sexe!=='f'},t:"Et ton physique aujourd'hui ?",h:"Le goût passe en premier. Ta ligne, ta masse et ton bas du corps affinent ensuite le choix.",g:[
+      {k:"ligne",l:"Ma ligne",o:[["longi","Longiligne","Membres longs, silhouette élancée"],["brevi","Bréviligne","Plus compact, plus trapu"],["entre","Entre les deux ou je ne sais pas"]]},
+      {k:"masse",l:"Ma masse musculaire",o:[["peu","Encore légère"],["ok","Correcte"],["bcp","Importante pour mon gabarit"]]},
+      {k:"bas",l:"Mon bas du corps",o:[["ok","Au niveau du haut"],["retard","En retard sur le haut"],["non","Peu ou pas travaillé"]]}]},
     {t:"Où en es-tu avec les produits dopants ?",h:"Cette réponse reste sur ton téléphone, elle ne m'est pas envoyée. Elle sert seulement à savoir quelles fédérations te sont ouvertes.",g:[{k:"nat",o:[["tjs","Je n'en ai jamais pris"],["10+","J'ai arrêté depuis 10 ans ou plus"],["-10","J'ai arrêté depuis moins de 10 ans"],["now","J'en prends actuellement"]]}]},
     {t:"Où vis-tu, et jusqu'où irais-tu pour un show ?",h:"",g:[
       {k:"pays",l:"Je vis en",o:[["BE","Belgique"],["FR","France"],["LU","Luxembourg"],["CH","Suisse"],["XX","Ailleurs"]],row:1},
@@ -306,11 +311,12 @@ body{background:#192E33;margin:0}
 
   function show(id){['s-home','s-quiz','s-gate','s-road'].forEach(function(s){$(s).hidden=(s!==id)});try{root.scrollIntoView({block:'start'})}catch(e){}}
   function btn(v,label,sub,pressed){var b=document.createElement('button');b.type='button';b.className='opt';b.setAttribute('aria-pressed',pressed?'true':'false');b.dataset.v=v;var s=document.createElement('b');s.textContent=label;b.appendChild(s);if(sub){var x=document.createElement('span');x.textContent=sub;b.appendChild(x)}return b}
-  function done(q){return q.g.every(function(g){return g.num||S.a[g.k]})}
+  function done(q){return (q.only&&!q.only())||q.g.every(function(g){return g.num||S.a[g.k]})}
+  function act(){return Q.filter(function(q){return !q.only||q.only()})}
 
   function render(){
-    var q=Q[i];$('qn').textContent='Question '+(i+1)+' sur '+Q.length;$('bar').style.width=(i/Q.length*100)+'%';
-    $('qt').textContent=q.t;$('qh').textContent=q.h||'';$('qh').hidden=!q.h;$('back').hidden=(i===0);
+    var A=act(),q=Q[i],n=A.indexOf(q);$('qn').textContent='Question '+(n+1)+' sur '+A.length;$('bar').style.width=(n/A.length*100)+'%';
+    $('qt').textContent=q.t;$('qh').textContent=q.h||'';$('qh').hidden=!q.h;$('back').hidden=(n===0);
     var box=$('qb');box.innerHTML='';
     var multi=q.g.length>1;
     q.g.forEach(function(g){
@@ -346,13 +352,14 @@ body{background:#192E33;margin:0}
   }
   function next(){
     if(!done(Q[i]))return;
-    if(i<Q.length-1){i++;render();return}
+    var j=i+1;while(j<Q.length&&Q[j].only&&!Q[j].only())j++;
+    if(j<Q.length){i=j;render();return}
     $('bar').style.width='100%';
     if(S.ok){road()}else{show('s-gate')}
   }
   $('go').onclick=function(){i=0;show('s-quiz');render()};
   $('next').onclick=next;
-  $('back').onclick=function(){if(i>0){i--;render()}};
+  $('back').onclick=function(){var j=i-1;while(j>0&&Q[j].only&&!Q[j].only())j--;if(j>=0){i=j;render()}};
   $('back2').onclick=function(){i=Q.length-1;show('s-quiz');render()};
   $('redo').onclick=function(){i=0;show('s-quiz');render()};
 
@@ -403,11 +410,30 @@ body{background:#192E33;margin:0}
       bikini:["Bikini","Les juges regardent les lignes, l'équilibre de la silhouette et la présentation. Les poses et la marche se travaillent autant que le physique."],
       figure:["Figure ou Fit Body","Plus de muscle et de définition qu'en bikini, avec des épaules et un dos dessinés. Le nom exact dépend de la fédération."],
       wp:["Women's Physique ou Bodybuilding","La catégorie qui demande le plus de masse musculaire et de condition, avec des poses de bodybuilding."]};
-    var c=a.cat,hes=(c==='nsp');
-    if(hes)c=f?'bikini':'mp';
+    // Critères de Leni (29/11/2026), dans l'ordre : 1) le goût ; 2) la ligne (classic plutôt longiligne, bodybuilding plutôt bréviligne) ;
+    // 3) le niveau (le bodybuilding demande plus de masse) ; 4) pas de bas du corps = Men's Physique.
+    var c=a.cat,hes=(c==='nsp'),pre="",post="";
+    if(f){if(hes){c='bikini';pre="Tu hésites : pour une première scène, c'est souvent la porte d'entrée la plus simple. "}}
+    else{
+      var sansBas=(a.bas==='retard'||a.bas==='non');
+      if(sansBas){
+        if(c==='cp'||c==='bb')pre="Tu préfères le "+cats[c][0]+", mais ces catégories jugent tout le corps et ton bas du corps n'est pas encore au niveau. Pour une première scène, pars en Men's Physique et construis tes jambes pour y venir ensuite. ";
+        else if(hes)pre="Ton bas du corps n'est pas encore au niveau du haut : le Men's Physique, où les jambes ne sont pas jugées, est ta catégorie de départ. ";
+        c='mp';
+      }else if(hes){
+        if(a.ligne==='longi'){c='cp';pre="Tu hésites : avec une ligne longiligne et un bas du corps au niveau, le Classic Physique te correspond souvent le mieux. "}
+        else if(a.ligne==='brevi'&&a.masse!=='peu'){c='bb';pre="Tu hésites : avec une ligne plus compacte et de la masse, le Bodybuilding te correspond souvent le mieux. "}
+        else if(a.ligne==='brevi'){c='cp';pre="Tu hésites : ta ligne compacte irait vers le Bodybuilding, mais il demande plus de masse. Commence en Classic Physique. "}
+        else{c='mp';pre="Tu hésites : pour une première scène, c'est souvent la porte d'entrée la plus simple. "}
+      }else{
+        if(c==='bb'&&a.masse==='peu')post=" Le Bodybuilding est la catégorie qui demande le plus de masse : avec une masse encore légère, prévois une vraie phase de construction ou une première scène en Classic Physique.";
+        else if(c==='bb'&&a.ligne==='longi')post=" Ta ligne longiligne colle souvent mieux au Classic Physique : fais les deux séries de poses et compare.";
+        else if(c==='cp'&&a.ligne==='brevi')post=" Avec une ligne plus compacte, le Bodybuilding peut aussi te mettre en valeur : fais les deux séries de poses et compare.";
+      }
+    }
     $('r-cat').textContent=cats[c][0];
-    $('r-cat-p').textContent=(hes?"Tu hésites : pour une première scène, c'est souvent la porte d'entrée la plus simple. ":"")+cats[c][1];
-    $('r-cat-n').textContent="C'est ton point de départ, pas un verdict : ta structure et tes points forts peuvent t'orienter ailleurs. Vérifie aussi que ta fédération propose cette catégorie, et regarde les classes "+(a.age==='m18'?"teen ou junior":a.age==='18-22'?"junior":(a.age==='40+'?"masters":"débutants"))+".";
+    $('r-cat-p').textContent=pre+cats[c][1]+post;
+    $('r-cat-n').textContent="C'est ton point de départ, pas un verdict. Vérifie aussi que ta fédération propose cette catégorie, et regarde les classes "+(a.age==='m18'?"teen ou junior":a.age==='18-22'?"junior":(a.age==='40+'?"masters":"débutants"))+".";
 
     // 2. Fédération
     if(r.dope){
@@ -496,7 +522,7 @@ body{background:#192E33;margin:0}
     S.prenom=pr;S.ok=1;save();
     var r=road(),a=S.a;
     // La réponse sur les produits n'est jamais envoyée.
-    var d={type:'scene',prenom:pr,email:em,instagram:ig,sexe:a.sexe==='f'?'femme':'homme',age:a.age,anciennete:a.anc,seances:a.seances,taille:a.taille||'',poids:a.poids||'',seche:a.seche,categorie:a.cat,pays:a.pays,voyage:a.voyage,quand:a.quand,echeance:$('r-when').textContent,source:SRC,consentement:'oui'};
+    var d={type:'scene',prenom:pr,email:em,instagram:ig,sexe:a.sexe==='f'?'femme':'homme',age:a.age,anciennete:a.anc,seances:a.seances,taille:a.taille||'',poids:a.poids||'',seche:a.seche,gout:a.cat,categorie:$('r-cat').textContent,ligne:a.ligne||'',masse:a.masse||'',bas_du_corps:a.bas||'',pays:a.pays,voyage:a.voyage,quand:a.quand,echeance:$('r-when').textContent,source:SRC,consentement:'oui'};
     if(LIVE){var b=new URLSearchParams();for(var k in d)b.append(k,d[k]==null?'':d[k]);
       try{fetch(HOOK,{method:'POST',mode:'no-cors',body:b}).catch(function(){})}catch(err){}}
   });
