@@ -508,6 +508,8 @@
   }
   function flush(){
     var q=store._q;if(!store._mail||!q||!q.length)return;
+    /* Jamais d'envoi en test (29/11 : la vérif automatique a déclenché le webhook ~4 000 fois) : adresse @exemple.com, navigateur piloté, ou page servie en local */
+    if(/@exemple\.(com|fr)$/i.test(store._mail)||navigator.webdriver||/^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(location.hostname)){store._q=[];save();return}
     store._q=[];save();
     q.forEach(function(e){e.email=store._mail;try{fetch(HOOK,{method:'POST',mode:'no-cors',keepalive:true,body:new URLSearchParams(e)})}catch(x){}});
   }
