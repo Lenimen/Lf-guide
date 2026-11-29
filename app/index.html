@@ -1409,7 +1409,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 /* ================= PRÉPA COMPÉTITION =================
    Table prepa_etapes : étapes datées jusqu'au jour J (scene = jour J). Posées par Leni après l'appel de construction,
    visibles en lecture seule par l'élève (accueil + page « Ta prépa »). */
-function jSemaines(d){var j=Math.round((new Date(d+'T12:00:00')-new Date(new Date().toISOString().slice(0,10)+'T12:00:00'))/864e5);return j}
+function jSemaines(d){var j=Math.round((new Date(d+'T12:00:00')-new Date(jourLocal()+'T12:00:00'))/864e5);return j}
 /* Fin d'engagement et renouvellement (go de Leni 27/11) : fin = début + durée (semaines). Visible par l'élève et par Leni.
    Prix (Leni 27/11) : après 6 mois, suivi autonomie 50 €/mois (bilans mensuels) ou accompagnement complet 200 €/mois ; montrés au coach seulement. */
 function finSuivi(x){if(!x||!x.date_debut)return null;var d=new Date(x.date_debut+'T12:00:00');d.setDate(d.getDate()+7*(x.duree_sem||26));return d}
@@ -1475,7 +1475,7 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
   sb.from('prepa_etapes').delete().eq('id',+b.getAttribute('data-pr-suppr')).then(function(r){toast(r&&r.error?'Erreur, réessaie':'Étape retirée');if(!(r&&r.error))coachRendu()})});
 function euros(n){return (+n).toLocaleString('fr-BE',{minimumFractionDigits:0,maximumFractionDigits:2})+' €'}
 function jourFr(d){return new Date(d+'T12:00:00').toLocaleDateString('fr-BE',{day:'numeric',month:'long',year:'numeric'})}
-function paStatut(x){var auj=new Date().toISOString().slice(0,10);return x.paye_le?{c:'ok',t:'Payée'}:(x.echeance<auj?{c:'ko',t:'En retard'}:{c:'',t:'À venir'})}
+function paStatut(x){var auj=jourLocal();return x.paye_le?{c:'ok',t:'Payée'}:(x.echeance<auj?{c:'ko',t:'En retard'}:{c:'',t:'À venir'})}
 var MOYENS={stripe:'Carte (Stripe)',wero:'Wero',virement:'Virement',autre:'Autre'};
 /* Moyen habituel de l'élève (idée de Leni 26/11) : la prochaine échéance montre comment payer, selon la ligne paiements.
    stripe + lien : bouton ; stripe sans lien : prélèvement auto (2×/3×) ; virement : IBAN + communication ; wero : Wero, IBAN en secours. */
@@ -1506,7 +1506,7 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
   try{navigator.clipboard.writeText(v).then(function(){toast('Copié')},function(){toast('Copie : '+v)})}catch(err){toast('Copie : '+v)}});
 /* Coach : échéances en retard et des 30 prochains jours, toutes élèves confondus */
 function coPaieRendu(l,eleves){
-  var box=$('#co-paie');if(!box)return;var auj=new Date().toISOString().slice(0,10),lim=new Date(Date.now()+30*864e5).toISOString().slice(0,10);
+  var box=$('#co-paie');if(!box)return;var auj=jourLocal(),lim=new Date(Date.now()+30*864e5).toISOString().slice(0,10);
   var nom={},tst={};(eleves||[]).forEach(function(e){nom[e.email]=e.prenom;if(e.test)tst[e.email]=1});
   var a=l.filter(function(x){return !x.paye_le&&x.echeance<=lim&&!tst[x.email]});box.hidden=false;
   var ret=a.filter(function(x){return x.echeance<auj}).length;
@@ -1518,7 +1518,7 @@ function coPaieEleve(x){var l=x._pa||[];
     return '<div class="pa-l"><b>'+esc(jourFr(y.echeance))+' · '+euros(y.montant)+'</b><label><input type="checkbox" data-pa-paye="'+y.id+'"'+(y.paye_le?' checked':'')+'> Payé</label><small><span class="pa-s '+st.c+'">'+st.t+'</span> '+esc(MOYENS[y.moyen]||y.moyen)+(y.lien?' · lien de paiement':'')+'</small></div>'}).join('')+
     '<div class="pa-form" style="margin-top:10px"><input type="date" data-pa="echeance" aria-label="Date de l\'échéance"><input type="number" data-pa="montant" min="0" step="1" placeholder="Montant €" inputmode="decimal" aria-label="Montant"><select data-pa="moyen" aria-label="Moyen">'+Object.keys(MOYENS).map(function(k){return '<option value="'+k+'">'+MOYENS[k]+'</option>'}).join('')+'</select><input type="url" data-pa="lien" placeholder="Lien Stripe" aria-label="Lien de paiement"><button class="btn ghost small large" type="button" data-co="pa-ajout">Ajouter l\'échéance</button></div></div></details>'}
 document.addEventListener('change',function(e){var c=e.target.closest&&e.target.closest('[data-pa-paye]');if(!c||MOI.role!=='coach')return;
-  sb.from('paiements').update({paye_le:c.checked?new Date().toISOString().slice(0,10):null}).eq('id',+c.getAttribute('data-pa-paye')).then(function(r){toast(r&&r.error?'Erreur, réessaie':(c.checked?'Échéance payée':'Échéance remise à payer'));if(!(r&&r.error))coachRendu()})});
+  sb.from('paiements').update({paye_le:c.checked?jourLocal():null}).eq('id',+c.getAttribute('data-pa-paye')).then(function(r){toast(r&&r.error?'Erreur, réessaie':(c.checked?'Échéance payée':'Échéance remise à payer'));if(!(r&&r.error))coachRendu()})});
 function majBilan(){var bi=$('#acc-bilan');if(!bi)return;var lk=MOI.eleve&&MOI.eleve.lien_suivi,ok=lk&&/^https:\/\//.test(lk),u=ok?lk:lien('tutoSuivi');
   bi.href=u;bi.hidden=u==='#';$('#acc-bilan-d').textContent=ok?'Ton fichier de suivi':'Le tuto de ton app de suivi'}
 function lien(k){var u=LIENS[k];if(!u)return '#';if(/systeme\.io/.test(u)){try{var x=new URL(u);x.searchParams.set('source',SRC);return x.toString()}catch(e){}}return u}
@@ -1546,7 +1546,7 @@ function renderRes(){$('#res-list').innerHTML=RESSOURCES.map(function(r,i){
 renderRes();
 
 (function(){
-  var today=new Date().toISOString().slice(0,10),dispo=0;
+  var today=jourLocal(),dispo=0;
   function fr(d){var p=d.split('-');return p[2]+'/'+p[1]}
   var modBox=$('#modules'),modHtml=MODULES.map(function(m){
     var live=!m.pub||m.pub<=today;if(live)dispo++;
@@ -1798,7 +1798,7 @@ function satisRendu(){
   if(e.now){
     box.className='card cream satis';
     box.innerHTML='<div class="eyebrow">'+SATIS[e.v]+' · 2 minutes</div><h3>C\'est le moment de me donner ton avis</h3><p class="soft" style="font-size:14px">Une question par écran. Tes réponses m\'aident à ajuster ton suivi.</p><a class="btn dark block" id="satis-go" href="'+esc(satisLien(e.v))+'" target="_blank" rel="noopener">Répondre</a>'+modif;
-    $('#satis-go').onclick=function(){var f=store('lf-satis')||{};f[e.v]=new Date().toISOString().slice(0,10);store('lf-satis',f);setTimeout(satisRendu,500)};
+    $('#satis-go').onclick=function(){var f=store('lf-satis')||{};f[e.v]=jourLocal();store('lf-satis',f);setTimeout(satisRendu,500)};
   }else{
     box.className='card dash satis';
     box.innerHTML=e.v?'<div class="eyebrow">Ton avis sur le coaching</div><h3>Prochain questionnaire : '+e.date.toLocaleDateString('fr-BE',{day:'numeric',month:'long'})+'</h3><p class="soft" style="font-size:14px">'+SATIS[e.v]+'. Je te le rappelle ici ce jour-là.</p>'+modif
@@ -2073,7 +2073,7 @@ var MP=null;
 function mpJours(d){var t=new Date();t.setHours(0,0,0,0);var x=new Date(d+'T00:00:00');return Math.round((x-t)/864e5)}
 function mpWo(d){if(!d)return 'date à confirmer';var n=mpJours(d);if(n<0)return 'passée';var w=Math.floor(n/7),r=n%7;return w+' weeks out'+(r?' +'+r+' j':'')}
 function mpDate(d){return d?new Date(d+'T00:00:00').toLocaleDateString('fr-BE',{weekday:'short',day:'numeric',month:'numeric',year:'numeric'}):'date à confirmer'}
-function mpDefaut(){var t=new Date().toISOString().slice(0,10);return {competitions:[{nom:'WNBF UAE Gulf Super Pro (Dubaï)',date:'2027-10-02'},{nom:'WNBF Monaco',date:'2027-10-23'},{nom:'WNBF France',date:''}],phases:[{nom:'Prise de masse',date:t},{nom:'Sèche',date:'2027-05-16'},{nom:'Peak week',date:'2027-09-25'},{nom:'Reverse',date:'2027-10-24'}],defaut:1}}
+function mpDefaut(){var t=jourLocal();return {competitions:[{nom:'WNBF UAE Gulf Super Pro (Dubaï)',date:'2027-10-02'},{nom:'WNBF Monaco',date:'2027-10-23'},{nom:'WNBF France',date:''}],phases:[{nom:'Prise de masse',date:t},{nom:'Sèche',date:'2027-05-16'},{nom:'Peak week',date:'2027-09-25'},{nom:'Reverse',date:'2027-10-24'}],defaut:1}}
 function prepaCharge(){if(!sb||!MOI||!(MOI.role==='coach'||MOI.athlete))return;sb.from('ma_prepa').select('competitions,phases').eq('email',String(MOI.email||'').toLowerCase()).maybeSingle().then(function(r){MP=(r&&r.data&&(r.data.competitions||[]).length)?r.data:mpDefaut();mpRendu()})}
 function mpRendu(){if(!MP)return;var co=$('#co-prepa');
   if(!MOI.athlete){if(!co)return;var cs0=(MP.competitions||[]).filter(function(c){return c.date&&mpJours(c.date)>=0}).sort(function(a,b){return a.date<b.date?-1:1})[0];co.hidden=false;
@@ -2111,7 +2111,7 @@ function cpJ(c){return Math.round((new Date(c.d+'T12:00:00')-new Date())/864e5)}
 function cpCoul(c){var j=cpJ(c);return j<=90?'#F4D35E':(j<=182?'#E8935A':(j<=365?'#5FB3A1':'#7C8B88'))}
 function cpDate(c){var o={day:'numeric',month:'short'},a=new Date(c.d+'T12:00:00');if(c.pr==='mois')return a.toLocaleDateString('fr-BE',{month:'long',year:'numeric'});
   return (c.pr==='approx'?'≈ ':'')+a.toLocaleDateString('fr-BE',o)+(c.f?' – '+new Date(c.f+'T12:00:00').toLocaleDateString('fr-BE',o):'')+' '+a.getFullYear()}
-function cpAvenir(){var t=new Date().toISOString().slice(0,10);return CP.filter(function(c){return (c.f||c.d)>=t})}
+function cpAvenir(){var t=jourLocal();return CP.filter(function(c){return (c.f||c.d)>=t})}
 function cpFeOk(c){return CP_FE==='tout'||(CP_FE==='WNBF*'?/^WNBF/.test(c.fe):c.fe===CP_FE)}
 function cpListe(){return cpAvenir().filter(function(c){return (CP_F==='tout'||(CP_F==='teste'?c.c==='systematique':(CP_F==='qualif'?c.qa:CP_ZONE(c)===CP_F)))&&(CP_M==='tout'||c.d.slice(0,7)===CP_M)&&cpFeOk(c)})}
 function cpRendu(){var av=$('#cp-av');if(av)av.hidden=CP_PUBLIC;var A=cpAvenir();
@@ -2421,7 +2421,7 @@ function motCarte(){var c=$('#acc-mot');if(!c)return;c.hidden=true;if(!sb||MOI.r
 
 /* Fourchette de répétitions (Leni 28/11) : rappel d'augmenter la charge si la dernière série dépasse le haut de la fourchette,
    sauf fourchette temporaire posée par Leni (douleur, etc.), affichée 2 semaines à la place */
-function fourchette(e,sl){var auj=new Date().toISOString().slice(0,10);
+function fourchette(e,sl){var auj=jourLocal();
   if(e.rt&&e.rtfin&&e.rtfin>=auj)return '<p class="su-bulle" style="margin-top:6px">Fourchette temporaire : <b>'+esc(e.rt)+' reps</b> jusqu\'au '+jourCourt(e.rtfin)+'</p>';
   var rg=String(e.r||e.s||'').match(/\d+\s*[-–à]\s*\d+/g),m=rg&&rg[rg.length-1].match(/(\d+)\s*[-–à]\s*(\d+)/),d=(sl||[]).filter(function(x){return exN(x.exercice)===exN(e.n)})[0];if(!m||!d)return '';
   var hi=+m[2],mx=Math.max.apply(null,(d.series||[]).map(function(q){return +q.reps||0}).concat([0]));
@@ -2437,13 +2437,13 @@ function suiviRendu(){var box=$('#su-body');if(!box)return;var vrai=!(MOI.eleve&
     if(!(MOI.role==='eleve'&&MOI.email&&sb)){box.innerHTML=hab;return}
     sb.from('programmes').select('nom,version,contenu,type').eq('email',MOI.email).eq('type','entrainement').order('version',{ascending:false}).limit(1).then(function(r){var pe=r&&r.data&&r.data[0];box.innerHTML=(pe?progLecture(pe):'')+hab},function(){box.innerHTML=hab});return}
   box.innerHTML='<p class="soft">Chargement…</p>';var em=MOI.email;
-  Promise.all([sb.from('modeles_bilan').select('*').order('id'),sb.from('programmes').select('*').eq('email',em).order('version',{ascending:false}),sb.from('executions').select('*').eq('email',em).order('cree_le',{ascending:false}),sb.from('mesures').select('*').eq('email',em).order('jour'),sb.from('seances_log').select('jour,seance,exercice,series,cree_le,reglage,note,lieu').eq('email',em).order('jour',{ascending:false}).order('cree_le',{ascending:false}).limit(400),sb.from('suivi_jour').select('*').eq('email',em).eq('jour',new Date().toISOString().slice(0,10)).maybeSingle(),sb.from('bilans').select('id,semaine_du,reponse,traite_le').eq('email',em).gte('semaine_du',lundi(-7)).order('semaine_du',{ascending:false})]).then(function(r){
+  Promise.all([sb.from('modeles_bilan').select('*').order('id'),sb.from('programmes').select('*').eq('email',em).order('version',{ascending:false}),sb.from('executions').select('*').eq('email',em).order('cree_le',{ascending:false}),sb.from('mesures').select('*').eq('email',em).order('jour'),sb.from('seances_log').select('jour,seance,exercice,series,cree_le,reglage,note,lieu').eq('email',em).order('jour',{ascending:false}).order('cree_le',{ascending:false}).limit(400),sb.from('suivi_jour').select('*').eq('email',em).eq('jour',jourLocal()).maybeSingle(),sb.from('bilans').select('id,semaine_du,reponse,traite_le').eq('email',em).gte('semaine_du',lundi(-7)).order('semaine_du',{ascending:false})]).then(function(r){
     var mo=((r[0].data||[])[0])||{questions:[]},pg=r[1].data||[],ex=r[2].data||[],me=r[3].data||[],bl=r[6].data||[],sjj=r[5].data||{},SLx=r[4].data||[],fait=bl.some(function(b){return b.semaine_du>=lundi(0)}),rep=bl.filter(function(b){return b.reponse})[0],av=suMode()==='avance';
     var pes=progActifs(pg,'entrainement'),pns=progActifs(pg,'nutrition'),pe=progChoisi(pes,'lf-prog-choisi'),pn=progChoisi(pns,'lf-diete-choisie');
     /* hors ligne : le carnet repart de la dernière copie gardée sur le téléphone */
     if(r[1].error||r[4].error){var cc=csLit('lf-carnet-cache',null);if(cc&&cc.email===em){pe=pe||cc.pe;if(r[4].error)SLx=cc.SL||[]}}else if(pe)csEcrit('lf-carnet-cache',{email:em,pe:pe,SL:SLx.slice(0,150)});
     var qs=(mo.questions||[]).filter(function(q){return av||!/digestion|faim|satiété|fc repos/i.test(q)});
-    var dB=new Date(Date.now()-6*864e5).toISOString().slice(0,10),jS={};SLx.forEach(function(x){if(String(x.jour).slice(0,10)>=dB)jS[String(x.jour).slice(0,10)]=1});var nPrev=((pe&&pe.contenu&&pe.contenu.jours)||[]).length,seB=Object.keys(jS).length?Object.keys(jS).length+(nPrev?' / '+nPrev:''):'',pB=me.filter(function(x){return x.poids&&String(x.jour).slice(0,10)>=dB}),moyB=pB.length?pB.reduce(function(a,x){return a+(+x.poids)},0)/pB.length:null;
+    var dB=jourLocal(-6),jS={};SLx.forEach(function(x){if(String(x.jour).slice(0,10)>=dB)jS[String(x.jour).slice(0,10)]=1});var nPrev=((pe&&pe.contenu&&pe.contenu.jours)||[]).length,seB=Object.keys(jS).length?Object.keys(jS).length+(nPrev?' / '+nPrev:''):'',pB=me.filter(function(x){return x.poids&&String(x.jour).slice(0,10)>=dB}),moyB=pB.length?pB.reduce(function(a,x){return a+(+x.poids)},0)/pB.length:null;
     var champ=function(q,i){var t=/\(1-5\)/.test(q)?'n5':(/\((photo|vidéo)\)/.test(q)?'f':(/\((kg|%)\)|séances|pas par|minutes/i.test(q)?'nb':'tx'));
       return '<label class="q" data-sq="'+i+'" data-t="'+t+'"><span>'+esc(q.replace(/\s*\((1-5|photo|vidéo)\)/,''))+'</span>'+
         (t==='n5'?'<div class="su-n5">'+[1,2,3,4,5].map(function(n){return '<button type="button" data-n5="'+n+'">'+n+'</button>'}).join('')+'</div>':t==='f'?'<input type="file" accept="'+(/vidéo/.test(q)?'video/*':'image/*')+'" multiple>':t==='nb'?(/^poids/i.test(q)&&moyB?'<input type="text" inputmode="decimal" value="'+String(Math.round(moyB*10)/10).replace('.',',')+'"><small class="soft" style="display:block;font-size:12px;margin-top:4px">Moyenne de tes '+pB.length+' pesée'+(pB.length>1?'s':'')+' des 7 derniers jours, calculée toute seule.</small>':(/^séances/i.test(q)&&seB?'<input type="text" inputmode="decimal" value="'+seB+'"><small class="soft" style="display:block;font-size:12px;margin-top:4px">Compté tout seul depuis ton carnet (7 derniers jours).</small>':'<input type="text" inputmode="decimal" placeholder="'+(/^séances/i.test(q)?'Ex. 4 / 5':/%/.test(q)?'Ex. 90':/pas/i.test(q)?'Ex. 9000':/minutes/i.test(q)?'Ex. 30':'Ex. 79,2')+'">')):'<textarea maxlength="600"></textarea>')+'</label>'};
@@ -2452,7 +2452,7 @@ function suiviRendu(){var box=$('#su-body');if(!box)return;var vrai=!(MOI.eleve&
     var cor=function(n){var l=ex.filter(function(e){return e.exercice===n&&(e.correction||e.synthese)});if(!l.length)return '';return '<details class="su-bulle"><summary>'+l.length+' correction'+(l.length>1?'s':'')+' des semaines passées</summary>'+l.map(function(e){return '<p><small class="soft">'+jourCourt(e.cree_le)+'</small> '+esc(e.correction||'')+(e.synthese?' <span class="soft">· résumé : '+esc(e.synthese)+'</span>':'')+'</p>'}).join('')+'</details>'};
     var prog='<div class="card" id="su-prog"><div class="eyebrow">Mon programme'+(pe?' · v'+pe.version:'')+'</div>'+progMenu(pes,pe,'prog')+(pe?progOnglets((pe.contenu.jours||[]),function(j){return progApercu(pe.contenu.jours||[],j)}):'<p class="soft" style="margin:6px 0 0">Leni prépare ton programme.</p>')+'</div>';
     var nut;if(!pn)nut='<div class="card"><div class="eyebrow">Ma nutrition</div><p class="soft" style="margin:6px 0 0">Leni fixe tes calories à ton premier bilan. Ta nutrition s\'affichera ici.</p></div>';
-    else nut=nutHtml(pn,pns,new Date().toISOString().slice(0,10));
+    else nut=nutHtml(pn,pns,jourLocal());
     JA.pns=pns;
     var pc=pg.filter(function(p){return p.type==='complements'})[0],CL=(pc&&pc.contenu&&pc.contenu.liste)||[],eo=pc&&pc.contenu&&pc.contenu.eau_obj,pris=sjj.complements||[];
     var vsj=function(k){return sjj[k]==null?'':String(sjj[k]).replace('.',',')};
@@ -2468,7 +2468,7 @@ function suiviRendu(){var box=$('#su-body');if(!box)return;var vrai=!(MOI.eleve&
     var nutJour='<div class="card" data-sjbox id="su-nj">'+(obTxt?'<p class="sj-obj" style="margin-top:0">'+obTxt+'</p>':'')+'<details class="sj-comp"'+(CL.length?'':' hidden')+(grp?' open':'')+'><summary><b>Mes compléments du jour</b><span class="soft">'+CL.filter(function(o){return pris.indexOf(o.nom)>=0}).length+' / '+CL.length+'</span></summary>'+(grp?compGroupes(CL,pris):'<div class="chips" style="margin-top:8px">'+CL.map(function(o){return '<label><input type="checkbox" data-sjc value="'+esc(o.nom)+'"'+(pris.indexOf(o.nom)>=0?' checked':'')+'><span>'+esc(o.nom)+(o.dose?' · '+esc(o.dose):'')+'</span></label>'}).join('')+'</div>'+CL.map(function(o){return o.moment?'<small class="soft" style="display:block;font-size:11px">'+esc(o.nom)+' : '+esc(o.moment)+'</small>':''}).join(''))+'</details>'+
       '<label class="q" style="margin-top:'+(CL.length?'12':'0')+'px"><span>Note du jour pour Leni</span><textarea data-sjx="note" maxlength="500" placeholder="Ex. repas de famille ce midi, faim en fin de journée">'+esc(sjj.note||'')+'</textarea></label><p class="soft" style="font-size:11px;margin:6px 0 0">Enregistré tout seul.</p></div>';
     var po=me.filter(function(x){return x.poids}).map(function(x){return {d:x.jour,v:x.poids}});
-    var auj0=new Date().toISOString().slice(0,10),pa=me.filter(function(x){return x.poids&&String(x.jour).slice(0,10)===auj0}).pop(),d7=new Date(Date.now()-6*864e5).toISOString().slice(0,10),p7=me.filter(function(x){return x.poids&&String(x.jour).slice(0,10)>=d7}),moy=p7.length?p7.reduce(function(a,x){return a+(+x.poids)},0)/p7.length:null;
+    var auj0=jourLocal(),pa=me.filter(function(x){return x.poids&&String(x.jour).slice(0,10)===auj0}).pop(),d7=jourLocal(-6),p7=me.filter(function(x){return x.poids&&String(x.jour).slice(0,10)>=d7}),moy=p7.length?p7.reduce(function(a,x){return a+(+x.poids)},0)/p7.length:null;
     var poids='<div class="card" id="su-pj"><div class="eyebrow">Poids du jour</div>'+(pa?'<p style="margin:8px 0 4px"><b style="font-size:22px">'+nb(pa.poids)+' kg</b> <span class="soft">à '+esc(pa.heure||'–')+(pa.selles?' · selles '+esc(pa.selles):'')+'</span></p>':'<p class="soft" style="margin:6px 0">Pèse-toi le matin, à jeun, après être allé aux toilettes si possible.</p>')+
       '<div class="row"><input type="text" id="su-poids" inputmode="decimal" placeholder="'+(pa?'Corriger (kg)':'Poids du jour (kg)')+'" aria-label="Poids du jour"><button class="btn small" type="button" id="su-poids-ok" data-id="'+(pa?pa.id:'')+'">'+(pa?'Corriger':'Enregistrer')+'</button></div>'+
       '<div class="su-selles" role="group" aria-label="Selles"><span class="soft">Selles</span>'+['avant','après','pas encore'].map(function(o){return '<button type="button" data-selles="'+o+'" class="'+(pa&&pa.selles===o?'on':'')+'">'+o+'</button>'}).join('')+'</div>'+
@@ -2597,7 +2597,7 @@ document.addEventListener('click',function(e){var t=e.target;
   if(t.closest('[data-cs-reduire]')){CS.mini=true;csRendu();window.scrollTo(0,0);return}
   if(t.closest('[data-cs-reprendre]')){CS.mini=false;csRendu();var cz=$('#cs');if(cz)cz.scrollIntoView({block:'start'});return}
   var g=t.closest('[data-cs-go]');if(g){CS.mini=false;if(csCours()){toast('Une séance est déjà en cours');return}if(APERCU)toast('Aperçu : séance d\'essai, rien n\'est enregistré chez l\'élève');var j=((CS.pe&&CS.pe.contenu.jours)||[])[+g.getAttribute('data-cs-go')];if(!j)return;var RG=csLit(CS_R,{});csEcrit(CS_F,null);
-    csEcrit(CS_K,{email:MOI.email,programme_id:CS.pe.id,seance:j.nom,jour:new Date().toISOString().slice(0,10),heure:new Date().toTimeString().slice(0,5),debut:Date.now(),lieu:csLieuHab(),
+    csEcrit(CS_K,{email:MOI.email,programme_id:CS.pe.id,seance:j.nom,jour:jourLocal(),heure:new Date().toTimeString().slice(0,5),debut:Date.now(),lieu:csLieuHab(),
       exos:(j.exos||[]).map(function(x){var n=parseInt(x.s,10)||3,nw=Math.min(4,+((String(x.ech||'').match(/(\d+)\s*$/)||[])[1]||0));var mk=function(w){return {kg:null,reps:null,rir:null,ok:false,w:w||undefined}};
         return {n:x.n,m:x.m||'',s:x.s,r:x.r,int:x.int||'',rep:x.rep||'',regp:x.reg||'',exe:x.ex||'',ech:x.ech||'',reglage:RG[exN(x.n)]||'',note:'',series:Array.apply(null,{length:nw}).map(function(){return mk(1)}).concat(Array.apply(null,{length:n}).map(function(){return mk()}))}})});
     csRendu();window.scrollTo(0,0);return}
@@ -2645,13 +2645,15 @@ $('#su-body').addEventListener('input',suReste);
 /* ===== Journal alimentaire (Leni 29/11) : repas par repas, base Open Food Facts + « Mes aliments », scan du code-barres.
    Open Food Facts ne reçoit que le texte cherché ou le code-barres, jamais qui cherche. Réservé aux faux élèves et au mode athlète avant la bascule. ===== */
 var JA={jour:null,pn:null,lignes:[],mes:null,repas:null,choix:null};
-function jaJour(){return JA.jour||new Date().toISOString().slice(0,10)}
+/* Jour de suivi en heure locale, qui bascule à 4 h du matin : un repas ou une pesée après minuit compte pour la veille (Leni 29/11 : l'app suivait l'heure UTC) */
+function jourLocal(dj){var d=new Date(Date.now()-4*36e5+(dj||0)*864e5);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function jaJour(){return JA.jour||jourLocal()}
 function jaCible(){var c=JA.pn&&JA.pn.contenu;if(!c||!c.on)return null;var d=new Date(jaJour()+'T12:00:00'),jd=(d.getDay()+6)%7,on=(c.jours||[])[jd]!=='off',m=on?c.on:c.off;return {on:on,kcal:kcal(m),p:m.p,g:m.g,l:m.l}}
 /* % de diète du bilan (Leni 29/11) : calculé depuis le journal des 7 derniers jours face aux objectifs du jour (ON/OFF), modifiable */
 function jaCibleJ(j){var c=JA.pn&&JA.pn.contenu;if(!c||!c.on)return null;var d=new Date(j+'T12:00:00'),jd=(d.getDay()+6)%7,on=(c.jours||[])[jd]!=='off',m=on?c.on:c.off;return {kcal:kcal(m),p:m.p,g:m.g,l:m.l}}
 function dieteScore(L){var J={};L.forEach(function(x){(J[x.jour]||(J[x.jour]=[])).push(x)});var sc=[];Object.keys(J).forEach(function(j){var c=jaCibleJ(j);if(!c)return;var t=jaTot(J[j]),e=[];['kcal','p','g','l'].forEach(function(k){if(c[k]>0)e.push(Math.min(1,Math.abs(t[k]-c[k])/c[k]))});if(e.length)sc.push(100*(1-e.reduce(function(a,b){return a+b},0)/e.length))});return sc.length?{pc:Math.round(sc.reduce(function(a,b){return a+b},0)/sc.length),n:sc.length}:null}
 function suDieteAuto(){var l=$$('#su-form [data-sq]').filter(function(x){return /^diète/i.test(($('span',x)||{}).textContent||'')})[0];if(!l||!sb||!MOI.email||!(JA.pn&&JA.pn.contenu&&JA.pn.contenu.on))return;var inp=$('input',l);if(!inp||inp.value)return;
-  var dB=new Date(Date.now()-6*864e5).toISOString().slice(0,10);sb.from('journal_alim').select('jour,kcal,p,g,l').eq('email',MOI.email).gte('jour',dB).then(function(r){var s=dieteScore((r&&r.data)||[]);if(!s||inp.value)return;inp.value=String(s.pc);if(!$('.su-auto',l)){var m=document.createElement('small');m.className='soft su-auto';m.style.cssText='display:block;font-size:12px;margin-top:4px';m.textContent='Calculé tout seul depuis ton journal ('+s.n+' jour'+(s.n>1?'s':'')+' remplis), face à tes objectifs. Tu peux le changer.';l.appendChild(m)}})}
+  var dB=jourLocal(-6);sb.from('journal_alim').select('jour,kcal,p,g,l').eq('email',MOI.email).gte('jour',dB).then(function(r){var s=dieteScore((r&&r.data)||[]);if(!s||inp.value)return;inp.value=String(s.pc);if(!$('.su-auto',l)){var m=document.createElement('small');m.className='soft su-auto';m.style.cssText='display:block;font-size:12px;margin-top:4px';m.textContent='Calculé tout seul depuis ton journal ('+s.n+' jour'+(s.n>1?'s':'')+' remplis), face à tes objectifs. Tu peux le changer.';l.appendChild(m)}})}
 function jaTot(L){return L.reduce(function(a,x){a.kcal+=+x.kcal||0;a.p+=+x.p||0;a.g+=+x.g||0;a.l+=+x.l||0;return a},{kcal:0,p:0,g:0,l:0})}
 /* Objectifs par repas (macro tracking, Leni 29/11) : contenu.repas_obj = {on:{"Repas 1":{p,g,l}},off:{...}} ; kcal calculées depuis les macros */
 function jaRepasObj(n){var c=JA.pn&&JA.pn.contenu,ci=jaCible();if(!c||!c.repas_obj||!ci)return null;var o=(c.repas_obj[ci.on?'on':'off']||{})[n];if(!o||!(o.p||o.g||o.l))return null;return {kcal:kcal(o),p:+o.p||0,g:+o.g||0,l:+o.l||0}}
@@ -2659,7 +2661,7 @@ function jaMini(t,o){var b=function(lab,v,c,u){var pc=c?Math.min(100,Math.round(
   return '<div class="ja-mini">'+b('kcal',t.kcal,o.kcal,'')+b('P',t.p,o.p,' g')+b('G',t.g,o.g,' g')+b('L',t.l,o.l,' g')+'</div>'}
 function jaBarre(nom,v,c,u){var pc=c?Math.min(100,Math.round(v/c*100)):0,re=c?Math.round(c-v):null;return '<div class="ja-b"><div><b>'+nom+'</b><span>'+Math.round(v)+(c?' / '+Math.round(c):'')+' '+u+'</span></div><i><em style="width:'+pc+'%"'+(c&&v>c*1.05?' class="trop"':'')+'></em></i>'+(re!==null?'<small>'+(re>=0?'reste '+re+' '+u:'+'+(-re)+' '+u+' au-dessus'):'')+'</small></div>'}
 /* Carte « Ma nutrition » : suit le jour choisi dans le journal ; toucher un jour de la semaine change de jour (Leni 29/11) */
-function nutHtml(pn,pns,j){var c=pn.contenu,d=new Date(j+'T12:00:00'),jd=(d.getDay()+6)%7,on=(c.jours||[])[jd]!=='off',m=on?c.on:c.off,auj=j===new Date().toISOString().slice(0,10);
+function nutHtml(pn,pns,j){var c=pn.contenu,d=new Date(j+'T12:00:00'),jd=(d.getDay()+6)%7,on=(c.jours||[])[jd]!=='off',m=on?c.on:c.off,auj=j===jourLocal();
   return '<div class="card" id="su-nut"><div class="eyebrow">Ma nutrition · '+(auj?'aujourd\'hui':['lundi','mardi','mercredi','jeudi','vendredi','samedi','dimanche'][jd]+' '+jourCourt(j))+' jour '+(on?'ON':'OFF')+'</div>'+progMenu(pns||[],pn,'diete')+'<div class="bi-k" style="margin-top:8px"><span>Calories<b>'+kcal(m)+'</b></span><span>Protéines<b>'+m.p+' g</b></span><span>Glucides<b>'+m.g+' g</b></span><span>Lipides<b>'+m.l+' g</b></span></div><div class="nu-s">'+JRS.map(function(n,i){var o=(c.jours||[])[i]!=='off';return '<div>'+n+'<br><button type="button" data-nujour="'+i+'" aria-label="Voir '+n+'" class="'+(o?'':'off')+'"'+(i===jd?' style="outline:2px solid var(--creme)"':'')+'>'+(o?'ON':'OFF')+'</button></div>'}).join('')+'</div></div>'}
 /* Journal façon Fitbrothers (Leni 29/11) : toucher un aliment pour changer le grammage ou le repas, ajout rapide, dupliquer un repas */
 function jaLigne(x,noms){var ed=JA.ed===x.id,m=Math.round(x.kcal||0)+' kcal · P '+nb(x.p,1)+' · G '+nb(x.g,1)+' · L '+nb(x.l,1);
@@ -2683,7 +2685,7 @@ function jaPlats(){if(JA.plats)return Promise.resolve(JA.plats);return sb.from('
 function jaPlTot(p){var t=jaTot(p.items||[]);return Math.round(t.kcal)+' kcal · P '+Math.round(t.p)+' · G '+Math.round(t.g)+' · L '+Math.round(t.l)}
 function jaNum(v){var x=parseFloat(String(v||'').replace(',','.'));return isNaN(x)?null:x}
 function jaRendu(){var box=$('#ja');if(!box||!sb||!MOI.email)return;if(!JA.plats&&!JA.plCh){JA.plCh=1;jaPlats().then(function(){jaRendu()},function(){JA.plats=[]})}var j=jaJour(),nc=$('#su-nut');if(nc&&JA.pn&&JA.pn.contenu&&JA.pn.contenu.on){var t0=document.createElement('div');t0.innerHTML=nutHtml(JA.pn,JA.pns,j);nc.replaceWith(t0.firstChild)}
-  sb.from('journal_alim').select('*').eq('email',MOI.email).eq('jour',j).order('id').then(function(r){JA.lignes=(r&&r.data)||[];var L=JA.lignes,t=jaTot(L),c=jaCible(),auj=j===new Date().toISOString().slice(0,10);
+  sb.from('journal_alim').select('*').eq('email',MOI.email).eq('jour',j).order('id').then(function(r){JA.lignes=(r&&r.data)||[];var L=JA.lignes,t=jaTot(L),c=jaCible(),auj=j===jourLocal();
     var noms=[];L.forEach(function(x){if(noms.indexOf(x.repas)<0)noms.push(x.repas)});['Repas 1','Repas 2','Repas 3','Repas 4','Repas 5'].forEach(function(n){if(noms.indexOf(n)<0)noms.push(n)});
     noms.sort(function(a,b){var na=+(a.match(/\d+/)||[99])[0],nb2=+(b.match(/\d+/)||[99])[0];if(/déj/i.test(a))na=0;if(/déj/i.test(b))nb2=0;return na-nb2||a.localeCompare(b)});
     box.innerHTML='<div class="ja-nav"><button type="button" class="btn ghost small" data-jaj="-1" aria-label="Jour précédent">‹</button><b>'+(auj?'Aujourd\'hui':jourCourt(j))+(c?' · jour '+(c.on?'ON':'OFF'):'')+'</b><button type="button" class="btn ghost small" data-jaj="1" aria-label="Jour suivant"'+(auj?' disabled':'')+'>›</button></div>'+
@@ -2780,7 +2782,7 @@ function compGroupes(CL,pris){var G=[];CL.forEach(function(o){var g=o.groupe||'A
     '<div class="cg-d" hidden>'+L.map(function(o){var lib=compLib(o.nom);return '<label class="cg-i"><input type="checkbox" data-sjc value="'+esc(o.nom)+'"'+(pris.indexOf(o.nom)>=0?' checked':'')+'><span><b>'+esc(o.nom)+'</b>'+(o.dose?' <span class="soft">· '+esc(o.dose)+'</span>':'')+(o.moment?'<small>'+esc(o.moment)+'</small>':'')+(lib?'<small class="soft">'+esc(lib)+'</small>':'')+'</span></label>'}).join('')+'</div></div>'}).join('')}
 function cgMaj(){$$('#su-nj .cg').forEach(function(g){var c=$$('[data-sjc]',g),k=c.filter(function(i){return i.checked}).length,h=$('[data-sjg]',g);if(h){h.checked=k===c.length;h.indeterminate=k>0&&k<c.length}var n=$('.cg-n',g);if(n)n.textContent=k+' / '+c.length})}
 /* Suivi du jour (eau, pas, sommeil, compléments) : enregistré tout seul, sans bouton (reco Fitbrothers) */
-var SJT=null;function sjSauve(){clearTimeout(SJT);SJT=setTimeout(function(){var c=$('#su-body');if(!c||!$('[data-sjbox]',c)||!MOI.email)return;var o={email:MOI.email,jour:new Date().toISOString().slice(0,10)};
+var SJT=null;function sjSauve(){clearTimeout(SJT);SJT=setTimeout(function(){var c=$('#su-body');if(!c||!$('[data-sjbox]',c)||!MOI.email)return;var o={email:MOI.email,jour:jourLocal()};
   $$('[data-sjx]',c).forEach(function(i){o[i.getAttribute('data-sjx')]=(i.value||'').trim()||null});
   $$('[data-sj]',c).forEach(function(i){var v=parseFloat((i.value||'').replace(',','.'));var k=i.getAttribute('data-sj');o[k]=isNaN(v)?null:(/^(pas|cardio_min|satiete|stress)$/.test(k)?Math.round(v):v)});
   if($('#su-nj',c))o.complements=$$('[data-sjc]',c).filter(function(i){return i.checked}).map(function(i){return i.value});
@@ -2798,7 +2800,7 @@ $('#su-body').addEventListener('click',function(e){var m=e.target.closest('[data
   var n=e.target.closest('[data-n5]');if(n){$$('[data-n5]',n.parentNode).forEach(function(b){b.classList.toggle('on',b===n)});suReste();return}
   if(e.target.id==='su-poids-ok'){var v=parseFloat(($('#su-poids').value||'').replace(',','.'));if(!(v>30&&v<300)){toast('Écris ton poids en kg');return}
     var id=e.target.getAttribute('data-id'),hh=new Date().toTimeString().slice(0,5),se=($('#su-pj [data-selles].on')||{}).getAttribute?$('#su-pj [data-selles].on').getAttribute('data-selles'):null,o={poids:v,heure:hh,selles:se};
-    (id?sb.from('mesures').update(o).eq('id',id):sb.from('mesures').insert(Object.assign({email:MOI.email,jour:new Date().toISOString().slice(0,10)},o))).then(function(r){toast(r&&r.error?'Erreur, réessaie':'Poids enregistré à '+hh);if(!(r&&r.error))suiviRendu()});return}
+    (id?sb.from('mesures').update(o).eq('id',id):sb.from('mesures').insert(Object.assign({email:MOI.email,jour:jourLocal()},o))).then(function(r){toast(r&&r.error?'Erreur, réessaie':'Poids enregistré à '+hh);if(!(r&&r.error))suiviRendu()});return}
   var sl=e.target.closest('[data-selles]');if(sl){$$('#su-pj [data-selles]').forEach(function(b){b.classList.toggle('on',b===sl&&!b.classList.contains('on'))});var pid=$('#su-poids-ok').getAttribute('data-id');if(pid){var on=$('#su-pj [data-selles].on');sb.from('mesures').update({selles:on?on.getAttribute('data-selles'):null}).eq('id',pid).then(function(r){toast(r&&r.error?'Erreur, réessaie':'Enregistré')})}return}
   if(e.target.id==='su-envoi'){var o={email:MOI.email,semaine_du:lundi(0)},rep=[];
     $$('#su-form [data-sq]').forEach(function(l){var q=$('span',l).textContent,t=l.getAttribute('data-t'),v=t==='n5'?(($('.on',l)||{}).textContent||''):(t==='f'?'':($('input,textarea',l).value||'').trim());if(!v)return;rep.push(q+' : '+v);
@@ -2828,7 +2830,7 @@ function orangeSemaines(x){var W={};(x._sj||[]).filter(function(j){return j.adhe
 
 /* Échéance (scène, objectif) : semaines restantes + timeline sous les yeux */
 function echeance(x){var sc=(x._pr||[]).filter(function(e){return e.scene}).map(function(e){return {d:e.jour,t:e.titre}}),ob=(x._re||[]).filter(function(r){return r.type==='objectif'&&r.jour}).map(function(r){return {d:r.jour,t:r.texte}});
-  var l=sc.concat(ob).filter(function(e){return e.d>=new Date().toISOString().slice(0,10)}).sort(function(a,b){return a.d<b.d?-1:1});return l[0]||null}
+  var l=sc.concat(ob).filter(function(e){return e.d>=jourLocal()}).sort(function(a,b){return a.d<b.d?-1:1});return l[0]||null}
 function prepaLigne(x){var e=echeance(x),pr=(x._pr||[]).slice().sort(function(a,b){return a.jour<b.jour?-1:1});if(!e&&!pr.length)return '';
   var sem=e?Math.max(0,Math.ceil(joursAvant(new Date(e.d+'T12:00:00'))/7)):null;
   return (e?'<p style="margin:0;font-size:14px">🎯 <b>'+esc(e.t)+'</b> · dans <b>'+sem+' semaine'+(sem>1?'s':'')+'</b> ('+jourCourt(e.d)+')</p>':'')+(pr.length?'<div class="tl">'+pr.map(function(p){return '<span class="'+(p.fait?'ok':'')+(p.scene?' sc':'')+'">'+jourCourt(p.jour)+' · '+esc(p.titre)+'</span>'}).join('')+'</div>':'')}
@@ -2866,7 +2868,7 @@ function progression(x){var sl=x._sl||[];if(!sl.length)return null;var E={},def=
     F.filter(function(e){return !pris[e.n]}).forEach(function(e){al.push(e.n+' : '+(e.etat==='baisse'?'baisse':'stagne')+' depuis '+e.ns+' semaines'+(e.freq>=2?' alors qu\'il revient '+e.freq+' fois par semaine : revoir l\'exécution ou changer l\'exercice':' : regarder l\'exécution'))})}
   /* Même jour (Leni 28/11) : presque tout baisse le même jour. Une seule fois = donnée isolée (info) ; le même jour de la semaine
      2 semaines ou plus = alerte, regarder ce qu'il a mangé ce jour-là (ordre et heure des repas), le sommeil de la veille */
-  var PB={},D={},jr=[],lim=new Date(Date.now()-28*864e5).toISOString().slice(0,10),JS=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'];
+  var PB={},D={},jr=[],lim=jourLocal(-28),JS=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'];
   sl.slice().sort(function(a,b){return a.jour<b.jour?-1:1}).forEach(function(r){var w=semDe(r.jour),k=r.exercice,v=e1rm(r.series),h=PB[k]||{};
     var av=Object.keys(h).filter(function(z){return z<w}).map(function(z){return h[z]}),bst=av.length?Math.max.apply(null,av):null;
     if(bst&&r.jour>=lim){var d=D[r.jour]=D[r.jour]||{n:0,b:0};d.n++;if(v<bst*0.98)d.b++}if(!h[w]||v>h[w])h[w]=v;PB[k]=h});
@@ -2888,7 +2890,7 @@ function grData(x){var D={},deb=new Date(Date.now()-grJours()*864e5).toISOString
   var SE={},VO={};(x._sl||[]).forEach(function(r){(SE[r.jour]=SE[r.jour]||{})[r.seance||'']=1;VO[r.jour]=(VO[r.jour]||0)+(r.series||[]).reduce(function(t,q){return t+(+q.kg||0)*(+q.reps||0)},0)});Object.keys(SE).forEach(function(d){add('sea',d,Object.keys(SE[d]).length);add('vol',d,VO[d])});
   (x._bi||[]).forEach(function(b){add('nrj',b.semaine_du,b.energie)});
   var nu=(x._pg||[]).filter(function(p){return p.type==='nutrition'}).sort(function(a,b){return (a.debut||'')<(b.debut||'')?-1:1});
-  if(nu.length){var pts=[];nu.forEach(function(p,i){var c=p.contenu||{},on=(c.jours||[]).filter(function(j){return j!=='off'}).length,moy=Math.round((kcal(c.on||{})*on+kcal(c.off||{})*(7-on))/7);pts.push({d:(p.debut||deb)<deb?deb:p.debut,v:moy})});pts.push({d:new Date().toISOString().slice(0,10),v:pts[pts.length-1].v});D.kcalp=pts}
+  if(nu.length){var pts=[];nu.forEach(function(p,i){var c=p.contenu||{},on=(c.jours||[]).filter(function(j){return j!=='off'}).length,moy=Math.round((kcal(c.on||{})*on+kcal(c.off||{})*(7-on))/7);pts.push({d:(p.debut||deb)<deb?deb:p.debut,v:moy})});pts.push({d:jourLocal(),v:pts[pts.length-1].v});D.kcalp=pts}
   Object.keys(D).forEach(function(k){D[k].sort(function(a,b){return a.d<b.d?-1:1})});return D}
 function graphe(x,id){var D=grData(x),sel=grSel(),dispo=GR_SERIES.filter(function(s){return D[s.k]&&D[s.k].length});if(!dispo.length)return '';
   var W=340,H=150,P=14,t0=Date.now()-grJours()*864e5,t1=Date.now(),X=function(d){return P+(Date.parse(d)-t0)/(t1-t0)*(W-2*P)},svg='';
@@ -3031,7 +3033,7 @@ function coSuivi(x){var me=x._me||[],ex=x._ex||[];if(!x.test&&!me.length&&!ex.le
 /* « À traiter aujourd'hui » (go de Leni 27/11) : une seule liste, ce qui demande une action de Leni. Faux élèves exclus. */
 var MOTIF_NOM={posing:'Posing',point:'Point de suivi',decouverte:'Découverte'};
 function jourRendu(l,pal,dem,nRev){var box=$('#co-jour');if(!box)return;var T={},P={};l.forEach(function(x){P[x.email]=x.prenom;if(x.test)T[x.email]=1});
-  var it=[],auj=new Date().toISOString().slice(0,10);
+  var it=[],auj=jourLocal();
   dem.filter(function(d){return !T[d.email]}).forEach(function(d){var r=d.reponses||{},det=[r.sujet,r.categorie,r.detail||r.question].filter(Boolean).join(' · ');
     it.push('<div class="co-j"><span class="pa-s ko">Appel</span><div><b>'+esc(P[d.email]||d.email)+'</b> · '+esc(MOTIF_NOM[d.motif]||d.motif)+(det?'<small>'+esc(det)+'</small>':'')+'</div><button class="lien" type="button" data-da="'+d.id+'">Traité</button></div>')});
   l.filter(function(x){return x.actif&&!x.test}).forEach(function(x){var f=finSuivi(x);if(!f)return;var j=joursAvant(f);
@@ -3044,7 +3046,7 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
 function kpiRendu(l,pal){var box=$('#co-kpi');if(!box)return;var tst={};l.forEach(function(x){if(x.test)tst[x.email]=1});pal=(pal||[]).filter(function(x){return !tst[x.email]});var a=l.filter(function(x){return x.actif&&!x.test});
   var dem=a.filter(function(x){return x._n<ETAPES.length}).length,cal=a.filter(function(x){return !x._act||Date.now()-x._act>=7*864e5}).length;
   var fo=a.length?Math.round(a.reduce(function(s,x){return s+x._fo.length/MODULES.length},0)/a.length*100):0;
-  var auj=new Date().toISOString().slice(0,10),ret=(pal||[]).filter(function(x){return !x.paye_le&&x.echeance<auj}).length;
+  var auj=jourLocal(),ret=(pal||[]).filter(function(x){return !x.paye_le&&x.echeance<auj}).length;
   box.hidden=false;
   box.innerHTML='<button type="button" data-kf="actifs"><b>'+a.length+'</b><span>Élèves actifs</span></button>'+
     '<button type="button" data-kf="demarrage"><b>'+dem+'</b><span>En démarrage</span></button>'+
@@ -3066,17 +3068,17 @@ $('#co-list').addEventListener('click',function(e){
    else if(b.getAttribute('data-co')==='cp-add'){$('[data-cp-ed]',b.closest('.co-et')).insertAdjacentHTML('beforeend',cpLigne({}));return}
    else if(b.getAttribute('data-co')==='cp-x'){b.closest('.cp-e').remove();return}
    else if(b.getAttribute('data-co')==='cp-save'){var L=cpLit(b.closest('.co-et'));if(!L.length){toast('Ajoute au moins un complément');return}var dc=(CO.l.filter(function(y){return y.email===em})[0]._pg||[]).filter(function(p){return p.type==='complements'})[0],ct=Object.assign({},(dc&&dc.contenu)||{},{liste:L});
-     sb.from('programmes').insert({email:em,type:'complements',nom:'Compléments',version:((dc&&dc.version)||0)+1,debut:new Date().toISOString().slice(0,10),actif:true,contenu:ct}).then(function(r){toast(r&&r.error?'Erreur, réessaie':'Compléments enregistrés pour l\'élève');if(!(r&&r.error))coachRendu()});return}
+     sb.from('programmes').insert({email:em,type:'complements',nom:'Compléments',version:((dc&&dc.version)||0)+1,debut:jourLocal(),actif:true,contenu:ct}).then(function(r){toast(r&&r.error?'Erreur, réessaie':'Compléments enregistrés pour l\'élève');if(!(r&&r.error))coachRendu()});return}
    else if(b.getAttribute('data-co')==='cp-lib'){var bx=b.closest('.co-et'),L2=cpLit(bx),nm=$('[data-cp-nom]',bx).value.trim();if(!nm){toast('Donne un nom au stack');return}if(!L2.length){toast('Le stack est vide');return}
      var S=(STACKS||[]).filter(function(s){return s.nom!==nm}).concat([{nom:nm,liste:L2}]);sb.from('contenus').upsert({cle:'stacks-complements',mime:'application/json',donnees:JSON.stringify(S),base64:false,maj_le:new Date().toISOString()}).then(function(r){if(r&&r.error){toast('Erreur, réessaie');return}STACKS=S;$$('[data-cp-stack]').forEach(function(x){x.innerHTML=cpStackOpts()});$('[data-cp-nom]',bx).value='';toast('« '+nm+' » ajouté à la bibliothèque')});return}
    else if(b.getAttribute('data-co')==='pg-jour'){var pg=$('[data-pg-ed]',c);pg.insertAdjacentHTML('beforeend',pgJour({nom:'Nouveau jour',exos:[{}]}));return}
   else if(b.getAttribute('data-co')==='pg-exo'){b.closest('.pg-j').querySelector('.pg-exos').insertAdjacentHTML('beforeend',pgExo({}));return}
   else if(b.getAttribute('data-co')==='pg-save'){var jours=$$('.pg-j',c).map(function(j){return {nom:$('[data-pj]',j).value.trim()||'Jour',exos:$$('.pg-e',j).map(function(e){var g=function(k){return $('[data-pe='+k+']',e).value.trim()};var rt=g('rt'),old=$('[data-pe=rt]',e).defaultValue;return {m:g('m'),mi:g('mi'),ss:$('[data-pe=ss]',e).checked||undefined,n:g('n'),s:/^\d+$/.test(g('s'))?+g('s'):(g('s')||null),r:g('r'),int:g('int'),rir:(g('int').match(/RIR\s*(\d+)/i)||[])[1]!=null?+(g('int').match(/RIR\s*(\d+)/i))[1]:null,rep:g('rep'),reg:g('reg'),ech:g('ech')||undefined,ex:g('ex')||undefined,note:g('note'),rt:rt||null,rtfin:rt?(rt===old&&e.getAttribute('data-rtfin')?e.getAttribute('data-rtfin'):new Date(Date.now()+14*864e5).toISOString().slice(0,10)):null}}).filter(function(e){return e.n})}});
     var der=(CO.l.filter(function(y){return y.email===em})[0]._pg||[]).filter(function(p){return p.type==='entrainement'})[0];
-    sb.from('programmes').insert({email:em,type:'entrainement',nom:(der&&der.nom)||'Programme',version:((der&&der.version)||0)+1,debut:new Date().toISOString().slice(0,10),contenu:{jours:jours}}).then(function(r){toast(r&&r.error?'Erreur, réessaie':'Nouvelle version enregistrée');if(!(r&&r.error))coachRendu()});return}
+    sb.from('programmes').insert({email:em,type:'entrainement',nom:(der&&der.nom)||'Programme',version:((der&&der.version)||0)+1,debut:jourLocal(),contenu:{jours:jours}}).then(function(r){toast(r&&r.error?'Erreur, réessaie':'Nouvelle version enregistrée');if(!(r&&r.error))coachRendu()});return}
   else if(b.getAttribute('data-co')==='nu-jour'){b.textContent=b.textContent==='ON'?'OFF':'ON';b.classList.toggle('off');return}
   else if(b.getAttribute('data-co')==='nu-save'){var gv=function(k){return +$('[data-nu='+k+']',c).value||0};var der2=(CO.l.filter(function(y){return y.email===em})[0]._pg||[]).filter(function(p){return p.type==='nutrition'})[0];
-    sb.from('programmes').insert({email:em,type:'nutrition',nom:'Semaine type',version:((der2&&der2.version)||0)+1,debut:new Date().toISOString().slice(0,10),contenu:{on:{p:gv('onp'),g:gv('ong'),l:gv('onl')},off:{p:gv('offp'),g:gv('offg'),l:gv('offl')},jours:$$('[data-co=nu-jour]',c).map(function(x){return x.textContent==='ON'?'on':'off'}),repas_obj:(function(){var R={},n=0;$$('[data-nr]',c).forEach(function(i){var v=+i.value||0;if(!v)return;var a=i.getAttribute('data-nr').split('|');((R[a[0]]=R[a[0]]||{})[a[1]]=R[a[0]][a[1]]||{})[a[2]]=v;n++});return n?R:undefined})(),pas_obj:gv('pas')||null,cardio_obj:($('[data-nu=cardio]',c).value===''?null:gv('cardio'))}}).then(function(r){toast(r&&r.error?'Erreur, réessaie':'Semaine type enregistrée');if(!(r&&r.error))coachRendu()});return}
+    sb.from('programmes').insert({email:em,type:'nutrition',nom:'Semaine type',version:((der2&&der2.version)||0)+1,debut:jourLocal(),contenu:{on:{p:gv('onp'),g:gv('ong'),l:gv('onl')},off:{p:gv('offp'),g:gv('offg'),l:gv('offl')},jours:$$('[data-co=nu-jour]',c).map(function(x){return x.textContent==='ON'?'on':'off'}),repas_obj:(function(){var R={},n=0;$$('[data-nr]',c).forEach(function(i){var v=+i.value||0;if(!v)return;var a=i.getAttribute('data-nr').split('|');((R[a[0]]=R[a[0]]||{})[a[1]]=R[a[0]][a[1]]||{})[a[2]]=v;n++});return n?R:undefined})(),pas_obj:gv('pas')||null,cardio_obj:($('[data-nu=cardio]',c).value===''?null:gv('cardio'))}}).then(function(r){toast(r&&r.error?'Erreur, réessaie':'Semaine type enregistrée');if(!(r&&r.error))coachRendu()});return}
   else if(b.getAttribute('data-co')==='ex-cor'){var id=+b.getAttribute('data-ex'),ct=$('[data-exc="'+id+'"]',c).value.trim();if(!ct){toast('Écris ta correction');return}
     sb.from('executions').update({correction:ct,corrige_le:new Date().toISOString()}).eq('id',id).then(function(r){toast(r&&r.error?'Erreur, réessaie':'Correction envoyée');if(!(r&&r.error))coachRendu()});return}
   else if(b.getAttribute('data-co')==='ex-cmp'){var w=$('[data-cmp="'+b.getAttribute('data-ex')+'"]',c);if(w)w.hidden=!w.hidden;return}
@@ -3194,7 +3196,7 @@ function stat(type,cible){
   if(!sb||MOI.role==='coach'||APERCU||!ONSITE)return; // pas de stats pour le coach ni en aperçu
   try{sb.from('stats').insert({type:type,cible:String(cible).slice(0,40),source:String(SRC).slice(0,40),role:MOI.role}).then(function(){},function(){})}catch(e){}
 }
-(function(){var j=new Date().toISOString().slice(0,10);if(store('lf-visite')!==j){store('lf-visite',j);setTimeout(function(){stat('visite',(location.hash||'#accueil').slice(1)||'accueil')},1500)}})();
+(function(){var j=jourLocal();if(store('lf-visite')!==j){store('lf-visite',j);setTimeout(function(){stat('visite',(location.hash||'#accueil').slice(1)||'accueil')},1500)}})();
 document.addEventListener('click',function(e){var a=e.target.closest('[data-ev]');if(a)stat('clic',a.getAttribute('data-ev'))});
 var SU_ONG=null;
 /* Visite guidée de l'app (remplace la vidéo tuto, Leni 29/11) */
