@@ -375,6 +375,13 @@ body.rg-ouvert{overflow:hidden}
 .sj-st input{width:76px;min-width:0;text-align:center;box-sizing:border-box}.sj-st select{max-width:52%;min-width:0}
 .sj-st button{width:40px;height:40px;border-radius:12px;border:1px solid var(--filet);background:transparent;color:var(--creme);font-size:20px;line-height:1;-webkit-appearance:none;appearance:none}
 .sj-5{padding:10px 0 4px;border-top:1px solid var(--filet)}.sj-5>span{display:block;margin-bottom:6px}
+.sj-obj{font-size:13px;margin:8px 0 4px}
+.cg{border-top:1px solid var(--filet);padding:8px 0}.cg:first-child{margin-top:8px}
+.cg-h{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.cg-l,.cg-i{display:flex;align-items:flex-start;gap:10px;cursor:pointer;min-width:0}
+.cg-l input,.cg-i input{width:20px;height:20px;flex:0 0 auto;margin:2px 0 0;accent-color:var(--creme)}
+.cg-t{background:none;border:1px solid var(--filet);color:inherit;border-radius:999px;padding:5px 11px;font:inherit;font-size:12px;cursor:pointer;flex:0 0 auto}
+.cg-d{padding:4px 0 0 30px}.cg-i{padding:6px 0;font-size:14px}.cg-i small{display:block;font-size:12px;margin-top:2px;overflow-wrap:anywhere}
 .sj-comp summary{display:flex;justify-content:space-between;align-items:center;cursor:pointer;gap:10px}
 @supports (-webkit-touch-callout:none){input,select,textarea{font-size:max(16px,1em)!important}}
 .ja-i{display:flex;gap:12px;align-items:center;width:100%;text-align:left;padding:10px 12px;margin:6px 0 0;border-radius:12px;border:1px solid var(--filet);background:rgba(235,227,208,.04);color:var(--creme);font:inherit;-webkit-appearance:none;appearance:none}.ja-i.on{border-color:var(--creme)}
@@ -2379,6 +2386,7 @@ function coProgramme(x){var pg=x._pg||[];if(!x.test&&!pg.length)return '';
     '<p class="soft" style="font-size:12px;margin:14px 0 0">Semaine type nutrition (jours ON = entraînement, OFF = repos). Les kcal se calculent depuis les macros.</p>'+
     '<div class="nu-g"><span></span><span>Prot. (g)</span><span>Gluc. (g)</span><span>Lip. (g)</span><span>kcal</span><b>ON</b>'+m('on','p')+m('on','g')+m('on','l')+'<b>'+kcal(c.on||{})+'</b><b>OFF</b>'+m('off','p')+m('off','g')+m('off','l')+'<b>'+kcal(c.off||{})+'</b></div>'+
     '<div class="nu-s">'+JRS.map(function(j,i){var on=(c.jours||[])[i]!=='off';return '<div>'+j+'<br><button type="button" data-co="nu-jour" class="'+(on?'':'off')+'">'+(on?'ON':'OFF')+'</button></div>'}).join('')+'</div>'+
+    '<div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:8px"><label class="q" style="min-width:0"><span>Pas / jour</span><input type="number" style="width:100%;min-width:0;box-sizing:border-box" data-nu="pas" inputmode="numeric" value="'+esc(String(c.pas_obj||''))+'" placeholder="Ex. 10000"></label><label class="q" style="min-width:0"><span>Cardio min / jour (0 = aucun)</span><input type="number" style="width:100%;min-width:0;box-sizing:border-box" data-nu="cardio" inputmode="numeric" value="'+esc(c.cardio_obj==null?'':String(c.cardio_obj))+'"></label></div>'+
     '<button class="btn ghost small" type="button" data-co="nu-save" style="margin-top:8px">Enregistrer la semaine type</button></details>'}
 /* Réglages coach : message d'accueil (contenus « message-accueil ») et modèles de bilan */
 function modelesRendu(l){var box=$('#rg-modeles');if(!box)return;var F={hebdo:'Chaque semaine',bimensuel:'Toutes les 2 semaines',mensuel:'Chaque mois'};
@@ -2430,14 +2438,16 @@ function suiviRendu(){var box=$('#su-body');if(!box)return;var vrai=!(MOI.eleve&
     JA.pns=pns;
     var pc=pg.filter(function(p){return p.type==='complements'})[0],CL=(pc&&pc.contenu&&pc.contenu.liste)||[],eo=pc&&pc.contenu&&pc.contenu.eau_obj,pris=sjj.complements||[];
     var vsj=function(k){return sjj[k]==null?'':String(sjj[k]).replace('.',',')};
+    var OB=(pn&&pn.contenu)||{},obTxt=objTxt(OB);
     var pasx=function(lab,k,pas,u,mode){return '<div class="sj-st"><span>'+lab+(u?' <small class="soft">('+u+')</small>':'')+'</span><div><button type="button" data-sjm="'+k+'" data-d="-'+pas+'" aria-label="Moins">−</button><input type="text" inputmode="'+(mode||'decimal')+'" data-sj="'+k+'" value="'+esc(vsj(k))+'" aria-label="'+esc(lab)+'"><button type="button" data-sjm="'+k+'" data-d="'+pas+'" aria-label="Plus">+</button></div></div>'};
     var cinq=function(lab,k,bas,haut){return '<div class="sj-5"><span>'+lab+' <small class="soft">1 = '+bas+', 5 = '+haut+'</small></span><div class="su-n5">'+[1,2,3,4,5].map(function(n){return '<button type="button" data-sj5="'+k+'" data-v="'+n+'" class="'+(+sjj[k]===n?'on':'')+'">'+n+'</button>'}).join('')+'</div><input type="hidden" data-sj="'+k+'" value="'+esc(vsj(k))+'"></div>'};
-    var jour='<div class="card" id="su-jour" data-sjbox><div class="eyebrow">Ma journée</div>'+
-      pasx('Pas','pas',1000,'',"numeric")+pasx('Eau'+(eo?' · objectif '+nb(eo)+' L':''),'eau_l',0.5,'L')+pasx('Cardio','cardio_min',5,'min',"numeric")+
+    var jour='<div class="card" id="su-jour" data-sjbox><div class="eyebrow">Ma journée</div>'+(obTxt?'<p class="sj-obj">'+obTxt+'</p>':'')+
+      pasx('Pas'+(OB.pas_obj?' · objectif '+Number(OB.pas_obj).toLocaleString('fr-FR'):''),'pas',1000,'',"numeric")+pasx('Eau'+(eo?' · objectif '+nb(eo)+' L':''),'eau_l',0.5,'L')+pasx('Cardio'+(OB.cardio_obj>0?' · objectif '+OB.cardio_obj+' min':OB.cardio_obj===0?' · pas prévu':''),'cardio_min',5,'min',"numeric")+
       '<div class="sj-st"><span>Type de cardio</span><select data-sjx="cardio_type" aria-label="Type de cardio"><option value="">–</option>'+['Marche inclinée','Vélo','Elliptique','Escalier','Rameur','Course','Autre'].map(function(o){return '<option'+(sjj.cardio_type===o?' selected':'')+'>'+o+'</option>'}).join('')+'</select></div>'+
       pasx('Sommeil','sommeil_h',0.5,'h')+(av?pasx('Sel','sel_g',1,'g'):'')+cinq('Satiété','satiete','toujours faim','jamais faim')+cinq('Stress','stress','calme','très stressé')+
       '<p class="soft" style="font-size:11px;margin:10px 0 0">Enregistré tout seul.</p></div>';
-    var nutJour='<div class="card" data-sjbox id="su-nj"><details class="sj-comp"'+(CL.length?'':' hidden')+'><summary><b>Mes compléments du jour</b><span class="soft">'+pris.length+' / '+CL.length+'</span></summary><div class="chips" style="margin-top:8px">'+CL.map(function(o){return '<label><input type="checkbox" data-sjc value="'+esc(o.nom)+'"'+(pris.indexOf(o.nom)>=0?' checked':'')+'><span>'+esc(o.nom)+(o.dose?' · '+esc(o.dose):'')+'</span></label>'}).join('')+'</div>'+CL.map(function(o){return o.moment?'<small class="soft" style="display:block;font-size:11px">'+esc(o.nom)+' : '+esc(o.moment)+'</small>':''}).join('')+'</details>'+
+    var grp=CL.some(function(o){return o.groupe});setTimeout(cgMaj,0);
+    var nutJour='<div class="card" data-sjbox id="su-nj">'+(obTxt?'<p class="sj-obj" style="margin-top:0">'+obTxt+'</p>':'')+'<details class="sj-comp"'+(CL.length?'':' hidden')+(grp?' open':'')+'><summary><b>Mes compléments du jour</b><span class="soft">'+CL.filter(function(o){return pris.indexOf(o.nom)>=0}).length+' / '+CL.length+'</span></summary>'+(grp?compGroupes(CL,pris):'<div class="chips" style="margin-top:8px">'+CL.map(function(o){return '<label><input type="checkbox" data-sjc value="'+esc(o.nom)+'"'+(pris.indexOf(o.nom)>=0?' checked':'')+'><span>'+esc(o.nom)+(o.dose?' · '+esc(o.dose):'')+'</span></label>'}).join('')+'</div>'+CL.map(function(o){return o.moment?'<small class="soft" style="display:block;font-size:11px">'+esc(o.nom)+' : '+esc(o.moment)+'</small>':''}).join(''))+'</details>'+
       '<label class="q" style="margin-top:'+(CL.length?'12':'0')+'px"><span>Note du jour pour Leni</span><textarea data-sjx="note" maxlength="500" placeholder="Ex. repas de famille ce midi, faim en fin de journée">'+esc(sjj.note||'')+'</textarea></label><p class="soft" style="font-size:11px;margin:6px 0 0">Enregistré tout seul.</p></div>';
     var po=me.filter(function(x){return x.poids}).map(function(x){return {d:x.jour,v:x.poids}});
     var auj0=new Date().toISOString().slice(0,10),pa=me.filter(function(x){return x.poids&&String(x.jour).slice(0,10)===auj0}).pop(),d7=new Date(Date.now()-6*864e5).toISOString().slice(0,10),p7=me.filter(function(x){return x.poids&&String(x.jour).slice(0,10)>=d7}),moy=p7.length?p7.reduce(function(a,x){return a+(+x.poids)},0)/p7.length:null;
@@ -2725,6 +2735,28 @@ document.addEventListener('click',function(e){var t=e.target;
   if(t.closest('#ja-retour')){$('#ja-pas2').hidden=true;$('#ja-pas1').hidden=false;return}
   if(t.closest('#ja-x')||t.id==='ja-fond'){jaFerme();return}});
 document.addEventListener('input',function(e){if(e.target.id==='ja-q')jaCherche(e.target.value);if(e.target.id==='ja-g')jaCalc()});
+/* Objectifs de pas et de cardio fixés par le coach (contenu de la diète : pas_obj, cardio_obj ; Leni 29/11) */
+function objTxt(c){var a=[];if(c.pas_obj)a.push('<b>'+Number(c.pas_obj).toLocaleString('fr-FR')+' pas</b> par jour');if(c.cardio_obj>0)a.push('<b>'+c.cardio_obj+' min</b> de cardio par jour');else if(c.cardio_obj===0)a.push('pas de cardio pour l\'instant');return a.length?'Tes objectifs : '+a.join(' · '):''}
+/* Bibliothèque de compléments : posologie et précautions, affichées sous chaque complément (Leni 29/11). Repères généraux, pas un avis médical. */
+var COMP_LIB=[
+ [/cr[ée]atine/i,"3 à 5 g par jour suffisent pour la plupart des gens, à heure libre, tous les jours y compris au repos."],
+ [/caf[ée]ine/i,"30 à 60 min avant la séance. Pas dans les 8 h avant le coucher, sinon le sommeil en pâtit. 400 mg par jour au total maximum, café compris."],
+ [/b[êe]ta.?alanine/i,"Agit par accumulation : à prendre tous les jours, même au repos. Les picotements sont normaux et sans danger ; couper la dose en 2 les réduit."],
+ [/citrulline/i,"6 à 12 g de citrulline malate, 45 à 60 min avant la séance."],
+ [/taurine/i,"1 à 6 g par jour, moment libre, souvent avant la séance."],
+ [/vitamine d|d3/i,"Avec un repas qui contient des graisses (meilleure absorption). Au-delà de 4 000 UI par jour sur la durée, faire contrôler son taux sanguin de vitamine D."],
+ [/om[ée]ga/i,"Avec un repas qui contient des graisses. En 2 prises si renvois. Avis médical en cas de traitement anticoagulant."],
+ [/multivitamine/i,"Pendant un repas. Vérifier ce qu'elle apporte déjà en zinc, vitamine D et magnésium pour ne pas cumuler."],
+ [/zinc/i,"Loin (environ 2 h) des produits laitiers, du calcium et du fer, qui gênent son absorption. Avec un peu de nourriture s'il donne la nausée. 25 mg par jour au total maximum sur la durée, multivitamine comprise."],
+ [/magn[ée]sium/i,"Le soir, avec ou sans repas. Le bisglycinate est bien toléré ; si selles molles, baisser la dose. Pas en même temps que le zinc s'il est pris à forte dose."],
+ [/ashwagandha/i,"300 à 600 mg par jour, le soir ou en 2 prises. Faire des pauses (par exemple 8 semaines, puis 2 à 4 semaines d'arrêt). Avis médical en cas de grossesse, de souci de thyroïde, de maladie auto-immune ou de traitement."],
+ [/glycine/i,"3 à 10 g dans de l'eau, 30 à 60 min avant le coucher. Goût légèrement sucré."]];
+function compLib(n){var r=COMP_LIB.filter(function(x){return x[0].test(n)})[0];return r?r[1]:''}
+function compGroupes(CL,pris){var G=[];CL.forEach(function(o){var g=o.groupe||'Autres';if(G.indexOf(g)<0)G.push(g)});
+  return G.map(function(g){var L=CL.filter(function(o){return (o.groupe||'Autres')===g}),k=L.filter(function(o){return pris.indexOf(o.nom)>=0}).length;
+    return '<div class="cg"><div class="cg-h"><label class="cg-l"><input type="checkbox" data-sjg'+(k===L.length?' checked':'')+' aria-label="Tout cocher : '+esc(g)+'"><span><b>'+esc(g)+'</b> <small class="soft cg-n">'+k+' / '+L.length+'</small></span></label><button type="button" class="cg-t" data-cgt aria-expanded="false" aria-label="Voir le détail de '+esc(g)+'">Détail</button></div>'+
+    '<div class="cg-d" hidden>'+L.map(function(o){var lib=compLib(o.nom);return '<label class="cg-i"><input type="checkbox" data-sjc value="'+esc(o.nom)+'"'+(pris.indexOf(o.nom)>=0?' checked':'')+'><span><b>'+esc(o.nom)+'</b>'+(o.dose?' <span class="soft">· '+esc(o.dose)+'</span>':'')+(o.moment?'<small>'+esc(o.moment)+'</small>':'')+(lib?'<small class="soft">'+esc(lib)+'</small>':'')+'</span></label>'}).join('')+'</div></div>'}).join('')}
+function cgMaj(){$$('#su-nj .cg').forEach(function(g){var c=$$('[data-sjc]',g),k=c.filter(function(i){return i.checked}).length,h=$('[data-sjg]',g);if(h){h.checked=k===c.length;h.indeterminate=k>0&&k<c.length}var n=$('.cg-n',g);if(n)n.textContent=k+' / '+c.length})}
 /* Suivi du jour (eau, pas, sommeil, compléments) : enregistré tout seul, sans bouton (reco Fitbrothers) */
 var SJT=null;function sjSauve(){clearTimeout(SJT);SJT=setTimeout(function(){var c=$('#su-body');if(!c||!$('[data-sjbox]',c)||!MOI.email)return;var o={email:MOI.email,jour:new Date().toISOString().slice(0,10)};
   $$('[data-sjx]',c).forEach(function(i){o[i.getAttribute('data-sjx')]=(i.value||'').trim()||null});
@@ -2732,6 +2764,8 @@ var SJT=null;function sjSauve(){clearTimeout(SJT);SJT=setTimeout(function(){var 
   if($('#su-nj',c))o.complements=$$('[data-sjc]',c).filter(function(i){return i.checked}).map(function(i){return i.value});
   var cp=$('.sj-comp summary .soft',c);if(cp)cp.textContent=$$('[data-sjc]:checked',c).length+' / '+$$('[data-sjc]',c).length;
   sb.from('suivi_jour').upsert(o).then(function(r){if(r&&r.error)toast('Erreur, réessaie')})},700)}
+$('#su-body').addEventListener('change',function(e){var g=e.target.closest('[data-sjg]');if(g)$$('[data-sjc]',g.closest('.cg')).forEach(function(i){i.checked=g.checked});if(e.target.closest('.cg'))cgMaj()});
+$('#su-body').addEventListener('click',function(e){var t=e.target.closest('[data-cgt]');if(!t)return;var d=$('.cg-d',t.closest('.cg')),o=d.hidden;d.hidden=!o;t.setAttribute('aria-expanded',String(o));t.textContent=o?'Fermer':'Détail'});
 $('#su-body').addEventListener('input',function(e){if(e.target.closest('[data-sjbox]'))sjSauve()});
 $('#su-body').addEventListener('change',function(e){if(e.target.closest('[data-sjbox]'))sjSauve()});
 $('#su-body').addEventListener('click',function(e){var m=e.target.closest('[data-sjm]');if(m){var i=$('[data-sj="'+m.getAttribute('data-sjm')+'"]',m.parentNode),d=parseFloat(m.getAttribute('data-d')),v=parseFloat((i.value||'0').replace(',','.'))||0,n=Math.max(0,Math.round((v+d)*10)/10);i.value=String(n).replace('.',',');sjSauve();return}
@@ -3014,7 +3048,7 @@ $('#co-list').addEventListener('click',function(e){
     sb.from('programmes').insert({email:em,type:'entrainement',nom:(der&&der.nom)||'Programme',version:((der&&der.version)||0)+1,debut:new Date().toISOString().slice(0,10),contenu:{jours:jours}}).then(function(r){toast(r&&r.error?'Erreur, réessaie':'Nouvelle version enregistrée');if(!(r&&r.error))coachRendu()});return}
   else if(b.getAttribute('data-co')==='nu-jour'){b.textContent=b.textContent==='ON'?'OFF':'ON';b.classList.toggle('off');return}
   else if(b.getAttribute('data-co')==='nu-save'){var gv=function(k){return +$('[data-nu='+k+']',c).value||0};var der2=(CO.l.filter(function(y){return y.email===em})[0]._pg||[]).filter(function(p){return p.type==='nutrition'})[0];
-    sb.from('programmes').insert({email:em,type:'nutrition',nom:'Semaine type',version:((der2&&der2.version)||0)+1,debut:new Date().toISOString().slice(0,10),contenu:{on:{p:gv('onp'),g:gv('ong'),l:gv('onl')},off:{p:gv('offp'),g:gv('offg'),l:gv('offl')},jours:$$('[data-co=nu-jour]',c).map(function(x){return x.textContent==='ON'?'on':'off'})}}).then(function(r){toast(r&&r.error?'Erreur, réessaie':'Semaine type enregistrée');if(!(r&&r.error))coachRendu()});return}
+    sb.from('programmes').insert({email:em,type:'nutrition',nom:'Semaine type',version:((der2&&der2.version)||0)+1,debut:new Date().toISOString().slice(0,10),contenu:{on:{p:gv('onp'),g:gv('ong'),l:gv('onl')},off:{p:gv('offp'),g:gv('offg'),l:gv('offl')},jours:$$('[data-co=nu-jour]',c).map(function(x){return x.textContent==='ON'?'on':'off'}),pas_obj:gv('pas')||null,cardio_obj:($('[data-nu=cardio]',c).value===''?null:gv('cardio'))}}).then(function(r){toast(r&&r.error?'Erreur, réessaie':'Semaine type enregistrée');if(!(r&&r.error))coachRendu()});return}
   else if(b.getAttribute('data-co')==='ex-cor'){var id=+b.getAttribute('data-ex'),ct=$('[data-exc="'+id+'"]',c).value.trim();if(!ct){toast('Écris ta correction');return}
     sb.from('executions').update({correction:ct,corrige_le:new Date().toISOString()}).eq('id',id).then(function(r){toast(r&&r.error?'Erreur, réessaie':'Correction envoyée');if(!(r&&r.error))coachRendu()});return}
   else if(b.getAttribute('data-co')==='ex-cmp'){var w=$('[data-cmp="'+b.getAttribute('data-ex')+'"]',c);if(w)w.hidden=!w.hidden;return}
