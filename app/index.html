@@ -2488,7 +2488,7 @@ function suiviRendu(){var box=$('#su-body');if(!box)return;var vrai=!(MOI.eleve&
     var corps=sec==='entrainement'?carnet+(csCours()&&!CS.mini?prog.replace('<div class="card" id="su-prog">','<div class="card" id="su-prog" hidden>'):prog):sec==='nutrition'?nut+nutJour+'<div id="ja" class="card"><p class="soft">Chargement…</p></div>':sec==='bilan'?poids+jour+bil:poids+jour+carnet+bil+prog+nut+nutJour;
     box.innerHTML='<div class="su-mode" role="group" aria-label="Affichage"><button type="button" data-mode="normal" class="'+(av?'':'on')+'">Normal</button><button type="button" data-mode="avance" class="'+(av?'on':'')+'">Avancé</button></div>'+corps;
     if(sec==='nutrition'){JA.pn=pn||null;jaRendu()}
-    CS.pe=pe||null;CS.SL=SLx;csEnvoie();csReposMaj();var md0=$('#su-body .su-mode');if(md0&&csCours())md0.hidden=true;
+    CS.pe=pe||null;CS.SL=SLx;csEnvoie();csSrvReprend();csReposMaj();var md0=$('#su-body .su-mode');if(md0&&csCours())md0.hidden=true;
     suReste()})}
 /* ===== Plusieurs programmes ou diètes actifs (ex. 3 ou 5 jours selon la semaine, refeed, décharge) : l'élève choisit dans un menu (Leni 29/11) ===== */
 function progActifs(pg,t){var vus={};return pg.filter(function(p){if(p.type!==t||p.actif===false)return false;var k=exN(p.nom||'');if(vus[k])return false;vus[k]=1;return true})}
@@ -2524,7 +2524,10 @@ function csLieux(SL){var l=csLit('lf-lieux:'+(MOI.email||'').toLowerCase(),[]);(
 function csSto(){return APERCU?sessionStorage:localStorage}
 function csCle(k){return APERCU?'ap:'+(APERCU.email||APERCU.role||'x')+':'+k:k}
 function csLit(k,d){try{var v=JSON.parse(csSto().getItem(csCle(k))||'null');return v==null?d:v}catch(e){return d}}
-function csEcrit(k,v){try{if(v==null)csSto().removeItem(csCle(k));else csSto().setItem(csCle(k),JSON.stringify(v))}catch(e){}}
+function csEcrit(k,v,local){try{if(v==null)csSto().removeItem(csCle(k));else csSto().setItem(csCle(k),JSON.stringify(v))}catch(e){}if(k===CS_K&&!local)csSrvPousse(v)}
+/* Séance en cours gardée aussi en ligne (Leni 30/11 : séance Legs perdue après fermeture de l'app) : copie envoyée 1,5 s après chaque saisie, reprise à l'ouverture si le téléphone n'a plus rien */
+var CS_SRV=null;function csSrvPousse(v){if(APERCU||!sb||!MOI.email)return;clearTimeout(CS_SRV);var em=MOI.email;CS_SRV=setTimeout(function(){(v==null?sb.from('seance_cours').delete().eq('email',em):sb.from('seance_cours').upsert({email:em,data:v,maj_le:new Date().toISOString()})).then(function(){},function(){})},v==null?0:1500)}
+function csSrvReprend(){if(APERCU||!sb||!MOI.email||CS.srvOk===MOI.email)return;CS.srvOk=MOI.email;if(csCours())return;sb.from('seance_cours').select('data').eq('email',MOI.email).maybeSingle().then(function(r){var d=r&&r.data&&r.data.data;if(!d||csCours()||d.email!==MOI.email||csLit(CS_F,null))return;csEcrit(CS_K,d,1);csRendu();toast('Séance en cours reprise')},function(){})}
 /* Lieu habituel propre à chaque élève : celui de sa dernière séance enregistrée, sinon le dernier qu'il a choisi sur ce téléphone */
 function csLieuHab(){var me=(MOI.email||'').toLowerCase(),d=(CS.SL||[]).filter(function(x){return x.lieu&&(!x.email||String(x.email).toLowerCase()===me)})[0];return (d&&d.lieu)||csLit('lf-lieu:'+me,'')||''}
 function csCours(){var c=csLit(CS_K,null);return c&&c.email===MOI.email?c:null}
