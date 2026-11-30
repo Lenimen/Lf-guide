@@ -17,4 +17,9 @@ const tg=info.t.find(z=>z[0]==='Repas 2');const ty=tg[1]+15;
 for(let i=1;i<=10;i++){await tp('touchMove',info.x,info.y+(ty-info.y)*i/10);await p.waitForTimeout(40)}
 console.log('state',await p.evaluate(()=>JSON.stringify({JD:!!JD,on:JD&&JD.on,cib:JD&&JD.cib,f:!!document.querySelector('.ja-fantome')})));
 await tp('touchEnd');await p.waitForTimeout(500);
-await b.close();srv.close();console.log(OK?'✓ glisser-déposer tactile OK':'✗ glisser-déposer tactile : l\'aliment n\'a pas changé de repas');process.exit(OK?0:1)})();
+/* v95 : lâcher dans une liste du plan (Leni 30/11 : passer de Glucides à Lipides) */
+let OKG=false;p.on('console',m=>{if(/^UPDATE .*"grp":"Lipides"/.test(m.text()))OKG=true});
+await p.evaluate(()=>{JA.plan={repas:[{nom:'Repas 2',items:[{alt:'Lipides',choix:[{id:'zz',nom:'Huile test',qte:10,k:900,p:0,g:0,l:100}]}]}]};JA.skipClic=0;jaRendu()});await p.waitForTimeout(900);
+const i2=await p.evaluate(()=>{const b=document.querySelector('#ja .ja-row:not(.off) .ja-i');const g=document.querySelector('#ja .pl-g[data-grp="Lipides"]');if(!b||!g)return null;b.scrollIntoView({block:'center'});const r=b.getBoundingClientRect(),rg=g.getBoundingClientRect();return {x:r.left+r.width/2,y:r.top+r.height/2,gy:rg.top+rg.height/2}});
+console.log('i2',JSON.stringify(i2));if(i2){await tp('touchStart',i2.x,i2.y);await p.waitForTimeout(650);for(let i=1;i<=10;i++){await tp('touchMove',i2.x,i2.y+(i2.gy-i2.y)*i/10);await p.waitForTimeout(40)}await tp('touchEnd');await p.waitForTimeout(500)}
+await b.close();srv.close();console.log(OK?'✓ glisser-déposer tactile OK':'✗ glisser-déposer tactile : l\'aliment n\'a pas changé de repas');console.log(OKG?'✓ glisser vers une liste OK':'✗ glisser vers une liste (Lipides) : grp non écrit');process.exit(OK&&OKG?0:1)})();
