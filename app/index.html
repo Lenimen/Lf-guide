@@ -2822,9 +2822,10 @@ document.addEventListener('input',function(e){if(e.target.id==='ja-q')jaCherche(
 function objTxt(c){var a=[];if(c.pas_obj)a.push('<b>'+Number(c.pas_obj).toLocaleString('fr-FR')+' pas</b> par jour');if(c.cardio_obj>0)a.push('<b>'+c.cardio_obj+' min</b> de cardio par jour');else if(c.cardio_obj===0)a.push('pas de cardio pour l\'instant');return a.length?'Tes objectifs : '+a.join(' · '):''}
 /* Bibliothèque de compléments : posologie et précautions, affichées sous chaque complément (Leni 29/11). Repères généraux, pas un avis médical. */
 var COMP_LIB=[
+ [/berb[ée]rine/i,"Souvent 500 mg 2 à 3 fois par jour, au début des repas. Peut gêner la digestion au départ et interagit avec certains médicaments (dont ceux du diabète) : en parler à un médecin avant d'en prendre."],
  [/cr[ée]atine/i,"3 à 5 g par jour suffisent pour la plupart des gens, à heure libre, tous les jours y compris au repos."],
  [/caf[ée]ine/i,"30 à 60 min avant la séance. Pas dans les 8 h avant le coucher, sinon le sommeil en pâtit. 400 mg par jour au total maximum, café compris."],
- [/b[êe]ta.?alanine/i,"Agit par accumulation : à prendre tous les jours, même au repos. Les picotements sont normaux et sans danger ; couper la dose en 2 les réduit."],
+ [/b[êe]ta.?alanine/i,"Agit par accumulation : à prendre tous les jours, même au repos. Les picotements sont normaux et sans danger ; répartir la dose sur les repas de la journée (ex. 4,2 g en 3 ou 4 prises) les limite."],
  [/citrulline/i,"6 à 12 g de citrulline malate, 45 à 60 min avant la séance."],
  [/taurine/i,"1 à 6 g par jour, moment libre, souvent avant la séance."],
  [/vitamine d|d3/i,"Avec un repas qui contient des graisses (meilleure absorption). Au-delà de 4 000 UI par jour sur la durée, faire contrôler son taux sanguin de vitamine D."],
