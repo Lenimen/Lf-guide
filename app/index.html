@@ -460,6 +460,9 @@ body.rg-ouvert{overflow:hidden}
 #co-bilan>*,.bi-barre>*{min-width:0}.bi-nav{min-width:0;max-width:100%}
 .bi-nav{display:flex;gap:6px;overflow-x:auto;width:100%;scrollbar-width:none}.bi-nav button{flex:none;padding:5px 10px;border-radius:999px;border:1px solid var(--filet);background:transparent;color:var(--doux);font:inherit;font-size:12px;cursor:pointer}
 .bi-et{scroll-margin-top:110px}
+.rec-barre{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--tab-h) + 12px + env(safe-area-inset-bottom,0px));z-index:60;display:flex;align-items:center;gap:8px;background:var(--carte);border:1px solid var(--filet);border-radius:999px;padding:6px 8px 6px 14px;box-shadow:0 8px 24px rgba(0,0,0,.35);max-width:calc(100% - 24px);box-sizing:border-box;white-space:nowrap}
+.rec-barre b{font-size:13px;font-variant-numeric:tabular-nums}.rec-pt{width:10px;height:10px;border-radius:50%;background:#E5484D;flex:none;animation:recpt 1.2s infinite}.rec-pt.pa{background:#F5C842;animation:none}
+@keyframes recpt{50%{opacity:.35}}.bi-ios{display:block;font-size:12px;max-width:340px;line-height:1.35}
 #bi-cam{position:fixed;right:16px;bottom:calc(var(--tab-h) + 16px + env(safe-area-inset-bottom,0px));width:140px;height:140px;border-radius:50%;object-fit:cover;transform:scaleX(-1);z-index:50;border:3px solid var(--creme);box-shadow:0 8px 24px rgba(0,0,0,.4);touch-action:none;cursor:grab}
 body.bi-focus #v-coach:not([hidden])>*:not(#co-bilan){display:none!important}
 body.bi-focus #v-coach:not([hidden]){display:block}
@@ -3408,7 +3411,7 @@ function bilanRendu(l){var box=$('#co-bilan');if(!box)return;var it=[];
       if(p&&p.al.length)r.push(p.al.length+' alerte'+(p.al.length>1?'s':'')+' entraînement');if(na)r.push(na+' vidéo'+(na>1?'s':'')+' à corriger');
       return '<button class="bi-li" type="button" data-bo="'+b.id+'"><span><b>'+esc(x.prenom)+(x.test?' <span class="pa-s">faux élève</span>':'')+'</b><small>'+(x._sem?'S'+x._sem+' · ':'')+'semaine du '+jourCourt(b.semaine_du)+(b.pense_bete?' · pense-bête commencé':'')+'</small><small class="soft">'+esc(r.join(' · '))+'</small></span><span class="bi-go">Ouvrir →</span></button>'}).join('')+'</div>';return}
   var dm=!!(navigator.mediaDevices&&navigator.mediaDevices.getDisplayMedia&&window.MediaRecorder);
-  box.hidden=false;box.innerHTML='<div class="bi-barre"><button class="btn ghost small" type="button" data-bf>← Tous les bilans ('+it.length+')</button><span class="bi-rec"><button class="btn ghost small" type="button" data-cam>'+(CAM?'📷 Masquer la bulle':'📷 Bulle caméra')+'</button>'+(dm?'<button class="btn small" type="button" data-rec>'+(REC?'⏹ Arrêter l\'enregistrement':'⏺ Enregistrer l\'écran')+'</button>':'')+'</span>'+
+  box.hidden=false;box.innerHTML='<div class="bi-barre"><button class="btn ghost small" type="button" data-bf>← Tous les bilans ('+it.length+')</button><span class="bi-rec"><button class="btn ghost small" type="button" data-cam>'+(CAM?'📷 Masquer la bulle':'📷 Bulle caméra')+'</button>'+(dm?'<button class="btn small" type="button" data-rec>'+(REC?'⏹ Arrêter l\'enregistrement':'⏺ Enregistrer l\'écran')+'</button>':'<small class="soft bi-ios">Sur iPhone et iPad, enregistre l\'écran depuis le Centre de contrôle (ça continue même hors de l\'app), puis ajoute la vidéo avec « 🎥 Vidéo ».</small>')+'</span>'+
     '<nav class="bi-nav" aria-label="Étapes du bilan">'+['Données','Photos','Poids','Entraînement','Corrections','Pense-bête','Ton bilan'].map(function(t,i){return '<button type="button" data-bin="'+(i+1)+'">'+(i+1)+' '+t+'</button>'}).join('')+'</nav></div>'+
     (dm?'':'<p class="soft" style="font-size:12px;margin:0">Sur iPad ou iPhone : active la bulle caméra, puis lance l\'enregistrement de l\'écran depuis le centre de contrôle (micro activé). La bulle sera dans la vidéo.</p>')+
     [ouv].map(function(o){var b=o.b,x=o.x,pr=(x._bi||[]).filter(function(y){return y.semaine_du<b.semaine_du&&y.poids})[0],d=pr&&b.poids?b.poids-pr.poids:null,P=pr||{},f5=function(v){return v?v+'/5':''};
@@ -3427,28 +3430,51 @@ function bilanRendu(l){var box=$('#co-bilan');if(!box)return;var it=[];
         et(6,'À dire pendant le bilan')+'<textarea data-pb="'+b.id+'" maxlength="2000" placeholder="Tes modifs et tes constats, au fil de l\'analyse. Ce pense-bête reste affiché pendant que tu enregistres." aria-label="Pense-bête" style="min-height:80px">'+esc(b.pense_bete||'')+'</textarea>'+
         (pos.length?'<p class="soft" style="font-size:12px;margin:6px 0 0">Posing à corriger pendant le bilan</p>'+pos.map(cor).join(''):'')+
         et(7,'Ton bilan')+'<textarea data-br="'+b.id+'" maxlength="1500" placeholder="Bilan écrit (facultatif si tu envoies une vidéo ou un vocal)" aria-label="Ta réponse" style="min-height:70px"></textarea>'+recPret(b.id)+
-        '<div class="bi-bt"><label class="btn ghost small"><input type="file" accept="video/*" capture="user" hidden data-bv="'+b.id+'">🎥 Vidéo</label><label class="btn ghost small"><input type="file" accept="audio/*" capture hidden data-bv="'+b.id+'">🎙️ Vocal</label><button class="btn small" type="button" data-bt="'+b.id+'">Envoyer et marquer traité</button></div></div>'}).join('')}
+        '<div class="bi-bt"><label class="btn ghost small"><input type="file" accept="video/*" hidden data-bv="'+b.id+'">🎥 Vidéo</label><label class="btn ghost small"><input type="file" accept="audio/*" capture hidden data-bv="'+b.id+'">🎙️ Vocal</label><button class="btn small" type="button" data-bt="'+b.id+'">Envoyer et marquer traité</button></div></div>'}).join('')}
 var BO=null,BL=[],BIDS=[],CAM=null,REC=null,RECS={};
 /* Pense-bête gardé (décision 28/11) : historique daté dans la fiche, rappelé en tête du bilan suivant */
 function pbAvant(x,b){var a=(x._bi||[]).filter(function(y){return y.semaine_du<b.semaine_du&&y.pense_bete})[0];return a?'<p class="bi-ia" style="margin:0"><em>La semaine dernière tu as dit ('+jourCourt(a.semaine_du)+')</em>'+esc(a.pense_bete)+'</p>':''}
 function pbHisto(x){var l=(x._bi||[]).filter(function(y){return y.pense_bete&&y.traite_le}).slice(0,8);return l.length?'<details class="pb-h" style="margin:8px 0"><summary style="cursor:pointer;font-size:13px">Tes pense-bêtes de bilan ('+l.length+')</summary>'+l.map(function(y){return '<p style="font-size:13px;margin:6px 0;white-space:pre-wrap"><small class="soft">Semaine du '+jourCourt(y.semaine_du)+'</small><br>'+esc(y.pense_bete)+'</p>'}).join('')+'</details>':''}
-function recPret(id){var r=RECS[id];return '<p class="soft" id="bi-recok" style="font-size:12px;margin:0">'+(r?'Enregistrement de l\'écran prêt ('+Math.floor(r.s/60)+' min '+('0'+r.s%60).slice(-2)+') · <a href="'+r.u+'" download="bilan-'+id+'.webm">Télécharger</a>. L\'envoi à l\'élève s\'active à la bascule.':'')+'</p>'}
-function biOuvre(id){BO=id;bilanRendu(BL);scrollTo(0,0)}
+function recPret(id){var l=RECS[id]||[];return '<div id="bi-recok" class="soft" style="font-size:12px;margin:0">'+l.map(function(r,i){var ext=/mp4/.test(r.mime||'')?'mp4':'webm';return '<p style="margin:2px 0">'+(r.ret?'Retrouvé après fermeture · ':'')+'Partie '+(i+1)+' ('+Math.floor(r.s/60)+' min '+('0'+r.s%60).slice(-2)+') · <a href="'+r.u+'" download="bilan-'+id+'-'+(i+1)+'.'+ext+'">Télécharger</a> · <button type="button" class="lien" data-rec-suppr="'+id+'|'+r.part+'">Supprimer</button></p>'}).join('')+(l.length?'<p style="margin:2px 0">Pour continuer, « Enregistrer l\'écran » ajoute une partie. L\'envoi à l\'élève s\'active à la bascule.</p>':'')+'</div>'}
+function biOuvre(id){BO=id;bilanRendu(BL);scrollTo(0,0);recCharge()}
 function camBulle(){var v=$('#bi-cam');if(CAM){CAM.getTracks().forEach(function(t){t.stop()});CAM=null;if(v)v.remove();bilanRendu(BL);return}
   if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)){toast('Caméra indisponible sur cet appareil');return}
   navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:480,height:480},audio:false}).then(function(st){CAM=st;v=document.createElement('video');v.id='bi-cam';v.autoplay=true;v.muted=true;v.setAttribute('playsinline','');v.srcObject=st;document.body.appendChild(v);
     var dx=0,dy=0,on=false;v.addEventListener('pointerdown',function(e){on=true;var r=v.getBoundingClientRect();dx=e.clientX-r.left;dy=e.clientY-r.top;v.setPointerCapture(e.pointerId)});
     v.addEventListener('pointermove',function(e){if(!on)return;v.style.left=Math.max(0,Math.min(innerWidth-v.offsetWidth,e.clientX-dx))+'px';v.style.top=Math.max(0,Math.min(innerHeight-v.offsetHeight,e.clientY-dy))+'px';v.style.right='auto';v.style.bottom='auto'});
     v.addEventListener('pointerup',function(){on=false});bilanRendu(BL)}).catch(function(){toast('Caméra refusée ou indisponible')})}
-function ecranRec(id){if(REC){REC.stop();return}
+/* Enregistrement des bilans (Leni 01/12) : pause et reprise ; barre fixe visible sur toutes les pages (changer d'onglet dans l'app ne coupe rien) ;
+   chaque seconde enregistrée est gardée dans l'appareil (IndexedDB) : si l'app ou l'onglet se ferme, l'enregistrement est retrouvé,
+   téléchargeable, et on peut continuer avec une nouvelle partie. */
+var RDB=null,RECT=null;
+function rdb(){return RDB||(RDB=new Promise(function(ok,ko){try{var q=indexedDB.open('lf-rec',1);q.onupgradeneeded=function(){q.result.createObjectStore('ch',{autoIncrement:true})};q.onsuccess=function(){ok(q.result)};q.onerror=function(){ko(q.error)}}catch(e){ko(e)}}))}
+function rdbPut(o){return rdb().then(function(d){return new Promise(function(ok){var t=d.transaction('ch','readwrite');t.objectStore('ch').add(o);t.oncomplete=ok;t.onerror=ok})}).catch(function(){})}
+function rdbTout(){return rdb().then(function(d){return new Promise(function(ok){var L=[],c=d.transaction('ch','readonly').objectStore('ch').openCursor();c.onsuccess=function(){var k=c.result;if(k){L.push({k:k.key,v:k.value});k.continue()}else ok(L)};c.onerror=function(){ok(L)}})}).catch(function(){return []})}
+function rdbSuppr(id,part){return rdbTout().then(function(L){return rdb().then(function(d){return new Promise(function(ok){var t=d.transaction('ch','readwrite'),st=t.objectStore('ch');L.forEach(function(x){if(x.v.id===id&&(part==null||x.v.part===part))st.delete(x.k)});t.oncomplete=ok;t.onerror=ok})})}).catch(function(){})}
+function recCharge(){if(MOI.role!=='coach')return Promise.resolve(0);return rdbTout().then(function(L){var G={},n=0;L.forEach(function(x){var v=x.v,k=v.id+'|'+v.part;(G[k]=G[k]||{id:v.id,part:v.part,mime:v.mime,ch:[],ms:0}).ch.push(v);G[k].ms=Math.max(G[k].ms,v.ms||0)});
+  Object.keys(G).forEach(function(k){var g=G[k];if(REC&&REC.id===g.id&&REC.part===g.part)return;var l=RECS[g.id]=RECS[g.id]||[];if(l.some(function(q){return q.part===g.part}))return;g.ch.sort(function(a,b){return a.i-b.i});
+    l.push({part:g.part,u:URL.createObjectURL(new Blob(g.ch.map(function(c){return c.b}),{type:g.mime||'video/webm'})),s:Math.round(g.ms/1000),mime:g.mime,ret:1});n++});
+  var ok=$('#bi-recok');if(ok&&BO!=null)ok.outerHTML=recPret(BO);if(n)toast(n>1?n+' enregistrements de bilan retrouvés':'Un enregistrement de bilan a été retrouvé');return n})}
+function recMs(R){return R.acc+(R.t1?Date.now()-R.t1:0)}
+function recBarre(){var b=$('#rec-barre');if(!REC){if(b)b.remove();clearInterval(RECT);RECT=null;return}
+  if(!b){b=document.createElement('div');b.id='rec-barre';b.className='rec-barre';b.setAttribute('role','status');b.innerHTML='<span class="rec-pt"></span><b></b><button type="button" class="btn ghost small" data-rec-pause></button><button type="button" class="btn small" data-rec-stop>⏹ Arrêter</button>';document.body.appendChild(b)}
+  var pa=REC.mr.state==='paused',sec=Math.floor(recMs(REC)/1000);b.querySelector('.rec-pt').classList.toggle('pa',pa);b.querySelector('b').textContent=(pa?'En pause':'Enregistrement')+' · '+Math.floor(sec/60)+':'+('0'+sec%60).slice(-2);b.querySelector('[data-rec-pause]').textContent=pa?'▶ Reprendre':'⏸ Pause';
+  if(!RECT)RECT=setInterval(recBarre,1000)}
+function recPause(){if(!REC)return;var m=REC.mr;if(m.state==='recording'){m.pause();REC.acc=recMs(REC);REC.t1=0;toast('Enregistrement en pause')}else if(m.state==='paused'){m.resume();REC.t1=Date.now();toast('Enregistrement repris')}recBarre()}
+function recStop(){if(REC&&REC.mr.state!=='inactive'){if(REC.t1){REC.acc=recMs(REC);REC.t1=0}REC.mr.stop()}}
+function ecranRec(id){if(REC){recStop();return}
   navigator.mediaDevices.getDisplayMedia({video:{frameRate:30},audio:true}).then(function(sc){return navigator.mediaDevices.getUserMedia({audio:true}).then(function(m){return [sc,m]},function(){return [sc,null]})}).then(function(a){
-    var sc=a[0],mic=a[1],st=new MediaStream(sc.getVideoTracks().concat(mic?mic.getAudioTracks():sc.getAudioTracks())),ch=[],t0=Date.now(),mr=new MediaRecorder(st);REC=mr;
-    mr.ondataavailable=function(e){if(e.data&&e.data.size)ch.push(e.data)};
-    mr.onstop=function(){REC=null;sc.getTracks().forEach(function(t){t.stop()});if(mic)mic.getTracks().forEach(function(t){t.stop()});
-      var bl=new Blob(ch,{type:mr.mimeType||'video/webm'});RECS[id]={u:URL.createObjectURL(bl),s:Math.round((Date.now()-t0)/1000)};
+    var sc=a[0],mic=a[1],st=new MediaStream(sc.getVideoTracks().concat(mic?mic.getAudioTracks():sc.getAudioTracks())),mr=new MediaRecorder(st),part=Date.now(),n=0,R={mr:mr,id:id,part:part,acc:0,t1:Date.now(),ch:[]};REC=R;
+    mr.ondataavailable=function(e){if(!(e.data&&e.data.size))return;R.ch.push(e.data);rdbPut({id:id,part:part,i:n++,b:e.data,mime:mr.mimeType||'video/webm',ms:recMs(R)})};
+    mr.onstop=function(){sc.getTracks().forEach(function(t){t.stop()});if(mic)mic.getTracks().forEach(function(t){t.stop()});
+      (RECS[id]=RECS[id]||[]).push({part:part,u:URL.createObjectURL(new Blob(R.ch,{type:mr.mimeType||'video/webm'})),s:Math.round(recMs(R)/1000),mime:mr.mimeType});if(REC===R)REC=null;recBarre();
       var ok=$('#bi-recok');if(ok)ok.outerHTML=recPret(id);var bt=$('[data-rec]');if(bt)bt.textContent='⏺ Enregistrer l\'écran';toast('Enregistrement prêt')};
-    sc.getVideoTracks()[0].addEventListener('ended',function(){if(mr.state!=='inactive')mr.stop()});
-    mr.start(1000);var bt=$('[data-rec]');if(bt)bt.textContent='⏹ Arrêter l\'enregistrement';toast('Enregistrement lancé')}).catch(function(){toast('Enregistrement annulé')})}
+    sc.getVideoTracks()[0].addEventListener('ended',function(){if(mr.state!=='inactive')recStop()});
+    mr.start(1000);recBarre();var bt=$('[data-rec]');if(bt)bt.textContent='⏹ Arrêter l\'enregistrement';toast('Enregistrement lancé')}).catch(function(){toast('Enregistrement annulé')})}
+document.addEventListener('click',function(e){var t=e.target;if(!t.closest)return;if(t.closest('[data-rec-pause]')){recPause();return}if(t.closest('[data-rec-stop]')){recStop();return}
+  var d=t.closest('[data-rec-suppr]');if(d){var a=d.getAttribute('data-rec-suppr').split('|'),id=+a[0],pt=+a[1];RECS[id]=(RECS[id]||[]).filter(function(q){return q.part!==pt});rdbSuppr(id,pt);var ok=$('#bi-recok');if(ok)ok.outerHTML=recPret(id);toast('Partie supprimée')}});
+addEventListener('beforeunload',function(e){if(REC){e.preventDefault();e.returnValue=''}});
+setTimeout(function(){recCharge()},4000);
 $('#co-bilan').addEventListener('click',function(e){var o=e.target.closest('[data-bo]');if(o){biOuvre(+o.getAttribute('data-bo'));return}
   if(e.target.closest('[data-bf]')){if(CAM)camBulle();BO=null;bilanRendu(BL);var c=$('#co-bilan');if(c)c.scrollIntoView({block:'start'});if(REC)toast('L\'enregistrement continue');return}
   if(e.target.closest('[data-cam]')){camBulle();return}
