@@ -1026,6 +1026,7 @@ footer{font-size:11px;color:var(--doux);text-align:center;padding-top:4px}
       <h1>Paramètres</h1>
       <p class="lede">Tu choisis ce qui te prévient sur ton téléphone. Dans l'app, tout reste visible dans les notifications.</p>
     </div>
+    <div class="card"><div class="eyebrow">Explications</div><p class="soft" style="font-size:14px">Revoir l'explication de chaque écran la prochaine fois que tu l'ouvres.</p><div class="row"><button type="button" class="btn ghost small" data-astrz>Revoir les explications</button> <a class="btn ghost small" href="#visite">Revoir l'intro</a></div></div>
     <div class="card" id="pa-push">
       <div class="eyebrow">Sur ce téléphone</div>
       <h3 id="pa-push-t">Notifications</h3>
@@ -3545,24 +3546,29 @@ var SU_ONG=null;
 var VS=null;
 function vsVisible(el){if(!el||el.hidden)return false;var r=el.getBoundingClientRect();return r.width>4&&r.height>4&&getComputedStyle(el).visibility!=='hidden'}
 function vsEtapes(){
-  var standalone=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone,ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
-  var e=[{v:'accueil',sel:['.tabs a[data-tab="accueil"]'],t:'Accueil',d:"Ton point d'entrée. Ce que tu as à faire cette semaine et les messages de Leni apparaissent ici."}];
-  if(!standalone)e.push({v:'accueil',sel:[],t:"Installe l'app",d:ios?"Dans Safari, touche Partager puis « Sur l'écran d'accueil ». Ouvre ensuite l'app depuis l'icône et accepte les notifications : tu ne reçois que les utiles.":"Dans Chrome, ouvre le menu puis « Installer l'application ». Ouvre ensuite l'app depuis l'icône et accepte les notifications : tu ne reçois que les utiles."});
-  /* v100 (Leni 01/12, Alex testeur) : visite du suivi pour les élèves ouverts (faux élèves ou interrupteur bascule) */
-  if(MOI.role==='eleve'&&typeof suiviOk==='function'&&suiviOk()){
-    e.push({v:'accueil',sel:['#acc-gros','#acc-suivi-app'],t:'Ton suivi',d:"En haut : ta séance du jour et ta diète du jour. Le menu du bas mène à l'entraînement, la nutrition et le bilan. Tout ce que tu y notes, Leni le voit."});
-    e.push({v:'suivi-entrainement',sel:['#su-prog','#su-body'],t:'Entraînement',d:"Ta séance du jour, exercice par exercice. Note tes charges et tes reps à chaque série, et filme une série quand Leni te le demande pour qu'elle corrige ton exécution."});
-    e.push({v:'suivi-nutrition',sel:['#ja .ja-3','#su-nut'],t:'Nutrition',d:"Ton plan du jour et ton journal. Ajoute un aliment par recherche, code-barres ou photo de l'étiquette. Reste appuyé sur un aliment pour le déplacer vers un autre repas."});
-    e.push({v:'suivi-bilan',sel:['#su-form','#su-poids'],t:'Bilan de la semaine',d:"Ton poids du matin, tes mensurations, tes photos et ton ressenti. Le jour du bilan, l'app te le rappelle."});
-    e.push({v:'messages',sel:['#mg-eleve'],t:'Messages',d:"Écris à Leni ici : texte, photo ou vocal (touche le micro, parle, touche encore pour arrêter). Tu reçois une notification quand elle répond."});
-  }
-  e.push({v:'appel',sel:['#motifs','.tabs a[data-tab="appel"]'],t:'Réserver un appel',d:"Choisis le motif, réponds à deux ou trois questions, puis prends ton créneau."});
-  e.push({v:'demarrer',sel:['#track','#steps','.tabs a[data-tab="demarrer"]'],t:'Démarrer',d:"Tes premières étapes. La barre se charge à chaque étape faite."});
-  e.push({v:'formation',sel:['#ring','.tabs a[data-tab="formation"]'],t:'Formation',d:"L'Academy : un module par semaine, à ton rythme."});
-  e.push({v:'ressources',sel:['.tabs a[data-tab="ressources"]'],t:'Ressources',d:"Vacuum, cheat meals, posing, mensurations, échauffement : tout est ici."});
-  e.push({v:'accueil',sel:['#cloche'],t:'Notifications',d:"La cloche ouvre ton centre de notifications."});
-  e.push({v:'ressources',sel:['#bug-btn'],t:'Un bug ou une idée ?',d:"Ce bouton, en bas de chaque page, écrit directement à Leni sur WhatsApp."});
+  /* v110 (Leni 01/12, retour Alex « faut beaucoup lire ») : intro très courte ; chaque écran s'explique la première fois qu'on l'ouvre (ASTUCES) */
+  var standalone=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone,ios=/iphone|ipad|ipod/i.test(navigator.userAgent),su=MOI.role==='eleve'&&typeof suiviOk==='function'&&suiviOk();
+  var e=[{v:'accueil',sel:su?['#acc-gros','#acc-suivi-app']:['.tabs a[data-tab="accueil"]'],t:'Bienvenue',d:su?"Tout part d'ici : ta séance du jour et ta diète du jour, en haut.":"Tout part d'ici : ce que tu as à faire et les messages de Leni."}];
+  if(!standalone)e.push({v:'accueil',sel:[],t:"Installe l'app",d:ios?"Safari : Partager puis « Sur l'écran d'accueil ». Ouvre l'app depuis l'icône.":"Chrome : menu puis « Installer l'application ». Ouvre l'app depuis l'icône."});
+  e.push({v:'accueil',sel:['.tabs nav','.tabs'],t:'Le menu',d:"Chaque écran t'explique en deux lignes comment il marche, la première fois que tu l'ouvres. Pas besoin de tout lire maintenant."});
   return e}
+/* Explication propre à chaque écran, montrée une seule fois (lf-astuces) */
+var ASTUCES={
+  'suivi-entrainement':[{sel:['#su-prog','#su-body'],t:'Entraînement',d:"Ta séance du jour. Note charge et reps à chaque série, l'app retient tout."}],
+  'suivi-nutrition':[{sel:['#ja .ja-3','#su-nut'],t:'Nutrition',d:"Ton plan du jour : coche ce que tu manges. « + Ajouter » pour le reste (recherche, code-barres, photo)."}],
+  'suivi-bilan':[{sel:['#su-poids','#su-form'],t:'Bilan',d:"Ton poids le matin. Le jour du bilan : mensurations, photos et ressenti."}],
+  messages:[{sel:['#mg-eleve'],t:'Messages',d:"Écris à Leni : texte, photo ou vocal. Tu es notifié quand elle répond."}],
+  appel:[{sel:['#motifs'],t:'Réserver un appel',d:"Choisis le motif, puis ton créneau."}],
+  demarrer:[{sel:['#track','#steps'],t:'Démarrer',d:"Tes premières étapes. La barre avance à chaque étape faite."}],
+  formation:[{sel:['#ring'],t:'Formation',d:"Un module par semaine, à ton rythme."}],
+  ressources:[{sel:['#bug-btn'],t:'Ressources',d:"Toutes les fiches sont ici. Un bug ou une idée ? Ce bouton écrit à Leni."}]};
+/* Intro lancée une fois toute seule à la première ouverture (élève, pas déjà faite) */
+function introAuto(){if(VS||MOI.role!=='eleve'||!aAcces()||done.tuto||store('lf-intro')||(navigator.webdriver&&!window.LF_TEST_AST))return;store('lf-intro',1);vsDemarre()}
+function astuceVue(k){
+  if(VS||!k||!ASTUCES[k]||!aAcces()||MOI.role==='coach'||(navigator.webdriver&&!window.LF_TEST_AST))return false;
+  if(/^suivi-/.test(k)&&!(typeof suiviOk==='function'&&suiviOk()))return false;
+  var vu=store('lf-astuces')||{};if(vu[k])return false;vu[k]=1;store('lf-astuces',vu);
+  VS={e:ASTUCES[k].map(function(x){return {v:k,sel:x.sel,t:x.t,d:x.d}}),i:0,astuce:true};$('#vs').hidden=false;document.body.style.overflow='hidden';stat('vue','astuce-'+k);vsMontre();return true}
 function vsDemarre(){if(!aAcces()||MOI.role==='coach'&&!document.body.classList.contains('apercu')){location.hash=aAcces()?'#coach':'#connexion';return}VS={e:vsEtapes(),i:0};$('#vs').hidden=false;document.body.style.overflow='hidden';stat('vue','visite');vsMontre()}
 function vsCible(st){for(var k=0;k<st.sel.length;k++){var el=$(st.sel[k]);if(vsVisible(el))return el}return null}
 function vsMontre(){
@@ -3570,8 +3576,8 @@ function vsMontre(){
   setTimeout(function(){var el=vsCible(st);if(el){var r=el.getBoundingClientRect();if(r.top<70||r.bottom>innerHeight-90)el.scrollIntoView({block:'center'})}setTimeout(vsPlace,el?260:30)},120)}
 function vsPlace(){
   if(!VS)return;var st=VS.e[VS.i],el=vsCible(st),sp=$('#vs-spot'),b=$('#vs-bulle'),W=innerWidth,H=innerHeight,m=16;
-  $('#vs-n').textContent=(VS.i+1)+' / '+VS.e.length;$('#vs-t').textContent=st.t;$('#vs-d').textContent=st.d;
-  $('#vs-prec').hidden=VS.i===0;$('#vs-suiv').textContent=VS.i===VS.e.length-1?'Terminer':'Suivant';
+  $('#vs-n').textContent=VS.e.length>1?(VS.i+1)+' / '+VS.e.length:'';$('#vs-passer').hidden=VS.e.length<2;$('#vs-t').textContent=st.t;$('#vs-d').textContent=st.d;
+  $('#vs-prec').hidden=VS.i===0;$('#vs-suiv').textContent=VS.i===VS.e.length-1?(VS.astuce||VS.e.length<2?'Compris':'Terminer'):'Suivant';
   var bw=b.offsetWidth,bh=b.offsetHeight;
   if(!el){sp.classList.add('vide');b.style.left=Math.max(m,(W-bw)/2)+'px';b.style.top=Math.max(m,(H-bh)/2)+'px';return}
   sp.classList.remove('vide');var r=el.getBoundingClientRect(),p=6;
@@ -3579,13 +3585,14 @@ function vsPlace(){
   sp.style.left=L+'px';sp.style.top=T+'px';sp.style.width=(R-L)+'px';sp.style.height=(B-T)+'px';
   var top=B+12<=H-bh-m?B+12:(T-12-bh>=m?T-12-bh:Math.max(m,H-bh-m));
   b.style.left=Math.min(Math.max(m,(L+R)/2-bw/2),W-bw-m)+'px';b.style.top=top+'px'}
-function vsFin(fini){if(!VS)return;VS=null;$('#vs').hidden=true;document.body.style.overflow='';
+function vsFin(fini){if(!VS)return;if(VS.astuce){VS=null;$('#vs').hidden=true;document.body.style.overflow='';return}VS=null;$('#vs').hidden=true;document.body.style.overflow='';
   if(fini&&!done.tuto){done.tuto=1;store('lf-onboarding',done);syncEtape('tuto',true,'auto');renderSteps(false);toast('Visite faite : étape cochée')}else if(fini)toast('Bonne route dans ton app');location.hash='#accueil'}
 document.addEventListener('click',function(ev){if(!VS)return;var t=ev.target;
   if(t.closest('#vs-suiv')){if(VS.i<VS.e.length-1){VS.i++;vsMontre()}else vsFin(true)}
   else if(t.closest('#vs-prec')){if(VS.i>0){VS.i--;vsMontre()}}
   else if(t.closest('#vs-passer'))vsFin(false)});
 document.addEventListener('keydown',function(ev){if(VS&&ev.key==='Escape')vsFin(false)});
+document.addEventListener('click',function(ev){if(ev.target.closest('[data-astrz]')){store('lf-astuces',{});toast('Les explications reviendront à l\'ouverture de chaque écran')}});
 addEventListener('resize',function(){if(VS)vsPlace()});
 /* L'app se rouvre là où tu étais, même vue et même hauteur (Leni 28 et 29/11).
    Cause du retour en haut : au retour dans l'app, Supabase renvoie SIGNED_IN, majSession() relance route() qui remontait en haut.
@@ -3636,6 +3643,7 @@ function route(){
   /* Pile par adresse complète (Entraînement, Nutrition et Bilan sont la même vue « suivi ») : la flèche revient à la page d'avant (Leni 29/11) */
   var hk=location.hash||'#accueil';if(PILE[PILE.length-2]===hk)PILE.pop();else if(PILE[PILE.length-1]!==hk)PILE.push(hk);
   majRetour();majLecon(v);
+  var ak=v==='suivi'&&SU_ONG?'suivi-'+SU_ONG:v;setTimeout(function(){if((location.hash||'#accueil').slice(1)!==ak)return;if(ak==='accueil')introAuto();else astuceVue(ak)},700);
   if(v==='connexion'&&MOI.role!=='ouvert'&&!sb)cxErr('Connexion indisponible pour le moment (pas de réseau ?).');
   if(v==='accueil'||v==='ressources')satisRendu();
   if(v==='paiements')paiementsRendu();
