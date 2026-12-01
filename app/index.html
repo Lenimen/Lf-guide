@@ -374,12 +374,12 @@ body.rg-ouvert{overflow:hidden}
 .lfv-b{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
 .cs-ex{border-top:1px solid var(--filet);padding:12px 0 6px;margin-top:10px;min-width:0}.cs-ex b{overflow-wrap:anywhere}
 .cs-der{font-size:13px;margin:4px 0 6px;color:var(--doux)}
-.cs-t,.cs-s{display:grid;grid-template-columns:22px 14px minmax(0,.95fr) minmax(0,1fr) minmax(0,1fr) minmax(0,.7fr) 38px 22px;gap:4px;align-items:center}
+.cs-t,.cs-s{display:grid;grid-template-columns:22px 20px minmax(0,.95fr) minmax(0,1fr) minmax(0,1fr) minmax(0,.7fr) 38px 22px;gap:4px;align-items:center}
 .cs-cb{width:22px;height:34px;padding:0;border:0;background:transparent;color:var(--doux);display:flex;align-items:center;justify-content:center;-webkit-appearance:none;appearance:none}.cs-cb svg{width:17px;height:17px}.cs-cb.plein{color:var(--creme)}
 .cs-t{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--doux)}
 .cs-s{margin-top:6px}.cs-s>span{font-size:13px;color:var(--doux);text-align:center}.cs-s input{min-width:0;width:100%;box-sizing:border-box;text-align:center}
 .cs-s button{height:40px;border-radius:12px;border:1px solid var(--filet);background:transparent;color:var(--creme);font-size:18px;-webkit-appearance:none;appearance:none}
-.cs-s.ok button{background:var(--creme);color:var(--petrole)}.cs-s.ok input{opacity:.75}
+.cs-s.ok button.cs-v{background:var(--creme);color:var(--petrole)}.cs-s button.cs-cb{border:0;background:transparent;color:var(--doux)}.cs-s button.cs-cb.plein{color:var(--creme)}.cs-s.ok input{opacity:.75}
 .cs-jours{display:flex;flex-wrap:wrap;gap:8px}
 .cs-h summary{padding:6px 0;cursor:pointer}.cs-h p{margin:4px 0 8px;font-size:14px;overflow-wrap:anywhere}
 .su-hist summary{cursor:pointer;padding:8px 0;font-weight:600}.su-hist>div{display:flex;gap:10px;align-items:baseline;padding:4px 0;border-top:1px solid var(--filet)}.su-hist>div span{width:52px;color:var(--doux)}
@@ -427,11 +427,12 @@ body.rg-ouvert{overflow:hidden}
 .cs-opt-b{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
 .cs-ic{display:flex;align-items:center;justify-content:center}
 .cs-top{display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
-.cs-exh{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}.cs-exh b{min-width:0}
+.cs-exh{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}.cs-exh b{min-width:0}.cs-exb{display:flex;gap:6px;flex:none}
 .cs-ic{flex:none;width:34px;height:34px;border-radius:10px;border:1px solid var(--filet);background:transparent;color:var(--creme);font-size:16px;-webkit-appearance:none;appearance:none}.cs-ic.plein{background:var(--creme);color:var(--petrole)}
 .cs-opt{margin:8px 0;padding:10px;border:1px dashed var(--filet);border-radius:12px}
 .cs-s input:disabled{opacity:.7;-webkit-text-fill-color:currentColor}
-.cs-film{display:flex;align-items:center;justify-content:center;height:40px;border-radius:12px;border:1px solid var(--filet);cursor:pointer;font-size:15px}
+.cs-film.fait{color:var(--creme);border-color:var(--creme)}.cs-vok{position:absolute;right:-5px;top:-5px;width:15px;height:15px;border-radius:50%;background:var(--creme);color:var(--petrole);font-size:10px;font-style:normal;font-weight:700;line-height:15px;text-align:center}
+.cs-film{position:relative;display:flex;align-items:center;justify-content:center;height:40px;border-radius:12px;border:1px solid var(--filet);cursor:pointer;font-size:15px}
 .pg-li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--filet);font-size:15px}.pg-li span{min-width:0;overflow-wrap:anywhere}.pg-li b{flex:none;font-weight:600}
 .pg-vol>div{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 24px;gap:8px;align-items:center;margin:4px 0;font-size:13px}.pg-vol span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pg-vol i{height:8px;border-radius:99px;background:var(--filet);overflow:hidden;display:block}.pg-vol em{display:block;height:100%;background:var(--creme);border-radius:99px}.pg-vol b{text-align:right}
@@ -2699,16 +2700,16 @@ function csCarte(pe,SL){
     (c.comOpen?'<textarea class="cs-com" data-cs-com maxlength="600" placeholder="Énergie, douleur, ce qui a changé…" aria-label="Commentaire sur la séance">'+esc(c.commentaire||'')+'</textarea>':'')+file+
     c.exos.map(function(e,i){var d=csDerniere(e.n,SL,c.seance,c.lieu),dS=(d&&d.series)||[],dW=dS.filter(function(q){return q.w}),dK=dS.filter(function(q){return !q.w}),nk=0,nw=0,tot=0,fait=0;
       e.series.forEach(function(q){if(!q.w){tot++;if(q.ok)fait++}});
-      return '<div class="cs-ex"><div class="cs-exh"><b>'+esc(e.n)+'</b><button type="button" class="cs-ic" data-cs-opt="'+i+'" aria-label="Options de l\'exercice" aria-expanded="'+(!!e.open)+'">'+IC.dots+'</button></div>'+
+      return '<div class="cs-ex"><div class="cs-exh"><b>'+esc(e.n)+'</b><span class="cs-exb"><button type="button" class="cs-ic'+(e.reglage?' plein':'')+'" data-cs-rg="'+i+'" aria-label="Paramètres de l\'exercice : réglages, standardisation, équipement" aria-expanded="'+(!!e.ropen)+'">'+IC.gear+'</button><button type="button" class="cs-ic'+(e.note?' plein':'')+'" data-cs-opt="'+i+'" aria-label="Commentaire sur l\'exercice" aria-expanded="'+(!!e.open)+'">'+IC.dots+'</button></span></div>'+
       '<div class="cs-meta">'+esc((e.s||'–')+' × '+(e.r||'–'))+(e.int?' · '+esc(e.int):'')+(e.rep?' · repos '+esc(e.rep):'')+' <span class="cs-cnt">'+fait+'/'+tot+'</span>'+(e.ech?' <span class="cs-cnt w">Échauffement '+esc(e.ech)+'</span>':'')+'</div>'+
       (e.exe?'<div class="cs-li"><b>Exécution</b> '+esc(e.exe)+'</div>':'')+(e.regp?'<div class="cs-li">'+esc(e.regp)+'</div>':'')+
       (e.reglage?'<div class="cs-li cs-reg">'+IC.gear+'<span>'+esc(e.reglage)+'</span></div>':'')+(e.note?'<div class="cs-li cs-reg">'+IC.note+'<span>'+esc(e.note)+'</span></div>':'')+
       csCor(e.n)+
-      (e.open?'<div class="cs-opt"><label class="q"><span>Réglages machine <small class="soft">(communs à toutes tes séances)</small></span><input type="text" data-cs-regv="'+i+'" value="'+esc(e.reglage||'')+'" placeholder="Ex. siège 4, dossier 2"></label><label class="q"><span>Commentaire sur l\'exercice</span><input type="text" data-cs-note="'+i+'" value="'+esc(e.note||'')+'" placeholder="Ex. épaule qui tire"></label>'+
-        '</div>':'')+
+      (e.ropen?'<div class="cs-opt"><label class="q"><span>Paramètres : réglages, standardisation, équipement <small class="soft">(gardés pour toutes tes séances)</small></span><input type="text" data-cs-regv="'+i+'" value="'+esc(e.reglage||'')+'" placeholder="Ex. siège 4, dossier 2, poignée neutre, machine Panatta"></label></div>':'')+
+      (e.open?'<div class="cs-opt"><label class="q"><span>Commentaire sur l\'exercice</span><input type="text" data-cs-note="'+i+'" value="'+esc(e.note||'')+'" placeholder="Ex. épaule qui tire"></label></div>':'')+
       '<div class="cs-t"><span></span><span>S</span><span>Préc.</span><span>kg</span><span>Rép.</span><span>RIR</span><span></span><span></span></div>'+
       (function(){var W=e.series.filter(function(q){return q.w}),wf=W.filter(function(q){return q.ok}).length;return W.length?'<button type="button" class="cs-wt" data-cs-wt="'+i+'" aria-expanded="'+(!!e.wopen)+'"><span>Échauffement · '+W.length+' série'+(W.length>1?'s':'')+(wf?' · '+wf+' faite'+(wf>1?'s':''):'')+'</span><span aria-hidden="true">'+(e.wopen?'▴':'▾')+'</span></button>':''})()+
-      e.series.map(function(q,j){var dq=q.w?(dW[nw]||dW[dW.length-1]||{}):(dK[nk]||dK[dK.length-1]||{}),lab=q.w?'É':String(nk+1),dis=q.ok?' disabled':'',k=i+'.'+j,wi=nw;if(q.w)nw++;else nk++;
+      e.series.map(function(q,j){var dq=q.w?(dW[nw]||dW[dW.length-1]||{}):(dK[nk]||dK[dK.length-1]||{}),lab=q.w?'E'+(nw+1):String(nk+1),dis=q.ok?' disabled':'',k=i+'.'+j,wi=nw;if(q.w)nw++;else nk++;
         if(q.w&&!e.wopen)return '';
         /* v108 (Leni 01/12 « NaN ? ») : « Préc. » = vraie série précédente, calculée avant la suggestion « ≈ 40 » des échauffements (texte, pas un nombre) */
         var pk=parseFloat(String(dq.kg==null?'':dq.kg).replace(',','.')),prec=dq.reps!=null&&dq.reps!==''?(isFinite(pk)?nb(pk):(dq.kg==null||dq.kg===''?'PDC':'–'))+'×'+dq.reps:'–';
@@ -2716,14 +2717,14 @@ function csCarte(pe,SL){
           /* v109 (Leni 01/12) : exercices au poids du corps lestés (dips, tractions) : un % du lest n'a pas de sens. Échauffements au poids du corps, le dernier avec la moitié du lest. */
           if(csLeste(e.n))dq={kg:ref&&wi===nW-1&&nW>1?'≈ '+nb(csArr(ref*.5)):'PDC',reps:pc.r};else dq={kg:ref?'≈ '+nb(csArr(ref*pc.p)):(dq.kg),reps:pc.r}}
         var fz=q.w?null:csFz(e.r,nk-1);if(fz&&!q.w)dq={kg:csAjuste(dq.kg,dq.reps,fz),reps:dq.reps};
-        return '<div class="cs-s'+(q.ok?' ok':'')+(q.w?' w':'')+'"><label class="cs-film" aria-label="Vidéo de la série '+lab+' : filmer ou choisir dans la galerie"><input type="file" accept="video/*" hidden data-film="'+esc(e.n)+'">'+IC.video+'</label><span class="cs-n">'+lab+'</span><span class="cs-p">'+esc(prec)+'</span>'+
+        return '<div class="cs-s'+(q.ok?' ok':'')+(q.w?' w':'')+'"><label class="cs-film'+(q.vid?' fait':'')+'" aria-label="'+(q.vid?'Vidéo envoyée pour la série '+lab+' (toucher pour en envoyer une autre)':'Vidéo de la série '+lab+' : filmer ou choisir dans la galerie')+'"><input type="file" accept="video/*" hidden data-film="'+esc(e.n)+'" data-film-k="'+k+'">'+IC.video+(q.vid?'<i class="cs-vok" aria-hidden="true">✓</i>':'')+'</label><span class="cs-n">'+lab+'</span><span class="cs-p">'+esc(prec)+'</span>'+
           '<input type="text" inputmode="decimal" data-cs-kg="'+k+'" value="'+esc(q.kg==null?'':String(q.kg))+'" placeholder="'+esc(dq.kg==null?'':String(dq.kg))+'" aria-label="Charge série '+lab+'"'+dis+'>'+
           '<input type="text" inputmode="numeric" data-cs-r="'+k+'" value="'+esc(q.reps==null?'':String(q.reps))+'" placeholder="'+esc(dq.reps!=null?String(dq.reps):(q.w?'':String(e.r||'').split('/')[0].replace(/^\d+x/,'').trim()))+'" aria-label="Répétitions série '+lab+'"'+dis+'>'+
           (q.w?'<span class="cs-norir" aria-hidden="true"></span>':'<input type="text" inputmode="numeric" data-cs-rir="'+k+'" value="'+esc(q.rir==null?'':String(q.rir))+'" placeholder="–" aria-label="RIR estimé série '+lab+'"'+dis+'>')+
-          '<button type="button" class="cs-v" data-cs-ok="'+k+'" aria-label="'+(q.ok?'Décocher pour modifier':'Série faite')+'">'+IC.check+'</button><button type="button" class="cs-cb'+(q.c?' plein':'')+'" data-cs-cb="'+k+'" aria-label="Commenter la série '+lab+'" aria-expanded="'+(!!(q.co||q.c))+'">'+IC.note+'</button></div>'+
-          (e.scom||q.co||q.c?'<input type="text" class="cs-sc" data-cs-sc="'+k+'" value="'+esc(q.c||'')+'" placeholder="Commentaire série '+lab+'" aria-label="Commentaire série '+lab+'">':'')}).join('')+
+          '<button type="button" class="cs-v" data-cs-ok="'+k+'" aria-label="'+(q.ok?'Décocher pour modifier':'Série faite')+'">'+IC.check+'</button><button type="button" class="cs-cb'+(q.c?' plein':'')+'" data-cs-cb="'+k+'" aria-label="Commenter la série '+lab+'" aria-expanded="'+(!!q.co)+'">'+IC.note+'</button></div>'+
+          (q.co?'<input type="text" class="cs-sc" data-cs-sc="'+k+'" value="'+esc(q.c||'')+'" placeholder="Commentaire série '+lab+'" aria-label="Commentaire série '+lab+'">':'')}).join('')+
       '<div class="cs-foot"><button type="button" data-cs-moins="'+i+'">− Série</button><button type="button" data-cs-wplus="'+i+'">+ Échauffement</button><button type="button" data-cs-plus="'+i+'">+ Série</button></div></div>'}).join('')+
-    '<p class="soft" style="font-size:12px;margin:12px 0 0">Préc. = ta dernière fois sur cette séance'+(c.lieu?' dans ce lieu':'')+'. Une série validée se verrouille : touche ✓ à nouveau pour la modifier. É = échauffement, non compté dans le volume. RIR = répétitions que tu aurais encore pu faire.</p><button class="btn block" type="button" data-cs-fin style="margin-top:12px">Terminer la séance</button><button class="lien" type="button" data-cs-stop style="margin-top:10px">Abandonner la séance</button></div>'}
+    '<p class="soft" style="font-size:12px;margin:12px 0 0">Préc. = ta dernière fois sur cette séance'+(c.lieu?' dans ce lieu':'')+'. Une série validée se verrouille : touche ✓ à nouveau pour la modifier. E1, E2… = échauffements, non comptés dans le volume. RIR = répétitions que tu aurais encore pu faire.</p><button class="btn block" type="button" data-cs-fin style="margin-top:12px">Terminer la séance</button><button class="lien" type="button" data-cs-stop style="margin-top:10px">Abandonner la séance</button></div>'}
   if(fin&&fin.email===MOI.email)return '<div class="card cs" id="cs"><div class="eyebrow">Séance enregistrée · '+esc(fin.seance)+'</div><h3 style="margin:8px 0 10px">Bien joué 💪</h3><div class="bi-k"><span>Durée<b>'+fin.duree+' min</b></span><span>Séries<b>'+fin.series+'</b></span><span>Volume<b>'+nb(fin.volume,0)+' kg</b></span>'+(fin.ressenti?'<span>Ressenti<b>'+fin.ressenti+' / 5</b></span>':'')+'</div>'+
     (fin.top?'<p style="margin:12px 0 0">Meilleure série : <b>'+esc(fin.top)+'</b></p>':'')+'<button class="btn block" type="button" data-cs-share style="margin-top:14px">Partager ma séance</button><button class="btn ghost block" type="button" data-cs-close style="margin-top:8px">Fermer</button></div>';
   var jours=(pe&&pe.contenu&&pe.contenu.jours)||[];if(!jours.length)return '<div class="card" id="cs"><div class="eyebrow">Carnet de séances</div><p class="soft" style="margin:6px 0 0">Ton carnet s\'ouvre dès que ton programme est prêt.</p>'+file+'</div>';
@@ -2758,9 +2759,10 @@ document.addEventListener('click',function(e){var t=e.target;
   if(t.closest('[data-cs-comt]')){var cc=csCours();if(!cc)return;cc.comOpen=!cc.comOpen;csEcrit(CS_K,cc);csRendu();if(cc.comOpen){var ta=$('#cs [data-cs-com]');if(ta)ta.focus()}return}
   var wt=t.closest('[data-cs-wt]');if(wt){var ct=csCours();if(!ct)return;var xt=ct.exos[+wt.getAttribute('data-cs-wt')];xt.wopen=!xt.wopen;csEcrit(CS_K,ct);csRendu();return}
   var wp=t.closest('[data-cs-wplus]');if(wp){var cw=csCours();if(!cw)return;var xw=cw.exos[+wp.getAttribute('data-cs-wplus')],iw=xw.series.filter(function(q){return q.w}).length;xw.wopen=true;xw.series.splice(iw,0,{kg:null,reps:null,rir:null,ok:false,w:1});csEcrit(CS_K,cw);csRendu();return}
-  var cb=t.closest('[data-cs-cb]');if(cb){var c9=csCours();if(!c9)return;var kk=cb.getAttribute('data-cs-cb'),pp=kk.split('.'),q9=c9.exos[+pp[0]]&&c9.exos[+pp[0]].series[+pp[1]];if(!q9)return;if(q9.c&&!q9.co){q9.co=true}else q9.co=!q9.co;csEcrit(CS_K,c9);csRendu();if(q9.co){var f9=$('#cs [data-cs-sc="'+kk+'"]');if(f9)f9.focus()}return}
+  var cb=t.closest('[data-cs-cb]');if(cb){var c9=csCours();if(!c9)return;var kk=cb.getAttribute('data-cs-cb'),pp=kk.split('.'),q9=c9.exos[+pp[0]]&&c9.exos[+pp[0]].series[+pp[1]];if(!q9)return;q9.co=!q9.co;csEcrit(CS_K,c9);csRendu();if(q9.co){var f9=$('#cs [data-cs-sc="'+kk+'"]');if(f9)f9.focus()}return}
   var sc=t.closest('[data-cs-scom]');if(sc){var cs2=csCours();if(!cs2)return;var xs=cs2.exos[+sc.getAttribute('data-cs-scom')];xs.scom=!xs.scom;csEcrit(CS_K,cs2);csRendu();return}
   var mo=t.closest('[data-cs-moins]');if(mo){var cm=csCours();if(!cm)return;var sm=cm.exos[+mo.getAttribute('data-cs-moins')].series,im=-1;for(var z=sm.length-1;z>=0;z--){if(!sm[z].ok){im=z;break}}if(im<0){toast('Décoche d\'abord la série à retirer');return}sm.splice(im,1);csEcrit(CS_K,cm);csRendu();return}
+  var rg=t.closest('[data-cs-rg]');if(rg){var cr=csCours();if(!cr)return;var xr=cr.exos[+rg.getAttribute('data-cs-rg')];xr.ropen=!xr.ropen;csEcrit(CS_K,cr);csRendu();if(xr.ropen){var ir=$('#cs [data-cs-regv="'+rg.getAttribute('data-cs-rg')+'"]');if(ir)ir.focus()}return}
   var op=t.closest('[data-cs-opt]');if(op){var co=csCours();if(!co)return;var x=co.exos[+op.getAttribute('data-cs-opt')];x.open=!x.open;csEcrit(CS_K,co);csRendu();return}
   var p=t.closest('[data-cs-plus]');if(p){var c=csCours();if(!c)return;c.exos[+p.getAttribute('data-cs-plus')].series.push({kg:null,reps:null,rir:null,ok:false});csEcrit(CS_K,c);csRendu();return}
   var o=t.closest('[data-cs-ok]');if(o){var c1=csCours();if(!c1)return;var ij=o.getAttribute('data-cs-ok').split('.'),ex=c1.exos[+ij[0]],q=ex.series[+ij[1]],row=o.parentNode;
@@ -3096,12 +3098,12 @@ $('#su-body').addEventListener('click',function(e){var m=e.target.closest('[data
 /* v111 (Leni 01/12) : vidéo d'exécution filmée OU choisie dans la galerie (plus de capture forcée), et le fichier est vraiment envoyé (avant : seule une ligne sans vidéo arrivait) */
 var EX_MAX=50*1024*1024;
 function exChemin(email,f){var t=(f&&f.type)||'',x=/quicktime|mov/.test(t)||/\.mov$/i.test(f&&f.name||'')?'.mov':/webm/.test(t)?'.webm':'.mp4';return email+'/execution/'+Date.now()+x}
-$('#su-body').addEventListener('change',function(e){suReste();var f=e.target.closest('[data-film]');if(f&&f.files&&f.files[0]){var fi=f.files[0],ex=f.getAttribute('data-film');f.value='';
+$('#su-body').addEventListener('change',function(e){suReste();var f=e.target.closest('[data-film]');if(f&&f.files&&f.files[0]){var fi=f.files[0],ex=f.getAttribute('data-film'),fk=f.getAttribute('data-film-k');f.value='';
   if(APERCU){toast('Aperçu : rien n\'est envoyé');return}
   if(fi.size>EX_MAX){toast('Vidéo trop lourde ('+Math.round(fi.size/1048576)+' Mo, max 50). Coupe-la sur la série ou filme en 1080p.');return}
   var ch=exChemin(MOI.email,fi);toast('Envoi de la vidéo…');
   sb.storage.from('bilan-photos').upload(ch,fi,{contentType:fi.type||'video/mp4',upsert:false}).then(function(r){if(r&&r.error)throw r.error;
-    return sb.from('executions').insert({email:MOI.email,exercice:ex,video_url:ch,note:'Vidéo envoyée depuis la séance'})}).then(function(r){if(r&&r.error)throw r.error;toast('Vidéo envoyée à Leni');suiviRendu()}).catch(function(){toast('Vidéo pas envoyée, réessaie')})}});
+    return sb.from('executions').insert({email:MOI.email,exercice:ex,video_url:ch,note:'Vidéo envoyée depuis la séance'})}).then(function(r){if(r&&r.error)throw r.error;toast('Vidéo envoyée à Leni');var cv=csCours(),pv=String(fk||'').split('.'),qv=cv&&cv.exos[+pv[0]]&&cv.exos[+pv[0]].series[+pv[1]];if(qv){qv.vid=1;csEcrit(CS_K,cv)}suiviRendu()}).catch(function(){toast('Vidéo pas envoyée, réessaie')})}});
 /* Côté coach : les vidéos sont dans le stockage privé, on signe le lien à l'ouverture */
 function exSigne(root){var l=$$('video[data-exv]',root||document).filter(function(v){return !v.src});if(!l.length||!sb||!sb.storage)return;
   sb.storage.from('bilan-photos').createSignedUrls(l.map(function(v){return v.getAttribute('data-exv')}),3600).then(function(r){var U=(r&&r.data)||[];l.forEach(function(v,i){if(U[i]&&U[i].signedUrl)v.src=U[i].signedUrl})},function(){})}
