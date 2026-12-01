@@ -1899,7 +1899,7 @@ function majSession(){
         MOI.email=APERCU.email;}
       var ath=false;try{ath=sessionStorage.getItem('lf-athlete')==='1'||localStorage.getItem('lf-athlete')==='1'}catch(er){} /* gardé d'une ouverture à l'autre (Leni 29/11 : l'app rouvrait en coach sur une page élève vide) */
       if(MOI.role==='coach'&&!APERCU&&ath){MOI.vrai='coach';MOI.athlete=1;MOI.role='eleve'}else MOI.athlete=0;
-      if(MOI.role==='eleve')return sb.from('eleves').select('prenom,date_debut,duree_sem,lien_suivi,lien_contrat,etapes_faites,test,bascule').eq('email',MOI.email).maybeSingle().then(function(e){MOI.eleve=e.data||null;
+      if(MOI.role==='eleve')return sb.from('eleves').select('prenom,date_debut,duree_sem,lien_suivi,lien_contrat,etapes_faites,test,bascule,qe_ancien').eq('email',MOI.email).maybeSingle().then(function(e){MOI.eleve=e.data||null;
         var f=(MOI.eleve&&MOI.eleve.etapes_faites)||[],chg=0;f.forEach(function(id){if(!done[id]){done[id]=1;chg=1}});if(chg){store('lf-onboarding',done);renderSteps(false)}
         return chargerEtapes()});
     }).then(function(){if(MOI.role==='eleve'||MOI.role==='coach')return chargerLiens()});
@@ -2240,7 +2240,8 @@ function rgEcrit(oui){return sb.from('consentements').insert({email:MOI.email,ob
 /* ===== Questionnaire d'entrée (Leni 01/12) : obligatoire après l'accord santé, avant d'accéder au suivi.
    Base : l'ancien questionnaire Fitbrothers (outils/app-lf/questionnaire-entree-fitbrothers.json) + repères, matériel, gym tour (pas bloquant).
    Table questionnaires (réponses jsonb, etape, fini_le), photos de départ = photos de bilan de la semaine (face, dos, profils).
-   QE_OUVERT=false : montré aux faux élèves seulement, jusqu'au go de Leni pour les vrais élèves. */
+   QE_OUVERT=false : montré aux faux élèves seulement, jusqu'au go de Leni pour les vrais élèves.
+   Leni 02/12 : nouveaux élèves seulement ; eleves.qe_ancien = arrivés avant (réponses Fitbrothers reprises par outils/app-lf/import/qe-depuis-fitbrothers.py après leur accord santé). */
 var QE_OUVERT=false,QE_V=1,QE_R={},QE_I=0,QE_ETAT=null;
 var QE_J=['Lu','Ma','Me','Je','Ve','Sa','Di'],QE_F=function(){return QE_R.sexe==='Femme'};
 var QE_MAT=['Haltères','Barres et disques','Rack à squat','Smith machine','Banc réglable','Poulies (vis-à-vis)','Presse à cuisses','Hack squat','Leg extension','Leg curl','Pendulum ou belt squat','Hip thrust (machine)','Abducteurs, adducteurs','Développé (machine)','Rowing (machine)','Tirage vertical','Pec deck','Élévations latérales (machine)','Mollets (machine)','Élastiques','Kettlebells','Cardio (tapis, vélo, stairmaster)'];
@@ -2283,7 +2284,7 @@ var QE=[
   ['complements','Compléments que tu prends','txt',{opt:1}],['troisJours','Ce que tu as mangé ces 3 derniers jours','long',{ph:'En gros, repas par repas. Pas besoin de peser.'}]]},
  {t:'Ton point de départ',d:'Tes photos restent privées : seuls toi et Leni les voyez.',q:[['photos','Photos de départ','photos',{aide:'En tenue de sport, debout, avec une bonne lumière.'}]]}
 ];
-function qeConcerne(){var e=MOI.eleve;return !!(sb&&MOI.role==='eleve'&&MOI.email&&e&&!MOI.athlete&&!(APERCU&&MOI.vrai==='coach')&&(e.test||(QE_OUVERT&&e.bascule))&&suiviOk())}
+function qeConcerne(){var e=MOI.eleve;return !!(sb&&MOI.role==='eleve'&&MOI.email&&e&&!MOI.athlete&&!(APERCU&&MOI.vrai==='coach')&&(e.test||(QE_OUVERT&&e.bascule&&!e.qe_ancien))&&suiviOk())}
 function qeVerifie(){if(!qeConcerne()||QE_ETAT)return;sb.from('questionnaires').select('reponses,etape,fini_le').eq('email',MOI.email).maybeSingle().then(function(r){var d=r&&r.data;if(r&&r.error)return;if(d&&d.fini_le){QE_ETAT='fini';return}
   QE_R=(d&&d.reponses)||{};QE_I=Math.min((d&&d.etape)||0,QE.length-1);try{var l=JSON.parse(localStorage.getItem('lf-qe-'+MOI.email)||'null');if(l&&l.r&&(!d||(l.i||0)>=QE_I)){QE_R=Object.assign({},QE_R,l.r);QE_I=Math.min(l.i||0,QE.length-1)}}catch(x){}qeOuvre()},function(){})}
 function qeOuvre(){var o=$('#qe');if(!o){o=document.createElement('div');o.id='qe';o.className='qe-fond';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-labelledby','qe-t');document.body.appendChild(o)}
