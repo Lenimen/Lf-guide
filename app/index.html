@@ -1857,14 +1857,14 @@ function majSession(){
         MOI.email=APERCU.email;}
       var ath=false;try{ath=sessionStorage.getItem('lf-athlete')==='1'||localStorage.getItem('lf-athlete')==='1'}catch(er){} /* gardé d'une ouverture à l'autre (Leni 29/11 : l'app rouvrait en coach sur une page élève vide) */
       if(MOI.role==='coach'&&!APERCU&&ath){MOI.vrai='coach';MOI.athlete=1;MOI.role='eleve'}else MOI.athlete=0;
-      if(MOI.role==='eleve')return sb.from('eleves').select('prenom,date_debut,duree_sem,lien_suivi,lien_contrat,etapes_faites,test').eq('email',MOI.email).maybeSingle().then(function(e){MOI.eleve=e.data||null;
+      if(MOI.role==='eleve')return sb.from('eleves').select('prenom,date_debut,duree_sem,lien_suivi,lien_contrat,etapes_faites,test,bascule').eq('email',MOI.email).maybeSingle().then(function(e){MOI.eleve=e.data||null;
         var f=(MOI.eleve&&MOI.eleve.etapes_faites)||[],chg=0;f.forEach(function(id){if(!done[id]){done[id]=1;chg=1}});if(chg){store('lf-onboarding',done);renderSteps(false)}
         return chargerEtapes()});
     }).then(function(){if(MOI.role==='eleve'||MOI.role==='coach')return chargerLiens()});
   }).catch(function(){}).then(appliquerRole);
 }
 function appliquerRole(){
-  var w=$('#who-link');document.body.dataset.role=MOI.role;prepaCarte();suiviCarte();missionsCarte();motCarte();var sa=$('#acc-suivi-app');if(sa)sa.hidden=!(MOI.role==='eleve'&&MOI.eleve&&MOI.eleve.test);msgCarte();progCarte();renderMotifs();rgVerifie();
+  var w=$('#who-link');document.body.dataset.role=MOI.role;prepaCarte();suiviCarte();missionsCarte();motCarte();var sa=$('#acc-suivi-app');if(sa)sa.hidden=!(MOI.role==='eleve'&&suiviOk());msgCarte();progCarte();renderMotifs();rgVerifie();
   if(MOI.role==='coach'&&['','#','#accueil','#appel','#demarrer','#formation','#ressources'].indexOf(location.hash)>=0)location.hash='#coach';
   var horsCoach=!!((APERCU||MOI.athlete)&&MOI.vrai==='coach');document.body.classList.toggle('apercu',horsCoach&&!MOI.athlete);document.body.classList.toggle('athlete',!!MOI.athlete||!!(APERCU&&APERCU.email&&MOI.vrai==='coach'));$('#apercu').hidden=!(horsCoach&&!MOI.athlete);
   var amp=$('#acc-moi-prepa');if(amp&&!MOI.athlete)amp.hidden=true;if(MOI.athlete)prepaCharge();
@@ -2167,16 +2167,20 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
 function progLecture(pe){return '<div class="card"><div class="eyebrow">Mon programme · v'+esc(pe.version)+'</div>'+(pe.nom?'<p class="soft" style="margin:4px 0 0;font-size:13px">'+esc(pe.nom)+'</p>':'')+
   progOnglets(((pe.contenu&&pe.contenu.jours)||[]),function(j){return ssWrap(j.exos||[],function(e){
     return '<div class="su-ex"><b>'+esc(e.n)+'</b>'+musc(e)+'<div class="soft" style="font-size:13px;overflow-wrap:anywhere">'+esc(/×|x\s*\d/i.test(String(e.s||''))?e.s:(e.s||'–')+' × '+(e.r||'–'))+(e.int?' · '+esc(e.int):'')+(e.rep?' · repos '+esc(e.rep):'')+(e.reg?'<br>Réglage : '+esc(e.reg):'')+(e.note?'<br>'+esc(e.note):'')+'</div></div>'})})+'</div>'}
-function progCarte(){var c=$('#acc-prog');if(!c)return;c.hidden=true;if(!(MOI.role==='eleve'&&MOI.email&&sb&&!(MOI.eleve&&MOI.eleve.test)))return;
+function progCarte(){var c=$('#acc-prog');if(!c)return;c.hidden=true;if(!(MOI.role==='eleve'&&MOI.email&&sb&&!suiviOk()))return;
   sb.from('programmes').select('id',{count:'exact',head:true}).eq('email',MOI.email).eq('type','entrainement').then(function(r){c.hidden=!(r&&r.count)},function(){})}
 /* Consentement RGPD données de santé (art. 7 et 9.2.a), texte validé le 28/11 (doc https://claude.ai/artifact/KyiXtyDj9DEhRChgkwqsGa).
    Journal append-only dans la table consentements. RG_OUVERT=false : écran montré aux faux élèves seulement, jusqu'à la bascule (après relecture juriste). */
 var RG_V=1,RG_OUVERT=false,RG=null;
-function rgConcerne(){return !!(sb&&MOI.role==='eleve'&&MOI.email&&!MOI.athlete&&!(APERCU&&MOI.vrai==='coach')&&(RG_OUVERT||(MOI.eleve&&MOI.eleve.test)))}
+/* v96 : bascule élève par élève (Supabase Pro actif depuis le 28/11). eleves.bascule = true ouvre le suivi à CET élève seulement, une fois son accord santé donné.
+   Côté base : est_faux_eleve() et lf_avant_bascule() acceptent test OU (bascule ET consentement_sante). */
+function suiviOk(){var e=MOI.eleve;return !!(e&&(e.test||(e.bascule&&RG&&RG.accepte&&RG.version>=RG_V)))}
+function baskRafraichit(){if(!(MOI.eleve&&MOI.eleve.bascule))return;var sa=$('#acc-suivi-app');if(sa)sa.hidden=!suiviOk();msgCarte();progCarte();if(/^#suivi/.test(location.hash)&&typeof suiviRendu==='function')suiviRendu()}
+function rgConcerne(){return !!(sb&&MOI.role==='eleve'&&MOI.email&&!MOI.athlete&&!(APERCU&&MOI.vrai==='coach')&&(RG_OUVERT||(MOI.eleve&&(MOI.eleve.test||MOI.eleve.bascule))))}
 function rgCharge(){if(!rgConcerne()){RG=null;return Promise.resolve(null)}
   return sb.from('consentements').select('version,accepte,cree_le').eq('email',MOI.email).eq('objet','sante').order('cree_le',{ascending:false}).limit(1).then(function(r){RG=(r&&r.data&&r.data[0])||{aucun:1};return RG},function(){RG=null;return null})}
 function rgVerifie(){rgCharge().then(function(e){if(!e)return;var tard=false;try{tard=sessionStorage.getItem('lf-rg-tard')==='1'}catch(x){}
-  var ok=e.accepte&&e.version>=RG_V,retire=e.accepte===false;if(!ok&&!retire&&!tard)rgOuvre()})}
+  var ok=e.accepte&&e.version>=RG_V,retire=e.accepte===false;baskRafraichit();if(!ok&&!retire&&!tard)rgOuvre()})}
 function rgOuvre(){var o=$('#rg');if(!o)return;$('#rg-c').checked=false;$('#rg-oui').disabled=true;$('#rg-err').hidden=true;o.hidden=false;document.body.classList.add('rg-ouvert')}
 function rgFerme(){$('#rg').hidden=true;document.body.classList.remove('rg-ouvert')}
 function rgEcrit(oui){return sb.from('consentements').insert({email:MOI.email,objet:'sante',version:RG_V,accepte:oui,agent:(navigator.userAgent||'').slice(0,200)}).then(function(r){if(r&&r.error)throw r.error;RG={version:RG_V,accepte:oui,cree_le:new Date().toISOString()};return RG})}
@@ -2189,9 +2193,9 @@ function rgParams(){var c=$('#pa-rg');if(!c)return;var vis=rgConcerne()||(APERCU
 document.addEventListener('change',function(e){if(e.target.id==='rg-c')$('#rg-oui').disabled=!e.target.checked});
 document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('#rg-oui,#rg-tard,[data-rg]');if(!t)return;
   if(t.id==='rg-tard'){try{sessionStorage.setItem('lf-rg-tard','1')}catch(x){}rgFerme();return}
-  if(t.id==='rg-oui'){if(!$('#rg-c').checked)return;t.disabled=true;rgEcrit(true).then(function(){rgFerme();rgParams()},function(){t.disabled=false;var m=$('#rg-err');m.textContent='Pas enregistré (connexion ?). Réessaie dans un instant.';m.hidden=false});return}
+  if(t.id==='rg-oui'){if(!$('#rg-c').checked)return;t.disabled=true;rgEcrit(true).then(function(){rgFerme();rgParams();baskRafraichit()},function(){t.disabled=false;var m=$('#rg-err');m.textContent='Pas enregistré (connexion ?). Réessaie dans un instant.';m.hidden=false});return}
   var a=t.getAttribute('data-rg');if(a==='lire'){rgOuvre();return}
-  if(a==='retire'){t.disabled=true;rgEcrit(false).then(rgParams,function(){t.disabled=false})}});
+  if(a==='retire'){t.disabled=true;rgEcrit(false).then(function(){rgParams();baskRafraichit()},function(){t.disabled=false})}});
 /* Messagerie (Leni 28/11, étape 1 : texte + photos). Table messages ; faux élèves seulement avant la bascule (déclencheur).
    La notification sur le téléphone ne montre jamais le contenu (titre seul). Sobre : un fil, une zone d'écriture. */
 var MSG_T=null,MSG_CO=null,MSG_PH={};
@@ -2205,10 +2209,10 @@ function msgZone(k){var ph=MSG_PH[k];return '<div class="mg-z" data-mg-z="'+esc(
   '<textarea rows="1" data-mg-t placeholder="Ton message" aria-label="Message"></textarea><button type="button" class="btn" data-mg-env>Envoyer</button></div></div>'}
 function msgDefile(box){var f=$('.mg-fil',box);if(f)f.scrollTop=f.scrollHeight}
 /* élève */
-function msgCarte(){var c=$('#acc-msg');if(!c)return;var ok=MOI.role==='eleve'&&MOI.eleve&&MOI.eleve.test&&!MOI.athlete;c.hidden=!ok;if(!ok||!sb)return;
+function msgCarte(){var c=$('#acc-msg');if(!c)return;var ok=MOI.role==='eleve'&&suiviOk()&&!MOI.athlete;c.hidden=!ok;if(!ok||!sb)return;
   sb.from('messages').select('id',{count:'exact',head:true}).eq('de','coach').is('lu_le',null).then(function(r){var n=(r&&r.count)||0;$('#acc-msg-p').textContent=n?n+' nouveau'+(n>1?'x':'')+' message'+(n>1?'s':'')+' de Leni':'Une question, une photo : tout au même endroit.'},function(){})}
 function msgEleve(maj){var box=$('#mg-eleve');if(!box||!sb||!MOI.email)return;
-  if(!(MOI.eleve&&MOI.eleve.test)){box.innerHTML='<p class="soft">Pour l\'instant, on échange sur WhatsApp.</p>';return}
+  if(!suiviOk()){box.innerHTML='<p class="soft">Pour l\'instant, on échange sur WhatsApp.</p>';return}
   sb.from('messages').select('id,de,texte,photo,cree_le,lu_le').eq('email',MOI.email).order('cree_le').then(function(r){var l=(r&&r.data)||[],sig=l.length+'|'+(l.length?l[l.length-1].id+(l[l.length-1].lu_le||''):'');
     if(maj&&box.dataset.sig===sig)return;box.dataset.sig=sig;
     var z=$('.mg-z',box),gard=z?$('[data-mg-t]',z).value:'';
@@ -2216,7 +2220,7 @@ function msgEleve(maj){var box=$('#mg-eleve');if(!box||!sb||!MOI.email)return;
     if(!APERCU&&l.some(function(m){return m.de==='coach'&&!m.lu_le}))sb.rpc('messages_lus').then(function(){msgCarte()},function(){})})}
 /* coach */
 function msgCoach(){var box=$('#co-msg');if(!box||!sb)return;box.hidden=false;
-  Promise.all([sb.from('eleves').select('email,prenom,test,actif').eq('test',true).neq('email',MOI.email||''),sb.from('messages').select('id,email,de,cree_le,lu_le,texte,photo').order('cree_le')]).then(function(rr){
+  Promise.all([sb.from('eleves').select('email,prenom,test,actif,bascule').or('test.eq.true,bascule.eq.true').neq('email',MOI.email||''),sb.from('messages').select('id,email,de,cree_le,lu_le,texte,photo').order('cree_le')]).then(function(rr){
     var el=(rr[0]&&rr[0].data)||[],ms=(rr[1]&&rr[1].data)||[],C={};
     el.forEach(function(e){C[e.email]={email:e.email,prenom:e.prenom,l:[]}});ms.forEach(function(m){(C[m.email]=C[m.email]||{email:m.email,prenom:m.email.split('@')[0],l:[]}).l.push(m)});
     var cs=Object.keys(C).map(function(k){return C[k]}).sort(function(a,b){var x=a.l.length?a.l[a.l.length-1].cree_le:'',y=b.l.length?b.l[b.l.length-1].cree_le:'';return x<y?1:-1});
@@ -2494,8 +2498,8 @@ function fourchette(e,sl){var auj=jourLocal();
 function suMode(){return store('lf-mode')==='avance'?'avance':'normal'}
 /* Vue élève du coach (Leni 29/11) : même interface que l'élève aura, en lecture seule */
 function suApercu(){return !!(APERCU&&APERCU.email&&MOI.vrai==='coach'&&MOI.role==='eleve')}
-function suiviRendu(){var box=$('#su-body');if(!box)return;var vrai=!(MOI.eleve&&(MOI.eleve.test||suApercu())),ph=$('#v-suivi .page-head');if(ph){$('.eyebrow',ph).textContent=vrai?'Espace élève':'Espace élève · Aperçu';$('h1',ph).textContent=vrai?'Mon programme':'Mon suivi';$('.lede',ph).textContent=vrai?'Tes séances : exercices, séries, intensité, repos et réglages.':'Ton bilan, ton programme, ta nutrition et ton poids au même endroit.'}
-  if(!(MOI.role==='eleve'&&MOI.eleve&&(MOI.eleve.test||suApercu())&&MOI.email)){var hab='<div class="card"><p class="soft" style="margin:0">Ton suivi (séances, poids, bilans) se fait dans ton app de suivi habituelle.'+(MOI.eleve&&MOI.eleve.lien_suivi?' <a href="'+esc(MOI.eleve.lien_suivi)+'" target="_blank" rel="noopener">Ouvrir mon suivi</a>':'')+'</p></div>';
+function suiviRendu(){var box=$('#su-body');if(!box)return;var vrai=!(MOI.eleve&&(suiviOk()||suApercu())),ph=$('#v-suivi .page-head');if(ph){$('.eyebrow',ph).textContent=vrai?'Espace élève':'Espace élève · Aperçu';$('h1',ph).textContent=vrai?'Mon programme':'Mon suivi';$('.lede',ph).textContent=vrai?'Tes séances : exercices, séries, intensité, repos et réglages.':'Ton bilan, ton programme, ta nutrition et ton poids au même endroit.'}
+  if(!(MOI.role==='eleve'&&MOI.eleve&&(suiviOk()||suApercu())&&MOI.email)){var hab='<div class="card"><p class="soft" style="margin:0">Ton suivi (séances, poids, bilans) se fait dans ton app de suivi habituelle.'+(MOI.eleve&&MOI.eleve.lien_suivi?' <a href="'+esc(MOI.eleve.lien_suivi)+'" target="_blank" rel="noopener">Ouvrir mon suivi</a>':'')+'</p></div>';
     if(!(MOI.role==='eleve'&&MOI.email&&sb)){box.innerHTML=hab;return}
     sb.from('programmes').select('nom,version,contenu,type').eq('email',MOI.email).eq('type','entrainement').order('version',{ascending:false}).limit(1).then(function(r){var pe=r&&r.data&&r.data[0];box.innerHTML=(pe?progLecture(pe):'')+hab},function(){box.innerHTML=hab});return}
   box.innerHTML='<p class="soft">Chargement…</p>';var em=MOI.email;
