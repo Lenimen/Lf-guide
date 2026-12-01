@@ -2644,6 +2644,7 @@ var IC=(function(){var w=function(p){return '<svg viewBox="0 0 24 24" width="18"
 signet:w('<path d="M6 3h12v18l-6-4-6 4z"/>')}})();
 /* Échauffement précalculé (Leni 29/11, % provisoires à valider) : 1 série 60 %, 2 séries 50/75 %, 3 séries 40/60/80 % de la charge de travail, arrondi à 2,5 kg */
 function csEchPct(n,i){var T={1:[[.6,6]],2:[[.5,8],[.75,4]],3:[[.4,10],[.6,6],[.8,3]],4:[[.4,10],[.55,6],[.7,4],[.85,2]]},l=T[Math.min(4,Math.max(1,n))];var x=l[Math.min(i,l.length-1)];return {p:x[0],r:x[1]}}
+function csLeste(n){return /lest|\bdips?\b|traction|pull.?up|chin.?up/i.test(String(n||''))}
 function csArr(v){return Math.max(0,Math.round(v/2.5)*2.5)}
 function csRefKg(e,dK){var k=e.series.filter(function(q){return !q.w&&q.kg!=null&&q.kg!==''})[0];if(k)return +k.kg;var d=(dK||[]).filter(function(q){return q.kg!=null&&q.kg!==''})[0];return d?+d.kg:0}
 /* Fourchette de la série k (« 6-8 / 8-10 », « 1x10-12 / 2x8-10 ») ; signe + ou − discret à côté de la perf précédente (Leni 29/11) */
@@ -2706,7 +2707,9 @@ function csCarte(pe,SL){
         if(q.w&&!e.wopen)return '';
         /* v108 (Leni 01/12 « NaN ? ») : « Préc. » = vraie série précédente, calculée avant la suggestion « ≈ 40 » des échauffements (texte, pas un nombre) */
         var pk=parseFloat(String(dq.kg==null?'':dq.kg).replace(',','.')),prec=dq.reps!=null&&dq.reps!==''?(isFinite(pk)?nb(pk):(dq.kg==null||dq.kg===''?'PDC':'–'))+'×'+dq.reps:'–';
-        if(q.w){var pc=csEchPct(e.series.filter(function(x){return x.w}).length,wi),ref=csRefKg(e,dK);dq={kg:ref?'≈ '+nb(csArr(ref*pc.p)):(dq.kg),reps:pc.r}}
+        if(q.w){var nW=e.series.filter(function(x){return x.w}).length,pc=csEchPct(nW,wi),ref=csRefKg(e,dK);
+          /* v109 (Leni 01/12) : exercices au poids du corps lestés (dips, tractions) : un % du lest n'a pas de sens. Échauffements au poids du corps, le dernier avec la moitié du lest. */
+          if(csLeste(e.n))dq={kg:ref&&wi===nW-1&&nW>1?'≈ '+nb(csArr(ref*.5)):'PDC',reps:pc.r};else dq={kg:ref?'≈ '+nb(csArr(ref*pc.p)):(dq.kg),reps:pc.r}}
         var fz=q.w?null:csFz(e.r,nk-1);if(fz&&!q.w)dq={kg:csAjuste(dq.kg,dq.reps,fz),reps:dq.reps};
         return '<div class="cs-s'+(q.ok?' ok':'')+(q.w?' w':'')+'"><label class="cs-film" aria-label="Filmer la série '+lab+'"><input type="file" accept="video/*" capture="environment" hidden data-film="'+esc(e.n)+'">'+IC.video+'</label><span class="cs-n">'+lab+'</span><span class="cs-p">'+esc(prec)+'</span>'+
           '<input type="text" inputmode="decimal" data-cs-kg="'+k+'" value="'+esc(q.kg==null?'':String(q.kg))+'" placeholder="'+esc(dq.kg==null?'':String(dq.kg))+'" aria-label="Charge série '+lab+'"'+dis+'>'+
