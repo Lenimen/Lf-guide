@@ -785,7 +785,7 @@ footer{font-size:11px;color:var(--doux);text-align:center;padding-top:4px}
 
     <div class="install" id="install" hidden>
       <img src="icons/icon-192.png" alt="">
-      <div><b>Mets l'app sur ton écran d'accueil</b><br><span class="soft" id="install-how">Safari › bouton Partager › « Sur l'écran d'accueil ».</span></div>
+      <div><b>Mets l'app sur ton écran d'accueil</b><br><span class="soft" id="install-how">Bouton Partager › « Sur l'écran d'accueil ».</span></div>
       <button type="button" class="x" id="install-x" aria-label="Masquer">×</button>
     </div>
 
@@ -2050,6 +2050,9 @@ $('#v-parametres').addEventListener('change',function(e){
   if(i.hasAttribute('data-pa')){var t=JSON.parse(JSON.stringify(REG.types));t[i.getAttribute('data-pa')]=i.checked;regSauver({types:t}).then(function(){toast('Enregistré')},function(){toast('Erreur, réessaie')})}
   if(i.name==='pa-freq')regSauver({frequence:i.value}).then(function(){toast('Enregistré')},function(){toast('Erreur, réessaie')});
 });
+/* Brave : navigator.brave existe (Android, ordinateur ; sur iPhone, Brave passe par WebKit comme Safari) */
+function estBrave(){return !!(navigator.brave&&typeof navigator.brave.isBrave==='function')}
+function installTxt(ios){return ios?"Bouton Partager (Safari ou Brave) puis « Sur l'écran d'accueil ». Ouvre l'app depuis l'icône.":estBrave()?"Brave : menu ⋮ puis « Installer l'application » ou « Ajouter à l'écran d'accueil ». Ouvre l'app depuis l'icône.":"Chrome : menu ⋮ puis « Installer l'application ». Ouvre l'app depuis l'icône."}
 function pushPossible(){return 'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window}
 function pushRendu(){
   var d=$('#pa-push-d'),b=$('#pa-push-b'),t=$('#pa-push-t');
@@ -2063,7 +2066,7 @@ function pushRendu(){
   navigator.serviceWorker.ready.then(function(sw){return sw.pushManager.getSubscription()}).then(function(sub){
     if(sub&&REG.push){t.textContent='Notifications activées';d.textContent='Ce téléphone reçoit au maximum une notification par jour, selon tes choix ci-dessous.';
       b.innerHTML='<button class="btn ghost small" type="button" id="pa-test">M\'envoyer un test</button><button class="btn ghost small" type="button" id="pa-off">Désactiver</button>'}
-    else{t.textContent='Activer les notifications';d.textContent='Pour savoir tout de suite quand Leni t\'écrit ou qu\'une étape t\'attend. Seulement quand il y a une vraie raison.';
+    else{t.textContent='Activer les notifications';d.textContent='Pour savoir tout de suite quand Leni t\'écrit ou qu\'une étape t\'attend. Seulement quand il y a une vraie raison.'+(estBrave()?' Sur Brave : Réglages › Confidentialité et sécurité › active « Utiliser les services Google pour les notifications push » avant.':'');
       b.innerHTML='<button class="btn small" type="button" id="pa-on">Activer sur ce téléphone</button>'}
   }).catch(function(){b.innerHTML='';d.textContent='Ouvre l\'app depuis son icône pour activer les notifications.'});
 }
@@ -2075,7 +2078,7 @@ $('#pa-push').addEventListener('click',function(e){
       if(p!=='granted'){pushRendu();return}
       return navigator.serviceWorker.ready.then(function(sw){return sw.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:cleVapid()})})
         .then(function(sub){return regSauver({push:sub.toJSON()})}).then(function(){toast('Notifications activées');stat('clic','push-on');pushRendu()});
-    }).catch(function(){toast('Activation impossible, réessaie depuis l\'icône de l\'app')});
+    }).catch(function(){if(estBrave()){var d=$('#pa-push-d');if(d)d.textContent='Sur Brave, active d\'abord : Réglages de Brave › Confidentialité et sécurité › « Utiliser les services Google pour les notifications push ». Relance Brave, puis touche à nouveau Activer.';toast('Brave bloque les notifications : voir l\'explication')}else toast('Activation impossible, réessaie depuis l\'icône de l\'app')});
   }
   if(id==='pa-off'){
     navigator.serviceWorker.ready.then(function(sw){return sw.pushManager.getSubscription()}).then(function(sub){return sub&&sub.unsubscribe()})
@@ -3562,7 +3565,7 @@ function vsEtapes(){
   /* v110 (Leni 01/12, retour Alex « faut beaucoup lire ») : intro très courte ; chaque écran s'explique la première fois qu'on l'ouvre (ASTUCES) */
   var standalone=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone,ios=/iphone|ipad|ipod/i.test(navigator.userAgent),su=MOI.role==='eleve'&&typeof suiviOk==='function'&&suiviOk();
   var e=[{v:'accueil',sel:su?['#acc-gros','#acc-suivi-app']:['.tabs a[data-tab="accueil"]'],t:'Bienvenue',d:su?"Tout part d'ici : ta séance du jour et ta diète du jour, en haut.":"Tout part d'ici : ce que tu as à faire et les messages de Leni."}];
-  if(!standalone)e.push({v:'accueil',sel:[],t:"Installe l'app",d:ios?"Safari : Partager puis « Sur l'écran d'accueil ». Ouvre l'app depuis l'icône.":"Chrome : menu puis « Installer l'application ». Ouvre l'app depuis l'icône."});
+  if(!standalone)e.push({v:'accueil',sel:[],t:"Installe l'app",d:installTxt(ios)});
   e.push({v:'accueil',sel:['.tabs nav','.tabs'],t:'Le menu',d:"Chaque écran t'explique en deux lignes comment il marche, la première fois que tu l'ouvres. Pas besoin de tout lire maintenant."});
   return e}
 /* Explication propre à chaque écran, montrée une seule fois (lf-astuces) */
@@ -3724,6 +3727,7 @@ if(sb)sb.auth.onAuthStateChange(function(ev,ses){var em=((ses&&ses.user&&ses.use
   if(standalone||store('lf-install-x'))return;
   var box=$('#install');
   if(/iphone|ipad|ipod/i.test(navigator.userAgent))box.hidden=false;
+  else if(estBrave()){box.hidden=false;$('#install-how').textContent=installTxt(false)}
   window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();box.hidden=false;$('#install-how').innerHTML='<button class="btn small" type="button" id="install-go">Installer</button>';$('#install-go').onclick=function(){e.prompt()}});
   $('#install-x').onclick=function(){box.hidden=true;store('lf-install-x',true)};
 })();
