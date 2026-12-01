@@ -2962,12 +2962,29 @@ document.addEventListener('pointerup',function(e){if(e.pointerType==='mouse')swL
 document.addEventListener('click',function(e){var t=e.target;if(!t.closest)return;var ok=t.closest('[data-sw-ok]');if(ok){var r=ok.closest('[data-sw]');if(r)swFin(r);e.stopPropagation();return}
   if(SW_SKIP&&Date.now()-SW_SKIP<400&&t.closest('[data-sw]')){SW_SKIP=0;e.stopPropagation();e.preventDefault();return}
   if(SW_OUV&&!t.closest('.sw-ouv')){swFerme(SW_OUV)}},true);
+/* Moitié-moitié dans une alternative (Leni 01/12) : plusieurs choix cochés se partagent la portion prévue, à égalité sur le macro
+   du groupe (Protéines -> P, Glucides -> G, Lipides -> L, sinon kcal) ; la portion = le 1er choix à son grammage prévu.
+   Changer le grammage de l'un recalcule les autres ; décocher l'un rend sa part aux autres. */
+function jaMac(a){var k=(a||'').toLowerCase();return /prot/.test(k)?'p':/gluc/.test(k)?'g':/lip/.test(k)?'l':'kcal'}
+function jaPlGrp(code,n){var id=String(code||'').replace(/^plan:/,''),o=null;if(!/^plan:/.test(code||''))return null;((JA.plan&&JA.plan.repas)||[]).forEach(function(R){if(R.nom!==n)return;(R.items||[]).forEach(function(it){if(it.alt&&(it.choix||[]).some(function(c){return c.id===id}))o=it})});return o}
+function jaGrpL(it,n){return JA.lignes.filter(function(x){return x.repas===n&&x.coche!==false&&(it.choix||[]).some(function(c){return x.code==='plan:'+c.id})})}
+function jaArr(q){return q<20?Math.round(q):Math.round(q/5)*5}
+function jaU(x0,nq){var fq=nq/(+x0.qte),r1=function(v){return Math.round((+v||0)*fq*10)/10},u={qte:nq,kcal:r1(x0.kcal),p:r1(x0.p),g:r1(x0.g),l:r1(x0.l)};if(x0.nut)u.nut=nutF(x0.nut,fq);return u}
+function jaGrpPlan(it,n,fixe){var m=jaMac(it.alt),c0=(it.choix||[])[0],cible=c0?jaPlVal(c0)[m]:0,L=jaGrpL(it,n);if(!L.length||!(cible>0))return [];
+  var per=function(x){var a=jaPlTrouve(String(x.code).slice(5));return a?(+a[m==='kcal'?'k':m]||0)/100:0},reste=cible,aut=L;
+  if(fixe!=null){var xf=L.filter(function(x){return x.id===fixe})[0];if(!xf)return [];reste=cible-(+xf[m]||0);aut=L.filter(function(x){return x!==xf})}
+  if(!aut.length||reste<=0)return [];var tot=aut.reduce(function(a,x){return a+(+x[m]||0)},0),res=[];
+  aut.forEach(function(x){var pm=per(x);if(!(pm>0))return;var part=fixe!=null&&tot>0?reste*(+x[m]||0)/tot:reste/aut.length,nq=jaArr(part/pm);if(nq>0&&nq!==+x.qte)res.push([x,nq])});return res}
+function jaGrpApplique(res){if(!res.length)return Promise.resolve();return Promise.all(res.map(function(r){var u=jaU(r[0],r[1]);return sb.from('journal_alim').update(u).eq('id',r[0].id).then(function(q){if(!(q&&q.error))Object.assign(r[0],u)})}))}
+/* après un ajout ou un retrait dans un groupe : parts égales si 2 choix ou plus, ou le dernier reprend toute la portion */
+function jaGrpReparti(code,n,avant){var it=jaPlGrp(code,n);if(!it)return Promise.resolve();var k=jaGrpL(it,n).length;if(k>=2||(k===1&&avant>=2))return jaGrpApplique(jaGrpPlan(it,n,null));return Promise.resolve()}
+function jaGrpNb(code,n){var it=jaPlGrp(code,n);return it?jaGrpL(it,n).length:0}
 /* Grammage modifiable sur place (Leni 01/12) : Entrée ou toucher ailleurs = enregistré */
 function jaQte(i){var nq=jaNum(i.value);if(i.hasAttribute('data-jaqi')){var id=+i.getAttribute('data-jaqi'),x0=JA.lignes.filter(function(l){return l.id===id})[0];if(!x0)return;
-    if(!(nq>0)||nq===+x0.qte){i.value=nb(x0.qte,0);return}var fq=nq/(+x0.qte),r1=function(v){return Math.round((+v||0)*fq*10)/10},u={qte:nq,kcal:r1(x0.kcal),p:r1(x0.p),g:r1(x0.g),l:r1(x0.l)};if(x0.nut)u.nut=nutF(x0.nut,fq);
-    sb.from('journal_alim').update(u).eq('id',id).then(function(r){if(r&&r.error){toast('Erreur, réessaie');jaRendu();return}Object.assign(x0,u);jaSync();jaRendu()});return}
+    if(!(nq>0)||nq===+x0.qte){i.value=nb(x0.qte,0);return}var u=jaU(x0,nq);
+    sb.from('journal_alim').update(u).eq('id',id).then(function(r){if(r&&r.error){toast('Erreur, réessaie');jaRendu();return}Object.assign(x0,u);var it=jaPlGrp(x0.code,x0.repas);return (it&&jaGrpL(it,x0.repas).length>=2?jaGrpApplique(jaGrpPlan(it,x0.repas,id)):Promise.resolve()).then(function(){jaSync();jaRendu()})});return}
   var pid=i.getAttribute('data-plqi'),pn=i.getAttribute('data-plr'),a0=jaPlTrouve(pid);if(!a0)return;if(!(nq>0)||nq===+a0.qte){i.value=nb(a0.qte,0);return}
-  sb.from('journal_alim').insert(jaPlLigne(Object.assign({},a0,{qte:nq}),pn)).select().then(function(r){if(r&&r.error){toast('Erreur, réessaie');jaRendu();return}JA.lignes=JA.lignes.concat((r&&r.data)||[]);jaSync();jaRendu()})}
+  sb.from('journal_alim').insert(jaPlLigne(Object.assign({},a0,{qte:nq}),pn)).select().then(function(r){if(r&&r.error){toast('Erreur, réessaie');jaRendu();return}var nv=(r&&r.data)||[];JA.lignes=JA.lignes.concat(nv);var it=jaPlGrp('plan:'+pid,pn);return (it&&nv[0]&&jaGrpL(it,pn).length>=2?jaGrpApplique(jaGrpPlan(it,pn,nv[0].id)):Promise.resolve()).then(function(){jaSync();jaRendu()})})}
 document.addEventListener('change',function(e){var i=e.target;if(i.matches&&i.matches('#ja .ja-qi'))jaQte(i)});
 document.addEventListener('focusin',function(e){var i=e.target;if(i.matches&&i.matches('#ja .ja-qi')&&i.value!==''){i.placeholder=i.value;i.value=''}});
 document.addEventListener('focusout',function(e){var i=e.target;if(i.matches&&i.matches('#ja .ja-qi')&&i.value==='')i.value=i.placeholder});
@@ -2975,7 +2992,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.mat
 /* Quantité : enregistrée dès qu'on valide le clavier ou qu'on quitte le champ */
 document.addEventListener('change',function(e){var i=e.target;if(!i.matches||!i.matches('#ja .ja-ed[data-jaid] [data-jae]'))return;var b=i.closest('.ja-ed').querySelector('[data-jasave]');if(b)b.click()});
 document.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.matches&&e.target.matches('#ja .ja-ed[data-jaid] [data-jae]')){e.preventDefault();e.target.blur()}});
-function jaSuppr(id){sb.from('journal_alim').delete().eq('id',id).then(function(r){if(r&&r.error){toast('Erreur, réessaie');jaRendu();return}JA.lignes=JA.lignes.filter(function(l){return l.id!==id});JA.ed=null;jaSync();toast('Supprimé');jaRendu()})}
+function jaSuppr(id){var x=JA.lignes.filter(function(l){return l.id===id})[0],av=x?jaGrpNb(x.code,x.repas):0;sb.from('journal_alim').delete().eq('id',id).then(function(r){if(r&&r.error){toast('Erreur, réessaie');jaRendu();return}JA.lignes=JA.lignes.filter(function(l){return l.id!==id});JA.ed=null;return (x?jaGrpReparti(x.code,x.repas,av):Promise.resolve()).then(function(){jaSync();toast('Supprimé');jaRendu()})})}
 /* Appui long + glisser vers un autre repas (Leni 29-30/11) : 450 ms immobile sur une ligne cochée, puis on la lâche sur un repas */
 var JD=null;
 /* v90 : iPhone = événements tactiles (les pointer events s'annulaient sur iOS) ; toutes les lignes se déplacent, cochées ou non. Ligne du plan pas encore cochée : copiée non cochée dans le repas visé. */
@@ -3154,13 +3171,14 @@ document.addEventListener('click',function(e){var t=e.target;
   var qa=t.closest('[data-jaqa]');if(qa){var nq=qa.getAttribute('data-jaqa');JA.qa=JA.qa===nq?null:nq;JA.ed=JA.dup=null;jaRendu();if(JA.qa)setTimeout(function(){var i0=$('#ja [data-jaq=nom]');if(i0)i0.focus()},300);return}
   var du=t.closest('[data-jadup]');if(du){var nd=du.getAttribute('data-jadup');JA.dup=JA.dup===nd?null:nd;JA.ed=JA.qa=JA.pl=null;jaRendu();return}
   var pc=t.closest('[data-plc]');if(pc){var pid=pc.getAttribute('data-plc'),pn0=pc.getAttribute('data-plr'),ex0=JA.lignes.filter(function(x){return x.code==='plan:'+pid&&x.repas===pn0})[0],a0=jaPlTrouve(pid);if(!a0)return;pc.disabled=true;
-    if(ex0)sb.from('journal_alim').delete().eq('id',ex0.id).then(function(r){if(r&&r.error){toast('Erreur, réessaie');pc.disabled=false;return}JA.lignes=JA.lignes.filter(function(x){return x.id!==ex0.id});jaSync();jaRendu()});
-    else sb.from('journal_alim').insert(jaPlLigne(a0,pn0)).select().then(function(r){if(r&&r.error){toast('Erreur, réessaie');pc.disabled=false;return}JA.lignes=JA.lignes.concat((r&&r.data)||[]);jaSync();jaRendu()});return}
+    var av0=jaGrpNb('plan:'+pid,pn0),fin0=function(){return jaGrpReparti('plan:'+pid,pn0,av0).then(function(){jaSync();jaRendu()})};
+    if(ex0)sb.from('journal_alim').delete().eq('id',ex0.id).then(function(r){if(r&&r.error){toast('Erreur, réessaie');pc.disabled=false;return}JA.lignes=JA.lignes.filter(function(x){return x.id!==ex0.id});return fin0()});
+    else sb.from('journal_alim').insert(jaPlLigne(a0,pn0)).select().then(function(r){if(r&&r.error){toast('Erreur, réessaie');pc.disabled=false;return}JA.lignes=JA.lignes.concat((r&&r.data)||[]);return fin0()});return}
   var pa=t.closest('[data-plall]');if(pa){var pn1=pa.getAttribute('data-plall'),R1=((JA.plan&&JA.plan.repas)||[]).filter(function(r){return r.nom===pn1})[0],dj=function(id){return JA.lignes.some(function(x){return x.code==='plan:'+id&&x.repas===pn1})},LA=[];if(!R1)return;
     (R1.items||[]).forEach(function(it){if(it.alt){if(!(it.choix||[]).some(function(c){return dj(c.id)})&&it.choix&&it.choix[0])LA.push(jaPlLigne(it.choix[0],pn1))}else if(!it.opt&&!dj(it.id))LA.push(jaPlLigne(it,pn1))});
     var DC=JA.lignes.filter(function(x){return x.repas===pn1&&x.coche===false});if(DC.length){sb.from('journal_alim').update({coche:true}).in('id',DC.map(function(x){return x.id})).then(function(r){if(!(r&&r.error)){DC.forEach(function(x){x.coche=true});jaSync();jaRendu()}})}
     if(!LA.length){if(!DC.length)toast('Tout est déjà coché');return}sb.from('journal_alim').insert(LA).select().then(function(r){if(r&&r.error){toast('Erreur, réessaie');return}JA.lignes=JA.lignes.concat((r&&r.data)||[]);jaSync();jaRendu()});return}
-  var of=t.closest('[data-jaoff]');if(of){var oid=+of.getAttribute('data-jaoff'),ox=JA.lignes.filter(function(x){return x.id===oid})[0];if(!ox)return;var nc=ox.coche===false;of.disabled=true;sb.from('journal_alim').update({coche:nc}).eq('id',oid).then(function(r){if(r&&r.error){toast('Erreur, réessaie');of.disabled=false;return}ox.coche=nc;jaSync();jaRendu()});return}
+  var of=t.closest('[data-jaoff]');if(of){var oid=+of.getAttribute('data-jaoff'),ox=JA.lignes.filter(function(x){return x.id===oid})[0];if(!ox)return;var nc=ox.coche===false,av1=jaGrpNb(ox.code,ox.repas);of.disabled=true;sb.from('journal_alim').update({coche:nc}).eq('id',oid).then(function(r){if(r&&r.error){toast('Erreur, réessaie');of.disabled=false;return}ox.coche=nc;return jaGrpReparti(ox.code,ox.repas,av1).then(function(){jaSync();jaRendu()})});return}
   var pe0=t.closest('[data-pled]');if(pe0){JA.ed=+pe0.getAttribute('data-pled');jaRendu();return}
   var po=t.closest('[data-japlo]');if(po){var nq=po.getAttribute('data-japlo');JA.plo=JA.plo===nq?null:nq;JA.repas=nq;JA.ed=JA.qa=JA.dup=JA.pl=null;jaRendu();return}
   var pq=t.closest('[data-japl]');if(pq){var np=pq.getAttribute('data-japl');JA.pl=JA.pl===np?null:np;JA.ed=JA.qa=JA.dup=null;jaRendu();return}
