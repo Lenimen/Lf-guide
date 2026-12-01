@@ -489,7 +489,7 @@ body.bi-focus #v-coach>#co-bilan{max-width:980px;margin:0 auto}
 .cloche svg{width:18px;height:18px}
 .cloche b{position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:var(--creme);color:var(--petrole);font-size:11px;font-weight:700;display:grid;place-items:center}
 .top .cloche+.pill{margin-left:0}
-.top .cloche{margin-left:auto}
+.top .cloche{margin-left:auto}.top .aide-b{font:inherit;font-size:18px;font-weight:700;cursor:pointer;-webkit-appearance:none;appearance:none}.top .aide-b:not([hidden])+.cloche{margin-left:8px}
 .notif{display:grid;gap:6px;text-decoration:none}
 .notif.lue{opacity:.6}
 .notif .quand{font-size:12px;color:var(--doux)}
@@ -749,6 +749,7 @@ footer{font-size:11px;color:var(--doux);text-align:center;padding-top:4px}
     <button class="retour" type="button" id="retour" hidden aria-label="Retour"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
     <img src="icons/logo-creme.png" alt="LF" width="28" height="28">
     <div class="brand"><b data-brand="nom">LF Coaching</b><small data-brand="sousTitre">Coaching en ligne · bodybuilding naturel</small></div>
+    <button type="button" class="cloche aide-b" id="aide-b" hidden aria-label="Explication de cette page">?</button>
     <a class="cloche" href="#notifs" id="cloche" hidden aria-label="Notifications"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><b id="cloche-n" hidden></b></a>
     <a class="pill" href="#demarrer" id="who-link">Espace élève</a>
   </header>
@@ -2730,7 +2731,7 @@ function csCarte(pe,SL){
           '<button type="button" class="cs-v" data-cs-ok="'+k+'" aria-label="'+(q.ok?'Décocher pour modifier':'Série faite')+'">'+IC.check+'</button><button type="button" class="cs-cb'+(q.c?' plein':'')+'" data-cs-cb="'+k+'" aria-label="Commenter la série '+lab+'" aria-expanded="'+(!!q.co)+'">'+IC.note+'</button></div>'+
           (q.co?'<textarea class="cs-sc cs-auto" rows="1" data-cs-sc="'+k+'" placeholder="Commentaire série '+lab+'" aria-label="Commentaire série '+lab+'">'+esc(q.c||'')+'</textarea>':'')}).join('')+
       '<div class="cs-foot"><button type="button" data-cs-moins="'+i+'">− Série</button><button type="button" data-cs-wplus="'+i+'">+ Échauffement</button><button type="button" data-cs-plus="'+i+'">+ Série</button></div></div>'}).join('')+
-    '<p class="soft" style="font-size:12px;margin:12px 0 0">Préc. = ta dernière fois sur cette séance'+(c.lieu?' dans ce lieu':'')+'. Une série validée se verrouille : touche ✓ à nouveau pour la modifier. E1, E2… = échauffements, non comptés dans le volume. RIR = répétitions que tu aurais encore pu faire.</p><button class="btn block" type="button" data-cs-fin style="margin-top:12px">Terminer la séance</button><button class="lien" type="button" data-cs-stop style="margin-top:10px">Abandonner la séance</button></div>'}
+    '<button class="btn block" type="button" data-cs-fin style="margin-top:12px">Terminer la séance</button><button class="lien" type="button" data-cs-stop style="margin-top:10px">Abandonner la séance</button></div>'}
   if(fin&&fin.email===MOI.email)return '<div class="card cs" id="cs"><div class="eyebrow">Séance enregistrée · '+esc(fin.seance)+'</div><h3 style="margin:8px 0 10px">Bien joué 💪</h3><div class="bi-k"><span>Durée<b>'+fin.duree+' min</b></span><span>Séries<b>'+fin.series+'</b></span><span>Volume<b>'+nb(fin.volume,0)+' kg</b></span>'+(fin.ressenti?'<span>Ressenti<b>'+fin.ressenti+' / 5</b></span>':'')+'</div>'+
     (fin.top?'<p style="margin:12px 0 0">Meilleure série : <b>'+esc(fin.top)+'</b></p>':'')+'<button class="btn block" type="button" data-cs-share style="margin-top:14px">Partager ma séance</button><button class="btn ghost block" type="button" data-cs-close style="margin-top:8px">Fermer</button></div>';
   var jours=(pe&&pe.contenu&&pe.contenu.jours)||[];if(!jours.length)return '<div class="card" id="cs"><div class="eyebrow">Carnet de séances</div><p class="soft" style="margin:6px 0 0">Ton carnet s\'ouvre dès que ton programme est prêt.</p>'+file+'</div>';
@@ -3581,22 +3582,50 @@ function vsEtapes(){
   e.push({v:'accueil',sel:['.tabs nav','.tabs'],t:'Le menu',d:"Chaque écran t'explique en deux lignes comment il marche, la première fois que tu l'ouvres. Pas besoin de tout lire maintenant."});
   return e}
 /* Explication propre à chaque écran, montrée une seule fois (lf-astuces) */
+/* v117 (Leni 01/12, Alex : « un bouton explication, en pop-up, pas du texte qui reste ») :
+   1re entrée sur un écran = 1re bulle seulement ; le bouton « ? » en haut relance toute l'explication de l'écran, bouton par bouton (les bulles dont le bouton n'est pas affiché sont sautées) */
 var ASTUCES={
-  'suivi-entrainement':[{sel:['#su-prog','#su-body'],t:'Entraînement',d:"Ta séance du jour. Note charge et reps à chaque série, l'app retient tout."}],
-  'suivi-nutrition':[{sel:['#ja .ja-3','#su-nut'],t:'Nutrition',d:"Ton plan du jour : coche ce que tu manges. « + Ajouter » pour le reste (recherche, code-barres, photo)."}],
-  'suivi-bilan':[{sel:['#su-poids','#su-form'],t:'Bilan',d:"Ton poids le matin. Le jour du bilan : mensurations, photos et ressenti."}],
-  messages:[{sel:['#mg-eleve'],t:'Messages',d:"Écris à Leni : texte, photo ou vocal. Tu es notifié quand elle répond."}],
-  appel:[{sel:['#motifs'],t:'Réserver un appel',d:"Choisis le motif, puis ton créneau."}],
+  'suivi-entrainement':[
+    {sel:['#cs','#su-prog','#su-body'],t:'Entraînement',d:"Ta séance du jour. Touche « Commencer », puis note chaque série."},
+    {sel:['#cs .cs-film'],t:'Caméra',d:"Filme ta série ou choisis une vidéo dans ta galerie. Elle part à Leni pour corriger ton exécution. Un ✓ s'affiche quand elle est envoyée."},
+    {sel:['#cs .cs-p'],t:'Préc.',d:"Ce que tu as fait la dernière fois sur cette série : charge × reps."},
+    {sel:['#cs [data-cs-kg]'],t:'kg, Rép., RIR',d:"Les chiffres en gris sont proposés : charge ajustée d'après ta dernière séance, reps et RIR du programme. Valide sans rien taper s'ils sont bons. RIR = reps que tu aurais encore pu faire."},
+    {sel:['#cs .cs-v'],t:'Valider la série',d:"Touche ✓ quand la série est faite : le minuteur de repos démarre. Retouche ✓ pour corriger."},
+    {sel:['#cs .cs-cb'],t:'Commentaire de série',d:"Une remarque sur cette série : douleur, technique, sensation. Rappuie pour refermer."},
+    {sel:['#cs [data-cs-opt]'],t:'Menu ⋯',d:"Les paramètres de l'exercice (réglages, standardisation, équipement), gardés pour les prochaines séances. Aussi : commentaire d'exercice, et gauche / droite séparés pour l'unilatéral."},
+    {sel:['#cs [data-cs-wplus]'],t:'+ Échauffement',d:"Ajoute une série d'échauffement (E1, E2…). La charge est calculée pour toi et ne compte pas dans le volume. « + Série » et « − Série » ajoutent ou retirent une série de travail."},
+    {sel:['#cs [data-cs-ech]'],t:'Échauffement général',d:"La routine d'échauffement adaptée aux muscles de la séance."},
+    {sel:['#cs [data-cs-fin]'],t:'Terminer',d:"À la fin : ton ressenti sur 5, un commentaire si tu veux, et la séance part à Leni."}],
+  'suivi-nutrition':[
+    {sel:['#ja .ja-3','#su-nut'],t:'Nutrition',d:"Ton plan du jour : coche ce que tu manges. « + Ajouter » pour le reste."},
+    {sel:['#ja .ja-3'],t:'Tes objectifs',d:"Calories, protéines, glucides et lipides : ce qui reste pour la journée."},
+    {sel:['[data-tjbasc]'],t:'Jour ON / OFF',d:"Jour d'entraînement ou de repos : les objectifs changent. Touche pour basculer si ton planning a bougé."},
+    {sel:['#ja [data-plc]','#ja .pl-k'],t:'Cocher le plan',d:"Coche chaque aliment du plan une fois mangé. Il compte dans tes totaux."},
+    {sel:['#ja .pl-alts'],t:'Alternatives',d:"Ouvre ce menu pour remplacer un aliment par un autre de la même liste."},
+    {sel:['#ja [data-jaadd]'],t:'+ Ajouter',d:"Un aliment hors plan : recherche, code-barres ou photo de l'étiquette. Reste appuyé sur un aliment pour le déplacer vers un autre repas."}],
+  'suivi-bilan':[
+    {sel:['#su-poids','#su-form'],t:'Bilan',d:"Ton poids chaque matin. Le jour du bilan : mensurations, photos et ressenti."},
+    {sel:['#su-poids'],t:'Pesée',d:"Le matin, à jeun, après être passé aux toilettes. Indique si les selles étaient avant ou après la pesée."},
+    {sel:['#su-pj .su-diff'],t:'Pesée en retard',d:"Tu notes plus tard ? Ouvre ceci pour choisir le bon jour et la bonne heure."},
+    {sel:['#su-form'],t:'Bilan de la semaine',d:"Mensurations, photos et ressenti. L'app te le rappelle le jour venu."}],
+  messages:[
+    {sel:['#mg-eleve'],t:'Messages',d:"Écris à Leni : texte, photo ou vocal. Tu es notifié quand elle répond."},
+    {sel:['[data-mg-rec]'],t:'Vocal',d:"Touche le micro, parle, touche encore pour arrêter. Puis envoie."}],
+  appel:[{sel:['#motifs'],t:'Réserver un appel',d:"Choisis le motif, réponds à deux ou trois questions, puis prends ton créneau."}],
   demarrer:[{sel:['#track','#steps'],t:'Démarrer',d:"Tes premières étapes. La barre avance à chaque étape faite."}],
   formation:[{sel:['#ring'],t:'Formation',d:"Un module par semaine, à ton rythme."}],
   ressources:[{sel:['#bug-btn'],t:'Ressources',d:"Toutes les fiches sont ici. Un bug ou une idée ? Ce bouton écrit à Leni."}]};
+function vueCle(){var h=(location.hash||'#accueil').slice(1);return h||'accueil'}
+function aideMaj(){var b=$('#aide-b');if(!b)return;var k=vueCle();b.hidden=!(ASTUCES[k]&&aAcces()&&MOI.role!=='coach'&&(!/^suivi-/.test(k)||(typeof suiviOk==='function'&&suiviOk())))}
 /* Intro lancée une fois toute seule à la première ouverture (élève, pas déjà faite) */
 function introAuto(){if(VS||MOI.role!=='eleve'||!aAcces()||done.tuto||store('lf-intro')||(navigator.webdriver&&!window.LF_TEST_AST))return;store('lf-intro',1);vsDemarre()}
-function astuceVue(k){
-  if(VS||!k||!ASTUCES[k]||!aAcces()||MOI.role==='coach'||(navigator.webdriver&&!window.LF_TEST_AST))return false;
+function astuceVue(k,tout){
+  if(VS||!k||!ASTUCES[k]||!aAcces()||MOI.role==='coach'||(!tout&&navigator.webdriver&&!window.LF_TEST_AST))return false;
   if(/^suivi-/.test(k)&&!(typeof suiviOk==='function'&&suiviOk()))return false;
-  var vu=store('lf-astuces')||{};if(vu[k])return false;vu[k]=1;store('lf-astuces',vu);
-  VS={e:ASTUCES[k].map(function(x){return {v:k,sel:x.sel,t:x.t,d:x.d}}),i:0,astuce:true};$('#vs').hidden=false;document.body.style.overflow='hidden';stat('vue','astuce-'+k);vsMontre();return true}
+  var A=ASTUCES[k],L;
+  if(tout)L=A.filter(function(x,i){return i===0||x.sel.some(function(q){return vsVisible($(q))})});
+  else{var vu=store('lf-astuces')||{};if(vu[k])return false;vu[k]=1;store('lf-astuces',vu);L=[A.length>1?{sel:A[0].sel,t:A[0].t,d:A[0].d+" Touche ? en haut pour le détail des boutons."}:A[0]]}
+  VS={e:L.map(function(x){return {v:k,sel:x.sel,t:x.t,d:x.d}}),i:0,astuce:true};$('#vs').hidden=false;document.body.style.overflow='hidden';stat('vue','astuce-'+k);vsMontre();return true}
 function vsDemarre(){if(!aAcces()||MOI.role==='coach'&&!document.body.classList.contains('apercu')){location.hash=aAcces()?'#coach':'#connexion';return}VS={e:vsEtapes(),i:0};$('#vs').hidden=false;document.body.style.overflow='hidden';stat('vue','visite');vsMontre()}
 function vsCible(st){for(var k=0;k<st.sel.length;k++){var el=$(st.sel[k]);if(vsVisible(el))return el}return null}
 function vsMontre(){
@@ -3620,6 +3649,7 @@ document.addEventListener('click',function(ev){if(!VS)return;var t=ev.target;
   else if(t.closest('#vs-prec')){if(VS.i>0){VS.i--;vsMontre()}}
   else if(t.closest('#vs-passer'))vsFin(false)});
 document.addEventListener('keydown',function(ev){if(VS&&ev.key==='Escape')vsFin(false)});
+document.addEventListener('click',function(ev){if(ev.target.closest('#aide-b')){stat('clic','aide-'+vueCle());astuceVue(vueCle(),true)}});
 document.addEventListener('click',function(ev){if(ev.target.closest('[data-astrz]')){store('lf-astuces',{});toast('Les explications reviendront à l\'ouverture de chaque écran')}});
 addEventListener('resize',function(){if(VS)vsPlace()});
 /* L'app se rouvre là où tu étais, même vue et même hauteur (Leni 28 et 29/11).
@@ -3671,7 +3701,7 @@ function route(){
   /* Pile par adresse complète (Entraînement, Nutrition et Bilan sont la même vue « suivi ») : la flèche revient à la page d'avant (Leni 29/11) */
   var hk=location.hash||'#accueil';if(PILE[PILE.length-2]===hk)PILE.pop();else if(PILE[PILE.length-1]!==hk)PILE.push(hk);
   majRetour();majLecon(v);
-  var ak=v==='suivi'&&SU_ONG?'suivi-'+SU_ONG:v;setTimeout(function(){if((location.hash||'#accueil').slice(1)!==ak)return;if(ak==='accueil')introAuto();else astuceVue(ak)},700);
+  var ak=v==='suivi'&&SU_ONG?'suivi-'+SU_ONG:v;aideMaj();setTimeout(function(){if((location.hash||'#accueil').slice(1)!==ak)return;if(ak==='accueil')introAuto();else astuceVue(ak)},700);
   if(v==='connexion'&&MOI.role!=='ouvert'&&!sb)cxErr('Connexion indisponible pour le moment (pas de réseau ?).');
   if(v==='accueil'||v==='ressources')satisRendu();
   if(v==='paiements')paiementsRendu();
