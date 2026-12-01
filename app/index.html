@@ -665,8 +665,8 @@ body[data-role=coach] .tabs a.tab-coach,body[data-role=coach] .tabs a.tab-co{dis
 body[data-role=coach] .tabs nav{grid-template-columns:repeat(3,1fr)}
 /* Mode athlète (Leni 29/11) : ses onglets à elle à la place d'Appel / Démarrer / Formation */
 .tabs a.tab-ath{display:none}
-body.athlete .tabs a.tab-ath{display:grid}
-body.athlete .tabs a[data-tab=appel],body.athlete .tabs a[data-tab=demarrer],body.athlete .tabs a[data-tab=formation]{display:none}
+body.athlete .tabs a.tab-ath,body.suivi .tabs a.tab-ath{display:grid}
+body.athlete .tabs a[data-tab=appel],body.athlete .tabs a[data-tab=demarrer],body.athlete .tabs a[data-tab=formation],body.suivi .tabs a[data-tab=appel],body.suivi .tabs a[data-tab=demarrer],body.suivi .tabs a[data-tab=formation]{display:none}.acc-gros{display:grid;gap:12px;margin-bottom:14px}.acc-gros .card{display:flex;gap:14px;align-items:center;text-decoration:none;color:inherit;margin:0}.acc-gros .ag-e,.acc-gros .ag-n{padding:22px 18px;min-height:96px}.acc-gros h3{margin:2px 0 4px;font-size:20px}.acc-gros p{margin:0;font-size:13px}.acc-gros .ag-b{display:block;padding:14px 18px}.acc-gros .ag-b h3{font-size:16px}
 /* ===== Vue ordinateur (1200 px et plus) : menu à gauche à la place de la barre du bas =====
    Le contrôle avant mise en ligne teste 1280, 1920 et 2560 px et refuse une barre en bas ou un espace coach étroit. */
 @media (min-width:1200px){
@@ -680,7 +680,7 @@ body.athlete .tabs a[data-tab=appel],body.athlete .tabs a[data-tab=demarrer],bod
   .tabs a[aria-current="page"]{background:rgba(235,227,208,.1)}
   .tabs a[aria-current="page"] .ti{background:none}
   body[data-role=coach] .tabs a.tab-coach,body[data-role=coach] .tabs a.tab-co{display:flex}
-  body.athlete .tabs a.tab-ath{display:flex}
+  body.athlete .tabs a.tab-ath,body.suivi .tabs a.tab-ath{display:flex}
   .wrap{max-width:820px;padding-bottom:64px}
   .apercu-barre{bottom:16px!important;left:calc(var(--menu-l) + 16px)!important}
   body.apercu main.view{padding-bottom:0}
@@ -756,6 +756,11 @@ footer{font-size:11px;color:var(--doux);text-align:center;padding-top:4px}
       <div class="eyebrow">Espace élève</div>
       <h1>Ton espace</h1>
       <p class="lede">Tout ton coaching au même endroit.</p>
+    </div>
+    <div class="acc-gros" id="acc-gros" hidden>
+      <a class="card ag-e" href="#suivi-entrainement"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 12h20M5 8v8M8 6v12M16 6v12M19 8v8"/></svg></span><div><div class="eyebrow">Entraînement</div><h3 id="ag-e-t">Ma séance</h3><p class="soft" id="ag-e-p"></p></div></a>
+      <a class="card ag-n" href="#suivi-nutrition"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 3c-2 0-3 3-3 6s1 4 3 4v8"/></svg></span><div><div class="eyebrow">Diète</div><h3 id="ag-n-t">Mon plan du jour</h3><p class="soft" id="ag-n-p"></p></div></a>
+      <a class="card ag-b" href="#suivi-bilan"><div class="eyebrow">Bilan</div><h3>Poids et bilan de la semaine</h3></a>
     </div>
     <div class="card" id="acc-moi-prepa" hidden></div>
     <div class="grid2 acces eleve-seul" hidden>
@@ -1864,7 +1869,7 @@ function majSession(){
   }).catch(function(){}).then(appliquerRole);
 }
 function appliquerRole(){
-  var w=$('#who-link');document.body.dataset.role=MOI.role;prepaCarte();suiviCarte();missionsCarte();motCarte();var sa=$('#acc-suivi-app');if(sa)sa.hidden=!(MOI.role==='eleve'&&suiviOk());msgCarte();progCarte();renderMotifs();rgVerifie();
+  var w=$('#who-link');document.body.dataset.role=MOI.role;prepaCarte();suiviCarte();missionsCarte();motCarte();var sa=$('#acc-suivi-app');if(sa)sa.hidden=!(MOI.role==='eleve'&&suiviOk()&&MOI.eleve&&MOI.eleve.test&&!MOI.eleve.bascule);accGros();msgCarte();progCarte();renderMotifs();rgVerifie();
   if(MOI.role==='coach'&&['','#','#accueil','#appel','#demarrer','#formation','#ressources'].indexOf(location.hash)>=0)location.hash='#coach';
   var horsCoach=!!((APERCU||MOI.athlete)&&MOI.vrai==='coach');document.body.classList.toggle('apercu',horsCoach&&!MOI.athlete);document.body.classList.toggle('athlete',!!MOI.athlete||!!(APERCU&&APERCU.email&&MOI.vrai==='coach'));$('#apercu').hidden=!(horsCoach&&!MOI.athlete);
   var amp=$('#acc-moi-prepa');if(amp&&!MOI.athlete)amp.hidden=true;if(MOI.athlete)prepaCharge();
@@ -2174,8 +2179,16 @@ function progCarte(){var c=$('#acc-prog');if(!c)return;c.hidden=true;if(!(MOI.ro
 var RG_V=1,RG_OUVERT=false,RG=null;
 /* v96 : bascule élève par élève (Supabase Pro actif depuis le 28/11). eleves.bascule = true ouvre le suivi à CET élève seulement, une fois son accord santé donné.
    Côté base : est_faux_eleve() et lf_avant_bascule() acceptent test OU (bascule ET consentement_sante). */
+/* v107 (retour d'Alex 01/12 : « faut beaucoup lire », accueil « bizarre ») : pour un élève suivi, deux grosses cases en haut (séance du jour, diète du jour) puis Bilan ; menu du bas Entraînement / Nutrition / Bilan. */
+function accGros(){var g=$('#acc-gros');if(!g)return;var ok=MOI.role==='eleve'&&suiviOk()&&!MOI.athlete&&!!(MOI.eleve&&MOI.eleve.bascule);g.hidden=!ok;document.body.classList.toggle('suivi',ok);if(!ok||!sb||!MOI.email)return;
+  sb.from('programmes').select('type,nom,contenu').eq('email',MOI.email).eq('actif',true).then(function(r){var L=(r&&r.data)||[],pe=L.filter(function(p){return p.type==='entrainement'})[0],pn=L.filter(function(p){return p.type==='nutrition'})[0],JN=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'],auj=JN[new Date().getDay()];
+    var js=(pe&&pe.contenu&&pe.contenu.jours)||[],sj=js.filter(function(j){return new RegExp(auj,'i').test(j.nom||'')})[0],nomd=function(j){return String(j.nom||'').replace(/\s*\((lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche)\)/i,'')};
+    $('#ag-e-t').textContent=!pe?'Ton programme arrive':sj?nomd(sj):js.some(function(j){return /(lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche)/i.test(j.nom||'')})?'Repos aujourd\'hui':'Ma séance';
+    $('#ag-e-p').textContent=sj?(sj.exos||[]).length+' exercices · touche pour commencer':pe?'Voir mon programme':'Leni le prépare';
+    var c=pn&&pn.contenu,j=jourLocal();if(c&&c.on){var on=jourOn(c,j),m=(on?c.on:c.off)||{},k=Math.round(4*(+m.p||0)+4*(+m.g||0)+9*(+m.l||0));$('#ag-n-t').textContent='Jour '+(on?'ON':'OFF')+' · '+k+' kcal';$('#ag-n-p').textContent='P '+(m.p||0)+' · G '+(m.g||0)+' · L '+(m.l||0)+' g · ton plan et ton journal'}else{$('#ag-n-t').textContent='Mon plan du jour';$('#ag-n-p').textContent='Ton plan et ton journal'}
+  },function(){})}
 function suiviOk(){var e=MOI.eleve;return !!(e&&(e.test||(e.bascule&&RG&&RG.accepte&&RG.version>=RG_V)))}
-function baskRafraichit(){if(!(MOI.eleve&&MOI.eleve.bascule))return;var sa=$('#acc-suivi-app');if(sa)sa.hidden=!suiviOk();msgCarte();progCarte();if(/^#suivi/.test(location.hash)&&typeof suiviRendu==='function')suiviRendu()}
+function baskRafraichit(){if(!(MOI.eleve&&MOI.eleve.bascule))return;var sa=$('#acc-suivi-app');if(sa)sa.hidden=true;accGros();msgCarte();progCarte();if(/^#suivi/.test(location.hash)&&typeof suiviRendu==='function')suiviRendu()}
 function rgConcerne(){return !!(sb&&MOI.role==='eleve'&&MOI.email&&!MOI.athlete&&!(APERCU&&MOI.vrai==='coach')&&(RG_OUVERT||(MOI.eleve&&(MOI.eleve.test||MOI.eleve.bascule))))}
 function rgCharge(){if(!rgConcerne()){RG=null;return Promise.resolve(null)}
   return sb.from('consentements').select('version,accepte,cree_le').eq('email',MOI.email).eq('objet','sante').order('cree_le',{ascending:false}).limit(1).then(function(r){RG=(r&&r.data&&r.data[0])||{aucun:1};return RG},function(){RG=null;return null})}
@@ -3531,7 +3544,7 @@ function vsEtapes(){
   if(!standalone)e.push({v:'accueil',sel:[],t:"Installe l'app",d:ios?"Dans Safari, touche Partager puis « Sur l'écran d'accueil ». Ouvre ensuite l'app depuis l'icône et accepte les notifications : tu ne reçois que les utiles.":"Dans Chrome, ouvre le menu puis « Installer l'application ». Ouvre ensuite l'app depuis l'icône et accepte les notifications : tu ne reçois que les utiles."});
   /* v100 (Leni 01/12, Alex testeur) : visite du suivi pour les élèves ouverts (faux élèves ou interrupteur bascule) */
   if(MOI.role==='eleve'&&typeof suiviOk==='function'&&suiviOk()){
-    e.push({v:'accueil',sel:['#acc-suivi-app'],t:'Ton suivi',d:"Ton programme, ta nutrition et ton bilan de la semaine sont dans ton suivi. Tout ce que tu y notes, Leni le voit."});
+    e.push({v:'accueil',sel:['#acc-gros','#acc-suivi-app'],t:'Ton suivi',d:"En haut : ta séance du jour et ta diète du jour. Le menu du bas mène à l'entraînement, la nutrition et le bilan. Tout ce que tu y notes, Leni le voit."});
     e.push({v:'suivi-entrainement',sel:['#su-prog','#su-body'],t:'Entraînement',d:"Ta séance du jour, exercice par exercice. Note tes charges et tes reps à chaque série, et filme une série quand Leni te le demande pour qu'elle corrige ton exécution."});
     e.push({v:'suivi-nutrition',sel:['#ja .ja-3','#su-nut'],t:'Nutrition',d:"Ton plan du jour et ton journal. Ajoute un aliment par recherche, code-barres ou photo de l'étiquette. Reste appuyé sur un aliment pour le déplacer vers un autre repas."});
     e.push({v:'suivi-bilan',sel:['#su-form','#su-poids'],t:'Bilan de la semaine',d:"Ton poids du matin, tes mensurations, tes photos et ton ressenti. Le jour du bilan, l'app te le rappelle."});
