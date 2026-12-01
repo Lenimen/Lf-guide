@@ -3476,6 +3476,14 @@ function vsEtapes(){
   var standalone=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone,ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
   var e=[{v:'accueil',sel:['.tabs a[data-tab="accueil"]'],t:'Accueil',d:"Ton point d'entrée. Ce que tu as à faire cette semaine et les messages de Leni apparaissent ici."}];
   if(!standalone)e.push({v:'accueil',sel:[],t:"Installe l'app",d:ios?"Dans Safari, touche Partager puis « Sur l'écran d'accueil ». Ouvre ensuite l'app depuis l'icône et accepte les notifications : tu ne reçois que les utiles.":"Dans Chrome, ouvre le menu puis « Installer l'application ». Ouvre ensuite l'app depuis l'icône et accepte les notifications : tu ne reçois que les utiles."});
+  /* v100 (Leni 01/12, Alex testeur) : visite du suivi pour les élèves ouverts (faux élèves ou interrupteur bascule) */
+  if(MOI.role==='eleve'&&typeof suiviOk==='function'&&suiviOk()){
+    e.push({v:'accueil',sel:['#acc-suivi-app'],t:'Ton suivi',d:"Ton programme, ta nutrition et ton bilan de la semaine sont dans ton suivi. Tout ce que tu y notes, Leni le voit."});
+    e.push({v:'suivi-entrainement',sel:['#su-prog','#su-body'],t:'Entraînement',d:"Ta séance du jour, exercice par exercice. Note tes charges et tes reps à chaque série, et filme une série quand Leni te le demande pour qu'elle corrige ton exécution."});
+    e.push({v:'suivi-nutrition',sel:['#ja .ja-3','#su-nut'],t:'Nutrition',d:"Ton plan du jour et ton journal. Ajoute un aliment par recherche, code-barres ou photo de l'étiquette. Reste appuyé sur un aliment pour le déplacer vers un autre repas."});
+    e.push({v:'suivi-bilan',sel:['#su-form','#su-poids'],t:'Bilan de la semaine',d:"Ton poids du matin, tes mensurations, tes photos et ton ressenti. Le jour du bilan, l'app te le rappelle."});
+    e.push({v:'messages',sel:['#mg-eleve'],t:'Messages',d:"Écris à Leni ici, texte ou photo. Tu reçois une notification quand elle répond."});
+  }
   e.push({v:'appel',sel:['#motifs','.tabs a[data-tab="appel"]'],t:'Réserver un appel',d:"Choisis le motif, réponds à deux ou trois questions, puis prends ton créneau."});
   e.push({v:'demarrer',sel:['#track','#steps','.tabs a[data-tab="demarrer"]'],t:'Démarrer',d:"Tes premières étapes. La barre se charge à chaque étape faite."});
   e.push({v:'formation',sel:['#ring','.tabs a[data-tab="formation"]'],t:'Formation',d:"L'Academy : un module par semaine, à ton rythme."});
