@@ -185,7 +185,7 @@ for(const w of [390,320,820,1280,1920,2560,'390-app-installee']){
         ['satiete','stress','cardio_min','eau_l'].forEach(k=>{if(!j.querySelector('[data-sj="'+k+'"]'))o.push('champ '+k+' absent de « Ma journée »')});
         j.querySelectorAll('.sj-st').forEach(r=>{if(r.scrollWidth>r.clientWidth+1)o.push('ligne de « Ma journée » qui déborde')});
         location.hash='#suivi-nutrition';route();await new Promise(r=>setTimeout(r,600));if(!document.querySelector('#su-nj [data-sjx="note"]'))o.push('note du jour absente de Nutrition');
-        const nu=document.getElementById('su-nut'),pr=document.querySelector('#ja [data-jaj="-1"]');if(nu&&pr){pr.click();await new Promise(r=>setTimeout(r,500));const nu2=document.getElementById('su-nut');if(!nu2||/aujourd/.test(nu2.querySelector('.eyebrow').textContent))o.push('changer de jour ne met pas à jour la carte « Ma nutrition » (objectifs)')}
+        const nu=document.getElementById('su-nut'),pr=document.querySelector('#ja [data-jaj="-1"]');if(nu&&pr){pr.click();await new Promise(r=>setTimeout(r,500));const nu2=document.getElementById('su-nut');if(!nu2||!nu2.closest('#ja')||document.querySelector('#su-body .bi-k')||(nu2.querySelector('[data-tjbasc]')||{}).getAttribute('data-tjbasc')===jourLocal())o.push('changer de jour ne met pas à jour la carte « Ma nutrition » (objectifs)')}
         return [...new Set(o)]}));
       if(o.length){pb++;log('✗ '+w+'-eleve-carnet : '+o.join(' ; '))}else log('✓ '+w+'-eleve-carnet');}
     /* visite guidée (remplace la vidéo tuto, Leni 29/11) : chaque étape montre sa cible EN ENTIER, la bulle reste dans l'écran sans la cacher, et la fin coche l'étape */
