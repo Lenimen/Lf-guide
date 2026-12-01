@@ -2703,12 +2703,15 @@ function csCarte(pe,SL){
       '<div class="cs-t"><span></span><span>S</span><span>Préc.</span><span>kg</span><span>Rép.</span><span>RIR</span><span></span></div>'+
       (function(){var W=e.series.filter(function(q){return q.w}),wf=W.filter(function(q){return q.ok}).length;return W.length?'<button type="button" class="cs-wt" data-cs-wt="'+i+'" aria-expanded="'+(!!e.wopen)+'"><span>Échauffement · '+W.length+' série'+(W.length>1?'s':'')+(wf?' · '+wf+' faite'+(wf>1?'s':''):'')+'</span><span aria-hidden="true">'+(e.wopen?'▴':'▾')+'</span></button>':''})()+
       e.series.map(function(q,j){var dq=q.w?(dW[nw]||dW[dW.length-1]||{}):(dK[nk]||dK[dK.length-1]||{}),lab=q.w?'É':String(nk+1),dis=q.ok?' disabled':'',k=i+'.'+j,wi=nw;if(q.w)nw++;else nk++;
-        if(q.w&&!e.wopen)return '';if(q.w){var pc=csEchPct(e.series.filter(function(x){return x.w}).length,wi),ref=csRefKg(e,dK);dq={kg:ref?'≈ '+nb(csArr(ref*pc.p)):(dq.kg),reps:pc.r}}
-        var prec=dq.reps!=null?(dq.kg!=null&&dq.kg!==''?nb(dq.kg):'PDC')+'×'+dq.reps:'–',fz=q.w?null:csFz(e.r,nk-1);if(fz&&!q.w)dq={kg:csAjuste(dq.kg,dq.reps,fz),reps:dq.reps};
+        if(q.w&&!e.wopen)return '';
+        /* v108 (Leni 01/12 « NaN ? ») : « Préc. » = vraie série précédente, calculée avant la suggestion « ≈ 40 » des échauffements (texte, pas un nombre) */
+        var pk=parseFloat(String(dq.kg==null?'':dq.kg).replace(',','.')),prec=dq.reps!=null&&dq.reps!==''?(isFinite(pk)?nb(pk):(dq.kg==null||dq.kg===''?'PDC':'–'))+'×'+dq.reps:'–';
+        if(q.w){var pc=csEchPct(e.series.filter(function(x){return x.w}).length,wi),ref=csRefKg(e,dK);dq={kg:ref?'≈ '+nb(csArr(ref*pc.p)):(dq.kg),reps:pc.r}}
+        var fz=q.w?null:csFz(e.r,nk-1);if(fz&&!q.w)dq={kg:csAjuste(dq.kg,dq.reps,fz),reps:dq.reps};
         return '<div class="cs-s'+(q.ok?' ok':'')+(q.w?' w':'')+'"><label class="cs-film" aria-label="Filmer la série '+lab+'"><input type="file" accept="video/*" capture="environment" hidden data-film="'+esc(e.n)+'">'+IC.video+'</label><span class="cs-n">'+lab+'</span><span class="cs-p">'+esc(prec)+'</span>'+
           '<input type="text" inputmode="decimal" data-cs-kg="'+k+'" value="'+esc(q.kg==null?'':String(q.kg))+'" placeholder="'+esc(dq.kg==null?'':String(dq.kg))+'" aria-label="Charge série '+lab+'"'+dis+'>'+
           '<input type="text" inputmode="numeric" data-cs-r="'+k+'" value="'+esc(q.reps==null?'':String(q.reps))+'" placeholder="'+esc(dq.reps!=null?String(dq.reps):(q.w?'':String(e.r||'').split('/')[0].replace(/^\d+x/,'').trim()))+'" aria-label="Répétitions série '+lab+'"'+dis+'>'+
-          '<input type="text" inputmode="numeric" data-cs-rir="'+k+'" value="'+esc(q.rir==null?'':String(q.rir))+'" placeholder="'+(q.w?'':'–')+'" aria-label="RIR estimé série '+lab+'"'+dis+(q.w?' tabindex="-1"':'')+'>'+
+          (q.w?'<span class="cs-norir" aria-hidden="true"></span>':'<input type="text" inputmode="numeric" data-cs-rir="'+k+'" value="'+esc(q.rir==null?'':String(q.rir))+'" placeholder="–" aria-label="RIR estimé série '+lab+'"'+dis+'>')+
           '<button type="button" class="cs-v" data-cs-ok="'+k+'" aria-label="'+(q.ok?'Décocher pour modifier':'Série faite')+'">'+IC.check+'</button></div>'+
           (e.scom||q.c?'<input type="text" class="cs-sc" data-cs-sc="'+k+'" value="'+esc(q.c||'')+'" placeholder="Commentaire série '+lab+'" aria-label="Commentaire série '+lab+'">':'')}).join('')+
       '<div class="cs-foot"><button type="button" data-cs-moins="'+i+'">− Supprimer une série</button><button type="button" data-cs-plus="'+i+'">+ Ajouter une série</button></div></div>'}).join('')+
