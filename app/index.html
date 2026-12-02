@@ -384,6 +384,7 @@ body.rg-ouvert{overflow:hidden}
 .cs-h summary{padding:6px 0;cursor:pointer}.cs-h p{margin:4px 0 8px;font-size:14px;overflow-wrap:anywhere}
 .su-hist summary{cursor:pointer;padding:8px 0;font-weight:600}.su-hist>div{display:flex;gap:10px;align-items:baseline;padding:4px 0;border-top:1px solid var(--filet)}.su-hist>div span{width:52px;color:var(--doux)}
 .su-diff{margin-top:10px}.su-diff>summary{cursor:pointer;font-size:13px;color:var(--doux)}.su-dr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:8px}.su-dr label{display:flex;flex-direction:column;gap:4px;min-width:0}.su-dr input{min-width:0;width:100%;box-sizing:border-box;-webkit-appearance:none;appearance:none;background:var(--champ,rgba(0,0,0,.2));color:var(--creme);border:1px solid var(--filet);border-radius:10px;padding:10px;font:inherit;min-height:44px}.su-selles{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:10px}.su-selles button{border:1px solid var(--filet);background:transparent;color:var(--creme);border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;-webkit-appearance:none;appearance:none}.su-selles button.on{background:var(--creme);color:var(--petrole)}
+.su-selles>span{flex-basis:100%;font-size:13px}.su-selles button{flex:1 1 0;min-width:0;white-space:nowrap;padding:7px 6px;font-size:12.5px}
 .cs-repos{position:fixed;left:16px;right:16px;bottom:calc(86px + env(safe-area-inset-bottom));z-index:60;display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--creme);color:var(--petrole);border-radius:14px;padding:12px 16px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.3)}
 .cs-repos .lien{color:var(--petrole)}
 @media (min-width:1200px){.cs-repos{left:auto;right:24px;bottom:24px;width:320px}}
@@ -460,6 +461,11 @@ body.rg-ouvert{overflow:hidden}
 #co-bilan>*,.bi-barre>*{min-width:0}.bi-nav{min-width:0;max-width:100%}
 .bi-nav{display:flex;gap:6px;overflow-x:auto;width:100%;scrollbar-width:none}.bi-nav button{flex:none;padding:5px 10px;border-radius:999px;border:1px solid var(--filet);background:transparent;color:var(--doux);font:inherit;font-size:12px;cursor:pointer}
 .bi-et{scroll-margin-top:110px}
+.page-head .lede:empty{display:none}.acc-form{display:none!important}.grid2.acces{grid-template-columns:1fr}body.suivi .grid2.acces,body.athlete .grid2.acces{grid-template-columns:repeat(2,minmax(0,1fr))}.brand:has(small.ong) b{display:none}.brand small.ong{font-family:var(--display);font-size:17px!important;font-weight:700!important}body.suivi .acc-form,body.athlete .acc-form{display:flex!important}.brand small.ong{display:block!important;font-size:13px;font-weight:600;color:var(--creme);letter-spacing:.02em}
+.nj{display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px}#ja .nj{background:none;border:0;box-shadow:none;padding:0;margin:10px 0 2px}
+.nj-t{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-radius:999px;border:1px solid rgba(235,227,208,.25);background:none;color:var(--creme);font:inherit;font-size:13px;cursor:pointer}.nj-t svg{width:15px;height:15px}.nj-t.on{background:rgba(235,227,208,.12)}
+.nj .sj-comp{order:1}.nj .sj-comp>summary{height:34px;padding:0 12px;border-radius:999px;border:1px solid rgba(235,227,208,.25);font-size:13px;list-style:none;justify-content:flex-start}.nj .sj-comp>summary::-webkit-details-marker{display:none}.nj .sj-comp>summary b{font-weight:500}.nj .sj-comp>summary::after{content:'▸';font-size:11px;opacity:.7;transition:transform .2s}.nj .sj-comp[open]{flex-basis:100%;order:3}.nj .sj-comp[open]>summary{display:inline-flex}.nj .sj-comp[open]>summary::after{transform:rotate(90deg)}
+.nj .nj-note{flex-basis:100%;order:2;margin:0}
 .ph-t{background:none;border:0;padding:0;text-align:left;color:inherit;font:inherit}.ph-i{position:relative}.ph-sv{width:62%;height:auto;color:var(--creme);opacity:.45}.ph-i em{position:absolute;right:6px;bottom:4px;font-style:normal;font-size:20px;color:var(--creme)}.ph-t small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .ph-ov{position:fixed;inset:0;z-index:90;background:rgba(10,20,22,.72);display:flex;align-items:flex-end;justify-content:center}.ph-ov-c{width:100%;max-width:460px;background:var(--petrole);border-radius:22px 22px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px}.ph-ov-c p{margin:0;font-size:14px;color:var(--doux)}
 .ph-ov-i{position:relative;display:flex;align-items:center;justify-content:center;height:min(52vh,420px);border-radius:16px;background:rgba(235,227,208,.05);overflow:hidden}.ph-ov-i>img{max-width:100%;max-height:100%;object-fit:contain}.ph-ov-i>.ph-sv{width:auto;height:88%;opacity:.6}.ph-ov-ex{position:absolute;right:8px;bottom:8px;width:56px;height:76px;border-radius:10px;background:rgba(25,46,51,.85);display:flex;align-items:center;justify-content:center}.ph-ov-ex .ph-sv{width:80%;opacity:.8}
@@ -797,20 +803,17 @@ footer{font-size:11px;color:var(--doux);text-align:center;padding-top:4px}
     <div class="page-head eleve-seul" hidden>
       <div class="eyebrow">Espace élève</div>
       <h1>Ton espace</h1>
-      <p class="lede">Tout ton coaching au même endroit.</p>
+      <p class="lede"></p>
     </div>
     <div class="ann" id="ann" hidden role="status"></div>
     <div class="acc-gros" id="acc-gros" hidden>
       <a class="card ag-e" href="#suivi-entrainement"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 12h20M5 8v8M8 6v12M16 6v12M19 8v8"/></svg></span><div><div class="eyebrow">Entraînement</div><h3 id="ag-e-t">Ma séance</h3><p class="soft" id="ag-e-p"></p></div></a>
       <a class="card ag-n" href="#suivi-nutrition"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 3c-2 0-3 3-3 6s1 4 3 4v8"/></svg></span><div><div class="eyebrow">Diète</div><h3 id="ag-n-t">Mon plan du jour</h3><p class="soft" id="ag-n-p"></p></div></a>
-      <a class="card ag-b" href="#suivi-bilan"><div class="eyebrow">Bilan</div><h3>Poids et bilan de la semaine</h3></a>
     </div>
     <div class="card" id="acc-moi-prepa" hidden></div>
     <div class="grid2 acces eleve-seul" hidden>
       <a class="card" href="#demarrer"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 12h20M5 8v8M8 6v12M16 6v12M19 8v8"/></svg></span><div><h3>Démarrer</h3><p class="soft" style="font-size:13px">Tes étapes de départ</p></div></a>
-      <a class="card" href="#formation"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg></span><div><h3>Formation</h3><p class="soft" style="font-size:13px">Tes modules</p></div></a>
-      <a class="card" href="#ressources"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 5a2 2 0 0 1 2-2h12v15H6a2 2 0 0 0-2 2z"/><path d="M4 20a2 2 0 0 1 2-2h12v3H6a2 2 0 0 1-2-1z"/></svg></span><div><h3>Ressources</h3><p class="soft" style="font-size:13px">Guides et outils</p></div></a>
-      <a class="card" id="acc-bilan" href="#" target="_blank" rel="noopener"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><div><h3>Ton bilan</h3><p class="soft" style="font-size:13px" id="acc-bilan-d">Dans ton app de suivi</p></div></a>
+      <a class="card acc-form" href="#formation"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg></span><div><h3>Formation</h3><p class="soft" style="font-size:13px">Tes modules</p></div></a>
     </div>
     <div class="cover visiteur-seul">
       <img src="photos/leni-hero.jpg" alt="Leni Fauconnier sur scène en Men's Physique, WNBF" fetchpriority="high">
@@ -1019,7 +1022,7 @@ footer{font-size:11px;color:var(--doux);text-align:center;padding-top:4px}
     <div class="page-head">
       <div class="eyebrow">Espace élève</div>
       <h1>Tes ressources</h1>
-      <p class="lede">Ce que je donne à mes élèves, à garder sous la main.</p>
+      <p class="lede"></p>
     </div>
     <a class="card cream parr-card" href="#parrainage"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M3 12h18M12 8v13M12 8c-2-4-6-4-6-1.5S9 8 12 8zM12 8c2-4 6-4 6-1.5S15 8 12 8z"/></svg></span><div style="min-width:0"><div class="eyebrow">Parrainage élèves</div><h3>Un pote signe, tu gagnes un mois</h3><p class="soft" style="font-size:13px">Ton code perso et ton lien à partager</p></div></a>
     <p class="soft moi" id="moi-ligne" hidden></p>
@@ -1266,7 +1269,7 @@ footer{font-size:11px;color:var(--doux);text-align:center;padding-top:4px}
     <div class="page-head">
       <div class="eyebrow">Espace élève · Aperçu</div>
       <h1>Mon suivi</h1>
-      <p class="lede">Ton bilan, ton programme, ta nutrition et ton poids au même endroit.</p>
+      <p class="lede"></p>
     </div>
     <div id="su-body" class="stack"></div>
   </main>
@@ -1291,7 +1294,7 @@ footer{font-size:11px;color:var(--doux);text-align:center;padding-top:4px}
     <div class="page-head">
       <div class="eyebrow">Espace élève</div>
       <h1>Messages</h1>
-      <p class="lede">Écris-moi ici : une question, une photo, un ressenti. Je réponds dès que je passe.</p>
+      <p class="lede"></p>
     </div>
     <div class="card mg" id="mg-eleve"><p class="soft">Chargement…</p></div>
   </main>
@@ -1309,7 +1312,7 @@ footer{font-size:11px;color:var(--doux);text-align:center;padding-top:4px}
     <div class="page-head">
       <div class="eyebrow">Espace élève</div>
       <h1>Mes paiements</h1>
-      <p class="lede">Tes échéances et leur statut. Une question ? Écris-moi.</p>
+      <p class="lede"></p>
     </div>
     <div class="stack" id="pa-body"><p class="soft">Chargement…</p></div>
   </main>
@@ -2667,6 +2670,7 @@ function poseSvg(id){var dos=/^(dos|bdb|back-lat)$/.test(id),pro=/^(profil-d|pro
   return '<svg class="ph-sv" viewBox="0 0 100 140" aria-hidden="true">'+h+jb+br+'</svg>'}
 function phVoir(id){var p=POSES.filter(function(x){return x[0]===id})[0];if(!p)return;var x=PH[id],o=document.createElement('div');o.className='ph-ov';o.setAttribute('role','dialog');o.setAttribute('aria-label',p[1]);
   o.innerHTML='<div class="ph-ov-c"><b>'+esc(p[1])+'</b><div class="ph-ov-i">'+(x&&x.url?'<img src="'+esc(x.url)+'" alt="Ta photo"><span class="ph-ov-ex">'+poseSvg(id)+'</span>':poseSvg(id))+'</div><p>'+esc(p[2])+'</p><label class="btn block">'+(x&&x.url?'Remplacer la photo':'Ajouter la photo')+'<input type="file" accept="image/*" data-php="'+id+'" class="ph-in"></label><button type="button" class="lien" data-phx style="margin-top:10px">Fermer</button></div>';document.body.appendChild(o)}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-njnote]');if(!b)return;var l=$('.nj-note',b.parentNode);if(!l)return;l.hidden=!l.hidden;b.setAttribute('aria-expanded',String(!l.hidden));b.classList.toggle('on',!l.hidden);if(!l.hidden)$('textarea',l).focus()});
 document.addEventListener('click',function(e){var v=e.target.closest&&e.target.closest('[data-phv]');if(v){phVoir(v.getAttribute('data-phv'));return}var o=e.target.closest&&e.target.closest('.ph-ov');if(o&&(e.target===o||e.target.closest('[data-phx]')))o.remove()});
 document.addEventListener('change',function(e){var o=e.target.closest&&e.target.closest('.ph-ov');if(o&&e.target.hasAttribute('data-php'))setTimeout(function(){o.remove()},0)});
 function poseNom(id){var p=POSES.filter(function(x){return x[0]===id})[0];return p?p[1]:id}
@@ -2786,8 +2790,8 @@ function suiviRendu(){var box=$('#su-body');if(!box)return;var vrai=!(MOI.eleve&
       pasx('Sommeil','sommeil_h',0.5,'h')+(av?pasx('Sel','sel_g',1,'g'):'')+cinq('Satiété','satiete','toujours faim','jamais faim')+cinq('Stress','stress','calme','très stressé')+
       '<p class="soft" style="font-size:11px;margin:10px 0 0">Enregistré tout seul.</p></div>';
     var grp=CL.some(function(o){return o.groupe});setTimeout(cgMaj,0);
-    var nutJour='<div class="card" data-sjbox id="su-nj">'+(obTxt?'<p class="sj-obj" style="margin-top:0">'+obTxt+'</p>':'')+'<details class="sj-comp"'+(CL.length?'':' hidden')+(grp?' open':'')+'><summary><b>Mes compléments du jour</b><span class="soft">'+CL.filter(function(o){return pris.indexOf(o.nom)>=0}).length+' / '+CL.length+'</span></summary>'+(grp?compGroupes(CL,pris):'<div class="chips" style="margin-top:8px">'+CL.map(function(o){return '<label><input type="checkbox" data-sjc value="'+esc(o.nom)+'"'+(pris.indexOf(o.nom)>=0?' checked':'')+'><span>'+esc(o.nom)+(o.dose?' · '+esc(o.dose):'')+'</span></label>'}).join('')+'</div>'+CL.map(function(o){return o.moment?'<small class="soft" style="display:block;font-size:11px">'+esc(o.nom)+' : '+esc(o.moment)+'</small>':''}).join(''))+'</details>'+
-      '<label class="q" style="margin-top:'+(CL.length?'12':'0')+'px"><span>Note du jour pour Leni</span><textarea data-sjx="note" maxlength="500" placeholder="Ex. repas de famille ce midi, faim en fin de journée">'+esc(sjj.note||'')+'</textarea></label><p class="soft" style="font-size:11px;margin:6px 0 0">Enregistré tout seul.</p></div>';
+    var nutJour='<div class="card nj" data-sjbox id="su-nj"><button type="button" class="nj-t'+(sjj.note?' on':'')+'" data-njnote aria-expanded="'+(sjj.note?'true':'false')+'">'+IC.note+'<span>Note</span></button><details class="sj-comp"'+(CL.length?'':' hidden')+'><summary><b>Mes compléments</b><span class="soft">'+CL.filter(function(o){return pris.indexOf(o.nom)>=0}).length+' / '+CL.length+'</span></summary>'+(grp?compGroupes(CL,pris):'<div class="chips" style="margin-top:8px">'+CL.map(function(o){return '<label><input type="checkbox" data-sjc value="'+esc(o.nom)+'"'+(pris.indexOf(o.nom)>=0?' checked':'')+'><span>'+esc(o.nom)+(o.dose?' · '+esc(o.dose):'')+'</span></label>'}).join('')+'</div>'+CL.map(function(o){return o.moment?'<small class="soft" style="display:block;font-size:11px">'+esc(o.nom)+' : '+esc(o.moment)+'</small>':''}).join(''))+'</details>'+
+      '<label class="q nj-note"'+(sjj.note?'':' hidden')+'><span>Note du jour pour Leni</span><textarea data-sjx="note" maxlength="500" placeholder="Ex. repas de famille ce midi, faim en fin de journée">'+esc(sjj.note||'')+'</textarea></label></div>';
     var po=me.filter(function(x){return x.poids}).map(function(x){return {d:x.jour,v:x.poids}});
     var auj0=jourLocal(),pa=me.filter(function(x){return x.poids&&String(x.jour).slice(0,10)===auj0}).pop(),d7=jourLocal(-6),p7=me.filter(function(x){return x.poids&&String(x.jour).slice(0,10)>=d7}),moy=p7.length?p7.reduce(function(a,x){return a+(+x.poids)},0)/p7.length:null;
     SU_PJ={};me.forEach(function(x){if(x.poids)SU_PJ[String(x.jour).slice(0,10)]=x.id});
@@ -2798,7 +2802,7 @@ function suiviRendu(){var box=$('#su-body');if(!box)return;var vrai=!(MOI.eleve&
       '<p class="soft" style="font-size:12px;margin:8px 0 0">L\'heure est notée toute seule.'+(moy?' Moyenne des 7 derniers jours : <b>'+nb(moy)+' kg</b> ('+p7.length+' pesée'+(p7.length>1?'s':'')+').':'')+'</p></div>'+
       '<div class="card"><div class="eyebrow">Ma courbe de poids</div>'+(po.length>1?courbe(po,'Ta courbe de poids'):'<p class="soft" style="margin:6px 0 0">Ta courbe apparaît dès 2 pesées.</p>')+
       (po.length?'<details class="su-hist"><summary>Mes pesées</summary>'+me.filter(function(x){return x.poids}).slice(-14).reverse().map(function(x){return '<div><span>'+jourCourt(x.jour)+'</span><b>'+nb(x.poids)+' kg</b><small class="soft">'+esc(x.heure||'')+(x.selles?' · '+esc(selTxt(x.selles)):'')+'</small></div>'}).join('')+'</details>':'')+'</div>';
-    var sec=SU_ONG,TS={entrainement:['Mon entraînement','Ton programme, une séance à la fois.'],nutrition:['Ma nutrition','Ce que tu manges aujourd\'hui, repas par repas, face à tes objectifs.'],bilan:['Mon bilan','Ton bilan de la semaine et ta courbe de poids.']};
+    var sec=SU_ONG,TS={entrainement:['Mon entraînement',''],nutrition:['Ma nutrition',''],bilan:['Mon bilan','']};
     if(sec&&ph){$('h1',ph).textContent=TS[sec][0];$('.lede',ph).textContent=TS[sec][1]}
     CS.EX=ex;var carnet=csCarte(pe,SLx);
     var corps=sec==='entrainement'?carnet+(csCours()&&!CS.mini?prog.replace('<div class="card" id="su-prog">','<div class="card" id="su-prog" hidden>'):prog):sec==='nutrition'?(pn?'':nut)+nutJour+'<div id="ja" class="card"><p class="soft">Chargement…</p></div>':sec==='bilan'?poids+jour+bil:poids+jour+carnet+bil+prog+nut+nutJour;
@@ -3060,7 +3064,7 @@ function jaCible(){var c=JA.pn&&JA.pn.contenu;if(!c||!c.on)return null;var on=jo
 function jaCibleJ(j){var c=JA.pn&&JA.pn.contenu;if(!c||!c.on)return null;var on=jourOn(c,j),m=on?c.on:c.off;return {kcal:kcal(m),p:m.p,g:m.g,l:m.l}}
 function dieteScore(L){var J={};L.forEach(function(x){(J[x.jour]||(J[x.jour]=[])).push(x)});var sc=[];Object.keys(J).forEach(function(j){var c=jaCibleJ(j);if(!c)return;var t=jaTot(J[j]),e=[];['kcal','p','g','l'].forEach(function(k){if(c[k]>0)e.push(Math.min(1,Math.abs(t[k]-c[k])/c[k]))});if(e.length)sc.push(100*(1-e.reduce(function(a,b){return a+b},0)/e.length))});return sc.length?{pc:Math.round(sc.reduce(function(a,b){return a+b},0)/sc.length),n:sc.length}:null}
 function suDieteAuto(){var l=$$('#su-form [data-sq]').filter(function(x){return /^diète/i.test(($('span',x)||{}).textContent||'')})[0];if(!l||!sb||!MOI.email||!(JA.pn&&JA.pn.contenu&&JA.pn.contenu.on))return;var inp=$('input',l);if(!inp||inp.value)return;
-  var dB=jourLocal(-6);sb.from('journal_alim').select('jour,kcal,p,g,l,coche').eq('email',MOI.email).gte('jour',dB).then(function(r){var s=dieteScore((r&&r.data)||[]);if(!s||inp.value)return;inp.value=String(s.pc);if(!$('.su-auto',l)){var m=document.createElement('small');m.className='soft su-auto';m.style.cssText='display:block;font-size:12px;margin-top:4px';m.textContent='Calculé tout seul depuis ton journal ('+s.n+' jour'+(s.n>1?'s':'')+' remplis), face à tes objectifs. Tu peux le changer.';l.appendChild(m)}})}
+  var dB=jourLocal(-6);sb.from('journal_alim').select('jour,kcal,p,g,l,coche').eq('email',MOI.email).gte('jour',dB).then(function(r){var s=dieteScore((r&&r.data)||[]);if(!s||inp.value)return;inp.value=String(s.pc);if(!$('.su-auto',l)){var m=document.createElement('small');m.className='soft su-auto';m.style.cssText='display:block;font-size:12px;margin-top:4px';m.textContent='Calculé depuis ton journal ('+s.n+' jour'+(s.n>1?'s':'')+'). Modifiable.';l.appendChild(m)}})}
 function jaTot(L){return L.reduce(function(a,x){if(x.coche===false)return a;a.kcal+=+x.kcal||0;a.p+=+x.p||0;a.g+=+x.g||0;a.l+=+x.l||0;a.nl++;var n=x.nut||{};for(var k in n){a.n[k]=(a.n[k]||0)+(+n[k]||0);a.nc[k]=(a.nc[k]||0)+1}return a},{kcal:0,p:0,g:0,l:0,n:{},nc:{},nl:0})}
 /* Objectifs par repas (macro tracking, Leni 29/11) : contenu.repas_obj = {on:{"Repas 1":{p,g,l}},off:{...}} ; kcal calculées depuis les macros */
 function jaRepasObj(n){var c=JA.pn&&JA.pn.contenu,ci=jaCible();if(!c||!c.repas_obj||!ci)return null;var o=(c.repas_obj[ci.on?'on':'off']||{})[n];if(!o||!(o.p||o.g||o.l))return null;return {kcal:kcal(o),p:+o.p||0,g:+o.g||0,l:+o.l||0}}
@@ -3267,12 +3271,14 @@ function jaRendu(){var box=$('#ja');if(!box||!sb||!MOI.email)return;if(!JA.tjCh)
   JA.jv=j;sb.from('journal_alim').select('*').eq('email',MOI.email).eq('jour',j).order('id').then(function(r){JA.lignes=(r&&r.data)||[];var L=JA.lignes,t=jaTot(L),c=jaCible(),auj=j===jourLocal();setTimeout(function(){jaColle(t,c)},0);
     var noms=[];L.forEach(function(x){if(noms.indexOf(x.repas)<0)noms.push(x.repas)});['Repas 1','Repas 2','Repas 3','Repas 4','Repas 5'].forEach(function(n){if(noms.indexOf(n)<0)noms.push(n)});
     noms.sort(function(a,b){var na=+(a.match(/\d+/)||[99])[0],nb2=+(b.match(/\d+/)||[99])[0];if(/déj/i.test(a))na=0;if(/déj/i.test(b))nb2=0;return na-nb2||a.localeCompare(b)});
+    var nj=$('#su-nj');if(nj&&nj.closest('#ja')){nj.remove();JA.nj=nj}else if(nj){JA.nj=nj;nj.remove()}
     box.innerHTML='<div class="ja-nav"><button type="button" class="btn ghost small" data-jaj="-1" aria-label="Jour précédent">‹</button><b>'+(auj?'Aujourd\'hui':jourCourt(j))+(c?' · jour '+(c.on?'ON':'OFF'):'')+'</b><button type="button" class="btn ghost small" data-jaj="1" aria-label="Jour suivant"'+(auj?' disabled':'')+'>›</button></div>'+
-      '<div class="ja-obj">'+jaBarre('Calories',t.kcal,c&&c.kcal,'kcal')+'<div class="ja-3">'+jaBarre('Protéines',t.p,c&&c.p,'g')+jaBarre('Glucides',t.g,c&&c.g,'g')+jaBarre('Lipides',t.l,c&&c.l,'g')+'</div></div>'+jaDet(t,c)+(JA.pn&&JA.pn.contenu&&JA.pn.contenu.on?nutSel(JA.pn,JA.pns,j):'')+
+      '<div class="ja-obj">'+jaBarre('Calories',t.kcal,c&&c.kcal,'kcal')+'<div class="ja-3">'+jaBarre('Protéines',t.p,c&&c.p,'g')+jaBarre('Glucides',t.g,c&&c.g,'g')+jaBarre('Lipides',t.l,c&&c.l,'g')+'</div></div><div id="ja-outils"></div>'+jaDet(t,c)+(JA.pn&&JA.pn.contenu&&JA.pn.contenu.on?nutSel(JA.pn,JA.pns,j):'')+
       noms.map(function(n){var l0=L.filter(function(x){return x.repas===n}),tt=jaTot(l0),ro=jaRepasObj(n),pl=jaPlanRepas(n,l0,noms),l=l0;return '<div class="ja-r" data-jarepas="'+esc(n)+'"><div class="ja-rh"><b>'+esc(n)+'</b>'+(ro?'':'<span class="soft">'+(l.length?Math.round(tt.kcal)+' kcal · P '+Math.round(tt.p)+' · G '+Math.round(tt.g)+' · L '+Math.round(tt.l):'')+'</span>')+'</div>'+(ro?jaMini(tt,ro):'')+pl+
         jaRangs(n,l,noms)+(JA.qa===n?jaRapide(n):'')+(JA.dup===n?jaDupForm(n,noms):'')+(JA.pl===n?jaPlForm(n,l):'')+(JA.plo===n?'<div class="ja-ed"><b>Ajouter un plat à '+esc(n)+'</b>'+(JA.plats||[]).map(function(p){return '<button type="button" class="ja-res" data-japlat="'+p.id+'"><span><b>'+esc(p.nom)+'</b><small class="soft"> · '+(p.items||[]).length+' aliment'+((p.items||[]).length>1?'s':'')+'</small></span><small class="soft">'+jaPlTot(p)+'</small></button>'}).join('')+'</div>':'')+
         '<div class="ja-act"><button type="button" class="btn ghost small" data-jaadd="'+esc(n)+'">+ Ajouter</button>'+(l.length?'<button type="button" class="ja-bt" data-jadup="'+esc(n)+'" aria-label="Dupliquer '+esc(n)+'">'+IC.copie+'<span>Dupliquer</span></button><button type="button" class="ja-bt'+(jaPlDeja(l)?' on':'')+'" data-japl="'+esc(n)+'" aria-label="Enregistrer '+esc(n)+' comme plat">'+IC.signet+'<span>'+(jaPlDeja(l)?'Enregistré':'Enregistrer')+'</span></button>':'<button type="button" class="lien" data-jacopie="'+esc(n)+'">Copier la veille</button>')+'</div></div>'}).join('')+
-      '<p class="soft" style="font-size:11px;margin:8px 0 0">Base d\'aliments : Open Food Facts et tes aliments à toi.</p><p class="soft" style="font-size:12px;margin:4px 0 0">Astuce : reste appuyé sur un aliment, puis glisse-le sur un autre repas ou une autre liste (Glucides, Lipides…) pour le déplacer.</p>'})}
+      '<p class="soft" style="font-size:11px;margin:8px 0 0">Base d\'aliments : Open Food Facts et tes aliments à toi.</p><p class="soft" style="font-size:12px;margin:4px 0 0">Astuce : reste appuyé sur un aliment, puis glisse-le sur un autre repas ou une autre liste (Glucides, Lipides…) pour le déplacer.</p>';
+    var ho=$('#ja-outils',box);if(ho&&JA.nj&&auj)ho.appendChild(JA.nj)})}
 function jaSync(){var t=jaTot(JA.lignes),o={email:MOI.email,jour:jaJour(),kcal:Math.round(t.kcal),prot:Math.round(t.p),gluc:Math.round(t.g),lip:Math.round(t.l),adherence:'macros'};sb.from('suivi_jour').upsert(o).then(function(){})}
 function jaMes(){if(JA.mes)return Promise.resolve(JA.mes);return sb.from('aliments').select('*').eq('email',MOI.email).order('nom').then(function(r){JA.mes=(r&&r.data)||[];return JA.mes})}
 document.addEventListener('change',function(e){if(e.target&&e.target.id==='ja-eti-f'){var fl=e.target.files&&e.target.files[0];e.target.value='';jaEtiLit(fl)}});
@@ -4068,6 +4074,7 @@ function route(){
   if(OUTILS[v])ouvrirOutil(v);
   var t=TAB_DE[v]||v;if(v==='guides'&&!aAcces())t='ressources';if(v==='suivi'&&SU_ONG)t='suivi-'+SU_ONG;
   $$('.tabs a').forEach(function(a){if(a.getAttribute('data-tab')===t)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  var stt=$('[data-brand="sousTitre"]');if(stt){var tco=$('.tabs a[aria-current]'),hv=$('#v-'+v+' .page-head h1'),nmv=tco?tco.textContent.trim():(hv&&hv.textContent.trim())||'';stt.textContent=nmv||MARQUE.sousTitre;stt.classList.toggle('ong',!!nmv)}
   if(MOI.role==='ouvert'&&VUES_ELEVE.indexOf(v)>=0)store('lf-eleve',true);
   $('#parr-accueil').hidden=!(MOI.role==='eleve'||MOI.role==='coach'||(MOI.role==='ouvert'&&store('lf-eleve')));
   $('#bug-bar').hidden=!(VUES_ELEVE.indexOf(v)>=0||v==='coach');
