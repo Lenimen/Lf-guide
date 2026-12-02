@@ -460,6 +460,8 @@ body.rg-ouvert{overflow:hidden}
 #co-bilan>*,.bi-barre>*{min-width:0}.bi-nav{min-width:0;max-width:100%}
 .bi-nav{display:flex;gap:6px;overflow-x:auto;width:100%;scrollbar-width:none}.bi-nav button{flex:none;padding:5px 10px;border-radius:999px;border:1px solid var(--filet);background:transparent;color:var(--doux);font:inherit;font-size:12px;cursor:pointer}
 .bi-et{scroll-margin-top:110px}
+.ann{position:relative;margin:0 0 14px}.ann a{display:flex;flex-direction:column;gap:3px;padding:14px 44px 14px 16px;border-radius:18px;background:var(--creme);color:var(--petrole);text-decoration:none}.ann small{font-size:13px;opacity:.85}.ann-b{font-weight:700;font-size:13px;margin-top:4px}
+.ann-x{position:absolute;top:8px;right:8px;width:32px;height:32px;border:0;border-radius:50%;background:rgba(25,46,51,.1);color:var(--petrole);font-size:20px;line-height:1;cursor:pointer}
 .ja-3c{grid-template-columns:repeat(3,minmax(0,1fr))}
 .qe-fond{position:fixed;inset:0;z-index:96;background:var(--petrole);display:flex;justify-content:center}
 .qe-boite{max-width:560px;width:100%;height:100%;overflow:auto;padding:calc(16px + env(safe-area-inset-top,0px)) 18px calc(24px + env(safe-area-inset-bottom,0px));overflow-wrap:anywhere;-webkit-overflow-scrolling:touch}
@@ -794,6 +796,7 @@ footer{font-size:11px;color:var(--doux);text-align:center;padding-top:4px}
       <h1>Ton espace</h1>
       <p class="lede">Tout ton coaching au même endroit.</p>
     </div>
+    <div class="ann" id="ann" hidden role="status"></div>
     <div class="acc-gros" id="acc-gros" hidden>
       <a class="card ag-e" href="#suivi-entrainement"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 12h20M5 8v8M8 6v12M16 6v12M19 8v8"/></svg></span><div><div class="eyebrow">Entraînement</div><h3 id="ag-e-t">Ma séance</h3><p class="soft" id="ag-e-p"></p></div></a>
       <a class="card ag-n" href="#suivi-nutrition"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 3c-2 0-3 3-3 6s1 4 3 4v8"/></svg></span><div><div class="eyebrow">Diète</div><h3 id="ag-n-t">Mon plan du jour</h3><p class="soft" id="ag-n-p"></p></div></a>
@@ -2226,7 +2229,13 @@ var RG_V=1,RG_OUVERT=false,RG=null;
 /* v96 : bascule élève par élève (Supabase Pro actif depuis le 28/11). eleves.bascule = true ouvre le suivi à CET élève seulement, une fois son accord santé donné.
    Côté base : est_faux_eleve() et lf_avant_bascule() acceptent test OU (bascule ET consentement_sante). */
 /* v107 (retour d'Alex 01/12 : « faut beaucoup lire », accueil « bizarre ») : pour un élève suivi, deux grosses cases en haut (séance du jour, diète du jour) puis Bilan ; menu du bas Entraînement / Nutrition / Bilan. */
-function accGros(){var g=$('#acc-gros');if(!g)return;var ok=MOI.role==='eleve'&&suiviOk()&&!MOI.athlete&&!!(MOI.eleve&&MOI.eleve.bascule);g.hidden=!ok;document.body.classList.toggle('suivi',ok);if(!ok||!sb||!MOI.email)return;
+/* Annonce aux élèves (Leni 02/12 : « l'annonce du parrainage, ce sera sur l'application ») : un bandeau en haut de l'accueil,
+   une seule annonce à la fois, qui disparaît une fois touchée ou fermée (mémorisé par élève). actif:false tant que Leni n'a pas dit go. */
+var ANNONCE={id:'parrainage-2026-12',actif:false,titre:'Nouveau : le parrainage',texte:'Un pote signe grâce à toi, tu gagnes un mois. Ton code perso est prêt.',lien:'#parrainage',bouton:'Voir mon code'};
+function annRendu(){var b=$('#ann');if(!b)return;var a=ANNONCE,vu=null;try{vu=store('lf-ann-'+a.id)}catch(x){}var ok=a&&a.actif&&MOI.role==='eleve'&&!vu;b.hidden=!ok;if(!ok)return;
+  b.innerHTML='<a href="'+esc(a.lien)+'" data-ann-ok><b>'+esc(a.titre)+'</b><small>'+esc(a.texte)+'</small><span class="ann-b">'+esc(a.bouton)+' ›</span></a><button type="button" class="ann-x" data-ann-x aria-label="Fermer l\'annonce">×</button>'}
+document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-ann-ok],[data-ann-x]');if(!t)return;try{store('lf-ann-'+ANNONCE.id,'1')}catch(x){}if(t.hasAttribute('data-ann-x'))e.preventDefault();$('#ann').hidden=true});
+function accGros(){annRendu();var g=$('#acc-gros');if(!g)return;var ok=MOI.role==='eleve'&&suiviOk()&&!MOI.athlete&&!!(MOI.eleve&&MOI.eleve.bascule);g.hidden=!ok;document.body.classList.toggle('suivi',ok);if(!ok||!sb||!MOI.email)return;
   sb.from('programmes').select('type,nom,contenu').eq('email',MOI.email).eq('actif',true).then(function(r){var L=(r&&r.data)||[],pe=L.filter(function(p){return p.type==='entrainement'})[0],pn=L.filter(function(p){return p.type==='nutrition'})[0],JN=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'],auj=JN[new Date().getDay()];
     var js=(pe&&pe.contenu&&pe.contenu.jours)||[],sj=js.filter(function(j){return new RegExp(auj,'i').test(j.nom||'')})[0],nomd=function(j){return String(j.nom||'').replace(/\s*\((lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche)\)/i,'')};
     $('#ag-e-t').textContent=!pe?'Ton programme arrive':sj?nomd(sj):js.some(function(j){return /(lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche)/i.test(j.nom||'')})?'Repos aujourd\'hui':'Ma séance';
