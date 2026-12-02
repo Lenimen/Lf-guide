@@ -1975,13 +1975,17 @@ function lectureSeule(c){
     if(k==='functions')return {invoke:function(){return vide()}};
     var v=t[k];return typeof v==='function'?v.bind(t):v}});
 }
+function roleCache(em,r){try{if(r){localStorage.setItem('lf-role-c',JSON.stringify({em:em,r:r}));return r}var c=JSON.parse(localStorage.getItem('lf-role-c')||'null');return c&&em&&c.em===em&&c.r!=='visiteur'?c.r:null}catch(e){return null}}
+function roleRevoit(){if(MOI.roleProv&&navigator.onLine!==false)majSession()}
+window.addEventListener('online',roleRevoit);document.addEventListener('visibilitychange',function(){if(!document.hidden)setTimeout(roleRevoit,1500)});
 function majSession(){
   if(!sb){appliquerRole();return Promise.resolve()}
   return sb.auth.getSession().then(function(r){
     var ses=r.data&&r.data.session;
-    if(!ses){MOI={role:'visiteur',email:null,eleve:null};return}
+    if(!ses){MOI={role:'visiteur',email:null,eleve:null};try{localStorage.removeItem('lf-role-c')}catch(e){}return}
     MOI.email=(ses.user.email||'').toLowerCase();
-    return (window.SB0||sb).rpc('mon_role').then(function(x){MOI.role=x.error?'visiteur':(x.data||'visiteur');
+    return (window.SB0||sb).rpc('mon_role').then(function(x){var rc=roleCache(MOI.email);
+      if(x.error&&rc){MOI.role=rc;MOI.roleProv=1}else{MOI.role=x.error?'visiteur':(x.data||'visiteur');MOI.roleProv=0;if(!x.error)roleCache(MOI.email,MOI.role)}
       if(MOI.role!=='coach'&&APERCU){APERCU=null;APERCU_MEM={};try{sessionStorage.removeItem('lf-apercu')}catch(e){}}
       if(MOI.role==='coach'&&APERCU){MOI.vrai='coach';if(!sb.__ls){window.SB0=sb;sb=lectureSeule(sb);sb.__ls=1;window.sb=sb}
         if(APERCU.role==='visiteur'){MOI.role='visiteur';MOI.email=null;MOI.eleve=null;return}
@@ -1997,6 +2001,7 @@ function majSession(){
   }).catch(function(){}).then(appliquerRole);
 }
 function appliquerRole(){
+  try{csReposMaj();csFlot()}catch(e){}
   var w=$('#who-link');document.body.dataset.role=MOI.role;prepaCarte();suiviCarte();missionsCarte();motCarte();var sa=$('#acc-suivi-app');if(sa)sa.hidden=!(MOI.role==='eleve'&&suiviOk()&&MOI.eleve&&MOI.eleve.test&&!MOI.eleve.bascule);accGros();msgCarte();progCarte();renderMotifs();rgVerifie();
   if(MOI.role==='coach'&&['','#','#accueil','#appel','#demarrer','#formation','#ressources'].indexOf(location.hash)>=0)location.hash='#coach';
   var horsCoach=!!((APERCU||MOI.athlete)&&MOI.vrai==='coach');document.body.classList.toggle('apercu',horsCoach&&!MOI.athlete);document.body.classList.toggle('athlete',!!MOI.athlete||!!(APERCU&&APERCU.email&&MOI.vrai==='coach'));$('#apercu').hidden=!(horsCoach&&!MOI.athlete);
@@ -3130,7 +3135,7 @@ function csEnvoie(){var q=csLit(CS_Q,[]);if(!q.length||!sb||navigator.onLine===f
 addEventListener('online',csEnvoie);
 function csReposMaj(){var c=csCours(),b=$('#cs-repos');if(!b){b=document.createElement('div');b.id='cs-repos';b.className='cs-repos';b.hidden=true;b.innerHTML='<span id="cs-repos-t"></span><button type="button" class="lien" data-cs-passe>Passer</button>';document.body.appendChild(b)}
   clearInterval(CS.t);var fin=c&&c.reposFin;if(!fin||fin<Date.now()){b.hidden=true;return}b.hidden=false;
-  var tic=function(){var r=Math.round((fin-Date.now())/1000);if(r<=0){clearInterval(CS.t);b.hidden=true;var c2=csCours();if(c2){delete c2.reposFin;csEcrit(CS_K,c2)}if(navigator.vibrate)try{navigator.vibrate([200,100,200])}catch(e){}toast('Repos terminé, série suivante');return}
+  var tic=function(){var r=Math.round((fin-Date.now())/1000);if(!csCours()){clearInterval(CS.t);b.hidden=true;return}if(r<=0){clearInterval(CS.t);b.hidden=true;var c2=csCours();if(c2){delete c2.reposFin;csEcrit(CS_K,c2)}if(navigator.vibrate)try{navigator.vibrate([200,100,200])}catch(e){}toast('Repos terminé, série suivante');return}
     $('#cs-repos-t').textContent='Repos '+Math.floor(r/60)+':'+String(r%60).padStart(2,'0')};tic();CS.t=setInterval(tic,1000)}
 document.addEventListener('visibilitychange',function(){if(!document.hidden)csReposMaj()});
 function csResume(c){var n=0,vol=0,top=null,tv=0;c.exos.forEach(function(x){x.series.forEach(function(q){if(!q.ok||q.w)return;n++;var v=(+q.kg||0)*(+q.reps||0);vol+=v;if(v>tv){tv=v;top=x.n+' : '+nb(q.kg)+' kg × '+q.reps}})});
@@ -3220,6 +3225,7 @@ function jaRangOn(x,noms){var c=x.coche!==false;return '<div class="ja-row sw'+(
 function jaMien(x){return (JA.mes||[]).filter(function(a){return a.nom===x.nom&&(!x.code||!a.code||a.code===x.code)})[0]||null}
 function jaEdMac(x){var mi=x.qte?jaMien(x):null;return '<div class="ja-ed" data-jaid="'+x.id+'"><b class="ja-edt">Valeurs de cette ligne'+(x.qte?' ('+nb(x.qte,0)+' g)':'')+'</b>'+
   '<div class="ja-4">'+['kcal','p','g','l'].map(function(k){return '<label class="q"><span>'+(k==='kcal'?'kcal':k.toUpperCase())+'</span><input type="text" inputmode="decimal" data-jae="'+k+'" value="'+(x[k]==null?'':nb(x[k],1))+'"></label>'}).join('')+'</div>'+
+  '<div class="ja-4"><label class="q"><span>Fibres (g)</span><input type="text" inputmode="decimal" data-jae="fib" value="'+(x.nut&&x.nut.fib!=null?nb(x.nut.fib,1):'')+'"></label></div>'+
   (mi?'<label class="ja-mien"><input type="checkbox" data-jamien="'+mi.id+'"><span>Mettre aussi à jour mon aliment « '+esc(mi.nom)+' » (valeurs pour 100 g)</span></label>':'')+
   '<small class="soft ja-auto">Ne change que ton journal : la base d\'aliments commune ne bouge pas.</small><div class="ja-edb"><button type="button" class="btn small" data-jasave="'+x.id+'">Enregistrer</button><button type="button" class="btn ghost small" data-jaedx>Annuler</button></div></div>'}
 function jaRangOff(a,n){var v=jaPlVal(a),at=' data-plc="'+esc(a.id)+'" data-plr="'+esc(n)+'"';return '<div class="ja-row off"><button type="button" class="pl-k"'+at+' role="checkbox" aria-checked="false" aria-label="Cocher '+esc(a.nom)+'"></button><div class="ja-rc"><div class="ja-i">'+jaQIn(' data-plqi="'+esc(a.id)+'" data-plr="'+esc(n)+'"',a.qte,a.nom)+'<button type="button" class="ja-nb"'+at+'><span class="ja-n"><b>'+esc(a.nom)+(a.opt?' <small class="soft" style="display:inline">· parfois</small>':'')+'</b><small>'+Math.round(v.kcal)+' kcal · P '+nb(v.p,1)+' · G '+nb(v.g,1)+' · L '+nb(v.l,1)+'</small></span></button></div></div></div>'}
@@ -3541,7 +3547,8 @@ document.addEventListener('click',function(e){var t=e.target;
   var sv=t.closest('[data-jasave]');if(sv){var is=+sv.getAttribute('data-jasave'),x0=JA.lignes.filter(function(l){return l.id===is})[0],bx=sv.closest('.ja-ed');if(!x0||!bx)return;var g=function(k){var i=$('[data-jae='+k+']',bx);return i?i.value:null},u={repas:g('repas')||x0.repas};
     var mac=!!$('[data-jae=p]',bx)&&JA.edm;
     if(mac){['p','g','l'].forEach(function(k){u[k]=jaNum(g(k))||0});u.kcal=jaNum(g('kcal'));if(u.kcal==null)u.kcal=Math.round(4*u.p+4*u.g+9*u.l);
-      var cm=$('[data-jamien]',bx);if(cm&&cm.checked&&x0.qte>0){var f100=100/x0.qte,rr=function(v){return Math.round(v*f100*10)/10},ia=+cm.getAttribute('data-jamien');sb.from('aliments').update({kcal:rr(u.kcal),p:rr(u.p),g:rr(u.g),l:rr(u.l)}).eq('id',ia).eq('email',MOI.email).then(function(r){if(r&&r.error)toast('Ton aliment n\'a pas pu être mis à jour');else JA.mes=null})}}
+      var fb=jaNum(g('fib')),nf=Object.assign({},x0.nut||{});if(fb==null)delete nf.fib;else nf.fib=fb;if(fb!==(x0.nut&&x0.nut.fib!=null?+x0.nut.fib:null)){delete nf.fsol;delete nf.fins}u.nut=Object.keys(nf).length?nf:null;
+      var cm=$('[data-jamien]',bx);if(cm&&cm.checked&&x0.qte>0){var f100=100/x0.qte,rr=function(v){return Math.round(v*f100*10)/10},ia=+cm.getAttribute('data-jamien'),am=(JA.mes||[]).filter(function(a){return a.id===ia})[0],na=Object.assign({},(am&&am.nut)||{});if(fb==null)delete na.fib;else na.fib=rr(fb);sb.from('aliments').update({kcal:rr(u.kcal),p:rr(u.p),g:rr(u.g),l:rr(u.l),nut:Object.keys(na).length?na:null}).eq('id',ia).eq('email',MOI.email).then(function(r){if(r&&r.error)toast('Ton aliment n\'a pas pu être mis à jour');else JA.mes=null})}}
     else if(x0.qte){var nq2=jaNum(g('qte'));if(!(nq2>0)){toast('Indique la quantité en grammes');return}var fq=nq2/(+x0.qte),r1=function(v){return Math.round((+v||0)*fq*10)/10};u.qte=nq2;u.kcal=r1(x0.kcal);u.p=r1(x0.p);u.g=r1(x0.g);u.l=r1(x0.l);if(x0.nut)u.nut=nutF(x0.nut,fq)}
     else{['p','g','l'].forEach(function(k){u[k]=jaNum(g(k))||0});u.kcal=jaNum(g('kcal'));if(u.kcal==null)u.kcal=Math.round(4*u.p+4*u.g+9*u.l);var nn=Object.assign({},x0.nut||{});['ags','su'].forEach(function(k){var v=jaNum(g(k));if(v==null)delete nn[k];else nn[k]=v});u.nut=Object.keys(nn).length?nn:null}
     sb.from('journal_alim').update(u).eq('id',is).then(function(r){if(r&&r.error){toast('Erreur, réessaie');return}Object.assign(x0,u);JA.ed=null;JA.edm=0;jaSync();toast('Modifié');jaRendu()});return}
