@@ -461,6 +461,7 @@ body.rg-ouvert{overflow:hidden}
 #co-bilan>*,.bi-barre>*{min-width:0}.bi-nav{min-width:0;max-width:100%}
 .bi-nav{display:flex;gap:6px;overflow-x:auto;width:100%;scrollbar-width:none}.bi-nav button{flex:none;padding:5px 10px;border-radius:999px;border:1px solid var(--filet);background:transparent;color:var(--doux);font:inherit;font-size:12px;cursor:pointer}
 .bi-et{scroll-margin-top:110px}
+.tabs .ti,.grid2.acces .ico{position:relative}.tab-n{position:absolute;top:-5px;right:-8px;min-width:17px;height:17px;padding:0 4px;border-radius:999px;background:var(--creme);color:var(--petrole);font-size:10.5px;font-weight:800;line-height:17px;text-align:center;box-shadow:0 0 0 2px var(--petrole);animation:tabN .35s cubic-bezier(.3,1.6,.5,1)}@keyframes tabN{from{transform:scale(0)}to{transform:scale(1)}}
 .nb-s{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;text-align:center;margin:0 0 10px}.nb-s>div{display:grid;justify-items:center;gap:3px}.nb-s small{font-size:11px;color:var(--doux)}.nb-s em{font-style:normal;font-size:9.5px;letter-spacing:.05em;color:var(--doux)}
 .nb{all:unset;cursor:pointer;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;background:rgba(235,227,208,.08);color:var(--creme);transition:background .2s,box-shadow .2s}
 .nb.ok{background:rgba(127,196,138,.85);color:#13302a}.nb.part{background:rgba(227,194,111,.8);color:#2d2610}.nb.fut{opacity:.45}.nb.sel{box-shadow:0 0 0 2px var(--petrole),0 0 0 4px var(--creme)}
@@ -2705,6 +2706,14 @@ var POSES=[['face','Face','De face, bras le long du corps, pieds écartés large
  ['back-lat','Back lat spread','De dos, mains sur la taille, dorsaux écartés.'],['front-lat','Front lat spread','De face, mains sur la taille, dorsaux écartés.'],['most-musc','Most muscular','De face, buste penché, tout contracté.'],['abs-thighs','Abs and thighs','De face, mains derrière la tête, abdos et cuisses contractés.'],
  ['hoh','Hands on hips','De face, mains sur les hanches, taille serrée.'],['crab','Crab','De face, buste penché, bras arrondis devant, trapèzes contractés.']];
 var PH={},PH_DEM=false,PH_PREPA=false;
+var BADGE={t:0,bil:null};
+function pastille(el,n){if(!el)return;var b=$('.tab-n',el);if(!n){if(b)b.remove();return}if(!b){b=document.createElement('b');b.className='tab-n';el.appendChild(b)}b.textContent=n>9?'9+':n}
+function badgesMaj(force){var el=MOI.role==='eleve'&&MOI.email;var rest=el?ETAPES.filter(function(e){return !done[e.id]&&e.qui!=='Leni'}).length:0;
+  pastille($('.tabs a[data-tab="demarrer"] .ti'),rest);pastille($('#v-accueil .grid2.acces a[href="#demarrer"] .ico'),rest);
+  var we=[0,6].indexOf(new Date().getDay())>=0,ok=el&&typeof suiviOk==='function'&&suiviOk();
+  var mets=function(){pastille($('.tabs a[data-tab="suivi-bilan"] .ti'),ok&&we&&BADGE.bil===false?1:0)};mets();
+  if(!ok||!we||!sb||(!force&&Date.now()-BADGE.t<300000))return;BADGE.t=Date.now();
+  sb.from('bilans').select('semaine_du').eq('email',MOI.email).gte('semaine_du',lundi(0)).limit(1).then(function(r){BADGE.bil=!!(r&&r.data&&r.data.length);mets()},function(){})}
 /* Briques communes (Leni 03/12) : pastille qui glisse sous l'option choisie (.seg), curseurs 1-5 qu'on fait glisser (.su-n5) */
 function segMaj(){$$('.seg').forEach(function(g){var B=$$('button',g),k=B.findIndex(function(b){return b.classList.contains('on')});g.style.setProperty('--n',B.length);g.style.setProperty('--i',Math.max(k,0));g.classList.toggle('vide',k<0)})}
 document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('.seg'))setTimeout(segMaj,0)});
@@ -3083,6 +3092,7 @@ document.addEventListener('click',function(e){var t=e.target;
   var mo=t.closest('[data-cs-moins]');if(mo){var cm=csCours();if(!cm)return;var sm=cm.exos[+mo.getAttribute('data-cs-moins')].series,im=-1;for(var z=sm.length-1;z>=0;z--){if(!sm[z].ok){im=z;break}}if(im<0){toast('Décoche d\'abord la série à retirer');return}if(sm[im].cote==='D'&&sm[im-1]&&sm[im-1].cote==='G'){if(sm[im-1].ok){toast('Décoche d\'abord la série à retirer');return}sm.splice(im-1,2)}else if(sm[im].cote==='G'){sm.splice(im,sm[im+1]&&sm[im+1].cote==='D'?2:1)}else sm.splice(im,1);csEcrit(CS_K,cm);csRendu();return}
   var un=t.closest('[data-cs-uni]');if(un){var cu=csCours();if(!cu)return;var xu=cu.exos[+un.getAttribute('data-cs-uni')];if(xu.uni&&xu.series.some(function(q){return q.cote==='D'&&q.ok})){toast('Décoche d\'abord les séries droite');return}csUniSet(xu,!xu.uni);var Ru=csLit(CS_R,{});Ru['uni:'+exN(xu.n)]=xu.uni?1:0;csEcrit(CS_R,Ru);csEcrit(CS_K,cu);csRendu();return}
   var rg=t.closest('[data-cs-rg]');if(rg){var cr=csCours();if(!cr)return;var xr=cr.exos[+rg.getAttribute('data-cs-rg')];xr.ropen=!xr.ropen;csEcrit(CS_K,cr);csRendu();if(xr.ropen){var ir=$('#cs [data-cs-regv="'+rg.getAttribute('data-cs-rg')+'"]');if(ir)ir.focus()}return}
+  if(t.closest('[data-step]'))setTimeout(badgesMaj,50);
   var op=t.closest('[data-cs-opt]');if(op){var co=csCours();if(!co)return;var x=co.exos[+op.getAttribute('data-cs-opt')];x.open=!x.open;if(x.open)x.ouv=true;csEcrit(CS_K,co);csRendu();return}
   var ou=t.closest('[data-cs-ouv]');if(ou){var cu=csCours();if(!cu)return;var iu=+ou.getAttribute('data-cs-ouv');cu.exos.forEach(function(x,xi){if(x.ouv===undefined)x.ouv=xi===CS.auto});cu.exos[iu].ouv=!cu.exos[iu].ouv;csEcrit(CS_K,cu);csRendu();return}
   var p=t.closest('[data-cs-plus]');if(p){var c=csCours();if(!c)return;var xp=c.exos[+p.getAttribute('data-cs-plus')];if(xp.uni)xp.series.push({kg:null,reps:null,rir:null,ok:false,cote:'G'},{kg:null,reps:null,rir:null,ok:false,cote:'D'});else xp.series.push({kg:null,reps:null,rir:null,ok:false});csEcrit(CS_K,c);csRendu();return}
@@ -3574,7 +3584,7 @@ $('#su-body').addEventListener('click',function(e){var m=e.target.closest('[data
       var nb=parseFloat(v.replace(',','.'));if(/^poids/i.test(q))o.poids=nb;else if(/^séances/i.test(q))o.seances=parseInt(v,10);else if(/^diète/i.test(q))o.diete=parseInt(v,10);else if(/^énergie/i.test(q))o.energie=+v;else if(/^sommeil/i.test(q))o.sommeil=+v;else if(/^faim/i.test(q))o.faim=+v});
     var dz=Object.keys(SU_DZ||{}).filter(function(k){return SU_DZ[k]}).map(function(k){return {z:k,n:SU_DZ[k]}});if(dz.length){o.douleurs=dz;rep.push('Douleurs : '+dzTexte(dz))}
     if(!rep.length){toast('Remplis au moins une réponse');return}o.ressenti=rep.join('\n');
-    sb.from('bilans').insert(o).then(function(r){toast(r&&r.error?'Erreur, réessaie':'Bilan envoyé à Leni');if(!(r&&r.error))suiviRendu()})}});
+    sb.from('bilans').insert(o).then(function(r){toast(r&&r.error?'Erreur, réessaie':'Bilan envoyé à Leni');if(!(r&&r.error)){BADGE.bil=true;badgesMaj();suiviRendu()}})}});
 
 /* ===== Retours de Leni du 28/11 sur le jour de bilan ===== */
 /* Contexte au-dessus de l'entraînement (Leni 28/11) : phase, ce qui peut interférer, ce que l'élève a dit sur WhatsApp dans la semaine */
@@ -4157,6 +4167,7 @@ function route(){
   $('#parr-accueil').hidden=!(MOI.role==='eleve'||MOI.role==='coach'||(MOI.role==='ouvert'&&store('lf-eleve')));
   $('#bug-bar').hidden=!(VUES_ELEVE.indexOf(v)>=0||v==='coach');
   if(!STAT_VUES[v]){STAT_VUES[v]=1;stat('vue',v)}
+  setTimeout(badgesMaj,0);
   if(v==='bikini')chargerBikini();
   if(v==='echauffement')chargerEchauffement();
   if(v==='formation'&&aAcces())chargerFormation();
