@@ -584,6 +584,9 @@ body.bi-focus #v-coach>#co-bilan{max-width:980px;margin:0 auto}
 .bi-bt{display:flex;flex-wrap:wrap;gap:8px}.bi-bt label{cursor:pointer}
 .al{border-top:1px solid var(--filet);padding:10px 0;font-size:14px}.al .chips{margin-top:6px}.al .chips span{font-size:12px;padding:4px 9px;border-radius:999px;background:rgba(232,180,138,.14);color:#E8B48A}
 .su-g{width:100%;height:auto;display:block;margin:6px 0}.su-ex{border-top:1px solid var(--filet);padding:8px 0}.su-v{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0}.su-v>div{aspect-ratio:9/16;max-height:260px;border-radius:12px;background:rgba(235,227,208,.07);border:1px dashed var(--filet);display:grid;place-items:center;text-align:center;font-size:12px;color:var(--doux);padding:6px;min-width:0}.su-v video{width:100%;height:100%;object-fit:cover;border-radius:12px}
+.ass-h{display:flex;align-items:flex-end;gap:3px;height:56px;margin:8px 0 2px}.ass-h span{flex:1;min-width:6px;max-width:22px;background:var(--creme);border-radius:3px 3px 0 0;position:relative}.ass-h span.ko{background:#E8B48A}.ass-x{display:flex;gap:3px;font-size:10px;color:var(--doux)}.ass-x span{flex:1;min-width:6px;max-width:22px;text-align:center}
+.ass-t{width:100%;border-collapse:collapse;font-size:12px;margin-top:6px}.ass-t td,.ass-t th{padding:3px 4px;text-align:left;border-bottom:1px solid rgba(235,227,208,.12);font-weight:400}.ass-t th{color:var(--doux)}
+.ass-el{display:flex;align-items:center;gap:12px}.ass-el b{font-size:28px;line-height:1}
 .co-bars{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 10px;align-items:center;margin:10px 0 4px;font-size:12px;color:var(--doux)}
 .co-bars i{display:block;height:6px;border-radius:3px;background:rgba(235,227,208,.15);overflow:hidden}.co-bars i em{display:block;height:100%;background:var(--creme)}.co-bars i em.ko{background:#E8B48A}
 .tab-a{position:absolute;top:-5px;left:-8px;min-width:17px;height:17px;padding:0 4px;border-radius:999px;background:#E8873A;color:#1a1208;font-size:10.5px;font-weight:800;line-height:17px;text-align:center;box-shadow:0 0 0 2px var(--petrole)}
@@ -1338,6 +1341,7 @@ footer{font-size:11px;color:var(--doux);text-align:center;padding-top:4px}
     <div data-cs="jour" class="card" id="co-prepa" hidden></div>
     <div data-cs="discussion" class="card mg" id="co-msg" hidden></div>
     <div data-cs="jour" class="co-kpi" id="co-kpi" hidden></div>
+    <details data-cs="jour" class="card" id="co-ass" hidden><summary class="eyebrow">Assiduité de tous les élèves</summary><div id="co-ass-b"></div></details>
     <div data-cs="jour" class="card" id="co-jour" hidden></div>
     <div data-cs="jour" class="card" id="co-alertes" hidden></div>
     <div data-cs="bilans" class="card" id="co-bilan" hidden></div>
@@ -2706,7 +2710,7 @@ function coachRendu(){afaireCharge();msgCoach();prepaCharge();
       x._foBloque=x.actif&&x._fo.length<MODULES.length&&ref>0&&Date.now()-ref>14*864e5;
       x._sem=x.date_debut?Math.floor((Date.now()-Date.parse(x.date_debut))/6048e5)+1:null});
     CO.l=l;coachAffiche();
-    kpiRendu(l,pal);
+    kpiRendu(l,pal);assEnsemble(l);
     jourRendu(l,pal,(rr[7]&&rr[7].data)||[],((rr[4]&&rr[4].data)||[]).length);
     actRendu(l,(rr[4]&&rr[4].data)||[]);alertesRendu(l);bilanRendu(l);
     var se=$('#apercu-el');if(se)se.innerHTML='<option value="">Un élève précis…</option>'+l.filter(function(x){return x.actif}).sort(function(a,b){return (b.test?1:0)-(a.test?1:0)}).map(function(x){return '<option value="'+esc(x.email)+'">'+esc(x.prenom)+(x.test?' (faux élève)':'')+'</option>'}).join('');
@@ -2772,7 +2776,7 @@ $('#co-q').addEventListener('input',coachAffiche);
 $('#co-filtres').addEventListener('change',coachAffiche);
 function coCarte(x){
       return '<div class="card co-el'+(x.actif?'':' off')+(x.email===CO.sel?' sel':'')+'" data-email="'+esc(x.email)+'"><div class="co-top"><h3>'+esc(x.prenom)+(x.test?' <span class="pa-s">faux élève</span>':'')+'</h3><small>'+esc(x.email)+'</small></div>'+
-        '<p class="soft" style="font-size:13px;margin:0">'+coSem(x)+' · '+coAct(x)+' · actif '+coAct730(x)+'</p>'+coBars(x)+coFin(x)+
+        '<p class="soft" style="font-size:13px;margin:0">'+coSem(x)+' · '+coAct(x)+' · actif '+coAct730(x)+'</p>'+coBars(x)+coFin(x)+coAss(x)+
         '<details class="co-gerer"'+(window.innerWidth>=1200?' open':'')+'><summary>Ouvrir sa fiche</summary>'+
         (function(){var bo=(x._bi||[]).filter(function(b){return !b.traite_le})[0];return '<div class="row co-fb">'+(x.actif?'<button class="btn ghost small" type="button" data-voir="'+esc(x.email)+'">Voir son app</button>':'')+(bo?'<button class="btn small" type="button" data-bof="'+bo.id+'">Faire son bilan</button>':'<span class="soft" style="font-size:12px">Pas de bilan en attente</span>')+'</div>'})()+
         '<details class="co-et"><summary>Formation : '+x._fo.length+'/'+MODULES.length+' modules terminés'+(x._foBloque?' · <span class="co-alerte">rien depuis plus de 14 j</span>':'')+'</summary><div class="stack" style="margin-top:8px;gap:4px">'+
@@ -3038,7 +3042,7 @@ function suMode(){return store('lf-mode')==='avance'?'avance':'normal'}
 function suApercu(){return !!(APERCU&&APERCU.email&&MOI.vrai==='coach'&&MOI.role==='eleve')}
 var SU_C=null;
 var SB_W=null;function sbEcoute(){if(!sb||SB_W===sb)return;var P=Object.getPrototypeOf(sb);if(!P||typeof P.from!=='function')return;SB_W=sb;sb.from=function(t){var q=P.from.call(this,t);['insert','upsert','update','delete'].forEach(function(m){var o=q[m];if(typeof o==='function')q[m]=function(){SU_C=null;return o.apply(q,arguments)}});return q}}
-function suiviRendu(){sbEcoute();var box=$('#su-body');if(!box)return;var vrai=!(MOI.eleve&&(suiviOk()||suApercu())),ph=$('#v-suivi .page-head');if(ph){$('.eyebrow',ph).textContent=vrai?'Espace élève':'Espace élève · Aperçu';$('h1',ph).textContent=vrai?'Mon programme':'Mon suivi';$('.lede',ph).textContent=vrai?'Tes séances : exercices, séries, intensité, repos et réglages.':'Ton bilan, ton programme, ta nutrition et ton poids au même endroit.'}
+function suiviRendu(){sbEcoute();assEleve();var box=$('#su-body');if(!box)return;var vrai=!(MOI.eleve&&(suiviOk()||suApercu())),ph=$('#v-suivi .page-head');if(ph){$('.eyebrow',ph).textContent=vrai?'Espace élève':'Espace élève · Aperçu';$('h1',ph).textContent=vrai?'Mon programme':'Mon suivi';$('.lede',ph).textContent=vrai?'Tes séances : exercices, séries, intensité, repos et réglages.':'Ton bilan, ton programme, ta nutrition et ton poids au même endroit.'}
   if(!(MOI.role==='eleve'&&MOI.eleve&&(suiviOk()||suApercu())&&MOI.email)){var hab='<div class="card"><p class="soft" style="margin:0">Ton suivi (séances, poids, bilans) se fait dans ton app de suivi habituelle.'+(MOI.eleve&&MOI.eleve.lien_suivi?' <a href="'+esc(MOI.eleve.lien_suivi)+'" target="_blank" rel="noopener">Ouvrir mon suivi</a>':'')+'</p></div>';
     if(!(MOI.role==='eleve'&&MOI.email&&sb)){box.innerHTML=hab;return}
     sb.from('programmes').select('nom,version,contenu,type').eq('email',MOI.email).eq('type','entrainement').order('version',{ascending:false}).limit(1).then(function(r){var pe=r&&r.data&&r.data[0];box.innerHTML=(pe?progLecture(pe):'')+hab},function(){box.innerHTML=hab});return}
@@ -4260,6 +4264,47 @@ function jourRendu(l,pal,dem,nRev){var box=$('#co-jour');if(!box)return;var T={}
   box.hidden=false;box.innerHTML='<div class="eyebrow">À traiter aujourd\'hui · '+(it.length||'rien')+'</div>'+(it.length?it.join(''):'<p class="soft" style="margin:6px 0 0">Rien d\'urgent. Bonne journée.</p>')}
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-da]');if(!b||MOI.role!=='coach')return;
   sb.from('demandes_appel').update({traite_le:new Date().toISOString()}).eq('id',+b.getAttribute('data-da')).then(function(r){toast(r&&r.error?'Erreur, réessaie':'Demande traitée');if(!(r&&r.error))b.closest('.co-j').remove()})});
+/* Score d'assiduité (Leni 03/12 15 h 46) : un score sur 100 par semaine d'accompagnement (S1 = semaine du début).
+   Séances 40 (faites / prévues), bilan de la semaine 25, pesées 20 (5 jours = plein), saisies du jour 15 (5 jours = plein).
+   Un critère que l'élève n'a jamais utilisé dans l'app ne compte pas (poids redistribués). Rien n'est stocké : calculé à l'affichage.
+   L'élève ne voit que son score de la dernière semaine finie ; la coach voit le détail, les variations et la moyenne par semaine de tous les élèves. */
+var ASS_P={sea:40,bil:25,pes:20,sai:15},ASS_N={sea:'Séances',bil:'Bilan',pes:'Pesées',sai:'Saisies'};
+function assSemaines(x,D){if(!x||!x.date_debut)return [];var W=6048e5,d0=Date.parse(x.date_debut+'T00:00:00'),n=Math.min(Math.floor((Date.now()-d0)/W),+x.duree_sem||26);if(!(n>0))return [];
+  var sl=D.sl||[],me=(D.me||[]).filter(function(m){return m.poids!=null&&m.poids!==''}),sj=D.sj||[],bi=D.bi||[];
+  var has={sea:sl.length>0||bi.some(function(b){return b.seances!=null}),bil:bi.length>0,pes:me.length>0,sai:sj.length>0};if(!Object.keys(has).some(function(k){return has[k]}))return [];
+  var objs=bi.filter(function(b){return +b.seances_obj>0}).sort(function(a,b){return a.semaine_du<b.semaine_du?1:-1}),objD=objs.length?+objs[0].seances_obj:4,out=[];
+  for(var k=1;k<=n;k++){var a=d0+(k-1)*W,b=a+W,dans=function(d){if(!d)return false;var t=Date.parse(String(d).slice(0,10)+'T12:00:00');return t>=a&&t<b};
+    var bw=bi.filter(function(y){return dans(y.semaine_du)||dans(y.cree_le)}),S={};sl.filter(function(r){return dans(r.jour)}).forEach(function(r){S[r.jour+'|'+(r.seance||'')]=1});
+    var ns=Math.max(Object.keys(S).length,bw.reduce(function(m,y){return Math.max(m,+y.seances||0)},0)),ob=(bw[0]&&+bw[0].seances_obj)||objD,P={},J={};
+    me.filter(function(m){return dans(m.jour)}).forEach(function(m){P[m.jour]=1});sj.filter(function(r){return dans(r.jour)}).forEach(function(r){J[r.jour]=1});
+    var d={sea:[ns,ob,Math.min(1,ns/ob)],bil:[bw.length?1:0,1,bw.length?1:0],pes:[Object.keys(P).length,7,Math.min(1,Object.keys(P).length/5)],sai:[Object.keys(J).length,7,Math.min(1,Object.keys(J).length/5)]},tw=0,tt=0;
+    Object.keys(ASS_P).forEach(function(c){if(has[c]){tw+=ASS_P[c];tt+=ASS_P[c]*d[c][2]}});out.push({k:k,s:Math.round(tt/tw*100),d:d,has:has})}
+  return out}
+/* Risque de décrochage : dernier score sous 50, ou baisse de 20 points par rapport aux 2 semaines d'avant, ou 2 baisses de suite (15 points au total) */
+function assRisque(L){if(!L.length)return '';var z=L[L.length-1].s;if(z<50)return 'score sous 50';if(L.length>=3){var m=(L[L.length-2].s+L[L.length-3].s)/2;if(m-z>=20)return 'baisse de '+Math.round(m-z)+' points';if(L[L.length-3].s>L[L.length-2].s&&L[L.length-2].s>z&&L[L.length-3].s-z>=15)return '2 semaines en baisse'}return ''}
+function assHisto(V,lab,ko){var mx=100;return '<div class="ass-h" role="img" aria-label="'+esc(V.map(function(v,i){return lab[i]+' : '+(v==null?'pas de données':v)}).join(', '))+'">'+V.map(function(v,i){return '<span'+(ko&&ko[i]?' class="ko"':'')+' style="height:'+(v==null?0:Math.max(3,v/mx*100))+'%" title="'+esc(lab[i])+' : '+(v==null?'—':v)+'"></span>'}).join('')+'</div><div class="ass-x">'+lab.map(function(l){return '<span>'+esc(l.replace(/^S/,''))+'</span>'}).join('')+'</div>'}
+function assDonnees(x){return {sl:x._sl,me:x._me,sj:x._sj,bi:x._bi}}
+function coAss(x){var L=assSemaines(x,assDonnees(x));if(!L.length)return '<details class="co-et"><summary>Assiduité : pas encore de semaine finie avec des données</summary></details>';
+  var z=L[L.length-1],pr=L.length>1?L[L.length-2].s:null,ri=assRisque(L),fl=pr==null?'':(z.s>pr?' ↑':(z.s<pr?' ↓':' ='));
+  return '<details class="co-et"><summary>Assiduité S'+z.k+' : '+z.s+'/100'+fl+(ri?' · <span class="co-alerte">à surveiller ('+ri+')</span>':'')+'</summary>'+assHisto(L.map(function(y){return y.s}),L.map(function(y){return 'S'+y.k}),L.map(function(y){return y.s<50}))+
+    '<table class="ass-t"><tr><th>Sem.</th><th>Score</th>'+Object.keys(ASS_P).filter(function(c){return z.has[c]}).map(function(c){return '<th>'+ASS_N[c]+'</th>'}).join('')+'</tr>'+L.slice(-8).reverse().map(function(y){return '<tr><td>S'+y.k+'</td><td><b>'+y.s+'</b></td>'+Object.keys(ASS_P).filter(function(c){return y.has[c]}).map(function(c){var v=y.d[c];return '<td>'+(c==='bil'?(v[0]?'oui':'non'):v[0]+'/'+v[1])+'</td>'}).join('')+'</tr>'}).join('')+'</table>'+
+    '<p class="soft" style="font-size:11px;margin:6px 0 0">Séances 40, bilan 25, pesées 20 (5 j = plein), saisies du jour 15 (5 j = plein). Un critère jamais utilisé par l\'élève ne compte pas. L\'élève voit seulement son score.</p></details>'}
+/* Vue d'ensemble : moyenne par semaine d'accompagnement (S1, S2…) pour voir si tout le monde s'essouffle au même moment (Leni 03/12 15 h 47) */
+function assEnsemble(l){var box=$('#co-ass');if(!box)return;var el=l.filter(function(x){return !x.test}),M={},R=[];
+  el.forEach(function(x){var L=assSemaines(x,assDonnees(x));L.forEach(function(y){(M[y.k]=M[y.k]||[]).push(y.s)});var ri=x.actif&&assRisque(L);if(ri)R.push(x.prenom+' ('+ri+')')});
+  var ks=Object.keys(M).map(Number).sort(function(a,b){return a-b});box.hidden=false;
+  if(!ks.length){$('#co-ass-b').innerHTML='<p class="soft" style="margin:6px 0 0">Pas encore de semaine finie avec des données dans l\'app.</p>';$('summary',box).textContent='Assiduité de tous les élèves';return}
+  var V=ks.map(function(k){return Math.round(M[k].reduce(function(a,b){return a+b},0)/M[k].length)}),moy=Math.round(V.reduce(function(a,b){return a+b},0)/V.length),bas=V.indexOf(Math.min.apply(null,V));
+  $('summary',box).textContent='Assiduité de tous les élèves · moyenne '+moy+'/100'+(R.length?' · '+R.length+' à surveiller':'');
+  $('#co-ass-b').innerHTML='<p class="soft" style="font-size:12px;margin:8px 0 0">Score moyen par semaine d\'accompagnement (S1 = 1re semaine de chaque élève).</p>'+assHisto(V,ks.map(function(k){return 'S'+k}),V.map(function(v){return v<50}))+
+    '<table class="ass-t"><tr><th>Sem.</th><th>Moyenne</th><th>Élèves</th></tr>'+ks.map(function(k,i){return '<tr><td>S'+k+'</td><td><b>'+V[i]+'</b></td><td>'+M[k].length+'</td></tr>'}).join('')+'</table>'+
+    (ks.length>=3?'<p style="font-size:13px;margin:8px 0 0">Creux le plus bas : <b>S'+ks[bas]+'</b> ('+V[bas]+'/100).</p>':'')+(R.length?'<p style="font-size:13px;margin:6px 0 0"><span class="co-alerte">À surveiller :</span> '+esc(R.join(', '))+'</p>':'')}
+/* Côté élève : le score seul, en haut de Mon suivi */
+function assEleve(){var ph=$('#v-suivi .page-head');if(!ph||!sb||!MOI.email||MOI.role!=='eleve'||!MOI.eleve)return;var e=MOI.email;
+  Promise.all([sb.from('seances_log').select('jour,seance').eq('email',e),sb.from('mesures').select('jour,poids').eq('email',e),sb.from('suivi_jour').select('jour').eq('email',e),sb.from('bilans').select('semaine_du,cree_le,seances,seances_obj').eq('email',e)]).then(function(r){
+    var L=assSemaines(MOI.eleve,{sl:r[0].data,me:r[1].data,sj:r[2].data,bi:r[3].data}),b=$('#su-ass');if(!L.length){if(b)b.remove();return}var z=L[L.length-1];
+    if(!b){b=document.createElement('div');b.id='su-ass';b.className='card cream ass-el';ph.appendChild(b)}
+    b.innerHTML='<b>'+z.s+'</b><div><div class="eyebrow">Assiduité · semaine '+z.k+'</div><small>Sur 100 : séances, bilan, pesées et saisies de la semaine.</small></div>'},function(){})}
 function kpiRendu(l,pal){var box=$('#co-kpi');if(!box)return;var tst={};l.forEach(function(x){if(x.test)tst[x.email]=1});pal=(pal||[]).filter(function(x){return !tst[x.email]});var a=l.filter(function(x){return x.actif&&!x.test});
   var dem=a.filter(function(x){return x._n<ETAPES.length}).length,cal=a.filter(function(x){return !x._act||Date.now()-x._act>=7*864e5}).length;
   var fo=a.length?Math.round(a.reduce(function(s,x){return s+x._fo.length/MODULES.length},0)/a.length*100):0;
