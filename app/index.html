@@ -1721,7 +1721,7 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
 function euros(n){return (+n).toLocaleString('fr-BE',{minimumFractionDigits:0,maximumFractionDigits:2})+' €'}
 function jourFr(d){return new Date(d+'T12:00:00').toLocaleDateString('fr-BE',{day:'numeric',month:'long',year:'numeric'})}
 function paStatut(x){var auj=jourLocal();return x.paye_le?{c:'ok',t:'Payée'}:(x.echeance<auj?{c:'ko',t:'En retard'}:{c:'',t:'À venir'})}
-var MOYENS={stripe:'Carte (Stripe)',wero:'Wero',virement:'Virement',autre:'Autre'};
+var MOYENS={stripe:'Carte (Stripe)',wero:'Wero',virement:'Virement',paypal:'PayPal',autre:'Autre'};
 /* Moyen habituel de l'élève (idée de Leni 26/11) : la prochaine échéance montre comment payer, selon la ligne paiements.
    stripe + lien : bouton ; stripe sans lien : prélèvement auto (2×/3×) ; virement : IBAN + communication ; wero : Wero, IBAN en secours. */
 var PA_IBAN='BE97 1030 8541 6349',PA_BENEF='Leni Fauconnier',PA_WERO='+32 488 87 06 08';
