@@ -3660,7 +3660,8 @@ function jaRendu(){var box=$('#ja');if(!box||!sb||!MOI.email)return;if(!JA.tjCh)
         jaRangs(n,l,noms)+(JA.qa===n?jaRapide(n):'')+(JA.dup===n?jaDupForm(n,noms):'')+(JA.pl===n?jaPlForm(n,l):'')+(JA.plo===n?'<div class="ja-ed"><b>Ajouter un plat à '+esc(n)+'</b>'+(JA.plats||[]).map(function(p){return '<button type="button" class="ja-res" data-japlat="'+p.id+'"><span><b>'+esc(p.nom)+'</b><small class="soft"> · '+(p.items||[]).length+' aliment'+((p.items||[]).length>1?'s':'')+'</small></span><small class="soft">'+jaPlTot(p)+'</small></button>'}).join('')+'</div>':'')+
         '<div class="ja-act"><button type="button" class="btn ghost small" data-jaadd="'+esc(n)+'">+ Ajouter</button>'+(l.length?'<button type="button" class="ja-bt" data-jash="'+esc(n)+'" aria-label="Partager '+esc(n)+'">'+IC.partage+'<span>Partager</span></button><button type="button" class="ja-bt" data-jadup="'+esc(n)+'" aria-label="Dupliquer '+esc(n)+'">'+IC.copie+'<span>Dupliquer</span></button><button type="button" class="ja-bt'+(jaPlDeja(l)?' on':'')+'" data-japl="'+esc(n)+'" aria-label="Enregistrer '+esc(n)+' comme plat">'+IC.signet+'<span>'+(jaPlDeja(l)?'Enregistré':'Enregistrer')+'</span></button>':'<button type="button" class="lien" data-jacopie="'+esc(n)+'">Copier la veille</button>')+'</div></div>'}).join('')+
       nutComp(j)+'<p class="soft" style="font-size:11px;margin:8px 0 0">Base d\'aliments : Open Food Facts, les aliments de Leni et les tiens (les tiens restent privés).</p><p class="soft" style="font-size:12px;margin:4px 0 0">Astuce : reste appuyé sur un aliment, puis glisse-le sur un autre repas ou une autre liste (Glucides, Lipides…) pour le déplacer.</p>';
-    var ho=$('#ja-outils',box);if(ho&&JA.nj&&auj)ho.appendChild(JA.nj)})}
+    var ho=$('#ja-outils',box);if(ho&&JA.nj&&auj)ho.appendChild(JA.nj);
+    if(ho&&!auj)sb.from('suivi_jour').select('note,complements').eq('email',MOI.email).eq('jour',j).maybeSingle().then(function(r){if(JA.jv!==j)return;var h2=$('#ja-outils');if(!h2||$('#su-njp',h2))return;h2.insertAdjacentHTML('beforeend',njPasse(j,r&&r.data));cgMaj()},function(){})})}
 function jaSync(){var t=jaTot(JA.lignes),o={email:MOI.email,jour:jaJour(),kcal:Math.round(t.kcal),prot:Math.round(t.p),gluc:Math.round(t.g),lip:Math.round(t.l),adherence:'macros'};sb.from('suivi_jour').upsert(o).then(function(){})}
 /* v166 (Leni 03/12, question d'Alex) : les aliments créés par Leni sont partagés à tous ses élèves, ceux d'un élève restent à lui seul */
 var COACH_EMAIL='leni@thelfmethod.com';
@@ -3803,12 +3804,12 @@ var COMP_LIB=[
  [/glycine/i,"3 à 10 g dans de l'eau, 30 à 60 min avant le coucher. Goût légèrement sucré."]];
 function compLib(n){var r=COMP_LIB.filter(function(x){return x[0].test(n)})[0];return r?r[1]:''}
 /* Fréquence (Leni 30/11, D3 1 jour sur 2) : item.tous_les = n jours, item.depuis = jour de départ ; la case n'apparaît que les jours de prise */
-function compDuJour(o){var n=+o.tous_les||1;if(n<2)return true;var a=Date.parse(o.depuis||'2026-01-01'),b=Date.parse(jourLocal());return Math.round((b-a)/864e5)%n===0}
+function compDuJour(o,d){var n=+o.tous_les||1;if(n<2)return true;var a=Date.parse(o.depuis||'2026-01-01'),b=Date.parse(typeof d==='string'?d:jourLocal());return Math.round((b-a)/864e5)%n===0}
 function compGroupes(CL,pris){var G=[];CL.forEach(function(o){var g=o.groupe||'Autres';if(G.indexOf(g)<0)G.push(g)});
   return G.map(function(g){var L=CL.filter(function(o){return (o.groupe||'Autres')===g}),k=L.filter(function(o){return pris.indexOf(o.nom)>=0}).length;
     return '<div class="cg"><div class="cg-h"><label class="cg-l"><input type="checkbox" data-sjg class="cpk'+(k&&k<L.length?' mi':'')+'" style="--p:50"'+(k===L.length?' checked':'')+' aria-label="Tout cocher : '+esc(g)+'"><span><b>'+esc(g)+'</b> <small class="soft cg-n">'+k+' / '+L.length+'</small></span></label><button type="button" class="cg-t" data-cgt aria-expanded="false" aria-label="Voir le détail de '+esc(g)+'">Détail</button></div>'+
     '<div class="cg-d" hidden>'+L.map(function(o){return compItem(o,pris)}).join('')+'</div></div>'}).join('')}
-function cgMaj(){$$('#su-nj .cg').forEach(function(g){var c=$$('[data-sjc]',g),k=c.filter(function(i){return i.checked}).length,pa=c.some(function(i){return !i.checked&&+i.getAttribute('data-k')>0}),h=$('[data-sjg]',g);if(h){h.checked=k===c.length;var mi=!h.checked&&(k>0||pa);h.indeterminate=false;h.classList.toggle('mi',mi);h.style.setProperty('--p',mi?50:0)}var n=$('.cg-n',g);if(n)n.textContent=k+' / '+c.length})}
+function cgMaj(){$$('#su-nj .cg, #su-njp .cg').forEach(function(g){var c=$$('[data-sjc]',g),k=c.filter(function(i){return i.checked}).length,pa=c.some(function(i){return !i.checked&&+i.getAttribute('data-k')>0}),h=$('[data-sjg]',g);if(h){h.checked=k===c.length;var mi=!h.checked&&(k>0||pa);h.indeterminate=false;h.classList.toggle('mi',mi);h.style.setProperty('--p',mi?50:0)}var n=$('.cg-n',g);if(n)n.textContent=k+' / '+c.length})}
 function compPrises(o){var t=(o.dose||'')+' '+(o.moment||''),m=t.match(/(\d)\s*(?:×|x|fois|prises)(?![a-z])/i),n=m?+m[1]:(/(matin|midi)\s*(?:et|\+|\/)\s*(midi|soir)/i.test(t)?2:1);return Math.max(1,Math.min(4,n||1))}
 function compK(o,pris){var n=compPrises(o);if(pris.indexOf(o.nom)>=0)return n;var r=pris.filter(function(x){return String(x).indexOf(o.nom+'|')===0})[0];return r?Math.max(0,Math.min(n,+String(r).split('|').pop()||0)):0}
 function compItem(o,pris){var n=compPrises(o),k=compK(o,pris),pa=k>0&&k<n;
@@ -3822,18 +3823,27 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
 /* Suivi du jour (eau, pas, sommeil, compléments) : enregistré tout seul, sans bouton (reco Fitbrothers) */
 var MENS_C=[['taille','Taille','82'],['hanches','Hanches','96'],['poitrine','Poitrine','104'],['bras','Bras','38'],['cuisse','Cuisse','58']];
 function menEcrit(m){var j=jourLocal();return sb.from('mesures').select('id').eq('email',MOI.email).eq('jour',j).order('id',{ascending:false}).limit(1).then(function(r){var id=r&&r.data&&r.data[0]&&r.data[0].id;SU_C=null;return id?sb.from('mesures').update(m).eq('id',id):sb.from('mesures').insert(Object.assign({email:MOI.email,jour:j},m))}).then(function(r){if(r&&r.error)toast('Mensurations non enregistrées, réessaie')})}
-var SJT=null;function sjSauve(){clearTimeout(SJT);SJT=setTimeout(function(){var c=$('#su-body');if(!c||!$('[data-sjbox]',c)||!MOI.email)return;var o={email:MOI.email,jour:jourLocal()};
-  $$('[data-sjx]',c).forEach(function(i){o[i.getAttribute('data-sjx')]=(i.value||'').trim()||null});
-  $$('[data-sj]',c).forEach(function(i){var v=parseFloat((i.value||'').replace(',','.'));var k=i.getAttribute('data-sj');o[k]=isNaN(v)?null:(/^(pas|cardio_min|satiete|stress|energie)$/.test(k)?Math.round(v):v)});
-  if($('#su-nj',c))o.complements=$$('[data-sjc]',c).map(function(i){var k=+i.getAttribute('data-k')||0;return i.checked?i.value:(k>0?i.value+'|'+k:null)}).filter(Boolean);
-  var cp=$('.sj-comp summary .soft',c);if(cp)cp.textContent=$$('[data-sjc]:checked',c).length+' / '+$$('[data-sjc]',c).length;
+var SJT=null;function sjSauve(){clearTimeout(SJT);SJT=setTimeout(function(){var c=$('#su-body');if(!c||!$('[data-sjbox]',c)||!MOI.email)return;var o={email:MOI.email,jour:jourLocal()},hp=function(i){return !i.closest('[data-sjpj]')};
+  $$('[data-sjx]',c).filter(hp).forEach(function(i){o[i.getAttribute('data-sjx')]=(i.value||'').trim()||null});
+  $$('[data-sj]',c).filter(hp).forEach(function(i){var v=parseFloat((i.value||'').replace(',','.'));var k=i.getAttribute('data-sj');o[k]=isNaN(v)?null:(/^(pas|cardio_min|satiete|stress|energie)$/.test(k)?Math.round(v):v)});
+  if($('#su-nj',c))o.complements=$$('#su-nj [data-sjc]',c).map(function(i){var k=+i.getAttribute('data-k')||0;return i.checked?i.value:(k>0?i.value+'|'+k:null)}).filter(Boolean);
+  var cp=$('#su-nj .sj-comp summary .soft',c);if(cp)cp.textContent=$$('#su-nj [data-sjc]:checked',c).length+' / '+$$('#su-nj [data-sjc]',c).length;
   sb.from('suivi_jour').upsert(o).then(function(r){if(r&&r.error)toast('Erreur, réessaie')})},700)}
 $('#su-body').addEventListener('change',function(e){var g=e.target.closest('[data-sjg]');if(g)$$('[data-sjc]',g.closest('.cg')).forEach(function(i){i.setAttribute('data-k',g.checked?(i.getAttribute('data-n')||1):0);cpkMaj(i)});
   var c=e.target.closest('[data-sjc]');if(c){var n=+c.getAttribute('data-n')||1,k=+c.getAttribute('data-k')||0;c.setAttribute('data-k',n>1?(k+1)%(n+1):(c.checked?1:0));cpkMaj(c);if(navigator.vibrate)try{navigator.vibrate(8)}catch(x){}}
   if(e.target.closest('.cg'))cgMaj()});
 $('#su-body').addEventListener('click',function(e){var t=e.target.closest('[data-cgt]');if(!t)return;var d=$('.cg-d',t.closest('.cg')),o=d.hidden;d.hidden=!o;t.setAttribute('aria-expanded',String(o));t.textContent=o?'Fermer':'Détail'});
-$('#su-body').addEventListener('input',function(e){if(e.target.closest('[data-sjbox]'))sjSauve()});
-$('#su-body').addEventListener('change',function(e){if(e.target.closest('[data-sjbox]'))sjSauve()});
+$('#su-body').addEventListener('input',function(e){var pj=e.target.closest('[data-sjpj]');if(pj)sjSauvePasse(pj);else if(e.target.closest('[data-sjbox]'))sjSauve()});
+$('#su-body').addEventListener('change',function(e){var pj=e.target.closest('[data-sjpj]');if(pj)sjSauvePasse(pj);else if(e.target.closest('[data-sjbox]'))sjSauve()});
+/* v168 (Leni 03/12 17 h 47) : compléments et note d'un jour passé, modifiables depuis Nutrition. Seuls note et compléments de CE jour sont enregistrés. */
+var SJPT=null;function sjSauvePasse(b){clearTimeout(SJPT);SJPT=setTimeout(function(){var j=b.getAttribute('data-sjpj');if(!j||!MOI.email)return;var ta=$('[data-sjx="note"]',b),o={email:MOI.email,jour:j,note:(ta&&ta.value||'').trim()||null};
+  var cb=$$('[data-sjc]',b);if(cb.length)o.complements=cb.map(function(i){var k=+i.getAttribute('data-k')||0;return i.checked?i.value:(k>0?i.value+'|'+k:null)}).filter(Boolean);
+  var cp=$('.sj-comp summary .soft',b);if(cp)cp.textContent=$$('[data-sjc]:checked',b).length+' / '+cb.length;
+  if(o.complements)(JA.sjc=JA.sjc||{})[j]=o.complements;
+  sb.from('suivi_jour').upsert(o).then(function(r){if(r&&r.error)toast('Erreur, réessaie')})},700)}
+function njPasse(j,sj){var CL=(JA.cp||[]).filter(function(o){return compDuJour(o,j)}),pris=(sj&&sj.complements)||[],no=(sj&&sj.note)||'',grp=CL.some(function(o){return o.groupe});
+  return '<div class="card nj" data-sjbox data-sjpj="'+esc(j)+'" id="su-njp"><button type="button" class="nj-t'+(no?' on':'')+'" data-njnote aria-expanded="'+(no?'true':'false')+'">'+IC.note+'<span>Note</span></button><details class="sj-comp"'+(CL.length?'':' hidden')+'><summary><b>Mes compléments</b><span class="soft">'+CL.filter(function(o){return compK(o,pris)>=compPrises(o)}).length+' / '+CL.length+'</span></summary>'+(grp?compGroupes(CL,pris):'<div class="cg-d cg-d0">'+CL.map(function(o){return compItem(o,pris)}).join('')+'</div>')+'</details>'+
+    '<label class="q nj-note"'+(no?'':' hidden')+'><span>Note du '+esc(jourCourt(j))+' pour Leni</span><textarea data-sjx="note" maxlength="500">'+esc(no)+'</textarea></label></div>'}
 $('#su-body').addEventListener('click',function(e){var m=e.target.closest('[data-sjm]');if(m){var i=$('[data-sj="'+m.getAttribute('data-sjm')+'"]',m.parentNode),d=parseFloat(m.getAttribute('data-d')),v=parseFloat((i.value||'0').replace(',','.'))||0,n=Math.max(0,Math.round((v+d)*10)/10);i.value=String(n).replace('.',',');sjSauve();return}
   var c5=e.target.closest('[data-sj5]');if(c5){var on=c5.classList.contains('on');$$('[data-sj5]',c5.parentNode).forEach(function(b){b.classList.remove('on')});if(!on)c5.classList.add('on');$('[data-sj]',c5.closest('.sj-5')).value=on?'':c5.getAttribute('data-v');sjSauve()}});
 /* v111 (Leni 01/12) : vidéo d'exécution filmée OU choisie dans la galerie (plus de capture forcée), et le fichier est vraiment envoyé (avant : seule une ligne sans vidéo arrivait) */
