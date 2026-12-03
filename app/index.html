@@ -1086,6 +1086,7 @@ footer{font-size:11px;color:var(--doux);text-align:center;padding-top:4px}
       <p class="soft">Ce que j'utiliserais si je me coachais seul.</p>
       <a class="line" href="https://fitbrothers.netlify.app/?ref=R88HFR" target="_blank" rel="noopener" data-ev="fitbrothers" style="text-decoration:none;color:inherit"><span class="badge">📋</span><h3>Fitbrothers · 1 mois offert</h3><p>Pour te coacher toi-même : programme, séances, nutrition, bilans. Très complet mais payant ; avec mon lien, ton premier mois Premium est offert (code R88HFR). Alternatives gratuites : Hevy, MyFitnessPal.</p></a>
       <a class="line" href="https://docs.google.com/spreadsheets/d/1GBfMcf3UUGaECfguAJGmGqSwAQHj7p3NP3tjBmvoqkM/copy" target="_blank" rel="noopener" data-ev="sheet-modele" style="text-decoration:none;color:inherit"><span class="badge">📊</span><h3>Mon modèle Google Sheet · gratuit</h3><p>Données, nutrition, entraînement, bilan photo et courbes de progression. Le bouton crée ta copie dans ton Drive : tes chiffres restent chez toi.</p></a>
+      <div id="partenaires"></div>
     </div>
     <a class="line carte-verrou visiteur-seul" href="#ressources" data-verrouille="ressources"><span class="badge">🔒</span><h3>Les ressources des élèves</h3><span class="end">Élèves</span><p>Vacuum, cheat meals, échauffement, posing bikini : réservées aux élèves LF.</p></a>
     <a class="card cream" data-cfg="correctionPosing" href="#" style="text-decoration:none">
@@ -1125,6 +1126,7 @@ footer{font-size:11px;color:var(--doux);text-align:center;padding-top:4px}
       <div class="eyebrow">E-mail</div>
       <div class="copyline"><code id="mail">leni@thelfmethod.com</code><button class="btn small ghost" type="button" data-copy="mail">Copier</button></div>
     </div>
+    <div id="contact-yt"></div>
     <a class="card cream" href="#appel" style="text-decoration:none"><h2>Tu préfères un appel ?</h2><span class="arrow">Réserver un appel découverte</span></a>
   </main>
 
@@ -1799,6 +1801,16 @@ function store(k,v){if(APERCU){if(v===undefined)return APERCU_MEM.hasOwnProperty
 function toast(t){var el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(toast._t);toast._t=setTimeout(function(){el.classList.remove('on')},1900)}
 var ONSITE=location.protocol==='https:'&&!/claude|anthropic|githack|localhost/.test(location.hostname);
 
+/* v169 (Leni 03/12 18 h 03) : petits plus pour aider les gens, tout rassemblé dans l'app. Une ligne n'apparaît que si son lien est rempli.
+   Codes partenaires : mention « code partenaire » obligatoire (communication commerciale identifiable). */
+var PARTENAIRES=[
+  {id:'nutrimuscle',ico:'💊',t:'Compléments · Nutrimuscle',d:'Les compléments que j\'utilise. Code partenaire, il te fait une réduction.',url:'https://www.nutrimuscle.com',code:'NMC_LENI'},
+  {id:'0rir',ico:'🏋️',t:'Équipement de salle · 0RIR Shop',d:'Sangles, ceinture, accessoires. Code partenaire, il te fait une réduction.',url:'',code:'LENI10'}];
+var YT_CHAINE='';
+function partRendu(){var b=$('#partenaires');if(b)b.innerHTML=PARTENAIRES.filter(function(p){return p.url}).map(function(p){return '<div class="line" style="color:inherit"><span class="badge">'+p.ico+'</span><h3>'+esc(p.t)+'</h3><p>'+esc(p.d)+'</p><div class="copyline" style="margin-top:6px"><code id="code-'+p.id+'">'+esc(p.code)+'</code><button class="btn small ghost" type="button" data-copy="code-'+p.id+'">Copier</button><a class="btn small" href="'+esc(p.url)+'" target="_blank" rel="noopener" data-ev="part-'+p.id+'">Ouvrir</a></div></div>'}).join('')+
+    (YT_CHAINE?'<a class="line" href="'+esc(YT_CHAINE)+'" target="_blank" rel="noopener" data-ev="youtube" style="text-decoration:none;color:inherit"><span class="badge">▶️</span><h3>Ma chaîne YouTube</h3><p>Mes vlogs et mes guides en vidéo.</p></a>':'');
+  var c=$('#contact-yt');if(c)c.innerHTML=YT_CHAINE?'<a class="card" href="'+esc(YT_CHAINE)+'" target="_blank" rel="noopener" data-ev="youtube" style="text-decoration:none"><div class="eyebrow">YouTube</div><h2>Mes vidéos</h2><span class="arrow">Ouvrir la chaîne</span></a>':''}
+partRendu();
 document.title=MARQUE.nom;
 $$('[data-brand]').forEach(function(el){el.textContent=MARQUE[el.getAttribute('data-brand')]});
 $$('[data-cfg]').forEach(function(a){a.href=lien(a.getAttribute('data-cfg'));a.target='_blank';a.rel='noopener'});
@@ -2007,8 +2019,8 @@ renderSteps();
 
 $$('[data-copy]').forEach(function(b){b.addEventListener('click',function(){
   var el=$('#'+b.getAttribute('data-copy'));
-  function sel(){var r=document.createRange();r.selectNodeContents(el);var s=getSelection();s.removeAllRanges();s.addRange(r);toast('Sélectionné, tu peux copier')}
-  try{navigator.clipboard.writeText(el.textContent).then(function(){toast('Copié')},sel)}catch(e){sel()}
+  function sel(){var r=document.createRange();r.selectNodeContents(el);var s=getSelection();s.removeAllRanges();s.addRange(r);toast('Sélectionné, tu peux copier : '+el.textContent.trim())}
+  try{navigator.clipboard.writeText(el.textContent).then(function(){toast('Copié : '+el.textContent.trim())},sel)}catch(e){sel()}
 })});
 
 /* Parrainage : code = prénom, lien = candidature ?source=parrain-prenom (règle validée le 06/10) */
