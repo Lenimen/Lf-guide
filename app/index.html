@@ -803,6 +803,19 @@ body[data-role=coach] .tabs nav{grid-template-columns:repeat(5,1fr)}
 .tabs .l-mob{display:none}
 @media (max-width:1199px){body[data-role=coach] .tabs a.tab-co,body[data-role=coach] .tabs a.tab-co-l{display:none!important}.tabs .l-ord{display:none}.tabs .l-mob{display:inline}body[data-cosec=reglages] #v-coach>#co-paie:not([hidden]){display:block!important}}
 .co-vide{text-align:center;padding:36px 12px}
+/* Visiteur (Leni 03/12) : Démarrer caché, Formation visible mais verrouillée */
+body[data-role=visiteur] .tabs a[data-tab=demarrer]{display:none!important}
+@media (max-width:1199px){body[data-role=visiteur] .tabs nav{grid-template-columns:repeat(4,1fr)}}
+.fi-l{margin:14px 0 0;padding:0;list-style:none}.fi-l li{display:flex;gap:10px;align-items:baseline;padding:9px 0;border-top:1px solid var(--filet);font-size:14px}.fi-l li span{flex:none}
+body.cp-verrou #v-competitions>*:not(.page-head):not(#cp-verrou){display:none!important}
+#v-competitions>.page-head>.eyebrow,#v-competitions>.page-head>h1{display:none}
+/* Compte gratuit visiteur (Leni 03/12) */
+.cl{margin-top:18px;padding:16px;border-radius:14px;background:var(--carte-2,rgba(235,227,208,.05));border:1px solid var(--filet)}
+.cl h3{margin:0 0 4px}.cl p{margin:0 0 12px;font-size:14px}
+.cl-f{display:grid;gap:10px}.cl-f input[type=text],.cl-f input[type=email]{width:100%;min-width:0;box-sizing:border-box;font:inherit;font-size:16px;color:var(--creme);background:rgba(0,0,0,.22);border:1px solid var(--filet);border-radius:12px;padding:12px 14px}.cl-f input::placeholder{color:var(--doux)}.cl-ok input{accent-color:var(--creme)}
+.cl-ok{display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.45;color:var(--doux)}.cl-ok input{margin-top:3px;flex:none;width:18px;height:18px}
+.cl-err{color:#E8A08A;font-size:13px;margin:0}
+.cl-l{background:none;border:0;color:var(--doux);font:inherit;font-size:13px;text-decoration:underline;padding:0;cursor:pointer;justify-self:start}
 /* Parcours visiteur « Ta première compète » (Leni 03/12) */
 #v-point>.page-head{display:none}
 .pt-top{display:flex;align-items:center;gap:10px;margin-bottom:18px}
@@ -954,6 +967,10 @@ footer{font-size:11px;color:var(--doux);text-align:center;padding-top:4px}
     <div class="card" id="acc-mot" hidden><div class="eyebrow">Le mot de Leni</div><p id="acc-mot-t" style="margin:6px 0 0;white-space:pre-wrap;font-size:15px;line-height:1.5"></p></div>
     <div class="card" id="acc-missions" hidden><div class="eyebrow" id="acc-missions-t">Tes missions de la semaine</div><div id="acc-missions-l" style="margin-top:6px"></div></div>
     <div class="grid2">
+      <a class="card visiteur-seul" href="#competitions" data-ev="acc-calendrier">
+        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/></svg></span>
+        <div><h3>Compètes 2027</h3><p class="soft" style="font-size:13px">Le calendrier des shows naturels</p></div>
+      </a>
       <a class="card visiteur-seul" href="#guides">
         <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 5a2 2 0 0 1 2-2h12v15H6a2 2 0 0 0-2 2z"/><path d="M4 20a2 2 0 0 1 2-2h12v3H6a2 2 0 0 1-2-1z"/></svg></span>
         <div><h3>Ressources gratuites</h3><p class="soft" style="font-size:13px">Analyse offerte, test, posing</p></div>
@@ -1054,13 +1071,13 @@ footer{font-size:11px;color:var(--doux);text-align:center;padding-top:4px}
       <span class="arrow">Écrire SCÈNE en DM</span>
     </a>
     <div class="stack" id="guides-list"></div>
+    <a class="line visiteur-seul" href="#competitions" data-ev="guides-calendrier" style="text-decoration:none;color:inherit"><span class="badge">🏆</span><h3>Le calendrier des compètes 2027</h3><span class="end">Compte gratuit</span><p>Les shows naturels, leurs dates, leurs fédérations et leurs contrôles antidopage.</p></a>
     <div class="card" id="outils-prepa">
       <div class="eyebrow">Pour te suivre toi-même</div>
       <h2>Les outils à avoir pour ta première prépa</h2>
       <p class="soft">Ce que j'utiliserais si je me coachais seul.</p>
-      <div class="line"><span class="badge">🍽️</span><h3>Yazio ou MyFitnessPal</h3><p>Pour peser et noter ce que tu manges. La version gratuite suffit pour suivre tes calories et tes macros.</p></div>
-      <a class="line" href="https://docs.google.com/spreadsheets/d/1GBfMcf3UUGaECfguAJGmGqSwAQHj7p3NP3tjBmvoqkM/copy" target="_blank" rel="noopener" data-ev="sheet-modele" style="text-decoration:none;color:inherit"><span class="badge">📊</span><h3>Mon modèle Google Sheet</h3><span class="end">Gratuit</span><p>Données, nutrition, entraînement, bilan photo et courbes de progression. Le bouton crée ta copie dans ton Drive : tes chiffres restent chez toi.</p></a>
-      <a class="line" href="https://fitbrothers.netlify.app/?ref=R88HFR" target="_blank" rel="noopener" data-ev="fitbrothers" style="text-decoration:none;color:inherit"><span class="badge">📋</span><h3>Fitbrothers</h3><span class="end">1 mois offert</span><p>Pour se coacher soi-même : programme, séances, nutrition, bilans, suivi. Extrêmement complet, mais payant. Avec mon lien, ton premier mois Premium est offert (code R88HFR).</p></a>
+      <a class="line" href="https://fitbrothers.netlify.app/?ref=R88HFR" target="_blank" rel="noopener" data-ev="fitbrothers" style="text-decoration:none;color:inherit"><span class="badge">📋</span><h3>Fitbrothers · 1 mois offert</h3><p>Pour te coacher toi-même : programme, séances, nutrition, bilans. Très complet mais payant ; avec mon lien, ton premier mois Premium est offert (code R88HFR). Alternatives gratuites : Hevy, MyFitnessPal.</p></a>
+      <a class="line" href="https://docs.google.com/spreadsheets/d/1GBfMcf3UUGaECfguAJGmGqSwAQHj7p3NP3tjBmvoqkM/copy" target="_blank" rel="noopener" data-ev="sheet-modele" style="text-decoration:none;color:inherit"><span class="badge">📊</span><h3>Mon modèle Google Sheet · gratuit</h3><p>Données, nutrition, entraînement, bilan photo et courbes de progression. Le bouton crée ta copie dans ton Drive : tes chiffres restent chez toi.</p></a>
     </div>
     <a class="line carte-verrou visiteur-seul" href="#ressources" data-verrouille="ressources"><span class="badge">🔒</span><h3>Les ressources des élèves</h3><span class="end">Élèves</span><p>Vacuum, cheat meals, échauffement, posing bikini : réservées aux élèves LF.</p></a>
     <a class="card cream" data-cfg="correctionPosing" href="#" style="text-decoration:none">
@@ -1142,6 +1159,20 @@ footer{font-size:11px;color:var(--doux);text-align:center;padding-top:4px}
     </div>
     <p class="soft">Un module sort chaque lundi. Commence par C01 à C03 pendant que je prépare ton plan. Tu arrives directement sur ton prochain module.</p>
     <div id="lf-root" class="academy-box" data-lf-module="academy"><p class="soft">Chargement de la formation…</p></div>
+  </main>
+
+  <main class="view" id="v-formation-info" hidden>
+    <div class="banner tall">
+      <img src="photos/leni-formation.jpg" alt="Leni Fauconnier sur scène, WNBF" loading="lazy">
+      <div class="in"><div style="display:grid;gap:6px"><div class="eyebrow" style="color:#D6D2C4">LF Athlete Academy</div><h1 style="font-size:32px;font-weight:800">La formation</h1></div></div>
+    </div>
+    <div class="card">
+      <div class="eyebrow">🔒 Réservée aux élèves</div>
+      <h2 style="margin:4px 0 6px">12 modules, de l'entraînement à la scène</h2>
+      <p class="soft" style="margin:0">C'est la formation que suivent mes élèves pendant l'accompagnement : un module chaque semaine, en vidéo, avec des exercices à m'envoyer. Ils la retrouvent ici, dans l'app.</p>
+      <ul class="fi-l"><li><span>🏋️</span>Entraînement, nutrition, mesure : les bases de la méthode</li><li><span>🎯</span>Des exercices corrigés par moi au bilan</li><li><span>🏆</span>La route jusqu'à ta première scène</li></ul>
+      <div class="pt-acts"><a class="btn block" href="#appel" data-ev="formation-appel">Réserver mon appel</a><a class="btn ghost block" href="#point">Faire le point gratuitement</a></div>
+    </div>
   </main>
 
   <!-- ============ FICHES ============ -->
@@ -1409,7 +1440,8 @@ footer{font-size:11px;color:var(--doux);text-align:center;padding-top:4px}
       <h1>Calendrier des compètes</h1>
       <p class="lede">Les compétitions natural à venir dans le monde, avec le type de contrôle antidopage de chaque fédération.</p>
     </div>
-    <p class="cp-av" id="cp-av" hidden>Aperçu : visible par toi seule tant que tu n'as pas validé la liste.</p>
+    <div id="cp-verrou"></div>
+    <p class="cp-av" id="cp-av" hidden>Visible par toi et par les visiteurs qui ont un compte gratuit.</p>
     <div class="card cp-filtres">
       <div class="cp-sel"><label><span>Mois</span><select id="cp-mois" aria-label="Mois"></select></label><label><span>Fédération</span><select id="cp-fed" aria-label="Fédération"></select></label></div>
       <div class="chips" id="cp-f"></div>
@@ -1714,12 +1746,15 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
   try{navigator.clipboard.writeText(v).then(function(){toast('Copié')},function(){toast('Copie : '+v)})}catch(err){toast('Copie : '+v)}});
 /* Coach : échéances en retard et des 30 prochains jours, toutes élèves confondus */
 function coPaieRendu(l,eleves){
+  /* v158 (Leni 03/12 : « il n'y en a qu'un seul le 2 janvier ») : les 30 jours d'abord, puis toutes les échéances à venir, avec les totaux */
   var box=$('#co-paie');if(!box)return;var auj=jourLocal(),lim=new Date(Date.now()+30*864e5).toISOString().slice(0,10);
   var nom={},tst={};(eleves||[]).forEach(function(e){nom[e.email]=e.prenom;if(e.test)tst[e.email]=1});
-  var a=l.filter(function(x){return !x.paye_le&&x.echeance<=lim&&!tst[x.email]});box.hidden=false;
+  var tout=l.filter(function(x){return !x.paye_le&&!tst[x.email]}),a=tout.filter(function(x){return x.echeance<=lim}),b=tout.filter(function(x){return x.echeance>lim});box.hidden=false;
   var ret=a.filter(function(x){return x.echeance<auj}).length;
-  box.innerHTML='<div class="eyebrow">Échéances · en retard et 30 prochains jours</div>'+(a.length?'<h3>'+a.length+' à suivre'+(ret?' · <span class="co-alerte">'+ret+' en retard</span>':'')+'</h3><div>'+a.map(function(x){var st=paStatut(x);
-    return '<div class="pa-l"><b>'+esc(nom[x.email]||x.email)+' · '+euros(x.montant)+'</b><label><input type="checkbox" data-pa-paye="'+x.id+'"> Payé</label><small><span class="pa-s '+st.c+'">'+st.t+'</span> '+esc(jourFr(x.echeance))+' · '+esc(MOYENS[x.moyen]||x.moyen)+'</small></div>'}).join('')+'</div>':'<p class="soft" style="margin:0">Rien en retard, rien dans les 30 prochains jours.</p>');
+  function som(t){return euros(t.reduce(function(s,x){return s+(+x.montant||0)},0))}
+  function lig(x){var st=paStatut(x);return '<div class="pa-l"><b>'+esc(nom[x.email]||x.email)+' · '+euros(x.montant)+'</b><label><input type="checkbox" data-pa-paye="'+x.id+'"> Payé</label><small><span class="pa-s '+st.c+'">'+st.t+'</span> '+esc(jourFr(x.echeance))+' · '+esc(MOYENS[x.moyen]||x.moyen)+'</small></div>'}
+  box.innerHTML='<div class="eyebrow">Échéances · en retard et 30 prochains jours</div>'+(a.length?'<h3>'+a.length+' à suivre · '+som(a)+(ret?' · <span class="co-alerte">'+ret+' en retard</span>':'')+'</h3><div>'+a.map(lig).join('')+'</div>':'<p class="soft" style="margin:0">Rien en retard, rien dans les 30 prochains jours.</p>')+
+    (b.length?'<details class="pa-plus" style="margin-top:12px"'+(a.length<3?' open':'')+'><summary class="eyebrow">Ensuite · '+b.length+' échéance'+(b.length>1?'s':'')+' · '+som(b)+'</summary><div>'+b.map(lig).join('')+'</div></details>':'');
 }
 function coPaieEleve(x){var l=x._pa||[];
   return '<details class="co-et"><summary>Paiements : '+(l.length?l.filter(function(y){return y.paye_le}).length+'/'+l.length+' payés':'aucune échéance')+'</summary><div style="margin-top:6px">'+l.map(function(y){var st=paStatut(y);
@@ -2072,6 +2107,7 @@ function appliquerRole(){
   else if(MOI.role==='coach'){w.textContent='Coach';w.href='#coach'}
   else if(MOI.role==='eleve'){w.textContent=(MOI.eleve&&MOI.eleve.prenom)||'Mon espace';w.href='#demarrer'}
   else if(MOI.role==='ouvert'&&store('lf-eleve')){w.textContent='Mon espace';w.href='#demarrer'}
+  else if(MOI.role==='visiteur'&&MOI.email){w.textContent=(store('lf-compte')||{}).prenom||'Mon compte';w.href='#point'}
   else{w.textContent='Se connecter';w.href=MOI.role==='ouvert'?'#demarrer':'#connexion'}
   var el=aAcces()&&(MOI.role!=='ouvert'||store('lf-eleve'));
   /* visiteur : Démarrer et Formation verrouillés, Ressources ouvre les ressources gratuites */
@@ -2149,6 +2185,7 @@ function ouvrirOutil(n){
   f.addEventListener('load',function(){
     try{var d=f.contentDocument;if(!d)return;
       d.querySelectorAll('a[href^="http"]').forEach(function(a){a.target='_blank';a.rel='noopener'});
+      if(clCompte()){var cc=store('lf-compte')||{},pf=[['g-prenom',cc.prenom],['g-email',MOI.email],['g-ig',cc.ig]];pf.forEach(function(x){var i=d.getElementById(x[0]);if(i&&!i.value&&x[1])i.value=x[1]})}
       if(window.ResizeObserver)new ResizeObserver(ajuste).observe(d.body);ajuste();setTimeout(ajuste,600);
     }catch(e){}
   });
@@ -2354,7 +2391,7 @@ function cpDate(c){var o={day:'numeric',month:'short'},a=new Date(c.d+'T12:00:00
 function cpAvenir(){var t=jourLocal();return CP.filter(function(c){return (c.f||c.d)>=t})}
 function cpFeOk(c){return CP_FE==='tout'||(CP_FE==='WNBF*'?/^WNBF/.test(c.fe):c.fe===CP_FE)}
 function cpListe(){return cpAvenir().filter(function(c){return (CP_F==='tout'||(CP_F==='teste'?c.c==='systematique':(CP_F==='qualif'?c.qa:CP_ZONE(c)===CP_F)))&&(CP_M==='tout'||c.d.slice(0,7)===CP_M)&&cpFeOk(c)})}
-function cpRendu(){var av=$('#cp-av');if(av)av.hidden=CP_PUBLIC;var A=cpAvenir();
+function cpRendu(){var av=$('#cp-av');if(av)av.hidden=CP_PUBLIC||MOI.role!=='coach';var A=cpAvenir();
   var mo={};A.forEach(function(c){mo[c.d.slice(0,7)]=1});var ms=Object.keys(mo).sort();if(CP_M!=='tout'&&!mo[CP_M])CP_M='tout';
   $('#cp-mois').innerHTML='<option value="tout">Tous les mois</option>'+ms.map(function(m){var l=new Date(m+'-15T12:00:00').toLocaleDateString('fr-BE',{month:'long',year:'numeric'});return '<option value="'+m+'"'+(CP_M===m?' selected':'')+'>'+l.charAt(0).toUpperCase()+l.slice(1)+'</option>'}).join('');
   var fe={};A.forEach(function(c){fe[c.fe]=1});var fs=Object.keys(fe).sort(function(a,b){return a.localeCompare(b,'fr')});
@@ -4325,8 +4362,8 @@ $('#ech-zones').addEventListener('click',function(e){
 /* Navigation */
 /* Outils publics : vue = nom, fichier servi dans guides/ */
 var OUTILS={mensurations:'mensurations.html',potentiel:'potentiel.html',posing:'posing.html',scene:'scene.html'};
-var VUES=['competitions','messages','suivi','prepa','paiements','accueil','appel','guides','contact','demarrer','formation','ressources','bikini','echauffement','parrainage','connexion','coach','notifs','parametres','point'].concat(Object.keys(FICHES),Object.keys(OUTILS));
-var TAB_DE={point:'accueil',competitions:'coach',messages:'accueil',guides:'accueil',contact:'accueil',bikini:'ressources',echauffement:'ressources',parrainage:'ressources',coach:'coach',notifs:'accueil',parametres:'accueil'};
+var VUES=['competitions','messages','suivi','prepa','paiements','accueil','appel','guides','contact','demarrer','formation','ressources','bikini','echauffement','parrainage','connexion','coach','notifs','parametres','point','formation-info'].concat(Object.keys(FICHES),Object.keys(OUTILS));
+var TAB_DE={point:'accueil','formation-info':'formation',competitions:'coach',messages:'accueil',guides:'accueil',contact:'accueil',bikini:'ressources',echauffement:'ressources',parrainage:'ressources',coach:'coach',notifs:'accueil',parametres:'accueil'};
 Object.keys(FICHES).forEach(function(k){TAB_DE[k]='ressources'});
 Object.keys(OUTILS).forEach(function(k){TAB_DE[k]='accueil'});
 /* Statistiques anonymes (aucune donnée personnelle, pas de cookie) : arrivée du jour + source,
@@ -4481,7 +4518,7 @@ function ptRendu(){
     '<div class="pt-suite"><div class="eyebrow">Étape suivante</div><h3>Ta feuille de route</h3><p class="soft">Ta catégorie, ta fédération, ton échéance réaliste, ton budget et tes prochaines étapes. Encore 2 minutes.</p>'+
       '<a class="btn block" href="#scene" data-ev="point-feuille">'+(fr?'Revoir ma feuille de route':'Voir ma feuille de route')+'</a></div>'+
     '<div class="pt-acts"><a class="btn ghost block" href="#appel" data-ev="point-appel">Réserver mon appel</a><a class="btn ghost block" href="#guides">Les outils et ressources gratuites</a>'+
-    '<button type="button" class="pt-retour" data-ptz="" style="justify-self:center">Refaire le point</button></div>';
+    '<button type="button" class="pt-retour" data-ptz="" style="justify-self:center">Refaire le point</button></div>'+clHtml('point');
   var g=box.querySelector('.pt-g i');if(dejaVu)g.style.transition='none';requestAnimationFrame(function(){requestAnimationFrame(function(){g.style.width=g.getAttribute('data-w')+'%'})});
   if(!dejaVu){e.vu=1;store('lf-point',e)}
 }
@@ -4502,7 +4539,7 @@ function ptAccueil(){
   var n=ptScore(e),sc=store('lf-scene-v1'),fr=sc&&sc.ok;
   c.hidden=false;c.innerHTML='<div class="eyebrow">Ta première compète</div><h3 style="margin:4px 0">Ton point : '+n+'/10 · '+ptProfil(n)[0]+'</h3>'+
     '<p class="soft" style="margin:0;font-size:14px">'+(fr?'Ta feuille de route est prête'+(sc.prenom?', '+esc(sc.prenom):'')+'. Prochaine étape : en parler ensemble.':'Prochaine étape : ta feuille de route, en 2 minutes.')+'</p>'+
-    '<div class="row"><a class="btn" href="'+(fr?'#appel':'#scene')+'" data-ev="'+(fr?'acc-point-appel':'acc-point-feuille')+'">'+(fr?'Réserver mon appel':'Ma feuille de route')+'</a><a class="btn ghost" href="'+(fr?'#scene':'#point')+'">'+(fr?'Ma feuille de route':'Mon résultat')+'</a></div>';
+    '<div class="row"><a class="btn" href="'+(fr?'#appel':'#scene')+'" data-ev="'+(fr?'acc-point-appel':'acc-point-feuille')+'">'+(fr?'Réserver mon appel':'Ma feuille de route')+'</a><a class="btn ghost" href="'+(fr?'#scene':'#point')+'">'+(fr?'Ma feuille de route':'Mon résultat')+'</a></div>'+(clCompte()?'':clHtml('accueil'));
 }
 /* Coach : d'où viennent les visiteurs et jusqu'où ils vont (test SCÈNE contre GUIDE, plan visiteur du 02/12) */
 function vsSources(){
@@ -4516,14 +4553,60 @@ function vsSources(){
     $('#co-sources-b').innerHTML=ks.length?'<table class="vs-src"><tr><th>Source</th>'+cols.map(function(x){return '<th>'+x[1]+'</th>'}).join('')+'</tr>'+ks.map(function(k){return '<tr><td>'+k+'</td>'+cols.map(function(x){return '<td>'+(G[k][x[0]]||0)+'</td>'}).join('')+'</tr>'}).join('')+'</table>':'<p class="soft" style="margin:8px 0 0;font-size:13px">Pas encore de visite comptée sur 30 jours.</p>';
   },function(){});
 }
+/* Compte gratuit visiteur (Leni 03/12 : « OK pour le compte léger avec un code par email ») :
+   prénom, e-mail, Instagram facultatif, case d'accord (même phrase que le guide). Connexion par code e-mail, sans mot de passe.
+   Ligne dans la table prospects + copie vers le circuit Make du guide (type lead : Systeme.io et Notion Prospects). Aucune donnée de santé. */
+var CL_ACCORD="J'accepte que LF Coaching garde mon prénom, mon e-mail et mon Instagram pour m'envoyer des conseils, des contenus et des offres. Désinscription en un clic à tout moment.";
+var CL_HOOK='https://hook.eu1.make.com/yuj106tsuw4yoglspqcu4ee14zmbcmn1';
+var CP_COMPTE=true; /* Leni 03/12 : le calendrier se voit côté visiteur, débloqué par le compte gratuit */
+function clCompte(){return MOI.role==='visiteur'&&!!MOI.email}
+function clHtml(o){
+  if(clCompte()){var c=store('lf-compte')||{};return '<div class="cl" data-clo="'+o+'"><div class="eyebrow">Ton compte gratuit</div><p style="margin:4px 0 0">Connecté'+(c.prenom?' : <b>'+esc(c.prenom)+'</b>':'')+' ('+esc(MOI.email)+'). Ton point est gardé et le calendrier des compètes 2027 est débloqué.'+'</p><button type="button" class="cl-l" data-deco="" style="margin-top:8px">Se déconnecter</button></div>'}
+  var w=store('lf-cl');
+  if(w&&w.e&&Date.now()-w.t<3600000)return '<div class="cl" data-clo="'+o+'"><div class="eyebrow">Ton compte gratuit</div><h3>Recopie le code reçu</h3><p class="soft">Envoyé à <b>'+esc(w.e)+'</b>. Regarde aussi dans les spams.</p><form class="cl-f" data-clcode="" novalidate><input type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="Code à 6 chiffres" aria-label="Code reçu par e-mail"><p class="cl-err" hidden></p><button class="btn block" type="submit">Valider</button><button type="button" class="cl-l" data-clretour="">Changer d\'e-mail</button></form></div>';
+  return '<div class="cl" data-clo="'+o+'"><div class="eyebrow">Gratuit · 30 secondes</div><h3>'+(o==='calendrier'?'Crée ton compte gratuit':'Garde ton point et ta feuille de route')+'</h3><p class="soft">Crée ton compte gratuit : tu retrouves tout ici et tu débloques le calendrier des compètes 2027. Pas de mot de passe, un code par e-mail.</p>'+
+    '<form class="cl-f" data-clform="" novalidate><input type="text" name="cl-p" autocomplete="given-name" maxlength="60" placeholder="Prénom" aria-label="Prénom"><input type="email" name="cl-e" autocomplete="email" maxlength="200" placeholder="E-mail" aria-label="E-mail"><input type="text" name="cl-i" autocomplete="off" maxlength="60" placeholder="@ton_pseudo Instagram (facultatif)" aria-label="Instagram (facultatif)">'+
+    '<label class="cl-ok"><input type="checkbox" name="cl-a"><span>'+esc(CL_ACCORD)+'</span></label><p class="cl-err" hidden></p><button class="btn block" type="submit">Créer mon compte gratuit</button></form></div>';
+}
+function clMaj(){$$('.cl[data-clo]').forEach(function(c){var o=c.getAttribute('data-clo'),d=document.createElement('div');d.innerHTML=clHtml(o);c.replaceWith(d.firstChild)})}
+function clErr(f,t){var e=f.querySelector('.cl-err');e.textContent=t||'';e.hidden=!t}
+document.addEventListener('submit',function(ev){
+  var f=ev.target;if(!f.matches('[data-clform],[data-clcode]'))return;ev.preventDefault();clErr(f,'');
+  if(!sb){clErr(f,'Indisponible pour le moment (pas de réseau ?). Réessaie plus tard.');return}
+  var bt=f.querySelector('button[type=submit]'),o=(f.closest('[data-clo]')||{}).getAttribute?f.closest('[data-clo]').getAttribute('data-clo'):'app';
+  if(f.matches('[data-clform]')){
+    var pr=f['cl-p'].value.trim(),em=f['cl-e'].value.trim().toLowerCase(),ig=f['cl-i'].value.trim().replace(/^@+/,'');
+    if(!pr){clErr(f,'Ton prénom ?');return}
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){clErr(f,'Vérifie ton e-mail.');return}
+    if(!f['cl-a'].checked){clErr(f,'Coche la case pour créer ton compte.');return}
+    bt.disabled=true;
+    sb.auth.signInWithOtp({email:em,options:{shouldCreateUser:true,emailRedirectTo:location.origin+location.pathname}}).then(function(r){bt.disabled=false;
+      if(r.error){clErr(f,/rate|seconds|limit/i.test(r.error.message)?'Trop de demandes d\'un coup. Attends une minute et réessaie.':'Envoi impossible. Vérifie ton e-mail et réessaie.');return}
+      store('lf-cl',{e:em,p:pr,ig:ig,o:o,t:Date.now()});stat('clic','compte-code');clMaj();var c=$('.cl [data-clcode] input');if(c)c.focus()});
+    return}
+  var w=store('lf-cl')||{},t=f.querySelector('input').value.replace(/\D/g,'');if(t.length<6){clErr(f,'Recopie tout le code reçu.');return}
+  bt.disabled=true;
+  sb.auth.verifyOtp({email:w.e,token:t,type:'email'}).then(function(r){bt.disabled=false;
+    if(r.error){clErr(f,'Code incorrect ou expiré. Change d\'e-mail pour en redemander un.');return}
+    var lig={email:w.e,prenom:String(w.p||'').slice(0,60),instagram:w.ig?String(w.ig).slice(0,60):null,origine:(SRC+'-'+(w.o||'app')).slice(0,60),consentement:true,consent_texte:CL_ACCORD};
+    sb.from('prospects').upsert(lig,{onConflict:'email'}).then(function(){},function(){});
+    if(ONSITE&&!APERCU)try{var b=new URLSearchParams({type:'lead',prenom:lig.prenom,email:lig.email,instagram:lig.instagram||'',score:'',profil:'',source:('app-'+SRC).slice(0,40),consentement:'oui',page:'app-compte'});fetch(CL_HOOK,{method:'POST',mode:'no-cors',body:b}).catch(function(){})}catch(x){}
+    store('lf-compte',{prenom:lig.prenom,ig:lig.instagram||''});store('lf-cl',null);stat('clic','compte-cree');
+    majSession().then(function(){toast('Compte créé, bienvenue '+lig.prenom);clMaj()});
+    if(o==='calendrier')setTimeout(function(){location.hash='#competitions';route()},400);
+  });
+});
+document.addEventListener('click',function(ev){if(ev.target.closest('[data-clretour]')){store('lf-cl',null);clMaj()}});
 function route(){
   var Y0=location.hash===ROUTE_H?scrollY:0;if(Y0>0)document.body.style.minHeight=document.documentElement.scrollHeight+'px';
   if(location.hash==='#visite'){location.replace('#accueil');setTimeout(vsDemarre,350);return}
   var v=(location.hash||'').replace('#',''),su=v.match(/^suivi-(entrainement|nutrition|bilan)$/);if(su){SU_ONG=su[1];v='suivi'}else if(v==='suivi')SU_ONG=null;var cse=v.match(/^coach-(discussion|bilans|eleves|paiements|reglages)$/);if(cse){CO_SEC=cse[1];v='coach'}else if(v==='coach')CO_SEC='jour';if(window.LF_TOUT_COACH)delete document.body.dataset.cosec;else document.body.dataset.cosec=CO_SEC;if(VUES.indexOf(v)<0)v='accueil';
   if(MOI.role==='coach'&&['accueil','appel','demarrer','formation','ressources','suivi'].indexOf(v)>=0){location.replace('#coach');return}
+  if(v==='formation'&&!aAcces())v='formation-info';
   if(VUES_ELEVE.indexOf(v)>=0&&!aAcces()){apresCx=v;v='connexion'}
   if(v==='coach'&&MOI.role!=='coach')v=MOI.role==='ouvert'?'accueil':'connexion';
-  if(v==='competitions'&&!CP_PUBLIC&&MOI.role!=='coach')v='accueil';
+  if(v==='competitions'&&!CP_PUBLIC&&MOI.role!=='coach'&&!CP_COMPTE)v='accueil';
+  var cpv=v==='competitions'&&!CP_PUBLIC&&MOI.role!=='coach'&&!clCompte();document.body.classList.toggle('cp-verrou',cpv);var cvz=$('#cp-verrou');if(cvz&&!cpv)cvz.innerHTML='';if(cpv){var cvb=$('#cp-verrou');if(cvb)cvb.innerHTML='<div class="card"><div class="eyebrow">🔒 Avec ton compte gratuit</div><h2 style="margin:4px 0 6px">Les compètes naturelles 2027</h2><p class="soft" style="margin:0">Dates, villes, fédérations et type de contrôle antidopage de chaque show, pour choisir ta première scène.</p>'+clHtml('calendrier')+'</div>'}
   $('#cx-refus').hidden=!(v==='connexion'&&MOI.email&&MOI.role==='visiteur');
   if(v==='connexion'&&cxEmail&&!MOI.email&&$('#cx-code').hidden){$('#cx-code').hidden=false;$('#cx-envoye').textContent='Code envoyé à '+cxEmail+'. Regarde aussi dans les spams.'}
   $('#cx-form').hidden=!$('#cx-refus').hidden||!$('#cx-code').hidden;
@@ -4590,6 +4673,7 @@ document.addEventListener('click',function(){setTimeout(majRetour,0)});
 })();
 document.addEventListener('click',function(e){
   var a=e.target.closest('.tabs a.verrou,[data-verrouille]');
+  if(a&&!aAcces()&&a.getAttribute('data-tab')==='formation'){stat('clic','verrou-formation');return} /* aperçu de la formation (Leni 03/12) */
   if(a&&!aAcces()){e.preventDefault();$('#verrou').hidden=false;stat('clic','verrou-'+(a.getAttribute('data-tab')||a.getAttribute('data-verrouille')));return}
   if(e.target.closest('[data-verrou-x]')||e.target.id==='verrou')$('#verrou').hidden=true;
 });
