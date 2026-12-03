@@ -653,6 +653,7 @@ input[type=checkbox].mi,input[type=checkbox]:indeterminate{background:linear-gra
 .steps3 li{list-style:none;display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start;font-size:15px}
 .steps3 li::before{counter-increment:n;content:counter(n);width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--creme);color:var(--petrole);font-weight:800;font-family:var(--display)}
 .steps3{padding:0;margin:0}
+.line .part-c{grid-column:1/-1;margin-top:8px}.part-c code{flex:1}
 .copyline{display:flex;flex-wrap:wrap;align-items:center;gap:10px;justify-content:space-between;padding:10px 12px;border-radius:12px;background:rgba(0,0,0,.2)}
 .copyline code{font-family:var(--body);font-size:15px;font-weight:600;user-select:all;min-width:0;overflow-wrap:anywhere}
 
@@ -1809,7 +1810,7 @@ var PARTENAIRES=[
   {id:'nutrimuscle',ico:'💊',t:'Compléments · Nutrimuscle',d:'Les compléments que j\'utilise. Code partenaire, il te fait une réduction.',url:'https://www.nutrimuscle.com',code:'NMC_LENI'},
   {id:'0rir',ico:'🏋️',t:'Équipement de salle · 0RIR Shop',d:'Sangles, ceinture, accessoires. Code partenaire, il te fait une réduction.',url:'https://0rir-shop.com',code:'LENI10'}];
 var YT_CHAINE='https://www.youtube.com/@lenifit';
-function partRendu(){var b=$('#partenaires');if(b)b.innerHTML=PARTENAIRES.filter(function(p){return p.url}).map(function(p){return '<div class="line" style="color:inherit"><span class="badge">'+p.ico+'</span><h3>'+esc(p.t)+'</h3><p>'+esc(p.d)+'</p><div class="copyline" style="margin-top:6px"><code id="code-'+p.id+'">'+esc(p.code)+'</code><button class="btn small ghost" type="button" data-copy="code-'+p.id+'">Copier</button><a class="btn small" href="'+esc(p.url)+'" target="_blank" rel="noopener" data-ev="part-'+p.id+'">Ouvrir</a></div></div>'}).join('')+
+function partRendu(){var b=$('#partenaires');if(b)b.innerHTML=PARTENAIRES.filter(function(p){return p.url}).map(function(p){return '<div class="line" style="color:inherit"><span class="badge">'+p.ico+'</span><h3>'+esc(p.t)+'</h3><p>'+esc(p.d)+'</p><div class="copyline part-c"><code id="code-'+p.id+'">'+esc(p.code)+'</code><button class="btn small ghost" type="button" data-copy="code-'+p.id+'">Copier</button><a class="btn small" href="'+esc(p.url)+'" target="_blank" rel="noopener" data-ev="part-'+p.id+'">Ouvrir</a></div></div>'}).join('')+
     (YT_CHAINE?'<a class="line" href="'+esc(YT_CHAINE)+'" target="_blank" rel="noopener" data-ev="youtube" style="text-decoration:none;color:inherit"><span class="badge">▶️</span><h3>Ma chaîne YouTube</h3><p>Mes vlogs et mes guides en vidéo.</p></a>':'');
   var c=$('#contact-yt');if(c)c.innerHTML=YT_CHAINE?'<a class="card" href="'+esc(YT_CHAINE)+'" target="_blank" rel="noopener" data-ev="youtube" style="text-decoration:none"><div class="eyebrow">YouTube</div><h2>Mes vidéos</h2><span class="arrow">Ouvrir la chaîne</span></a>':''}
 partRendu();
