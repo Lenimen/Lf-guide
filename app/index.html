@@ -803,6 +803,23 @@ body[data-role=coach] .tabs nav{grid-template-columns:repeat(5,1fr)}
 .tabs .l-mob{display:none}
 @media (max-width:1199px){body[data-role=coach] .tabs a.tab-co,body[data-role=coach] .tabs a.tab-co-l{display:none!important}.tabs .l-ord{display:none}.tabs .l-mob{display:inline}body[data-cosec=reglages] #v-coach>#co-paie:not([hidden]){display:block!important}}
 .co-vide{text-align:center;padding:36px 12px}
+/* Parcours visiteur « Ta première compète » (Leni 03/12) */
+#v-point>.page-head{display:none}
+.pt-top{display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.pt-bar{flex:1;height:6px;border-radius:3px;background:var(--filet);overflow:hidden}.pt-bar i{display:block;height:100%;background:var(--creme);border-radius:3px;transition:width .3s var(--ease)}
+.pt-n{font-size:12px;color:var(--doux);white-space:nowrap}
+.pt-retour{background:none;border:0;color:var(--doux);font:inherit;font-size:13px;padding:6px 0;cursor:pointer}
+.pt-q{font-size:20px;line-height:1.35;font-weight:600;margin:6px 0 22px;min-height:4.1em}
+.pt-yn{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pt-yn .btn{min-height:60px;font-size:17px}
+.pt-in{animation:ptIn .28s var(--ease)}@keyframes ptIn{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+.pt-score{display:flex;align-items:baseline;gap:6px;margin:4px 0 8px}.pt-score b{font-size:56px;line-height:1;font-weight:800}.pt-score span{font-size:20px;color:var(--doux)}
+.pt-g{height:10px;border-radius:5px;background:var(--filet);overflow:hidden;margin-bottom:14px}.pt-g i{display:block;height:100%;width:0;background:var(--creme);border-radius:5px;transition:width .9s var(--ease)}
+.pt-manque{margin:8px 0 0;padding:0;list-style:none}.pt-manque li{padding:10px 0;border-top:1px solid var(--filet);font-size:14px;line-height:1.45}.pt-manque li small{display:block;color:var(--doux);font-size:12px;margin-bottom:2px}
+.pt-suite{margin-top:18px;padding:16px;border-radius:14px;border:1px solid var(--filet)}.pt-suite h3{margin:0 0 4px}.pt-suite p{margin:0 0 12px;font-size:14px}
+.pt-acts{display:grid;gap:10px;margin-top:12px}
+.pt-acc .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.pt-acc .row .btn{flex:1 1 140px}
+.vs-src{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}.vs-src th,.vs-src td{padding:6px 4px;text-align:right;border-bottom:1px solid var(--filet)}.vs-src th:first-child,.vs-src td:first-child{text-align:left}
+@media (prefers-reduced-motion:reduce){.pt-in{animation:none}.pt-g i,.pt-bar i{transition:none}}
 /* Mode athlète (Leni 29/11) : ses onglets à elle à la place d'Appel / Démarrer / Formation */
 .tabs a.tab-ath{display:none}
 body.athlete .tabs a.tab-ath,body.suivi .tabs a.tab-ath{display:grid}
@@ -910,6 +927,7 @@ footer{font-size:11px;color:var(--doux);text-align:center;padding-top:4px}
       <a class="card" href="#demarrer"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 12h20M5 8v8M8 6v12M16 6v12M19 8v8"/></svg></span><div><h3>Démarrer</h3><p class="soft" style="font-size:13px">Tes étapes de départ</p></div></a>
       <a class="card acc-form" href="#formation"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg></span><div><h3>Formation</h3><p class="soft" style="font-size:13px">Tes modules</p></div></a>
     </div>
+    <div class="card visiteur-seul pt-acc" id="acc-point" hidden></div>
     <div class="cover visiteur-seul">
       <img src="photos/leni-hero.jpg" alt="Leni Fauconnier sur scène en Men's Physique, WNBF" fetchpriority="high">
       <div class="in">
@@ -917,8 +935,8 @@ footer{font-size:11px;color:var(--doux);text-align:center;padding-top:4px}
         <h1>Deviens un<br><span>athlète</span><br>naturel</h1>
         <p>Programme, nutrition, posing et suivi chaque semaine, avec moi. Six mois pour changer de niveau.</p>
         <div class="row">
-          <a class="btn" href="#appel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>Réserver un appel</a>
-          <a class="btn ghost" href="#guides">Ressources gratuites</a>
+          <a class="btn" href="#point" data-ev="point-accueil">Je fais le point · 2 min</a>
+          <a class="btn ghost" href="#appel">Réserver mon appel</a>
         </div>
       </div>
     </div>
@@ -1041,7 +1059,8 @@ footer{font-size:11px;color:var(--doux);text-align:center;padding-top:4px}
       <h2>Les outils à avoir pour ta première prépa</h2>
       <p class="soft">Ce que j'utiliserais si je me coachais seul.</p>
       <div class="line"><span class="badge">🍽️</span><h3>Yazio ou MyFitnessPal</h3><p>Pour peser et noter ce que tu manges. La version gratuite suffit pour suivre tes calories et tes macros.</p></div>
-      <div class="line"><span class="badge">📋</span><h3>Fitbrothers</h3><p>Pour se coacher soi-même : programme, séances, nutrition, bilans, suivi. Extrêmement complet, mais payant, avec un essai gratuit pour tester. Tu le trouves dans l'App Store et Google Play.</p></div>
+      <a class="line" href="https://docs.google.com/spreadsheets/d/1GBfMcf3UUGaECfguAJGmGqSwAQHj7p3NP3tjBmvoqkM/copy" target="_blank" rel="noopener" data-ev="sheet-modele" style="text-decoration:none;color:inherit"><span class="badge">📊</span><h3>Mon modèle Google Sheet</h3><span class="end">Gratuit</span><p>Données, nutrition, entraînement, bilan photo et courbes de progression. Le bouton crée ta copie dans ton Drive : tes chiffres restent chez toi.</p></a>
+      <a class="line" href="https://fitbrothers.netlify.app/?ref=R88HFR" target="_blank" rel="noopener" data-ev="fitbrothers" style="text-decoration:none;color:inherit"><span class="badge">📋</span><h3>Fitbrothers</h3><span class="end">1 mois offert</span><p>Pour se coacher soi-même : programme, séances, nutrition, bilans, suivi. Extrêmement complet, mais payant. Avec mon lien, ton premier mois Premium est offert (code R88HFR).</p></a>
     </div>
     <a class="line carte-verrou visiteur-seul" href="#ressources" data-verrouille="ressources"><span class="badge">🔒</span><h3>Les ressources des élèves</h3><span class="end">Élèves</span><p>Vacuum, cheat meals, échauffement, posing bikini : réservées aux élèves LF.</p></a>
     <a class="card cream" data-cfg="correctionPosing" href="#" style="text-decoration:none">
@@ -1056,6 +1075,12 @@ footer{font-size:11px;color:var(--doux);text-align:center;padding-top:4px}
       <p class="soft">Les guides te donnent la méthode. L'accompagnement l'adapte à toi : ton physique, ta salle, ton emploi du temps. Quelques questions, puis on regarde ensemble si c'est fait pour toi.</p>
       <span class="arrow">Réserver mon appel</span>
     </a>
+  </main>
+
+  <!-- ============ TA PREMIÈRE COMPÈTE (public, Leni 03/12) ============ -->
+  <main class="view" id="v-point" hidden>
+    <div class="page-head"><div class="eyebrow">Gratuit</div><h1>Fais le point</h1></div>
+    <div class="card pt" id="pt" aria-live="polite"></div>
   </main>
 
   <!-- ============ CONTACT (public) ============ -->
@@ -1295,6 +1320,7 @@ footer{font-size:11px;color:var(--doux);text-align:center;padding-top:4px}
     </div>
     <div data-cs="eleves" class="stack" id="co-list"><p class="soft">Chargement…</p></div>
     <details data-cs="eleves" class="card" id="co-act" hidden><summary class="eyebrow" style="cursor:pointer;margin:0">Activité récente</summary><div id="co-act-l" style="margin-top:8px"></div></details>
+    <details class="card" data-cs="reglages" id="co-sources"><summary class="eyebrow">Visiteurs : d'où ils viennent (30 jours)</summary><p class="soft" style="font-size:13px;margin:8px 0 0">Test SCÈNE contre GUIDE : mets ?source=scene sur le lien des pubs SCÈNE. Compteurs anonymes, une visite par personne et par jour.</p><div id="co-sources-b"></div></details>
     <details data-cs="reglages" class="card" id="co-auto"><summary class="eyebrow" style="cursor:pointer;margin:0">Automatisations par semaine de suivi</summary><p class="soft" style="font-size:13px;margin:8px 0">Un message part tout seul dans l'app de chaque élève, la semaine choisie de son suivi. Rien ne part tant qu'une règle n'est pas activée.</p><div id="co-auto-l"></div><div class="pa-form" style="margin-top:10px"><input type="number" data-au="semaine" min="0" max="60" placeholder="Semaine" inputmode="numeric" aria-label="Semaine du suivi"><input type="text" data-au="lien" placeholder="Lien" aria-label="Lien"><input class="large" type="text" data-au="titre" maxlength="120" placeholder="Titre du message" aria-label="Titre"><input class="large" type="text" data-au="texte" maxlength="500" placeholder="Texte (optionnel)" aria-label="Texte"><button class="btn ghost small large" type="button" id="au-ajout">Ajouter la règle</button></div></details>
     <details data-cs="reglages" class="card" id="co-reglages"><summary class="eyebrow" style="cursor:pointer;margin:0">Réglages : message d'accueil et modèles de bilan</summary>
       <label class="q" style="margin-top:10px"><span>Ton message d'accueil (en haut de l'accueil de chaque élève)</span><textarea id="rg-accueil" maxlength="600" placeholder="Ex. Bienvenue dans ton espace. Ici tu retrouves ta formation, tes missions et mes guides."></textarea></label>
@@ -2113,7 +2139,8 @@ document.addEventListener('click',function(e){
 function ouvrirOutil(n){
   var f=$('#outil-frame'),u='guides/'+OUTILS[n]+'?source='+encodeURIComponent(SRC)+'-app';
   $('#outil-back').href=aAcces()&&(MOI.role!=='ouvert'||store('lf-eleve'))?'#ressources':'#guides';
-  $('#outil-back').textContent=$('#outil-back').getAttribute('href')==='#ressources'?'‹ Tes ressources':'‹ Ressources gratuites';
+  if(n==='scene'&&!aAcces())$('#outil-back').href='#point';
+  $('#outil-back').textContent=$('#outil-back').getAttribute('href')==='#ressources'?'‹ Tes ressources':$('#outil-back').getAttribute('href')==='#point'?'‹ Ton point':'‹ Ressources gratuites';
   if(f.dataset.n===n)return;f.dataset.n=n;f.style.height='80vh';f.src=u;
 }
 (function(){
@@ -4297,9 +4324,9 @@ $('#ech-zones').addEventListener('click',function(e){
 
 /* Navigation */
 /* Outils publics : vue = nom, fichier servi dans guides/ */
-var OUTILS={mensurations:'mensurations.html',potentiel:'potentiel.html',posing:'posing.html'};
-var VUES=['competitions','messages','suivi','prepa','paiements','accueil','appel','guides','contact','demarrer','formation','ressources','bikini','echauffement','parrainage','connexion','coach','notifs','parametres'].concat(Object.keys(FICHES),Object.keys(OUTILS));
-var TAB_DE={competitions:'coach',messages:'accueil',guides:'accueil',contact:'accueil',bikini:'ressources',echauffement:'ressources',parrainage:'ressources',coach:'coach',notifs:'accueil',parametres:'accueil'};
+var OUTILS={mensurations:'mensurations.html',potentiel:'potentiel.html',posing:'posing.html',scene:'scene.html'};
+var VUES=['competitions','messages','suivi','prepa','paiements','accueil','appel','guides','contact','demarrer','formation','ressources','bikini','echauffement','parrainage','connexion','coach','notifs','parametres','point'].concat(Object.keys(FICHES),Object.keys(OUTILS));
+var TAB_DE={point:'accueil',competitions:'coach',messages:'accueil',guides:'accueil',contact:'accueil',bikini:'ressources',echauffement:'ressources',parrainage:'ressources',coach:'coach',notifs:'accueil',parametres:'accueil'};
 Object.keys(FICHES).forEach(function(k){TAB_DE[k]='ressources'});
 Object.keys(OUTILS).forEach(function(k){TAB_DE[k]='accueil'});
 /* Statistiques anonymes (aucune donnée personnelle, pas de cookie) : arrivée du jour + source,
@@ -4418,6 +4445,77 @@ var CO_SEC='jour',CO_VIDE={jour:'Rien à traiter pour l\'instant.',discussion:'A
 function coVide(){var v=$('#co-vide');if(!v)return;var vu=$$('#v-coach>[data-cs~="'+CO_SEC+'"]').some(function(e){return !e.hidden});var h=vu||!CO_VIDE[CO_SEC],t=CO_VIDE[CO_SEC]||'';if(v.hidden!==h)v.hidden=h;if(v.textContent!==t)v.textContent=t}
 (function(){var vc=document.getElementById('v-coach');if(vc&&window.MutationObserver)new MutationObserver(function(ms){if(ms.some(function(m){return m.target.id!=='co-vide'}))coVide()}).observe(vc,{attributes:true,attributeFilter:['hidden'],subtree:true})})();
 function coAller(sec){var h=sec==='jour'?'#coach':'#coach-'+sec;if(location.hash!==h)location.hash=h}
+/* Parcours visiteur « Ta première compète » (Leni 03/12) : les 10 questions du test du guide, une carte à la fois,
+   puis le score sur 10, ce qui manque en premier et la feuille de route (outil scene.html, même fichier que sur Systeme.io).
+   Les réponses restent sur le téléphone (lf-point) ; seuls des compteurs anonymes partent dans stats. */
+var PT_Q=["Je peux dire, pour chaque exercice de mon programme, quel muscle et quelle fonction il cible.",
+ "Je note mes charges, répétitions et réglages à chaque séance.",
+ "Je sais si j'ai progressé sur un exercice par rapport à il y a 4 semaines, chiffres à l'appui.",
+ "Mon exécution est la même d'une séance à l'autre (amplitude, trajectoire, réglages).",
+ "Je connais approximativement mes apports en calories et en macronutriments (protéines, glucides, lipides) sur une journée type.",
+ "Je dors en moyenne 7 heures ou plus.",
+ "Je me pèse ou me mesure dans des conditions comparables.",
+ "Je fais des photos de suivi standardisées (même lumière, mêmes poses).",
+ "J'ai déjà travaillé mes poses, même seul devant un miroir.",
+ "Je sais dans quelle fédération et quelle catégorie je pourrais concourir."];
+var PT_PIL=['Entraînement','Entraînement','Mesure','Entraînement','Nutrition','Mesure','Mesure','Mesure','Road to Stage','Road to Stage'];
+function ptEtat(){var e=store('lf-point');return e&&typeof e==='object'?e:{r:[]}}
+function ptProfil(n){return n<=3?['Pratiquant',"Tu as de la motivation, il te manque la structure. C'est là que se cachent les progrès les plus rapides."]:n<=7?['Pratiquant avancé',"De bonnes bases, mais tu laisses des résultats sur la table par manque de mesure ou de cohérence."]:['Athlète',"Tu fonctionnes déjà comme un compétiteur. La question devient : quand, où, et avec quel accompagnement pour réussir ta première compète ?"]}
+function ptScore(e){return (e.r||[]).filter(function(x){return x==='oui'}).length}
+function ptRendu(){
+  var e=ptEtat(),box=$('#pt');if(!box)return;e.r=e.r||[];var i=e.r.length;
+  if(i<PT_Q.length){
+    box.innerHTML='<div class="pt-top"><div class="pt-bar" role="progressbar" aria-valuemin="0" aria-valuemax="10" aria-valuenow="'+i+'"><i style="width:'+(i*10)+'%"></i></div><span class="pt-n">'+(i+1)+' / 10</span></div>'+
+      '<div class="pt-in"><div class="eyebrow">'+(i===0?'Le point en 2 minutes':'Pilier '+PT_PIL[i])+'</div><p class="pt-q">'+esc(PT_Q[i])+'</p>'+
+      '<div class="pt-yn"><button type="button" class="btn" data-pt="oui">Oui</button><button type="button" class="btn ghost" data-pt="non">Non</button></div>'+
+      (i>0?'<button type="button" class="pt-retour" data-ptb="">‹ Question précédente</button>':'<p class="soft" style="font-size:12px;margin:14px 0 0">Réponds franchement : tes réponses restent sur ton téléphone.</p>')+'</div>';
+    return}
+  var n=ptScore(e),pr=ptProfil(n),dejaVu=e.vu;
+  var non=[];e.r.forEach(function(x,k){if(x!=='oui')non.push(k)});
+  /* Ordre de priorité du guide : mesure, entraînement, nutrition, puis la scène */
+  var ord={'Mesure':0,'Entraînement':1,'Nutrition':2,'Road to Stage':3};non.sort(function(a,b){return ord[PT_PIL[a]]-ord[PT_PIL[b]]||a-b});
+  var sc=store('lf-scene-v1'),fr=sc&&sc.ok;
+  box.innerHTML='<div class="eyebrow">Ton résultat</div><div class="pt-score"><b>'+n+'</b><span>/ 10</span></div><div class="pt-g"><i data-w="'+(n*10)+'"></i></div>'+
+    '<h2 style="margin:0 0 6px">Profil : '+pr[0]+'</h2><p class="soft" style="margin:0">'+pr[1]+'</p>'+
+    (non.length?'<h3 style="margin:18px 0 0">À mettre en place en premier</h3><ul class="pt-manque">'+non.slice(0,4).map(function(k){return '<li><small>Pilier '+PT_PIL[k]+'</small>'+esc(PT_Q[k])+'</li>'}).join('')+'</ul>'+(non.length>4?'<p class="soft" style="font-size:12px;margin:6px 0 0">Et '+(non.length-4)+' autre'+(non.length-4>1?'s':'')+' point'+(non.length-4>1?'s':'')+' ensuite.</p>':''):'<p style="margin:14px 0 0">Tu coches tout. Il te reste à fixer ta compète et à te faire accompagner pour la réussir.</p>')+
+    '<div class="pt-suite"><div class="eyebrow">Étape suivante</div><h3>Ta feuille de route</h3><p class="soft">Ta catégorie, ta fédération, ton échéance réaliste, ton budget et tes prochaines étapes. Encore 2 minutes.</p>'+
+      '<a class="btn block" href="#scene" data-ev="point-feuille">'+(fr?'Revoir ma feuille de route':'Voir ma feuille de route')+'</a></div>'+
+    '<div class="pt-acts"><a class="btn ghost block" href="#appel" data-ev="point-appel">Réserver mon appel</a><a class="btn ghost block" href="#guides">Les outils et ressources gratuites</a>'+
+    '<button type="button" class="pt-retour" data-ptz="" style="justify-self:center">Refaire le point</button></div>';
+  var g=box.querySelector('.pt-g i');if(dejaVu)g.style.transition='none';requestAnimationFrame(function(){requestAnimationFrame(function(){g.style.width=g.getAttribute('data-w')+'%'})});
+  if(!dejaVu){e.vu=1;store('lf-point',e)}
+}
+document.addEventListener('click',function(ev){
+  var b=ev.target.closest('[data-pt],[data-ptb],[data-ptz]');if(!b||!b.closest('#pt'))return;
+  var e=ptEtat();e.r=e.r||[];
+  if(b.hasAttribute('data-ptz')){store('lf-point',{r:[]});ptRendu();remonter();return}
+  if(b.hasAttribute('data-ptb')){e.r.pop();delete e.vu;store('lf-point',e);ptRendu();return}
+  if(e.r.length>=PT_Q.length)return;
+  e.r.push(b.getAttribute('data-pt'));if(e.r.length===1)stat('clic','point-debut');
+  if(e.r.length===PT_Q.length){e.date=jourLocal();stat('clic','point-fini');remonter()}
+  store('lf-point',e);ptRendu();
+});
+/* Accueil visiteur : ton point et ta feuille de route gardés sur le téléphone */
+function ptAccueil(){
+  var c=$('#acc-point');if(!c)return;var e=ptEtat(),fini=(e.r||[]).length>=PT_Q.length;
+  if(!fini||aAcces()){c.hidden=true;return}
+  var n=ptScore(e),sc=store('lf-scene-v1'),fr=sc&&sc.ok;
+  c.hidden=false;c.innerHTML='<div class="eyebrow">Ta première compète</div><h3 style="margin:4px 0">Ton point : '+n+'/10 · '+ptProfil(n)[0]+'</h3>'+
+    '<p class="soft" style="margin:0;font-size:14px">'+(fr?'Ta feuille de route est prête'+(sc.prenom?', '+esc(sc.prenom):'')+'. Prochaine étape : en parler ensemble.':'Prochaine étape : ta feuille de route, en 2 minutes.')+'</p>'+
+    '<div class="row"><a class="btn" href="'+(fr?'#appel':'#scene')+'" data-ev="'+(fr?'acc-point-appel':'acc-point-feuille')+'">'+(fr?'Réserver mon appel':'Ma feuille de route')+'</a><a class="btn ghost" href="'+(fr?'#scene':'#point')+'">'+(fr?'Ma feuille de route':'Mon résultat')+'</a></div>';
+}
+/* Coach : d'où viennent les visiteurs et jusqu'où ils vont (test SCÈNE contre GUIDE, plan visiteur du 02/12) */
+function vsSources(){
+  var c=$('#co-sources');if(!c||!sb||MOI.role!=='coach'||c.dataset.charge===jourLocal())return;c.dataset.charge=jourLocal();
+  var d=new Date(Date.now()-30*864e5).toISOString();
+  sb.from('stats').select('type,cible,source').gte('quand',d).limit(20000).then(function(r){
+    var l=(r&&r.data)||[],G={},cols=[['visite','Visites'],['point-debut','Point commencé'],['point-fini','Point fini'],['scene','Feuille de route'],['appel','Appel / candidature']];
+    function grp(x){x=String(x||'').toLowerCase();return /scene|sc%c3%a8ne|scène/.test(x)?'SCÈNE':/guide/.test(x)?'GUIDE':/bio/.test(x)?'Bio':'Autres'}
+    l.forEach(function(x){var k=grp(x.source),g=G[k]=G[k]||{};var col=x.type==='visite'?'visite':x.type==='vue'&&x.cible==='scene'?'scene':x.type==='clic'&&(x.cible==='point-debut'||x.cible==='point-fini')?x.cible:x.type==='clic'&&/candidature|appel|creneau|analyse/.test(x.cible)?'appel':null;if(col)g[col]=(g[col]||0)+1});
+    var ks=['SCÈNE','GUIDE','Bio','Autres'].filter(function(k){return G[k]});
+    $('#co-sources-b').innerHTML=ks.length?'<table class="vs-src"><tr><th>Source</th>'+cols.map(function(x){return '<th>'+x[1]+'</th>'}).join('')+'</tr>'+ks.map(function(k){return '<tr><td>'+k+'</td>'+cols.map(function(x){return '<td>'+(G[k][x[0]]||0)+'</td>'}).join('')+'</tr>'}).join('')+'</table>':'<p class="soft" style="margin:8px 0 0;font-size:13px">Pas encore de visite comptée sur 30 jours.</p>';
+  },function(){});
+}
 function route(){
   var Y0=location.hash===ROUTE_H?scrollY:0;if(Y0>0)document.body.style.minHeight=document.documentElement.scrollHeight+'px';
   if(location.hash==='#visite'){location.replace('#accueil');setTimeout(vsDemarre,350);return}
@@ -4433,7 +4531,7 @@ function route(){
   if(OUTILS[v])ouvrirOutil(v);
   var t=TAB_DE[v]||v;if(v==='guides'&&!aAcces())t='ressources';if(v==='suivi'&&SU_ONG)t='suivi-'+SU_ONG;if(v==='coach'&&CO_SEC!=='jour')t='coach-'+CO_SEC;
   $$('.tabs a').forEach(function(a){if(a.getAttribute('data-tab')===t)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
-  var stt=$('[data-brand="sousTitre"]');if(stt){var tco=$('.tabs a[aria-current]'),hv=$('#v-'+v+' .page-head h1'),tl=tco?Array.prototype.filter.call(tco.childNodes,function(n){return n.nodeType===3}).map(function(n){return n.textContent}).join('').trim():'',nmv=v==='coach'&&MOI.role==='coach'?({jour:'Aujourd\'hui',discussion:'Discussion',bilans:'Bilans',eleves:'Mes élèves',paiements:'Paiements',reglages:'Réglages'})[CO_SEC]:(t===v||v==='suivi'||!hv)?(tl||(hv&&hv.textContent.trim())||''):hv.textContent.trim();stt.textContent=nmv||MARQUE.sousTitre;stt.classList.toggle('ong',!!nmv)}
+  var stt=$('[data-brand="sousTitre"]');if(stt){var tco=$('.tabs a[aria-current]'),hv=$('#v-'+v+' .page-head h1'),tl=tco?Array.prototype.filter.call(tco.childNodes,function(n){return n.nodeType===3}).map(function(n){return n.textContent}).join('').trim():'',nmv=v==='scene'?'Feuille de route':v==='coach'&&MOI.role==='coach'?({jour:'Aujourd\'hui',discussion:'Discussion',bilans:'Bilans',eleves:'Mes élèves',paiements:'Paiements',reglages:'Réglages'})[CO_SEC]:(t===v||v==='suivi'||!hv)?(tl||(hv&&hv.textContent.trim())||''):hv.textContent.trim();stt.textContent=nmv||MARQUE.sousTitre;stt.classList.toggle('ong',!!nmv)}
   if(MOI.role==='ouvert'&&VUES_ELEVE.indexOf(v)>=0)store('lf-eleve',true);
   $('#parr-accueil').hidden=!(MOI.role==='eleve'||MOI.role==='coach'||(MOI.role==='ouvert'&&store('lf-eleve')));
   $('#bug-bar').hidden=!(VUES_ELEVE.indexOf(v)>=0||v==='coach');
@@ -4453,6 +4551,7 @@ function route(){
   var ak=v==='suivi'&&SU_ONG?'suivi-'+SU_ONG:v;aideMaj();setTimeout(function(){if((location.hash||'#accueil').slice(1)!==ak)return;if(ak==='accueil')introAuto();else astuceVue(ak)},700);
   if(v==='connexion'&&MOI.role!=='ouvert'&&!sb)cxErr('Connexion indisponible pour le moment (pas de réseau ?).');
   if(v==='accueil'||v==='ressources')satisRendu();
+  if(v==='point')ptRendu();if(v==='accueil')ptAccueil();if(v==='coach')vsSources();
   if(v==='paiements')paiementsRendu();
   if(v==='prepa')prepaRendu();
   if(v==='suivi')suiviRendu();
