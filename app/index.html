@@ -1342,6 +1342,7 @@ footer{font-size:11px;color:var(--doux);text-align:center;padding-top:4px}
     <div data-cs="bilans" class="card" id="co-bilan" hidden></div>
     <div data-cs="bilans" class="card" id="co-revoir" hidden></div>
     <div data-cs="paiements" class="card" id="co-paie" hidden></div>
+    <div data-cs="paiements" class="card" id="co-fin" hidden></div>
     <div data-cs="eleves" class="co-barre">
       <input type="search" id="co-q" placeholder="Rechercher un élève" autocomplete="off" aria-label="Rechercher un élève">
       <div class="chips" id="co-filtres">
@@ -1502,7 +1503,7 @@ footer{font-size:11px;color:var(--doux);text-align:center;padding-top:4px}
   <a href="#coach-discussion" data-tab="coach-discussion" class="tab-coach"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>Discussion</a>
   <a href="#coach-bilans" data-tab="coach-bilans" class="tab-coach"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></span>Bilans</a>
   <a href="#coach-eleves" data-tab="coach-eleves" class="tab-coach"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg></span>Mes élèves</a>
-  <a href="#coach-paiements" data-tab="coach-paiements" class="tab-coach tab-co-l"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></span>Paiements</a>
+  <a href="#coach-paiements" data-tab="coach-paiements" class="tab-coach tab-co-l"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></span>Finances</a>
   <a href="#coach-reglages" data-tab="coach-reglages" class="tab-coach"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg></span><span class="l-ord">Réglages</span><span class="l-mob">Plus</span></a>
   <a href="#coach-reglages" data-vue-choix class="tab-co"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span>Vue élève</a>
   <a href="#suivi-entrainement" data-tab="suivi-entrainement" class="tab-ath"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 12h20M5 8v8M8 6v12M16 6v12M19 8v8"/></svg></span>Entraînement</a>
@@ -1755,12 +1756,26 @@ function coPaieRendu(l,eleves){
   var box=$('#co-paie');if(!box)return;var auj=jourLocal(),lim=new Date(Date.now()+30*864e5).toISOString().slice(0,10);
   var nom={},tst={};(eleves||[]).forEach(function(e){nom[e.email]=e.prenom;if(e.test)tst[e.email]=1});
   var tout=l.filter(function(x){return !x.paye_le&&!tst[x.email]}),a=tout.filter(function(x){return x.echeance<=lim}),b=tout.filter(function(x){return x.echeance>lim});box.hidden=false;
-  var ret=a.filter(function(x){return x.echeance<auj}).length;
+  var ret=a.filter(function(x){return x.echeance<auj}).length;window.AF_S7=tout.filter(function(x){return x.echeance>=auj&&x.echeance<=new Date(Date.now()+7*864e5).toISOString().slice(0,10)}).length;afPastilles();
   function som(t){return euros(t.reduce(function(s,x){return s+(+x.montant||0)},0))}
   function lig(x){var st=paStatut(x);return '<div class="pa-l"><b>'+esc(nom[x.email]||x.email)+' · '+euros(x.montant)+'</b><label><input type="checkbox" data-pa-paye="'+x.id+'"> Payé</label><small><span class="pa-s '+st.c+'">'+st.t+'</span> '+esc(jourFr(x.echeance))+' · '+esc(MOYENS[x.moyen]||x.moyen)+'</small></div>'}
   box.innerHTML='<div class="eyebrow">Échéances · en retard et 30 prochains jours</div>'+(a.length?'<h3>'+a.length+' à suivre · '+som(a)+(ret?' · <span class="co-alerte">'+ret+' en retard</span>':'')+'</h3><div>'+a.map(lig).join('')+'</div>':'<p class="soft" style="margin:0">Rien en retard, rien dans les 30 prochains jours.</p>')+
     (b.length?'<details class="pa-plus" style="margin-top:12px"'+(a.length<3?' open':'')+'><summary class="eyebrow">Ensuite · '+b.length+' échéance'+(b.length>1?'s':'')+' · '+som(b)+'</summary><div>'+b.map(lig).join('')+'</div></details>':'');
 }
+
+/* Finances (Leni 03/12) : mois repliables, contracté / collecté / dépensé, détail à déplier. Tables finances_mois et finances_lignes (coach seul), remplies chaque nuit. « À venir » = la carte Échéances ci-dessus. */
+var FIN_TVA=12500,FIN_T={contracte:'Contracté',collecte:'Collecté',fixe:'Dépenses fixes',abonnement:'Abonnements',ponctuel:'Dépenses ponctuelles'};
+function finMois(m){return new Date(m+'-15T12:00:00').toLocaleDateString('fr-BE',{month:'long',year:'numeric'})}
+function coFinRendu(mois,lignes){var box=$('#co-fin');if(!box)return;mois=(mois||[]).slice().sort(function(a,b){return a.mois<b.mois?1:-1});lignes=lignes||[];
+  var tot=mois.filter(function(m){return m.mois>='2026-07'&&m.mois<='2026-12'}).reduce(function(s,m){return s+(+m.collecte||0)},0),pct=Math.round(tot/FIN_TVA*1000)/10,nc=lignes.filter(function(x){return x.classee===false}).length,sur=pct>90;
+  window.AF_FIN=(sur?1:0)+(nc?1:0);afPastilles();box.hidden=false;
+  if(!mois.length){box.innerHTML='<div class="eyebrow">Mois par mois</div><p class="soft" style="margin:0">Rien encore : le tableau se remplit chaque matin.</p>';return}
+  var dep=function(m){return (+m.fixes||0)+(+m.abonnements||0)+(+m.ponctuel||0)};
+  box.innerHTML='<div class="eyebrow">Mois par mois</div><p class="soft" style="margin:0 0 8px"'+(sur?' ><span class="co-alerte">':'>')+'Franchise TVA : '+euros(tot)+' encaissés depuis le 1er juillet sur '+euros(FIN_TVA)+' ('+pct+' %)'+(sur?'</span>':'')+(nc?' · <span class="co-alerte">'+nc+' dépense'+(nc>1?'s':'')+' à classer</span>':'')+'</p>'+
+  mois.map(function(m,i){var L=lignes.filter(function(x){return x.mois===m.mois});
+    var det=Object.keys(FIN_T).map(function(t){var q=L.filter(function(x){return x.type===t});if(!q.length)return '';
+      return '<h4 style="margin:10px 0 4px">'+FIN_T[t]+' · '+euros(q.reduce(function(s,x){return s+(+x.montant||0)},0))+'</h4>'+q.map(function(x){return '<div class="pa-l"><b>'+esc(x.libelle)+' · '+euros(x.montant)+'</b><small>'+(x.jour?esc(jourFr(x.jour)):'')+(x.classee===false?' · <span class="pa-s ko">À classer</span>':'')+'</small></div>'}).join('')}).join('');
+    return '<details class="pa-plus"'+(i===0?' open':'')+' style="margin-top:8px"><summary><b style="text-transform:capitalize">'+esc(finMois(m.mois))+'</b> · contracté '+euros(m.contracte)+' · collecté '+euros(m.collecte)+' · dépensé '+euros(dep(m))+'</summary><div>'+(det||'<p class="soft">Pas de détail pour ce mois.</p>')+'</div></details>'}).join('')}
 function coPaieEleve(x){var l=x._pa||[];
   return '<details class="co-et"><summary>Paiements : '+(l.length?l.filter(function(y){return y.paye_le}).length+'/'+l.length+' payés':'aucune échéance')+'</summary><div style="margin-top:6px">'+l.map(function(y){var st=paStatut(y);
     return '<div class="pa-l"><b>'+esc(jourFr(y.echeance))+' · '+euros(y.montant)+'</b><label><input type="checkbox" data-pa-paye="'+y.id+'"'+(y.paye_le?' checked':'')+'> Payé</label><small><span class="pa-s '+st.c+'">'+st.t+'</span> '+esc(MOYENS[y.moyen]||y.moyen)+(y.lien?' · lien de paiement':'')+'</small></div>'}).join('')+
@@ -2665,7 +2680,7 @@ function coachRendu(){afaireCharge();msgCoach();prepaCharge();
     autoRendu((rr[8]&&rr[8].data)||[],(rr[0]&&rr[0].data)||[]);var MI={};((rr[9]&&rr[9].data)||[]).forEach(function(x){(MI[x.email]=MI[x.email]||[]).push(x)});
     var BI={},ME={},EX={},PG={},RE={},SL={},SJ={},RM={};AVU={};((rr[16]&&rr[16].data)||[]).forEach(function(a){AVU[a.email+'|'+a.cle]=1});modelesRendu((rr[14]&&rr[14].data)||[]);var ma=$('#rg-accueil');if(ma&&!ma.dataset.lu){ma.value=(rr[15]&&rr[15].data&&rr[15].data.donnees)||'';ma.dataset.lu=1}[[10,BI],[11,ME],[12,EX],[13,PG],[17,RE],[18,SL],[19,SJ],[20,RM]].forEach(function(q){((rr[q[0]]&&rr[q[0]].data)||[]).forEach(function(x){(q[1][x.email]=q[1][x.email]||[]).push(x)})});
     var PR={};((rr[6]&&rr[6].data)||[]).forEach(function(x){(PR[x.email]=PR[x.email]||[]).push(x)});
-    var PA={},pal=(rr[5]&&rr[5].data)||[];pal.forEach(function(x){(PA[x.email]=PA[x.email]||[]).push(x)});coPaieRendu(pal,(rr[0]&&rr[0].data)||[]);
+    var PA={},pal=(rr[5]&&rr[5].data)||[];pal.forEach(function(x){(PA[x.email]=PA[x.email]||[]).push(x)});coPaieRendu(pal,(rr[0]&&rr[0].data)||[]);Promise.all([sb.from('finances_mois').select('*').order('mois'),sb.from('finances_lignes').select('*').order('jour')]).then(function(f){coFinRendu(f[0]&&f[0].data,f[1]&&f[1].data)},function(){coFinRendu([],[])});
     revoirRendu((rr[4]&&rr[4].data)||[],(rr[0]&&rr[0].data)||[]);
     var r=rr[0];if(r.error){box.innerHTML='<p class="soft">Liste indisponible.</p>';return}
     var l=r.data||[],EE={},RG={};
@@ -4485,13 +4500,13 @@ var POS_REST=false;
   document.addEventListener('focusin',function(e){if(champ(e.target))document.body.classList.add('clavier')});
   document.addEventListener('focusout',function(){setTimeout(function(){if(!champ(document.activeElement)){document.body.classList.remove('clavier');window.scrollTo(window.scrollX,window.scrollY)}},120)});
   if(window.visualViewport)visualViewport.addEventListener('resize',function(){if(visualViewport.height>innerHeight*.85&&!champ(document.activeElement))document.body.classList.remove('clavier')})})();
-var CO_SEC='jour',CO_VIDE={jour:'Rien à traiter pour l\'instant.',discussion:'Aucun message pour l\'instant.',bilans:'Aucun bilan à traiter.',paiements:'Aucune échéance en retard ni dans les 30 prochains jours.'};
+var CO_SEC='jour',CO_VIDE={jour:'Rien à traiter pour l\'instant.',discussion:'Aucun message pour l\'instant.',bilans:'Aucun bilan à traiter.',paiements:'Aucune échéance ni mois à afficher.'};
 function coVide(){var v=$('#co-vide');if(!v)return;var vu=$$('#v-coach>[data-cs~="'+CO_SEC+'"]').some(function(e){return !e.hidden});var h=vu||!CO_VIDE[CO_SEC],t=CO_VIDE[CO_SEC]||'';if(v.hidden!==h)v.hidden=h;if(v.textContent!==t)v.textContent=t}
 (function(){var vc=document.getElementById('v-coach');if(vc&&window.MutationObserver)new MutationObserver(function(ms){if(ms.some(function(m){return m.target.id!=='co-vide'}))coVide()}).observe(vc,{attributes:true,attributeFilter:['hidden'],subtree:true})})();
 /* Liste « À faire » du coach (Leni 03/12) : une seule liste dans Supabase (table a_faire, coach seul), tâches du jour et en retard groupées par onglet, réponse en un appui, pastille orange par onglet. */
 var AF={l:[],ok:false},AF_NOM={aujourdhui:"Aujourd'hui",discussion:'Discussion',bilans:'Bilans',finances:'Finances',eleves:'Mes élèves'},AF_SEC={jour:null,discussion:'discussion',bilans:'bilans',paiements:'finances',eleves:'eleves'},AF_TAB={coach:null,'coach-discussion':'discussion','coach-bilans':'bilans','coach-paiements':'finances','coach-eleves':'eleves'};
 function afDu(x){return x.statut==='attente'&&(!x.echeance||x.echeance<=jourLocal())}
-function afPastilles(){var d=AF.l.filter(afDu);Object.keys(AF_TAB).forEach(function(t){var el=$('.tabs a[data-tab="'+t+'"] .ti');if(!el)return;var n=(AF.ok?d.filter(function(x){return !AF_TAB[t]||x.onglet===AF_TAB[t]}).length:0)+(t==='coach-paiements'?(window.AF_RET||0):0),b=$('.tab-a',el);if(!n){if(b)b.remove();return}if(!b){b=document.createElement('b');b.className='tab-a';b.setAttribute('aria-label','tâches à faire');el.appendChild(b)}b.textContent=n>9?'9+':n})}
+function afPastilles(){var d=AF.l.filter(afDu);Object.keys(AF_TAB).forEach(function(t){var el=$('.tabs a[data-tab="'+t+'"] .ti');if(!el)return;var n=(AF.ok?d.filter(function(x){return !AF_TAB[t]||x.onglet===AF_TAB[t]}).length:0)+(t==='coach-paiements'?(window.AF_RET||0)+(window.AF_S7||0)+(window.AF_FIN||0):0),b=$('.tab-a',el);if(!n){if(b)b.remove();return}if(!b){b=document.createElement('b');b.className='tab-a';b.setAttribute('aria-label','tâches à faire');el.appendChild(b)}b.textContent=n>9?'9+':n})}
 function afCarte(x){var e=x.extra||{},o=Array.isArray(x.options)?x.options:[],auj=jourLocal(),ret=x.echeance&&x.echeance<auj,L=[];
   if(e.lien&&/^https:\/\//.test(e.lien))L.push({texte:e.lien_texte||'Ouvrir',url:e.lien});(Array.isArray(e.liens)?e.liens:[]).forEach(function(k){if(k&&/^https:\/\//.test(k.url))L.push(k)});
   var bt='';if(x.statut==='plus_tard')bt='<button class="btn ghost small" type="button" data-af="'+esc(x.id)+'" data-v="__attente">Remettre dans la liste</button>';
@@ -4650,7 +4665,7 @@ function route(){
   if(OUTILS[v])ouvrirOutil(v);
   var t=TAB_DE[v]||v;if(v==='guides'&&!aAcces())t='ressources';if(v==='suivi'&&SU_ONG)t='suivi-'+SU_ONG;if(v==='coach'&&CO_SEC!=='jour')t='coach-'+CO_SEC;
   $$('.tabs a').forEach(function(a){if(a.getAttribute('data-tab')===t)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
-  var stt=$('[data-brand="sousTitre"]');if(stt){var tco=$('.tabs a[aria-current]'),hv=$('#v-'+v+' .page-head h1'),tl=tco?Array.prototype.filter.call(tco.childNodes,function(n){return n.nodeType===3}).map(function(n){return n.textContent}).join('').trim():'',nmv=v==='scene'?'Feuille de route':v==='coach'&&MOI.role==='coach'?({jour:'Aujourd\'hui',discussion:'Discussion',bilans:'Bilans',eleves:'Mes élèves',paiements:'Paiements',reglages:'Réglages'})[CO_SEC]:(t===v||v==='suivi'||!hv)?(tl||(hv&&hv.textContent.trim())||''):hv.textContent.trim();stt.textContent=nmv||MARQUE.sousTitre;stt.classList.toggle('ong',!!nmv)}
+  var stt=$('[data-brand="sousTitre"]');if(stt){var tco=$('.tabs a[aria-current]'),hv=$('#v-'+v+' .page-head h1'),tl=tco?Array.prototype.filter.call(tco.childNodes,function(n){return n.nodeType===3}).map(function(n){return n.textContent}).join('').trim():'',nmv=v==='scene'?'Feuille de route':v==='coach'&&MOI.role==='coach'?({jour:'Aujourd\'hui',discussion:'Discussion',bilans:'Bilans',eleves:'Mes élèves',paiements:'Finances',reglages:'Réglages'})[CO_SEC]:(t===v||v==='suivi'||!hv)?(tl||(hv&&hv.textContent.trim())||''):hv.textContent.trim();stt.textContent=nmv||MARQUE.sousTitre;stt.classList.toggle('ong',!!nmv)}
   if(MOI.role==='ouvert'&&VUES_ELEVE.indexOf(v)>=0)store('lf-eleve',true);
   $('#parr-accueil').hidden=!(MOI.role==='eleve'||MOI.role==='coach'||(MOI.role==='ouvert'&&store('lf-eleve')));
   $('#bug-bar').hidden=!(VUES_ELEVE.indexOf(v)>=0||v==='coach');
