@@ -3234,7 +3234,7 @@ function csSuivante(jours,SL){if(!jours.length)return 0;var d=(SL||[])[0];if(!d)
 function csSeries(l){return (l||[]).filter(function(q){return !q.w}).map(function(q){return (q.cote?q.cote+' ':'')+(q.kg!=null&&q.kg!==''?nb(q.kg):'–')+' × '+(q.reps||'–')+(q.rir!=null&&q.rir!==''?' @'+q.rir:'')}).join(' · ')}
 function csMuscle(m){return (String(m||'').split(/\s*(?:,|\/|\+|;)\s*/)[0]||'Autre').trim()||'Autre'}
 /* Aperçu épuré d'une séance du programme (Leni 29/11) : exercices, séries, volume par groupe musculaire ; le détail vit dans l'écran de séance */
-function progApercu(jours,j){var i=jours.indexOf(j),vol={},ordre=[];(j.exos||[]).forEach(function(e){var m=csMuscle(e.m),n=parseInt(e.s,10)||0;if(!(m in vol)){vol[m]=0;ordre.push(m)}vol[m]+=n});
+function progApercu(jours,j){var i=jours.indexOf(j),vol={},ordre=[];(j.exos||[]).forEach(function(e){var m=csMuscle(e.m),n=nbSeries(e.s)||parseInt(e.s,10)||0;if(!(m in vol)){vol[m]=0;ordre.push(m)}vol[m]+=n});
   var mx=Math.max.apply(null,ordre.map(function(m){return vol[m]}).concat([1]));
   return '<button class="btn block" type="button" data-cs-go="'+i+'" style="margin:4px 0 12px">Commencer cette séance</button>'+
     (j.exos||[]).map(function(e){return '<div class="pg-li"><span>'+esc(e.n)+(e.ech?'<small class="soft" style="display:block;font-size:12px">+ '+esc(e.ech)+' d\'échauffement</small>':'')+'</span><b>'+(parseInt(e.s,10)||'–')+' série'+((parseInt(e.s,10)||0)>1?'s':'')+'</b></div>'}).join('')+
@@ -3322,7 +3322,7 @@ document.addEventListener('click',function(e){var t=e.target;
   if(t.closest('[data-cs-reprendre]')){CS.mini=false;csRendu();var cz=$('#cs');if(cz)cz.scrollIntoView({block:'start'});return}
   var g=t.closest('[data-cs-go]');if(g){CS.mini=false;if(csCours()){toast('Une séance est déjà en cours');return}if(APERCU)toast('Aperçu : séance d\'essai, rien n\'est enregistré chez l\'élève');var j=((CS.pe&&CS.pe.contenu.jours)||[])[+g.getAttribute('data-cs-go')];if(!j)return;var RG=csLit(CS_R,{});csEcrit(CS_F,null);
     csEcrit(CS_K,{email:MOI.email,programme_id:CS.pe.id,seance:j.nom,jour:jourLocal(),heure:new Date().toTimeString().slice(0,5),debut:Date.now(),lieu:csLieuHab(),
-      exos:(j.exos||[]).map(function(x){var n=parseInt(x.s,10)||3,nw=Math.min(4,+((String(x.ech||'').match(/(\d+)\s*$/)||[])[1]||0));var mk=function(w){return {kg:null,reps:null,rir:null,ok:false,w:w||undefined}};
+      exos:(j.exos||[]).map(function(x){var n=nbSeries(x.s)||parseInt(x.s,10)||3,nw=Math.min(4,+((String(x.ech||'').match(/(\d+)\s*$/)||[])[1]||0));var mk=function(w){return {kg:null,reps:null,rir:null,ok:false,w:w||undefined}};
         return {n:x.n,m:x.m||'',s:x.s,r:x.r,int:x.int||'',rep:x.rep||'',regp:x.reg||'',exe:x.ex||'',ech:x.ech||'',reglage:RG[exN(x.n)]||'',note:'',series:Array.apply(null,{length:nw}).map(function(){return mk(1)}).concat(Array.apply(null,{length:n}).map(function(){return mk()}))}}).map(function(o){var ku='uni:'+exN(o.n);if(RG[ku]!=null?RG[ku]:csUniNom(o.n))csUniSet(o,true);return o})});
     csRendu();window.scrollTo(0,0);return}
   if(t.closest('[data-cs-ech]')){var ce=csCours();if(!ce)return;var mu=[];ce.exos.forEach(function(x){String(x.m||'').split(/\s*(?:,|\/|\+|;)\s*/).forEach(function(m){m=m.trim();if(m&&mu.indexOf(m)<0)mu.push(m)})});try{localStorage.setItem('lf-ech-groupes',JSON.stringify(mu))}catch(er){}
