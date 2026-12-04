@@ -1636,7 +1636,8 @@ var LIENS = {
   photosDepart:     ''
 };
 /* Agenda intégré dans l'app (sur le vrai site seulement) : false = simple bouton */
-var AGENDA_INTEGRE = true;
+/* v191 (vidéo de Hugo 04/12 11 h 39) : l'agenda Cal.com intégré restait une page blanche sur iPhone. On ouvre l'agenda dans un nouvel onglet. */
+var AGENDA_INTEGRE = false;
 
 /* Comptes (Supabase, UE). Vide = app ouverte comme avant. La clé anon est publique par conception :
    les droits sont dans la base (RLS), voir supabase/schema.sql. */
@@ -1964,7 +1965,8 @@ $('#rdv-form').addEventListener('submit',function(e){stat('clic','creneau-'+(mot
     $('#cal-slot').innerHTML='<iframe class="cal-frame" title="Agenda de Leni" src="'+esc(base+'/embed?theme=dark&'+q)+'"></iframe>';
     $('#cal-slot').scrollIntoView({behavior:'smooth'});
   }else{
-    $('#cal-slot').innerHTML='<a class="btn block" href="'+esc(url)+'" target="_blank" rel="noopener">Ouvrir mon agenda</a>';
+    $('#cal-slot').innerHTML='<p class="soft" style="font-size:13px;margin:0 0 8px">L\'agenda s\'ouvre dans un nouvel onglet. S\'il ne s\'ouvre pas, touche le bouton.</p><a class="btn block" href="'+esc(url)+'" target="_blank" rel="noopener">Ouvrir mon agenda</a>';
+    try{window.open(url,'_blank','noopener')}catch(x){}
   }
 });
 
