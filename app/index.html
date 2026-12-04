@@ -2302,7 +2302,7 @@ $('#notifs-lu').addEventListener('click',function(){marquerLu(NOTIFS.filter(func
 /* Paramètres : types, fréquence, push sur ce téléphone */
 var VAPID='BHc1nPh3wVhs-2hjllgcr96pNMAcjfVeXUCEyr7_jd9hSa8QyfGq6vV3SJ4FWri8lHXpOqhhbxewUAbs4p7Zxd4';
 var REG={types:{etape:true,leni:true,formation:true},frequence:'jour',push:null};
-var RACCOURCI_URL='https://www.icloud.com/shortcuts/3b103c922e8c45c5bb455d13526c45ae';/* lien iCloud du Raccourci partagé par Leni (à coller ici une fois créé) */
+var RACCOURCI_URL='https://www.icloud.com/shortcuts/2d531a9f471543898bca74258a0731f9';/* lien iCloud du Raccourci partagé par Leni (à coller ici une fois créé) */
 function paSante(code){var b=$('#pa-sante');if(!b)return;var ok=MOI.role==='eleve'&&typeof suiviOk==='function'&&suiviOk();b.hidden=!ok;if(!ok)return;
   var st=function(t){b.innerHTML='<div class="eyebrow">Apple Santé</div><h3>Pas, sommeil, poids, cœur et calories tout seuls</h3>'+t};
   if(code){st('<p class="soft" style="font-size:14px">Ton code perso (affiché une seule fois) :</p><div class="pa-code"><code id="pa-code">'+esc(code)+'</code><button type="button" class="btn small" data-sante-copie>Copier</button></div><ol class="pa-et"><li>'+(RACCOURCI_URL?'<a href="'+esc(RACCOURCI_URL)+'" target="_blank" rel="noopener">Installe le raccourci « LF Santé »</a>':'Installe le raccourci « LF Santé » (lien envoyé par Leni)')+'</li><li>Colle ton code quand il te le demande.</li><li>Dans Raccourcis › Automatisation : chaque soir à 21 h, lancer « LF Santé », sans demander.</li></ol><p class="soft" style="font-size:12px">Un nouveau code remplace l\'ancien.</p>');return}
