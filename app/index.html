@@ -4184,7 +4184,7 @@ function signaux(x){var s=[],j;
   if(x._foBloque)s.push('Formation à l\'arrêt');
   var av=(x._mi||[]).filter(function(m){return m.semaine_du===lundi(-7)});if(av.length&&av.some(function(m){return !m.fait_le}))s.push(av.filter(function(m){return !m.fait_le}).length+' mission(s) non faite(s) la semaine passée');
   var b=(x._bi||[])[0];
-  if(x.test&&x.actif&&!(x._bi||[]).some(function(y){return y.semaine_du>=lundi(-7)}))s.push('Bilan non rendu');
+  if((x.test||x.bascule)&&x.actif&&!(x._bi||[]).some(function(y){return y.semaine_du>=lundi(-7)}))s.push('Bilan non rendu');
   var b2=(x._bi||[])[1];
   if(b&&b2){if(b.energie&&b2.energie&&b.energie<b2.energie)s.push('Énergie en baisse ('+b2.energie+' → '+b.energie+'/5)');if(b.sommeil&&b2.sommeil&&b.sommeil<b2.sommeil)s.push('Sommeil en baisse ('+b2.sommeil+' → '+b.sommeil+'/5)');if(b.seances_obj&&b.seances<b.seances_obj&&b2.seances_obj&&b2.seances<b2.seances_obj)s.push('Séances manquées 2 semaines de suite')}
   if(b){if(b.seances_obj&&b.seances<b.seances_obj)s.push(b.seances+' séance(s) sur '+b.seances_obj);if(b.energie&&b.energie<=2)s.push('Énergie '+b.energie+'/5');if(b.diete&&b.diete<80)s.push('Diète suivie à '+b.diete+' %')}
@@ -4207,12 +4207,15 @@ $('#co-alertes').addEventListener('click',function(e){var b=e.target.closest('[d
 /* Jour de bilan « en 5 secondes » : chaque bilan à traiter, chiffres clés, avis de Claude, vidéo de retour, traité */
 function bilanRendu(l){var box=$('#co-bilan');if(!box)return;var it=[];
   l.forEach(function(x){(x._bi||[]).filter(function(b){return !b.traite_le}).forEach(function(b){it.push({x:x,b:b})})});
-  if(!it.length){box.hidden=true;return}
+  /* v183 (Leni 04/12 02 h 04 : « pourquoi Maxime ne s'affiche pas dans mes jours de bilan ») : la liste ne montrait que les bilans RENDUS dans l'app. On affiche aussi les élèves passés sur l'app qui n'ont pas encore rendu celui de la semaine. */
+  var manq=l.filter(function(x){return x.bascule&&!x.test&&x.actif&&!(x._bi||[]).some(function(y){return y.semaine_du>=lundi(0)})}),manqH=manq.length?'<p class="soft" style="font-size:13px;margin:8px 0 0"><b>Pas encore rendu cette semaine</b> : '+manq.map(function(x){return esc(x.prenom)}).join(', ')+'. Le bilan apparaît ici dès que l\'élève l\'envoie depuis l\'app.</p>':'';
+  if(!it.length&&!manq.length){box.hidden=true;return}
+  if(!it.length){box.hidden=false;box.innerHTML='<div class="eyebrow">Jour de bilan · aucun bilan rendu</div>'+manqH;return}
   var tu=function(lab,v,ko,av){return '<span'+(ko?' class="ko'+(ko===2?' ko2':'')+'"':'')+'>'+lab+'<b>'+v+'</b>'+(av!==undefined&&av!==null&&av!==''?'<small>sem. dern. '+av+'</small>':'')+'</span>'};
   /* Une page par élève (Leni 28/11) : l'écran principal garde la liste, chaque bilan s'ouvre sur sa propre page
      pour l'enregistrer (écran + bulle caméra) et corriger étape par étape */
   BL=l;BIDS=it.map(function(o){return o.b.id});var ouv=it.filter(function(o){return o.b.id===BO})[0];if(!ouv)BO=null;document.body.classList.toggle('bi-focus',!!ouv);
-  if(!ouv){box.hidden=false;box.innerHTML='<div class="eyebrow">Jour de bilan · '+it.length+' à faire</div><p class="soft" style="font-size:12px;margin:4px 0 0">Aperçu sur les faux élèves. Les vrais bilans arrivent ici à la bascule. Chaque bilan s\'ouvre sur sa propre page.</p><div class="bi-l">'+
+  if(!ouv){box.hidden=false;box.innerHTML='<div class="eyebrow">Jour de bilan · '+it.length+' à faire</div><p class="soft" style="font-size:12px;margin:4px 0 0">Les bilans envoyés depuis l\'app arrivent ici. Chaque bilan s\'ouvre sur sa propre page.</p>'+manqH+'<div class="bi-l">'+
     it.map(function(o){var b=o.b,x=o.x,p=progression(x),na=(x._ex||[]).filter(function(e){return !e.corrige_le}).length,r=[];
       if(b.poids)r.push(nb(b.poids)+' kg');if(b.seances!=null)r.push(b.seances+'/'+(b.seances_obj||'–')+' séances');if(b.diete!=null)r.push('diète '+b.diete+' %');
       if(p&&p.al.length)r.push(p.al.length+' alerte'+(p.al.length>1?'s':'')+' entraînement');if(na)r.push(na+' vidéo'+(na>1?'s':'')+' à corriger');
