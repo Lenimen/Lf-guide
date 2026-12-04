@@ -457,7 +457,7 @@ body.rg-ouvert{overflow:hidden}
 .nu-g.nu-r{grid-template-columns:auto repeat(3,minmax(0,1fr))}.co-ro{margin-top:10px}.co-ro summary{cursor:pointer;font-size:13px;color:var(--doux)}
 .nu-g{display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr)) auto;gap:6px;align-items:center;font-size:12px;margin-top:8px}.nu-g input{min-width:0;appearance:none;-webkit-appearance:none}.nu-s{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:8px;text-align:center;font-size:11px;color:var(--doux)}.nu-s button{all:unset;cursor:pointer;padding:6px 0;border-radius:8px;background:var(--creme);color:#192E33;font-weight:700;font-size:11px;text-align:center}.nu-s button.off{background:transparent;color:var(--creme);border:1px solid var(--filet)}
 .rg-m{border-top:1px solid var(--filet);padding:8px 0}.rg-m textarea{min-height:140px}
-.bi{border-top:1px solid var(--filet);padding:12px 0;display:grid;gap:8px}.bi-h{display:flex;justify-content:space-between;gap:8px;align-items:baseline}.bi-h small{color:var(--doux);font-size:12px}
+.bi{padding:12px 0;display:grid;gap:14px}.bi-h{display:flex;justify-content:space-between;gap:8px;align-items:baseline}.bi-h small{color:var(--doux);font-size:12px}
 .bi-et{margin:12px 0 4px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--doux)}
 .bi-l{display:grid;gap:8px;margin-top:10px}
 .bi-li{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;padding:12px 14px;border-radius:14px;background:var(--carte);border:1px solid var(--filet);color:var(--creme);font:inherit;cursor:pointer}
@@ -577,7 +577,57 @@ svg[data-sc]{touch-action:pan-y;cursor:crosshair}.sc-b{position:fixed;z-index:95
 .rec-barre{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--tab-h) + 12px + env(safe-area-inset-bottom,0px));z-index:60;display:flex;align-items:center;gap:8px;background:var(--carte);border:1px solid var(--filet);border-radius:999px;padding:6px 8px 6px 14px;box-shadow:0 8px 24px rgba(0,0,0,.35);max-width:calc(100% - 24px);box-sizing:border-box;white-space:nowrap}
 .rec-barre b{font-size:13px;font-variant-numeric:tabular-nums}.rec-pt{width:10px;height:10px;border-radius:50%;background:#E5484D;flex:none;animation:recpt 1.2s infinite}.rec-pt.pa{background:#F5C842;animation:none}
 @keyframes recpt{50%{opacity:.35}}.bi-ios{display:block;font-size:12px;max-width:340px;line-height:1.35}
-#bi-cam{position:fixed;right:16px;bottom:calc(var(--tab-h) + 16px + env(safe-area-inset-bottom,0px));width:140px;height:140px;border-radius:50%;object-fit:cover;transform:scaleX(-1);z-index:50;border:3px solid var(--creme);box-shadow:0 8px 24px rgba(0,0,0,.4);touch-action:none;cursor:grab}
+#bi-cam{position:fixed;left:16px;bottom:calc(var(--tab-h) + 16px + env(safe-area-inset-bottom,0px));width:140px;height:140px;border-radius:50%;z-index:50;border:3px solid var(--creme);box-shadow:0 8px 24px rgba(0,0,0,.4);touch-action:none;cursor:grab;overflow:visible}
+#bi-cam video{width:100%;height:100%;border-radius:50%;object-fit:cover;transform:scaleX(-1);display:block;pointer-events:none}
+#bi-cam .cam-rs{position:absolute;right:-4px;bottom:-4px;width:30px;height:30px;border-radius:50%;background:var(--creme);box-shadow:0 2px 8px rgba(0,0,0,.4);cursor:nwse-resize;touch-action:none}
+#bi-cam .cam-rs::before{content:"";position:absolute;inset:9px;border-right:2px solid #192E33;border-bottom:2px solid #192E33}
+/* v187 : page bilan en cartes séparées (modèle Fitbrothers) */
+.bi-c{background:var(--carte);border:1px solid var(--filet);border-radius:18px;padding:14px 16px 16px;box-shadow:0 6px 18px rgba(0,0,0,.18);min-width:0}
+.bi-c .bi-et{margin:0 0 12px;color:var(--creme);font-size:12px}
+.bi-ctx{display:grid;gap:8px;background:rgba(235,227,208,.04)}.bi-ctx:empty{display:none}
+.bi-st{margin:16px 0 8px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--doux)}
+.bi-vide{margin:0;font-size:13px}
+.bi-txs{display:grid;gap:10px}
+@media (min-width:760px){.bi-txs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.bi-tx{background:var(--lueur);border:1px solid var(--filet);border-radius:14px;padding:12px 14px;min-width:0}
+.bi-tx.bi-q{border-color:rgba(232,180,138,.55);background:rgba(232,180,138,.08)}
+.bi-tl{display:block;font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--doux);margin-bottom:6px}
+.bi-tx p{margin:0;font-size:15px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.bi-ns{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px}
+.bi-n{position:relative;display:grid;gap:3px;padding:10px 12px 10px 22px;border-radius:14px;background:var(--lueur);border:1px solid var(--filet);min-width:0}
+.bi-n::before{content:"";position:absolute;left:10px;top:15px;width:7px;height:7px;border-radius:50%;background:var(--doux);opacity:.5}
+.bi-n.ok::before{background:#7FD08B;opacity:1}.bi-n.moy::before{background:#E8B48A;opacity:1}.bi-n.bas::before{background:#E07A6A;opacity:1}
+.bi-n small{font-size:11px;color:var(--doux);font-weight:600}.bi-n b{font-size:19px;color:var(--creme);line-height:1.1}.bi-n b small{font-size:11px;font-weight:600}
+.bi-n em{font-style:normal;font-size:11px;color:var(--doux)}.bi-n .bi-av{font-weight:400;opacity:.8}
+.bi-n i.up{font-style:normal;color:#E8B48A}.bi-n i.dn{font-style:normal;color:#9fd3a8}
+.bi-pk{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}
+.bi-pj{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:12px}
+.bi-pj>div{display:grid;gap:2px;justify-items:center;text-align:center;padding:8px 2px;border-radius:12px;border:1px solid var(--filet);background:rgba(0,0,0,.12);min-width:0}
+.bi-pj>div small{font-size:10px;color:var(--doux)}.bi-pj>div b{font-size:14px;color:var(--creme)}
+.bi-pj>div.min{background:rgba(127,208,139,.16);border-color:rgba(127,208,139,.6)}.bi-pj>div.vide b{opacity:.4}
+.bi-gr .gr-svg{background:rgba(0,0,0,.14);border-radius:12px;padding:6px 4px;box-sizing:border-box}
+.bi-eg{margin-top:2px}
+.bi-ph{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.bi-ph figure{margin:0;display:grid;gap:6px;min-width:0}.bi-ph figcaption{font-size:12px;text-align:center;color:var(--doux)}
+.bi-phi{position:relative;aspect-ratio:3/4;border-radius:12px;border:1px dashed var(--filet);background:rgba(0,0,0,.14);overflow:hidden;display:grid;place-items:center}
+.bi-phi.ok{border-style:solid}.bi-phv{font-size:11px;color:var(--doux);text-align:center;padding:0 8px}.bi-phi.ok .bi-phv{position:absolute;inset:0;padding:0}
+.bi-phv img{width:100%;height:100%;object-fit:cover;cursor:zoom-in}
+.bi-phx{position:absolute;right:6px;bottom:6px;width:34%;aspect-ratio:3/4;border-radius:8px;overflow:hidden;border:1px solid var(--filet);opacity:.85}.bi-phi:not(.ok) .bi-phx{position:static;width:62%;opacity:.55;border:0}
+.bi-phx img,.bi-phx svg{width:100%;height:100%;object-fit:cover;display:block}
+.bi-ios{font-size:12px;max-width:360px;line-height:1.4}.bi-ios summary{cursor:pointer;padding:6px 10px;border:1px solid var(--filet);border-radius:999px;list-style:none;color:var(--creme)}
+.bi-ios[open]{background:var(--carte);border:1px solid var(--filet);border-radius:14px;padding:8px 10px}.bi-ios ol{margin:8px 0 4px;padding-left:18px}.bi-ios p{margin:4px 0 0;color:var(--doux)}
+#bi-pb{position:fixed;z-index:55;display:flex;flex-direction:column;background:var(--carte);border:1px solid rgba(235,227,208,.35);border-radius:14px;box-shadow:0 12px 32px rgba(0,0,0,.45);overflow:hidden;min-width:200px}
+#bi-pb .pb-bar{display:flex;align-items:center;gap:8px;padding:8px 10px;cursor:move;touch-action:none;background:rgba(235,227,208,.08);font-size:13px;user-select:none;-webkit-user-select:none}
+#bi-pb .pb-bar b{flex:1}#bi-pb .pb-ok{font-size:11px}#bi-pb .pb-min{width:28px;height:28px;border-radius:8px;border:1px solid var(--filet);background:transparent;color:var(--creme);font:inherit;font-size:16px;cursor:pointer}
+#bi-pb textarea{flex:1;margin:0;border:0;border-radius:0;resize:none;background:transparent;color:var(--creme);font:inherit;font-size:14px;line-height:1.45;padding:8px 12px 18px;min-height:0}
+#bi-pb .pb-rs{position:absolute;right:0;bottom:0;width:26px;height:26px;cursor:nwse-resize;touch-action:none;background:linear-gradient(135deg,transparent 50%,rgba(235,227,208,.5) 50%,rgba(235,227,208,.5) 58%,transparent 58%,transparent 68%,rgba(235,227,208,.5) 68%,rgba(235,227,208,.5) 76%,transparent 76%)}
+#bi-pb.min{height:auto!important}#bi-pb.min textarea,#bi-pb.min .pb-rs{display:none}
+#bi-draw{position:fixed;inset:0;width:100vw;height:100vh;z-index:45;touch-action:none;cursor:crosshair}
+#bi-draw-t{position:fixed;top:calc(env(safe-area-inset-top,0px) + 8px);left:50%;transform:translateX(-50%);z-index:57;display:flex;gap:8px;align-items:center;padding:6px 10px;border-radius:999px;background:var(--carte);border:1px solid var(--filet);box-shadow:0 8px 24px rgba(0,0,0,.4)}
+#bi-draw-t [data-bcoul]{width:26px;height:26px;border-radius:50%;border:2px solid transparent;cursor:pointer;padding:0}#bi-draw-t [data-bcoul].on{border-color:var(--creme);box-shadow:0 0 0 2px #192E33 inset}
+body.bi-focus.bi-msg #v-coach:not([hidden])>#co-msg{display:block!important;position:fixed;top:0;right:0;bottom:0;left:auto;width:min(420px,100vw);max-width:none!important;max-height:none!important;z-index:58;overflow:auto;margin:0;border-radius:0;background:var(--carte);border-left:1px solid var(--filet);padding:calc(env(safe-area-inset-top,0px) + 56px) 14px 14px;box-shadow:-12px 0 32px rgba(0,0,0,.4)}
+@media (max-width:699px){.bi-rec{flex-wrap:nowrap;overflow-x:auto;width:100%;scrollbar-width:none;padding-bottom:2px}.bi-rec>*{flex:none}.bi-barre>.btn{order:0}.bi-ios[open]{position:fixed;left:8px;right:8px;top:calc(env(safe-area-inset-top,0px) + 70px);z-index:60;max-width:none}}
+#bi-msg-x{position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);right:14px;z-index:59}
 body.bi-focus #v-coach:not([hidden])>*:not(#co-bilan){display:none!important}
 body.bi-focus #v-coach:not([hidden]){display:block}
 body.bi-focus #v-coach>#co-bilan{max-width:980px;margin:0 auto}
@@ -756,7 +806,7 @@ main.view>.back{display:none} /* remplacé par la flèche retour de l'en-tête *
 .grid2>*{min-width:0}
 .q>span,.q legend{font-size:14px;font-weight:600;padding:0}
 .q input[type=file]{width:100%;min-width:0;max-width:100%;font-size:14px;color:var(--doux)}
-.pg-e input,.pg-e textarea,.nu-g input,[data-pj],[data-exc],[data-br],[data-pb],[data-bxc],#su-poids,#rg-modeles input,#rg-modeles select,#rg-modeles textarea,[data-mi=texte]{width:100%;min-width:0;max-width:100%;font:inherit;font-size:16px;color:var(--creme);background:rgba(0,0,0,.22);border:1px solid var(--filet);border-radius:10px;padding:9px 11px;appearance:none;-webkit-appearance:none}
+.pg-e input,.pg-e textarea,.nu-g input,[data-pj],[data-exc],[data-br],[data-pb],[data-bxc],[data-mg-t],#su-poids,#rg-modeles input,#rg-modeles select,#rg-modeles textarea,[data-mi=texte]{width:100%;min-width:0;max-width:100%;font:inherit;font-size:16px;color:var(--creme);background:rgba(0,0,0,.22);border:1px solid var(--filet);border-radius:10px;padding:9px 11px;appearance:none;-webkit-appearance:none}
 .nu-g input{padding:7px 8px}
 @media (max-width:380px){.nu-g input{padding:7px 3px;text-align:center}.pa-form{grid-template-columns:1fr}}
 .q input[type=text],.q input[type=email],.q textarea{width:100%;min-width:0;max-width:100%;font:inherit;font-size:16px;color:var(--creme);background:rgba(0,0,0,.22);border:1px solid var(--filet);border-radius:12px;padding:12px 14px}
@@ -4223,50 +4273,161 @@ function bilanRendu(l){var box=$('#co-bilan');if(!box)return;var it=[];
   l.forEach(function(x){(x._bi||[]).filter(function(b){return !b.traite_le}).forEach(function(b){it.push({x:x,b:b})})});
   /* v183 (Leni 04/12 02 h 04 : « pourquoi Maxime ne s'affiche pas dans mes jours de bilan ») : la liste ne montrait que les bilans RENDUS dans l'app. On affiche aussi les élèves passés sur l'app qui n'ont pas encore rendu celui de la semaine. */
   var manq=l.filter(function(x){return x.bascule&&!x.test&&x.actif&&!(x._bi||[]).some(function(y){return y.semaine_du>=lundi(0)})}),manqH=manq.length?'<p class="soft" style="font-size:13px;margin:8px 0 0"><b>Pas encore rendu cette semaine</b> : '+manq.map(function(x){return esc(x.prenom)}).join(', ')+'. Le bilan apparaît ici dès que l\'élève l\'envoie depuis l\'app.</p>':'';
-  if(!it.length&&!manq.length){box.hidden=true;return}
-  if(!it.length){box.hidden=false;box.innerHTML='<div class="eyebrow">Jour de bilan · aucun bilan rendu</div>'+manqH;return}
+  if(!it.length&&!manq.length){biFerme();box.hidden=true;return}
+  if(!it.length){biFerme();box.hidden=false;box.innerHTML='<div class="eyebrow">Jour de bilan · aucun bilan rendu</div>'+manqH;return}
   var tu=function(lab,v,ko,av){return '<span'+(ko?' class="ko'+(ko===2?' ko2':'')+'"':'')+'>'+lab+'<b>'+v+'</b>'+(av!==undefined&&av!==null&&av!==''?'<small>sem. dern. '+av+'</small>':'')+'</span>'};
   /* Une page par élève (Leni 28/11) : l'écran principal garde la liste, chaque bilan s'ouvre sur sa propre page
      pour l'enregistrer (écran + bulle caméra) et corriger étape par étape */
-  BL=l;BIDS=it.map(function(o){return o.b.id});var ouv=it.filter(function(o){return o.b.id===BO})[0];if(!ouv)BO=null;document.body.classList.toggle('bi-focus',!!ouv);
+  BL=l;BIDS=it.map(function(o){return o.b.id});var ouv=it.filter(function(o){return o.b.id===BO})[0];if(!ouv)BO=null;document.body.classList.toggle('bi-focus',!!ouv);if(!ouv)biFerme();
   if(!ouv){box.hidden=false;box.innerHTML='<div class="eyebrow">Jour de bilan · '+it.length+' à faire</div><p class="soft" style="font-size:12px;margin:4px 0 0">Les bilans envoyés depuis l\'app arrivent ici. Chaque bilan s\'ouvre sur sa propre page.</p>'+manqH+'<div class="bi-l">'+
     it.map(function(o){var b=o.b,x=o.x,p=progression(x),na=(x._ex||[]).filter(function(e){return !e.corrige_le}).length,r=[];
       if(b.poids)r.push(nb(b.poids)+' kg');if(b.seances!=null)r.push(b.seances+'/'+(b.seances_obj||'–')+' séances');if(b.diete!=null)r.push('diète '+b.diete+' %');
       if(p&&p.al.length)r.push(p.al.length+' alerte'+(p.al.length>1?'s':'')+' entraînement');if(na)r.push(na+' vidéo'+(na>1?'s':'')+' à corriger');
       return '<button class="bi-li" type="button" data-bo="'+b.id+'"><span><b>'+esc(x.prenom)+(x.test?' <span class="pa-s">faux élève</span>':'')+'</b><small>'+(x._sem?'S'+x._sem+' · ':'')+'semaine du '+jourCourt(b.semaine_du)+(b.pense_bete?' · pense-bête commencé':'')+'</small><small class="soft">'+esc(r.join(' · '))+'</small></span><span class="bi-go">Ouvrir →</span></button>'}).join('')+'</div>';return}
-  var dm=!!(navigator.mediaDevices&&navigator.mediaDevices.getDisplayMedia&&window.MediaRecorder);
-  box.hidden=false;box.innerHTML='<div class="bi-barre"><button class="btn ghost small" type="button" data-bf>← Tous les bilans ('+it.length+')</button><span class="bi-rec"><button class="btn ghost small" type="button" data-cam>'+(CAM?'📷 Masquer la bulle':'📷 Bulle caméra')+'</button>'+(dm?'<button class="btn small" type="button" data-rec>'+(REC?'⏹ Arrêter l\'enregistrement':'⏺ Enregistrer l\'écran')+'</button>':'<small class="soft bi-ios">Sur iPhone et iPad, enregistre l\'écran depuis le Centre de contrôle (ça continue même hors de l\'app), puis ajoute la vidéo avec « 🎥 Vidéo ».</small>')+'</span>'+
-    '<nav class="bi-nav" aria-label="Étapes du bilan">'+['Données','Photos','Poids','Entraînement','Corrections','Pense-bête','Ton bilan'].map(function(t,i){return '<button type="button" data-bin="'+(i+1)+'">'+(i+1)+' '+t+'</button>'}).join('')+'</nav></div>'+
-    (dm?'':'<p class="soft" style="font-size:12px;margin:0">Sur iPad ou iPhone : active la bulle caméra, puis lance l\'enregistrement de l\'écran depuis le centre de contrôle (micro activé). La bulle sera dans la vidéo.</p>')+
-    [ouv].map(function(o){var b=o.b,x=o.x,pr=(x._bi||[]).filter(function(y){return y.semaine_du<b.semaine_du&&y.poids})[0],d=pr&&b.poids?b.poids-pr.poids:null,P=pr||{},f5=function(v){return v?v+'/5':''};
-      var et=function(n,t){return '<p class="bi-et" id="bi-et-'+n+'">'+n+' · '+t+'</p>'},p=progression(x),nAc=(x._ex||[]).filter(function(e){return !e.corrige_le}),exs=nAc.filter(function(e){return !/^posing/i.test(e.exercice)}),pos=nAc.filter(function(e){return /^posing/i.test(e.exercice)});
-      var cor=function(e){return '<div class="su-ex an-it" style="padding:6px 0"><b style="font-size:13px">'+esc(e.exercice)+'</b> <small class="soft">'+jourCourt(e.cree_le)+(e.note?' · « '+esc(e.note)+' »':'')+'</small>'+exVid(e)+anBloc(e,1)+(e.synthese?'<p class="bi-ia" style="margin:4px 0"><em>L\'avis de Claude</em>'+esc(e.synthese)+'</p>':'')+'<div class="row"><input type="text" data-bxc="'+e.id+'" placeholder="Ta correction en une phrase" aria-label="Correction"><button class="btn ghost small" type="button" data-bxs="'+e.id+'">Envoyer</button></div></div>'};
-      /* Ordre de Leni (28/11) : contexte en haut, 1 texte et données, 2 photos, 3 poids, 4 entraînement, 5 corrections d'exécution,
-         puis pense-bête et enregistrement du bilan ; le posing se corrige pendant le bilan */
-      return '<div class="bi"><div class="bi-h"><b>'+esc(x.prenom)+(x.test?' <span class="pa-s">faux élève</span>':'')+'</b><small>'+(x._sem?'S'+x._sem+' · ':'')+'semaine du '+jourCourt(b.semaine_du)+'</small></div>'+prepaLigne(x)+contexte(x)+pbAvant(x,b)+
-        et(1,'Ce qu\'il dit et ses données')+(b.ressenti?'<p style="font-size:14px;margin:0;white-space:pre-wrap">'+esc(b.ressenti)+'</p>':'<p class="soft" style="margin:0;font-size:13px">Pas de texte cette semaine.</p>')+
-        '<div class="bi-k">'+tu('Poids',nb(b.poids)+(d!==null?' <small>('+(d>0?'+':'')+nb(d)+')</small>':''),0,P.poids?nb(P.poids):'')+tu('Séances',(b.seances===null?'–':b.seances)+'/'+(b.seances_obj||'–'),b.seances_obj&&b.seances<b.seances_obj,P.seances!=null?P.seances+'/'+(P.seances_obj||'–'):'')+tu('Diète',(b.diete===null?'–':b.diete+' %'),b.diete<80,P.diete!=null?P.diete+' %':'')+tu('Énergie',(b.energie||'–')+'/5',b.energie&&b.energie<=2,f5(P.energie))+tu('Sommeil',(b.sommeil||'–')+'/5',b.sommeil&&b.sommeil<=2,f5(P.sommeil))+(b.digestion?tu('Digestion',b.digestion+'/5',b.digestion<=2,f5(P.digestion)):'')+(b.appreciation?tu('Appréciation',b.appreciation+'/5',b.appreciation<=2,f5(P.appreciation)):'')+(b.libido?tu('Libido',b.libido+'/5',b.libido<=2&&P.libido&&P.libido<=2,f5(P.libido)):'')+(b.rapport_alim?tu('Alimentation',b.rapport_alim+'/5',b.rapport_alim<=2?(P.rapport_alim&&P.rapport_alim<=2?2:1):0,f5(P.rapport_alim)):'')+'</div>'+adherence(x)+complements(x)+dzCoach(b,x)+
-        et(2,'Photos')+'<div class="ph-r"><div>Face<br>(photo à la bascule)</div><div>Dos</div><div>Profil</div></div>'+
-        et(3,'Poids et courbes')+((x._cy||[]).length?courbePoids(x)+cyCoach(x):'')+graphe(x,x.email)+
-        et(4,'Entraînement')+tonnage(x)+(function(){var pe=(x._pg||[]).filter(function(q){return q.type==='entrainement'})[0];return pe?volTable(pe.contenu.jours,x):''})()+(p?'<p class="soft" style="font-size:12px;margin:0 0 2px"><b style="color:var(--creme)">'+p.h+' en progrès</b> · '+p.s+' stagnent · '+p.b+' en baisse (6 semaines)</p>'+p.al.map(function(a){return '<p class="bi-ia" style="margin:4px 0;border-left-color:#E8B48A">'+esc(a)+'</p>'}).join('')+(p.def&&p.s?'<p class="soft" style="font-size:12px;margin:2px 0">Phase de sèche : maintenir ses charges suffit, seules les baisses comptent.</p>':'')+(p.iso.length?'<p class="soft" style="font-size:12px;margin:2px 0">Pas encore une alerte : '+esc(p.iso.join(', '))+'</p>':'')+(p.jr.length?'<p class="soft" style="font-size:12px;margin:2px 0">Une seule journée : '+esc(p.jr.join(' ; '))+'</p>':''):'<p class="soft" style="margin:0;font-size:13px">Pas de séance enregistrée.</p>')+
-        et(5,'Exécutions à corriger')+(exs.length?exs.map(cor).join(''):'<p class="soft" style="margin:0;font-size:13px">Aucune vidéo en attente.</p>')+
-        (b.synthese?'<p class="bi-ia"><em>L\'avis de Claude sur la semaine</em>'+esc(b.synthese)+'</p>':'')+
-        et(6,'À dire pendant le bilan')+'<textarea data-pb="'+b.id+'" maxlength="2000" placeholder="Tes modifs et tes constats, au fil de l\'analyse. Ce pense-bête reste affiché pendant que tu enregistres." aria-label="Pense-bête" style="min-height:80px">'+esc(b.pense_bete||'')+'</textarea>'+
-        (pos.length?'<p class="soft" style="font-size:12px;margin:6px 0 0">Posing à corriger pendant le bilan</p>'+pos.map(cor).join(''):'')+
-        et(7,'Ton bilan')+'<textarea data-br="'+b.id+'" maxlength="1500" placeholder="Bilan écrit (facultatif si tu envoies une vidéo ou un vocal)" aria-label="Ta réponse" style="min-height:70px"></textarea>'+recPret(b.id)+
-        '<div class="bi-bt"><label class="btn ghost small"><input type="file" accept="video/*" hidden data-bv="'+b.id+'">🎥 Vidéo</label><label class="btn ghost small"><input type="file" accept="audio/*" capture hidden data-bv="'+b.id+'">🎙️ Vocal</label><button class="btn small" type="button" data-bt="'+b.id+'">Envoyer et marquer traité</button></div></div>'}).join('')}
+  /* v187 (Leni 04/12 03 h 21, testé sur Maxime) : page bilan refaite sur le modèle de Fitbrothers. Cartes séparées ; poids de la semaine avec moyenne, plus bas, écart et chaque pesée ;
+     commentaires de l'élève en blocs aérés ; cases « note moyenne + jours renseignés » ; courbes dans leur carte ; graphique d'entraînement toujours présent, même vide ;
+     cases photos selon la catégorie de l'élève ; pense-bête flottant redimensionnable ; bouton Discussion ; dessin à l'écran ; sur iPad et iPhone, pas de capture d'écran web (Centre de contrôle). */
+  var dm=!BI_IOS&&!!(navigator.mediaDevices&&navigator.mediaDevices.getDisplayMedia&&window.MediaRecorder);
+  var o=ouv,b=o.b,x=o.x;
+  box.hidden=false;box.innerHTML='<div class="bi-barre"><button class="btn ghost small" type="button" data-bf>← Tous les bilans ('+it.length+')</button><span class="bi-rec">'+
+    '<button class="btn ghost small" type="button" data-bmsg="'+esc(x.email)+'">💬 Discussion</button><button class="btn ghost small" type="button" data-bdraw>'+(BI_DR?'✏️ Arrêter le dessin':'✏️ Dessiner')+'</button><button class="btn ghost small" type="button" data-cam>'+(CAM?'📷 Masquer la bulle':'📷 Bulle caméra')+'</button>'+
+    (dm?'<button class="btn small" type="button" data-rec>'+(REC?'⏹ Arrêter l\'enregistrement':'⏺ Enregistrer l\'écran')+'</button>':'<details class="bi-ios"><summary>⏺ Enregistrer sur iPad / iPhone</summary><ol><li>Active la bulle caméra si tu veux être dans la vidéo.</li><li>Ouvre le Centre de contrôle (glisse depuis le coin en haut à droite).</li><li>Appui long sur ⏺, active le micro, puis « Démarrer ».</li><li>Reviens ici : la bulle reste affichée et sera dans la vidéo. Pour finir, touche le point rouge en haut de l\'écran.</li></ol><p>Ensuite, ajoute la vidéo avec « 🎥 Vidéo » en bas de la page.</p></details>')+'</span>'+
+    '<nav class="bi-nav" aria-label="Étapes du bilan">'+['Ce qu\'il dit','Photos','Poids','Courbes','Entraînement','Corrections','Ton bilan'].map(function(t,i){return '<button type="button" data-bin="'+(i+1)+'">'+(i+1)+' '+t+'</button>'}).join('')+'</nav></div>'+biPage(x,b);
+  pbPanel(b);biPhotosCharge(x,b);
+}
+function biFerme(){document.body.classList.remove('bi-focus');pbPanel(null);if(BI_DR)biDessin(false);if(document.body.classList.contains('bi-msg'))biMsg(false)}
+var BI_IOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),BI_DR=false;
+function biFen(b){var f=b.cree_le?String(b.cree_le).slice(0,10):jPlus(b.semaine_du,6);if(f<b.semaine_du)f=jPlus(b.semaine_du,6);return {deb:jPlus(f,-6),fin:f}}
+function biMoy(a){return a.length?a.reduce(function(t,v){return t+v},0)/a.length:null}
+function biJour(j){var d=new Date(j+'T12:00:00');return {n:d.toLocaleDateString('fr-BE',{weekday:'short'}).replace('.',''),d:jourCourt(j+'T12:00:00')}}
+function biCarte(n,t,corps,cl){return '<section class="bi-c'+(cl?' '+cl:'')+'"><p class="bi-et" id="bi-et-'+n+'">'+n+' · '+t+'</p>'+corps+'</section>'}
+/* Commentaires : « Question : réponse » par ligne (bilans de l'app), ou « A : 8 · B : texte » (bilans repris d'un Google Sheet). Les notes deviennent des cases, le texte des blocs. */
+function biParse(t){var R={src:'',tu:[],bl:[]},s10=false;String(t||'').split(/\n+/).forEach(function(li){li=li.trim();if(!li)return;
+  if(/^Repris de/i.test(li)){R.src=li;s10=/sur 10/i.test(li);return}
+  var it=li.split(/\s+·\s+/);it.forEach(function(s){var m=s.match(/^([^:]{1,48}?)\s*:\s*([\s\S]+)$/)||s.match(/^([^:\d]{2,40}?)\s+(\d+(?:[.,]\d+)?(?:\s*\/\s*\d+)?)$/);if(!m){R.bl.push({l:'',v:s});return}
+    var l=m[1].trim(),v=m[2].trim().replace(/\.$/,''),n=v.match(/^(\d+(?:[.,]\d+)?)(?:\s*\/\s*(\d+))?\s*(?:[,;]\s*([\s\S]*))?$/);
+    if(n){if(/^(poids|séances)/i.test(l))return;var nv=+n[1].replace(',','.');R.tu.push({l:l,v:nv,sur:n[2]?+n[2]:(s10||nv>5?10:5)});if(n[3])R.bl.push({l:l,v:n[3]})}
+    else R.bl.push({l:l,v:v})})});return R}
+function biIco(l,v){var s=(l+' '+v).toLowerCase();return /\?/.test(v)||/question/.test(s)?'❓':/entra[iî]n|training|s[ée]ance|prog/.test(l.toLowerCase())?'🏋️':/douleur|g[eê]ne|bless/.test(s)?'🩹':/repas|nutri|di[eè]te|faim|mang/.test(l.toLowerCase())?'🍽️':/sommeil|nuit/.test(s)?'🌙':/mensur/.test(s)?'📏':'💬'}
+function biTextes(b){var R=biParse(b.ressenti);if(!R.bl.length)return '<p class="soft bi-vide">'+(b.ressenti?'Pas de commentaire écrit, seulement des notes (cases ci-dessous).':'Pas de texte cette semaine.')+'</p>';
+  return '<div class="bi-txs">'+R.bl.map(function(k){var q=/\?/.test(k.v);return '<div class="bi-tx'+(q?' bi-q':'')+'"><span class="bi-tl">'+biIco(k.l,k.v)+' '+esc(k.l||'Commentaire')+'</span><p>'+esc(k.v)+'</p></div>'}).join('')+'</div>'+(R.src?'<p class="soft" style="font-size:11px;margin:8px 0 0">'+esc(R.src)+'</p>':'')}
+/* Cases « note moyenne + jours renseignés » (comme Fitbrothers) : saisies du jour sur les 7 jours du bilan, puis notes du bilan, puis notes reprises du Sheet */
+function biCouleur(v,sur,inv){var r=v/sur;if(inv)r=1-r;return r>=.7?'ok':r>=.5?'moy':'bas'}
+function biNotes(x,b){var f=biFen(b),J=(x._sj||[]).filter(function(j){return j.jour>=f.deb&&j.jour<=f.fin}),pr=(x._bi||[]).filter(function(y){return y.semaine_du<b.semaine_du})[0]||{},C=[],vu={};
+  var add=function(k,lab,val,sous,cl,av){vu[k]=1;C.push('<span class="bi-n '+(cl||'')+'"><small>'+lab+'</small><b>'+val+'</b><em>'+sous+'</em>'+(av?'<small class="bi-av">sem. dern. '+av+'</small>':'')+'</span>')};
+  var D=[['sommeil_h','Sommeil','h',1,null],['energie','Énergie','/5',1,5],['moral','Moral','/5',1,5],['stress','Stress','/5',1,5,1],['satiete','Satiété','/5',1,5],['eau_l','Eau','L',1,null],['pas','Pas','',0,null],['cardio_min','Cardio','min',0,null,0,1],['kcal','Calories','kcal',0,null]];
+  var W={energie:'Énergie',sommeil:'Sommeil',digestion:'Digestion',faim:'Faim',appreciation:'Appréciation',libido:'Libido',rapport_alim:'Alimentation'},f5=function(v){return v?v+'/5':''};
+  D.forEach(function(d){var v=J.map(function(j){return j[d[0]]}).filter(function(v){return v!==null&&v!==undefined&&v!==''&&!isNaN(+v)}).map(Number);if(!v.length)return;
+    var m=d[6]?v.reduce(function(t,y){return t+y},0):biMoy(v),wk=d[0]==='energie'?b.energie:d[0]==='sommeil_h'?b.sommeil:null;
+    add(d[0]==='sommeil_h'?'sommeil':d[0],d[1],nb(m,d[3])+(d[2]?' <small>'+d[2]+'</small>':''),v.length+'/7 j'+(d[6]?' · total':'')+(wk?' · bilan '+wk+'/5':''),d[4]?biCouleur(m,d[4],d[5]):'',d[0]==='energie'?f5(pr.energie):d[0]==='sommeil_h'?f5(pr.sommeil):'')});
+  if(b.seances!=null||b.seances_obj)add('seances','Séances',(b.seances==null?'–':b.seances)+'/'+(b.seances_obj||'–'),'bilan',b.seances_obj&&b.seances<b.seances_obj?'bas':'ok',pr.seances!=null?pr.seances+'/'+(pr.seances_obj||'–'):'');
+  if(b.diete!=null)add('diete','Diète',b.diete+' %','bilan',b.diete>=90?'ok':b.diete>=80?'moy':'bas',pr.diete!=null?pr.diete+' %':'');
+  Object.keys(W).forEach(function(k){if(vu[k]||!b[k])return;add(k,W[k],b[k]+'<small>/5</small>','note du bilan',k==='faim'?'':biCouleur(b[k],5),f5(pr[k]))});
+  var nrm=function(s){return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z]/g,'')};
+  biParse(b.ressenti).tu.forEach(function(t){var k=nrm(t.l),dej=Object.keys(vu).some(function(v){var w=nrm(W[v]||v);return k.indexOf(w)>=0||w.indexOf(k)>=0})||(/diete|adhesiondiete/.test(k)&&b.diete!=null);if(dej||vu['p_'+k])return;
+    add('p_'+k,esc(t.l),nb(t.v)+'<small>/'+t.sur+'</small>','note du bilan',t.v<=t.sur&&!/faim/.test(k)?biCouleur(t.v,t.sur,/stress|fatigue|douleur/.test(k)):'')});
+  return C.length?'<div class="bi-ns">'+C.join('')+'</div>':'<p class="soft bi-vide">Aucune note cette semaine.</p>'}
+/* Poids de la semaine, comme le Sheet : moyenne, plus bas, écart, et chaque pesée des 7 jours */
+function biPoids(x,b){var f=biFen(b),M=x._me||[],P=M.filter(function(m){return m.poids&&m.jour>=f.deb&&m.jour<=f.fin}),A=M.filter(function(m){return m.poids&&m.jour>=jPlus(f.deb,-7)&&m.jour<f.deb}).map(function(m){return +m.poids});
+  if(!P.length)return '<p class="soft bi-vide">Aucune pesée entre le '+jourCourt(f.deb+'T12:00:00')+' et le '+jourCourt(f.fin+'T12:00:00')+'.'+(b.poids?' Poids donné dans le bilan : <b>'+nb(b.poids,2)+' kg</b>.':'')+'</p>';
+  var v=P.map(function(m){return +m.poids}),mo=biMoy(v),mn=Math.min.apply(null,v),mx=Math.max.apply(null,v),am=biMoy(A),d=am!==null?mo-am:null,jm=P.filter(function(m){return +m.poids===mn})[0].jour,J=[],j;
+  for(j=f.deb;j<=f.fin;j=jPlus(j,1))J.push(j);
+  return '<div class="bi-ns bi-pk"><span class="bi-n"><small>Moyenne</small><b>'+nb(mo,2)+' <small>kg</small></b><em>'+(d!==null?'<i class="'+(d>0?'up':'dn')+'">'+(d>0?'+':'')+nb(d,2)+' kg</i> vs semaine d\'avant':'pas de semaine d\'avant')+'</em></span>'+
+    '<span class="bi-n"><small>Plus bas</small><b>'+nb(mn,2)+' <small>kg</small></b><em>'+biJour(jm).n+' '+biJour(jm).d+'</em></span><span class="bi-n"><small>Écart</small><b>'+nb(mx-mn,2)+' <small>kg</small></b><em>plus haut '+nb(mx,2)+' kg</em></span><span class="bi-n"><small>Pesées</small><b>'+P.length+'<small>/7</small></b><em>jours pesés</em></span></div>'+
+    '<div class="bi-pj" role="table" aria-label="Pesées de la semaine">'+J.map(function(k){var m=P.filter(function(q){return q.jour===k}).pop(),w=biJour(k);return '<div class="'+(m&&+m.poids===mn?'min':'')+(m?'':' vide')+'" role="row"><small>'+w.n+'</small><small>'+w.d+'</small><b>'+(m?nb(m.poids,2):'–')+'</b>'+(m&&(m.heure||m.selles)?'<small class="soft">'+esc([m.heure||'',m.selles?selLib(m.selles):''].filter(Boolean).join(' · '))+'</small>':'')+'</div>'}).join('')+'</div>'+
+    '<p class="soft" style="font-size:11px;margin:6px 0 0">Du '+biJour(f.deb).n+' '+biJour(f.deb).d+' au '+biJour(f.fin).n+' '+biJour(f.fin).d+' (7 jours avant l\'envoi du bilan). Le plus bas est surligné.</p>'}
+/* Graphique d'entraînement : toujours affiché, même sans séance (Leni 04/12) */
+function biEntr(x,b){var fin=semDe(biFen(b).fin),S=[],k,i;for(i=5;i>=0;i--)S.push(jPlus(fin,-7*i));var T={},N={};
+  (x._sl||[]).forEach(function(r){var w=semDe(r.jour);if(S.indexOf(w)<0)return;T[w]=(T[w]||0)+(r.series||[]).reduce(function(a,q){return a+(+q.kg||0)*(+q.reps||0)},0);(N[w]=N[w]||{})[r.jour+'|'+(r.seance||'')]=1});
+  var mx=Math.max.apply(null,S.map(function(w){return T[w]||0}).concat([1])),W=340,H=150,L=8,B=34,bw=(W-2*L)/6,vide=!Object.keys(T).length,g='';
+  for(k=1;k<=3;k++)g+='<line x1="'+L+'" x2="'+(W-L)+'" y1="'+(10+(H-B-10)*k/3).toFixed(1)+'" y2="'+(10+(H-B-10)*k/3).toFixed(1)+'" stroke="#EBE3D0" opacity=".1"/>';
+  S.forEach(function(w,i){var v=T[w]||0,h=v/mx*(H-B-14),xx=L+i*bw+bw*.2,n=N[w]?Object.keys(N[w]).length:0;
+    g+='<rect x="'+xx.toFixed(1)+'" y="'+(H-B-h).toFixed(1)+'" width="'+(bw*.6).toFixed(1)+'" height="'+Math.max(h,1.5).toFixed(1)+'" rx="4" fill="'+(w===fin?'#E8B48A':'#6FC2B0')+'" opacity="'+(v?1:.25)+'"/>'+
+      '<text x="'+(xx+bw*.3).toFixed(1)+'" y="'+(H-B+13)+'" fill="#EBE3D0" opacity=".6" font-size="9" text-anchor="middle">'+jourCourt(w+'T12:00:00')+'</text><text x="'+(xx+bw*.3).toFixed(1)+'" y="'+(H-B+25)+'" fill="#EBE3D0" opacity=".85" font-size="9" text-anchor="middle">'+n+' séance'+(n>1?'s':'')+'</text>'+
+      (v?'<text x="'+(xx+bw*.3).toFixed(1)+'" y="'+(H-B-h-4).toFixed(1)+'" fill="#EBE3D0" font-size="9" text-anchor="middle">'+nb(v/1000,1)+' t</text>':'')});
+  if(vide)g+='<text x="'+W/2+'" y="'+((H-B)/2+4)+'" fill="#EBE3D0" opacity=".7" font-size="11" text-anchor="middle">Aucune séance enregistrée dans l\'app sur ces 6 semaines</text>';
+  return '<p class="bi-st">Tonnage et séances par semaine</p><svg class="gr-svg bi-eg" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Graphique d\'entraînement sur 6 semaines">'+g+'</svg>'}
+/* Cases photos selon la catégorie de l'élève (lifestyle : 4 à 6 photos ; compète : les poses de sa catégorie), avec la pose de Leni en aperçu */
+function biPoses(x){var c=(x.categories&&x.categories.length?x.categories:['ls']),L=[];CATS.forEach(function(k){if(c.indexOf(k[0])>=0)k[2].forEach(function(p){L.push({id:p[0],nom:p[1],cat:k[1]})})});return L}
+function biPhotos(x){var L=biPoses(x),cs=(x.categories&&x.categories.length?x.categories:['ls']).map(function(k){var c=CATS.filter(function(y){return y[0]===k})[0];return c?c[1]:k}).join(', ');
+  return '<p class="soft" style="font-size:12px;margin:0 0 8px">Catégorie : <b>'+esc(cs)+'</b> · '+L.length+' poses. Se change dans sa fiche (Mes élèves).</p><div class="bi-ph">'+L.map(function(p){return '<figure data-bph="'+esc(p.id)+'"><div class="bi-phi"><span class="bi-phv">Pas encore de photo</span><span class="bi-phx">'+poseEx(p.id)+'</span></div><figcaption>'+esc(p.nom)+'</figcaption></figure>'}).join('')+'</div>'}
+function biPhotosCharge(x,b){if(!sb||!sb.storage||!sb.storage.from)return;var sem=b.semaine_du;
+  sb.from('photos_bilan').select('pose,chemin,semaine_du').eq('email',x.email).eq('semaine_du',sem).then(function(r){var L=((r&&r.data)||[]).filter(function(p){return p.chemin});if(!L.length)return;
+    sb.storage.from('bilan-photos').createSignedUrls(L.map(function(p){return p.chemin}),3600).then(function(u){var U=(u&&u.data)||[];L.forEach(function(p,i){var f=$('#co-bilan [data-bph="'+p.pose+'"] .bi-phi');if(!f||!U[i]||!U[i].signedUrl)return;f.classList.add('ok');f.querySelector('.bi-phv').innerHTML='<img src="'+esc(U[i].signedUrl)+'" alt="Photo '+esc(poseNom(p.pose))+'" data-mg-zoom>'})},function(){})},function(){})}
+function biPage(x,b){var p=progression(x),nAc=(x._ex||[]).filter(function(e){return !e.corrige_le}),exs=nAc.filter(function(e){return !/^posing/i.test(e.exercice)}),pos=nAc.filter(function(e){return /^posing/i.test(e.exercice)});
+  var cor=function(e){return '<div class="su-ex an-it" style="padding:6px 0"><b style="font-size:13px">'+esc(e.exercice)+'</b> <small class="soft">'+jourCourt(e.cree_le)+(e.note?' · « '+esc(e.note)+' »':'')+'</small>'+exVid(e)+anBloc(e,1)+(e.synthese?'<p class="bi-ia" style="margin:4px 0"><em>L\'avis de Claude</em>'+esc(e.synthese)+'</p>':'')+'<div class="row"><input type="text" data-bxc="'+e.id+'" placeholder="Ta correction en une phrase" aria-label="Correction"><button class="btn ghost small" type="button" data-bxs="'+e.id+'">Envoyer</button></div></div>'};
+  var pe=(x._pg||[]).filter(function(q){return q.type==='entrainement'})[0];
+  return '<div class="bi"><div class="bi-h"><b>'+esc(x.prenom)+(x.test?' <span class="pa-s">faux élève</span>':'')+'</b><small>'+(x._sem?'S'+x._sem+' · ':'')+'semaine du '+jourCourt(b.semaine_du)+'</small></div>'+
+    '<section class="bi-c bi-ctx">'+prepaLigne(x)+contexte(x)+pbAvant(x,b)+'</section>'+
+    biCarte(1,'Ce qu\'il dit',biTextes(b)+'<p class="bi-st">Ses notes de la semaine</p>'+biNotes(x,b)+dzCoach(b,x)+adherence(x)+complements(x))+
+    biCarte(2,'Photos',biPhotos(x))+
+    biCarte(3,'Poids de la semaine',biPoids(x,b))+
+    biCarte(4,'Courbes',((x._cy||[]).length?cyCoach(x):'')+(courbePoids(x)||'<p class="soft bi-vide">Pas assez de pesées pour la courbe de poids (2 minimum sur la période).</p>')+'<p class="bi-st">Suivi au choix</p>'+(graphe(x,x.email)||'<p class="soft bi-vide">Aucune donnée de suivi sur la période.</p>'),'bi-gr')+
+    biCarte(5,'Entraînement',biEntr(x,b)+tonnage(x)+(pe?volTable(pe.contenu.jours,x):'')+(p?'<p class="soft" style="font-size:12px;margin:8px 0 2px"><b style="color:var(--creme)">'+p.h+' en progrès</b> · '+p.s+' stagnent · '+p.b+' en baisse (6 semaines)</p>'+p.al.map(function(a){return '<p class="bi-ia" style="margin:4px 0;border-left-color:#E8B48A">'+esc(a)+'</p>'}).join('')+(p.def&&p.s?'<p class="soft" style="font-size:12px;margin:2px 0">Phase de sèche : maintenir ses charges suffit, seules les baisses comptent.</p>':'')+(p.iso.length?'<p class="soft" style="font-size:12px;margin:2px 0">Pas encore une alerte : '+esc(p.iso.join(', '))+'</p>':'')+(p.jr.length?'<p class="soft" style="font-size:12px;margin:2px 0">Une seule journée : '+esc(p.jr.join(' ; '))+'</p>':''):''))+
+    biCarte(6,'Corrections',(exs.length?exs.map(cor).join(''):'<p class="soft bi-vide">Aucune vidéo d\'exécution en attente.</p>')+(pos.length?'<p class="bi-st">Posing à corriger pendant le bilan</p>'+pos.map(cor).join(''):'')+(b.synthese?'<p class="bi-ia"><em>L\'avis de Claude sur la semaine</em>'+esc(b.synthese)+'</p>':''))+
+    biCarte(7,'Ton bilan','<p class="soft" style="font-size:12px;margin:0 0 6px">Ton pense-bête flotte sur l\'écran : déplace-le par sa barre, agrandis-le par le coin.</p><textarea data-br="'+b.id+'" maxlength="1500" placeholder="Bilan écrit (facultatif si tu envoies une vidéo ou un vocal)" aria-label="Ta réponse" style="min-height:70px"></textarea>'+recPret(b.id)+
+      '<div class="bi-bt"><label class="btn ghost small"><input type="file" accept="video/*" hidden data-bv="'+b.id+'">🎥 Vidéo</label><label class="btn ghost small"><input type="file" accept="audio/*" capture hidden data-bv="'+b.id+'">🎙️ Vocal</label><button class="btn small" type="button" data-bt="'+b.id+'">Envoyer et marquer traité</button></div>')+'</div>'}
+/* Pense-bête flottant (Leni 04/12) : toujours visible au scroll, déplaçable par sa barre, redimensionnable par le coin (souris, doigt ou Pencil), réductible ; taille et place gardées sur l'appareil */
+function pbPanel(b){var P=$('#bi-pb');if(!b){if(P)P.remove();return}
+  var S=store('lf-pb')||{},w=innerWidth,mob=w<700;
+  if(!P){P=document.createElement('div');P.id='bi-pb';P.setAttribute('role','region');P.setAttribute('aria-label','Pense-bête');
+    P.innerHTML='<div class="pb-bar"><b>📝 Pense-bête</b><span class="soft pb-ok"></span><button type="button" class="pb-min" data-pbmin aria-label="Réduire ou agrandir">–</button></div><textarea data-pb maxlength="2000" placeholder="Tes modifs et tes constats, au fil de l\'analyse. Il reste affiché pendant que tu descends et que tu enregistres."></textarea><i class="pb-rs" aria-hidden="true"></i>';
+    document.body.appendChild(P);pbGestes(P)}
+  var t=$('textarea',P);if(t.getAttribute('data-pb')!==String(b.id)){t.setAttribute('data-pb',b.id);t.value=b.pense_bete||''}
+  var W0=Math.min(S.w||(mob?w-16:360),w-16),H0=Math.max(90,Math.min(S.h||(mob?140:200),innerHeight-120));P.style.width=W0+'px';P.style.height=H0+'px';
+  var X0=S.x!=null?S.x:(mob?8:w-W0-16),Y0=S.y!=null?S.y:innerHeight-H0-(mob?84:96);P.style.left=Math.max(0,Math.min(w-W0,X0))+'px';P.style.top=Math.max(0,Math.min(innerHeight-40,Y0))+'px';
+  P.classList.toggle('min',!!S.min);$('[data-pbmin]',P).textContent=S.min?'+':'–'}
+function pbSauve(P){var r=P.getBoundingClientRect(),S=store('lf-pb')||{};S.x=Math.round(r.left);S.y=Math.round(r.top);if(!P.classList.contains('min')){S.w=Math.round(r.width);S.h=Math.round(r.height)}store('lf-pb',S)}
+function pbGestes(P){var mode=null,o={};
+  P.addEventListener('pointerdown',function(e){var rs=e.target.closest('.pb-rs'),bar=e.target.closest('.pb-bar');if(e.target.closest('[data-pbmin]')||(!rs&&!bar))return;var r=P.getBoundingClientRect();mode=rs?'rs':'mv';o={x:e.clientX,y:e.clientY,l:r.left,t:r.top,w:r.width,h:r.height};P.setPointerCapture(e.pointerId);e.preventDefault()});
+  P.addEventListener('pointermove',function(e){if(!mode)return;var dx=e.clientX-o.x,dy=e.clientY-o.y;
+    if(mode==='mv'){P.style.left=Math.max(0,Math.min(innerWidth-o.w,o.l+dx))+'px';P.style.top=Math.max(0,Math.min(innerHeight-40,o.t+dy))+'px'}
+    else{P.style.width=Math.max(200,Math.min(innerWidth-o.l,o.w+dx))+'px';P.style.height=Math.max(90,Math.min(innerHeight-o.t,o.h+dy))+'px'}});
+  var fin=function(){if(mode){mode=null;pbSauve(P)}};P.addEventListener('pointerup',fin);P.addEventListener('pointercancel',fin);
+  P.addEventListener('click',function(e){if(!e.target.closest('[data-pbmin]'))return;var S=store('lf-pb')||{};pbSauve(P);S=store('lf-pb')||{};S.min=!S.min;store('lf-pb',S);P.classList.toggle('min',S.min);e.target.textContent=S.min?'+':'–'})}
+document.addEventListener('input',function(e){var t=e.target.closest&&e.target.closest('#bi-pb [data-pb]');if(!t)return;clearTimeout(PBT);var ok=$('#bi-pb .pb-ok');if(ok)ok.textContent='…';
+  PBT=setTimeout(function(){var id=+t.getAttribute('data-pb');sb.from('bilans').update({pense_bete:t.value}).eq('id',id).then(function(r){if(ok)ok.textContent=r&&r.error?'non enregistré':'✓';if(r&&r.error)toast('Pense-bête non enregistré');else BL.forEach(function(x){(x._bi||[]).forEach(function(y){if(y.id===id)y.pense_bete=t.value})})})},800)});
+/* Dessin à l'écran pendant le bilan (Leni 04/12) : crayon, doigt ou Apple Pencil (trait plus fin ou plus épais selon la pression), par-dessus photos et vidéos ; s'efface en arrêtant */
+var BI_COUL='#E07A6A';
+function biDessin(on){BI_DR=on;var c=$('#bi-draw'),t=$('#bi-draw-t');if(!on){if(c)c.remove();if(t)t.remove();var bt=$('[data-bdraw]');if(bt)bt.textContent='✏️ Dessiner';return}
+  if(c)return;c=document.createElement('canvas');c.id='bi-draw';var dpr=devicePixelRatio||1;c.width=innerWidth*dpr;c.height=innerHeight*dpr;document.body.appendChild(c);var g=c.getContext('2d');g.scale(dpr,dpr);g.lineCap='round';g.lineJoin='round';
+  t=document.createElement('div');t.id='bi-draw-t';t.innerHTML=['#E07A6A','#E8B48A','#EBE3D0','#7FB7D9'].map(function(k){return '<button type="button" data-bcoul="'+k+'" style="background:'+k+'" class="'+(k===BI_COUL?'on':'')+'" aria-label="Couleur"></button>'}).join('')+'<button type="button" class="btn ghost small" data-bclr>Effacer</button><button type="button" class="btn small" data-bdraw>Terminer</button>';document.body.appendChild(t);
+  var on2=false,lx=0,ly=0;
+  c.addEventListener('pointerdown',function(e){on2=true;lx=e.clientX;ly=e.clientY;c.setPointerCapture(e.pointerId);e.preventDefault()});
+  c.addEventListener('pointermove',function(e){if(!on2)return;var pr=e.pointerType==='pen'&&e.pressure?e.pressure:.5;g.strokeStyle=BI_COUL;g.lineWidth=2+pr*6;g.beginPath();g.moveTo(lx,ly);g.lineTo(e.clientX,e.clientY);g.stroke();lx=e.clientX;ly=e.clientY});
+  var f=function(){on2=false};c.addEventListener('pointerup',f);c.addEventListener('pointercancel',f);
+  var bt=$('[data-bdraw]');if(bt)bt.textContent='✏️ Arrêter le dessin'}
+document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-bdraw],[data-bcoul],[data-bclr],[data-bmsg],#bi-msg-x');if(!t)return;
+  if(t.hasAttribute('data-bdraw')){biDessin(!BI_DR);return}
+  if(t.hasAttribute('data-bcoul')){BI_COUL=t.getAttribute('data-bcoul');$$('#bi-draw-t [data-bcoul]').forEach(function(k){k.classList.toggle('on',k===t)});return}
+  if(t.hasAttribute('data-bclr')){var c=$('#bi-draw');if(c)c.getContext('2d').clearRect(0,0,c.width,c.height);return}
+  if(t.id==='bi-msg-x'||document.body.classList.contains('bi-msg')){biMsg(false);return}
+  MSG_CO=t.getAttribute('data-bmsg');biMsg(true)});
+/* Discussion avec l'élève ouverte depuis le bilan, en panneau à droite : le bilan reste ouvert derrière (Leni 04/12) */
+function biMsg(on){document.body.classList.toggle('bi-msg',on);var x=$('#bi-msg-x');if(on){if(!x){x=document.createElement('button');x.id='bi-msg-x';x.type='button';x.className='btn ghost small';x.textContent='✕ Fermer la discussion';document.body.appendChild(x)}msgCoach()}else if(x)x.remove()}
 var BO=null,BL=[],BIDS=[],CAM=null,REC=null,RECS={};
 /* Pense-bête gardé (décision 28/11) : historique daté dans la fiche, rappelé en tête du bilan suivant */
 function pbAvant(x,b){var a=(x._bi||[]).filter(function(y){return y.semaine_du<b.semaine_du&&y.pense_bete})[0];return a?'<p class="bi-ia" style="margin:0"><em>La semaine dernière tu as dit ('+jourCourt(a.semaine_du)+')</em>'+esc(a.pense_bete)+'</p>':''}
 function pbHisto(x){var l=(x._bi||[]).filter(function(y){return y.pense_bete&&y.traite_le}).slice(0,8);return l.length?'<details class="pb-h" style="margin:8px 0"><summary style="cursor:pointer;font-size:13px">Tes pense-bêtes de bilan ('+l.length+')</summary>'+l.map(function(y){return '<p style="font-size:13px;margin:6px 0;white-space:pre-wrap"><small class="soft">Semaine du '+jourCourt(y.semaine_du)+'</small><br>'+esc(y.pense_bete)+'</p>'}).join('')+'</details>':''}
 function recPret(id){var l=RECS[id]||[];return '<div id="bi-recok" class="soft" style="font-size:12px;margin:0">'+l.map(function(r,i){var ext=/mp4/.test(r.mime||'')?'mp4':'webm';return '<p style="margin:2px 0">'+(r.ret?'Retrouvé après fermeture · ':'')+'Partie '+(i+1)+' ('+Math.floor(r.s/60)+' min '+('0'+r.s%60).slice(-2)+') · <a href="'+r.u+'" download="bilan-'+id+'-'+(i+1)+'.'+ext+'">Télécharger</a> · <button type="button" class="lien" data-rec-suppr="'+id+'|'+r.part+'">Supprimer</button></p>'}).join('')+(l.length?'<p style="margin:2px 0">Pour continuer, « Enregistrer l\'écran » ajoute une partie. L\'envoi à l\'élève s\'active à la bascule.</p>':'')+'</div>'}
 function biOuvre(id){BO=id;bilanRendu(BL);scrollTo(0,0);recCharge()}
-function camBulle(){var v=$('#bi-cam');if(CAM){CAM.getTracks().forEach(function(t){t.stop()});CAM=null;if(v)v.remove();bilanRendu(BL);return}
+/* Bulle caméra (v187, Leni 04/12) : déplaçable au doigt, redimensionnable par la poignée (ou molette), taille et place gardées ;
+   si iOS coupe la caméra (Centre de contrôle, retour dans l'app), elle se relance seule : la bulle ne disparaît plus. */
+function camFlux(){return navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:480,height:480},audio:false})}
+function camBulle(){var w=$('#bi-cam');if(CAM){CAM.getTracks().forEach(function(t){t.stop()});CAM=null;if(w)w.remove();bilanRendu(BL);return}
   if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)){toast('Caméra indisponible sur cet appareil');return}
-  navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:480,height:480},audio:false}).then(function(st){CAM=st;v=document.createElement('video');v.id='bi-cam';v.autoplay=true;v.muted=true;v.setAttribute('playsinline','');v.srcObject=st;document.body.appendChild(v);
-    var dx=0,dy=0,on=false;v.addEventListener('pointerdown',function(e){on=true;var r=v.getBoundingClientRect();dx=e.clientX-r.left;dy=e.clientY-r.top;v.setPointerCapture(e.pointerId)});
-    v.addEventListener('pointermove',function(e){if(!on)return;v.style.left=Math.max(0,Math.min(innerWidth-v.offsetWidth,e.clientX-dx))+'px';v.style.top=Math.max(0,Math.min(innerHeight-v.offsetHeight,e.clientY-dy))+'px';v.style.right='auto';v.style.bottom='auto'});
-    v.addEventListener('pointerup',function(){on=false});bilanRendu(BL)}).catch(function(){toast('Caméra refusée ou indisponible')})}
+  camFlux().then(function(st){CAM=st;w=document.createElement('div');w.id='bi-cam';w.innerHTML='<video autoplay muted playsinline></video><i class="cam-rs" aria-label="Agrandir ou réduire la bulle"></i>';var v=$('video',w);v.srcObject=st;document.body.appendChild(w);
+    var S=store('lf-cam')||{},z=Math.max(80,Math.min(S.s||140,Math.min(innerWidth,innerHeight)-20));w.style.width=w.style.height=z+'px';if(S.x!=null){w.style.left=Math.max(0,Math.min(innerWidth-z,S.x))+'px';w.style.top=Math.max(0,Math.min(innerHeight-z,S.y))+'px';w.style.bottom='auto'}
+    var mode=null,o={},sauve=function(){var r=w.getBoundingClientRect();store('lf-cam',{x:Math.round(r.left),y:Math.round(r.top),s:Math.round(r.width)})};
+    w.addEventListener('pointerdown',function(e){var r=w.getBoundingClientRect();mode=e.target.closest('.cam-rs')?'rs':'mv';o={x:e.clientX,y:e.clientY,l:r.left,t:r.top,s:r.width};w.setPointerCapture(e.pointerId);e.preventDefault()});
+    w.addEventListener('pointermove',function(e){if(!mode)return;var dx=e.clientX-o.x,dy=e.clientY-o.y;w.style.right='auto';w.style.bottom='auto';
+      if(mode==='mv'){w.style.left=Math.max(0,Math.min(innerWidth-o.s,o.l+dx))+'px';w.style.top=Math.max(0,Math.min(innerHeight-o.s,o.t+dy))+'px'}
+      else{var s=Math.max(80,Math.min(Math.min(innerWidth,innerHeight)-20,o.s+Math.max(dx,dy)));w.style.left=o.l+'px';w.style.top=o.t+'px';w.style.width=w.style.height=s+'px'}});
+    var fin=function(){if(mode){mode=null;sauve()}};w.addEventListener('pointerup',fin);w.addEventListener('pointercancel',fin);
+    w.addEventListener('wheel',function(e){e.preventDefault();var r=w.getBoundingClientRect(),s=Math.max(80,Math.min(Math.min(innerWidth,innerHeight)-20,r.width-e.deltaY*.3));w.style.width=w.style.height=s+'px';sauve()},{passive:false});
+    bilanRendu(BL)}).catch(function(){toast('Caméra refusée ou indisponible')})}
+document.addEventListener('visibilitychange',function(){if(document.hidden||!CAM)return;var w=$('#bi-cam'),v=w&&$('video',w);var mort=CAM.getVideoTracks().every(function(t){return t.readyState==='ended'||t.muted});
+  if(!mort){if(v&&v.paused)v.play().catch(function(){});return}camFlux().then(function(st){CAM.getTracks().forEach(function(t){t.stop()});CAM=st;if(v){v.srcObject=st;v.play().catch(function(){})}}).catch(function(){})});
 /* Enregistrement des bilans (Leni 01/12) : pause et reprise ; barre fixe visible sur toutes les pages (changer d'onglet dans l'app ne coupe rien) ;
    chaque seconde enregistrée est gardée dans l'appareil (IndexedDB) : si l'app ou l'onglet se ferme, l'enregistrement est retrouvé,
    téléchargeable, et on peut continuer avec une nouvelle partie. */
@@ -4307,7 +4468,7 @@ $('#co-bilan').addEventListener('click',function(e){var o=e.target.closest('[dat
 $('#co-bilan').addEventListener('change',function(e){var i=e.target.closest('[data-bv]');if(i&&i.files&&i.files[0]){var pb=$('[data-pb="'+i.getAttribute('data-bv')+'"]');if(pb)pb.scrollIntoView({block:'center'});toast('Enregistrement prêt. L\'envoi à l\'élève s\'active à la bascule.')}});
 var PBT=null;$('#co-bilan').addEventListener('input',function(e){var t=e.target.closest('[data-pb]');if(!t)return;clearTimeout(PBT);PBT=setTimeout(function(){sb.from('bilans').update({pense_bete:t.value}).eq('id',+t.getAttribute('data-pb')).then(function(r){if(r&&r.error)toast('Pense-bête non enregistré')})},800)});
 $('#co-bilan').addEventListener('click',function(e){var b=e.target.closest('[data-bxs]');if(!b)return;var id=+b.getAttribute('data-bxs'),t=$('[data-bxc="'+id+'"]').value.trim();if(!t){toast('Écris ta correction');return}
-  sb.from('executions').update({correction:t,corrige_le:new Date().toISOString()}).eq('id',id).then(function(r){toast(r&&r.error?'Erreur, réessaie':'Correction envoyée');if(!(r&&r.error)){coachRendu();etapeSuivante('#co-bilan [data-bxc]','#bi-et-6')}})});
+  sb.from('executions').update({correction:t,corrige_le:new Date().toISOString()}).eq('id',id).then(function(r){toast(r&&r.error?'Erreur, réessaie':'Correction envoyée');if(!(r&&r.error)){coachRendu();etapeSuivante('#co-bilan [data-bxc]','#bi-et-7')}})});
 $('#co-bilan').addEventListener('click',function(e){var b=e.target.closest('[data-bt]');if(!b)return;var ta=$('[data-br="'+b.getAttribute('data-bt')+'"]'),rp=ta?ta.value.trim():'';
   sb.from('bilans').update(rp?{traite_le:new Date().toISOString(),reponse:rp}:{traite_le:new Date().toISOString()}).eq('id',+b.getAttribute('data-bt')).then(function(r){toast(r&&r.error?'Erreur, réessaie':'Bilan traité');if(!(r&&r.error)){var k=BIDS.indexOf(BO),nx=BIDS.filter(function(i){return i!==BO})[Math.max(0,k)];BO=nx||null;coachRendu()}})});
 /* Courbe simple (SVG) : poids ou mensuration dans le temps */
