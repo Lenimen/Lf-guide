@@ -1645,7 +1645,7 @@ var LIENS = {
   academy:          '#formation',   /* l'Academy est dans l'app depuis le 26/11 (plus Systeme.io) */
   bienvenue:        '',   /* liens élèves : chargés depuis Supabase après connexion (contenu « liens ») */
   tutoSuivi:        '',
-  tutoApp:          '#tuto',
+  tutoApp:          '#visite', // v203 : la visite guidée remplace le guide « Comment utiliser l'app »
   photosDepart:     ''
 };
 /* Agenda intégré dans l'app (sur le vrai site seulement) : false = simple bouton */
@@ -1665,7 +1665,7 @@ var GUIDES = [
 ];
 
 var ETAPES = [
-  {id:'tuto',      t:"Regarder le tuto de l'app", d:"1 min 30 pour savoir où tout se trouve. L'étape se coche toute seule quand tu as vu la vidéo.", qui:'Toi', l:'tutoApp', b:'Voir le tuto'},
+  {id:'tuto',      t:"Faire la visite de l'app", d:"Une minute pour savoir où tout se trouve. L'étape se coche toute seule à la fin de la visite.", qui:'Toi', l:'tutoApp', b:'Lancer la visite'},
   {id:'contrat',   t:'Signer ton contrat', d:"Tu l'as reçu par e-mail après l'appel. Vérifie aussi tes spams.", qui:'Toi', verrou:"Se coche toute seule quand ta signature arrive sur DocuSeal (vérifié chaque jour)."},
   {id:'start',     t:'Écrire « LF START » sur WhatsApp', d:"Au numéro que je t'ai donné pendant l'appel. Le message d'accueil arrive tout de suite. Si tu es connecté ici, c'est que c'est fait : l'étape se coche toute seule.", qui:'Toi'},
   {id:'bienvenue', t:'Regarder la vidéo de bienvenue', d:'Comment on va travailler ensemble pendant 6 mois.', qui:'Toi', l:'bienvenue', b:'Voir la vidéo'},
@@ -1694,7 +1694,6 @@ var MODULES = [
 
 /* Pour un élève, une seule liste : ses ressources + les guides publics (sans le mot « gratuit »). */
 var RESSOURCES = [
-  {t:"Comment utiliser l'app", d:'Connexion, écran d\'accueil et les 5 onglets, en une minute.', v:'tuto', end:'Guide'},
   {t:'Le vacuum', d:"Rentrer le ventre sous la cage, du sol jusqu'à la scène.", v:'vacuum', end:'Guide'},
   {t:'Les cheat meals', d:'Placer un repas libre sans casser ta semaine.', v:'cheatmeals', end:'Guide'},
   {t:'Posing bikini, WNBF et NPC', d:'Les règles pose par pose, et ce qui change entre fédérations.', v:'bikini', end:'Guide'},
@@ -2027,6 +2026,8 @@ function burst(){
   document.body.appendChild(b);setTimeout(function(){b.remove()},2200);
 }
 function renderSteps(anim){
+  /* v203 (Leni 04/12 : « Moi je dois pas signer mon contrat du coup ») : sur son propre compte élève, la coach n'a pas de contrat avec elle-même */
+  if(MOI.athlete&&MOI.vrai==='coach')done.contrat=1;
   var n=0;ETAPES.forEach(function(e){if(done[e.id])n++});
   $('#kg').innerHTML=charge(n)+'<small>kg</small>';
   $('#kg-txt').textContent=n===0?'Barre à vide':(n===ETAPES.length?'Record · barre chargée':'Encore '+(ETAPES.length-n)+' étape'+(ETAPES.length-n>1?'s':''));
@@ -4961,6 +4962,7 @@ var ASTUCES={
 function vueCle(){var h=(location.hash||'#accueil').slice(1);return h||'accueil'}
 function aideMaj(){var b=$('#aide-b');if(!b)return;var k=vueCle();b.hidden=!(ASTUCES[k]&&aAcces()&&MOI.role!=='coach'&&(!/^suivi-/.test(k)||(typeof suiviOk==='function'&&suiviOk())))}
 /* Intro lancée une fois toute seule à la première ouverture (élève, pas déjà faite) */
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href="#visite"]');if(!a)return;e.preventDefault();if(location.hash!=='#accueil')location.hash='#accueil';setTimeout(function(){try{vsDemarre()}catch(x){}},450)});
 function introAuto(){if(VS||MOI.role!=='eleve'||!aAcces()||done.tuto||store('lf-intro')||(navigator.webdriver&&!window.LF_TEST_AST))return;store('lf-intro',1);vsDemarre()}
 function astuceVue(k,tout){
   if(VS||!k||!ASTUCES[k]||!aAcces()||MOI.role==='coach'||(!tout&&navigator.webdriver&&!window.LF_TEST_AST))return false;
