@@ -21,7 +21,8 @@
 @keyframes sp-in{from{opacity:0;transform:scale(.86)}to{opacity:1;transform:none}}
 @keyframes sp-pouls{50%{transform:scale(1.06);opacity:.85}}
 @keyframes sp-barre{from{transform:translateX(-100%)}to{transform:translateX(250%)}}
-@media (prefers-reduced-motion:reduce){#splash img,#splash i:after{animation:none}}</style>
+@media (prefers-reduced-motion:reduce){#splash img,#splash i:after{animation:none}}.maj-b{position:fixed;top:calc(env(safe-area-inset-top,0px) + 8px);left:50%;transform:translateX(-50%);z-index:9999;display:flex;align-items:center;gap:10px;background:#EBE3D0;color:#192E33;border-radius:999px;padding:6px 8px 6px 16px;box-shadow:0 6px 24px rgba(0,0,0,.35);font-size:14px;max-width:calc(100% - 24px)}.maj-b .maj-x{background:none;border:0;color:inherit;font-size:20px;line-height:1;padding:0 6px;min-height:32px}
+</style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
@@ -4980,7 +4981,11 @@ if(sb)sb.auth.onAuthStateChange(function(ev,ses){var em=((ses&&ses.user&&ses.use
   $('#install-x').onclick=function(){box.hidden=true;store('lf-install-x',true)};
 })();
 
-if('serviceWorker' in navigator&&ONSITE){try{navigator.serviceWorker.register('sw.js').catch(function(){})}catch(e){}}
+/* v185 (Leni 04/12 03 h 02, vu dans Fitbrothers) : quand une nouvelle version de l'app est en ligne, un bandeau en haut propose de recharger. On vérifie à chaque retour sur l'app. */
+function majBandeau(){if($('#maj-b'))return;var d=document.createElement('div');d.id='maj-b';d.className='maj-b';d.setAttribute('role','status');d.innerHTML='<span>Nouvelle version de l\'app</span><button type="button" class="btn small" data-maj>Recharger</button><button type="button" class="maj-x" data-majx aria-label="Plus tard">×</button>';document.body.appendChild(d)}
+document.addEventListener('click',function(e){if(!e.target.closest)return;if(e.target.closest('[data-maj]')){location.reload();return}if(e.target.closest('[data-majx]')){var d=$('#maj-b');if(d)d.remove()}});
+if('serviceWorker' in navigator&&ONSITE){try{var SW_AVANT=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js').then(function(reg){document.addEventListener('visibilitychange',function(){if(!document.hidden)reg.update().catch(function(){})});setInterval(function(){reg.update().catch(function(){})},30*60*1000)}).catch(function(){});
+  navigator.serviceWorker.addEventListener('controllerchange',function(){if(SW_AVANT)majBandeau();SW_AVANT=true})}catch(e){}}
 </script>
 <!--shell-->
 </body>
