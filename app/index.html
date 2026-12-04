@@ -2565,7 +2565,8 @@ function accGros(){annRendu();var g=$('#acc-gros');if(!g)return;var ok=MOI.role=
   },function(){})}
 function suiviOk(){var e=MOI.eleve;return !!(e&&(e.test||(e.bascule&&RG&&RG.accepte&&RG.version>=RG_V)))}
 function baskRafraichit(){if(!(MOI.eleve&&MOI.eleve.bascule))return;var sa=$('#acc-suivi-app');if(sa)sa.hidden=true;accGros();msgCarte();progCarte();if(/^#suivi/.test(location.hash)&&typeof suiviRendu==='function')suiviRendu()}
-function rgConcerne(){return !!(sb&&MOI.role==='eleve'&&MOI.email&&!MOI.athlete&&!(APERCU&&MOI.vrai==='coach')&&(RG_OUVERT||(MOI.eleve&&(MOI.eleve.test||MOI.eleve.bascule))))}
+/* v196 (Leni 04/12 14 h 01 : « me mettre en cliente pour moi-même ») : en vue élève de son propre compte (athlète), le coach passé en vrai client (bascule, pas test) reçoit aussi la fenêtre de consentement santé : personne ne peut l'accepter à sa place. */
+function rgConcerne(){return !!(sb&&MOI.role==='eleve'&&MOI.email&&!(MOI.athlete&&!(MOI.eleve&&MOI.eleve.bascule&&!MOI.eleve.test))&&!(APERCU&&MOI.vrai==='coach')&&(RG_OUVERT||(MOI.eleve&&(MOI.eleve.test||MOI.eleve.bascule))))}
 function rgCharge(){if(!rgConcerne()){RG=null;return Promise.resolve(null)}
   return sb.from('consentements').select('version,accepte,cree_le').eq('email',MOI.email).eq('objet','sante').order('cree_le',{ascending:false}).limit(1).then(function(r){RG=(r&&r.data&&r.data[0])||{aucun:1};return RG},function(){RG=null;return null})}
 function rgVerifie(){rgCharge().then(function(e){if(!e)return;var tard=false;try{tard=sessionStorage.getItem('lf-rg-tard')==='1'}catch(x){}
