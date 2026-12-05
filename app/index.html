@@ -260,9 +260,9 @@ a.line:active{transform:scale(.985);background:var(--carte-2)}
 .pa-form .large{grid-column:1/-1}
 .apercu-barre{position:fixed;left:12px;right:12px;bottom:calc(var(--tab-h) + 10px + env(safe-area-inset-bottom,0px));z-index:45;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px 10px 16px;border-radius:14px;background:var(--creme);color:var(--petrole);font-size:13px;font-weight:600;box-shadow:0 10px 30px -10px rgba(0,0,0,.6);max-width:560px;margin:0 auto}
 .apercu-barre[hidden]{display:none}
-#mi:not([hidden]){display:grid;gap:14px;margin-bottom:14px}#mi>.card{margin:0}#mi .mi-j{display:grid;gap:6px;margin-top:10px}#mi .mi-r{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;background:var(--creme-2,#F4EFE3);text-decoration:none;color:inherit}#mi .mi-r.ok{opacity:.72}#mi .mi-r.ok b{text-decoration:line-through}
-#mi .mi-k{flex:none;width:24px;height:24px;border-radius:50%;border:2px solid var(--petrole,#192E33);display:grid;place-items:center}#mi .mi-r.ok .mi-k{background:var(--petrole,#192E33);color:var(--creme,#EBE3D0)}#mi .mi-r>span:last-child{min-width:0;flex:1}#mi .mi-r small{display:block;color:var(--doux,#6b6b6b)}
-#mi .mi-g{height:10px;border-radius:999px;background:rgba(25,46,51,.12);overflow:hidden;margin-top:8px}#mi .mi-g i{display:block;height:100%;background:var(--orange,#C8642D);border-radius:999px;transition:width .4s}
+#mi:not([hidden]){display:grid;gap:14px;margin:14px 0}#mi>.card{margin:0}#mi .mi-j{display:grid;gap:6px;margin-top:10px}#mi .mi-r{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;background:rgba(235,227,208,.07);border:1px solid rgba(235,227,208,.14);text-decoration:none;color:var(--creme)}#mi .mi-r.ok{opacity:.72}#mi .mi-r.ok b{text-decoration:line-through}
+#mi .mi-k{flex:none;width:24px;height:24px;border-radius:50%;border:2px solid var(--creme);display:grid;place-items:center}#mi .mi-r.ok .mi-k{background:var(--creme);color:var(--petrole,#192E33)}#mi .mi-r>span:last-child{min-width:0;flex:1}#mi .mi-r small{display:block;color:var(--doux)}
+#mi .mi-g{height:10px;border-radius:999px;background:rgba(235,227,208,.12);overflow:hidden;margin-top:8px}#mi .mi-g i{display:block;height:100%;background:var(--orange,#C8642D);border-radius:999px;transition:width .4s}
 body.mi-ok #v-demarrer .bar-card,body.mi-ok #v-demarrer #done-banner,body.mi-ok #v-demarrer #steps,body.mi-ok #v-demarrer #steps+p,body.mi-ok #v-demarrer #mon-suivi{display:none!important}
 .apercu-barre button{flex:none;border:0;border-radius:999px;background:var(--petrole);color:var(--creme);font:inherit;font-size:13px;padding:8px 12px;cursor:pointer}
 body.apercu main.view{padding-bottom:70px}
@@ -1226,7 +1226,6 @@ footer{font-size:11px;color:var(--doux);text-align:center;padding-top:4px}
       <h1>Charge ta barre</h1>
       <p class="lede">Chaque étape faite ajoute une paire de disques. Barre pleine, tu es prêt à démarrer.</p>
     </div>
-    <div id="mi" hidden></div>
     <a class="card cream" id="mon-suivi" hidden target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit">
       <div class="eyebrow">Ton suivi</div>
       <p style="font-size:15px"><b>Ouvrir mon fichier de suivi</b> : ton programme, ta diète et tes saisies de la semaine.</p>
@@ -1246,6 +1245,7 @@ footer{font-size:11px;color:var(--doux);text-align:center;padding-top:4px}
     </div>
     <div class="steps" id="steps"></div>
     <p class="soft" style="font-size:12px;text-align:center">Tes coches restent sur ce téléphone, rien n'est envoyé. <button type="button" id="reset" style="background:none;border:0;color:var(--doux);text-decoration:underline;cursor:pointer;padding:0;font-size:12px">Tout décocher</button></p>
+    <div id="mi" hidden></div>
   </main>
 
   <!-- ============ FORMATION ============ -->
