@@ -1,7 +1,7 @@
-<!-- Outil gratuit « Ta première compète : par où commencer » : test d'orientation en 8 ou 9 questions, feuille de route (catégorie, fédération, échéance, shows vérifiés, budget, étapes) puis 6 fiches. Chargé par la page guide Systeme.io avec ?g=scene, ou ouvert seul. Les shows viennent de calendrier-competitions/shows-2027.csv (dossier du projet), shows en Europe, ceux dont la date n'est pas confirmée par la fédération sont marqués : mettre à jour le tableau SHOWS quand le calendrier bouge. -->
+<!-- Outil gratuit « Es-tu prêt à te lancer dans un projet de compète ? » (v2, 06/12/2026) : test de 8 écrans avec verdict (prêt, presque prêt, pas encore), puis feuille de route. Avant : « Ta première compète : par où commencer », test d'orientation en 8 ou 9 questions, feuille de route (catégorie, fédération, échéance, shows vérifiés, budget, étapes) puis 7 fiches. Chargé par la page guide Systeme.io avec ?g=scene, ou ouvert seul. Les shows viennent de calendrier-competitions/shows-2027.csv (dossier du projet), shows en Europe, ceux dont la date n'est pas confirmée par la fédération sont marqués : mettre à jour le tableau SHOWS quand le calendrier bouge. -->
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Ta première compète</title>
+<title>De pratiquant à athlète : es-tu prêt à faire ta compétition ?</title>
 <style>/* Outfit hébergée par l'app, contours fusionnés : la police variable de Google Fonts dessinait mal certaines lettres sur Mac (« a » coupé, Leni 28/11) */@font-face{font-family:'Outfit';font-style:normal;font-weight:400;font-display:swap;src:url(https://app.thelfmethod.com/fonts/outfit-400.woff2) format('woff2')}@font-face{font-family:'Outfit';font-style:normal;font-weight:500;font-display:swap;src:url(https://app.thelfmethod.com/fonts/outfit-500.woff2) format('woff2')}@font-face{font-family:'Outfit';font-style:normal;font-weight:600;font-display:swap;src:url(https://app.thelfmethod.com/fonts/outfit-600.woff2) format('woff2')}@font-face{font-family:'Outfit';font-style:normal;font-weight:700;font-display:swap;src:url(https://app.thelfmethod.com/fonts/outfit-700.woff2) format('woff2')}@font-face{font-family:'Outfit';font-style:normal;font-weight:800;font-display:swap;src:url(https://app.thelfmethod.com/fonts/outfit-800.woff2) format('woff2')}@font-face{font-family:'Outfit';font-style:normal;font-weight:900;font-display:swap;src:url(https://app.thelfmethod.com/fonts/outfit-900.woff2) format('woff2')}</style>
 <style>
 /* THE LF METHOD : pétrole + crème en aplats (marque/DA.md). Un seul thème sombre, comme hub.html et potentiel.html.
@@ -117,18 +117,18 @@ body{background:#192E33;margin:0}
   <div id="s-home">
     <div class="hero">
       <div class="label">Bodybuilding naturel · première scène</div>
-      <h1>Ta première compète : <em>par où commencer</em></h1>
-      <p class="lede">Catégories, fédérations, tests antidopage, posing, durée d'une prépa : au début, on n'y comprend rien, et c'est normal. Réponds à quelques questions, tu repars avec ta feuille de route.</p>
+      <h1>De pratiquant à athlète : <em>es-tu prêt à faire ta compétition ?</em></h1>
+      <p class="lede">Une compétition, c'est un projet entier : la construction, la sèche, le jour J et l'après (la phase de récupération, le retour à la vie normale). Peu de gens se demandent s'ils sont prêts à le suivre jusqu'au bout. Réponds à quelques questions : tu as ton verdict, puis la marche à suivre qui va avec.</p>
     </div>
     <ul class="gets">
-      <li><b>1</b><span>La catégorie qui te correspond le mieux pour démarrer</span></li>
-      <li><b>2</b><span>La fédération à viser, et pourquoi</span></li>
-      <li><b>3</b><span>Une échéance réaliste, avec des shows aux dates vérifiées</span></li>
+      <li><b>1</b><span>Ton verdict : prêt, presque prêt, ou pas encore, et pourquoi</span></li>
+      <li><b>2</b><span>La catégorie et la fédération qui te correspondent</span></li>
+      <li><b>3</b><span>Une échéance réaliste, avec des shows aux dates vérifiées dans le monde entier</span></li>
       <li><b>4</b><span>Le vrai budget d'une compète</span></li>
-      <li><b>5</b><span>Tes prochaines étapes, puis 6 fiches pour comprendre le reste</span></li>
+      <li><b>5</b><span>Ton plan pour devenir athlète, puis 7 fiches pour comprendre le reste</span></li>
     </ul>
     <section>
-      <button class="btn solid" id="go" type="button">Faire le test · 3 minutes</button>
+      <button class="btn solid" id="go" type="button">Savoir si je suis prêt · 3 minutes</button>
       <p class="soft small">Par Leni Fauconnier, athlète naturel en compétition (champion BIFBB Men's Physique -23, 4e WNBF bodybuilding junior) et coach.</p>
     </section>
   </div>
@@ -150,8 +150,8 @@ body{background:#192E33;margin:0}
     <section>
       <div class="big">
         <div class="label">C'est prêt</div>
-        <h2>Ta feuille de route est calculée</h2>
-        <p>Catégorie, fédération, échéance réaliste, shows, budget et prochaines étapes. Dis-moi où te l'envoyer et elle s'affiche tout de suite.</p>
+        <h2>Ton verdict est calculé</h2>
+        <p>Ton verdict, puis ta marche à suivre (catégorie, fédération, échéance, shows, budget, prochaines étapes) et le guide. Dis-moi où te les envoyer, ils s'affichent tout de suite.</p>
       </div>
       <form class="box" id="gate" novalidate>
         <div class="f"><label for="g-prenom">Prénom</label><input type="text" id="g-prenom" autocomplete="given-name"></div>
@@ -159,7 +159,7 @@ body{background:#192E33;margin:0}
         <div class="f"><label for="g-ig">Pseudo Instagram (facultatif)</label><input type="text" id="g-ig" autocapitalize="none" placeholder="@"></div>
         <input type="text" id="g-hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
         <label class="consent" for="g-ok"><input type="checkbox" id="g-ok"> J'accepte que LF Coaching garde mes réponses et m'envoie des emails (conseils, contenus, offres). Désinscription en un clic à tout moment.</label>
-        <button class="btn solid" type="submit">Voir ma feuille de route</button>
+        <button class="btn solid" type="submit">Voir mon verdict</button>
         <p class="msg" id="g-msg" role="status"></p>
       </form>
       <button class="link" id="back2" type="button">Modifier mes réponses</button>
@@ -170,10 +170,11 @@ body{background:#192E33;margin:0}
   <div id="s-road" hidden>
     <section>
       <div class="big">
-        <div class="label" id="r-hello">Ta feuille de route</div>
+        <div class="label" id="r-hello">Ton verdict</div>
         <h2 id="r-head"></h2>
         <p id="r-sub"></p>
       </div>
+      <ul class="shows" id="r-dom" style="margin-top:14px"></ul>
     </section>
     <section style="gap:0">
       <div class="step"><b>1</b><span class="label">Ta catégorie</span><span class="v" id="r-cat"></span><p id="r-cat-p"></p><p class="soft small" id="r-cat-n"></p></div>
@@ -182,7 +183,43 @@ body{background:#192E33;margin:0}
         <ul class="shows" id="r-shows"></ul><p class="soft small" id="r-shows-n"></p></div>
       <div class="step"><b>4</b><span class="label">Ton budget compète</span><span class="v">275 à 510 €</span>
         <p>Licence de la fédération (50 à 100 €), inscription au show (100 à 185 € par catégorie), test antidopage (45 à 75 €, souvent en liquide le jour J) et tan (80 à 150 €). Compte environ 400 €, sans le trajet, l'hôtel ni la tenue de scène.</p></div>
-      <div class="step"><b>5</b><span class="label">Tes prochaines étapes</span><ol id="r-steps"></ol></div>
+      <div class="step"><b>5</b><span class="label">Ton plan pour devenir athlète</span><ol id="r-steps"></ol></div>
+    </section>
+
+    <section id="r-posing" hidden>
+      <div class="big">
+        <div class="label">Ton posing</div>
+        <h2>Commence par le guide posing</h2>
+        <p>Sur scène, on juge ce que tu montres : ton posing est le point à travailler en premier. Le guide gratuit te montre chaque pose de ta catégorie, avec les transitions. À la fin, tu y trouves la correction posing vidéo si tu veux que je regarde tes poses.</p>
+        <a class="btn solid" data-src href="https://lfauconnier27.systeme.io/5e2d6ea8?g=posing" target="_blank" rel="noopener">Ouvrir le guide posing gratuit</a>
+      </div>
+    </section>
+
+    <section id="r-review" hidden>
+      <div class="big">
+        <div class="label">Pour aller plus loin</div>
+        <h2>Fais revoir ton objectif par Leni</h2>
+        <p>Je regarde ton résultat, tes photos et, si tu veux, ton ancien programme, puis je te propose quelque chose de correct. Tu verras ensuite si tu veux le mettre en place avec moi. C'est gratuit.</p>
+        <div class="f"><label for="rv-obj">Ton objectif, en une phrase</label><input type="text" id="rv-obj" maxlength="200" placeholder="Ex. monter sur scène en Men's Physique à l'automne 2027"></div>
+        <label class="consent" for="rv-prog"><input type="checkbox" id="rv-prog"> J'ai un ancien programme que je peux te montrer</label>
+        <ol class="small">
+          <li>Clique sur le bouton : ton résumé est copié et mon DM Instagram s'ouvre.</li>
+          <li>Colle le résumé, puis envoie tes photos (les poses obligatoires de ta catégorie, de face, de dos et de côté) et ton ancien programme si tu en as un.</li>
+          <li>Tu as ma réponse en vidéo sous 72 h.</li>
+        </ol>
+        <p class="soft small" id="rv-minor">Moins de 18 ans : demande d'abord à un parent avant d'envoyer des photos.</p>
+        <button class="btn solid" id="rv-go" type="button">Copier mon résumé et écrire à Leni</button>
+      </div>
+    </section>
+
+    <section id="r-client" hidden>
+      <div class="big">
+        <div class="label">Pour ton coach</div>
+        <h2>Envoie-moi ce résultat avant notre appel</h2>
+        <p>Copie ce texte et envoie-le-moi sur WhatsApp. On s'en sert à l'appel pour poser ta timeline et confirmer ton objectif.</p>
+        <textarea id="r-sum" readonly rows="12" style="width:100%;background:#122E33;color:#EBE3D0;border:1px solid #3A5359;padding:12px;font:13px/1.5 Verdana,sans-serif"></textarea>
+        <button class="btn solid" id="r-copy" type="button">Copier le résumé</button>
+      </div>
     </section>
 
     <section id="r-offer-wrap">
@@ -193,8 +230,8 @@ body{background:#192E33;margin:0}
         <p class="soft small" id="o-c">Conditions : être en accompagnement avec moi (payant, le prix se voit en appel), fédération naturelle testée, remboursé sur reçus après la scène.</p>
         <p class="small" id="o-m" hidden>Tu as moins de 18 ans : un parent valide le contrat avec toi. <a data-src href="https://lfauconnier27.systeme.io/5e2d6ea8?g=parents" target="_blank" rel="noopener">La page à lui montrer</a>.</p>
         <a class="btn solid" id="cta-dm" href="https://ig.me/m/leni_fit_" target="_blank" rel="noopener">Écris-moi SCÈNE en DM</a>
-        <a class="btn ghost" id="cta-app" href="https://lfauconnier27.systeme.io/98dd870d?source=outil-scene" target="_blank" rel="noopener">Candidater à un appel découverte</a>
-        <p class="soft small">Ta feuille de route dit quoi viser et quand. Le comment (ton plan de prépa, tes calories, ta dernière semaine, la correction de ton posing), on le construit ensemble.</p>
+        <a class="btn ghost" id="cta-app" href="https://lfauconnier27.systeme.io/98dd870d?source=outil-scene" target="_blank" rel="noopener">Revoir ma marche à suivre en appel</a>
+        <p class="soft small">Ton verdict et ta marche à suivre disent quoi viser et quand. Le comment (ton plan de prépa, tes calories, ta dernière semaine, la correction de ton posing), on le construit ensemble.</p>
       </div>
     </section>
 
@@ -229,7 +266,7 @@ body{background:#192E33;margin:0}
             <li><b>La sèche.</b> La plupart du temps 16 à 24 semaines au naturel. Plus long seulement si tu pars de très loin, avec des pauses de diète et des phases où on remonte les calories.</li>
             <li><b>Les dernières semaines.</b> Idéalement tu es prêt en avance : tu remontes un peu les calories, tu évacues la fatigue et tu arrives serein.</li>
             <li><b>Le jour J.</b> Pesée ou mesure, test antidopage, tan, passage devant les juges, puis les finales.</li>
-            <li><b>L'après.</b> On remonte progressivement. Cette phase se prépare autant que la sèche.</li>
+            <li><b>L'après.</b> Une phase de récupération, en surplus ou au minimum au maintien, puis un débrief à froid pour préparer la suite. Cette phase se prépare autant que la sèche.</li>
           </ol>
           <p>Prévois toujours plus large que trop court. Et une prépa bien menée ne t'oblige pas à souffrir : tout s'adapte à ton emploi du temps.</p>
         </div></details>
@@ -263,6 +300,17 @@ body{background:#192E33;margin:0}
           </ol>
           <p class="soft small">À fuir : une date ou un résultat promis sans avoir vu ton physique, un plan identique pour tout le monde, aucune question sur ta santé ou ton quotidien.</p>
         </div></details>
+        <details><summary><b>7</b>Aller jusqu'au bout, et l'après</summary><div class="fiche">
+          <p>Se lancer dans un projet de compète, c'est accepter le projet en entier. Ce que je regarde avant de dire « prêt » :</p>
+          <ol>
+            <li><b>Une vraie base de muscle.</b> On ne construit pas le physique pendant la sèche.</li>
+            <li><b>Un point de départ compatible.</b> Une sèche naturelle prend 16 à 24 semaines la plupart du temps, plus si tu pars de loin.</li>
+            <li><b>Un suivi régulier.</b> Carnet de séances, alimentation pesée, photos et pesées chaque semaine.</li>
+            <li><b>Un quotidien qui tient.</b> Travail, famille, déplacements : il faut pouvoir tenir plusieurs mois.</li>
+            <li><b>L'après.</b> Après la scène : une phase de récupération, en surplus ou au minimum au maintien (pas de reverse diet, qui ne ferait que prolonger le déficit), puis un débrief à froid. Cette phase se prépare autant que la sèche.</li>
+          </ol>
+          <p class="soft small">Si un point manque, ce n'est pas un non : c'est ce qu'on règle d'abord.</p>
+        </div></details>
       </div>
     </section>
 
@@ -278,7 +326,8 @@ body{background:#192E33;margin:0}
 (function(){
   var root=document.getElementById('lfs');
   function $(id){return document.getElementById(id)}
-  var KEY='lf-scene-v1',S={};
+  var CLIENT=(location.hash==='#client'||/[?&]client=1/.test(location.search));
+  var KEY=CLIENT?'lf-scene-v1-client':'lf-scene-v1',S={};
   try{S=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){S={}}
   S.a=S.a||{};
   function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
@@ -297,25 +346,45 @@ body{background:#192E33;margin:0}
   var Q=[
     {t:"Tu concours chez les hommes ou chez les femmes ?",h:"Les catégories ne sont pas les mêmes.",g:[{k:"sexe",o:[["h","Hommes"],["f","Femmes"]]}]},
     {t:"Quel âge as-tu ?",h:"Il existe des classes junior et masters selon les fédérations.",g:[{k:"age",o:[["m18","Moins de 18 ans"],["18-22","18 à 22 ans"],["23-39","23 à 39 ans"],["40+","40 ans et plus"]]}]},
-    {t:"Où en es-tu à l'entraînement ?",h:"",g:[
+    {t:"Où en es-tu à l'entraînement ?",h:"Une première scène se construit sur plusieurs années de muscle, pas sur une prépa.",g:[
       {k:"anc",l:"Je m'entraîne sérieusement depuis",o:[["0","Moins d'un an"],["1","1 à 3 ans"],["3","3 à 5 ans"],["5","Plus de 5 ans"]]},
       {k:"seances",l:"Séances par semaine",o:[["3","3 ou moins"],["4","4"],["5","5"],["6","6 ou plus"]],row:1}]},
-    {t:"Où en es-tu physiquement aujourd'hui ?",h:"Sois honnête, c'est ce qui fixe la durée de ta prépa.",g:[
-      {k:"seche",o:[["sec","Assez sec","Mes abdos sont visibles sans contracter fort"],["moyen","Entre les deux","Un peu de gras, on devine mes abdos"],["gras","Du gras à perdre","Mes abdos ne sont pas visibles"],["loin","Beaucoup de poids à perdre","Je pars de loin, en net surpoids"]]},
+    {t:"Où en es-tu physiquement aujourd'hui ?",h:"Sois honnête, c'est ce qui fixe le point de départ et la durée de ta prépa.",g:[
+      {k:"masse",l:"Ma masse musculaire",o:[["peu","Encore légère"],["ok","Correcte"],["bcp","Importante pour mon gabarit"]]},
+      {k:"seche",l:"Mon niveau de gras",o:[["sec","Assez sec","Mes abdos sont visibles sans contracter fort"],["moyen","Entre les deux","Un peu de gras, on devine mes abdos"],["gras","Du gras à perdre","Mes abdos ne sont pas visibles"],["loin","Beaucoup de poids à perdre","Je pars de loin, en net surpoids"]]},
       {k:"mesures",num:1}]},
     {t:"Quel physique t'attire le plus ?",h:"Le premier critère, c'est ton goût : la catégorie que tu as envie de présenter.",g:[{k:"cat",cat:1}]},
-    {only:function(){return S.a.sexe!=='f'},t:"Et ton physique aujourd'hui ?",h:"Le goût passe en premier. Ta ligne, ta masse et ton bas du corps affinent ensuite le choix.",g:[
-      {k:"ligne",l:"Ma ligne",o:[["longi","Longiligne","Membres longs, silhouette élancée"],["brevi","Bréviligne","Plus compact, plus trapu"],["entre","Entre les deux ou je ne sais pas"]]},
-      {k:"masse",l:"Ma masse musculaire",o:[["peu","Encore légère"],["ok","Correcte"],["bcp","Importante pour mon gabarit"]]},
-      {k:"bas",l:"Mon bas du corps",o:[["ok","Au niveau du haut"],["retard","En retard sur le haut"],["non","Peu ou pas travaillé"]]}]},
-    {only:function(){return S.a.sexe==='f'},t:"Et ton physique aujourd'hui ?",h:"Le goût passe en premier. Ta masse et ta répartition affinent ensuite le choix.",g:[
-      {k:"masse",l:"Ma masse musculaire",o:[["peu","Encore légère"],["ok","Correcte"],["bcp","Importante pour mon gabarit"]]},
-      {k:"repart",l:"Ma répartition",o:[["bas","Mon bas du corps domine"],["equil","Haut et bas équilibrés"],["haut","Mon haut du corps domine"]]}]},
+    {t:"Pourquoi une compétition ?",h:"Pas de bonne ou de mauvaise réponse : ça change juste ce qu'on te conseille.",g:[
+      {k:"but",l:"Ce que je cherche",o:[["scene","Le présenter sur scène, devant des juges"],["physique","Surtout avoir un physique ouf, la scène est un plus"],["nsp","Je ne sais pas encore"]]},
+      {k:"fier",l:"Aujourd'hui, je suis fier de mon physique",o:[["oui","Oui"],["moy","En partie"],["non","Pas vraiment"]],row:1},
+      {k:"alim",l:"Mon rapport à l'alimentation aujourd'hui",o:[["ok","Serein"],["moy","Parfois compliqué"],["dur","Compliqué en ce moment"]],row:1},
+      {k:"deficit",l:"Un déficit calorique (une sèche)",o:[["jamais","Jamais fait"],["mal","Déjà fait, mal vécu"],["bien","Déjà fait, bien vécu"]],row:1}]},
+    {t:"Ce que tu suis aujourd'hui",h:"Une prépa se pilote avec des chiffres. Réponds à ce que tu fais vraiment, pas à ce que tu aimerais faire.",g:[
+      {k:"s_seances",l:"Je note mes charges et mes répétitions à chaque séance",o:[["o","Oui"],["p","En partie"],["n","Non"]],row:1},
+      {k:"s_nutri",l:"Je suis mes calories et mes macros",o:[["o","Oui"],["p","En partie"],["n","Non"]],row:1},
+      {k:"s_depense",l:"Je suis mes pas par jour et je fais déjà un peu de cardio régulier",o:[["o","Oui"],["p","En partie"],["n","Non"]],row:1},
+      {k:"s_adapt",l:"J'ai adapté mon alimentation à mon entraînement (jours de séance, jours de repos)",o:[["o","Oui"],["p","En partie"],["n","Non"]],row:1}]},
+    {t:"Ce que tu en fais",h:"Suivre ne suffit pas : il faut voir l'évolution, l'analyser et ajuster.",g:[
+      {k:"a_prog",l:"Je vois mes progrès chiffrés d'un mois à l'autre",o:[["o","Oui"],["p","En partie"],["n","Non"]],row:1},
+      {k:"a_recul",l:"Je prends du recul chaque semaine pour analyser et adapter",o:[["o","Oui"],["p","En partie"],["n","Non"]],row:1},
+      {k:"a_ressenti",l:"Je note comment je me sens (faim, énergie, sommeil, stress) et je le relie à mes résultats",o:[["o","Oui"],["p","En partie"],["n","Non"]],row:1},
+      {k:"a_mesure",l:"Je me pèse chaque matin à jeun, je regarde la moyenne de la semaine, et je prends des photos dans les mêmes conditions",o:[["o","Oui"],["p","En partie"],["n","Non"]],row:1}]},
+    {t:"Le posing",h:"Sur scène on juge ce que tu montres : c'est une compétence à part.",g:[
+      {k:"p_freq",l:"Je travaille mon posing",o:[["souvent","Plusieurs fois par semaine"],["parfois","De temps en temps"],["jamais","Jamais"]],row:1},
+      {k:"p_poses",l:"Je connais exactement les poses de ma catégorie et de ma fédération",o:[["o","Oui"],["p","En partie"],["n","Non"]],row:1}]},
+    {t:"Ton quotidien tiendrait-il ?",h:"Une prépa dure des mois et ne s'arrête pas le jour J : il y a aussi l'après.",g:[
+      {k:"vie",l:"Pour les prochains mois, mon quotidien (travail, famille, déplacements)",o:[["ok","Me le permet"],["moy","Demande quelques arrangements"],["dur","Est compliqué en ce moment"]]},
+      {k:"temps",l:"Mon travail me laisse du temps pour moi",o:[["ok","Oui, assez"],["moy","Juste"],["non","Presque pas"]],row:1},
+      {k:"stress",l:"Mon niveau de stress et de charge mentale en ce moment",o:[["bas","Faible"],["moy","Moyen"],["haut","Élevé"]],row:1},
+      {k:"deplace",l:"Je voyage ou je mange au restaurant",o:[["rare","Rarement"],["parfois","Parfois"],["tjs","Presque tout le temps"]],row:1},
+      {k:"blessure",l:"Blessure ou restriction (médicale, alimentaire, autre)",o:[["non","Aucune"],["leger","Oui, gérable"],["forte","Oui, importante"]],row:1},
+      {k:"aide",l:"Pour ma prépa",o:[["seul","Je veux tout faire seul"],["conseil","Je demande des conseils quand je bloque"],["deleguer","Je suis prêt à déléguer et à me faire accompagner"]]},
+      {k:"sommeil",l:"Je dors en moyenne 7 heures ou plus",o:[["o","Oui"],["p","En partie"],["n","Non"]],row:1}]},
     {t:"Où en es-tu avec les produits dopants ?",h:"Cette réponse reste sur ton téléphone, elle ne m'est pas envoyée. Elle sert seulement à savoir quelles fédérations te sont ouvertes.",g:[{k:"nat",o:[["tjs","Je n'en ai jamais pris"],["10+","J'ai arrêté depuis 10 ans ou plus"],["-10","J'ai arrêté depuis moins de 10 ans"],["now","J'en prends actuellement"]]}]},
-    {t:"Où vis-tu, et jusqu'où irais-tu pour un show ?",h:"",g:[
+    {t:"Où vis-tu, et quand te vois-tu sur scène ?",h:"Dis ce que tu as en tête, je te dirai si c'est réaliste.",g:[
       {k:"pays",l:"Je vis en",o:[["BE","Belgique"],["FR","France"],["LU","Luxembourg"],["CH","Suisse"],["XX","Ailleurs"]],row:1},
-      {k:"voyage",l:"Pour ma première compète",o:[["pres","Le plus près possible"],["europe","Prêt à voyager en Europe"]]}]},
-    {t:"Quand te vois-tu sur scène ?",h:"Dis ce que tu as en tête, je te dirai si c'est réaliste.",g:[{k:"quand",o:[["print","Au printemps 2027"],["aut","À l'automne 2027"],["2028","En 2028"],["nsp","Je ne sais pas encore"]]}]}
+      {k:"voyage",l:"Pour ma première compète",o:[["pres","Le plus près possible"],["europe","Prêt à voyager en Europe"],["monde","Prêt à aller partout dans le monde"]]},
+      {k:"quand",l:"Je me vois sur scène",o:[["print","Au printemps 2027"],["aut","À l'automne 2027"],["2028","En 2028"],["nsp","Je ne sais pas encore"]]}]}
   ];
   var i=0;
 
@@ -365,7 +434,7 @@ body{background:#192E33;margin:0}
     var j=i+1;while(j<Q.length&&Q[j].only&&!Q[j].only())j++;
     if(j<Q.length){i=j;render();return}
     $('bar').style.width='100%';
-    if(S.ok){road()}else{show('s-gate')}
+    if(S.ok||CLIENT){road()}else{show('s-gate')}
   }
   $('go').onclick=function(){i=0;show('s-quiz');render()};
   $('next').onclick=next;
@@ -400,7 +469,7 @@ body{background:#192E33;margin:0}
     ["2027-09-18","18 et 19 septembre 2027","Grand Prix Rome Natural Gladiator","Rome","IT","NBFI",T_PM,NC,1],
     ["2027-09-24","24 et 25 septembre 2027","Open Grand Prix of the Netherlands","Ede","NL","INBA Netherlands",T_PM,NC,1],
     ["2027-09-24","24 et 25 septembre 2027","Victoria Natural Cup","Košice","SK","SANK",T_PM,NC,1],
-    ["2027-09-25","Fin septembre 2027, date non annoncée","Heroes Cup","Montargis","FR","WNBF France",T_WNBF,NC+" · En 2026 : 26 et 27 septembre",1],
+    ["2027-09-25","25 et 26 septembre 2027","Heroes Cup","Montargis","FR","WNBF France",T_WNBF,"Sur qualification ou Pro-Am"],
     ["2027-10-01","1er et 2 octobre 2027","Grand Prix de France","Saint-Brice-sous-Forêt","FR","INBA France",T_PM,NC,1],
     ["2027-10-08","8 au 10 octobre 2027","Campionato Nazionale + International Championship","Florence","IT","NBFI",T_PM,NC,1],
     ["2027-10-09","9 et 10 octobre 2027","SuperNaturals Open International","lieu à venir","UK","WNBF UK",T_WNBF,"Sans qualification"],
@@ -409,10 +478,39 @@ body{background:#192E33;margin:0}
     ["2027-10-16","16 et 17 octobre 2027","Natural Cup","Montady (Hérault)","FR","AFBBN",T_PM,"Calendrier prévisionnel"],
     ["2027-10-23","23 octobre 2027","Belgian Championships","Bredene","BE","NCOBB",T_PM,""],
     ["2027-10-23","23 octobre 2027","Monaco Open International Championships","Monaco","MC","WNBF",T_WNBF,"Conditions d'inscription à vérifier"],
-    ["2027-10-30","30 octobre 2027","DFAC European Championships","Erding, près de Munich","DE","DFAC",T_PM,""]
+    ["2027-10-30","30 octobre 2027","DFAC European Championships","Erding, près de Munich","DE","DFAC",T_PM,""],
+    ["2027-04-17","17 avril 2027","Miami Natural Muscle Mayhem","Miami","US","WNBF",T_WNBF,NC,1],
+    ["2027-04-22","22 au 23 avril 2027","TDVG 1. Natural Classic","Gaziantep","TR","TDVG",T_PM,NC,1],
+    ["2027-05-01","1er au 31 mai 2027","Natural Show AFBBN","Le Perray-en-Yvelines (78) (lieu à confirmer)","FR","AFBBN",T_PM,"Sur qualification ou Pro-Am"],
+    ["2027-05-01","1er mai 2027","Hudson Valley Spring Spectacular","Hudson Valley (NY ?)","US","WNBF",T_WNBF,""],
+    ["2027-05-08","8 mai 2027","ANB Victoria State Pro Qualifier (Season A)","Melbourne (Lower Plenty)","AU","ANB",T_PM,"Sur qualification ou Pro-Am"],
+    ["2027-05-08","8 mai 2027","Season A","Melbourne (Moonee Ponds)","AU","WNBF Australia",T_WNBF,""],
+    ["2027-05-15","15 au 16 mai 2027","ANB New South Wales State Pro Qualifier (Season A)","lieu à venir","AU","ANB",T_PM,NC+" · Sur qualification ou Pro-Am",1],
+    ["2027-05-15","15 mai 2027","Season A","Brisbane","AU","WNBF Australia",T_WNBF,""],
+    ["2027-05-22","22 mai 2027","Majstrovstvá Slovenska v Naturálnej kulturistike a fitness","non lue (lieu : MsKS Benedeka Csaplára)","SK","SANK",T_PM,NC,1],
+    ["2027-05-29","29 mai 2027","ANB North Queensland Pro Qualifier","Townsville (The Townsville Collective)","AU","ANB",T_PM,"Sur qualification ou Pro-Am"],
+    ["2027-05-29","29 au 30 mai 2027","INBA Mexico","Mexico (Centro Cultural Carranza)","MX","INBA-PNBA",T_PM,"Sur qualification ou Pro-Am"],
+    ["2027-06-12","12 juin 2027","Natural Columbia Classic","?","US","WNBF",T_WNBF,""],
+    ["2027-06-18","18 au 19 juin 2027","INBA-PNBA World Championships 2027","Šamorín","SK","INBA-PNBA",T_PM,NC+" · Sur qualification ou Pro-Am",1],
+    ["2027-06-26","26 juin 2027","WNBF Hercules Open Pro & Masters Pro Am","lieu à venir","US","WNBF",T_WNBF,NC+" · Sur qualification ou Pro-Am",1],
+    ["2027-07-17","17 juillet 2027","WNBF Shannon Kelly Classic","lieu à venir","US","WNBF",T_WNBF,"Sur qualification ou Pro-Am"],
+    ["2027-08-07","7 août 2027","WNBF LA Natural Muscle Mayhem","Los Angeles","US","WNBF",T_WNBF,NC+" · Sur qualification ou Pro-Am",1],
+    ["2027-08-21","21 août 2027","The Open Natural 2027","Kirkland (WA)","US","The Open Natural",T_PM,"Sur qualification ou Pro-Am"],
+    ["2027-09-01","1er au 30 septembre 2027","WNBF European Championships Pro-Am 2027","Tarragone","ES","WNBF-EUROPE",T_WNBF,"Sur qualification ou Pro-Am"],
+    ["2027-09-05","5 septembre 2027","Universe","Los Angeles","US","Physique Mania",T_PM,""],
+    ["2027-09-25","25 septembre 2027","WNBF Sands of Strength","lieu à venir","US","WNBF",T_WNBF,"Sur qualification ou Pro-Am"],
+    ["2027-10-02","2 octobre 2027","Season C","Brisbane","AU","WNBF Australia",T_WNBF,""],
+    ["2027-10-17","17 octobre 2027","Season C","Melbourne (Moonee Ponds)","AU","WNBF Australia",T_WNBF,""],
+    ["2027-10-22","22 au 23 octobre 2027","INBA-PNBA European Championships 2027","Bakou","AZ","INBA Azerbaïdjan",T_PM,NC+" · Sur qualification ou Pro-Am",1],
+    ["2027-10-29","29 au 31 octobre 2027","World Championships Am/Pro Physique Mania 2027","Venise","IT","Physique Mania",T_PM,""],
+    ["2027-12-04","4 au 5 décembre 2027","Olympians Natural Power Championship NBFI 2027","Florence","IT","NBFI",T_PM,NC,1],
+    ["2027-12-06","6 décembre 2027","Winter Cup","Brendola","IT","AINBB",T_PM,""],
+    ["2028-06-30","30 juin au 2 juillet 2028","European Championships Amateur/Pro 2028","Bredene","BE","NCOBB",T_PM,""],
+    ["2027-09-26","26 septembre 2027","WNBF Ireland Open International Championships","lieu à venir","IE","WNBF Ireland",T_WNBF,""]
   ];
-  var PAYS={BE:"Belgique",FR:"France",NL:"Pays-Bas",UK:"Royaume-Uni",IT:"Italie",MC:"Monaco",DE:"Allemagne",ES:"Espagne",SK:"Slovaquie",HU:"Hongrie"};
+  var PAYS={US:"États-Unis",AU:"Australie",MX:"Mexique",TR:"Turquie",AZ:"Azerbaïdjan",IE:"Irlande",BE:"Belgique",FR:"France",NL:"Pays-Bas",UK:"Royaume-Uni",IT:"Italie",MC:"Monaco",DE:"Allemagne",ES:"Espagne",SK:"Slovaquie",HU:"Hongrie"};
   // Pays « près de chez moi » : le sien puis les voisins
+  var EUROPE=['BE','FR','NL','UK','IT','MC','DE','ES','SK','HU','IE'];
   var PRES={BE:["BE","FR","NL","DE"],FR:["FR","BE","MC"],LU:["BE","FR","DE"],CH:["FR","IT","DE"],XX:[]};
 
   /* ---------- Le calcul ---------- */
@@ -426,13 +524,32 @@ body{background:#192E33;margin:0}
     r.debutant=(a.anc==='0');
     r.d2028=r.debutant||d.getFullYear()>2027||(d.getFullYear()===2027&&d.getMonth()>=10);
     r.mineur=(a.age==='m18');r.dope=(a.nat==='now');r.wnbf=(a.nat==='tjs'||a.nat==='10+');
+    // Verdict « prêt à faire ta compétition ? » (Leni 06/12/2026) : 6 domaines, chacun de 0 à 100 %. Réponses : o = oui (2), p = en partie (1), n = non (0).
+    var V={o:2,p:1,n:0},sc=function(ks){var t=0,m=0;ks.forEach(function(k){if(a[k]!=null){t+=V[a[k]];m+=2}});return m?t/m:0};
+    var D={};
+    D.base=(a.anc==='0'?0:a.anc==='1'?.5:1)*.5+(a.masse==='peu'?0:a.masse==='ok'?.8:1)*.3+(a.seche==='loin'?0:a.seche==='gras'?.6:1)*.2;
+    D.suivi=sc(['s_seances','s_nutri','s_depense','s_adapt']);
+    D.analyse=sc(['a_prog','a_recul','a_ressenti','a_mesure']);
+    D.posing=(a.p_freq==='souvent'?1:a.p_freq==='parfois'?.5:0)*.5+sc(['p_poses'])*.5;
+    D.mental=((a.but==='scene'?1:a.but==='nsp'?.5:.2)+(a.fier==='non'?.5:1)+(a.deficit==='mal'?.3:a.deficit==='jamais'?.7:1)+(a.alim==='dur'?0:a.alim==='moy'?.6:1))/4;
+    var VI=[(a.vie==='ok'?1:a.vie==='moy'?.6:.2),(a.temps==='ok'?1:a.temps==='moy'?.6:.2),(a.stress==='bas'?1:a.stress==='moy'?.6:.2),(a.deplace==='rare'?1:a.deplace==='parfois'?.7:.35)];
+    // moyenne et point le plus faible à parts égales : un seul gros frein (stress élevé, aucun temps) compte vraiment
+    D.vie=((VI[0]+VI[1]+VI[2]+VI[3])/4*.5+Math.min.apply(null,VI)*.5)*.75+sc(['sommeil'])*.25;
+    D.aide=(a.aide==='deleguer'?1:a.aide==='conseil'?.7:.3);
+    r.D=D;
+    var TXT={base:"ta base : plus de muscle et un point de départ plus proche avant la sèche",suivi:"ton suivi : carnet de séances, calories et macros, dépense, alimentation ajustée à l'entraînement",analyse:"ton analyse : voir tes progrès en chiffres, prendre du recul chaque semaine, ajuster",posing:"ton posing : travailler souvent et connaître les poses de ta catégorie et de ta fédération",mental:"ton projet : savoir pourquoi tu montes sur scène, et comment tu vis un déficit",vie:"ton cadre de vie : du temps, moins de stress et de charge mentale, des déplacements et des repas au restaurant qu'on peut cadrer, du sommeil",aide:"ta façon de te faire aider : poser des questions, déléguer, avoir un regard extérieur"};
+    var gaps=[];['base','suivi','analyse','mental','aide','vie','posing'].forEach(function(k){if(D[k]<.6)gaps.push(TXT[k])});
+    if(a.blessure==='forte')gaps.push("ta blessure ou ta restriction : fais-la évaluer par un professionnel de santé avant de te lancer, elle change le plan");
+    r.gaps=gaps;
+    // off (construire d'abord) : base trop faible ; process : le cadre manque ; prêt sinon
+    r.alim=(a.alim==='dur');
+    r.verdict=(r.dope||r.alim||a.anc==='0'||(a.anc==='1'&&a.masse==='peu')||a.seche==='loin'||D.base<.45)?'pas':(gaps.length>=3||D.suivi<.35||D.analyse<.35?'presque':(gaps.length?'oui_mais':'pret'));
     return r;
   }
   function li(ol,html){var e=document.createElement('li');e.innerHTML=html;ol.appendChild(e)}
 
   function road(){
     var a=S.a,r=compute(),f=(a.sexe==='f');
-    $('r-hello').textContent=S.prenom?('Ta feuille de route, '+S.prenom):'Ta feuille de route';
 
     // 1. Catégorie
     var cats={mp:["Men's Physique","On juge le haut du corps : épaules, dos, taille fine. Les jambes ne sont pas jugées et il y a peu de poses à apprendre. Travaille en priorité tes poses de face, de dos et tes transitions."],
@@ -483,7 +600,7 @@ body{background:#192E33;margin:0}
       nom=r.wnbf?W:N}
     $('r-cat').textContent=nom;
     $('r-cat-p').textContent=pre+txt+post+autre;
-    $('r-cat-n').textContent="C'est ton point de départ, pas un verdict. Vérifie aussi que ta fédération propose cette catégorie, et regarde les classes "+(a.age==='m18'?"teen ou junior":a.age==='18-22'?"junior":(a.age==='40+'?"masters":"débutants"))+".";
+    $('r-cat-n').textContent="C'est ton point de départ, pas une décision définitive. Vérifie aussi que ta fédération propose cette catégorie, et regarde les classes "+(a.age==='m18'?"teen ou junior":a.age==='18-22'?"junior":(a.age==='40+'?"masters":"débutants"))+".";
 
     // 2. Fédération
     if(r.dope){
@@ -520,15 +637,26 @@ body{background:#192E33;margin:0}
       if(a.quand==='2028'&&!r.d2028)wn=(wn?wn+" ":"")+"Tu visais 2028 : bonne nouvelle, 2027 est jouable si tu le veux.";
     }
     if(r.mineur)wn=(wn?wn+" ":"")+"Monter sur scène avant 18 ans, c'est tout à fait possible : regarde la classe teen ou junior de ta fédération et l'âge minimum dans son règlement.";
-    if(r.dope)head="Catégorie et posing d'abord";
-    sub=nom+" · "+$('r-fed').textContent;
+    var VH={pret:"Tu es prêt à faire ta compétition",oui_mais:"Oui, mais fais attention à "+(r.gaps.length>1?"deux points":"un point"),presque:"Pas encore : il te manque du cadre et des process",pas:r.dope?"Pas en fédération naturelle":r.alim?"Pas maintenant : ton rapport à l'alimentation d'abord":"Pas maintenant : une période de construction d'abord"};
+    head=VH[r.verdict];
+    var ALL=" Un projet de compète, c'est la construction, la sèche, le jour J et l'après : la phase de récupération après la scène (en surplus, ou au minimum au maintien) et le retour à la vie normale. Le but est d'y arriver et d'en sortir en bonne santé.";
+    if(r.verdict==='pret')sub="Ta base, ton suivi, ton analyse et ton cadre tiennent la route : tu peux te lancer dans une préparation, la tenir et la mener jusqu'à l'après."+ALL;
+    else if(r.verdict==='oui_mais')sub="Tu peux te lancer, à condition de régler "+(r.gaps.length>1?"ces deux points":"ce point")+" : "+r.gaps.join(" ; ")+". Rien ne t'empêche de commencer, il faut juste mettre ces process en place."+ALL;
+    else if(r.verdict==='presque')sub="Ta base est là, mais pour tenir et réussir une prépa il faut t'investir davantage et installer un cadre. À renforcer : "+r.gaps.join(" ; ")+"."+ALL;
+    else if(r.dope)sub="Les fédérations naturelles testées te sont fermées tant que tu prends des produits. Le reste (catégorie, posing, déroulé) reste valable."+ALL;
+    else if(r.alim)sub="Une prépa met l'alimentation sous pression : prends d'abord le temps d'en parler avec un professionnel de santé, et de retrouver un rapport serein à la nourriture. C'est la première condition pour qu'une compétition se passe bien, avant le muscle ou la date."+ALL;
+    else sub="Une période de off, pour construire du muscle et partir d'un meilleur point de départ, te servira plus qu'une prépa tout de suite. Ce qui fera la différence le jour J, c'est le muscle construit maintenant."+(r.gaps.length?" À travailler pendant ce temps : "+r.gaps.join(" ; ")+".":"")+ALL;
+    var PRF={pret:'Profil athlète',oui_mais:'Athlète en devenir',presque:'Pratiquant avancé',pas:'Pratiquant'}[r.verdict];
+    $('r-hello').textContent=PRF+(S.prenom?' · '+S.prenom:'');
+    var DN=[['base','Ta base (muscle, point de départ)'],['suivi','Ton suivi (séances, nutrition, dépense)'],['analyse','Ton analyse et tes ajustements'],['mental','Ton projet et ton mental'],['aide','Ta façon de te faire aider'],['vie','Ton cadre de vie'],['posing','Ton posing']],dl=$('r-dom');dl.innerHTML='';
+    DN.forEach(function(d){var v=r.D[d[0]],e=document.createElement('li');e.innerHTML='<span class="d"></span><span></span><span class="t"></span>';e.children[0].textContent=v>=.75?'Solide':v>=.6?'Correct':v>=.35?'À renforcer':'À construire';e.children[1].textContent=d[1];dl.appendChild(e)});
     $('r-when').textContent=when;$('r-when-p').textContent=wp;$('r-when-n').textContent=wn;$('r-when-n').hidden=!wn;
     $('r-head').textContent=head;$('r-sub').textContent=sub;
 
     // Shows : après la date réaliste, dans la zone choisie, fédération ouverte
     var ul=$('r-shows');ul.innerHTML='';var note='';
     if(!r.dope&&!r.d2028){
-      var zone=(a.voyage==='pres')?PRES[a.pays]:null;
+      var zone=(a.voyage==='pres')?PRES[a.pays]:(a.voyage==='europe'?EUROPE:null);
       var L=SHOWS.filter(function(s){return new Date(s[0])>=r.tot&&(!zone||zone.indexOf(s[4])>-1)&&(r.wnbf||s[5].indexOf('WNBF')<0)});
       // Les 3 mis en avant : son pays d'abord, dates confirmées d'abord, puis par date. Le reste dans « Voir les autres shows ».
       L.sort(function(x,y){var hx=(x[4]===a.pays?0:1),hy=(y[4]===a.pays?0:1);var qx=/qualification/.test(x[7])&&!/Sans/.test(x[7])?1:0,qy=/qualification/.test(y[7])&&!/Sans/.test(y[7])?1:0;return qx-qy||hx-hy||((x[8]||0)-(y[8]||0))||(x[0]<y[0]?-1:1)});
@@ -546,18 +674,52 @@ body{background:#192E33;margin:0}
 
     // 5. Étapes
     var ol=$('r-steps');ol.innerHTML='';
+    var ACT={
+      base:"<b>Construis ta base.</b> Quelques mois en phase de construction (off) avec un programme suivi et la progression de tes charges, avant de penser à la sèche. Refais ce test ensuite.",
+      suivi:"<b>Installe ton suivi.</b> Note chaque séance (charges, répétitions, réglages), pèse ton alimentation deux semaines pour connaître tes calories et tes macros, compte tes pas par jour, et ajuste ton alimentation selon tes jours de séance et de repos.",
+      analyse:"<b>Prends du recul chaque semaine.</b> Compare tes chiffres à ceux d'il y a 4 semaines, note ce que tu ajustes, et garde les mêmes conditions de pesée, de mesure et de photo.",
+      mental:"<b>Clarifie ton projet.</b> Écris pourquoi tu veux monter sur scène (la présenter devant des juges, pas seulement avoir un beau physique), et vois comment tu vis un déficit avant de t'engager : c'est ce qui fait tenir ou lâcher.",
+      aide:"<b>Décide ce que tu délègues.</b> Programme, alimentation, posing, ajustements : un regard extérieur voit ce que tu ne vois pas, et poser des questions fait gagner des mois. Choisis à qui tu les poses.",
+      vie:"<b>Protège ton cadre.</b> Regarde ton agenda des six prochains mois (travail, voyages, famille) et protège ton sommeil : une prépa ne tient pas sur un quotidien qui déborde.",
+      posing:"<b>Apprends les poses.</b> Prends celles de ta catégorie dans le règlement de ta fédération et travaille-les 10 minutes après tes séances"+(f?"":" (le guide posing gratuit te montre chaque pose, fiche 4)")+"."};
+    var ord=Object.keys(ACT).sort(function(x,y){return r.D[x]-r.D[y]}).filter(function(k){return r.D[k]<.75});
+    ord.slice(0,5).forEach(function(k){li(ol,ACT[k])});
     li(ol,"<b>Lis le règlement</b> de ta fédération : catégories, poses, tenue, tests.");
-    li(ol,"<b>Commence le posing aujourd'hui</b>, 10 minutes après tes séances."+(f?"":" Le guide posing gratuit te montre chaque pose (fiche 4)."));
-    li(ol,r.debutant||r.d2028?"<b>Installe tes bases</b> : programme suivi, carnet de séance, alimentation pesée, photos et pesées chaque semaine.":"<b>Fixe ta date et compte à rebours</b>, avec une marge de quelques semaines.");
-    li(ol,"<b>Fais vérifier ton point de départ</b> par quelqu'un qui a l'œil : masse musculaire, points forts, catégorie.");
+    li(ol,r.verdict==='pret'?"<b>Fixe ta date</b> et compte à rebours, avec une marge de quelques semaines.":r.verdict==='oui_mais'?"<b>Règle ces points</b>, puis fixe ta date avec une marge de quelques semaines.":"<b>Refais le test</b> dans quelques semaines : tu verras où tu en es.");
     li(ol,"<b>Ne pars pas seul</b>, surtout la première fois (fiche 6).");
 
     // Offre : pas pour qui prend des produits. Mineurs : offre affichée, un parent valide le contrat (Leni 29/11 : les teens sur scène, c'est OK).
-    $('r-offer-wrap').hidden=r.dope;$('o-m').hidden=!r.mineur;
-    var tard=(r.debutant||r.d2028);
-    $('o-label').textContent=tard?"Et maintenant":"Sur scène en 2027";
-    $('o-h').textContent=tard?"On regarde ton point de départ":"Je paie ta compète";
-    $('o-p').textContent=tard?"Une première scène se prépare bien avant la sèche : c'est le muscle construit maintenant qui fera la différence le jour J. Écris-moi, on regarde où tu en es et ce qu'il te faut pour y arriver.":"Si tu démarres mon accompagnement (payant) pour préparer ta compète et que tu montes sur scène en 2027, je te rembourse tes frais (licence, inscription, test antidopage, tan) jusqu'à 400 €. Le prix de la compète ne doit pas être la raison qui t'empêche de monter.";
+    var DNN={base:'Base',suivi:'Suivi',analyse:'Analyse',mental:'Mental et projet',aide:'Aide',vie:'Cadre de vie',posing:'Posing'};
+    var LB=function(v){return v>=.75?'solide':v>=.6?'correct':v>=.35?'à renforcer':'à construire'};
+    var buildSum=function(){
+      var obj=($('rv-obj')&&$('rv-obj').value||'').trim();
+      var T=['TEST DE PRÊT — '+(S.prenom?S.prenom:'élève'),'Verdict : '+head,'Catégorie visée : '+nom+' · échéance : '+when,'',
+        'Domaines : '+Object.keys(DNN).map(function(k){return DNN[k]+' '+LB(r.D[k])}).join(' · '),
+        'Pourquoi la compète : '+({scene:'la présenter sur scène',physique:'surtout un physique ouf',nsp:'ne sait pas encore'}[a.but]||'')+' · fier du physique : '+({oui:'oui',moy:'en partie',non:'pas vraiment'}[a.fier]||'')+' · déficit : '+({jamais:'jamais fait',mal:'mal vécu',bien:'bien vécu'}[a.deficit]||'')+' · rapport à l\'alimentation : '+({ok:'serein',moy:'parfois compliqué',dur:'compliqué'}[a.alim]||''),
+        'Situation : travail '+({ok:'laisse du temps',moy:'juste',non:'presque pas de temps'}[a.temps]||'')+' · stress '+({bas:'faible',moy:'moyen',haut:'élevé'}[a.stress]||'')+' · voyages/restos '+({rare:'rarement',parfois:'parfois',tjs:'presque tout le temps'}[a.deplace]||'')+' · blessure/restriction '+({non:'aucune',leger:'gérable',forte:'importante'}[a.blessure]||''),
+        'Aide : '+({seul:'veut tout faire seul',conseil:'demande des conseils',deleguer:'prêt à déléguer'}[a.aide]||''),
+        'Ancienneté : '+a.anc+' · séances/sem : '+a.seances+' · quand : '+a.quand+' · pays : '+a.pays,
+        'À renforcer : '+(r.gaps.length?r.gaps.join(' ; '):'rien de bloquant')];
+      if(obj)T.push('','Mon objectif : '+obj);
+      if($('rv-prog')&&$('rv-prog').checked)T.push('J\'ai un ancien programme à te montrer.');
+      return T.join('\n');
+    };
+    var copyTxt=function(t,btn,msg){try{navigator.clipboard.writeText(t)}catch(e){var x=document.createElement('textarea');x.value=t;document.body.appendChild(x);x.select();try{document.execCommand('copy')}catch(e2){};document.body.removeChild(x)}btn.textContent=msg};
+    if(CLIENT){
+      $('r-sum').value=buildSum();
+      $('r-copy').onclick=function(){$('r-sum').value=buildSum();copyTxt($('r-sum').value,$('r-copy'),'Copié')};
+    }else{
+      $('rv-go').onclick=function(){copyTxt(buildSum(),$('rv-go'),'Résumé copié : colle-le dans le DM');window.open('https://ig.me/m/leni_fit_','_blank','noopener')};
+    }
+    $('r-posing').hidden=CLIENT||(r.D.posing>=.6);
+    $('r-review').hidden=CLIENT||r.dope;$('rv-minor').hidden=!r.mineur;
+    $('r-client').hidden=!CLIENT;
+    $('r-offer-wrap').hidden=r.dope||CLIENT;$('o-m').hidden=!r.mineur;
+    var tard=(r.debutant||r.d2028||r.verdict==='pas');
+    $('o-label').textContent="Et maintenant";
+    $('o-h').textContent="On optimise ta marche à suivre";
+    $('o-p').textContent=(r.verdict==='pas'?"Ta marche à suivre commence par la construction : c'est le muscle bâti maintenant qui fera la différence le jour J. ":"Ta marche à suivre est un point de départ. ")+"En appel, on la revoit ensemble, on l'optimise pour ta situation, et on décide si on la met en place avec moi. Si on ne le fait pas, tu repars quand même avec un avis clair.";
+    $('o-c').textContent="Si tu démarres mon accompagnement (payant, le prix se voit en appel) et que tu montes sur scène en 2027 dans une fédération naturelle testée, je rembourse tes frais de compète (licence, inscription, test antidopage, tan) jusqu'à 400 €, sur reçus après la scène.";
     $('o-c').hidden=tard;
     show('s-road');
     return r;
@@ -576,12 +738,12 @@ body{background:#192E33;margin:0}
     S.prenom=pr;S.ok=1;save();
     var r=road(),a=S.a;
     // La réponse sur les produits n'est jamais envoyée.
-    var d={type:'scene',prenom:pr,email:em,instagram:ig,sexe:a.sexe==='f'?'femme':'homme',age:a.age,anciennete:a.anc,seances:a.seances,taille:a.taille||'',poids:a.poids||'',seche:a.seche,gout:a.cat,categorie:$('r-cat').textContent,ligne:a.ligne||'',masse:a.masse||'',bas_du_corps:a.bas||'',repartition:a.repart||'',pays:a.pays,voyage:a.voyage,quand:a.quand,echeance:$('r-when').textContent,source:SRC,consentement:'oui'};
+    var d={type:'scene',prenom:pr,email:em,instagram:ig,sexe:a.sexe==='f'?'femme':'homme',age:a.age,anciennete:a.anc,seances:a.seances,taille:a.taille||'',poids:a.poids||'',seche:a.seche,gout:a.cat,categorie:$('r-cat').textContent,masse:a.masse||'',but:a.but||'',aide:a.aide||'',fier:a.fier||'',deficit:a.deficit||'',quotidien:a.vie||'',verdict:r.verdict,domaines:['base','suivi','analyse','mental','aide','vie','posing'].map(function(k){return k+':'+Math.round(r.D[k]*100)}).join(' '),pays:a.pays,voyage:a.voyage,quand:a.quand,echeance:$('r-when').textContent,source:SRC,consentement:'oui'};
     if(LIVE){var b=new URLSearchParams();for(var k in d)b.append(k,d[k]==null?'':d[k]);
       try{fetch(HOOK,{method:'POST',mode:'no-cors',body:b}).catch(function(){})}catch(err){}}
   });
 
   // Retour sur la page : la feuille de route déjà débloquée se rouvre directement
-  if(S.ok&&Q.every(done)){road()}
+  if((S.ok||CLIENT)&&Q.every(done)){road()}
 })();
 </script>
