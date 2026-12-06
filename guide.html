@@ -261,6 +261,21 @@ html,body{background:#192E33!important;overflow-x:hidden}
         <div class="gauge-scale"><span>Pratiquant</span><span>Avancé</span><span>Athlète</span></div>
       </div>
     </div>
+    <div class="next gated" id="persoBox" hidden>
+      <div class="label">Je te réponds perso</div>
+      <p style="font-size:14px">3 questions, 30 secondes. Je regarde ton résultat et je t'écris sur Instagram.</p>
+      <div id="persoVideo" hidden style="margin:12px 0"></div>
+      <div id="persoForm">
+        <p style="font-size:13px;font-weight:bold;margin-top:12px">Tu vises la scène ?</p>
+        <div class="choices" id="pScene" role="group" aria-label="Tu vises la scène ?"></div>
+        <p style="font-size:13px;font-weight:bold;margin-top:12px">Ta situation ?</p>
+        <div class="choices" id="pSit" role="group" aria-label="Ta situation ?"></div>
+        <div class="field" style="margin-top:12px;max-width:320px"><label for="pIg">Ton pseudo Instagram</label><input type="text" id="pIg" autocomplete="off" autocapitalize="none" placeholder="@toi"></div>
+        <p style="margin-top:12px"><button class="btn solid" type="button" id="pSend">Envoyer</button></p>
+        <p class="gate-err" id="pErr" role="alert" hidden></p>
+      </div>
+      <p id="pDone" hidden style="font-size:14px;font-weight:bold">Reçu. Je t'écris sur Instagram. Pense à vérifier tes demandes de message.</p>
+    </div>
     <div class="next gated" id="scoreNext" hidden>
       <div class="label">Par où commencer</div>
       <p id="nextText" style="font-size:14px"></p>
@@ -613,6 +628,7 @@ html,body{background:#192E33!important;overflow-x:hidden}
     if(answered>=10&&!S.testSent&&!isClient){S.testSent=true;save();track('test')}
     if(answered>=10&&S.email&&!S.scoreSent&&!isClient){S.scoreSent=true;save();var d={type:'score',email:S.email,instagram:S.ig||'',score:n,profil:profil(n),source:SOURCE,manques:manques()};setTimeout(function(){send(d)},2500)}
     $('scoreN').textContent=n;$('gaugeBar').style.width=(n*10)+'%';
+    if(window.lfPerso)window.lfPerso(n,answered);
     var L,T;
     if(answered===0){L='Réponds aux questions';T="Chaque « oui » te rapproche du profil d'athlète."}
     else if(n<=3){L='Profil : pratiquant';T="Tu as de la motivation, il te manque la structure. C'est là que se cachent les progrès les plus rapides."}
@@ -783,6 +799,29 @@ html,body{background:#192E33!important;overflow-x:hidden}
     err.hidden=true;
     send({type:'lead',prenom:p,email:m,instagram:ig,score:'',profil:'',source:SOURCE,consentement:'oui'});
     S.unlocked=true;S.email=m;S.ig=ig;save();applyLock();score();$('scoreBox').scrollIntoView({behavior:'smooth',block:'start'})});
+  /* « Je te réponds perso » : 3 questions de tri après le résultat (scène, situation, pseudo).
+     Envoyé comme une ligne de type score (onglet Scores), préfixe QUALIF dans la colonne des manques : aucune route Make à ajouter.
+     VIDEO_BIENVENUE : identifiant YouTube de la vidéo courte de Leni ; vide = pas de vidéo. */
+  var VIDEO_BIENVENUE='';
+  (function(){
+    var box=$('persoBox');if(!box)return;
+    var P={scene:'',sit:''};
+    function grp(id,key,opts){var g=$(id);opts.forEach(function(o){var b=el('button','btn',o);b.type='button';b.setAttribute('aria-pressed','false');
+      b.onclick=function(){P[key]=o;g.querySelectorAll('button').forEach(function(x){var on=x===b;x.setAttribute('aria-pressed',on?'true':'false');x.classList.toggle('solid',on)})};g.appendChild(b)})}
+    grp('pScene','scene',['Oui, dans les 12 mois','Oui, un jour','Non, je veux juste progresser']);
+    grp('pSit','sit',['Je travaille','Étudiant ou lycéen','Autre']);
+    if(VIDEO_BIENVENUE){var v=$('persoVideo');v.hidden=false;v.innerHTML='<div style="position:relative;padding-top:56.25%"><iframe src="https://www.youtube-nocookie.com/embed/'+encodeURIComponent(VIDEO_BIENVENUE)+'" title="Un mot de Leni" loading="lazy" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe></div>'}
+    window.lfPerso=function(n,answered){
+      var show=!isClient&&S.unlocked&&answered>=10;box.hidden=!show;if(!show)return;
+      if(S.persoSent){$('persoForm').hidden=true;$('pDone').hidden=false}
+      else if(!$('pIg').value&&S.ig)$('pIg').value=S.ig};
+    $('pSend').onclick=function(){
+      var err=$('pErr'),ig=$('pIg').value.trim().replace(/^@/,'').slice(0,60);
+      if(!P.scene||!P.sit){err.hidden=false;err.textContent='Réponds aux deux questions, ça me permet de te répondre juste.';return}
+      err.hidden=true;var n=0;for(var k in S.quiz)if(S.quiz[k]==='oui')n++;
+      if(ig)S.ig=ig;S.persoSent=true;save();
+      send({type:'score',email:S.email,instagram:S.ig||'',score:n,profil:profil(n),source:SOURCE,manques:'QUALIF scène : '+P.scene+' ; situation : '+P.sit+' | '+manques()});
+      $('persoForm').hidden=true;$('pDone').hidden=false}})();
   /* Avis */
   var fbNote=0;for(var r=1;r<=5;r++)(function(r){var b=el('button',null,String(r));b.type='button';b.setAttribute('aria-pressed','false');b.setAttribute('aria-label',r+' sur 5');
     b.onclick=function(){fbNote=r;$('fbRate').querySelectorAll('button').forEach(function(x,i){x.setAttribute('aria-pressed',i<r?'true':'false')})};$('fbRate').appendChild(b)})(r);
