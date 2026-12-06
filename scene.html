@@ -186,6 +186,23 @@ body{background:#192E33;margin:0}
       <div class="step"><b>5</b><span class="label">Ton plan pour devenir athlète</span><ol id="r-steps"></ol></div>
     </section>
 
+    <section id="r-review" hidden>
+      <div class="big">
+        <div class="label">Pour aller plus loin</div>
+        <h2>Fais revoir ton objectif par Leni</h2>
+        <p>Je regarde ton résultat, tes photos et, si tu veux, ton ancien programme, puis je te propose quelque chose de correct. Tu verras ensuite si tu veux le mettre en place avec moi. C'est gratuit.</p>
+        <div class="f"><label for="rv-obj">Ton objectif, en une phrase</label><input type="text" id="rv-obj" maxlength="200" placeholder="Ex. monter sur scène en Men's Physique à l'automne 2027"></div>
+        <label class="consent" for="rv-prog"><input type="checkbox" id="rv-prog"> J'ai un ancien programme que je peux te montrer</label>
+        <ol class="small">
+          <li>Clique sur le bouton : ton résumé est copié et mon DM Instagram s'ouvre.</li>
+          <li>Colle le résumé, puis envoie tes photos (les poses obligatoires de ta catégorie, de face, de dos et de côté) et ton ancien programme si tu en as un.</li>
+          <li>Tu as ma réponse en vidéo sous 72 h.</li>
+        </ol>
+        <p class="soft small" id="rv-minor">Moins de 18 ans : demande d'abord à un parent avant d'envoyer des photos.</p>
+        <button class="btn solid" id="rv-go" type="button">Copier mon résumé et écrire à Leni</button>
+      </div>
+    </section>
+
     <section id="r-client" hidden>
       <div class="big">
         <div class="label">Pour ton coach</div>
@@ -348,6 +365,10 @@ body{background:#192E33;margin:0}
       {k:"p_poses",l:"Je connais exactement les poses de ma catégorie et de ma fédération",o:[["o","Oui"],["p","En partie"],["n","Non"]],row:1}]},
     {t:"Ton quotidien tiendrait-il ?",h:"Une prépa dure des mois et ne s'arrête pas le jour J : il y a aussi l'après.",g:[
       {k:"vie",l:"Pour les prochains mois, mon quotidien (travail, famille, déplacements)",o:[["ok","Me le permet"],["moy","Demande quelques arrangements"],["dur","Est compliqué en ce moment"]]},
+      {k:"temps",l:"Mon travail me laisse du temps pour moi",o:[["ok","Oui, assez"],["moy","Juste"],["non","Presque pas"]],row:1},
+      {k:"stress",l:"Mon niveau de stress et de charge mentale en ce moment",o:[["bas","Faible"],["moy","Moyen"],["haut","Élevé"]],row:1},
+      {k:"deplace",l:"Je voyage ou je mange au restaurant",o:[["rare","Rarement"],["parfois","Parfois"],["tjs","Presque tout le temps"]],row:1},
+      {k:"blessure",l:"Blessure ou restriction (médicale, alimentaire, autre)",o:[["non","Aucune"],["leger","Oui, gérable"],["forte","Oui, importante"]],row:1},
       {k:"aide",l:"Pour ma prépa",o:[["seul","Je veux tout faire seul"],["conseil","Je demande des conseils quand je bloque"],["deleguer","Je suis prêt à déléguer et à me faire accompagner"]]},
       {k:"sommeil",l:"Je dors en moyenne 7 heures ou plus",o:[["o","Oui"],["p","En partie"],["n","Non"]],row:1}]},
     {t:"Où en es-tu avec les produits dopants ?",h:"Cette réponse reste sur ton téléphone, elle ne m'est pas envoyée. Elle sert seulement à savoir quelles fédérations te sont ouvertes.",g:[{k:"nat",o:[["tjs","Je n'en ai jamais pris"],["10+","J'ai arrêté depuis 10 ans ou plus"],["-10","J'ai arrêté depuis moins de 10 ans"],["now","J'en prends actuellement"]]}]},
@@ -502,11 +523,14 @@ body{background:#192E33;margin:0}
     D.analyse=sc(['a_prog','a_recul','a_ressenti','a_mesure']);
     D.posing=(a.p_freq==='souvent'?1:a.p_freq==='parfois'?.5:0)*.5+sc(['p_poses'])*.5;
     D.mental=((a.but==='scene'?1:a.but==='nsp'?.5:.2)+(a.fier==='non'?.5:1)+(a.deficit==='mal'?.3:a.deficit==='jamais'?.7:1)+(a.alim==='dur'?0:a.alim==='moy'?.6:1))/4;
-    D.vie=(a.vie==='ok'?1:a.vie==='moy'?.6:.2)*.6+sc(['sommeil'])*.4;
+    var VI=[(a.vie==='ok'?1:a.vie==='moy'?.6:.2),(a.temps==='ok'?1:a.temps==='moy'?.6:.2),(a.stress==='bas'?1:a.stress==='moy'?.6:.2),(a.deplace==='rare'?1:a.deplace==='parfois'?.7:.35)];
+    // moyenne et point le plus faible à parts égales : un seul gros frein (stress élevé, aucun temps) compte vraiment
+    D.vie=((VI[0]+VI[1]+VI[2]+VI[3])/4*.5+Math.min.apply(null,VI)*.5)*.75+sc(['sommeil'])*.25;
     D.aide=(a.aide==='deleguer'?1:a.aide==='conseil'?.7:.3);
     r.D=D;
-    var TXT={base:"ta base : plus de muscle et un point de départ plus proche avant la sèche",suivi:"ton suivi : carnet de séances, calories et macros, dépense, alimentation ajustée à l'entraînement",analyse:"ton analyse : voir tes progrès en chiffres, prendre du recul chaque semaine, ajuster",posing:"ton posing : travailler souvent et connaître les poses de ta catégorie et de ta fédération",mental:"ton projet : savoir pourquoi tu montes sur scène, et comment tu vis un déficit",vie:"ton cadre de vie : du temps, du sommeil, un quotidien qui tient plusieurs mois",aide:"ta façon de te faire aider : poser des questions, déléguer, avoir un regard extérieur"};
+    var TXT={base:"ta base : plus de muscle et un point de départ plus proche avant la sèche",suivi:"ton suivi : carnet de séances, calories et macros, dépense, alimentation ajustée à l'entraînement",analyse:"ton analyse : voir tes progrès en chiffres, prendre du recul chaque semaine, ajuster",posing:"ton posing : travailler souvent et connaître les poses de ta catégorie et de ta fédération",mental:"ton projet : savoir pourquoi tu montes sur scène, et comment tu vis un déficit",vie:"ton cadre de vie : du temps, moins de stress et de charge mentale, des déplacements et des repas au restaurant qu'on peut cadrer, du sommeil",aide:"ta façon de te faire aider : poser des questions, déléguer, avoir un regard extérieur"};
     var gaps=[];['base','suivi','analyse','mental','aide','vie','posing'].forEach(function(k){if(D[k]<.6)gaps.push(TXT[k])});
+    if(a.blessure==='forte')gaps.push("ta blessure ou ta restriction : fais-la évaluer par un professionnel de santé avant de te lancer, elle change le plan");
     r.gaps=gaps;
     // off (construire d'abord) : base trop faible ; process : le cadre manque ; prêt sinon
     r.alim=(a.alim==='dur');
@@ -656,18 +680,29 @@ body{background:#192E33;margin:0}
     li(ol,"<b>Ne pars pas seul</b>, surtout la première fois (fiche 6).");
 
     // Offre : pas pour qui prend des produits. Mineurs : offre affichée, un parent valide le contrat (Leni 29/11 : les teens sur scène, c'est OK).
-    if(CLIENT){
-      var DNN={base:'Base',suivi:'Suivi',analyse:'Analyse',mental:'Mental et projet',aide:'Aide',vie:'Cadre de vie',posing:'Posing'};
-      var LB=function(v){return v>=.75?'solide':v>=.6?'correct':v>=.35?'à renforcer':'à construire'};
+    var DNN={base:'Base',suivi:'Suivi',analyse:'Analyse',mental:'Mental et projet',aide:'Aide',vie:'Cadre de vie',posing:'Posing'};
+    var LB=function(v){return v>=.75?'solide':v>=.6?'correct':v>=.35?'à renforcer':'à construire'};
+    var buildSum=function(){
+      var obj=($('rv-obj')&&$('rv-obj').value||'').trim();
       var T=['TEST DE PRÊT — '+(S.prenom?S.prenom:'élève'),'Verdict : '+head,'Catégorie visée : '+nom+' · échéance : '+when,'',
         'Domaines : '+Object.keys(DNN).map(function(k){return DNN[k]+' '+LB(r.D[k])}).join(' · '),
-        'Pourquoi la compète : '+({scene:'la présenter sur scène',physique:'surtout un physique ouf',nsp:'ne sait pas encore'}[a.but]||'')+' · fier du physique : '+({oui:'oui',moy:'en partie',non:'pas vraiment'}[a.fier]||'')+' · déficit : '+({jamais:'jamais fait',mal:'mal vécu',bien:'bien vécu'}[a.deficit]||''),
+        'Pourquoi la compète : '+({scene:'la présenter sur scène',physique:'surtout un physique ouf',nsp:'ne sait pas encore'}[a.but]||'')+' · fier du physique : '+({oui:'oui',moy:'en partie',non:'pas vraiment'}[a.fier]||'')+' · déficit : '+({jamais:'jamais fait',mal:'mal vécu',bien:'bien vécu'}[a.deficit]||'')+' · rapport à l\'alimentation : '+({ok:'serein',moy:'parfois compliqué',dur:'compliqué'}[a.alim]||''),
+        'Situation : travail '+({ok:'laisse du temps',moy:'juste',non:'presque pas de temps'}[a.temps]||'')+' · stress '+({bas:'faible',moy:'moyen',haut:'élevé'}[a.stress]||'')+' · voyages/restos '+({rare:'rarement',parfois:'parfois',tjs:'presque tout le temps'}[a.deplace]||'')+' · blessure/restriction '+({non:'aucune',leger:'gérable',forte:'importante'}[a.blessure]||''),
         'Aide : '+({seul:'veut tout faire seul',conseil:'demande des conseils',deleguer:'prêt à déléguer'}[a.aide]||''),
         'Ancienneté : '+a.anc+' · séances/sem : '+a.seances+' · quand : '+a.quand+' · pays : '+a.pays,
         'À renforcer : '+(r.gaps.length?r.gaps.join(' ; '):'rien de bloquant')];
-      $('r-sum').value=T.join('\n');
-      $('r-copy').onclick=function(){var t=$('r-sum');t.select();try{navigator.clipboard.writeText(t.value)}catch(e){document.execCommand('copy')};$('r-copy').textContent='Copié'};
+      if(obj)T.push('','Mon objectif : '+obj);
+      if($('rv-prog')&&$('rv-prog').checked)T.push('J\'ai un ancien programme à te montrer.');
+      return T.join('\n');
+    };
+    var copyTxt=function(t,btn,msg){try{navigator.clipboard.writeText(t)}catch(e){var x=document.createElement('textarea');x.value=t;document.body.appendChild(x);x.select();try{document.execCommand('copy')}catch(e2){};document.body.removeChild(x)}btn.textContent=msg};
+    if(CLIENT){
+      $('r-sum').value=buildSum();
+      $('r-copy').onclick=function(){$('r-sum').value=buildSum();copyTxt($('r-sum').value,$('r-copy'),'Copié')};
+    }else{
+      $('rv-go').onclick=function(){copyTxt(buildSum(),$('rv-go'),'Résumé copié : colle-le dans le DM');window.open('https://ig.me/m/leni_fit_','_blank','noopener')};
     }
+    $('r-review').hidden=CLIENT||r.dope;$('rv-minor').hidden=!r.mineur;
     $('r-client').hidden=!CLIENT;
     $('r-offer-wrap').hidden=r.dope||CLIENT;$('o-m').hidden=!r.mineur;
     var tard=(r.debutant||r.d2028||r.verdict==='pas');
@@ -693,7 +728,7 @@ body{background:#192E33;margin:0}
     S.prenom=pr;S.ok=1;save();
     var r=road(),a=S.a;
     // La réponse sur les produits n'est jamais envoyée.
-    var d={type:'scene',prenom:pr,email:em,instagram:ig,sexe:a.sexe==='f'?'femme':'homme',age:a.age,anciennete:a.anc,seances:a.seances,taille:a.taille||'',poids:a.poids||'',seche:a.seche,gout:a.cat,categorie:$('r-cat').textContent,masse:a.masse||'',but:a.but||'',aide:a.aide||'',fier:a.fier||'',deficit:a.deficit||'',alim:a.alim||'',quotidien:a.vie||'',verdict:r.verdict,domaines:['base','suivi','analyse','mental','aide','vie','posing'].map(function(k){return k+':'+Math.round(r.D[k]*100)}).join(' '),pays:a.pays,voyage:a.voyage,quand:a.quand,echeance:$('r-when').textContent,source:SRC,consentement:'oui'};
+    var d={type:'scene',prenom:pr,email:em,instagram:ig,sexe:a.sexe==='f'?'femme':'homme',age:a.age,anciennete:a.anc,seances:a.seances,taille:a.taille||'',poids:a.poids||'',seche:a.seche,gout:a.cat,categorie:$('r-cat').textContent,masse:a.masse||'',but:a.but||'',aide:a.aide||'',fier:a.fier||'',deficit:a.deficit||'',quotidien:a.vie||'',verdict:r.verdict,domaines:['base','suivi','analyse','mental','aide','vie','posing'].map(function(k){return k+':'+Math.round(r.D[k]*100)}).join(' '),pays:a.pays,voyage:a.voyage,quand:a.quand,echeance:$('r-when').textContent,source:SRC,consentement:'oui'};
     if(LIVE){var b=new URLSearchParams();for(var k in d)b.append(k,d[k]==null?'':d[k]);
       try{fetch(HOOK,{method:'POST',mode:'no-cors',body:b}).catch(function(){})}catch(err){}}
   });
