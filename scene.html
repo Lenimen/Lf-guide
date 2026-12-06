@@ -1,7 +1,7 @@
 <!-- Outil gratuit « Es-tu prêt à te lancer dans un projet de compète ? » (v2, 06/12/2026) : test de 8 écrans avec verdict (prêt, presque prêt, pas encore), puis feuille de route. Avant : « Ta première compète : par où commencer », test d'orientation en 8 ou 9 questions, feuille de route (catégorie, fédération, échéance, shows vérifiés, budget, étapes) puis 7 fiches. Chargé par la page guide Systeme.io avec ?g=scene, ou ouvert seul. Les shows viennent de calendrier-competitions/shows-2027.csv (dossier du projet), shows en Europe, ceux dont la date n'est pas confirmée par la fédération sont marqués : mettre à jour le tableau SHOWS quand le calendrier bouge. -->
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Es-tu prêt à faire ta compétition ?</title>
+<title>De pratiquant à athlète : es-tu prêt à faire ta compétition ?</title>
 <style>/* Outfit hébergée par l'app, contours fusionnés : la police variable de Google Fonts dessinait mal certaines lettres sur Mac (« a » coupé, Leni 28/11) */@font-face{font-family:'Outfit';font-style:normal;font-weight:400;font-display:swap;src:url(https://app.thelfmethod.com/fonts/outfit-400.woff2) format('woff2')}@font-face{font-family:'Outfit';font-style:normal;font-weight:500;font-display:swap;src:url(https://app.thelfmethod.com/fonts/outfit-500.woff2) format('woff2')}@font-face{font-family:'Outfit';font-style:normal;font-weight:600;font-display:swap;src:url(https://app.thelfmethod.com/fonts/outfit-600.woff2) format('woff2')}@font-face{font-family:'Outfit';font-style:normal;font-weight:700;font-display:swap;src:url(https://app.thelfmethod.com/fonts/outfit-700.woff2) format('woff2')}@font-face{font-family:'Outfit';font-style:normal;font-weight:800;font-display:swap;src:url(https://app.thelfmethod.com/fonts/outfit-800.woff2) format('woff2')}@font-face{font-family:'Outfit';font-style:normal;font-weight:900;font-display:swap;src:url(https://app.thelfmethod.com/fonts/outfit-900.woff2) format('woff2')}</style>
 <style>
 /* THE LF METHOD : pétrole + crème en aplats (marque/DA.md). Un seul thème sombre, comme hub.html et potentiel.html.
@@ -117,7 +117,7 @@ body{background:#192E33;margin:0}
   <div id="s-home">
     <div class="hero">
       <div class="label">Bodybuilding naturel · première scène</div>
-      <h1>Es-tu prêt à faire <em>ta compétition ?</em></h1>
+      <h1>De pratiquant à athlète : <em>es-tu prêt à faire ta compétition ?</em></h1>
       <p class="lede">Une compétition, c'est un projet entier : la construction, la sèche, le jour J et l'après (la remontée des calories, le retour à la vie normale). Peu de gens se demandent s'ils sont prêts à le suivre jusqu'au bout. Réponds à quelques questions : tu as ton verdict, puis la marche à suivre qui va avec.</p>
     </div>
     <ul class="gets">
@@ -125,7 +125,7 @@ body{background:#192E33;margin:0}
       <li><b>2</b><span>La catégorie et la fédération qui te correspondent</span></li>
       <li><b>3</b><span>Une échéance réaliste, avec des shows aux dates vérifiées dans le monde entier</span></li>
       <li><b>4</b><span>Le vrai budget d'une compète</span></li>
-      <li><b>5</b><span>Ton plan pour être prêt, puis 7 fiches pour comprendre le reste</span></li>
+      <li><b>5</b><span>Ton plan pour devenir athlète, puis 7 fiches pour comprendre le reste</span></li>
     </ul>
     <section>
       <button class="btn solid" id="go" type="button">Savoir si je suis prêt · 3 minutes</button>
@@ -183,7 +183,7 @@ body{background:#192E33;margin:0}
         <ul class="shows" id="r-shows"></ul><p class="soft small" id="r-shows-n"></p></div>
       <div class="step"><b>4</b><span class="label">Ton budget compète</span><span class="v">275 à 510 €</span>
         <p>Licence de la fédération (50 à 100 €), inscription au show (100 à 185 € par catégorie), test antidopage (45 à 75 €, souvent en liquide le jour J) et tan (80 à 150 €). Compte environ 400 €, sans le trajet, l'hôtel ni la tenue de scène.</p></div>
-      <div class="step"><b>5</b><span class="label">Ton plan pour être prêt</span><ol id="r-steps"></ol></div>
+      <div class="step"><b>5</b><span class="label">Ton plan pour devenir athlète</span><ol id="r-steps"></ol></div>
     </section>
 
     <section id="r-client" hidden>
@@ -609,7 +609,8 @@ body{background:#192E33;margin:0}
     else if(r.verdict==='presque')sub="Ta base est là, mais pour tenir et réussir une prépa il faut t'investir davantage et installer un cadre. À renforcer : "+r.gaps.join(" ; ")+"."+ALL;
     else if(r.dope)sub="Les fédérations naturelles testées te sont fermées tant que tu prends des produits. Le reste (catégorie, posing, déroulé) reste valable."+ALL;
     else sub="Une période de off, pour construire du muscle et partir d'un meilleur point de départ, te servira plus qu'une prépa tout de suite. Ce qui fera la différence le jour J, c'est le muscle construit maintenant."+(r.gaps.length?" À travailler pendant ce temps : "+r.gaps.join(" ; ")+".":"")+ALL;
-    $('r-hello').textContent=S.prenom?('Ton verdict, '+S.prenom):'Ton verdict';
+    var PRF={pret:'Profil athlète',oui_mais:'Athlète en devenir',presque:'Pratiquant avancé',pas:'Pratiquant'}[r.verdict];
+    $('r-hello').textContent=PRF+(S.prenom?' · '+S.prenom:'');
     var DN=[['base','Ta base (muscle, point de départ)'],['suivi','Ton suivi (séances, nutrition, dépense)'],['analyse','Ton analyse et tes ajustements'],['mental','Ton projet et ton mental'],['aide','Ta façon de te faire aider'],['vie','Ton cadre de vie'],['posing','Ton posing']],dl=$('r-dom');dl.innerHTML='';
     DN.forEach(function(d){var v=r.D[d[0]],e=document.createElement('li');e.innerHTML='<span class="d"></span><span></span><span class="t"></span>';e.children[0].textContent=v>=.75?'Solide':v>=.6?'Correct':v>=.35?'À renforcer':'À construire';e.children[1].textContent=d[1];dl.appendChild(e)});
     $('r-when').textContent=when;$('r-when-p').textContent=wp;$('r-when-n').textContent=wn;$('r-when-n').hidden=!wn;
