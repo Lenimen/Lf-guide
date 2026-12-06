@@ -1,7 +1,7 @@
 <!-- Outil gratuit « Es-tu prêt à te lancer dans un projet de compète ? » (v2, 06/12/2026) : test de 8 écrans avec verdict (prêt, presque prêt, pas encore), puis feuille de route. Avant : « Ta première compète : par où commencer », test d'orientation en 8 ou 9 questions, feuille de route (catégorie, fédération, échéance, shows vérifiés, budget, étapes) puis 7 fiches. Chargé par la page guide Systeme.io avec ?g=scene, ou ouvert seul. Les shows viennent de calendrier-competitions/shows-2027.csv (dossier du projet), shows en Europe, ceux dont la date n'est pas confirmée par la fédération sont marqués : mettre à jour le tableau SHOWS quand le calendrier bouge. -->
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Es-tu prêt pour ta première compète ?</title>
+<title>Es-tu prêt à faire ta compétition ?</title>
 <style>/* Outfit hébergée par l'app, contours fusionnés : la police variable de Google Fonts dessinait mal certaines lettres sur Mac (« a » coupé, Leni 28/11) */@font-face{font-family:'Outfit';font-style:normal;font-weight:400;font-display:swap;src:url(https://app.thelfmethod.com/fonts/outfit-400.woff2) format('woff2')}@font-face{font-family:'Outfit';font-style:normal;font-weight:500;font-display:swap;src:url(https://app.thelfmethod.com/fonts/outfit-500.woff2) format('woff2')}@font-face{font-family:'Outfit';font-style:normal;font-weight:600;font-display:swap;src:url(https://app.thelfmethod.com/fonts/outfit-600.woff2) format('woff2')}@font-face{font-family:'Outfit';font-style:normal;font-weight:700;font-display:swap;src:url(https://app.thelfmethod.com/fonts/outfit-700.woff2) format('woff2')}@font-face{font-family:'Outfit';font-style:normal;font-weight:800;font-display:swap;src:url(https://app.thelfmethod.com/fonts/outfit-800.woff2) format('woff2')}@font-face{font-family:'Outfit';font-style:normal;font-weight:900;font-display:swap;src:url(https://app.thelfmethod.com/fonts/outfit-900.woff2) format('woff2')}</style>
 <style>
 /* THE LF METHOD : pétrole + crème en aplats (marque/DA.md). Un seul thème sombre, comme hub.html et potentiel.html.
@@ -117,15 +117,15 @@ body{background:#192E33;margin:0}
   <div id="s-home">
     <div class="hero">
       <div class="label">Bodybuilding naturel · première scène</div>
-      <h1>Es-tu prêt à te lancer dans <em>un projet de compète ?</em></h1>
-      <p class="lede">Un projet de compète, c'est la construction, la sèche, le jour J et l'après (la remontée des calories, le retour à la vie normale). Peu de gens se demandent s'ils sont prêts à le suivre jusqu'au bout. Réponds à quelques questions : tu as un verdict, puis ta feuille de route.</p>
+      <h1>Es-tu prêt à faire <em>ta compétition ?</em></h1>
+      <p class="lede">Une compétition, c'est un projet entier : la construction, la sèche, le jour J et l'après (la remontée des calories, le retour à la vie normale). Peu de gens se demandent s'ils sont prêts à le suivre jusqu'au bout. Réponds à quelques questions : tu as ton verdict, puis la marche à suivre qui va avec.</p>
     </div>
     <ul class="gets">
       <li><b>1</b><span>Ton verdict : prêt, presque prêt, ou pas encore, et pourquoi</span></li>
       <li><b>2</b><span>La catégorie et la fédération qui te correspondent</span></li>
       <li><b>3</b><span>Une échéance réaliste, avec des shows aux dates vérifiées dans le monde entier</span></li>
       <li><b>4</b><span>Le vrai budget d'une compète</span></li>
-      <li><b>5</b><span>Tes prochaines étapes, puis 7 fiches pour comprendre le reste</span></li>
+      <li><b>5</b><span>Ta marche à suivre, puis 7 fiches pour comprendre le reste</span></li>
     </ul>
     <section>
       <button class="btn solid" id="go" type="button">Savoir si je suis prêt · 3 minutes</button>
@@ -151,7 +151,7 @@ body{background:#192E33;margin:0}
       <div class="big">
         <div class="label">C'est prêt</div>
         <h2>Ton verdict est calculé</h2>
-        <p>Ton verdict, puis ta feuille de route (catégorie, fédération, échéance, shows, budget, prochaines étapes) et le guide. Dis-moi où te les envoyer, ils s'affichent tout de suite.</p>
+        <p>Ton verdict, puis ta marche à suivre (catégorie, fédération, échéance, shows, budget, prochaines étapes) et le guide. Dis-moi où te les envoyer, ils s'affichent tout de suite.</p>
       </div>
       <form class="box" id="gate" novalidate>
         <div class="f"><label for="g-prenom">Prénom</label><input type="text" id="g-prenom" autocomplete="given-name"></div>
@@ -170,7 +170,7 @@ body{background:#192E33;margin:0}
   <div id="s-road" hidden>
     <section>
       <div class="big">
-        <div class="label" id="r-hello">Ta feuille de route</div>
+        <div class="label" id="r-hello">Ton verdict</div>
         <h2 id="r-head"></h2>
         <p id="r-sub"></p>
       </div>
@@ -193,8 +193,8 @@ body{background:#192E33;margin:0}
         <p class="soft small" id="o-c">Conditions : être en accompagnement avec moi (payant, le prix se voit en appel), fédération naturelle testée, remboursé sur reçus après la scène.</p>
         <p class="small" id="o-m" hidden>Tu as moins de 18 ans : un parent valide le contrat avec toi. <a data-src href="https://lfauconnier27.systeme.io/5e2d6ea8?g=parents" target="_blank" rel="noopener">La page à lui montrer</a>.</p>
         <a class="btn solid" id="cta-dm" href="https://ig.me/m/leni_fit_" target="_blank" rel="noopener">Écris-moi SCÈNE en DM</a>
-        <a class="btn ghost" id="cta-app" href="https://lfauconnier27.systeme.io/98dd870d?source=outil-scene" target="_blank" rel="noopener">Candidater à un appel découverte</a>
-        <p class="soft small">Ta feuille de route dit quoi viser et quand. Le comment (ton plan de prépa, tes calories, ta dernière semaine, la correction de ton posing), on le construit ensemble.</p>
+        <a class="btn ghost" id="cta-app" href="https://lfauconnier27.systeme.io/98dd870d?source=outil-scene" target="_blank" rel="noopener">Revoir ma marche à suivre en appel</a>
+        <p class="soft small">Ton verdict et ta marche à suivre disent quoi viser et quand. Le comment (ton plan de prépa, tes calories, ta dernière semaine, la correction de ton posing), on le construit ensemble.</p>
       </div>
     </section>
 
@@ -565,7 +565,7 @@ body{background:#192E33;margin:0}
       if(a.quand==='2028'&&!r.d2028)wn=(wn?wn+" ":"")+"Tu visais 2028 : bonne nouvelle, 2027 est jouable si tu le veux.";
     }
     if(r.mineur)wn=(wn?wn+" ":"")+"Monter sur scène avant 18 ans, c'est tout à fait possible : regarde la classe teen ou junior de ta fédération et l'âge minimum dans son règlement.";
-    var VH={pret:"Tu es prêt à te lancer dans un projet de compète",presque:"Presque prêt : "+r.gaps.length+(r.gaps.length>1?" points":" point")+" à régler d'abord",pas:r.dope?"Pas en fédération naturelle":"Pas encore : construis d'abord"};
+    var VH={pret:"Tu es prêt à faire ta compétition",presque:"Presque prêt : "+r.gaps.length+(r.gaps.length>1?" points":" point")+" à régler d'abord",pas:r.dope?"Pas en fédération naturelle":"Pas encore : construis d'abord"};
     head=VH[r.verdict];
     var ALL=" Un projet de compète, c'est la construction, la sèche, le jour J et l'après : la remontée progressive des calories et le retour à la vie normale. Le but est d'y arriver et d'en sortir en bonne santé.";
     if(r.verdict==='pret')sub="Ta base, ton point de départ et ton organisation tiennent la route."+ALL;
@@ -605,10 +605,11 @@ body{background:#192E33;margin:0}
 
     // Offre : pas pour qui prend des produits. Mineurs : offre affichée, un parent valide le contrat (Leni 29/11 : les teens sur scène, c'est OK).
     $('r-offer-wrap').hidden=r.dope;$('o-m').hidden=!r.mineur;
-    var tard=(r.debutant||r.d2028);
-    $('o-label').textContent=tard?"Et maintenant":"Sur scène en 2027";
-    $('o-h').textContent=tard?"On regarde ton point de départ":"Je paie ta compète";
-    $('o-p').textContent=tard?"Une première scène se prépare bien avant la sèche : c'est le muscle construit maintenant qui fera la différence le jour J. Écris-moi, on regarde où tu en es et ce qu'il te faut pour y arriver.":"Si tu démarres mon accompagnement (payant) pour préparer ta compète et que tu montes sur scène en 2027, je te rembourse tes frais (licence, inscription, test antidopage, tan) jusqu'à 400 €. Le prix de la compète ne doit pas être la raison qui t'empêche de monter.";
+    var tard=(r.debutant||r.d2028||r.verdict==='pas');
+    $('o-label').textContent="Et maintenant";
+    $('o-h').textContent="On optimise ta marche à suivre";
+    $('o-p').textContent=(r.verdict==='pas'?"Ta marche à suivre commence par la construction : c'est le muscle bâti maintenant qui fera la différence le jour J. ":"Ta marche à suivre est un point de départ. ")+"En appel, on la revoit ensemble, on l'optimise pour ta situation, et on décide si on la met en place avec moi. Si on ne le fait pas, tu repars quand même avec un avis clair.";
+    $('o-c').textContent="Si tu démarres mon accompagnement (payant, le prix se voit en appel) et que tu montes sur scène en 2027 dans une fédération naturelle testée, je rembourse tes frais de compète (licence, inscription, test antidopage, tan) jusqu'à 400 €, sur reçus après la scène.";
     $('o-c').hidden=tard;
     show('s-road');
     return r;
