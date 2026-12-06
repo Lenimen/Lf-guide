@@ -125,7 +125,7 @@ body{background:#192E33;margin:0}
       <li><b>2</b><span>La catégorie et la fédération qui te correspondent</span></li>
       <li><b>3</b><span>Une échéance réaliste, avec des shows aux dates vérifiées dans le monde entier</span></li>
       <li><b>4</b><span>Le vrai budget d'une compète</span></li>
-      <li><b>5</b><span>Ta marche à suivre, puis 7 fiches pour comprendre le reste</span></li>
+      <li><b>5</b><span>Ton plan pour être prêt, puis 7 fiches pour comprendre le reste</span></li>
     </ul>
     <section>
       <button class="btn solid" id="go" type="button">Savoir si je suis prêt · 3 minutes</button>
@@ -174,6 +174,7 @@ body{background:#192E33;margin:0}
         <h2 id="r-head"></h2>
         <p id="r-sub"></p>
       </div>
+      <ul class="shows" id="r-dom" style="margin-top:14px"></ul>
     </section>
     <section style="gap:0">
       <div class="step"><b>1</b><span class="label">Ta catégorie</span><span class="v" id="r-cat"></span><p id="r-cat-p"></p><p class="soft small" id="r-cat-n"></p></div>
@@ -182,7 +183,17 @@ body{background:#192E33;margin:0}
         <ul class="shows" id="r-shows"></ul><p class="soft small" id="r-shows-n"></p></div>
       <div class="step"><b>4</b><span class="label">Ton budget compète</span><span class="v">275 à 510 €</span>
         <p>Licence de la fédération (50 à 100 €), inscription au show (100 à 185 € par catégorie), test antidopage (45 à 75 €, souvent en liquide le jour J) et tan (80 à 150 €). Compte environ 400 €, sans le trajet, l'hôtel ni la tenue de scène.</p></div>
-      <div class="step"><b>5</b><span class="label">Tes prochaines étapes</span><ol id="r-steps"></ol></div>
+      <div class="step"><b>5</b><span class="label">Ton plan pour être prêt</span><ol id="r-steps"></ol></div>
+    </section>
+
+    <section id="r-client" hidden>
+      <div class="big">
+        <div class="label">Pour ton coach</div>
+        <h2>Envoie-moi ce résultat avant notre appel</h2>
+        <p>Copie ce texte et envoie-le-moi sur WhatsApp. On s'en sert à l'appel pour poser ta timeline et confirmer ton objectif.</p>
+        <textarea id="r-sum" readonly rows="12" style="width:100%;background:#122E33;color:#EBE3D0;border:1px solid #3A5359;padding:12px;font:13px/1.5 Verdana,sans-serif"></textarea>
+        <button class="btn solid" id="r-copy" type="button">Copier le résumé</button>
+      </div>
     </section>
 
     <section id="r-offer-wrap">
@@ -289,7 +300,8 @@ body{background:#192E33;margin:0}
 (function(){
   var root=document.getElementById('lfs');
   function $(id){return document.getElementById(id)}
-  var KEY='lf-scene-v1',S={};
+  var CLIENT=(location.hash==='#client'||/[?&]client=1/.test(location.search));
+  var KEY=CLIENT?'lf-scene-v1-client':'lf-scene-v1',S={};
   try{S=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){S={}}
   S.a=S.a||{};
   function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
@@ -316,9 +328,26 @@ body{background:#192E33;margin:0}
       {k:"seche",l:"Mon niveau de gras",o:[["sec","Assez sec","Mes abdos sont visibles sans contracter fort"],["moyen","Entre les deux","Un peu de gras, on devine mes abdos"],["gras","Du gras à perdre","Mes abdos ne sont pas visibles"],["loin","Beaucoup de poids à perdre","Je pars de loin, en net surpoids"]]},
       {k:"mesures",num:1}]},
     {t:"Quel physique t'attire le plus ?",h:"Le premier critère, c'est ton goût : la catégorie que tu as envie de présenter.",g:[{k:"cat",cat:1}]},
-    {t:"Et ton quotidien, tiendrait-il un projet de compète ?",h:"Une prépa dure plusieurs mois et ne s'arrête pas le jour J : il y a aussi l'après. Ce n'est pas une question de volonté, c'est une question d'organisation.",g:[
-      {k:"suivi",l:"Aujourd'hui, mon suivi",o:[["oui","Carnet de séances et alimentation pesée"],["moy","Suivi approximatif"],["non","Je ne note rien"]]},
-      {k:"vie",l:"Pour les prochains mois, mon quotidien (travail, famille, déplacements)",o:[["ok","Me le permet"],["moy","Demande quelques arrangements"],["dur","Est compliqué en ce moment"]]}]},
+    {t:"Pourquoi une compétition ?",h:"Pas de bonne ou de mauvaise réponse : ça change juste ce qu'on te conseille.",g:[
+      {k:"but",l:"Ce que je cherche",o:[["scene","Le présenter sur scène, devant des juges"],["physique","Surtout avoir un physique ouf, la scène est un plus"],["nsp","Je ne sais pas encore"]]},
+      {k:"fier",l:"Aujourd'hui, je suis fier de mon physique",o:[["oui","Oui"],["moy","En partie"],["non","Pas vraiment"]],row:1},
+      {k:"deficit",l:"Un déficit calorique (une sèche)",o:[["jamais","Jamais fait"],["mal","Déjà fait, mal vécu"],["bien","Déjà fait, bien vécu"]],row:1}]},
+    {t:"Ce que tu suis aujourd'hui",h:"Une prépa se pilote avec des chiffres. Réponds à ce que tu fais vraiment, pas à ce que tu aimerais faire.",g:[
+      {k:"s_seances",l:"Je note mes charges et mes répétitions à chaque séance",o:[["o","Oui"],["p","En partie"],["n","Non"]],row:1},
+      {k:"s_nutri",l:"Je suis mes calories et mes macros",o:[["o","Oui"],["p","En partie"],["n","Non"]],row:1},
+      {k:"s_depense",l:"Je suis ma dépense : pas par jour, cardio",o:[["o","Oui"],["p","En partie"],["n","Non"]],row:1},
+      {k:"s_adapt",l:"J'ai adapté mon alimentation à mon entraînement (jours de séance, jours de repos)",o:[["o","Oui"],["p","En partie"],["n","Non"]],row:1}]},
+    {t:"Ce que tu en fais",h:"Suivre ne suffit pas : il faut voir l'évolution, l'analyser et ajuster.",g:[
+      {k:"a_prog",l:"Je vois mes progrès chiffrés d'un mois à l'autre",o:[["o","Oui"],["p","En partie"],["n","Non"]],row:1},
+      {k:"a_recul",l:"Je prends du recul chaque semaine pour analyser et adapter",o:[["o","Oui"],["p","En partie"],["n","Non"]],row:1},
+      {k:"a_mesure",l:"Je me pèse, me mesure et me prends en photo dans les mêmes conditions",o:[["o","Oui"],["p","En partie"],["n","Non"]],row:1}]},
+    {t:"Le posing",h:"Sur scène on juge ce que tu montres : c'est une compétence à part.",g:[
+      {k:"p_freq",l:"Je travaille mon posing",o:[["souvent","Plusieurs fois par semaine"],["parfois","De temps en temps"],["jamais","Jamais"]],row:1},
+      {k:"p_poses",l:"Je connais exactement les poses de ma catégorie et de ma fédération",o:[["o","Oui"],["p","En partie"],["n","Non"]],row:1}]},
+    {t:"Ton quotidien tiendrait-il ?",h:"Une prépa dure des mois et ne s'arrête pas le jour J : il y a aussi l'après.",g:[
+      {k:"vie",l:"Pour les prochains mois, mon quotidien (travail, famille, déplacements)",o:[["ok","Me le permet"],["moy","Demande quelques arrangements"],["dur","Est compliqué en ce moment"]]},
+      {k:"aide",l:"Pour ma prépa",o:[["seul","Je veux tout faire seul"],["conseil","Je demande des conseils quand je bloque"],["deleguer","Je suis prêt à déléguer et à me faire accompagner"]]},
+      {k:"sommeil",l:"Je dors en moyenne 7 heures ou plus",o:[["o","Oui"],["p","En partie"],["n","Non"]],row:1}]},
     {t:"Où en es-tu avec les produits dopants ?",h:"Cette réponse reste sur ton téléphone, elle ne m'est pas envoyée. Elle sert seulement à savoir quelles fédérations te sont ouvertes.",g:[{k:"nat",o:[["tjs","Je n'en ai jamais pris"],["10+","J'ai arrêté depuis 10 ans ou plus"],["-10","J'ai arrêté depuis moins de 10 ans"],["now","J'en prends actuellement"]]}]},
     {t:"Où vis-tu, et quand te vois-tu sur scène ?",h:"Dis ce que tu as en tête, je te dirai si c'est réaliste.",g:[
       {k:"pays",l:"Je vis en",o:[["BE","Belgique"],["FR","France"],["LU","Luxembourg"],["CH","Suisse"],["XX","Ailleurs"]],row:1},
@@ -373,7 +402,7 @@ body{background:#192E33;margin:0}
     var j=i+1;while(j<Q.length&&Q[j].only&&!Q[j].only())j++;
     if(j<Q.length){i=j;render();return}
     $('bar').style.width='100%';
-    if(S.ok){road()}else{show('s-gate')}
+    if(S.ok||CLIENT){road()}else{show('s-gate')}
   }
   $('go').onclick=function(){i=0;show('s-quiz');render()};
   $('next').onclick=next;
@@ -463,15 +492,22 @@ body{background:#192E33;margin:0}
     r.debutant=(a.anc==='0');
     r.d2028=r.debutant||d.getFullYear()>2027||(d.getFullYear()===2027&&d.getMonth()>=10);
     r.mineur=(a.age==='m18');r.dope=(a.nat==='now');r.wnbf=(a.nat==='tjs'||a.nat==='10+');
-    // Verdict « prêt à te lancer dans un projet de compète ? » (angle de Leni, 06/12/2026) : pas encore / presque / prêt
-    var gaps=[];
-    if(a.masse==='peu')gaps.push("ta masse musculaire : une phase de construction avant la sèche");
-    if(a.seche==='loin')gaps.push("ton point de départ : perdre d'abord l'essentiel avant de caler une sèche de compète");
-    if(a.suivi==='non')gaps.push("un suivi régulier : carnet de séances et alimentation pesée");
-    else if(a.suivi==='moy')gaps.push("un suivi plus précis : pèse ton alimentation et note tes séances");
-    if(a.vie==='dur')gaps.push("un quotidien plus stable : une prépa dure des mois, l'après aussi");
+    // Verdict « prêt à faire ta compétition ? » (Leni 06/12/2026) : 6 domaines, chacun de 0 à 100 %. Réponses : o = oui (2), p = en partie (1), n = non (0).
+    var V={o:2,p:1,n:0},sc=function(ks){var t=0,m=0;ks.forEach(function(k){if(a[k]!=null){t+=V[a[k]];m+=2}});return m?t/m:0};
+    var D={};
+    D.base=(a.anc==='0'?0:a.anc==='1'?.5:1)*.5+(a.masse==='peu'?0:a.masse==='ok'?.8:1)*.3+(a.seche==='loin'?0:a.seche==='gras'?.6:1)*.2;
+    D.suivi=sc(['s_seances','s_nutri','s_depense','s_adapt']);
+    D.analyse=sc(['a_prog','a_recul','a_mesure']);
+    D.posing=(a.p_freq==='souvent'?1:a.p_freq==='parfois'?.5:0)*.5+sc(['p_poses'])*.5;
+    D.mental=((a.but==='scene'?1:a.but==='nsp'?.5:.2)+(a.fier==='non'?.5:1)+(a.deficit==='mal'?.3:a.deficit==='jamais'?.7:1))/3;
+    D.vie=(a.vie==='ok'?1:a.vie==='moy'?.6:.2)*.6+sc(['sommeil'])*.4;
+    D.aide=(a.aide==='deleguer'?1:a.aide==='conseil'?.7:.3);
+    r.D=D;
+    var TXT={base:"ta base : plus de muscle et un point de départ plus proche avant la sèche",suivi:"ton suivi : carnet de séances, calories et macros, dépense, alimentation ajustée à l'entraînement",analyse:"ton analyse : voir tes progrès en chiffres, prendre du recul chaque semaine, ajuster",posing:"ton posing : travailler souvent et connaître les poses de ta catégorie et de ta fédération",mental:"ton projet : savoir pourquoi tu montes sur scène, et comment tu vis un déficit",vie:"ton cadre de vie : du temps, du sommeil, un quotidien qui tient plusieurs mois",aide:"ta façon de te faire aider : poser des questions, déléguer, avoir un regard extérieur"};
+    var gaps=[];['base','suivi','analyse','mental','aide','vie','posing'].forEach(function(k){if(D[k]<.6)gaps.push(TXT[k])});
     r.gaps=gaps;
-    r.verdict=(r.dope||a.anc==='0'||(a.anc==='1'&&a.masse==='peu'))?'pas':(gaps.length?'presque':'pret');
+    // off (construire d'abord) : base trop faible ; process : le cadre manque ; prêt sinon
+    r.verdict=(r.dope||a.anc==='0'||(a.anc==='1'&&a.masse==='peu')||a.seche==='loin'||D.base<.45)?'pas':(gaps.length>=3||D.suivi<.35||D.analyse<.35?'presque':(gaps.length?'oui_mais':'pret'));
     return r;
   }
   function li(ol,html){var e=document.createElement('li');e.innerHTML=html;ol.appendChild(e)}
@@ -565,14 +601,17 @@ body{background:#192E33;margin:0}
       if(a.quand==='2028'&&!r.d2028)wn=(wn?wn+" ":"")+"Tu visais 2028 : bonne nouvelle, 2027 est jouable si tu le veux.";
     }
     if(r.mineur)wn=(wn?wn+" ":"")+"Monter sur scène avant 18 ans, c'est tout à fait possible : regarde la classe teen ou junior de ta fédération et l'âge minimum dans son règlement.";
-    var VH={pret:"Tu es prêt à faire ta compétition",presque:"Presque prêt : "+r.gaps.length+(r.gaps.length>1?" points":" point")+" à régler d'abord",pas:r.dope?"Pas en fédération naturelle":"Pas encore : construis d'abord"};
+    var VH={pret:"Tu es prêt à faire ta compétition",oui_mais:"Oui, mais fais attention à "+(r.gaps.length>1?"deux points":"un point"),presque:"Pas encore : il te manque du cadre et des process",pas:r.dope?"Pas en fédération naturelle":"Pas maintenant : une période de construction d'abord"};
     head=VH[r.verdict];
     var ALL=" Un projet de compète, c'est la construction, la sèche, le jour J et l'après : la remontée progressive des calories et le retour à la vie normale. Le but est d'y arriver et d'en sortir en bonne santé.";
-    if(r.verdict==='pret')sub="Ta base, ton point de départ et ton organisation tiennent la route."+ALL;
-    else if(r.verdict==='presque')sub="Rien de bloquant, mais à régler avant de fixer une date : "+r.gaps.join(" ; ")+"."+ALL;
+    if(r.verdict==='pret')sub="Ta base, ton suivi, ton analyse et ton cadre tiennent la route : tu peux te lancer dans une préparation, la tenir et la mener jusqu'à l'après."+ALL;
+    else if(r.verdict==='oui_mais')sub="Tu peux te lancer, à condition de régler "+(r.gaps.length>1?"ces deux points":"ce point")+" : "+r.gaps.join(" ; ")+". Rien ne t'empêche de commencer, il faut juste mettre ces process en place."+ALL;
+    else if(r.verdict==='presque')sub="Ta base est là, mais pour tenir et réussir une prépa il faut t'investir davantage et installer un cadre. À renforcer : "+r.gaps.join(" ; ")+"."+ALL;
     else if(r.dope)sub="Les fédérations naturelles testées te sont fermées tant que tu prends des produits. Le reste (catégorie, posing, déroulé) reste valable."+ALL;
-    else sub=(a.anc==='0'?"Avec moins d'un an d'entraînement sérieux":"Avec ta masse musculaire encore légère")+", ce qui fera la différence est le muscle que tu construis maintenant, pas la prépa. Reviens refaire le test dans quelques mois."+ALL;
+    else sub="Une période de off, pour construire du muscle et partir d'un meilleur point de départ, te servira plus qu'une prépa tout de suite. Ce qui fera la différence le jour J, c'est le muscle construit maintenant."+(r.gaps.length?" À travailler pendant ce temps : "+r.gaps.join(" ; ")+".":"")+ALL;
     $('r-hello').textContent=S.prenom?('Ton verdict, '+S.prenom):'Ton verdict';
+    var DN=[['base','Ta base (muscle, point de départ)'],['suivi','Ton suivi (séances, nutrition, dépense)'],['analyse','Ton analyse et tes ajustements'],['mental','Ton projet et ton mental'],['aide','Ta façon de te faire aider'],['vie','Ton cadre de vie'],['posing','Ton posing']],dl=$('r-dom');dl.innerHTML='';
+    DN.forEach(function(d){var v=r.D[d[0]],e=document.createElement('li');e.innerHTML='<span class="d"></span><span></span><span class="t"></span>';e.children[0].textContent=v>=.75?'Solide':v>=.6?'Correct':v>=.35?'À renforcer':'À construire';e.children[1].textContent=d[1];dl.appendChild(e)});
     $('r-when').textContent=when;$('r-when-p').textContent=wp;$('r-when-n').textContent=wn;$('r-when-n').hidden=!wn;
     $('r-head').textContent=head;$('r-sub').textContent=sub;
 
@@ -597,14 +636,35 @@ body{background:#192E33;margin:0}
 
     // 5. Étapes
     var ol=$('r-steps');ol.innerHTML='';
+    var ACT={
+      base:"<b>Construis ta base.</b> Quelques mois en phase de construction (off) avec un programme suivi et la progression de tes charges, avant de penser à la sèche. Refais ce test ensuite.",
+      suivi:"<b>Installe ton suivi.</b> Note chaque séance (charges, répétitions, réglages), pèse ton alimentation deux semaines pour connaître tes calories et tes macros, compte tes pas par jour, et ajuste ton alimentation selon tes jours de séance et de repos.",
+      analyse:"<b>Prends du recul chaque semaine.</b> Compare tes chiffres à ceux d'il y a 4 semaines, note ce que tu ajustes, et garde les mêmes conditions de pesée, de mesure et de photo.",
+      mental:"<b>Clarifie ton projet.</b> Écris pourquoi tu veux monter sur scène (la présenter devant des juges, pas seulement avoir un beau physique), et vois comment tu vis un déficit avant de t'engager : c'est ce qui fait tenir ou lâcher.",
+      aide:"<b>Décide ce que tu délègues.</b> Programme, alimentation, posing, ajustements : un regard extérieur voit ce que tu ne vois pas, et poser des questions fait gagner des mois. Choisis à qui tu les poses.",
+      vie:"<b>Protège ton cadre.</b> Regarde ton agenda des six prochains mois (travail, voyages, famille) et protège ton sommeil : une prépa ne tient pas sur un quotidien qui déborde.",
+      posing:"<b>Apprends les poses.</b> Prends celles de ta catégorie dans le règlement de ta fédération et travaille-les 10 minutes après tes séances"+(f?"":" (le guide posing gratuit te montre chaque pose, fiche 4)")+"."};
+    var ord=Object.keys(ACT).sort(function(x,y){return r.D[x]-r.D[y]}).filter(function(k){return r.D[k]<.75});
+    ord.slice(0,5).forEach(function(k){li(ol,ACT[k])});
     li(ol,"<b>Lis le règlement</b> de ta fédération : catégories, poses, tenue, tests.");
-    li(ol,"<b>Commence le posing aujourd'hui</b>, 10 minutes après tes séances."+(f?"":" Le guide posing gratuit te montre chaque pose (fiche 4)."));
-    li(ol,r.debutant||r.d2028?"<b>Installe tes bases</b> : programme suivi, carnet de séance, alimentation pesée, photos et pesées chaque semaine.":"<b>Fixe ta date et compte à rebours</b>, avec une marge de quelques semaines.");
-    li(ol,"<b>Fais vérifier ton point de départ</b> par quelqu'un qui a l'œil : masse musculaire, points forts, catégorie.");
+    li(ol,r.verdict==='pret'?"<b>Fixe ta date</b> et compte à rebours, avec une marge de quelques semaines.":r.verdict==='oui_mais'?"<b>Règle ces points</b>, puis fixe ta date avec une marge de quelques semaines.":"<b>Refais le test</b> dans quelques semaines : tu verras où tu en es.");
     li(ol,"<b>Ne pars pas seul</b>, surtout la première fois (fiche 6).");
 
     // Offre : pas pour qui prend des produits. Mineurs : offre affichée, un parent valide le contrat (Leni 29/11 : les teens sur scène, c'est OK).
-    $('r-offer-wrap').hidden=r.dope;$('o-m').hidden=!r.mineur;
+    if(CLIENT){
+      var DNN={base:'Base',suivi:'Suivi',analyse:'Analyse',mental:'Mental et projet',aide:'Aide',vie:'Cadre de vie',posing:'Posing'};
+      var LB=function(v){return v>=.75?'solide':v>=.6?'correct':v>=.35?'à renforcer':'à construire'};
+      var T=['TEST DE PRÊT — '+(S.prenom?S.prenom:'élève'),'Verdict : '+head,'Catégorie visée : '+nom+' · échéance : '+when,'',
+        'Domaines : '+Object.keys(DNN).map(function(k){return DNN[k]+' '+LB(r.D[k])}).join(' · '),
+        'Pourquoi la compète : '+({scene:'la présenter sur scène',physique:'surtout un physique ouf',nsp:'ne sait pas encore'}[a.but]||'')+' · fier du physique : '+({oui:'oui',moy:'en partie',non:'pas vraiment'}[a.fier]||'')+' · déficit : '+({jamais:'jamais fait',mal:'mal vécu',bien:'bien vécu'}[a.deficit]||''),
+        'Aide : '+({seul:'veut tout faire seul',conseil:'demande des conseils',deleguer:'prêt à déléguer'}[a.aide]||''),
+        'Ancienneté : '+a.anc+' · séances/sem : '+a.seances+' · quand : '+a.quand+' · pays : '+a.pays,
+        'À renforcer : '+(r.gaps.length?r.gaps.join(' ; '):'rien de bloquant')];
+      $('r-sum').value=T.join('\n');
+      $('r-copy').onclick=function(){var t=$('r-sum');t.select();try{navigator.clipboard.writeText(t.value)}catch(e){document.execCommand('copy')};$('r-copy').textContent='Copié'};
+    }
+    $('r-client').hidden=!CLIENT;
+    $('r-offer-wrap').hidden=r.dope||CLIENT;$('o-m').hidden=!r.mineur;
     var tard=(r.debutant||r.d2028||r.verdict==='pas');
     $('o-label').textContent="Et maintenant";
     $('o-h').textContent="On optimise ta marche à suivre";
@@ -628,12 +688,12 @@ body{background:#192E33;margin:0}
     S.prenom=pr;S.ok=1;save();
     var r=road(),a=S.a;
     // La réponse sur les produits n'est jamais envoyée.
-    var d={type:'scene',prenom:pr,email:em,instagram:ig,sexe:a.sexe==='f'?'femme':'homme',age:a.age,anciennete:a.anc,seances:a.seances,taille:a.taille||'',poids:a.poids||'',seche:a.seche,gout:a.cat,categorie:$('r-cat').textContent,masse:a.masse||'',suivi:a.suivi||'',quotidien:a.vie||'',verdict:r.verdict,pays:a.pays,voyage:a.voyage,quand:a.quand,echeance:$('r-when').textContent,source:SRC,consentement:'oui'};
+    var d={type:'scene',prenom:pr,email:em,instagram:ig,sexe:a.sexe==='f'?'femme':'homme',age:a.age,anciennete:a.anc,seances:a.seances,taille:a.taille||'',poids:a.poids||'',seche:a.seche,gout:a.cat,categorie:$('r-cat').textContent,masse:a.masse||'',but:a.but||'',aide:a.aide||'',fier:a.fier||'',deficit:a.deficit||'',quotidien:a.vie||'',verdict:r.verdict,domaines:['base','suivi','analyse','mental','aide','vie','posing'].map(function(k){return k+':'+Math.round(r.D[k]*100)}).join(' '),pays:a.pays,voyage:a.voyage,quand:a.quand,echeance:$('r-when').textContent,source:SRC,consentement:'oui'};
     if(LIVE){var b=new URLSearchParams();for(var k in d)b.append(k,d[k]==null?'':d[k]);
       try{fetch(HOOK,{method:'POST',mode:'no-cors',body:b}).catch(function(){})}catch(err){}}
   });
 
   // Retour sur la page : la feuille de route déjà débloquée se rouvre directement
-  if(S.ok&&Q.every(done)){road()}
+  if((S.ok||CLIENT)&&Q.every(done)){road()}
 })();
 </script>
