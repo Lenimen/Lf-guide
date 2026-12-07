@@ -2685,7 +2685,7 @@ function rgEcrit(oui){return sb.from('consentements').insert({email:MOI.email,ob
    Table questionnaires (réponses jsonb, etape, fini_le), photos de départ = photos de bilan de la semaine (face, dos, profils).
    QE_OUVERT=false : montré aux faux élèves seulement, jusqu'au go de Leni pour les vrais élèves.
    Leni 02/12 : nouveaux élèves seulement ; eleves.qe_ancien = arrivés avant (réponses Fitbrothers reprises par outils/app-lf/import/qe-depuis-fitbrothers.py après leur accord santé). */
-var QE_OUVERT=false,QE_V=1,QE_R={},QE_I=0,QE_ETAT=null;
+var QE_OUVERT=true,QE_V=1,QE_R={},QE_I=0,QE_ETAT=null;
 var QE_J=['Lu','Ma','Me','Je','Ve','Sa','Di'],QE_F=function(){return QE_R.sexe==='Femme'};
 var QE_MAT=['Haltères','Barres et disques','Rack à squat','Smith machine','Banc réglable','Poulies (vis-à-vis)','Presse à cuisses','Hack squat','Leg extension','Leg curl','Pendulum ou belt squat','Hip thrust (machine)','Abducteurs, adducteurs','Développé (machine)','Rowing (machine)','Tirage vertical','Pec deck','Élévations latérales (machine)','Mollets (machine)','Élastiques','Kettlebells','Cardio (tapis, vélo, stairmaster)'];
 var QE=[
