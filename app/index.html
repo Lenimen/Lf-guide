@@ -1652,6 +1652,9 @@ footer{font-size:11px;color:var(--doux);text-align:center;padding-top:4px}
   <a href="#coach-paiements" data-tab="coach-paiements" class="tab-coach tab-co-l"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></span>Finances</a>
   <a href="#coach-reglages" data-tab="coach-reglages" class="tab-coach"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg></span><span class="l-ord">Réglages</span><span class="l-mob">Plus</span></a>
   <a href="#coach-reglages" data-vue-choix class="tab-co"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span>Vue élève</a>
+  <!-- v225 (Leni 08/12 : « je ne vois pas le bouton formation », « le bouton recharger n'apparaît pas sur mon Mac ») : sur ordinateur, Formation et Recharger dans le menu de gauche -->
+  <a href="#formation" class="tab-co"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h7"/></svg></span>Formation</a>
+  <a href="#coach" data-maj class="tab-co"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></span>Recharger l'app</a>
   <a href="#messages" data-tab="messages" class="tab-ath"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 21l1.9-5.4A8 8 0 1 1 21 12z"/></svg></span>Messages</a>
   <a href="#suivi-entrainement" data-tab="suivi-entrainement" class="tab-ath"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 12h20M5 8v8M8 6v12M16 6v12M19 8v8"/></svg></span><span class="l-lg">Entraînement</span><span class="l-cr">Séance</span></a>
   <a href="#suivi-nutrition" data-tab="suivi-nutrition" class="tab-ath"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3v8a3 3 0 0 0 6 0V3M7 3v18M17 3c-2 2-3 5-3 8h4v10"/></svg></span>Nutrition</a>
@@ -2878,9 +2881,10 @@ function msgEleve(maj){var box=$('#mg-eleve');if(!box||!sb||!MOI.email)return;
 function msgIni(n){var p=String(n||'?').trim().split(/[\s@.+_-]+/).filter(Boolean);return ((p[0]||'?').charAt(0)+(p[1]?p[1].charAt(0):'')).toUpperCase()}
 /* coach */
 function msgCoach(){var box=$('#co-msg');if(!box||!sb)return;box.hidden=false;
-  Promise.all([sb.from('eleves').select('email,prenom,test,actif,bascule').or('test.eq.true,bascule.eq.true').neq('email',MOI.email||''),sb.from('messages').select('id,email,de,cree_le,lu_le,texte,photo,audio,audio_s').order('cree_le')]).then(function(rr){
-    var el=(rr[0]&&rr[0].data)||[],ms=(rr[1]&&rr[1].data)||[],C={};
-    el.forEach(function(e){C[e.email]={email:e.email,prenom:e.prenom,l:[]}});ms.forEach(function(m){(C[m.email]=C[m.email]||{email:m.email,prenom:m.email.split('@')[0],l:[]}).l.push(m)});
+  Promise.all([sb.from('eleves').select('email,prenom,test,actif,bascule').eq('bascule',true).eq('test',false).neq('email',MOI.email||''),sb.from('messages').select('id,email,de,cree_le,lu_le,texte,photo,audio,audio_s').order('cree_le')]).then(function(rr){
+    var el=(rr[0]&&rr[0].data)||[],ms=(rr[1]&&rr[1].data)||[],C={},NB={},OK={};
+    /* v225 (Leni 08/12) : plus de comptes de test dans la Discussion ; deux élèves au même prénom sont distingués par le début de leur e-mail */
+    el.forEach(function(e){NB[e.prenom]=(NB[e.prenom]||0)+1;OK[e.email]=1});el.forEach(function(e){C[e.email]={email:e.email,prenom:e.prenom+(NB[e.prenom]>1?' ('+e.email.split('@')[0].slice(0,14)+')':''),l:[]}});ms.forEach(function(m){if(!OK[m.email])return;C[m.email].l.push(m)});
     var cs=Object.keys(C).map(function(k){return C[k]}).sort(function(a,b){var x=a.l.length?a.l[a.l.length-1].cree_le:'',y=b.l.length?b.l[b.l.length-1].cree_le:'';return x<y?1:-1});
     var nl=function(c){return c.l.filter(function(m){return m.de==='eleve'&&!m.lu_le}).length},tot=cs.reduce(function(a,c){return a+nl(c)},0);pastille($('.tabs a[data-tab="coach-discussion"] .ti'),tot);
     if(MSG_CO&&C[MSG_CO]){var c=C[MSG_CO],z=$('.mg-z',box),gard=z?$('[data-mg-t]',z).value:'';
@@ -2888,7 +2892,7 @@ function msgCoach(){var box=$('#co-msg');if(!box||!sb)return;box.hidden=false;
       var nonlus=c.l.filter(function(m){return m.de==='eleve'&&!m.lu_le}).map(function(m){return m.id});if(nonlus.length&&!APERCU)sb.from('messages').update({lu_le:new Date().toISOString()}).in('id',nonlus).then(function(){},function(){});return}
     box.innerHTML='<div class="eyebrow">Messages'+(tot?' · '+tot+' non lu'+(tot>1?'s':''):'')+'</div>'+(cs.length?'<div class="mg-li">'+cs.map(function(c){var d=c.l[c.l.length-1],n=nl(c);
       return '<button type="button" class="mg-it'+(n?' nl':'')+'" data-mg-co="'+esc(c.email)+'"><span class="mg-av" aria-hidden="true">'+esc(msgIni(c.prenom||c.email))+'</span><b>'+esc(c.prenom||c.email)+'</b>'+(n?'<span class="mg-n">'+n+'</span>':'<span class="mg-q">'+(d?esc(msgJour(d.cree_le).toLowerCase()):'')+'</span>')+'<span class="soft">'+(d?esc((d.de==='coach'?'Toi : ':'')+(d.texte||(d.audio?'Vocal':'Photo'))).slice(0,90):'Aucun message')+'</span></button>'}).join('')+'</div>':'<p class="soft">Aucune conversation.</p>')+
-      '<p class="soft" style="font-size:12px;margin:0">Avant la bascule, seuls les faux élèves ont la messagerie.</p>'})}
+      ''})}
 /* envoi (élève ou coach) */
 function msgPhoto(f,k){var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var q=[[1600,.82],[1280,.7],[1024,.6]],out='';for(var i=0;i<q.length;i++){var sc=Math.min(1,q[i][0]/Math.max(im.width,im.height)),cv=document.createElement('canvas');cv.width=Math.round(im.width*sc);cv.height=Math.round(im.height*sc);cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);out=cv.toDataURL('image/jpeg',q[i][1]);if(out.length<850000)break}
   if(out.length>=850000){toast('Photo trop lourde');return}MSG_PH[k]=out;k==='eleve'?msgEleve():msgCoach()};im.onerror=function(){toast('Photo illisible')};im.src=r.result};r.readAsDataURL(f)}
@@ -5652,10 +5656,13 @@ if(sb)sb.auth.onAuthStateChange(function(ev,ses){var em=((ses&&ses.user&&ses.use
 })();
 
 /* v185 (Leni 04/12 03 h 02, vu dans Fitbrothers) : quand une nouvelle version de l'app est en ligne, un bandeau en haut propose de recharger. On vérifie à chaque retour sur l'app. */
+/* v225 : sur Mac l'onglet reste ouvert des heures ; on compare aussi la version publiée du sw.js à celle chargée */
+var MAJ_V=null;function majVersion(){fetch('sw.js?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/VERSION='([^']+)'/);if(!m)return;if(MAJ_V===null){MAJ_V=m[1];return}if(m[1]!==MAJ_V)majBandeau()}).catch(function(){})}
 function majBandeau(){if($('#maj-b'))return;var d=document.createElement('div');d.id='maj-b';d.className='maj-b';d.setAttribute('role','status');d.innerHTML='<span>Nouvelle version</span><button type="button" class="btn small" data-maj>Recharger</button><button type="button" class="maj-x" data-majx aria-label="Plus tard">×</button>';document.body.appendChild(d)}
 document.addEventListener('click',function(e){if(!e.target.closest)return;if(e.target.closest('[data-maj]')){location.reload();return}if(e.target.closest('[data-majx]')){var d=$('#maj-b');if(d)d.remove()}});
-if('serviceWorker' in navigator&&ONSITE){try{var SW_AVANT=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js').then(function(reg){document.addEventListener('visibilitychange',function(){if(!document.hidden)reg.update().catch(function(){})});setInterval(function(){reg.update().catch(function(){})},30*60*1000)}).catch(function(){});
-  navigator.serviceWorker.addEventListener('controllerchange',function(){if(SW_AVANT)majBandeau();SW_AVANT=true})}catch(e){}}
+if('serviceWorker' in navigator&&ONSITE){try{var SW_AVANT=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js').then(function(reg){var maj=function(){reg.update().catch(function(){});majVersion()};document.addEventListener('visibilitychange',function(){if(!document.hidden)maj()});addEventListener('focus',maj);setInterval(maj,5*60*1000);
+    reg.addEventListener('updatefound',function(){var w=reg.installing;if(w)w.addEventListener('statechange',function(){if(w.state==='installed'&&navigator.serviceWorker.controller)majBandeau()})})}).catch(function(){});
+  navigator.serviceWorker.addEventListener('controllerchange',function(){if(SW_AVANT)majBandeau();SW_AVANT=true});majVersion()}catch(e){}}
 </script>
 <!--shell-->
 </body>
