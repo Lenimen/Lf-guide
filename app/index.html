@@ -931,7 +931,7 @@ body[data-role=coach] .tabs nav{grid-template-columns:repeat(7,1fr)}
 .co-tiroir a[aria-current=page]{background:rgba(235,227,208,.12)}.co-tiroir svg{width:22px;height:22px;flex:none}.co-tiroir .tab-n{position:static;margin-left:auto}
 .tabs a.co-menu-t{display:none;order:99}
 @media (max-width:1199px){body[data-role=coach]:not(.apercu) .co-menu-b{display:grid}
-  body[data-role=coach] .tabs a[data-tab=coach-eleves],body[data-role=coach] .tabs a[data-tab=coach-paiements],body[data-role=coach] .tabs a[data-tab=coach-reglages]{display:none!important}
+  body[data-role=coach] .tabs a[data-tab=coach-eleves],body[data-role=coach] .tabs a[data-tab=coach-paiements],body[data-role=coach] .tabs a[data-tab=coach-reglages],body[data-role=coach] .tabs a.tab-co-form{display:none!important}
   body[data-role=coach]:not(.apercu) .tabs a.co-menu-t{display:grid!important}body[data-role=coach] .tabs nav{grid-template-columns:repeat(5,1fr)}}
 /* Visiteur (Leni 03/12) : Démarrer caché, Formation visible mais verrouillée */
 body[data-role=visiteur] .tabs a[data-tab=demarrer]{display:none!important}
@@ -1651,6 +1651,7 @@ footer{font-size:11px;color:var(--doux);text-align:center;padding-top:4px}
   <a href="#coach-eleves" data-tab="coach-eleves" class="tab-coach"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg></span>Mes élèves</a>
   <a href="#coach-paiements" data-tab="coach-paiements" class="tab-coach tab-co-l"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></span>Finances</a>
   <a href="#coach-reglages" data-tab="coach-reglages" class="tab-coach"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg></span><span class="l-ord">Réglages</span><span class="l-mob">Plus</span></a>
+  <a href="#formation" data-tab="formation-coach" class="tab-coach tab-co-form"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg></span>Formation</a>
   <a href="#coach-reglages" data-vue-choix class="tab-co"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span>Vue élève</a>
   <!-- v225 (Leni 08/12 : « je ne vois pas le bouton formation », « le bouton recharger n'apparaît pas sur mon Mac ») : sur ordinateur, Formation et Recharger dans le menu de gauche -->
   <a href="#formation" class="tab-co"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h7"/></svg></span>Formation</a>
@@ -5409,8 +5410,7 @@ document.addEventListener('click',function(e){var m=$('#vue-m'),w=e.target.close
   document.body.appendChild(m)},true);
 function coTiroir(o){var t=$('#co-tiroir'),f=$('#co-tiroir-f'),b=$('#co-menu-b');if(!t)return;
   if(o){var L=[].slice.call(document.querySelectorAll('.tabs a.tab-coach'));t.innerHTML='<b class="t">Menu coach</b>'+L.map(function(a){var c=a.cloneNode(true);c.removeAttribute('class');c.removeAttribute('style');var mob=c.querySelector('.l-mob');if(mob)mob.remove();var n=c.querySelector('.ti .tab-n');if(n)c.appendChild(n);return c.outerHTML}).join('')+
-    /* v224 (Leni 08/12 : « j'ai pas d'onglet formation ») : relire la formation, brouillons compris */'<a href="#formation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h7"/></svg>Formation (relecture)</a>'+
-    '<button type="button" data-vue-ouvre><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Voir l\'app comme…</button>';
+        '<button type="button" data-vue-ouvre><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Voir l\'app comme…</button>';
     t.hidden=false;f.hidden=false;requestAnimationFrame(function(){t.classList.add('ouvert')});var a0=t.querySelector('a');if(a0)a0.focus()}
   else{t.classList.remove('ouvert');f.hidden=true;setTimeout(function(){if(!t.classList.contains('ouvert'))t.hidden=true},300)}
   if(b)b.setAttribute('aria-expanded',o?'true':'false')}
