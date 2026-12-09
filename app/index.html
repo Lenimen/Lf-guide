@@ -4258,16 +4258,15 @@ function csSecs(t){t=String(t||'').replace(/[’′]/g,"'").replace(/[”″]|''
 /* Perf précédente : d'abord la même séance, puis le même exercice ailleurs ; si un lieu est choisi, seulement ce lieu (les anciennes séances sans lieu comptent) (Leni 29/11) */
 /* Leni 06/12 : au changement de lieu, les perfs de ce lieu passent d'abord (casse et espaces ignorés) ; une ancienne séance sans lieu ne sert qu'à défaut */
 function csLieuK(x){return String(x||'').trim().toLowerCase().replace(/\s+/g,' ')}
-/* v243 (Leni 09/12 17 h 03 : « ce qui est affiché comme perf de la semaine d'avant n'est pas correct, plutôt la perf de la première séance ») :
-   « Préc. » = la DERNIÈRE fois que l'exercice a été fait. Avant : la même séance passait avant la date (une vieille séance du même nom gagnait),
-   et dans une salle sans historique pour l'exercice on retombait sur les vieilles séances importées sans lieu (septembre, octobre).
-   Maintenant : lignes triées par date ; même salle d'abord (v220) ; sinon la plus récente toutes salles ; la même séance ne gagne que si elle a moins de 21 jours d'écart avec la plus récente. */
+/* v244 (Leni 09/12 17 h 33 : « Faut comparer d'une séance à l'autre, pas la fois passée où t'as fait l'exercice ») : « Préc. » = la même séance la fois d'avant (Legs B contre le dernier Legs B), quelle que soit son ancienneté.
+   Ordre : même séance dans la même salle, puis même séance toutes salles (la plus récente), puis l'exercice dans la même salle, puis le plus récent toutes salles.
+   Lignes triées par date (v243 : avant, on ne cherchait la même séance que parmi les vieilles séances importées sans salle). */
 function csDerniere(n,SL,se,li){var k=exN(n),lk=csLieuK(li),t=function(x){return String(x.jour||'')+'|'+String(x.cree_le||'')},
-    l=(SL||[]).filter(function(x){return exN(x.exercice)===k}).slice().sort(function(a,b){return t(a)<t(b)?1:t(a)>t(b)?-1:0});
-  if(lk){var ml=l.filter(function(x){return x.lieu&&csLieuK(x.lieu)===lk});if(ml.length)l=ml}
+    l=(SL||[]).filter(function(x){return exN(x.exercice)===k}).slice().sort(function(a,b){return t(a)<t(b)?1:t(a)>t(b)?-1:0}),
+    sal=function(L){return lk?L.filter(function(x){return x.lieu&&csLieuK(x.lieu)===lk}):[]};
   if(!l.length)return null;
-  if(se){var m=l.filter(function(x){return exN(x.seance)===exN(se)})[0];if(m&&(new Date(String(l[0].jour).slice(0,10))-new Date(String(m.jour).slice(0,10)))/864e5<=21)return m}
-  return l[0]}
+  if(se){var ms=l.filter(function(x){return exN(x.seance)===exN(se)});if(ms.length)return sal(ms)[0]||ms[0]}
+  return sal(l)[0]||l[0]}
 function csSuivante(jours,SL){if(!jours.length)return 0;var d=(SL||[])[0];if(!d)return 0;var k=exN(d.seance),i=jours.findIndex(function(j){var n=exN(j.nom);return n&&(n===k||k.indexOf(n)>=0||n.indexOf(k)>=0)});
   if(i<0)i=jours.findIndex(function(j){return (j.exos||[]).some(function(e){return exN(e.n)===exN(d.exercice)})});return i<0?0:(i+1)%jours.length}
 function csSeries(l){return (l||[]).filter(function(q){return !q.w}).map(function(q){return (q.cote?q.cote+' ':'')+(q.kg!=null&&q.kg!==''?nb(q.kg):'–')+' × '+(q.reps||'–')+(q.rir!=null&&q.rir!==''?' @'+q.rir:'')}).join(' · ')}

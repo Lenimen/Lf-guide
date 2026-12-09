@@ -13,15 +13,15 @@ const {chromium}=require('playwright');const http=require('http');const fs=requi
 const PORT=+process.env.PORT||8768;
 /* SAUT AU CLAVIER (Leni 05/12 puis 09/12 : « quand je rentre dans une case pour écrire, ça me met tout en bas de la page ») :
    on entre dans chaque case visible, on tape, et la page ne doit ni sauter, ni remplacer la case pendant la saisie (sinon iOS perd le focus et file en bas). */
-/* v243 (Leni 09/12) : « Préc. » = dernière fois que l'exercice a été fait (données réelles de Leni : salle sans historique pour l'exercice, vieilles séances importées sans lieu, séance du même nom plus ancienne) */
+/* v244 (Leni 09/12 17 h 33) : « Préc. » = même séance la fois d'avant (v243 : dernière fois (données réelles de Leni : salle sans historique pour l'exercice, vieilles séances importées sans lieu, séance du même nom plus ancienne) */
 const PREC=()=>{const o=[];if(typeof csDerniere!=='function')return ['csDerniere absente'];
   const SL=[{jour:'2026-12-02',seance:'Legs B',exercice:'Presse incliné - Machine',lieu:'Jemeppe',series:[{kg:50,reps:7}]},
     {jour:'2026-10-20',seance:'Lower',exercice:'Presse incliné - Machine',lieu:null,series:[{kg:210,reps:8}]},
     {jour:'2026-09-19',seance:'Leg',exercice:'Presse incliné - Machine',lieu:null,series:[{kg:200,reps:7}]},
     {jour:'2026-09-19',seance:'Legs B',exercice:'Curl',lieu:null,series:[{kg:20,reps:10}]},{jour:'2026-12-06',seance:'Legs A',exercice:'Curl',lieu:'Saint nicolas',series:[{kg:30,reps:10}]},
     {jour:'2026-12-01',seance:'Legs B',exercice:'Squat',lieu:'Saint nicolas',series:[{kg:100,reps:5}]},{jour:'2026-12-06',seance:'Legs A',exercice:'Squat',lieu:'Saint nicolas',series:[{kg:80,reps:12}]}];
-  const r1=csDerniere('Presse incliné - Machine',SL.slice().reverse(),'Legs B','Saint nicolas');if(!r1||r1.jour!=='2026-12-02')o.push('« Préc. » : salle sans historique, attendu la dernière fois (02/12), obtenu '+(r1&&r1.jour));
-  const r2=csDerniere('Curl',SL,'Legs B','Saint nicolas');if(!r2||r2.jour!=='2026-12-06')o.push('« Préc. » : une vieille séance du même nom passe avant la dernière fois ('+(r2&&r2.jour)+')');
+  const r1=csDerniere('Presse incliné - Machine',SL.slice().reverse(),'Legs B','Saint nicolas');if(!r1||r1.jour!=='2026-12-02')o.push('« Préc. » : même séance dans une autre salle attendue (Legs B du 02/12), obtenu '+(r1&&r1.jour));
+  const r2=csDerniere('Curl',SL,'Legs B','Saint nicolas');if(!r2||r2.jour!=='2026-09-19')o.push('« Préc. » : doit comparer à la même séance la fois d\'avant, même ancienne (Leni 09/12 17 h 33), obtenu '+(r2&&r2.jour));
   const r3=csDerniere('Squat',SL,'Legs B','Saint nicolas');if(!r3||r3.jour!=='2026-12-01')o.push('« Préc. » : séance du même nom récente non prioritaire ('+(r3&&r3.jour)+')');
   const r4=csDerniere('Presse incliné - Machine',SL,'Legs B','Jemeppe');if(!r4||r4.jour!=='2026-12-02')o.push('« Préc. » : même salle non prioritaire');
   return o};
