@@ -287,7 +287,8 @@ for(const W of [1280,390]){const p=await b.newPage({viewport:{width:W,height:900
   for(const a of [{role:'eleve',email:'b@exemple.com'},{role:'eleve'},{role:'visiteur'}]){
     await p.goto('http://localhost:8768/');await p.evaluate(a=>{localStorage.setItem('lf-onboarding','{"temoin":1}');sessionStorage.setItem('lf-apercu',JSON.stringify(a))},a);
     await p.reload();await p.waitForTimeout(900);
-    const r=await p.evaluate(async a=>{const o=[];const ban=document.getElementById('apercu');if(!ban||ban.hidden)o.push('bandeau d\'aperçu absent');else if(innerWidth<1200&&ban.getBoundingClientRect().top>120)o.push('bandeau d\'aperçu pas en haut sur téléphone (il peut remonter avec le clavier et masquer un exercice)');
+    const r=await p.evaluate(async a=>{const o=[];const ban=document.getElementById('apercu');if(!ban||ban.hidden)o.push('bandeau d\'aperçu absent');if(ban&&!ban.hidden&&a.email){location.hash='#coach-eleves';route();await new Promise(r=>setTimeout(r,150));const cx=document.getElementById('v-connexion');if(cx&&!cx.hidden)o.push('lien coach en aperçu élève : page « Connecte-toi » au lieu de l\'accueil');location.hash='#accueil';route()}
+      if(!ban||ban.hidden){}else if(innerWidth<1200&&ban.getBoundingClientRect().top>120)o.push('bandeau d\'aperçu pas en haut sur téléphone (il peut remonter avec le clavier et masquer un exercice)');
       const role=document.body.dataset.role||'';const pill=document.getElementById('who-link').textContent.trim();
       
       if(a.role==='eleve'){location.hash='#demarrer';await new Promise(r=>setTimeout(r,300));const c=document.querySelector('#steps [data-step]');if(c){c.click();await new Promise(r=>setTimeout(r,300))}
