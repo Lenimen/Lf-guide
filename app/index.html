@@ -976,6 +976,35 @@ body:not([data-cosec=contenu]) #co-contenu{display:none!important}
 .cpp .cpl>:not(.cpl-r){grid-column:1/-1}
 .cpp .cpl>.cpl-tot{order:-1;position:sticky;top:-14px;z-index:2;background:var(--petrole,#192E33);border-bottom:1px solid var(--filet)}
 .cpp .cpl>.pg-br{order:-2}
+/* v237 Tour C : nutrition côté coach (assistant de diète, actions de repas, bibliothèque, versions) */
+.cpl>.cpl-tools,.cpl>.cpl-dcom,.cpl>.cpl-bib,.cpl>.cpl-ver,.cpl>.cpl-bars{grid-column:1/-1}
+.cpp .cpl>.cpl-bars{order:-1}
+.cpl-tools{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px}
+.cpl-dcom[hidden],.cpl-com[hidden],.cpl-bib[hidden],.cpl-ver[hidden]{display:none}
+.cpl-dcom textarea,.cpl-com textarea,.cpl-bn input,.cpl-cp select,.cda input,.cda select{width:100%;min-width:0;box-sizing:border-box;font:inherit;font-size:16px;color:var(--creme);background:var(--champ);border:1px solid var(--filet);border-radius:10px;padding:8px 10px;appearance:none;-webkit-appearance:none}
+.cpl-dcom textarea,.cpl-com textarea{min-height:56px;resize:vertical;font-size:15px}
+.cpl-bib,.cpl-ver{border:1px solid var(--filet);border-radius:12px;padding:10px;display:grid;gap:8px;min-width:0}
+.cpl-v{display:flex;align-items:center;gap:6px 10px;flex-wrap:wrap;font-size:13px;min-width:0}.cpl-v>span{flex:1 1 180px;min-width:0;display:grid}.cpl-v small{color:var(--doux);font-size:12px}
+.cpl-bt{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--doux);margin-top:2px}
+.cpl-bn{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.cpl-bn input{flex:1 1 160px;width:auto}
+.cpl-ra>summary{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--doux);cursor:pointer;padding:2px 0;list-style:none}.cpl-ra>summary::-webkit-details-marker{display:none}.cpl-ra>summary::before{content:'+ '}.cpl-ra[open]>summary::before{content:'× '}
+.cpl-rai{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;font-size:13px;padding:6px 0 2px}
+.cpl-cp{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--doux);min-width:0}.cpl-cp select{width:auto;max-width:190px;min-height:34px;font-size:14px;padding:4px 8px}
+.cpl-lib{grid-column:1/3;justify-self:start;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--creme);border:1px solid var(--filet);border-radius:9px;padding:1px 7px}
+.cpl-al{grid-template-columns:minmax(0,1fr) auto auto 32px}.cpl-q input,.cpp .cpl-q input[type=text]{width:50px;padding:4px 5px}
+.cpp .cpl{grid-template-columns:repeat(auto-fill,minmax(min(100%,350px),1fr))}.cpp .cpl-cp select{width:auto}.cpl-cp>span{white-space:nowrap}.cpp .cda-t input[type=text]{padding:7px 3px;text-align:center}
+.cpl-pm{all:unset;cursor:pointer;width:24px;height:34px;display:grid;place-items:center;border-radius:8px;border:1px solid var(--filet);font-size:16px;line-height:1;color:var(--creme)}
+.cpl-bars{display:grid;gap:2px;min-width:0}.cpl-bars>small{font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+.cda{border:1px solid var(--filet);border-radius:12px;padding:8px 10px;margin-top:10px}.cda>summary{cursor:pointer;font-weight:700;font-size:14px}.cda>summary small{font-weight:400;color:var(--doux);font-size:12px;margin-left:6px}
+.cda-c{display:grid;gap:8px;margin-top:8px;min-width:0}.cda .q{margin-top:0;gap:4px}.cda .q>span{font-size:12px;color:var(--doux)}
+.cda-p{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.cda-t{display:grid;grid-template-columns:auto repeat(4,minmax(0,1fr));gap:6px;align-items:center;font-size:12px}.cda-t>span{color:var(--doux);text-align:center;white-space:nowrap}.cda-t input{text-align:center;padding:7px 3px}
+.cda-t output{text-align:center;font-weight:700;font-size:15px}.cda .ko{color:#E8935A}
+.cda-m{font-size:12px;color:var(--doux);display:grid;gap:3px;margin:0}.cda-m b{color:var(--creme)}
+.cda-j{display:flex;flex-wrap:wrap;gap:4px}.cda-j i{font-style:normal;border:1px solid var(--filet);border-radius:8px;padding:1px 6px;white-space:nowrap}.cda-j i.off{opacity:.65}
+.cda-b{flex-wrap:wrap;gap:8px 14px;align-items:center}
+.pl-com{font-size:13px;color:var(--doux);margin:2px 0 6px;font-style:italic}.pl-lib{font-size:11px;letter-spacing:.06em;text-transform:uppercase;margin:2px 0 4px}
+.pl-dcom{border:1px solid var(--filet);border-radius:12px;padding:8px 12px;margin:8px 0}.pl-dcom>summary{cursor:pointer;font-size:14px;font-weight:700}.pl-dcom p{font-size:14px;margin:6px 0 2px}
 /* Données et Bilan : cartes en grille */
 .cpp-g{display:grid;gap:14px;align-items:start}
 @media (min-width:900px){.cpp-g{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -3576,12 +3605,136 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
   if(act==='radd'){E.plan.repas.push({nom:'',titre:'',items:[]});E.sale=true;cplRendu(box);return}
   if(act==='rdup'){var c0=cplCopie({repas:[E.plan.repas[+p]]}).repas[0];E.plan.repas.splice(+p+1,0,c0);E.sale=true;cplRendu(box);return}
   if(act==='rdel'){if(!confirmeDoux(b,'Retirer ce repas ?'))return;E.plan.repas.splice(+p,1);E.sale=true;cplRendu(box);return}
-  if(act==='save'){var nrm=function(L){return (L||[]).map(function(R,i){return {nom:'Repas '+(i+1),titre:(R.titre||'').trim(),items:(R.items||[]).map(function(it){if(it.choix){var ch=it.choix.filter(function(a){return (a.nom||'').trim()&&+a.qte>0});return ch.length?{alt:(it.alt||'').trim()||'Au choix',choix:ch}:null}return (it.nom||'').trim()&&+it.qte>0?it:null}).filter(Boolean)}}).filter(function(R){return R.items.length})},Lon=E.vue==='on'?E.plan.repas:E.autre,Loff=E.vue==='on'?E.autre:E.plan.repas,pl={repas:nrm(Lon)},po=nrm(Loff);if(po.length)pl.off=po;
+  if(act==='save'){var nrm=function(L){return (L||[]).map(function(R,i){return {nom:'Repas '+(i+1),titre:(R.titre||'').trim(),com:(R.com||'').trim()||undefined,libre:R.libre||undefined,items:(R.items||[]).map(function(it){if(it.choix){var ch=it.choix.filter(function(a){return (a.nom||'').trim()&&+a.qte>0});return ch.length?{alt:(it.alt||'').trim()||'Au choix',choix:ch}:null}return (it.nom||'').trim()&&+it.qte>0?it:null}).filter(Boolean)}}).filter(function(R){return R.items.length||R.libre})},Lon=E.vue==='on'?E.plan.repas:E.autre,Loff=E.vue==='on'?E.autre:E.plan.repas,pl={repas:nrm(Lon)},po=nrm(Loff);if(po.length)pl.off=po;if((E.plan.com||'').trim())pl.com=E.plan.com.trim();
     if(!pl.repas.length){toast('Ajoute au moins un aliment');return}b.disabled=true;
     sb.from('programmes').insert({email:em,type:'plan',nom:'Plan alimentaire',version:(E.v||0)+1,debut:(E.pl&&E.pl.actif===false&&E.pl.debut)||jourLocal(),actif:!(E.pl&&E.pl.actif===false),contenu:pl}).then(function(r){b.disabled=false;if(r&&r.error){toast('Erreur, réessaie');return}toast(E.pl&&E.pl.actif===false?'Brouillon enregistré (l\'élève ne le voit pas)':'Plan enregistré : l\'élève le voit dans Nutrition');delete CPL[em];coachRendu()},function(){b.disabled=false;toast('Erreur, réessaie')});return}});
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-co=pg-act]');if(!b||!sb)return;e.stopPropagation();if(!confirmeDoux(b,'L\'élève le verra.'))return;b.disabled=true;var id=+b.getAttribute('data-pgid');
   sb.from('programmes').update({actif:true}).eq('id',id).then(function(r){b.disabled=false;if(r&&r.error){toast('Erreur, réessaie');return}toast('Activé : l\'élève le voit maintenant');Object.keys(CPL).forEach(function(k){delete CPL[k]});coachRendu()},function(){b.disabled=false;toast('Erreur, réessaie')})},true);
 function confirmeDoux(b,t){if(b.dataset.ok==='1')return true;b.dataset.ok='1';var t0=b.textContent;b.textContent=t+' Touche encore';setTimeout(function(){b.dataset.ok='';b.textContent=t0},3000);return false}
+/* ===== v237 TOUR C : NUTRITION CÔTÉ COACH (Leni 09/12, écarts Fitbrothers : outils/app-lf/ECARTS-COACH-FITBROTHERS-2026-12-09.md) =====
+   Greffé sur l'éditeur du plan (cplRendu / data-cpla) sans le réécrire :
+   - assistant de mise à jour de la diète dans l'onglet Nutrition de la page du plan (BMR Mifflin-St Jeor, TDEE, kcal ON / OFF,
+     protéines et lipides en g ou en g/kg, glucides calculés seuls, semaine type jour par jour), reporté dans la semaine type ;
+   - actions d'un repas (commentaire, copier vers un autre repas ou le menu ON / OFF, ranger dans la bibliothèque, repas libre, dupliquer, retirer) ;
+   - + / − sur les quantités, équivalences à calories égales dans les groupes au choix (automatiques à l'ajout), copier un aliment ;
+   - commentaire sur la diète entière (vu par l'élève en haut de son plan) ; barres kcal / P / G / L face à la cible ON / OFF ;
+   - bibliothèque de repas et de menus entiers (contenus cle 'bib-nutrition', aucune donnée d'élève) ; versions du plan avec retour à une ancienne. */
+var CNB={d:null,ch:null};
+function cnbCharge(){if(CNB.d)return Promise.resolve(CNB.d);if(CNB.ch)return CNB.ch;if(!sb)return Promise.resolve(null);
+  CNB.ch=sb.from('contenus').select('donnees').eq('cle','bib-nutrition').maybeSingle().then(function(r){CNB.ch=null;if(r&&r.error)return null;var d=null;try{d=r&&r.data&&r.data.donnees?JSON.parse(r.data.donnees):null}catch(z){return null}CNB.d={repas:(d&&d.repas)||[],menus:(d&&d.menus)||[]};return CNB.d},function(){CNB.ch=null;return null});return CNB.ch}
+function cnbSauve(){return sb.from('contenus').upsert({cle:'bib-nutrition',mime:'application/json',donnees:JSON.stringify(CNB.d),base64:false,maj_le:new Date().toISOString()}).then(function(r){if(r&&r.error){toast('Bibliothèque non enregistrée, réessaie');return false}return true},function(){toast('Bibliothèque non enregistrée, réessaie');return false})}
+function cplX(em){return (CO.l||[]).filter(function(y){return y.email===em})[0]}
+function cplTotJ(E){var tj={k:0,p:0,g:0,l:0};(E.plan.repas||[]).forEach(function(R){var t=cplTotR(R);tj.k+=t.k;tj.p+=t.p;tj.g+=t.g;tj.l+=t.l});return tj}
+function cplCibleJour(em,E){var x=cplX(em),nu=x&&(x._pg||[]).filter(function(p){return p.type==='nutrition'})[0],c=nu&&nu.contenu;if(!c||!c.on||!c.on.p)return null;var off=E.vue==='off'&&c.off&&c.off.p,m=off?c.off:c.on;return {k:kcal(m),p:+m.p||0,g:+m.g||0,l:+m.l||0,lab:off?'OFF':'ON'}}
+function cplBarres(em,E){var t=cplCibleJour(em,E);if(!t)return '';var tj=cplTotJ(E);return '<small class="soft">Menu '+(E.vue==='off'?'OFF':'ON')+' face à la cible '+t.lab+'</small>'+jaBarre('Calories',tj.k,t.k,'kcal')+'<div class="ja-3">'+jaBarre('Protéines',tj.p,t.p,'g')+jaBarre('Glucides',tj.g,t.g,'g')+jaBarre('Lipides',tj.l,t.l,'g')+'</div>'}
+/* équivalence à calories égales : la quantité de l'alternative donne les mêmes kcal que le 1er aliment du groupe */
+function cplEq(ref,a){if(!ref||!a||a===ref||!(+a.k>0)||!(+ref.k>0)||!(+ref.qte>0))return false;a.qte=Math.max(1,Math.round(cplV(ref).k*100/(+a.k)));return true}
+function cplEgalise(it){var n=0;(it.choix||[]).slice(1).forEach(function(a){if(cplEq(it.choix[0],a))n++});return n}
+function cplPas(q,plus){return plus?(q<20?1:q<100?5:10):(q<=20?1:q<=100?5:10)}
+function cplRLab(R,i){return 'Repas '+(i+1)+(R&&R.titre?' · '+R.titre:'')}
+function cplVersions(pv){return pv.map(function(p,i){var c=p.contenu||{},k=0;(c.repas||[]).forEach(function(R){k+=cplTotR(R).k});
+  return '<div class="cpl-v"><span><b>Version '+p.version+(i===0?' · actuelle':'')+(p.actif===false?' · brouillon':'')+'</b><small>'+(p.cree_le?jourCourt(p.cree_le):p.debut?jourCourt(p.debut+'T12:00:00'):'')+' · '+(c.repas||[]).length+' repas · '+nb(Math.round(k),0)+' kcal'+(c.off&&c.off.length?' · menu OFF à part':'')+(c.com?' · commentaire':'')+'</small></span>'+(i?'<button type="button" class="lien" data-cplx="vrep" data-i="'+i+'">Repartir de celle-ci</button>':'')+'</div>'}).join('')||'<p class="soft">Pas encore de version enregistrée.</p>'}
+function cplPlus(box){var em=box.getAttribute('data-cpl'),E=cplEtat(em),L=E.plan.repas||[],x=cplX(em),O=E.ouv=E.ouv||{},pv=((x&&x._pg)||[]).filter(function(p){return p.type==='plan'});
+  var tools='<div class="cpl-tools"><button type="button" class="lien" data-cplx="dcom" aria-expanded="'+!!(O.dcom||E.plan.com)+'">Commentaire sur la diète'+(E.plan.com?' (1)':'')+'</button><button type="button" class="lien" data-cplx="bib" aria-expanded="'+!!O.bib+'">Bibliothèque</button><button type="button" class="lien" data-cplx="ver" aria-expanded="'+!!O.ver+'">Versions ('+pv.length+')</button></div>'+
+    '<div class="cpl-dcom"'+(O.dcom||E.plan.com?'':' hidden')+'><textarea rows="2" data-cplcm="plan" aria-label="Commentaire sur la diète" placeholder="Commentaire sur la diète entière : l\'élève le lit en haut de son plan">'+esc(E.plan.com||'')+'</textarea></div>'+
+    '<div class="cpl-bib" data-cplbib'+(O.bib?'':' hidden')+'></div><div class="cpl-ver" data-cplver'+(O.ver?'':' hidden')+'><b class="cpl-bt">Versions du plan</b><small class="soft">Repartir d\'une version la recharge ici ; « Enregistrer le plan » en fait la nouvelle version.</small>'+cplVersions(pv)+'</div>';
+  var tg=$('.cpl-onoff',box);if(tg)tg.insertAdjacentHTML('afterend',tools);else box.insertAdjacentHTML('afterbegin',tools);
+  var tot=$('.cpl-tot',box),bar=cplBarres(em,E);if(tot&&bar)tot.insertAdjacentHTML('afterend','<div class="cpl-bars" data-cplbars>'+bar+'</div>');
+  $$('.cpl-r',box).forEach(function(el,ri){var R=L[ri];if(!R)return;var rh=$('.cpl-rh',el);if(R.libre&&rh)rh.insertAdjacentHTML('beforeend','<span class="cpl-lib">Repas libre</span>');
+    var rb=$('.cpl-rb',el);if(!rb)return;
+    rb.insertAdjacentHTML('beforebegin','<div class="cpl-com"'+(R.com||O['c'+ri]?'':' hidden')+'><textarea rows="2" data-cplcm="'+ri+'" aria-label="Commentaire du repas '+(ri+1)+'" placeholder="Commentaire sur ce repas, lu par l\'élève sous le repas">'+esc(R.com||'')+'</textarea></div>');
+    var op=L.map(function(Rx,i){return i===ri?'':'<option value="m:'+i+'">'+esc(cplRLab(Rx,i))+'</option>'}).join('')+'<option value="n">Nouveau repas</option>'+(E.autre||[]).map(function(Rx,i){return '<option value="a:'+i+'">'+(E.vue==='on'?'Menu OFF':'Menu ON')+' · '+esc(cplRLab(Rx,i))+'</option>'}).join('');
+    var d=document.createElement('details');d.className='cpl-ra';d.innerHTML='<summary>Actions du repas</summary><div class="cpl-rai"><button type="button" class="lien" data-cplx="com" data-p="'+ri+'">'+(R.com?'Modifier le commentaire':'Commentaire')+'</button>'+
+      '<label class="cpl-cp"><span>Copier vers</span><select data-cplcp="'+ri+'" aria-label="Copier ce repas vers"><option value="">Choisir…</option>'+op+'</select></label>'+
+      '<button type="button" class="lien" data-cplx="rbib" data-p="'+ri+'">Ranger dans la bibliothèque</button><button type="button" class="lien" data-cplx="libre" data-p="'+ri+'" aria-pressed="'+!!R.libre+'">'+(R.libre?'Ce n\'est plus un repas libre':'Repas libre')+'</button></div>';
+    var ct=$('.cpl-rai',d);$$('[data-cpla=rdup],[data-cpla=rdel]',rb).forEach(function(b){ct.appendChild(b)});rb.after(d);
+    $$('.cpl-al',el).forEach(function(al){var p=al.getAttribute('data-cplp'),q=$('.cpl-q',al),det=$('.cpl-det',al),a=p.split('.');
+      if(q){q.insertAdjacentHTML('afterbegin','<button type="button" class="cpl-pm" data-cplx="moins" aria-label="Moins">−</button>');q.insertAdjacentHTML('beforeend','<button type="button" class="cpl-pm" data-cplx="plus" aria-label="Plus">+</button>')}
+      if(det)det.insertAdjacentHTML('beforeend','<label class="cpl-cp"><span>Copier vers</span><select data-cplca="'+p+'" aria-label="Copier cet aliment vers"><option value="">Choisir…</option>'+L.map(function(Rx,i){return '<option value="'+i+'">'+esc(cplRLab(Rx,i))+'</option>'}).join('')+'</select></label>'+(a.length===3&&+a[2]>0?'<button type="button" class="lien" data-cplx="eq1" data-p="'+p+'">Mêmes kcal que le 1er</button>':''))});
+    $$('[data-cpla=add]',el).forEach(function(b){var p=b.getAttribute('data-p'),o=p.split('.').length===2?cplCible(E,p):null;if(o&&o.it&&o.it.choix&&o.it.choix.length>1)b.insertAdjacentHTML('afterend','<button type="button" class="lien" data-cplx="egal" data-p="'+p+'">Mêmes kcal que le 1er pour toutes</button>')})});
+  if(O.bib)cplBibRendu(box)}
+var _cplRendu0=cplRendu;cplRendu=function(box){_cplRendu0(box);try{cplPlus(box)}catch(z){console.error(z)}};
+var _cplTotaux0=cplTotaux;cplTotaux=function(box){_cplTotaux0(box);var b=$('[data-cplbars]',box);if(b){var em=box.getAttribute('data-cpl');b.innerHTML=cplBarres(em,cplEtat(em))}};
+var _cplPose0=cplPose;cplPose=function(box,a){var E=cplEtat(box.getAttribute('data-cpl')),o=E.cible!=null?cplCible(E,E.cible):null,g=o&&o.it&&o.it.choix&&o.it.choix.length?o.it:null;_cplPose0(box,a);
+  if(g&&g.choix.length>1){var n=g.choix[g.choix.length-1];if(cplEq(g.choix[0],n)){cplRendu(box);toast(n.nom+' : '+nb(n.qte,0)+' g pour les mêmes kcal que '+g.choix[0].nom)}}};
+function cplBibRendu(box){var el=$('[data-cplbib]',box);if(!el||el.hidden)return;if(!CNB.d)el.innerHTML='<p class="soft">Chargement…</p>';
+  cnbCharge().then(function(d){if(!d){el.innerHTML='<p class="soft">Bibliothèque indisponible, réessaie plus tard.</p>';return}var E=cplEtat(box.getAttribute('data-cpl'));
+    el.innerHTML='<b class="cpl-bt">Repas rangés ('+d.repas.length+')</b>'+(d.repas.length?d.repas.map(function(r,i){return '<div class="cpl-v"><span><b>'+esc(r.nom)+'</b><small>'+(r.libre?'Repas libre · ':'')+cplTxt(cplTotR(r))+'</small></span><button type="button" class="lien" data-cplx="bajr" data-i="'+i+'">Ajouter au menu</button><button type="button" class="cpl-x" data-cplx="bdel" data-k="repas" data-i="'+i+'" aria-label="Retirer '+esc(r.nom)+' de la bibliothèque">×</button></div>'}).join(''):'<p class="soft">Aucun : « Actions du repas » puis « Ranger dans la bibliothèque ».</p>')+
+      '<b class="cpl-bt">Menus entiers ('+d.menus.length+')</b>'+d.menus.map(function(m,i){var t={k:0,p:0,g:0,l:0};(m.repas||[]).forEach(function(R){var u=cplTotR(R);t.k+=u.k;t.p+=u.p;t.g+=u.g;t.l+=u.l});return '<div class="cpl-v"><span><b>'+esc(m.nom)+'</b><small>'+(m.repas||[]).length+' repas · '+cplTxt(t)+'</small></span><button type="button" class="lien" data-cplx="bmen" data-i="'+i+'">Remplacer le menu '+(E.vue==='off'?'OFF':'ON')+'</button><button type="button" class="cpl-x" data-cplx="bdel" data-k="menus" data-i="'+i+'" aria-label="Retirer '+esc(m.nom)+' de la bibliothèque">×</button></div>'}).join('')+
+      '<div class="cpl-bn"><input type="text" data-cplbn aria-label="Nom du menu" placeholder="Nom du menu (ex. Sèche 1 900 kcal)"><button type="button" class="btn ghost small" data-cplx="bmsave">Ranger le menu '+(E.vue==='off'?'OFF':'ON')+'</button></div>'})}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-cpl] [data-cplx]');if(!b)return;var box=b.closest('[data-cpl]'),em=box.getAttribute('data-cpl'),E=cplEtat(em),O=E.ouv=E.ouv||{},act=b.getAttribute('data-cplx'),p=b.getAttribute('data-p'),i=+b.getAttribute('data-i'),L=E.plan.repas;
+  var pan=function(k,sel){O[k]=!O[k];var el=$(sel,box);if(el)el.hidden=!O[k];b.setAttribute('aria-expanded',String(O[k]));return el};
+  if(act==='dcom'){var dc=pan('dcom','.cpl-dcom');if(dc&&!dc.hidden)$('textarea',dc).focus();return}
+  if(act==='bib'){pan('bib','[data-cplbib]');cplBibRendu(box);return}
+  if(act==='ver'){pan('ver','[data-cplver]');return}
+  if(act==='com'){O['c'+p]=1;var cm=$$('.cpl-r',box)[+p],z=cm&&$('.cpl-com',cm);if(z){z.hidden=false;$('textarea',z).focus()}return}
+  if(act==='libre'){var R0=L[+p];R0.libre=R0.libre?undefined:true;cplSale(box);cplRendu(box);toast(R0.libre?'Repas libre : l\'élève le voit comme tel':'Ce repas n\'est plus libre');return}
+  if(act==='moins'||act==='plus'){var row=b.closest('[data-cplp]'),o=cplCible(E,row.getAttribute('data-cplp')),a=o&&(o.a||(o.it&&!o.it.choix?o.it:null));if(!a)return;var q=+a.qte||0,s=cplPas(q,act==='plus');a.qte=act==='plus'?Math.floor(q/s)*s+s:Math.max(0,Math.ceil(q/s)*s-s);
+    var inp=$('[data-cf=qte]',row);if(inp)inp.value=nb(a.qte,1);var k=$('[data-cplk]',row);if(k)k.textContent=Math.round(cplV(a).k)+' kcal';cplTotaux(box);cplSale(box);return}
+  if(act==='egal'){var g=cplCible(E,p);if(!g||!g.it)return;var n=cplEgalise(g.it);cplSale(box);cplRendu(box);toast(n?n+' alternative'+(n>1?'s':'')+' recalée'+(n>1?'s':'')+' sur les kcal de '+g.it.choix[0].nom:'Rien à recaler (valeurs pour 100 g manquantes ?)');return}
+  if(act==='eq1'){var g1=cplCible(E,p);if(g1&&g1.a&&cplEq(g1.it.choix[0],g1.a)){cplSale(box);cplRendu(box);toast(g1.a.nom+' : '+nb(g1.a.qte,0)+' g')}else toast('Valeurs pour 100 g manquantes');return}
+  if(act==='rbib'){var R1=L[+p];if(!R1||!sb)return;b.disabled=true;cnbCharge().then(function(d){if(!d){b.disabled=false;toast('Bibliothèque indisponible, réessaie');return}var nom=(R1.titre||'').trim()||('Repas '+(+p+1)+' de '+((cplX(em)||{}).prenom||'élève')),c=cplCopie({repas:[R1]}).repas[0],ex=d.repas.filter(function(r){return r.nom===nom})[0],ent={id:ex?ex.id:cplId(),nom:nom,items:c.items,libre:R1.libre||undefined,com:R1.com||undefined};
+      if(ex)d.repas[d.repas.indexOf(ex)]=ent;else d.repas.push(ent);cnbSauve().then(function(ok){b.disabled=false;if(ok){toast('Rangé dans la bibliothèque : « '+nom+' »'+(ex?' (remplacé)':''));cplBibRendu(box)}})});return}
+  if(act==='bajr'){var r=CNB.d&&CNB.d.repas[i];if(!r)return;var c2=cplCopie({repas:[{nom:'',titre:r.nom,items:r.items||[],libre:r.libre,com:r.com}]}).repas[0];L.push(c2);cplSale(box);cplRendu(box);toast('« '+r.nom+' » ajouté en repas '+L.length);return}
+  if(act==='bmen'){var m=CNB.d&&CNB.d.menus[i];if(!m)return;if(!confirmeDoux(b,'Remplacer ce menu ?'))return;E.plan.repas=cplCopie({repas:m.repas||[]}).repas;if(!E.plan.repas.length)E.plan.repas=[{nom:'Repas 1',titre:'',items:[]}];cplSale(box);cplRendu(box);toast('Menu « '+m.nom+' » chargé : ajuste puis enregistre');return}
+  if(act==='bdel'){var kk=b.getAttribute('data-k');if(!CNB.d||!CNB.d[kk]||!CNB.d[kk][i])return;if(!confirmeDoux(b,'Retirer ?'))return;CNB.d[kk].splice(i,1);cnbSauve().then(function(){cplBibRendu(box)});return}
+  if(act==='bmsave'){var nm=($('[data-cplbn]',box).value||'').trim();if(!nm){toast('Donne un nom au menu');$('[data-cplbn]',box).focus();return}b.disabled=true;cnbCharge().then(function(d){if(!d){b.disabled=false;toast('Bibliothèque indisponible, réessaie');return}var ex=d.menus.filter(function(x){return x.nom===nm})[0],ent={id:ex?ex.id:cplId(),nom:nm,repas:cplCopie({repas:L}).repas.filter(function(R){return (R.items||[]).length||R.libre})};
+      if(ex)d.menus[d.menus.indexOf(ex)]=ent;else d.menus.push(ent);cnbSauve().then(function(ok){b.disabled=false;if(ok){toast('Menu rangé : « '+nm+' »');cplBibRendu(box)}})});return}
+  if(act==='vrep'){var pv=((cplX(em)||{})._pg||[]).filter(function(x){return x.type==='plan'}),v=pv[i];if(!v)return;if(!confirmeDoux(b,'Remplacer ce qui est à l\'écran ?'))return;E.plan=cplCopie(v.contenu||{repas:[]});E.autre=v.contenu&&v.contenu.off?cplCopie({repas:v.contenu.off}).repas:[];delete E.plan.off;if(!(E.plan.repas||[]).length)E.plan.repas=[{nom:'Repas 1',titre:'',items:[]}];E.vue='on';cplSale(box);cplRendu(box);toast('Version '+v.version+' rechargée : « Enregistrer le plan » la remet en place');return}});
+document.addEventListener('input',function(e){var t=e.target;if(!t.matches||!t.matches('[data-cpl] [data-cplcm]'))return;var box=t.closest('[data-cpl]'),E=cplEtat(box.getAttribute('data-cpl')),k=t.getAttribute('data-cplcm');if(k==='plan')E.plan.com=t.value;else if(E.plan.repas[+k])E.plan.repas[+k].com=t.value;cplSale(box)});
+document.addEventListener('change',function(e){var t=e.target;if(!t.matches||!t.matches('[data-cpl] [data-cplcp],[data-cpl] [data-cplca]')||!t.value)return;var box=t.closest('[data-cpl]'),E=cplEtat(box.getAttribute('data-cpl')),L=E.plan.repas,v=t.value,dst,lab;
+  if(t.hasAttribute('data-cplcp')){var ri=+t.getAttribute('data-cplcp'),R=L[ri],it=cplCopie({repas:[R]}).repas[0].items;
+    if(v==='n'){L.push({nom:'',titre:R.titre||'',items:it,com:R.com});lab='repas '+L.length}else{var a=v.split(':'),lst=a[0]==='a'?E.autre:L;dst=lst[+a[1]];if(!dst)return;dst.items=(dst.items||[]).concat(it);lab=(a[0]==='a'?(E.vue==='on'?'menu OFF, ':'menu ON, '):'')+'repas '+(+a[1]+1)}
+    cplSale(box);cplRendu(box);toast('Repas '+(ri+1)+' copié vers le '+lab);return}
+  var o=cplCible(E,t.getAttribute('data-cplca')),al=o&&(o.a||o.it);dst=L[+v];if(!al||!dst||al.choix)return;var c=JSON.parse(JSON.stringify(al));c.id=cplId();dst.items.push(c);cplSale(box);cplRendu(box);toast((c.nom||'Aliment')+' copié vers le repas '+(+v+1))});
+
+/* Assistant de mise à jour de la diète (onglet Nutrition de la page du plan) : calcule, puis reporte dans la semaine type (rien n'est enregistré sans « Enregistrer la semaine type »). */
+var CDA_NAP=[[1.2,'Sédentaire (moins de 5 000 pas)'],[1.375,'Peu actif (5 000 à 8 000 pas)'],[1.55,'Actif (8 000 à 12 000 pas, 3 à 5 séances)'],[1.725,'Très actif (plus de 12 000 pas ou métier physique)'],[1.9,'Extrêmement actif']];
+function cdaBmr(sx,po,ta,ag){return po&&ta&&ag?Math.round(10*po+6.25*ta-5*ag+(sx==='h'?5:-161)):null}
+function cdaGluc(k,p,l){return k==null||p==null||l==null?null:(k-4*p-9*l)/4}
+function cdaHtml(x){var n=(x._pg||[]).filter(function(p){return p.type==='nutrition'})[0],c=(n&&n.contenu)||{},me=(x._me||[]).filter(function(m){return m.poids}),po=me.length?+me[me.length-1].poids:null,on=c.on||{},off=c.off||{};
+  var f=function(k,v,lab){return '<input type="text" inputmode="decimal" data-cdi="'+k+'" value="'+(v==null||v===''?'':esc(String(v).replace('.',',')))+'" aria-label="'+lab+'">'};
+  return '<details class="cda" data-cda="'+esc(x.email)+'"><summary>Assistant de mise à jour <small>BMR, TDEE, macros ON / OFF</small></summary><div class="cda-c">'+
+    '<div class="cda-p"><label class="q"><span>Sexe</span><select data-cdi="sexe" aria-label="Sexe"><option value="f">Femme</option><option value="h">Homme</option></select></label><label class="q"><span>Poids kg</span>'+f('poids',po,'Poids en kg')+'</label><label class="q"><span>Taille cm</span>'+f('taille','','Taille en cm')+'</label><label class="q"><span>Âge</span>'+f('age','','Âge')+'</label></div>'+
+    '<label class="q"><span>Activité au quotidien</span><select data-cdi="nap" aria-label="Niveau d\'activité">'+CDA_NAP.map(function(o){return '<option value="'+o[0]+'"'+(o[0]===1.55?' selected':'')+'>'+o[1]+'</option>'}).join('')+'</select></label>'+
+    '<p class="cda-m" data-cdo="met"></p>'+
+    '<div class="ja-modej cda-u" role="group" aria-label="Protéines et lipides"><button type="button" data-cdu="g" class="on" aria-pressed="true">P et L en g</button><button type="button" data-cdu="gkg" aria-pressed="false">P et L en g/kg</button></div>'+
+    '<div class="cda-t"><span></span><span>kcal</span><span data-cdo="up">Prot. g</span><span data-cdo="ul">Lip. g</span><span>Gluc. g</span>'+
+      '<b>ON</b>'+f('onk',on.p?kcal(on):'','kcal jour ON')+f('onp',on.p||'','Protéines jour ON')+f('onl',on.l||'','Lipides jour ON')+'<output data-cdo="ong">–</output>'+
+      '<b>OFF</b>'+f('offk',off.p?kcal(off):'','kcal jour OFF')+f('offp',off.p||'','Protéines jour OFF')+f('offl',off.l||'','Lipides jour OFF')+'<output data-cdo="offg">–</output></div>'+
+    '<div class="cda-m" data-cdo="det"></div><div class="cda-m" data-cdo="sem"></div>'+
+    '<div class="row cda-b"><button type="button" class="lien" data-cdx="tdee">kcal ON et OFF = TDEE</button><button type="button" class="btn ghost small" data-cdx="report">Reporter dans la semaine type</button></div></div></details>'}
+function cdaV(d,k){var i=$('[data-cdi='+k+']',d);return i?jaNum(i.value):null}
+function cdaCalc(d){var po=cdaV(d,'poids'),sx=$('[data-cdi=sexe]',d).value,nap=+$('[data-cdi=nap]',d).value||1.55,u=d.getAttribute('data-u')||'g',bmr=cdaBmr(sx,po,cdaV(d,'taille'),cdaV(d,'age')),tdee=bmr?Math.round(bmr*nap):null,R={bmr:bmr,tdee:tdee},det=[];
+  $('[data-cdo=met]',d).textContent=bmr?'BMR '+nb(bmr,0)+' kcal (Mifflin-St Jeor) · TDEE '+nb(tdee,0)+' kcal':'Poids, taille et âge : le BMR et le TDEE se calculent seuls.';
+  $('[data-cdo=up]',d).textContent='Prot. '+(u==='gkg'?'g/kg':'g');$('[data-cdo=ul]',d).textContent='Lip. '+(u==='gkg'?'g/kg':'g');
+  ['on','off'].forEach(function(t){var k=cdaV(d,t+'k'),p=cdaV(d,t+'p'),l=cdaV(d,t+'l');if(u==='gkg'){p=p!=null&&po?p*po:null;l=l!=null&&po?l*po:null}var g=cdaGluc(k,p,l),o=$('[data-cdo='+t+'g]',d);o.textContent=g==null?'–':String(Math.round(g));o.classList.toggle('ko',g!=null&&g<0);
+    R[t]=g==null?null:{k:Math.round(k),p:Math.round(p),l:Math.round(l),g:Math.max(0,Math.round(g))};
+    if(R[t])det.push('<span><b>'+t.toUpperCase()+'</b> '+R[t].k+' kcal · P '+R[t].p+' · L '+R[t].l+' · G '+R[t].g+' g'+(po?' · '+nb(R[t].p/po,1)+' / '+nb(R[t].l/po,1)+' / '+nb(R[t].g/po,1)+' g/kg':'')+(tdee?' · '+(k>=tdee?'+':'')+Math.round((k-tdee)/tdee*100)+' % du TDEE':'')+(g<0?' · <em class="ko">glucides négatifs : baisse P ou L</em>':'')+'</span>')});
+  $('[data-cdo=det]',d).innerHTML=det.join('');
+  var w=d.closest('[data-email]')||document,J=$$('[data-co=nu-jour]',w).map(function(b){return b.textContent==='ON'}),s=$('[data-cdo=sem]',d);
+  if(R.on&&J.length===7){var ko=R.off?R.off.k:R.on.k,tot=J.reduce(function(a,on){return a+(on?R.on.k:ko)},0),non=J.filter(Boolean).length,mj=($('[data-nu=modej]',w)||{}).checked;
+    s.innerHTML='<span><b>Semaine type</b> '+non+' ON + '+(7-non)+' OFF · '+nb(tot,0)+' kcal · moyenne '+nb(Math.round(tot/7),0)+' kcal/j'+(tdee?' ('+(tot/7>=tdee?'+':'')+nb(Math.round(tot/7-tdee),0)+' / TDEE)':'')+(mj?' · jours ON selon les séances faites':'')+'</span><span class="cda-j">'+JRS.map(function(j,i){return '<i class="'+(J[i]?'':'off')+'">'+j.slice(0,3)+' '+nb(J[i]?R.on.k:ko,0)+'</i>'}).join('')+'</span>'}else s.innerHTML='';
+  return R}
+function cdaPose(){if(!CPP.node)return;var p=$('[data-cpp-p="nutri"]',CPP.node),g=p&&$('.nu-g',p),x=cppX();if(!g||!x||$('[data-cda]',p))return;g.insertAdjacentHTML('beforebegin',cdaHtml(x));cdaCalc($('[data-cda]',p))}
+var _cppOuvre0=cppOuvre;cppOuvre=function(em,ong){var r=_cppOuvre0.apply(this,arguments);try{cdaPose()}catch(z){console.error(z)}return r};
+document.addEventListener('toggle',function(e){var d=e.target;if(!d.matches||!d.matches('details[data-cda]')||!d.open||d._pr||!sb)return;d._pr=1;
+  sb.from('profil_nutri').select('sexe,naissance,taille_cm').eq('email',d.getAttribute('data-cda')).maybeSingle().then(function(r){var pr=r&&r.data;if(!pr)return;var s=$('[data-cdi=sexe]',d);if(pr.sexe==='h'||pr.sexe==='f')s.value=pr.sexe;
+    if(pr.taille_cm&&!$('[data-cdi=taille]',d).value)$('[data-cdi=taille]',d).value=pr.taille_cm;if(pr.naissance&&!$('[data-cdi=age]',d).value){var a=Math.floor((Date.now()-Date.parse(pr.naissance+'T12:00:00'))/(365.25*864e5));if(a>10&&a<100)$('[data-cdi=age]',d).value=a}cdaCalc(d)},function(){})},true);
+document.addEventListener('input',function(e){var d=e.target.closest&&e.target.closest('[data-cda]');if(d)cdaCalc(d)});
+document.addEventListener('change',function(e){var d=e.target.closest&&e.target.closest('[data-cda]');if(d)cdaCalc(d)});
+document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-cda] [data-cdu],[data-cda] [data-cdx]');if(!t)return;var d=t.closest('[data-cda]');
+  if(t.hasAttribute('data-cdu')){var u=t.getAttribute('data-cdu'),u0=d.getAttribute('data-u')||'g';if(u===u0)return;var po=cdaV(d,'poids');if(!po){toast('Indique d\'abord le poids');return}
+    ['onp','onl','offp','offl'].forEach(function(k){var v=cdaV(d,k);if(v==null)return;$('[data-cdi='+k+']',d).value=nb(u==='gkg'?Math.round(v/po*10)/10:Math.round(v*po),1)});d.setAttribute('data-u',u);$$('[data-cdu]',d).forEach(function(b){var on=b.getAttribute('data-cdu')===u;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on))});cdaCalc(d);return}
+  var R=cdaCalc(d);
+  if(t.getAttribute('data-cdx')==='tdee'){if(!R.tdee){toast('Poids, taille et âge d\'abord');return}$('[data-cdi=onk]',d).value=R.tdee;$('[data-cdi=offk]',d).value=R.tdee;cdaCalc(d);return}
+  if(t.getAttribute('data-cdx')==='report'){if(!R.on){toast('Remplis kcal, protéines et lipides du jour ON');return}var w=d.closest('[data-email]'),off=R.off||R.on,set=function(k,v){var i=$('[data-nu='+k+']',w);if(i)i.value=v};
+    set('onp',R.on.p);set('ong',R.on.g);set('onl',R.on.l);set('offp',off.p);set('offg',off.g);set('offl',off.l);var g=$('.nu-g',w),bs=g?$$(':scope>b',g):[];if(bs.length>=4){bs[1].textContent=kcal(R.on);bs[3].textContent=kcal(off)}
+    toast('Reporté dans la semaine type'+(R.off?'':' (OFF = ON)')+' : vérifie puis « Enregistrer la semaine type »')}});
+/* Côté élève : commentaire du coach sous un repas, « Repas libre », commentaire sur la diète en haut du plan (replié). */
+var _jaPlanRepas0=jaPlanRepas;jaPlanRepas=function(n,l,noms){var h=_jaPlanRepas0(n,l,noms);if(!h)return h;var R=((jaPl()&&jaPl().repas)||[]).filter(function(r){return r.nom===n})[0];if(!R)return h;
+  return h+(R.libre?'<p class="pl-lib">Repas libre</p>':'')+(R.com?'<p class="pl-com">'+esc(R.com).replace(/\n/g,'<br>')+'</p>':'')};
+var _jaModeSel0=jaModeSel;jaModeSel=function(){var h=_jaModeSel0(),c=JA.plan&&JA.plan.com;return h+(h&&c&&!jaLibre()?'<details class="pl-dcom"><summary>Le mot de ton coach sur ta diète</summary><p>'+esc(c).replace(/\n/g,'<br>')+'</p></details>':'')};
 /* Réglages coach : message d'accueil (contenus « message-accueil ») et modèles de bilan */
 function modelesRendu(l){var box=$('#rg-modeles');if(!box)return;var F={hebdo:'Chaque semaine',bimensuel:'Toutes les 2 semaines',mensuel:'Chaque mois'};
   box.innerHTML=l.map(function(m){return '<details class="rg-m" data-mo="'+m.id+'"><summary><b>'+esc(m.nom)+'</b> · '+(F[m.frequence]||m.frequence)+' · '+(m.questions||[]).length+' questions</summary>'+rgForm(m)+'</details>'}).join('')}
@@ -5495,6 +5648,7 @@ var ASTUCES={
     {sel:['#ja .ja-modej'],t:'Mon plan ou journal libre',d:"Un jour où tu manges hors plan : « Journal libre » masque le plan pour la journée, sans rien supprimer. « Mon plan » le fait revenir."},
     {sel:['[data-tjbasc]'],t:'Jour ON / OFF',d:"Jour d'entraînement ou de repos : les objectifs changent. Touche pour basculer si ton planning a bougé."},
     {sel:['#ja [data-plc]','#ja .pl-k'],t:'Cocher le plan',d:"Coche chaque aliment du plan une fois mangé. Il compte dans tes totaux."},
+    {sel:['#ja .pl-dcom'],t:'Le mot de ton coach',d:"Ouvre-le : ce que ton coach veut que tu saches sur ta diète. Un commentaire peut aussi apparaître sous un repas."},
     {sel:['#ja .pl-alts'],t:'Alternatives',d:"Ouvre ce menu pour remplacer un aliment par un autre de la même liste."},
     {sel:['#ja [data-jaadd]'],t:'+ Ajouter',d:"Un aliment hors plan : recherche, code-barres ou photo de l'étiquette. Reste appuyé sur un aliment pour le déplacer vers un autre repas."},
     {sel:['#ja [data-jaqauto]','#ja .ja-ph'],t:'Photo + estimation IA',d:"Dans « Ajout rapide » : prends ton repas en photo, l'IA remplit calories et macros. Tu vérifies et tu corriges avant d'ajouter."},
