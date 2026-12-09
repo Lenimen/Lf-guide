@@ -981,6 +981,30 @@ body:not([data-cosec=contenu]) #co-contenu{display:none!important}
 @media (min-width:900px){.cpp-g{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .cpp-g>section{min-width:0;border:1px solid var(--filet);border-radius:14px;padding:12px}
 .cpp-bi{display:grid;gap:4px;padding:8px 0;border-top:1px solid var(--filet);font-size:14px}.cpp-bi:first-of-type{border-top:0}
+/* v236 tableau de suivi façon Sheet (onglet Tableau de la page du plan) */
+.tdb-bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 8px}
+.tdb-bar p{margin:0;font-size:13px;color:var(--doux);flex:1;min-width:180px}
+.tdb-w{overflow:auto;max-height:calc(100vh - 250px);max-height:calc(100dvh - 250px);border:1px solid var(--filet);border-radius:14px;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.tdb{border-collapse:separate;border-spacing:0;font-size:13px;font-variant-numeric:tabular-nums}
+.tdb th,.tdb td{padding:4px 6px;border-bottom:1px solid var(--filet);border-left:1px solid rgba(235,227,208,.08);text-align:center;white-space:nowrap;min-width:58px;height:30px;box-sizing:border-box;background:var(--petrole,#192E33);color:var(--creme)}
+.tdb .tdb-l{position:sticky;left:0;z-index:2;text-align:left;min-width:132px;max-width:170px;overflow:hidden;text-overflow:ellipsis;font-weight:500;border-left:0;border-right:1px solid var(--filet)}
+.tdb thead th{position:sticky;top:0;z-index:3;font-weight:700}
+.tdb thead tr+tr th{top:30px;font-size:11px;color:var(--doux);font-weight:600}
+.tdb thead .tdb-l{z-index:4}
+.tdb .tdb-sec th{text-align:left;padding:0;height:36px}
+.tdb .tdb-sec button{position:sticky;left:0;display:flex;align-items:center;gap:8px;min-height:36px;padding:0 10px;border:0;background:none;color:var(--creme);font:inherit;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+.tdb .tdb-sec button::before{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);transition:transform .15s}
+.tdb tbody.ferme .tdb-sec button::before{transform:rotate(-45deg)}
+.tdb tbody.ferme tr:not(.tdb-sec){display:none}
+.tdb tr.vide{display:none}.tdb.plein tr.vide{display:table-row}.tdb tbody.ferme tr.vide{display:none}
+.tdb tr.sub .tdb-l{padding-left:18px;color:var(--doux);font-weight:400}
+.tdb tr.fort td,.tdb td.fort{font-weight:700}
+.tdb td.min{text-decoration:underline;text-underline-offset:3px}
+.tdb td.vide{color:var(--doux)}
+.tdb td.ok{background:rgba(127,208,139,.24)}.tdb td.moy{background:rgba(232,180,138,.28)}.tdb td.bas{background:rgba(224,122,106,.32)}
+.tdb td.txt{white-space:normal;text-align:left;vertical-align:top;font-size:12px;line-height:1.35;min-width:150px;max-width:200px;height:auto;overflow-wrap:anywhere}
+.tdb td.lien{white-space:nowrap}.tdb .lien{font-size:13px}
+.tdb-n{font-size:12px;margin:8px 0 0;max-width:900px}
 body.cpp-ouvert{overflow:hidden}
 /* v232 contournement iOS 26 (bug WebKit 297779) : après le clavier, la barre du bas et les éléments collés en bas restaient au milieu de l'écran. --ios-dy les replace. */
 .tabs,.cs-flot,.toast,.rec-barre{translate:0 var(--ios-dy,0px)}
@@ -5957,6 +5981,160 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&CPP.node&&!
 /* la liste se redessine après chaque enregistrement : on remet la page (même nœud, rien de perdu) */
 function cppGarde(){if(!CPP.node)return;var host=$('#co-list');if(host&&CPP.node.parentNode!==host)host.appendChild(CPP.node)}
 var _coAff=coachAffiche;coachAffiche=function(){var r=_coAff.apply(this,arguments);cppGarde();return r};
+
+/* ===== v236 TABLEAU DE SUIVI FAÇON SHEET (Leni 09/12 : « ce que je veux, c'est mon tableau du Sheet, pas celui de Fitbrothers ») =====
+   Onglet « Tableau » de la page du plan : une colonne par semaine (lundi à dimanche) avec ON / OFF séparés, diète prescrite et réalisée, pesées de chaque jour avec moyenne,
+   moyenne basse et écart coloré, notes sur 10 colorées, rapport, mensurations, lien du bilan. Lecture seule : tout vient de tables existantes
+   (mesures, suivi_jour, journal_alim, bilans, programmes, seances_log), l'historique complet est chargé à l'ouverture. Aucun nouveau traitement de données. */
+var TDB={D:{},plein:false,ferme:{men:1}};
+var TDB_JN=['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'];
+var TDB_NOTES=[['bienetre','Bien-être',0],['stress','Stress',1],['digestion','Digestion',0],['faim','Faim',1],['dadiete','Adhésion diète',0],['energie','Énergie',0],['sommeil','Sommeil',0],['douleurs','Douleurs',1],['dattr','Adhésion entraînement',0],['congestion','Congestion',0],['energieent','Énergie à l\'entraînement',0]];
+function tdbN(v){return v===null||v===undefined||v===''||isNaN(+v)?null:+v}
+function tdbVals(a,pos){return a.map(tdbN).filter(function(v){return v!==null&&(!pos||v>0)})}
+function tdbM(a,pos){a=tdbVals(a,pos);return a.length?a.reduce(function(t,v){return t+v},0)/a.length:null}
+function tdbS(a){a=tdbVals(a);return a.length?a.reduce(function(t,v){return t+v},0):null}
+function tdbNrm(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z]/g,'')}
+function tdbMode(x){return enDeficit(x)?'seche':/prise|masse|bulk|surplus|gain/i.test(phaseDe(x))?'masse':'maintien'}
+/* Écart de poids (moyenne de la semaine moins celle d'avant, en %) : vert = dans la cible de la phase, orange = à surveiller, rouge = à l'opposé */
+function tdbCouleurPoids(p,mode){if(p===null)return '';
+  if(mode==='seche')return p<-1?'moy':p<=-0.2?'ok':p<=0.2?'moy':'bas';
+  if(mode==='masse')return p>0.5?'moy':p>=0.1?'ok':p>=-0.1?'moy':'bas';
+  var a=Math.abs(p);return a<=0.3?'ok':a<=0.6?'moy':'bas'}
+function tdbVs(r,c){if(r===null||!c)return '';var e=Math.abs(r/c-1);return e<=0.05?'ok':e<=0.1?'moy':'bas'}
+function tdbMin(r,c){if(r===null||!c)return '';return r>=c?'ok':r>=c*0.9?'moy':'bas'}
+function tdbCle(l){var n=tdbNrm(l);
+  if(/adhesion.*(train|entra|seance|sport)/.test(n))return 'dattr';
+  if(/adhesion.*(diete|nutri|alim|repas)|^diete/.test(n))return 'dadiete';
+  if(/energie.*(train|entra|seance|sport)/.test(n))return 'energieent';
+  if(/^bienetre|^moral/.test(n))return 'bienetre';
+  if(/^stress/.test(n))return 'stress';if(/^digestion/.test(n))return 'digestion';if(/^faim/.test(n))return 'faim';
+  if(/^energie/.test(n))return 'energie';if(/^sommeil/.test(n))return 'sommeil';if(/^douleur/.test(n))return 'douleurs';if(/^congestion/.test(n))return 'congestion';return ''}
+/* Notes du bilan ramenées sur 10 : d'abord le texte (les bilans repris du Sheet sont déjà sur 10), puis les colonnes de l'app (sur 5, donc × 2). */
+/* « Congestion 100/10. » ou « Adhésion diète 10 (0 g hors plan) » : une note collée à son nom, sans deux-points */
+function tdbLibre(v){var m=String(v).match(/^([^\d:·]{2,40}?)\s+(\d+(?:[.,]\d+)?)(?:\s*\/\s*(\d+))?(?:\s*\(.*\))?[.,;]?$/);return m&&tdbCle(m[1])?m:null}
+function tdbNotesBilan(b){var N={},R=biParse(b.ressenti),s10=/sur 10/i.test(R.src||''),f=function(v,sur){v=+v;if(!isFinite(v))return null;return Math.max(0,Math.min(10,Math.round(v*10/(sur||10)*10)/10))};
+  R.tu.forEach(function(t){var k=tdbCle(t.l);if(!k||N[k]!==undefined)return;var v=t.v;if(k==='dadiete'&&v>10)v=v/10;N[k]=f(v,k==='dadiete'&&t.v>10?10:t.sur)});
+  R.bl.forEach(function(t){var l=t.l,v0=String(t.v),sur=null,m;if(!l){m=tdbLibre(v0);if(!m)return;l=m[1];v0=m[2];sur=m[3]?+m[3]:null}
+    var k=tdbCle(l);if(!k||N[k]!==undefined)return;m=v0.match(/^(\d+(?:[.,]\d+)?)\b/);if(!m)return;var v=+m[1].replace(',','.');N[k]=f(k==='dadiete'&&v>10?v/10:v,sur||(k==='dadiete'&&v>10?10:(s10||v>5?10:5)))});
+  var c5=function(k,col,inv){if(N[k]===undefined&&tdbN(b[col])!==null)N[k]=f(b[col]*2,10)};
+  c5('sommeil','sommeil');c5('energie','energie');c5('faim','faim');c5('digestion','digestion');c5('bienetre','appreciation');
+  if(N.dadiete===undefined&&tdbN(b.diete)!==null)N.dadiete=f(b.diete/10,10);
+  if(N.dattr===undefined&&tdbN(b.seances)!==null&&+b.seances_obj>0)N.dattr=f(b.seances*10/b.seances_obj,10);
+  if(N.douleurs===undefined&&Array.isArray(b.douleurs)&&b.douleurs.length)N.douleurs=Math.max.apply(null,b.douleurs.map(function(z){return +z.n>=2?7:3}));
+  return N}
+/* Rapport écrit : « Question : réponse » du bilan classé en rapport, repas libres, frustrations, fiertés */
+function tdbTextes(b){var R=biParse(b.ressenti),T={rap:[],libres:[],frus:[],fier:[],pas:null},rep=function(l,v){var n=tdbNrm(l);
+    if(/fier|reuss|victoire|content/.test(n))T.fier.push(v);else if(/horsplan|repaslibre|repaslibres|horsdiete|ecart/.test(n))T.libres.push(v);else if(/dur|frustr|difficile|compliq|galere/.test(n))T.frus.push(v);
+    else if(/^pas$|^pasmoy/.test(n)){var m=String(v).match(/\d[\d\s.  ]*\d|\d/);if(m)T.pas=+m[0].replace(/[\s.  ]/g,'')}
+    else T.rap.push(!l||/ressenti|phrase|appreciation|rapport|commentaire/.test(n)?v:l+' : '+v)};
+  R.bl.forEach(function(t){if(!t.l&&(/^(Repas hors plan|Cardio|Pas|Tonnage|Séances)/i.test(t.v)||tdbLibre(t.v)))return;rep(t.l,t.v)});
+  if(b.synthese&&!T.rap.length)T.rap.push(b.synthese);return T}
+function tdbCalc(x,D){var me=D.me||[],sj=D.sj||[],bi=D.bi||[],ja=D.ja||[],pg=D.pn||[],sl=D.sl||[],mode=tdbMode(x),i;
+  var act=pg.filter(function(p){return p.actif}),mv=act.length?Math.max.apply(null,act.map(function(p){return +p.version||0})):-1;
+  /* Diètes en vigueur : l'active et ses anciennes versions, jamais un brouillon (inactif plus récent que l'active) */
+  var cand=act.length?pg.filter(function(p){return p.actif||(+p.version||0)<mv}).map(function(p){return {d:String(p.debut||p.cree_le||'').slice(0,10),c:p.contenu||{}}}).filter(function(p){return p.d}).sort(function(a,b){return a.d<b.d?-1:1}):[];
+  var planAt=function(d){var r=null;cand.forEach(function(p){if(p.d<=d)r=p});return r&&r.c};
+  var SL={};sl.forEach(function(r){SL[r.jour]=1});var SJ={};sj.forEach(function(r){SJ[r.jour]=r});
+  var JD={};ja.forEach(function(r){if(r.coche===false)return;var o=JD[r.jour]=JD[r.jour]||{kcal:0,p:0,g:0,l:0,fib:0,su:0,ags:0,sel:0,lib:0},n=r.nut||{};o.kcal+=+r.kcal||0;o.p+=+r.p||0;o.g+=+r.g||0;o.l+=+r.l||0;o.fib+=+n.fib||0;o.su+=+n.su||0;o.ags+=+n.ags||0;o.sel+=+n.sel||0;if(r.photo)o.lib++});
+  var MJ={};me.forEach(function(m){(MJ[m.jour]=MJ[m.jour]||[]).push(m)});
+  var BW={};bi.forEach(function(b){BW[semDe(b.semaine_du)]=b});
+  var ds=[].concat(me.map(function(m){return m.jour}),sj.map(function(r){return r.jour}),bi.map(function(b){return b.semaine_du}),ja.map(function(r){return r.jour})).filter(Boolean).sort();
+  if(!ds.length)return {sem:[],mode:mode};
+  var k=semDe(ds[0]),fin=semDe(ds[ds.length-1]),cur=semDe(jourLocal()),W=[];if(cur>fin)fin=cur;
+  for(;k<=fin;k=jPlus(k,7))W.push(k);W=W.slice(-40);
+  var prevMoy=null,sem=W.map(function(k){var w={k:k,d:[],P:[],pl:planAt(jPlus(k,6)),g:{on:[],off:[],all:[]},mes:{}},mm=[];
+    for(i=0;i<7;i++){var d=jPlus(k,i);w.d.push(d);var pm=(MJ[d]||[]).filter(function(m){return tdbN(m.poids)!==null}).pop();w.P.push(pm?+pm.poids:null);if(pm)mm.push(+pm.poids);
+      (MJ[d]||[]).forEach(function(m){['taille','poitrine','bras','cuisse','epaules','hanches'].forEach(function(c){if(tdbN(m[c])!==null)w.mes[c]=+m[c]})});
+      var r=SJ[d],J=JD[d]||{},pl=planAt(d),ty=r&&r.type_jour||null;
+      if(!ty&&pl&&pl.jours)ty=pl.mode_jours==='seances'?(SL[d]?'on':'off'):(pl.jours[(new Date(d+'T12:00:00').getDay()+6)%7]==='off'?'off':'on');
+      if(pl&&pl.jours&&pl.jours[(new Date(d+'T12:00:00').getDay()+6)%7]==='refeed'){w.refeed=(w.refeed||0)+1;if(!ty)ty='on'}
+      var v={kcal:tdbN(r&&r.kcal)||J.kcal||null,p:tdbN(r&&r.prot)||J.p||null,g:tdbN(r&&r.gluc)||J.g||null,l:tdbN(r&&r.lip)||J.l||null,fib:J.fib||null,su:J.su||null,ags:J.ags||null,sel:tdbN(r&&r.sel_g)||J.sel||null,eau:tdbN(r&&r.eau_l),pas:tdbN(r&&r.pas),cardio:tdbN(r&&r.cardio_min),
+        stress:tdbN(r&&r.stress),energie:tdbN(r&&r.energie),bienetre:tdbN(r&&r.moral),lib:J.lib||0};
+      if(r||JD[d]){w.g.all.push(v);if(ty==='on'||ty==='off')w.g[ty].push(v)}}
+    var ag=function(L){var o={n:L.filter(function(v){return v.kcal}).length};['kcal','p','g','l','fib','su','ags','sel','eau','pas'].forEach(function(f){o[f]=tdbM(L.map(function(v){return v[f]}),true)});['stress','energie','bienetre'].forEach(function(f){var q=tdbVals(L.map(function(v){return v[f]}));o[f]=q.length?tdbM(q)*2:null});return o};
+    w.on=ag(w.g.on);w.off=ag(w.g.off);w.all=ag(w.g.all);w.split=w.on.n+w.off.n>0||(w.g.on.length+w.g.off.length)>0;
+    w.cardio=tdbS(w.g.all.map(function(v){return v.cardio}));w.libres=w.g.all.reduce(function(t,v){return t+v.lib},0);
+    w.moy=tdbM(mm);var low=mm.slice().sort(function(a,b){return a-b}).slice(0,3);w.bas=tdbM(low);w.nP=mm.length;w.min=mm.length?Math.min.apply(null,mm):null;
+    if(w.moy!==null&&prevMoy!==null){w.ec=w.moy-prevMoy;w.ecp=w.ec/prevMoy*100;w.col=tdbCouleurPoids(w.ecp,mode)}if(w.moy!==null)prevMoy=w.moy;
+    w.bi=BW[k]||null;w.N={};w.T=w.bi?tdbTextes(w.bi):{rap:[],libres:[],frus:[],fier:[],pas:null};var NB=w.bi?tdbNotesBilan(w.bi):{};
+    TDB_NOTES.forEach(function(n){var key=n[0],dj=w.all[key],ds2=w.split?{on:w.on[key],off:w.off[key]}:null;
+      if(dj!==undefined&&dj!==null)w.N[key]={on:ds2&&ds2.on,off:ds2&&ds2.off,all:dj,src:'saisies du jour'};else if(NB[key]!==undefined&&NB[key]!==null)w.N[key]={all:NB[key],src:'bilan'}});
+    return w});
+  return {sem:sem,mode:mode}}
+/* Lignes du tableau : chaque ligne rend une ou deux cellules par semaine (ON, OFF) ou une seule cellule large */
+function tdbCell(t,c,ti){return {t:t,c:c||'',ti:ti||''}}
+function tdbRep(o){var t=(o.p||0)*4+(o.g||0)*4+(o.l||0)*9;return t>0?Math.round((o.p||0)*400/t)+' / '+Math.round((o.g||0)*400/t)+' / '+Math.round((o.l||0)*900/t):''}
+function tdbLignes(R,x){var L=[],S=function(sec,lab,fn,o){L.push(Object.assign({sec:sec,lab:lab,f:fn},o||{}))},V=function(n,d){return n===null||n===undefined?'':nb(n,d)};
+  var pres=function(f){return function(w){var c=w.pl;if(!c||!c.on)return [tdbCell(''),tdbCell('')];return ['on','off'].map(function(t){return f(c[t]||{},c,t)})}};
+  S('pres','Calories (kcal)',pres(function(o){return tdbCell(kcal(o)?V(kcal(o),0):'')}),{sp:1});
+  S('pres','Répartition P / G / L (%)',pres(function(o){return tdbCell(tdbRep(o))}),{sp:1});
+  S('pres','Refeed (jours)',function(w){var c=w.pl;return [tdbCell(c&&c.jours&&c.jours.length?String(c.jours.filter(function(j){return j==='refeed'}).length||''):'')]});
+  S('pres','Pas minimum',function(w){var c=w.pl;return [tdbCell(c&&+c.pas_obj>0?V(+c.pas_obj,0):'')]});
+  S('pres','Cardio (min / jour)',function(w){var c=w.pl;return [tdbCell(c&&+c.cardio_obj>0?V(+c.cardio_obj,0):'')]});
+  S('pres','Glucides (g)',pres(function(o){return tdbCell(o.g?V(+o.g,0):'')}),{sp:1});
+  S('pres','Protéines (g)',pres(function(o){return tdbCell(o.p?V(+o.p,0):'')}),{sp:1});
+  S('pres','Lipides (g)',pres(function(o){return tdbCell(o.l?V(+o.l,0):'')}),{sp:1});
+  S('pres','Eau (L)',function(w){var c=w.pl;return [tdbCell(c&&+c.eau_obj>0?V(+c.eau_obj,1):'')]});
+  var real=function(f,cible,d){return function(w){var gg=function(a,t){var v=a[f];return tdbCell(v===null?'':V(v,d),cible&&v!==null&&w.pl&&w.pl[t]?tdbVs(v,cible(w.pl[t])):'')};return w.split?[gg(w.on,'on'),gg(w.off,'off')]:[gg(w.all,'x')]}};
+  var obj=function(k){return function(o){return k==='kcal'?kcal(o||{}):(o||{})[k]}};
+  S('real','Calories (kcal)',real('kcal',obj('kcal'),0),{sp:1});
+  S('real','Répartition P / G / L (%)',function(w){var gg=function(a){return tdbCell(a.kcal?tdbRep(a):'')};return w.split?[gg(w.on),gg(w.off)]:[gg(w.all)]},{sp:1});
+  S('real','Protéines (g)',real('p',obj('p'),0),{sp:1});
+  S('real','Glucides (g)',real('g',obj('g'),0),{sp:1});
+  S('real','dont sucres (g)',real('su',null,0),{sp:1,sub:1});
+  S('real','Lipides (g)',real('l',obj('l'),0),{sp:1});
+  S('real','dont saturés (g)',real('ags',null,0),{sp:1,sub:1});
+  S('real','Fibres (g)',real('fib',null,0),{sp:1});
+  S('real','Eau (L)',real('eau',null,1),{sp:1});
+  S('real','Sel (g)',real('sel',null,1),{sp:1});
+  S('real','Pas par jour',function(w){var v=w.all.pas!==null?w.all.pas:w.T.pas;return [tdbCell(v===null||v===undefined?'':V(v,0),w.pl&&+w.pl.pas_obj>0?tdbMin(v,+w.pl.pas_obj):'')]});
+  S('real','Cardio hebdo (min)',function(w){return [tdbCell(w.cardio===null?'':V(w.cardio,0))]});
+  S('real','Jours suivis (sur 7)',function(w){return [tdbCell(w.all.n?w.all.n+' / 7':'')]});
+  TDB_JN.forEach(function(j,i){S('poids',j,function(w){var v=w.P[i];return [tdbCell(v===null?'':V(v,2),v!==null&&v===w.min&&w.nP>1?'min':'',w.d[i])]},{jour:1})});
+  S('poids','Moyenne',function(w){return [tdbCell(w.moy===null?'':V(w.moy,2),'fort',w.nP+' pesée'+(w.nP>1?'s':''))]},{fort:1});
+  S('poids','Moyenne basse',function(w){return [tdbCell(w.bas===null?'':V(w.bas,2),'',w.nP>=3?'3 pesées les plus basses':'toutes les pesées')]});
+  S('poids','Écart vs semaine d\'avant',function(w){return [tdbCell(w.ec===undefined?'':(w.ec>0?'+':'')+V(w.ec,2)+' kg',w.col||'',V(w.ecp,2)+' %')]},{fort:1});
+  TDB_NOTES.forEach(function(n){S('notes',n[1],function(w){var c=w.N[n[0]];if(!c)return [tdbCell('')];var q=function(v){return tdbCell(v===null||v===undefined?'':V(v,1),v===null||v===undefined?'':biCouleur(v,10,n[2]),c.src)};return (w.split&&c.src==='saisies du jour'&&(c.on!==null||c.off!==null))?[q(c.on),q(c.off)]:[q(c.all)]})});
+  S('rap','Séances',function(w){var b=w.bi;return [tdbCell(b&&b.seances!==null&&b.seances!==undefined?b.seances+(b.seances_obj?' / '+b.seances_obj:''):'',b&&b.seances_obj&&b.seances!==null?(b.seances>=b.seances_obj?'ok':'moy'):'')]});
+  S('rap','Repas libres',function(w){var t=w.T.libres.join(' ; ');return [{t:'',h:t?'<span>'+esc(t)+'</span>':(w.libres?'<span>'+w.libres+' repas photographié'+(w.libres>1?'s':'')+'</span>':''),c:'txt'}]});
+  S('rap','Frustrations',function(w){return [{t:'',h:w.T.frus.length?'<span>'+esc(w.T.frus.join(' ; '))+'</span>':'',c:'txt'}]});
+  S('rap','Fiertés',function(w){return [{t:'',h:w.T.fier.length?'<span>'+esc(w.T.fier.join(' ; '))+'</span>':'',c:'txt'}]});
+  S('rap','Rapport',function(w){return [{t:'',h:w.T.rap.length?'<span>'+esc(w.T.rap.join(' · '))+'</span>':'',c:'txt'}]});
+  S('rap','Lien du bilan',function(w){var b=w.bi;if(!b)return [tdbCell('')];return [{t:'',c:'lien',h:'<button type="button" class="lien" data-cpp-bi="'+b.id+'">Ouvrir</button>'+(b.video_url&&/^https:\/\//.test(b.video_url)?' <a class="lien" href="'+esc(b.video_url)+'" target="_blank" rel="noopener">Vidéo</a>':'')}]});
+  [['taille','Taille'],['poitrine','Buste'],['bras','Bras'],['cuisse','Jambes'],['epaules','Épaules'],['hanches','Hanches']].forEach(function(m){S('men',m[1]+' (cm)',function(w){return [tdbCell(w.mes[m[0]]!==undefined?V(w.mes[m[0]],1):'')]})});
+  return L}
+var TDB_SEC=[['pres','Diète prescrite'],['real','Diète réalisée'],['poids','Poids de chaque jour'],['notes','Notes sur 10'],['rap','Rapport et bilan'],['men','Mensurations']];
+function tdbHtml(x,R){if(!R||!R.sem.length)return '<p class="soft">Pas encore de données de suivi (pesées, journée, bilans) pour '+esc(x.prenom||'cet élève')+'.</p>';
+  var L=tdbLignes(R,x),n=R.sem.length,cols=1+2*n,vides=0,h='',cell=function(c,span){return '<td'+(span>1?' colspan="2"':'')+(c.c?' class="'+c.c+(c.t===''&&!c.h?' vide':'')+'"':(c.t===''&&!c.h?' class="vide"':''))+(c.ti?' title="'+esc(c.ti)+'"':'')+'>'+(c.h!==undefined&&c.h!==''?c.h:esc(c.t)||'')+'</td>'};
+  h+='<thead><tr><th class="tdb-l" rowspan="2" scope="col">Semaine du</th>'+R.sem.map(function(w){return '<th colspan="2" scope="col">'+jourCourt(w.k+'T12:00:00')+'</th>'}).join('')+'</tr><tr>'+R.sem.map(function(){return '<th scope="col">ON</th><th scope="col">OFF</th>'}).join('')+'</tr></thead>';
+  TDB_SEC.forEach(function(s){var rows=L.filter(function(l){return l.sec===s[0]}),ferme=!!TDB.ferme[s[0]];
+    h+='<tbody data-tdb-s="'+s[0]+'" class="'+(ferme?'ferme':'')+'"><tr class="tdb-sec"><th colspan="'+cols+'" scope="colgroup"><button type="button" data-tdb-sec="'+s[0]+'" aria-expanded="'+!ferme+'">'+s[1]+'</button></th></tr>';
+    rows.forEach(function(l){var cs=R.sem.map(function(w){return l.f(w)}),vide=cs.every(function(a){return a.every(function(c){return c.t===''&&!c.h})});if(vide)vides++;
+      h+='<tr class="'+(vide?'vide':'')+(l.fort?' fort':'')+(l.sub?' sub':'')+'"><th scope="row" class="tdb-l">'+esc(l.lab)+'</th>'+cs.map(function(a){return a.length>1?cell(a[0],1)+cell(a[1],1):cell(a[0],2)}).join('')+'</tr>'});
+    h+='</tbody>'});
+  return '<div class="tdb-bar"><p>Une colonne par semaine, du lundi au dimanche. Phase : <b>'+({seche:'sèche',masse:'prise de masse',maintien:'maintien'})[R.mode]+'</b>.</p>'+(vides?'<button type="button" class="btn ghost small" data-tdb-vide aria-pressed="'+TDB.plein+'">'+(TDB.plein?'Masquer':'Afficher')+' les lignes vides ('+vides+')</button>':'')+'</div>'+
+    '<div class="tdb-w" tabindex="0" role="region" aria-label="Tableau de suivi de '+esc(x.prenom||'')+'"><table class="tdb'+(TDB.plein?' plein':'')+'">'+h+'</table></div>'+
+    '<p class="soft tdb-n">Écart de poids : moyenne de la semaine moins celle d\'avant, coloré selon la phase (vert dans la cible, orange à surveiller, rouge à l\'opposé). Moyenne basse : moyenne des 3 pesées les plus basses. ON / OFF : type de jour enregistré, sinon jour prévu dans la diète en vigueur. Notes sur 10 : saisies du jour (ON / OFF) ou note du bilan ; les notes sur 5 de l\'app sont doublées. Douleurs : gêne = 3, douleur = 7.</p>'}
+function tdbCharge(em){var q=function(p){return schPrudent(p)};
+  return Promise.all([q(sb.from('mesures').select('*').eq('email',em).order('jour')),q(sb.from('suivi_jour').select('*').eq('email',em).order('jour')),q(sb.from('bilans').select('*').eq('email',em).order('semaine_du')),
+    q(sb.from('journal_alim').select('jour,coche,nut,photo,kcal,p,g,l').eq('email',em).order('jour',{ascending:false}).limit(5000)),q(sb.from('programmes').select('type,version,actif,debut,cree_le,contenu').eq('email',em).eq('type','nutrition')),q(sb.from('seances_log').select('jour').eq('email',em).order('jour',{ascending:false}).limit(5000))]).then(function(r){
+    var g=function(i){return (r[i]&&r[i].data)||[]};return {me:g(0),sj:g(1),bi:g(2),ja:g(3),pn:g(4),sl:g(5)}})}
+function tdbRendu(){if(!CPP.node)return;var pan=$('[data-cpp-p="tableau"]',CPP.node),em=CPP.em,x=cppX();if(!pan||!x||!sb)return;
+  var dessine=function(D){if(CPP.em!==em||!CPP.node)return;var wr=$('.tdb-w',pan),sx=wr?wr.scrollLeft:null,sy=wr?wr.scrollTop:0;pan.innerHTML=tdbHtml(x,tdbCalc(x,D));wr=$('.tdb-w',pan);if(wr){wr.scrollLeft=sx===null?wr.scrollWidth:sx;wr.scrollTop=sy}};
+  if(TDB.D[em])dessine(TDB.D[em]);else pan.innerHTML='<p class="soft">Chargement du tableau…</p>';
+  tdbCharge(em).then(function(D){TDB.D[em]=D;dessine(D)},function(){if(!TDB.D[em])pan.innerHTML='<p class="soft">Tableau indisponible, réessaie.</p>'})}
+/* L'onglet s'ajoute à la page du plan sans toucher à sa construction : on branche cppOuvre et cppOnglet */
+var _tdbO=cppOuvre;cppOuvre=function(em,ong){var r=_tdbO.apply(this,arguments);if(!CPP.node||CPP.node.querySelector('[data-cpp-p="tableau"]'))return r;
+  var bar=$('.cpp-o',CPP.node),c=$('.cpp-c',CPP.node);if(!bar||!c)return r;
+  var b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.setAttribute('data-cpp-o','tableau');b.setAttribute('aria-selected','false');b.textContent='Tableau';
+  var ref=bar.querySelector('[data-cpp-o="donnees"]');if(ref&&ref.nextSibling)bar.insertBefore(b,ref.nextSibling);else bar.appendChild(b);
+  var p=document.createElement('div');p.className='cpp-p';p.setAttribute('data-cpp-p','tableau');p.hidden=true;c.appendChild(p);cppOnglet(CPP.ong);return r};
+var _tdbT=cppOnglet;cppOnglet=function(o){var r=_tdbT.apply(this,arguments);if(o==='tableau')tdbRendu();return r};
+var _tdbB=cppBouton;cppBouton=function(x){var h=_tdbB.apply(this,arguments);if(!h||x.moi)return h;return h.replace(/<\/div>$/,'<button class="btn ghost small" type="button" data-tdb-ouvre="'+esc(x.email)+'">Tableau de suivi</button></div>')};
+document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-tdb-ouvre],[data-tdb-sec],[data-tdb-vide]');if(!t)return;
+  if(t.hasAttribute('data-tdb-ouvre')){cppOuvre(t.getAttribute('data-tdb-ouvre'),'tableau');return}
+  if(t.hasAttribute('data-tdb-sec')){var s=t.getAttribute('data-tdb-sec'),tb=t.closest('tbody');TDB.ferme[s]=!TDB.ferme[s];tb.classList.toggle('ferme',!!TDB.ferme[s]);t.setAttribute('aria-expanded',String(!TDB.ferme[s]));return}
+  if(t.hasAttribute('data-tdb-vide')){TDB.plein=!TDB.plein;var tb2=t.closest('.cpp-p').querySelector('.tdb');if(tb2)tb2.classList.toggle('plein',TDB.plein);t.setAttribute('aria-pressed',String(TDB.plein));t.textContent=(TDB.plein?'Masquer':'Afficher')+t.textContent.replace(/^(Masquer|Afficher)/,'')}});
 
 /* ===== v232 CYCLE EN ROTATION (Leni 09/12 00 h 55, programme d'Hugo : « il n'a aucune façon de savoir quel jour et quelle séance », « combien de fois il répète la séance sur la semaine ») =====
    contenu.cycle = {mode:'jours'|'rotation', freq: séances par semaine, rythme: texte libre (ex. « 3 ON / 1 OFF »)}. */
