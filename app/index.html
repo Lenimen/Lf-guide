@@ -64,7 +64,7 @@ body[data-role=coach]:not(.apercu) #who-link:not([data-sortie])::after,body[data
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-html,body{background:var(--petrole)}
+html,body{background:var(--petrole);overscroll-behavior:none}
 body{margin:0;color:var(--creme);font-family:var(--body);font-size:16px;line-height:1.55;font-weight:400;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--petrole);z-index:30}
 a{color:inherit}
@@ -467,7 +467,7 @@ body.rg-ouvert{overflow:hidden}
 .ja-q{flex:none;min-width:3.4em;font-weight:600;font-size:14px;text-decoration:underline dotted;text-underline-offset:3px}.ja-n{min-width:0;display:flex;flex-direction:column}.ja-n b{font-weight:600}.ja-n small{color:var(--doux);font-size:11.5px;line-height:1.3}.ja-n b{line-height:1.3}
 .ja-ed{margin:6px 0 0;padding:12px;border:1px dashed var(--filet);border-radius:12px}.ja-ed .q{margin-top:8px}.ja-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.ja-2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.ja-qa>input{width:100%}
 .ja-edb{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}/* ja-bt et pas ja-b : ja-b est déjà la carte des macros, la collision écrasait les cartes et faisait déborder la page à droite (Leni 29/11) */
-.ja-bt{display:inline-flex;align-items:center;gap:5px;padding:7px 10px;border-radius:10px;border:1px solid var(--filet);background:transparent;color:var(--creme);font:inherit;font-size:13px;-webkit-appearance:none;appearance:none}.cs-mini{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ja-bt:disabled{opacity:.35;pointer-events:none}.ja-bt{display:inline-flex;align-items:center;gap:5px;padding:7px 10px;border-radius:10px;border:1px solid var(--filet);background:transparent;color:var(--creme);font:inherit;font-size:13px;-webkit-appearance:none;appearance:none}.cs-mini{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .ja-bt svg{width:15px;height:15px}.ja-bt.on svg{fill:currentColor}.ja-bt.on{border-color:var(--creme)}
 /* #ja est une carte en grille : sans colonne bornée, un long nom d'aliment élargissait toute la colonne au-delà de l'écran (Leni 29/11) */
 #ja{grid-template-columns:minmax(0,1fr)}#ja>*{min-width:0}.ja-n{flex:1 1 auto}.ja-n b,.ja-n small{overflow-wrap:anywhere}
@@ -931,10 +931,10 @@ body:not([data-cosec=contenu]) #co-contenu{display:none!important}
 .pjt-tabs small.pjt-nx{color:var(--orange,#E8B48A);font-weight:700}
 .cy-l{font-size:14px;line-height:1.45;margin:8px 0 10px;padding:10px 12px;border:1px solid var(--filet);border-radius:12px}
 .cy-l b{display:block;font-size:15px}
-.pg-cy{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0 10px;max-width:760px}
+.pg-cy{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0 10px;max-width:760px}
 .pg-cy label{display:grid;gap:3px;min-width:0;font-size:12px;color:var(--doux)}
 .pg-cy select,.pg-cy input{width:100%;min-width:0;box-sizing:border-box;font:inherit;font-size:16px;color:var(--creme);background:var(--champ);border:1px solid var(--filet);border-radius:10px;padding:9px 11px;appearance:none;-webkit-appearance:none}
-@media (max-width:620px){.pg-cy{grid-template-columns:1fr 1fr}.pg-cy label:last-child{grid-column:1/-1}}
+@media (max-width:620px){.pg-cy{grid-template-columns:1fr 1fr}}.pg-cy .pg-cyn{grid-column:1/-1;font-size:12px;margin:0}.pg-cy [hidden]{display:none}
 
 /* v230 PAGE « PLAN DE L'ÉLÈVE » (Leni 08/12 23 h 45 : « une petite fenêtre sur la droite, c'est insupportable », « tout est l'un au-dessus de l'autre », « aucune vision globale »).
    Page complète comme l'interface de l'élève : onglets Entraînement, Nutrition, Données, Bilan. Séances en colonnes côte à côte (comme la vue semaine de TrueCoach ou Everfit), repas en colonnes, total du jour toujours visible. */
@@ -957,7 +957,7 @@ body:not([data-cosec=contenu]) #co-contenu{display:none!important}
 .cpp [data-pg-ed]{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(290px,340px);gap:12px;overflow-x:auto;align-items:start;padding-bottom:10px;scroll-snap-type:x proximity}
 .cpp .pg-j{border:1px solid var(--filet);border-radius:14px;padding:10px;background:rgba(235,227,208,.04);scroll-snap-align:start;min-width:0}
 .cpp .pg-j>input[data-pj]{width:100%;box-sizing:border-box;font-size:16px}
-.cpp .pg-e{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px 6px;margin-top:8px;padding-top:8px}
+.cpp .pg-e .pg-ck{grid-column:1/-1;line-height:1.3}.cpp .pg-e{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px 6px;margin-top:8px;padding-top:8px}
 .cpp .pg-e .pg-f,.cpp .pg-e .pg-f.l2{grid-column:span 1}
 .cpp .pg-e .pg-f:has([data-pe=n]){grid-column:1/-1}
 .cpp .pg-e .pg-f:has([data-pe=n]) textarea{font-weight:700}
@@ -4128,7 +4128,7 @@ function jaRangOff(a,n){var v=jaPlVal(a),at=' data-plc="'+esc(a.id)+'" data-plr=
    comme sur Fitbrothers. Le menu suit le jour ON/OFF (bascule de l'élève comprise). */
 function jaPl(){var P=JA.plan;if(!P)return null;if(P.off&&P.off.length){var c=JA.pn&&JA.pn.contenu;if(c&&c.on&&!jourOn(c,jaJour()))return {repas:P.off}}return P}
 function jaLibre(){return !!(jaPl()&&store('lf-ja-libre:'+jaJour())==='1')}
-function jaModeSel(){if(!(jaPl()&&jaPl().repas&&jaPl().repas.length))return '';var lb=jaLibre();return '<div class="ja-modej" role="group" aria-label="Ce jour-là"><button type="button" data-jalibre="0" class="'+(lb?'':'on')+'" aria-pressed="'+!lb+'">Mon plan</button><button type="button" data-jalibre="1" class="'+(lb?'on':'')+'" aria-pressed="'+lb+'">Journal libre</button></div>'}
+function jaModeSel(){if(!(jaPl()&&jaPl().repas&&jaPl().repas.length))return '';var lb=jaLibre();return '<div class="ja-modej" role="group" aria-label="Ce jour-là"><button type="button" data-jalibre="0" class="'+(lb?'':'on')+'" aria-pressed="'+!lb+'">Mon plan</button><button type="button" data-jalibre="1" class="'+(lb?'on':'')+'" aria-pressed="'+lb+'">Journal libre</button></div>'+(lb?'':'<button type="button" class="lien ja-tout" data-pljour="1">Tout cocher la journée</button>')}
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-jalibre]');if(!b)return;store('lf-ja-libre:'+jaJour(),b.getAttribute('data-jalibre')==='1'?'1':'0');jaRendu()});
 function jaRangs(n,l,noms){var R=jaLibre()?null:((jaPl()&&jaPl().repas)||[]).filter(function(r){return r.nom===n})[0],vus={},h='';
   var rang=function(a){var x=l.filter(function(y){return y.code==='plan:'+a.id})[0];if(x){vus[x.id]=1;return jaRangOn(x,noms)}return jaRangOff(a,n)};
@@ -4387,7 +4387,7 @@ function jaRendu(){var box=$('#ja');if(!box||!sb||!MOI.email)return;if(!JA.sjCh)
       jaObj(t,c)+jaModeSel()+jaEau(L)+(JA.pn&&JA.pn.contenu&&JA.pn.contenu.on?nutSel(JA.pn,JA.pns,j):'')+'<div class="ja-outr"><div id="ja-outils"></div>'+(JA.lignes.some(function(x){return x.coche!==false})?'<button type="button" class="ja-shj" data-jash="" aria-label="Partager ma journée" title="Partager ma journée">'+IC.partage+'</button>':'')+'</div>'+jaDet(t,c)+
       noms.map(function(n){var l0=L.filter(function(x){return x.repas===n}),tt=jaTot(l0),ro=jaRepasObj(n),pl=jaPlanRepas(n,l0,noms),l=l0;return '<div class="ja-r" data-jarepas="'+esc(n)+'"><div class="ja-rh"><b>'+esc(n)+'</b>'+(ro?'':'<span class="soft">'+(l.length?Math.round(tt.kcal)+' kcal · P '+Math.round(tt.p)+' · G '+Math.round(tt.g)+' · L '+Math.round(tt.l):'')+'</span>')+'</div>'+(ro?jaMini(tt,ro):'')+pl+
         jaRangs(n,l,noms)+(JA.qa===n?jaRapide(n):'')+(JA.dup===n?jaDupForm(n,noms):'')+(JA.pl===n?jaPlForm(n,l):'')+(JA.plo===n?'<div class="ja-ed"><b>Ajouter un plat à '+esc(n)+'</b>'+(JA.plats||[]).map(function(p){return '<button type="button" class="ja-res" data-japlat="'+p.id+'"><span><b>'+esc(p.nom)+'</b><small class="soft"> · '+(p.items||[]).length+' aliment'+((p.items||[]).length>1?'s':'')+'</small></span><small class="soft">'+jaPlTot(p)+'</small></button>'}).join('')+'</div>':'')+
-        '<div class="ja-act"><button type="button" class="btn ghost small" data-jaadd="'+esc(n)+'">+ Ajouter</button>'+(l.length?'<button type="button" class="ja-bt" data-jash="'+esc(n)+'" aria-label="Partager '+esc(n)+'">'+IC.partage+'<span>Partager</span></button><button type="button" class="ja-bt" data-jadup="'+esc(n)+'" aria-label="Dupliquer '+esc(n)+'">'+IC.copie+'<span>Dupliquer</span></button><button type="button" class="ja-bt'+(jaPlDeja(l)?' on':'')+'" data-japl="'+esc(n)+'" aria-label="Enregistrer '+esc(n)+' comme plat">'+IC.signet+'<span>'+(jaPlDeja(l)?'Enregistré':'Enregistrer')+'</span></button>':'<button type="button" class="lien" data-jacopie="'+esc(n)+'">Copier la veille</button>')+'</div></div>'}).join('')+
+        '<div class="ja-act"><button type="button" class="btn ghost small" data-jaadd="'+esc(n)+'">+ Ajouter</button><button type="button" class="ja-bt" data-jacopie="'+esc(n)+'" aria-label="Copier la veille dans '+esc(n)+'">'+IC.copie+'<span>Copier la veille</span></button><button type="button" class="ja-bt"'+(l.length?'':' disabled')+' data-jash="'+esc(n)+'" aria-label="Partager '+esc(n)+'">'+IC.partage+'<span>Partager</span></button><button type="button" class="ja-bt"'+(l.length?'':' disabled')+' data-jadup="'+esc(n)+'" aria-label="Dupliquer '+esc(n)+'">'+IC.copie+'<span>Dupliquer</span></button><button type="button" class="ja-bt'+(l.length&&jaPlDeja(l)?' on':'')+'"'+(l.length?'':' disabled')+' data-japl="'+esc(n)+'" aria-label="Enregistrer '+esc(n)+' comme plat">'+IC.signet+'<span>'+(l.length&&jaPlDeja(l)?'Enregistré':'Enregistrer')+'</span></button></div></div>'}).join('')+
       nutComp(j)+'<p class="soft" style="font-size:11px;margin:8px 0 0">Base d\'aliments : Open Food Facts, les aliments de Leni et les tiens (les tiens restent privés).</p><p class="soft" style="font-size:12px;margin:4px 0 0">Astuce : reste appuyé sur un aliment, puis glisse-le sur un autre repas ou une autre liste (Glucides, Lipides…) pour le déplacer.</p>';
     var ho=$('#ja-outils',box);if(ho&&JA.nj&&auj)ho.appendChild(JA.nj);
     if(ho&&!auj)sb.from('suivi_jour').select('note,complements').eq('email',MOI.email).eq('jour',j).maybeSingle().then(function(r){if(JA.jv!==j)return;var h2=$('#ja-outils');if(!h2||$('#su-njp',h2))return;h2.insertAdjacentHTML('beforeend',njPasse(j,r&&r.data));cgMaj()},function(){})})}
@@ -4487,9 +4487,11 @@ document.addEventListener('click',function(e){var t=e.target;
     var av0=jaGrpNb('plan:'+pid,pn0),fin0=function(){return jaGrpReparti('plan:'+pid,pn0,av0).then(function(){jaSync();jaRendu()})};
     if(ex0)sb.from('journal_alim').delete().eq('id',ex0.id).then(function(r){if(r&&r.error){toast('Erreur, réessaie');pc.disabled=false;return}JA.lignes=JA.lignes.filter(function(x){return x.id!==ex0.id});return fin0()});
     else sb.from('journal_alim').insert(jaPlLigne(a0,pn0)).select().then(function(r){if(r&&r.error){toast('Erreur, réessaie');pc.disabled=false;return}var nv0=(r&&r.data)||[];JA.lignes=JA.lignes.concat(nv0);return fin0().then(function(){eauDemande(nv0[0],a0.nom)})});return}
-  var pa=t.closest('[data-plall]');if(pa){var pn1=pa.getAttribute('data-plall'),R1=((jaPl()&&jaPl().repas)||[]).filter(function(r){return r.nom===pn1})[0],dj=function(id){return JA.lignes.some(function(x){return x.code==='plan:'+id&&x.repas===pn1})},LA=[];if(!R1)return;
+  /* v235 (Leni 09/12) : « Tout cocher la journée » = « Tout cocher » de chaque repas du menu du jour (ON ou OFF) */
+  var pa=t.closest('[data-plall],[data-pljour]');if(pa){var RR=((jaPl()&&jaPl().repas)||[]).filter(function(r){return pa.hasAttribute('data-pljour')||r.nom===pa.getAttribute('data-plall')}),LA=[],DC=[];if(!RR.length)return;
+    RR.forEach(function(R1){var pn1=R1.nom,dj=function(id){return JA.lignes.some(function(x){return x.code==='plan:'+id&&x.repas===pn1})};
     (R1.items||[]).forEach(function(it){if(it.alt){if(!(it.choix||[]).some(function(c){return dj(c.id)})&&it.choix&&it.choix[0])LA.push(jaPlLigne(it.choix[0],pn1))}else if(!it.opt&&!dj(it.id))LA.push(jaPlLigne(it,pn1))});
-    var DC=JA.lignes.filter(function(x){return x.repas===pn1&&x.coche===false});if(DC.length){sb.from('journal_alim').update({coche:true}).in('id',DC.map(function(x){return x.id})).then(function(r){if(!(r&&r.error)){DC.forEach(function(x){x.coche=true});jaSync();jaRendu()}})}
+    DC=DC.concat(JA.lignes.filter(function(x){return x.repas===pn1&&x.coche===false}))});if(DC.length){sb.from('journal_alim').update({coche:true}).in('id',DC.map(function(x){return x.id})).then(function(r){if(!(r&&r.error)){DC.forEach(function(x){x.coche=true});jaSync();jaRendu()}})}
     if(!LA.length){if(!DC.length)toast('Tout est déjà coché');return}sb.from('journal_alim').insert(LA).select().then(function(r){if(r&&r.error){toast('Erreur, réessaie');return}JA.lignes=JA.lignes.concat((r&&r.data)||[]);jaSync();jaRendu()});return}
   var of=t.closest('[data-jaoff]');if(of){var oid=+of.getAttribute('data-jaoff'),ox=JA.lignes.filter(function(x){return x.id===oid})[0];if(!ox)return;var nc=ox.coche===false,av1=jaGrpNb(ox.code,ox.repas);of.disabled=true;sb.from('journal_alim').update({coche:nc}).eq('id',oid).then(function(r){if(r&&r.error){toast('Erreur, réessaie');of.disabled=false;return}ox.coche=nc;return jaGrpReparti(ox.code,ox.repas,av1).then(function(){jaSync();jaRendu()})});return}
   var pe0=t.closest('[data-pled]');if(pe0){JA.ed=+pe0.getAttribute('data-pled');jaRendu();return}
@@ -5958,8 +5960,13 @@ var _coAff=coachAffiche;coachAffiche=function(){var r=_coAff.apply(this,argument
 
 /* ===== v232 CYCLE EN ROTATION (Leni 09/12 00 h 55, programme d'Hugo : « il n'a aucune façon de savoir quel jour et quelle séance », « combien de fois il répète la séance sur la semaine ») =====
    contenu.cycle = {mode:'jours'|'rotation', freq: séances par semaine, rythme: texte libre (ex. « 3 ON / 1 OFF »)}. */
-function pgCycle(e){var cy=(e&&e.contenu&&e.contenu.cycle)||{};return '<div class="pg-cy"><label>Organisation<select data-pgc="mode"><option value="jours"'+(cy.mode!=='rotation'?' selected':'')+'>Jours fixes</option><option value="rotation"'+(cy.mode==='rotation'?' selected':'')+'>Cycle en rotation</option></select></label><label>Séances par semaine<input type="text" inputmode="decimal" data-pgc="freq" value="'+esc(cy.freq==null?'':String(cy.freq).replace('.',','))+'" placeholder="Ex. 5"></label><label>Rythme<input type="text" data-pgc="rythme" value="'+esc(cy.rythme||'')+'" placeholder="Ex. 3 ON / 1 OFF"></label></div>'}
-function pgCycleLit(c){var g=function(k){var i=$('[data-pgc='+k+']',c);return i?i.value.trim():''};var m=g('mode'),f=parseFloat(g('freq').replace(',','.')),r=g('rythme');if(!m&&!r&&!f)return undefined;return {mode:m||'jours',freq:isFinite(f)&&f>0?f:null,rythme:r||null}}
+function pgCycle(e){var cy=(e&&e.contenu&&e.contenu.cycle)||{};return '<div class="pg-cy"><label>Organisation<select data-pgc="mode"><option value="jours"'+(cy.mode!=='rotation'?' selected':'')+'>Jours fixes</option><option value="rotation"'+(cy.mode==='rotation'?' selected':'')+'>Cycle en rotation</option></select></label><label data-pgc-r'+(cy.mode==='rotation'?'':' hidden')+'>Rythme<input type="text" data-pgc="rythme" value="'+esc(cy.rythme||'')+'" placeholder="Ex. 3 ON / 1 OFF"></label><p class="soft pg-cyn" data-pgc-n>'+pgCycleNote(cy.mode,cy.rythme)+'</p></div>'}
+/* v235 (Leni 09/12) : en jours fixes, chaque séance porte son jour : ni rythme ni nombre à saisir. En rotation : le rythme seul, les séances par semaine sont calculées. */
+function pgRythmeFreq(r){var m=String(r||'').match(/(\d+)\s*ON\s*\/?\s*(\d+)\s*OFF/i);if(!m)return null;var a=+m[1],b=+m[2];return a+b?Math.round(a/(a+b)*7*10)/10:null}
+function pgCycleNote(mode,r){if(mode!=='rotation')return 'Jours fixes : chaque séance porte son jour dans son nom (ex. « Push A (lundi) »).';var f=pgRythmeFreq(r);return f?'Soit environ '+String(f).replace('.',',')+' séances par semaine.':'Écris le rythme sous la forme « 3 ON / 1 OFF ».'}
+document.addEventListener('input',function(e){var t=e.target;if(!t.matches||!t.matches('[data-pgc]'))return;var c=t.closest('.pg-cy');if(!c)return;var m=$('[data-pgc=mode]',c).value,r=$('[data-pgc=rythme]',c);$('[data-pgc-r]',c).hidden=m!=='rotation';$('[data-pgc-n]',c).textContent=pgCycleNote(m,r&&r.value)});
+document.addEventListener('change',function(e){var t=e.target;if(t.matches&&t.matches('[data-pgc=mode]'))t.dispatchEvent(new Event('input',{bubbles:true}))});
+function pgCycleLit(c){var g=function(k){var i=$('[data-pgc='+k+']',c);return i?i.value.trim():''};var m=g('mode')||'jours',r=m==='rotation'?g('rythme'):'';return {mode:m,freq:m==='rotation'?pgRythmeFreq(r):null,rythme:r||null}}
 function cycleLigne(cy,n){if(!cy||(!cy.freq&&!cy.rythme&&cy.mode!=='rotation'))return '';var t=[];
   if(cy.mode==='rotation')t.push('Pas de jours fixes : fais les séances dans l\'ordre. Après la dernière, tu reprends la première. La séance « À faire ensuite » est celle qui suit ta dernière séance enregistrée.');
   return '<div class="cy-l"><b>'+(cy.mode==='rotation'?'Cycle de '+n+' séance'+(n>1?'s':'')+' en rotation':'Ton rythme')+(cy.freq?' · '+String(cy.freq).replace('.',',')+' séance'+(cy.freq>1?'s':'')+' par semaine':'')+(cy.rythme?' · '+esc(cy.rythme):'')+'</b>'+(t.length?'<span class="soft">'+t.join(' ')+'</span>':'')+'</div>'}
