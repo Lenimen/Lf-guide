@@ -339,6 +339,10 @@ for(const W of [1280,390]){const p=await b.newPage({viewport:{width:W,height:900
       return [...new Set(q)].slice(0,6)},[t,W]);
     await p.screenshot({path:path.join(OUT,'cpp-'+W+'-'+t+'.png')});r.forEach(x=>o.push(t+' : '+x))}
   await p.evaluate(()=>cppFerme());if(await p.evaluate(()=>!!document.querySelector('.cpp')))o.push('ne se ferme pas');
+  /* v234 (Gaëtan 09/12) : un plan avec menu OFF à part suit le jour ON / OFF */
+  o.push(...await p.evaluate(()=>{if(typeof jaPl!=='function')return ['menu OFF : jaPl absent'];const sv=[JA.plan,JA.pn],q=[];JA.plan={repas:[{nom:'Repas 1',titre:'ON',items:[]}],off:[{nom:'Repas 1',titre:'OFF',items:[]}]};
+    JA.pn={contenu:{on:{p:1,g:1,l:1},off:{p:1,g:1,l:1},jours:['off','off','off','off','off','off','off']}};const tj=TJ[jaJour()];delete TJ[jaJour()];if(jaPl().repas[0].titre!=='OFF')q.push('jour OFF : le menu OFF n\'est pas affiché');
+    JA.pn.contenu.jours=['on','on','on','on','on','on','on'];if(jaPl().repas[0].titre!=='ON')q.push('jour ON : le menu OFF s\'affiche');if(tj)TJ[jaJour()]=tj;JA.plan=sv[0];JA.pn=sv[1];return q}));
   /* v233 (Leni 09/12) : mission « Filmer une série de chaque exercice » : une ligne par exercice, cochée par une vidéo, priorités en tête */
   o.push(...await p.evaluate(()=>{const q=[];if(typeof filmCalc!=='function'||typeof miFilmHtml!=='function')return ['mission vidéo absente'];
     const F=filmCalc({contenu:{jours:[{exos:[{n:'Presse'},{n:'Curl'}]},{exos:[{n:'presse'}]}]}},[{exercice:'Presse',video_url:'v',cree_le:'2026-12-01T10:00:00Z'},{exercice:'Curl',video_url:'v',cree_le:'2026-12-01T10:00:00Z'}],[{texte:'Curl',cree_le:'2026-12-05T10:00:00Z'}]);
