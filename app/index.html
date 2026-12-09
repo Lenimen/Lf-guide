@@ -1354,6 +1354,12 @@ footer{font-size:11px;color:var(--doux);text-align:center;padding-top:4px}
       <p class="soft" style="font-size:13px">Offre réservée aux élèves en accompagnement : le coaching reste payant, le prix se voit en appel. Prépa faite ensemble, dans une fédération naturelle testée, une compète en 2027. C'est écrit dans un avenant au contrat.</p>
       <span class="arrow">Écrire SCÈNE en DM</span>
     </a>
+    <a class="card cream" href="#guide" data-ev="guide-app" style="text-decoration:none">
+      <div class="eyebrow">Gratuit · le guide</div>
+      <h2>De pratiquant à athlète : es-tu prêt à faire ta compète ?</h2>
+      <p class="soft">Le test et le guide complet, directement ici : où tu en es, ce qu'il te manque et par quoi commencer.</p>
+      <span class="arrow">Ouvrir le guide</span>
+    </a>
     <div class="stack" id="guides-list"></div>
     <a class="line visiteur-seul" href="#competitions" data-ev="guides-calendrier" style="text-decoration:none;color:inherit"><span class="badge"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg></span><h3>Le calendrier des compètes 2027</h3><span class="end">Compte gratuit</span><p>Les shows naturels, leurs dates, leurs fédérations et leurs contrôles antidopage.</p></a>
     <div class="card" id="outils-prepa">
@@ -2609,7 +2615,7 @@ document.addEventListener('click',function(e){
   setTimeout(function(){window.print();document.title=titre;fermes.forEach(function(d){d.open=false})},150);
 });
 function ouvrirOutil(n){
-  var f=$('#outil-frame'),u='guides/'+OUTILS[n]+'?source='+encodeURIComponent(SRC)+'-app';
+  var f=$('#outil-frame'),u='guides/'+OUTILS[n]+'?source='+(n==='guide'?'app-guide':encodeURIComponent(SRC)+'-app');
   $('#outil-back').href=aAcces()&&(MOI.role!=='ouvert'||store('lf-eleve'))?'#ressources':'#guides';
   if(n==='scene'&&!aAcces())$('#outil-back').href='#point';
   $('#outil-back').textContent=$('#outil-back').getAttribute('href')==='#ressources'?'‹ Tes ressources':$('#outil-back').getAttribute('href')==='#point'?'‹ Ton point':'‹ Ressources gratuites';
@@ -5609,7 +5615,7 @@ $('#mob-choix').addEventListener('change',function(e){if(MOB&&e.target.name==='m
 
 /* Navigation */
 /* Outils publics : vue = nom, fichier servi dans guides/ */
-var OUTILS={mensurations:'mensurations.html',potentiel:'potentiel.html',posing:'posing.html',scene:'scene.html'};
+var OUTILS={guide:'guide.html',mensurations:'mensurations.html',potentiel:'potentiel.html',posing:'posing.html',scene:'scene.html'};
 var VUES=['competitions','messages','suivi','prepa','paiements','accueil','appel','guides','contact','demarrer','formation','ressources','bikini','echauffement','mobilite','parrainage','connexion','coach','notifs','parametres','point','formation-info'].concat(Object.keys(FICHES),Object.keys(OUTILS));
 var TAB_DE={point:'accueil','formation-info':'formation',competitions:'coach',messages:'messages',guides:'accueil',contact:'accueil',bikini:'ressources',echauffement:'ressources',mobilite:'ressources',parrainage:'ressources',coach:'coach',notifs:'accueil',parametres:'accueil'};
 Object.keys(FICHES).forEach(function(k){TAB_DE[k]='ressources'});
