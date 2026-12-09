@@ -616,7 +616,7 @@ for(const W of [390,1280]){const p=await b.newPage({viewport:{width:W,height:900
   const p=await b.newPage({viewport:{width:390,height:900}});const errs=[];p.on('pageerror',x=>errs.push(x.message));
   await p.goto('http://localhost:'+PORT+'/');await p.waitForTimeout(800);
   await p.evaluate(([contenus,eleves,fx])=>{window.LF_TOUT_COACH=0;window.sb=eval('('+fx+')')(contenus,eleves);sb=window.sb;MOI.role='coach';QE_ETAT='fini';MOI.email='x@exemple.com';document.body.dataset.role='coach';if(window.appliquerRole)appliquerRole()},[contenus,ELEVES,faux.toString()]);
-  const r=await p.evaluate(()=>{const o=[];if(typeof bkRendu!=='function')return ['bkRendu absente'];let box=document.getElementById('co-banque');if(!box)return ['carte banque absente'];
+  const r=await p.evaluate(()=>{const o=[];if(typeof bkRendu!=='function')return ['bkRendu absente'];let box=document.getElementById('co-crelan');if(!box)return ['carte banque absente'];
     BK.cx=null;BK.op=[];bkRendu();if(!box.querySelector('[data-bk-go]'))o.push('pas de bouton « Connecter Crelan » sans connexion');
     const m=jourLocal().slice(0,7);BK.cx={session_id:'s',comptes:[{uid:'u',iban:'BE00'}],valide_jusqu:new Date(Date.now()+5*864e5).toISOString(),derniere_synchro:new Date().toISOString()};
     BK.op=[{id:'1',jour:m+'-02',montant:-25,contrepartie:'Supabase',libelle:'Supabase Pro',categorie_proposee:'Logiciels et abonnements'},{id:'2',jour:m+'-03',montant:-10.5,contrepartie:'SNCB',libelle:'SNCB',categorie_proposee:'Déplacements'},{id:'3',jour:m+'-04',montant:600,contrepartie:'Élève',libelle:'Virement',categorie_proposee:null}];bkRendu();
@@ -626,5 +626,41 @@ for(const W of [390,1280]){const p=await b.newPage({viewport:{width:W,height:900
   await p.screenshot({path:path.join(OUT,'banque-390.png'),fullPage:true});
   const dbg=await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1);if(dbg)e.push('banque : la page déborde à droite');
   if(e.length){pb++;log('✗ banque : '+e.join(' ; '))}else log('✓ banque : connexion Crelan en lecture seule, totaux du mois, catégories proposées, renouvellement signalé, aucune écriture directe');
+  await p.close()}
+/* v247 (Leni 09/12) : banque d'exercices (variantes regroupées, descriptions à relire, rien chez l'élève avant validation), Ciqual + aliments du coach, alertes groupées, compte ignoré */
+{const h=fs.readFileSync(path.join(APP,'index.html'),'utf8'),e=[];
+  if((h.match(/id="co-banque"/g)||[]).length!==1)e.push('id co-banque en double');
+  let D=[],C={a:[]};try{D=JSON.parse(fs.readFileSync(path.join(APP,'exos-desc.json'),'utf8'))}catch(x){e.push('exos-desc.json illisible')}try{C=JSON.parse(fs.readFileSync(path.join(APP,'ciqual.json'),'utf8'))}catch(x){e.push('ciqual.json illisible')}
+  if(D.length<50||D.some(d=>!d[0]||!Array.isArray(d[1])||!(d[2]||'').length||d[2].length>400))e.push('descriptions d\'exercices incomplètes');if(C.a.length<3000)e.push('Ciqual : moins de 3 000 aliments');
+  const p=await b.newPage({viewport:{width:390,height:900}});const errs=[];p.on('pageerror',x=>errs.push(x.message));
+  await p.goto('http://localhost:'+PORT+'/');await p.waitForTimeout(800);
+  await p.evaluate(([contenus,eleves,fx])=>{window.sb=eval('('+fx+')')(contenus,eleves);sb=window.sb;MOI.role='coach';QE_ETAT='fini';MOI.email='x@exemple.com';document.body.dataset.role='coach';if(window.appliquerRole)appliquerRole()},[contenus,ELEVES,faux.toString()]);
+  const r=await p.evaluate(async()=>{const o=[];
+    BQ=[{id:'a',n:'Hack squat',m:'Quadriceps'},{id:'b',n:'Hack squat — Machine',m:'Quadriceps',mq:'Gym80'},{id:'c',n:'RDL - Barre',m:'Ischios',exe:'Texte de Leni',exe_ok:true,exe_vu:1},{id:'d',n:'Inconnu',m:'Biceps'}];BQ_DESC=null;
+    await bqDescriptions();const hk=BQ.filter(b=>/hack squat/i.test(b.n));
+    if(BQ.length!==3||hk.length!==1)o.push('variantes non regroupées ('+BQ.length+')');else{const k=hk[0];if(k.n!=='Hack squat - Machine')o.push('nom canonique faux : '+k.n);if(!(k.al||[]).some(a=>/^hack squat$/i.test(a)))o.push('variante non gardée');if(!k.exe||k.exe_ok!==false)o.push('description proposée absente ou déjà validée');if(k.mq!=='Gym80')o.push('infos de la variante perdues')}
+    const rd=BQ.filter(b=>b.n==='RDL - Barre')[0];if(!rd||rd.exe!=='Texte de Leni')o.push('description déjà écrite par Leni écrasée');
+    if(bqExeOk('Hack squat'))o.push('description non validée visible par l\'élève');
+    const box=document.querySelector('#co-banque [data-bq-g]');box._fait=1;bqGestion(box);await new Promise(z=>setTimeout(z,50));
+    const rb=box.querySelector('.bq-relb');if(!rb)o.push('bouton « descriptions à relire » absent');else{rb.click();await new Promise(z=>setTimeout(z,50));const R=box.querySelectorAll('.bq-r');if(R.length!==1)o.push(R.length+' fiche(s) à relire au lieu de 1');
+      const ta=box.querySelector('[data-bq-rt]');if(ta)ta.value='Texte corrigé';const tok=box.querySelector('[data-bq-a="tout-ok"]');if(tok){tok.click();tok.click();await new Promise(z=>setTimeout(z,80))}}
+    if(bqExeOk('hack squat')!=='Texte corrigé')o.push('description validée et corrigée pas vue par l\'élève ('+bqExeOk('hack squat')+')');
+    /* Ciqual */
+    await ciqCharge();const J=jaBase('blanc poulet');if(!J.some(a=>a.source==='ciqual'))o.push('Ciqual absent de la recherche');
+    const fm=document.createElement('div');fm.setAttribute('data-alg','');fm.innerHTML='<div data-al-zone>'+alForm({nom:'Test'},'gestion')+'</div><div data-all></div>';document.body.appendChild(fm);
+    if(fm.querySelectorAll('[data-alf]').length!==7)o.push('formulaire d\'aliment incomplet');
+    /* alertes groupées */
+    const vp=window.progression;window.progression=()=>({al:['Leg curl : stagne depuis 3 semaines : regarder','Hack : baisse depuis 2 semaines : x','Curl : stagne depuis 4 semaines : y','Groupe Ischios : tous bloqués']});
+    const x={prenom:'Test',email:'t@exemple.com',actif:true,test:true,_foBloque:true,_act:Date.now()-10*864e5,_bi:[]};const S=signaux(x);window.progression=vp;
+    if(S[0]!=='Bilan non rendu')o.push('priorité : '+S[0]+' en premier');if(S.filter(t=>/^Entraînement : 3 exercices/.test(t)).length!==1)o.push('exercices non regroupés : '+S.join(' | '));if((S.det||[]).length!==3)o.push('liste des exercices perdue');
+    if(new Set(S).size!==S.length)o.push('doublon dans les signaux');
+    window.progression=()=>({al:['Leg curl : stagne depuis 3 semaines : regarder','Hack : baisse depuis 2 semaines : x','Curl : stagne depuis 4 semaines : y','Groupe Ischios : tous bloqués']});AVU={};alertesRendu([x]);window.progression=vp;
+    const al=document.querySelector('#co-alertes .al');if(!al)o.push('alerte non affichée');else{if(al.querySelectorAll(':scope > .chips span').length>4)o.push('plus de 4 signaux visibles');if(!/autre/.test(al.textContent))o.push('« + autres » absent');if(!/Voir les 3 exercices/.test(al.textContent))o.push('liste dépliable des exercices absente')}
+    /* compte ignoré */
+    BK.cx={session_id:'s',comptes:[{uid:'u',iban:'BE97103085416349'},{uid:'v',iban:'BE76750707919195',ignore:true}],valide_jusqu:new Date(Date.now()+90*864e5).toISOString()};BK.op=[];bkRendu();const t=document.getElementById('co-crelan').textContent;if(!/1 compte suivi/.test(t)||/9195/.test(t))o.push('compte ignoré encore affiché');
+    return o});
+  if(errs.length)r.push('erreurs JS : '+errs.join(' | '));r.forEach(x=>e.push(x));
+  await p.screenshot({path:path.join(OUT,'v247-390.png'),fullPage:true});
+  if(e.length){pb++;log('✗ v247 : '+e.join(' ; '))}else log('✓ v247 : variantes d\'exercices regroupées, descriptions à relire puis vues par l\'élève, Ciqual dans la recherche, formulaire d\'aliment, alertes groupées et triées, compte ignoré masqué');
   await p.close()}
 log("webhooks Make interceptés (aucun envoyé) : "+(global.HOOKS||0));await b.close();srv.close();log("FIN "+pb);process.exit(pb?1:0)})();
