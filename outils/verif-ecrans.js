@@ -335,9 +335,15 @@ for(const W of [1280,390]){const p=await b.newPage({viewport:{width:W,height:900
       [...d.querySelectorAll('.cpp-c *')].forEach(e=>{if(e.closest('[data-pg-ed]')||e.closest('.vt-2,table,.ph-ong,.cpl-phg'))return;const b=e.getBoundingClientRect();if(b.width&&b.right>innerWidth+2&&getComputedStyle(e).position!=='fixed')q.push('déborde : '+(e.className||e.tagName))});
       if(t==='entr'){const J=[...d.querySelectorAll('.pg-j')];if(J.length<2)q.push('moins de 2 séances');else if(W>=1000&&Math.abs(J[0].getBoundingClientRect().top-J[1].getBoundingClientRect().top)>4)q.push('séances encore l\'une sous l\'autre');}
       if(t==='nutri'&&!d.querySelector('[data-cpl] .cpl-tot'))q.push('total du jour absent');
+      if(t==='bilan'){const f=d.querySelector('[data-cof]');if(!f)q.push('suivi des vidéos d\'exécution absent (Leni 09/12)');else if(!f.querySelector('[data-cofp]'))q.push('vidéos d\'exécution : pas de bouton Priorité')}
       return [...new Set(q)].slice(0,6)},[t,W]);
     await p.screenshot({path:path.join(OUT,'cpp-'+W+'-'+t+'.png')});r.forEach(x=>o.push(t+' : '+x))}
   await p.evaluate(()=>cppFerme());if(await p.evaluate(()=>!!document.querySelector('.cpp')))o.push('ne se ferme pas');
+  /* v233 (Leni 09/12) : mission « Filmer une série de chaque exercice » : une ligne par exercice, cochée par une vidéo, priorités en tête */
+  o.push(...await p.evaluate(()=>{const q=[];if(typeof filmCalc!=='function'||typeof miFilmHtml!=='function')return ['mission vidéo absente'];
+    const F=filmCalc({contenu:{jours:[{exos:[{n:'Presse'},{n:'Curl'}]},{exos:[{n:'presse'}]}]}},[{exercice:'Presse',video_url:'v',cree_le:'2026-12-01T10:00:00Z'},{exercice:'Curl',video_url:'v',cree_le:'2026-12-01T10:00:00Z'}],[{texte:'Curl',cree_le:'2026-12-05T10:00:00Z'}]);
+    if(!F||F.N!==2)q.push('mission vidéo : exercices en double ou manquants');else{if(F.f!==1)q.push('mission vidéo : une vidéo antérieure à la priorité coche la ligne');if(F.L[0].n!=='Curl')q.push('mission vidéo : la priorité n\'est pas en tête')}
+    const box=document.createElement('div');box.innerHTML=miFilmHtml(F);const dd=box.querySelector('details.mi-film');if(!dd||dd.open)q.push('mission vidéo pas dépliante ou ouverte par défaut');if(box.querySelectorAll('input[type=checkbox]').length!==2||box.querySelectorAll('input:checked').length!==1)q.push('mission vidéo : lignes ou coches fausses');if(!/Priorité pour ton prochain bilan/.test(box.textContent))q.push('mission vidéo : priorité pas signalée à l\'élève');return q}));
   if(errs.length)o.push('erreurs JS : '+errs.join(' | '));
   if(o.length){pb++;log('✗ page du plan '+W+' : '+o.join(' ; '))}else log('✓ page du plan '+W+' : 4 onglets, séances côte à côte');
   await p.close()}
