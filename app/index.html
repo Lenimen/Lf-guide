@@ -1112,7 +1112,8 @@ body.cpp-ouvert .view,body.cpp-ouvert .view>*,body.cpp-ouvert #v-coach,body.cpp-
 .cc-i.fait button.cc-ok{background:var(--creme)}.cc-i.fait .cc-t{text-decoration:line-through;opacity:.6}
 .cc-t{font-size:15px;line-height:1.35}.cc-q{display:block;font-size:13px;opacity:.75;margin-top:2px}
 .cc-n{font-size:13px;opacity:.75;margin:0 0 6px}
-.cc-aj{display:flex;gap:6px;margin-top:8px}.cc-aj input{flex:1;min-width:0}
+.cc-aj{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.cc-aj input{flex:1 1 140px;min-width:0;padding:10px 12px;border-radius:10px;border:1px solid var(--filet);background:var(--champ);color:var(--creme);font:inherit;font-size:16px;-webkit-appearance:none;appearance:none}
+.cc-v{display:inline-flex;align-items:center;gap:6px;margin-top:6px;padding:7px 12px;border-radius:999px;border:1px solid var(--creme);color:var(--creme);text-decoration:none;font-size:14px;font-weight:600}.cc-v:active{opacity:.7}.cc-sl{display:inline-block;margin-top:6px;font-size:13px;color:var(--doux);font-style:italic}
 body[data-role=coach] .tabs nav{grid-template-columns:repeat(7,1fr)}
 /* v222 (Leni 07/12, goût noté dans marque/GOUTS-LENI.md) : barre du bas en bulle flottante, comme Instagram ou YouTube. Elle reste dans la hauteur --tab-h, rien d'autre ne bouge. */
 @media (max-width:1199px){.tabs{left:10px;right:10px;bottom:calc(env(safe-area-inset-bottom,0px) + 8px);padding:0 4px;max-width:600px;margin:0 auto;border:1px solid var(--filet);border-radius:28px;box-shadow:0 10px 30px rgba(0,0,0,.35)}.tabs a{height:calc(var(--tab-h) - 12px)}}
@@ -6233,11 +6234,14 @@ function ccRendu(){var box=$('#co-contenu');if(!box)return;if(!CC.d){box.innerHT
     if(!af.length)h+='<p class="cc-n">Rien pour l\'instant.</p>';
     af.forEach(function(i,k){h+=ccItem(L[0],i,k+1)});
     if(fa.length){h+='<details><summary class="cc-n" style="cursor:pointer">Fait ('+fa.length+')</summary>';fa.forEach(function(i){h+=ccItem(L[0],i,0)});h+='</details>'}
-    h+='<form class="cc-aj" data-cc-aj="'+L[0]+'"><input type="text" placeholder="Ajouter…" aria-label="Ajouter à '+L[1]+'"><button class="btn ghost" type="submit">Ajouter</button></form></section>'});
+    h+='<form class="cc-aj" data-cc-aj="'+L[0]+'"><input type="text" data-cc-t placeholder="Ajouter…" aria-label="Ajouter à '+L[1]+'">'+(L[0]==='a_valider'?'<input type="url" data-cc-u inputmode="url" placeholder="Lien de la vidéo (Drive, Metricool)" aria-label="Lien de la vidéo" required>':'')+'<button class="btn ghost" type="submit">Ajouter</button></form></section>'});
   box.innerHTML=h+'</div>'}
-function ccItem(l,i,n){return '<div class="cc-i'+(i.ok?' fait':'')+'"><button type="button" class="cc-ok" data-cc-ok="'+l+'|'+ccEsc(i.id)+'" aria-label="'+(i.ok?'Remettre à faire':'Marquer fait')+'"></button><div class="cc-t">'+(n?n+'. ':'')+ccEsc(i.t)+(i.quand?'<span class="cc-q">'+ccEsc(i.quand)+'</span>':'')+'</div></div>'}
+/* v245 (Leni 09/12) : chaque élément « À regarder ou valider » porte le lien direct de la vidéo (Drive ou Metricool), ouvert d'un geste. Lien obligatoire pour cette liste. */
+function ccLien(u){u=String(u||'').trim();return /^https:\/\//.test(u)?u:''}
+function ccItem(l,i,n){var u=ccLien(i.lien);return '<div class="cc-i'+(i.ok?' fait':'')+'"><button type="button" class="cc-ok" data-cc-ok="'+l+'|'+ccEsc(i.id)+'" aria-label="'+(i.ok?'Remettre à faire':'Marquer fait')+'"></button><div class="cc-t">'+(n?n+'. ':'')+ccEsc(i.t)+(i.quand?'<span class="cc-q">'+ccEsc(i.quand)+'</span>':'')
+  +(u?'<a class="cc-v" data-cc-lien href="'+ccEsc(u)+'" target="_blank" rel="noopener">Voir la vidéo ›</a>':(l==='a_valider'?'<span class="cc-sl" data-cc-sans-lien>Lien pas encore posé par ton stratège contenu</span>':''))+'</div></div>'}
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#co-contenu [data-cc-ok]');if(!b||!CC.d)return;var p=b.getAttribute('data-cc-ok').split('|'),a=CC.d[p[0]]||[];a.forEach(function(i){if(String(i.id)===p[1]){i.ok=!i.ok;i.fait_le=i.ok?new Date().toISOString():null}});ccRendu();ccSauve()});
-document.addEventListener('submit',function(e){var f=e.target.closest&&e.target.closest('#co-contenu [data-cc-aj]');if(!f)return;e.preventDefault();var inp=f.querySelector('input'),t=inp.value.trim();if(!t||!CC.d)return;var l=f.getAttribute('data-cc-aj');(CC.d[l]=CC.d[l]||[]).push({id:'l'+Date.now(),t:t,par:'leni'});ccRendu();ccSauve();toast('Ajouté')});
+document.addEventListener('submit',function(e){var f=e.target.closest&&e.target.closest('#co-contenu [data-cc-aj]');if(!f)return;e.preventDefault();var inp=f.querySelector('[data-cc-t]'),t=inp.value.trim();if(!t||!CC.d)return;var l=f.getAttribute('data-cc-aj'),ui=f.querySelector('[data-cc-u]'),u=ui?ccLien(ui.value):'';if(ui&&!u){toast('Colle le lien de la vidéo (https://…)');ui.focus();return}var it={id:'l'+Date.now(),t:t,par:'leni'};if(u)it.lien=u;(CC.d[l]=CC.d[l]||[]).push(it);ccRendu();ccSauve();toast('Ajouté')});
 window.addEventListener('hashchange',function(){if(location.hash==='#coach-contenu')ccCharge()});if(location.hash==='#coach-contenu')setTimeout(ccCharge,800);
 
 /* ===== v239 RÉGLAGES PAR ÉLÈVE, OBJECTIFS, QUESTIONS DU BILAN, PASTILLES, RETOUR VIDÉO (Leni 09/12, tour E) =====

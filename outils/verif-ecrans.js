@@ -591,4 +591,22 @@ for(const W of [390,1280]){const p=await b.newPage({viewport:{width:W,height:900
   if(/fetch\(|XMLHttpRequest|sendBeacon/.test(bloc))e.push('photos coach : envoi réseau dans le bloc des photos (tout doit rester dans le navigateur)');
   if(e.length){pb+=e.length;e.forEach(x=>log('✗ '+x))}else log('✓ photos coach : fonctions présentes, aucune écriture sur les fichiers d\'origine, aucun envoi réseau');
   pb+=await require('./verif-photos-coach.js').run(b,'http://localhost:'+PORT+'/',OUT,log)}
+/* v245 (Leni 09/12) : « À regarder ou valider » = lien direct de la vidéo (Drive, Metricool) sur chaque élément, obligatoire à l'ajout ; champ d'ajout jamais noir */
+{const p=await b.newPage({viewport:{width:390,height:900}});const errs=[];p.on('pageerror',e=>errs.push(e.message));
+  await p.goto('http://localhost:'+PORT+'/');await p.waitForTimeout(800);
+  await p.evaluate(([contenus,eleves,fx])=>{window.LF_TOUT_COACH=0;window.sb=eval('('+fx+')')(contenus,eleves);sb=window.sb;MOI.role='coach';QE_ETAT='fini';MOI.email='x@exemple.com';document.body.dataset.role='coach';if(window.appliquerRole)appliquerRole()},[contenus,ELEVES,faux.toString()]);
+  const r=await p.evaluate(()=>{const o=[];if(typeof ccRendu!=='function')return ['ccRendu absente'];let box=document.getElementById('co-contenu');if(!box){box=document.createElement('div');box.id='co-contenu';document.body.appendChild(box)}
+    document.body.dataset.cosec='contenu';window.ccSauve=function(){return Promise.resolve()};
+    CC.ch=true;CC.d={a_valider:[{id:'v1',t:'Reel A',lien:'https://drive.google.com/file/d/abc/view'},{id:'v2',t:'Reel B'},{id:'v3',t:'Reel C',lien:'javascript:alert(1)'}],a_monter:[{id:'m1',t:'Montage'}]};ccRendu();
+    const L=box.querySelectorAll('[data-cc-lien]');if(L.length!==1)o.push(L.length+' lien(s) vidéo au lieu de 1');else{if(L[0].getAttribute('href')!=='https://drive.google.com/file/d/abc/view')o.push('lien vidéo faux');if(L[0].target!=='_blank')o.push('lien vidéo pas en nouvel onglet')}
+    if(box.querySelectorAll('[data-cc-sans-lien]').length!==2)o.push('élément sans lien (ou lien non https) pas signalé');
+    const fa=box.querySelector('[data-cc-aj="a_valider"]'),fm=box.querySelector('[data-cc-aj="a_monter"]');if(!fa||!fa.querySelector('[data-cc-u]'))o.push('pas de champ lien dans l\'ajout « À regarder ou valider »');if(fm&&fm.querySelector('[data-cc-u]'))o.push('champ lien sur une autre liste');
+    if(fa){fa.querySelector('[data-cc-t]').value='Sans lien';fa.querySelector('[data-cc-u]').value='';fa.dispatchEvent(new Event('submit',{bubbles:true,cancelable:true}));if(CC.d.a_valider.length!==3)o.push('ajout accepté sans lien');
+      const f2=box.querySelector('[data-cc-aj="a_valider"]');f2.querySelector('[data-cc-t]').value='Avec lien';f2.querySelector('[data-cc-u]').value='https://app.metricool.com/x';f2.dispatchEvent(new Event('submit',{bubbles:true,cancelable:true}));const n=CC.d.a_valider[3];if(!n||n.lien!=='https://app.metricool.com/x')o.push('ajout avec lien non enregistré')}
+    const inp=box.querySelector('.cc-aj input');if(inp){const bg=getComputedStyle(inp).backgroundColor;const m=bg.match(/\d+/g)||[0,0,0];if(+m[0]+ +m[1]+ +m[2]<60)o.push('champ d\'ajout noir ('+bg+')')}
+    return o});
+  if(errs.length)r.push('erreurs JS : '+errs.join(' | '));
+  await p.screenshot({path:path.join(OUT,'contenu-liens-390.png'),fullPage:true});
+  if(r.length){pb++;log('✗ contenu, liens des vidéos à valider : '+r.join(' ; '))}else log('✓ contenu : lien direct « Voir la vidéo » sur chaque élément à valider, absence signalée, lien obligatoire à l\'ajout, champ pas noir');
+  await p.close()}
 log("webhooks Make interceptés (aucun envoyé) : "+(global.HOOKS||0));await b.close();srv.close();log("FIN "+pb);process.exit(pb?1:0)})();
