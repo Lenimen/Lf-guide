@@ -10,7 +10,19 @@
    Usage : node outils/verif-ecrans.js [dossier-captures] [dossier-fiches]
    (sert app/ sur le port 8768, ou PORT=nnnn si ce port est pris par un autre contrôle). Sortie non nulle s'il y a un problème. */
 const {chromium}=require('playwright');const http=require('http');const fs=require('fs');const path=require('path');
-const PORT=+process.env.PORT||8768;const APP=path.join(__dirname,'..','app');const OUT=process.argv[2]||'captures';const FICHES=process.argv[3]||'';
+const PORT=+process.env.PORT||8768;
+/* SAUT AU CLAVIER (Leni 05/12 puis 09/12 : « quand je rentre dans une case pour écrire, ça me met tout en bas de la page ») :
+   on entre dans chaque case visible, on tape, et la page ne doit ni sauter, ni remplacer la case pendant la saisie (sinon iOS perd le focus et file en bas). */
+const SAUT=async(lim)=>{const o=[];document.body.classList.add('clavier');if(getComputedStyle(document.documentElement).overscrollBehaviorY==='none'||getComputedStyle(document.body).overscrollBehaviorY==='none')o.push('anti-rebond actif pendant la saisie (iOS : la page ne revient plus sur la case)');document.body.classList.remove('clavier');if(getComputedStyle(document.body).overscrollBehaviorY!=='none')o.push('anti-rebond absent hors saisie');const w=n=>new Promise(r=>setTimeout(r,n)),vu=document.querySelector('.cpp')||[...document.querySelectorAll('main.view')].find(m=>!m.hidden);if(!vu)return o;
+  const C=[...vu.querySelectorAll('input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=range]):not([type=hidden]):not([type=date]):not([type=time]),textarea')].filter(e=>e.offsetParent&&!e.disabled&&!e.readOnly&&!e.closest('[hidden],details:not([open])')).slice(0,lim||12);
+  for(const el of C){if(!el.isConnected||!el.offsetParent)continue;el.scrollIntoView({block:'center'});await w(60);const y0=scrollY,sel=el.getAttribute('aria-label')||el.name||el.placeholder||[...el.attributes].map(a=>a.name).filter(n=>/^data-/.test(n)).join(' ')||el.tagName;
+    el.focus();el.dispatchEvent(new Event('focusin',{bubbles:true}));const v0=el.value;if(el.type!=='number'&&el.type!=='email'&&el.type!=='url')el.value=v0+'a';el.dispatchEvent(new Event('input',{bubbles:true}));await w(450);
+    const a=document.activeElement,dy=scrollY-y0,r=(a&&a!==document.body?a:el).getBoundingClientRect();
+    if(!el.isConnected)o.push('case remplacée pendant la saisie ('+sel+')');else if(a!==el)o.push('la case perd le focus pendant la saisie ('+sel+')');
+    if(Math.abs(dy)>200&&(r.top<0||r.bottom>innerHeight))o.push('la page saute de '+Math.round(dy)+' px en entrant dans la case ('+sel+')');
+    if(el.isConnected&&el.value!==v0){el.value=v0;el.dispatchEvent(new Event('input',{bubbles:true}))}el.blur();await w(60);if(o.length>3)break}
+  return [...new Set(o)]};
+const APP=path.join(__dirname,'..','app');const OUT=process.argv[2]||'captures';const FICHES=process.argv[3]||'';
 fs.mkdirSync(OUT,{recursive:true});
 const MIME={'.html':'text/html','.js':'text/javascript','.json':'application/json','.png':'image/png','.jpg':'image/jpeg','.webmanifest':'application/manifest+json','.css':'text/css'};
 /* ?encoche=47 : simule l'app installée sur iPhone (zone de l'encoche en haut), invisible dans un navigateur normal */
@@ -172,6 +184,7 @@ if(typeof scA!=='function'||(courbe([{d:'2026-11-01',v:80},{d:'2026-11-08',v:79}
         }
         const r=await p.evaluate(async()=>{const o=[];if(document.getElementById('retour').hidden)o.push('pas de flèche retour dans le sous-écran');else{document.getElementById('retour').click();await new Promise(r=>setTimeout(r,150));if(!document.getElementById('retour').hidden)o.push('la flèche retour ne ramène pas à l\'onglet')}return o});
         await p.waitForTimeout(200);pbs.push(...r.map(x=>x+' ('+v+')'));}
+      if(W===390&&!ENC)pbs.push(...await p.evaluate(SAUT,12));
       if(pbs.length){pb++;log('✗ '+nom+' : '+pbs.join(' ; '))}else log('✓ '+nom);
     }
     /* coach qui rouvre l'app sur une page élève (bug Leni 29/11, page « Ton suivi se fait dans ton app habituelle ») : renvoyé vers l'espace coach */
@@ -179,6 +192,7 @@ if(typeof scA!=='function'||(courbe([{d:'2026-11-01',v:80},{d:'2026-11-08',v:79}
     /* carnet de séances (Leni 29/11) : séance lancée, saisie gardée sur le téléphone, ✓ lance le repos, rien ne déborde, « Terminer » vide la séance ; poids du jour en tête du bilan */
     if(role==='eleve'){const o=[];await p.evaluate(()=>{localStorage.removeItem('lf-seance-cours');document.body.classList.add('athlete');location.hash='#suivi-entrainement';route()});await p.waitForTimeout(700);
       /* l'onglet ouvert dépend du jour de la semaine : on ouvre le premier jour (séance 0) avant de lancer */await p.evaluate(()=>{const t=document.querySelector('#su-prog .pjt-tabs button');if(t)t.click()});await p.waitForTimeout(150);const go=await p.$('#su-prog [data-cs-go="0"]');if(!go)o.push('carnet de séances absent de l\'onglet Entraînement');else{await go.click();await p.waitForTimeout(300);
+        if(W===390&&!ENC){const sj=await p.evaluate(SAUT,16);sj.forEach(x=>o.push('séance en cours : '+x))}
         const r=await p.evaluate(async()=>{const o=[],c=document.getElementById('cs');if(!c||!c.querySelector('[data-cs-r]'))return ['séance lancée sans champs de saisie'];
           const kg=c.querySelector('[data-cs-kg]'),rp=c.querySelector('[data-cs-r]');kg.value='80';kg.dispatchEvent(new Event('input',{bubbles:true}));rp.value='8';rp.dispatchEvent(new Event('input',{bubbles:true}));
           const sv=JSON.parse(localStorage.getItem('lf-seance-cours')||'null');if(!sv||sv.exos[0].series[0].reps!==8)o.push('saisie non gardée sur le téléphone');
@@ -329,6 +343,8 @@ for(const W of [1280,390]){const p=await b.newPage({viewport:{width:W,height:900
   const o=[];const ok=await p.evaluate(()=>{if(typeof cppOuvre!=='function')return 'cppOuvre absent';const x=(CO.l||[]).filter(y=>y.email==='b@exemple.com')[0];if(!x)return 'élève de test absent';cppOuvre('b@exemple.com','entr');return ''});if(ok)o.push(ok);
   await p.waitForTimeout(600);
   for(const t of ['entr','nutri','donnees','bilan']){await p.evaluate(t=>cppOnglet(t),t);await p.waitForTimeout(500);
+    if(W===390){const sj=await p.evaluate(SAUT,20);if(sj.length){pb++;log('✗ saut au clavier, page du plan '+t+' : '+sj.join(' ; '))}}
+    if(W===390)await p.evaluate(()=>{try{cplEtat('b@exemple.com').sale=false}catch(e){}document.querySelectorAll('.cpp [data-cplsale]').forEach(x=>x.hidden=true)});
     const r=await p.evaluate(([t,W])=>{const q=[],d=document.querySelector('.cpp');if(!d)return ['page absente'];const rc=d.getBoundingClientRect();if(rc.width<innerWidth-2||rc.height<innerHeight-2)q.push('la page ne couvre pas l\'écran');
       const pan=d.querySelector('[data-cpp-p="'+t+'"]');if(!pan||pan.hidden||!pan.offsetHeight)q.push('onglet vide');
       if(document.documentElement.scrollWidth>innerWidth+1)q.push('la page déborde en largeur');

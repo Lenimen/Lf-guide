@@ -74,7 +74,9 @@ a.rg-retour{display:inline-block;margin-top:8px;font-weight:600}
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-html,body{background:var(--petrole);overscroll-behavior:none}
+html,body{background:var(--petrole)}
+/* v242 (Leni 09/12 16 h 32 : « de nouveau le bug où quand je rentre dans une case, ça me met tout en bas ») : sur iOS, overscroll-behavior:none (v235, anti-rebond) empêche la page de revenir sur la case quand le clavier s'ouvre. Anti-rebond seulement hors saisie. */
+html:not(:has(body.clavier)),body:not(.clavier){overscroll-behavior:none}
 body{margin:0;color:var(--creme);font-family:var(--body);font-size:16px;line-height:1.55;font-weight:400;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--petrole);z-index:30}
 a{color:inherit}
@@ -5878,9 +5880,9 @@ var POS_REST=false;
 (function(){if(!matchMedia('(pointer:coarse)').matches)return;var champ=function(el){return el&&el.matches&&el.matches('input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=range]),textarea,select')};
   /* v211 (Leni 05/12 : « quand je tape dans une case ça me met de nouveau tout en bas ») : pendant 2 s après l'entrée dans une case, si la page saute
      et que la case sort de l'écran visible (clavier compris), on la ramène au centre. La bannière de séance flottante est cachée aussi pendant la saisie. */
-  var GC=null;function garde(){if(!GC)return;var i=GC.i;if(document.activeElement!==i||Date.now()-GC.t>2000){GC=null;return}var r=i.getBoundingClientRect(),vh=window.visualViewport?visualViewport.height:innerHeight;if(r.bottom<0||r.top>vh-20){try{i.scrollIntoView({block:'center'})}catch(x){}}}
+  var GC=null;function garde(){if(!GC)return;var i=GC.i;if(document.activeElement!==i||Date.now()-GC.t>4000){GC=null;return}var r=i.getBoundingClientRect(),vv=window.visualViewport,h0=vv?vv.offsetTop:0,vh=vv?vv.height:innerHeight;/* v242 : zone visible = fenêtre du clavier (offsetTop compris), sinon on recentrait une case déjà visible et la page sautait */if(r.bottom<h0||r.top>h0+vh-20){try{i.scrollIntoView({block:'center'})}catch(x){}}}
   addEventListener('scroll',function(){if(GC)requestAnimationFrame(garde)},{passive:true});if(window.visualViewport)visualViewport.addEventListener('resize',function(){if(GC)setTimeout(garde,60)});
-  document.addEventListener('focusin',function(e){if(champ(e.target)){document.body.classList.add('clavier');GC={i:e.target,t:Date.now()};setTimeout(garde,350);setTimeout(garde,900)}});
+  document.addEventListener('focusin',function(e){if(champ(e.target)){document.body.classList.add('clavier');GC={i:e.target,t:Date.now()};setTimeout(garde,350);setTimeout(garde,900);setTimeout(garde,1800)}});
   document.addEventListener('focusout',function(){setTimeout(function(){if(!champ(document.activeElement)){document.body.classList.remove('clavier');window.scrollTo(window.scrollX,window.scrollY)}},120)});
   /* v218 (Leni 06/12 : « lorsque le clavier sort pour écrire quelque chose, tout le menu monte ») : un champ dans un guide (iframe) ne déclenchait rien ; la taille de l'écran visible suffit à savoir que le clavier est ouvert */
   if(window.visualViewport)visualViewport.addEventListener('resize',function(){if(visualViewport.height<innerHeight*.75)document.body.classList.add('clavier');else if(visualViewport.height>innerHeight*.85&&!champ(document.activeElement))document.body.classList.remove('clavier')})})();
