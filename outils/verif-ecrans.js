@@ -638,9 +638,10 @@ for(const W of [390,1280]){const p=await b.newPage({viewport:{width:W,height:900
   const r=await p.evaluate(async()=>{const o=[];
     BQ=[{id:'a',n:'Hack squat',m:'Quadriceps'},{id:'b',n:'Hack squat — Machine',m:'Quadriceps',mq:'Gym80'},{id:'c',n:'RDL - Barre',m:'Ischios',exe:'Texte de Leni',exe_ok:true,exe_vu:1},{id:'d',n:'Inconnu',m:'Biceps'}];BQ_DESC=null;
     await bqDescriptions();const hk=BQ.filter(b=>/hack squat/i.test(b.n));
-    if(BQ.length!==3||hk.length!==1)o.push('variantes non regroupées ('+BQ.length+')');else{const k=hk[0];if(k.n!=='Hack squat - Machine')o.push('nom canonique faux : '+k.n);if(!(k.al||[]).some(a=>/^hack squat$/i.test(a)))o.push('variante non gardée');if(!k.exe||k.exe_ok!==false)o.push('description proposée absente ou déjà validée');if(k.mq!=='Gym80')o.push('infos de la variante perdues')}
+    if(BQ.filter(b=>b.n!=='Vacuum').length!==3||hk.length!==1)o.push('variantes non regroupées ('+BQ.length+')');else{const k=hk[0];if(k.n!=='Hack squat - Machine')o.push('nom canonique faux : '+k.n);if(!(k.al||[]).some(a=>/^hack squat$/i.test(a)))o.push('variante non gardée');if(!k.exe||k.exe_ok!==false)o.push('description proposée absente ou déjà validée');if(k.mq!=='Gym80')o.push('infos de la variante perdues')}
     const rd=BQ.filter(b=>b.n==='RDL - Barre')[0];if(!rd||rd.exe!=='Texte de Leni')o.push('description déjà écrite par Leni écrasée');
     if(bqExeOk('Hack squat'))o.push('description non validée visible par l\'élève');
+    if(!BQ.some(b=>b.n==='Vacuum'&&b.exe&&b.exe_ok===false))o.push('vacuum absent de la banque');BQ=BQ.filter(b=>b.n!=='Vacuum');
     const box=document.querySelector('#co-banque [data-bq-g]');box._fait=1;bqGestion(box);await new Promise(z=>setTimeout(z,50));
     const rb=box.querySelector('.bq-relb');if(!rb)o.push('bouton « descriptions à relire » absent');else{rb.click();await new Promise(z=>setTimeout(z,50));const R=box.querySelectorAll('.bq-r');if(R.length!==1)o.push(R.length+' fiche(s) à relire au lieu de 1');
       const ta=box.querySelector('[data-bq-rt]');if(ta)ta.value='Texte corrigé';const tok=box.querySelector('[data-bq-a="tout-ok"]');if(tok){tok.click();tok.click();await new Promise(z=>setTimeout(z,80))}}
@@ -656,6 +657,11 @@ for(const W of [390,1280]){const p=await b.newPage({viewport:{width:W,height:900
     if(new Set(S).size!==S.length)o.push('doublon dans les signaux');
     window.progression=()=>({al:['Leg curl : stagne depuis 3 semaines : regarder','Hack : baisse depuis 2 semaines : x','Curl : stagne depuis 4 semaines : y','Groupe Ischios : tous bloqués']});AVU={};alertesRendu([x]);window.progression=vp;
     const al=document.querySelector('#co-alertes .al');if(!al)o.push('alerte non affichée');else{if(al.querySelectorAll(':scope > .chips span').length>4)o.push('plus de 4 signaux visibles');if(!/autre/.test(al.textContent))o.push('« + autres » absent');if(!/Voir les 3 exercices/.test(al.textContent))o.push('liste dépliable des exercices absente')}
+    /* v248 : une carte À faire déjà due ne disparaît jamais (Leni 09/12) */
+    {const t0=jourLocal(),dj=n=>{const d=new Date(t0+'T12:00:00');d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)};
+     const A={id:'a',onglet:'aujourdhui',titre:'Filmer X',statut:'attente',echeance:dj(4),extra:{premiere:dj(-3)}},B={id:'b',onglet:'aujourdhui',titre:'Futur',statut:'attente',echeance:dj(2),extra:{premiere:dj(2)}},C={id:'c',onglet:'aujourdhui',titre:'Reporté',statut:'attente',echeance:dj(-1),extra:{reporte_le:t0}};
+     if(!afDu(A))o.push('carte déjà due repoussée par un fil : disparaît');if(afRetard(A)!==3)o.push('jours de retard faux ('+afRetard(A)+')');if(afDu(B))o.push('carte future affichée');if(afDu(C))o.push('« Demain » ne cache pas la carte pour aujourd\'hui');
+     AF.ok=true;AF.l=[A,B];const ab=document.getElementById('co-afaire');if(ab){CO_SEC='jour';afaireAffiche();if(!/En retard de 3 j/.test(ab.textContent))o.push('« En retard de 3 j » absent de la liste')}}
     /* compte ignoré */
     BK.cx={session_id:'s',comptes:[{uid:'u',iban:'BE97103085416349'},{uid:'v',iban:'BE76750707919195',ignore:true}],valide_jusqu:new Date(Date.now()+90*864e5).toISOString()};BK.op=[];bkRendu();const t=document.getElementById('co-crelan').textContent;if(!/1 compte suivi/.test(t)||/9195/.test(t))o.push('compte ignoré encore affiché');
     return o});
