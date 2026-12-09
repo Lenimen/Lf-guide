@@ -7,6 +7,8 @@ description: >-
   on my reel", or is dealing with a critic, a hater or a lead in the comments.
 ---
 
+> **LF Coaching, à lire avant tout (ajouté le 10/12/2026, décision de Leni)** : ce skill est générique. Pour tout texte au nom de Leni (DM, légende, story, script, commentaire, réponse), applique D'ABORD le skill `lf-texte-leni` et les règles du projet (/mnt/project-files/pilotage/SOCLE.md). En cas de contradiction, `lf-texte-leni` l'emporte toujours (tutoiement, ton oral de Leni, émojis interdits, pas de tiret long, jamais de prix en message).
+
 # ig-reply
 
 The comment thread under your own post is where reach is decided. Every reply
