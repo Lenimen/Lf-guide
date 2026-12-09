@@ -438,5 +438,77 @@ for(const W of [1280,390]){const p=await b.newPage({viewport:{width:W,height:900
   await p.evaluate(()=>{document.querySelector('.cpp [data-cpp-bi="11"]').click()});await p.waitForTimeout(500);if(await p.evaluate(()=>!!document.querySelector('.cpp')))o.push('le lien du bilan ne ferme pas la page');
   if(errs.length)o.push('erreurs JS : '+errs.join(' | '));
   if(o.length){pb++;log('✗ tableau de suivi '+W+' : '+o.join(' ; '))}else log('✓ tableau de suivi '+W+' : colonnes par semaine, ON / OFF, poids, notes colorées, lien du bilan');
+/* v239 (Leni 09/12, tour E) : réglages par élève. Le coach règle, l'élève voit autre chose : on le vérifie sur l'écran réel de l'élève (onglet Bilan, Nutrition, bilan de la semaine, accueil) et sur la fiche du coach (panneau, pastilles, enregistrement). */
+{const cx=await b.newContext({viewport:{width:390,height:900},isMobile:true,hasTouch:true,deviceScaleFactor:1});const p=await cx.newPage();await p.addInitScript(()=>{window.LF_TOUT_COACH=1});await p.route(/make\.com|integromat/i,r=>(global.HOOKS=(global.HOOKS||0)+1,r.fulfill({status:200,contentType:'application/json',body:'{}'})));
+  const errs=[];p.on('pageerror',e=>errs.push(e.message));await p.goto('http://localhost:8768/');await p.waitForTimeout(800);
+  const o=[];
+  const eleve=async(reg,hash,fn)=>{await p.evaluate(([contenus,eleves,fx,reg])=>{window.sb=eval('('+fx+')')(contenus,eleves);sb=window.sb;MOI.role='eleve';QE_ETAT='fini';MOI.email='x@exemple.com';MOI.eleve={prenom:'Test',lien_contrat:'https://docuseal.com/s/exemple',date_debut:new Date(Date.now()-150*864e5).toISOString().slice(0,10),duree_sem:26,test:true,bascule:true,reglages:reg};document.body.dataset.role='eleve';window.jbOuvert=function(){return true};SU_C=null;if(window.appliquerRole)appliquerRole()},[contenus,ELEVES,faux.toString(),reg]);
+    await p.evaluate(h=>{SU_C=null;location.hash=h;route()},hash);await p.waitForTimeout(1300);return p.evaluate(fn)};
+  const etat=()=>({pas:!!document.querySelector('#su-jour [data-sj=pas]'),cardio:!!document.querySelector('#su-jour [data-sj=cardio_min]'),sommeil:document.querySelector('#su-jour [data-sj=sommeil_h]')?document.querySelector('#su-jour [data-sj=sommeil_h]').closest('.sj-st').textContent:'',poids:!!document.querySelector('#su-pj'),selles:!!document.querySelector('#su-pj .su-sel-l'),bil:!!document.querySelector('#su-bil'),form:[...document.querySelectorAll('#su-form [data-sq] > span')].map(s=>s.textContent),obj:(document.querySelector('#su-jour .sj-obj')||{}).textContent||'',dig:!!document.querySelector('#su-jour [data-sj=digestion]'),plan:!!document.querySelector('#su-jour [data-sj=plan_resp]'),hash:location.hash,rows:document.querySelectorAll('#su-jour .sj-st,#su-jour .sj-5').length});
+  const A=await eleve({},'#suivi-bilan',etat);
+  if(!A.pas||!A.cardio||!A.poids||!A.selles||!A.bil||A.dig||A.plan)o.push('sans réglage, l\'écran de l\'élève a changé ('+JSON.stringify({pas:A.pas,cardio:A.cardio,poids:A.poids,selles:A.selles,bil:A.bil,dig:A.dig,plan:A.plan})+')');
+  if(!A.form.length)o.push('bilan de la semaine : aucune question affichée (contrôle impossible)');
+  const R={journal:{pas:false,cardio:false,transit:false,digestion:true,plan:true},objectifs:{sommeil:8,pas:12000,cardio_mode:'jours',cardio_jours:{'3':{min:40,type:'Vélo'}},eau:3.5},qbilan:{retire:[],ajout:['Ta nuit de dimanche à lundi ?','Humeur du matin (1-5)']}};
+  const B=await eleve(R,'#suivi-bilan',etat);
+  if(B.pas||B.cardio)o.push('journal : pas ou cardio encore affichés alors que le coach les a coupés');
+  if(B.selles)o.push('journal : les selles sont encore affichées alors que le coach les a coupées');
+  if(!B.poids)o.push('journal : le poids a disparu sans que le coach l\'ait coupé');
+  if(!B.dig||!B.plan)o.push('journal : digestion et plan respecté activés par le coach mais absents');
+  if(!/8 h/.test(B.sommeil))o.push('objectif de sommeil absent de la ligne Sommeil ('+B.sommeil+')');
+  if(B.form.indexOf('Ta nuit de dimanche à lundi ?')<0||B.form.indexOf('Humeur du matin')<0)o.push('bilan de la semaine : les questions ajoutées par le coach n\'apparaissent pas ('+B.form.join('|')+')');
+  const Q=await p.evaluate(()=>{MOI.eleve.reglages={qbilan:{retire:['Faim (1-5)'],ajout:['Ma question']}};return rgQuestions(['Énergie (1-5)','Faim (1-5)','Digestion (1-5)']).join('|')});
+  if(Q!=='Énergie (1-5)|Digestion (1-5)|Ma question')o.push('questions du bilan : retrait ou ajout non appliqué ('+Q+')');
+  /* objectifs : texte de la ligne de la journée (cardio jour par jour : le mercredi 40 min de vélo) */
+  const J=await eleve({objectifs:{pas:12000,cardio_mode:'semaine',cardio_sem:150,sommeil:7.5,eau:3}},'#suivi-bilan',()=>({obj:(document.querySelector('#su-jour .sj-obj')||{}).textContent||'',ca:(document.querySelector('#su-jour [data-sj=cardio_min]')||{closest:()=>({textContent:''})}).closest('.sj-st').textContent,eau:(document.querySelector('#su-jour [data-sj=eau_l]')||{closest:()=>({textContent:''})}).closest('.sj-st').textContent,pas:(document.querySelector('#su-jour [data-sj=pas]')||{closest:()=>({textContent:''})}).closest('.sj-st').textContent}));
+  if(!/12\s?000/.test(J.obj+J.pas))o.push('objectif de pas du coach absent ('+J.pas+')');if(!/150 min par semaine/.test(J.obj+J.ca))o.push('objectif de cardio par semaine absent ('+J.ca+')');if(!/3 L/.test(J.eau))o.push('objectif d\'eau du coach absent ('+J.eau+')');
+  const D=await p.evaluate(()=>{const g=jour=>{MOI.eleve.reglages={objectifs:{cardio_mode:'jours',cardio_jours:{'3':{min:40,type:'Vélo'},'4':{min:0}}}};return objTxt(rgOB({},jour))};return [g('2026-12-09'),g('2026-12-10'),g('2026-12-11')]});
+  if(!/40 min/.test(D[0])||!/vélo/.test(D[0]))o.push('cardio jour par jour : le mercredi devrait afficher 40 min de vélo ('+D[0]+')');if(!/pas de cardio/.test(D[1])||!/pas de cardio/.test(D[2]))o.push('cardio jour par jour : un jour sans cardio devrait l\'indiquer ('+D[1]+' / '+D[2]+')');
+  /* sections : l'onglet disparaît, la route ramène à l'accueil, l'écran n'affiche plus la nutrition */
+  const N=await eleve({sections:{nutrition:false,documents:false}},'#suivi-nutrition',()=>{const vis=t=>{const a=document.querySelector('.tabs a[data-tab="'+t+'"]');return !!a&&getComputedStyle(a).display!=='none'};return {hash:location.hash,nut:vis('suivi-nutrition'),doc:vis('ressources'),ent:vis('suivi-entrainement'),bil:vis('suivi-bilan'),njs:!!document.querySelector('#su-nj,#su-nut')}});
+  if(N.nut||N.doc)o.push('sections : onglet Nutrition ou Documents encore visible');if(!N.ent||!N.bil)o.push('sections : un onglet non coupé a disparu');if(N.hash==='#suivi-nutrition'||N.njs)o.push('sections : la page Nutrition reste ouverte pour un élève qui ne l\'a pas');
+  const S=await eleve({sections:{bilan:false},journal:{poids:false,cardio:false,pas:false,eau:false,sommeil:false,energie:false,moral:false,satiete:false,stress:false}},'#suivi-bilan',()=>{const a=document.querySelector('.tabs a[data-tab="suivi-bilan"]');return {hash:location.hash,tab:getComputedStyle(a).display!=='none'}});
+  if(S.tab||S.hash==='#suivi-bilan')o.push('sections : bilan coupé et journal vide, mais l\'onglet Bilan reste ouvert');
+  const T=await eleve({sections:{bilan:false}},'#suivi-bilan',etat);if(T.bil)o.push('sections : le bilan de la semaine reste affiché alors que le coach l\'a coupé');if(!T.pas)o.push('sections : bilan coupé, mais le journal du jour a disparu avec');
+  /* missions : une mission d'une section coupée n'est pas proposée */
+  const M=await p.evaluate(()=>{MOI.eleve.reglages={sections:{nutrition:false},journal:{pas:false}};const R=rgMissions({J:[{t:'Pesée du matin',l:'#suivi-bilan'},{t:'12 000 pas',l:'#suivi-bilan'},{t:'Nutrition complète',l:'#suivi-nutrition'},{t:'Séance du jour',l:'#suivi-entrainement'}],W:[{t:'Bilan de la semaine',l:'#suivi-bilan'}]});return R.J.map(m=>m.t).join('|')});
+  if(M!=='Pesée du matin|Séance du jour')o.push('missions : une mission d\'une section ou d\'un élément coupé reste proposée ('+M+')');
+  /* retour vidéo dans le bilan de l'élève */
+  const V=await p.evaluate(()=>{RG_RET={7:'https://www.loom.com/share/abc'};const l=rgBl([{id:7,semaine_du:'2026-11-30',reponse:null}]);return [rgRetourLien(l[0]),typeof mbHtml==='function'?mbHtml(l):''].join('')});
+  if(!/rg-retour/.test(V)||!/loom\.com/.test(V))o.push('retour vidéo : le lien n\'apparaît pas dans le bilan de l\'élève');
+  await p.screenshot({path:path.join(OUT,'reglages-eleve-bilan-390.png'),fullPage:true});
+  if(errs.length)o.push('erreurs JS : '+errs.join(' | '));
+  if(o.length){pb++;log('✗ réglages par élève (côté élève) : '+o.join(' ; '))}else log('✓ réglages par élève : sections, journal, objectifs, questions du bilan, missions et retour vidéo changent bien l\'écran de l\'élève');
+  await cx.close()}
+/* côté coach : panneau de réglages dans la fiche, enregistrement dans eleves.reglages, pastilles de 7 jours, lien de retour vidéo dans la page du bilan */
+for(const W of [390,1280]){const p=await b.newPage({viewport:{width:W,height:900}});const errs=[];p.on('pageerror',e=>errs.push(e.message));
+  await p.goto('http://localhost:8768/');await p.waitForTimeout(800);
+  await p.evaluate(([contenus,eleves,fx])=>{window.LF_TOUT_COACH=0;window.sb=eval('('+fx+')')(contenus,eleves);sb=window.sb;MOI.role='coach';QE_ETAT='fini';MOI.email='x@exemple.com';document.body.dataset.role='coach';if(window.appliquerRole)appliquerRole();window.__upd=[];const f=sb.from;sb.from=t=>{const q=f(t),u=q.update;q.update=d=>{__upd.push([t,d]);return u(d)};return q}},[contenus,ELEVES,faux.toString()]);
+  await p.evaluate(()=>{location.hash='#coach-eleves';route()});await p.waitForTimeout(1500);const o=[];
+  const r=await p.evaluate(()=>{const q=[],x=(CO.l||[]).filter(y=>y.email==='b@exemple.com')[0];if(!x)return ['élève de test absent'];
+    const d=document.querySelector('.co-el[data-email="b@exemple.com"]');if(!d)return ['carte de l\'élève absente'];
+    if(typeof coRgl!=='function'||!d.querySelector('[data-rgl]'))q.push('panneau « Réglages de l\'élève » absent de la fiche');else{const g=d.querySelector('[data-rgl]');if(g.open)q.push('panneau de réglages ouvert par défaut (blocs secondaires repliés)');
+      if(g.querySelectorAll('[data-rgs]').length!==4)q.push('sections : 4 boutons attendus');if(g.querySelectorAll('[data-rgj]').length<12)q.push('journal : éléments manquants');if(!g.querySelector('[data-rgo=pas]')||!g.querySelector('[data-rgo=eau]')||!g.querySelector('[data-rgo=sommeil]')||!g.querySelector('[data-rgo=cardio_mode]'))q.push('objectifs : champs manquants')}
+    if(!d.querySelector('.co-pastilles'))q.push('pastilles de 7 jours absentes de la fiche');
+    x._sj=[0,1,2,3,4,5,6].map(i=>({jour:jourLocal(-i),pas:9000,cardio_min:i<3?30:0,sommeil_h:7.5,adherence:i<5?'plan':'hors',digestion:2,stress:4,energie:2}));x.reglages={objectifs:{pas:10000,cardio_mode:'semaine',cardio_sem:150}};
+    const h=coPast(x),box=document.createElement('div');box.innerHTML=h;const P=[...box.querySelectorAll('.rg-p')];if(P.length!==7)q.push('pastilles : 7 attendues, '+P.length);
+    const S=k=>(box.querySelector('[data-rgp-k='+k+']')||{dataset:{}}).dataset.s;if(S('pas')!=='mid')q.push('pastille pas : 9 000 sur 10 000 devrait être orange ('+S('pas')+')');if(S('stress')!=='ko'||S('fatigue')!=='ko')q.push('pastilles stress et fatigue : à risque, devraient être rouges');if(S('digestion')!=='ok')q.push('pastille digestion : digestion 2/5 devrait être verte ('+S('digestion')+')');if(S('nutrition')!=='ok')q.push('pastille nutrition : 5/7 jours devrait être verte ('+S('nutrition')+')');
+    x.reglages={pastilles:['pas','sommeil']};if((function(){const c=document.createElement('div');c.innerHTML=coPast(x);return c.querySelectorAll('.rg-p').length})()!==2)q.push('pastilles : le choix des pastilles affichées n\'est pas respecté');
+    x.reglages={};return q});
+  r.forEach(m=>o.push(m));
+  /* clic sur « Pas » du journal puis enregistrement */
+  await p.evaluate(()=>{const g=document.querySelector('.co-el[data-email="b@exemple.com"] [data-rgl]');g.open=true;const b=g.querySelector('[data-rgj=pas]');b.click();const s=g.querySelector('[data-rgs=nutrition]');s.click();const e=g.querySelector('[data-rgo=pas]');e.value='11000';e.dispatchEvent(new Event('input',{bubbles:true}));const m=g.querySelector('[data-rgo=cardio_mode]');m.value='jours';m.dispatchEvent(new Event('change',{bubbles:true}))});await p.waitForTimeout(1000);
+  const u=await p.evaluate(()=>{const l=__upd.filter(a=>a[0]==='eleves'&&a[1].reglages);const x=(CO.l||[]).filter(y=>y.email==='b@exemple.com')[0],g=document.querySelector('.co-el[data-email="b@exemple.com"] [data-rgl]');return {n:l.length,r:l.length?l[l.length-1][1].reglages:null,jours:!g.querySelector('[data-rgcj]').hidden,sem:g.querySelector('[data-rgcs]').hidden,ex:x&&x.reglages}});
+  if(!u.n)o.push('réglages : aucun enregistrement dans eleves.reglages après un clic');else{const R=u.r;if(!R.journal||R.journal.pas!==false)o.push('réglages : « Pas » coupé non enregistré');if(!R.sections||R.sections.nutrition!==false)o.push('réglages : section Nutrition coupée non enregistrée');if(!R.objectifs||R.objectifs.pas!==11000)o.push('réglages : objectif de pas non enregistré');if(R.objectifs&&R.objectifs.cardio_mode!=='jours')o.push('réglages : mode de cardio non enregistré')}
+  if(!u.jours)o.push('cardio jour par jour : les 7 jours ne s\'affichent pas');
+  /* questions : ajouter une question personnalisée et en retirer une du modèle */
+  await p.evaluate(()=>{RG_MOD=[{id:1,nom:'Modèle',questions:['Poids moyen de la semaine (kg)','Énergie (1-5)']}];const g=document.querySelector('.co-el[data-email="b@exemple.com"] [data-rgl]');g.querySelector('[data-rgq]').innerHTML=coRglQ((CO.l||[]).filter(y=>y.email==='b@exemple.com')[0]);const c=g.querySelector('[data-rgqb="1"]');c.checked=false;c.dispatchEvent(new Event('change',{bubbles:true}));g.querySelector('[data-rgqt]').value='Ta nuit ?';g.querySelector('[data-rgqk]').value=' (1-5)';g.querySelector('[data-rgqadd]').click()});await p.waitForTimeout(900);
+  const qq=await p.evaluate(()=>{const x=(CO.l||[]).filter(y=>y.email==='b@exemple.com')[0];return x.reglages&&x.reglages.qbilan});
+  if(!qq||qq.retire.indexOf('Énergie (1-5)')<0)o.push('questions : retirer une question du modèle n\'est pas enregistré');if(!qq||(qq.ajout||[]).indexOf('Ta nuit ? (1-5)')<0)o.push('questions : la question personnalisée n\'est pas ajoutée');
+  /* lien de retour vidéo dans la page du bilan */
+  const rb=await p.evaluate(()=>typeof coRetour==='function'?coRetour({id:5,retour_url:'https://www.loom.com/share/x'}):'');if(!/data-bret="5"/.test(rb)||!/loom\.com/.test(rb))o.push('page du bilan : champ du retour vidéo absent');
+  await p.screenshot({path:path.join(OUT,'reglages-coach-'+W+'.png'),fullPage:true});
+  const dbg=await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1);if(dbg)o.push('la page déborde à droite');
+  if(errs.length)o.push('erreurs JS : '+errs.join(' | '));
+  if(o.length){pb++;log('✗ réglages par élève (côté coach) '+W+' : '+o.join(' ; '))}else log('✓ réglages par élève (côté coach) '+W+' : panneau, enregistrement, questions, pastilles de 7 jours, retour vidéo');
   await p.close()}
 log("webhooks Make interceptés (aucun envoyé) : "+(global.HOOKS||0));await b.close();srv.close();log("FIN "+pb);process.exit(pb?1:0)})();
