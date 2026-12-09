@@ -60,15 +60,19 @@ async function cronOk(req: Request): Promise<boolean> {
 async function synchro() {
   const { data: cx } = await sb.from("banque_connexion").select("*").eq("id", 1).maybeSingle();
   if (!cx?.session_id || !(cx.comptes || []).length) return { ok: false, raison: "pas de connexion bancaire" };
-  const actifs = (cx.comptes as any[]).filter((c) => !c.valide_jusqu || Date.parse(c.valide_jusqu) > Date.now());
+  const actifs = (cx.comptes as any[]).filter((c) => !c.ignore && (!c.valide_jusqu || Date.parse(c.valide_jusqu) > Date.now()));
   if (!actifs.length) { await sb.from("banque_connexion").update({ etat: "expiree", maj_le: new Date().toISOString() }).eq("id", 1); return { ok: false, raison: "accord bancaire expiré, à renouveler dans l'app" }; }
   const depuis = new Date(Date.now() - 90 * 864e5).toISOString().slice(0, 10);
   let n = 0;
+  const fautes: string[] = [];
+  /* v247 : un compte en erreur (Crelan renvoie parfois ASPSP_ERROR) n'arrête plus les autres ; on réessaie sur 30 jours puis on passe au suivant */
   for (const c of actifs) {
-    let suite: string | undefined;
-    do {
-      const q = new URLSearchParams({ date_from: depuis }); if (suite) q.set("continuation_key", suite);
-      const j = await eb(`/accounts/${c.uid}/transactions?${q}`);
+    let suite: string | undefined, fenetre = depuis, essai = 0;
+    try { for (;;) {
+      const q = new URLSearchParams({ date_from: fenetre }); if (suite) q.set("continuation_key", suite);
+      let j: any;
+      try { j = await eb(`/accounts/${c.uid}/transactions?${q}`); }
+      catch (e) { if (essai++ < 1 && !suite) { fenetre = new Date(Date.now() - 30 * 864e5).toISOString().slice(0, 10); continue; } throw e; }
       const lignes = (j.transactions || []).map((t: any) => {
         const m = Number(t.transaction_amount?.amount || 0) * (t.credit_debit_indicator === "DBIT" ? -1 : 1);
         const contre = (m < 0 ? t.creditor?.name : t.debtor?.name) || "";
@@ -79,10 +83,11 @@ async function synchro() {
       }).filter((l: any) => l.jour);
       if (lignes.length) { const { error } = await sb.from("banque_operations").upsert(lignes, { onConflict: "id" }); if (error) throw new Error(error.message); n += lignes.length; }
       suite = j.continuation_key || undefined;
-    } while (suite);
+      if (!suite) break;
+    } } catch (e) { fautes.push(`${c.iban || c.uid} : ${String((e as Error).message || e).slice(0, 300)}`); }
   }
-  await sb.from("banque_connexion").update({ derniere_synchro: new Date().toISOString(), erreur: null, etat: "active", maj_le: new Date().toISOString() }).eq("id", 1);
-  return { ok: true, operations: n };
+  await sb.from("banque_connexion").update({ derniere_synchro: new Date().toISOString(), erreur: fautes.length ? fautes.join(" | ") : null, etat: "active", maj_le: new Date().toISOString() }).eq("id", 1);
+  return { ok: !fautes.length || n > 0, operations: n, fautes };
 }
 
 Deno.serve(async (req) => {
@@ -109,7 +114,9 @@ Deno.serve(async (req) => {
       const v = j.access?.valid_until || null;
       const neufs = (j.accounts || []).map((a: any) => ({ uid: a.uid, iban: a.account_id?.iban || null, nom: a.name || a.product || null, session_id: j.session_id, valide_jusqu: v, pro: cx.etat.endsWith(":pro") }));
       const { data: av } = await sb.from("banque_connexion").select("comptes").eq("id", 1).maybeSingle();
-      const comptes = [...((av?.comptes || []) as any[]).filter((c) => !neufs.some((n: any) => n.uid === c.uid || (n.iban && n.iban === c.iban))), ...neufs];
+      const anciens = (av?.comptes || []) as any[];
+      neufs.forEach((n: any) => { if (anciens.some((c) => c.ignore && c.iban && c.iban === n.iban)) n.ignore = true; });
+      const comptes = [...anciens.filter((c) => !neufs.some((n: any) => n.uid === c.uid || (n.iban && n.iban === c.iban))), ...neufs];
       const fin = comptes.map((c: any) => c.valide_jusqu).filter(Boolean).sort()[0] || v;
       await sb.from("banque_connexion").upsert({ id: 1, session_id: j.session_id, comptes, valide_jusqu: fin, etat: "active", erreur: null, maj_le: new Date().toISOString() });
       return rep({ ok: true, comptes: neufs.length, synchro: await synchro() });
