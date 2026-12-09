@@ -1612,11 +1612,11 @@ footer{font-size:11px;color:var(--doux);text-align:center;padding-top:4px}
     <div class="page-head">
       <div class="eyebrow">Guide · Échauffement</div>
       <h1>Ton échauffement</h1>
-      <p class="lede">8 à 10 minutes, pas plus. Tu montes en température, tu réveilles les zones de ta séance, puis tu fais tes séries d'approche.</p>
+      <p class="lede">Compte 8 à 10 minutes. Tu montes en température, tu prépares les articulations de tes groupes musculaires du jour, puis tu fais tes séries d'approche.</p>
     </div>
     <div class="card cream">
       <div class="eyebrow">Les 3 étapes</div>
-      <ul class="rule" style="--x:0"><li><b>Température, 3 à 5 min.</b> Air bike, rameur tranquille, marche inclinée ou corde à sauter. Un peu chaud, pas essoufflé.</li><li><b>Les articulations de tes muscles du jour, 4 à 6 min.</b> 2 ou 3 zones selon ta séance, 2 ou 3 exercices par zone. Pas besoin de tout faire.</li><li><b>Séries d'approche.</b> Sur ton premier exercice, tu montes en charge avant ta première série de travail.</li></ul>
+      <ul class="rule" style="--x:0"><li><b>Température, 3 à 5 min.</b> Air bike, rameur tranquille, marche inclinée ou corde à sauter. Un peu chaud, pas essoufflé.</li><li><b>Les articulations de tes muscles du jour, 4 à 6 min.</b> 2 ou 3 zones selon ta séance, 2 ou 3 exercices par zone. Pas besoin de tout faire.</li><li><b>Séries d'approche.</b> Sur ton premier exercice lourd, tu montes en charge avant ta première série de travail (détail plus bas).</li></ul>
     </div>
     <section>
       <div class="sec-head"><h2>Tes muscles du jour</h2></div>
@@ -1625,10 +1625,37 @@ footer{font-size:11px;color:var(--doux);text-align:center;padding-top:4px}
       <p class="soft" style="font-size:13px;margin-top:8px">Une zone te gêne en ce moment ? Ouvre-la aussi, même si elle n'est pas dans ta liste.</p>
     </section>
     <div class="stack" id="ech-zones"><p class="soft">Chargement du guide…</p></div>
+    <div class="card" id="ech-approche">
+      <div class="eyebrow">Tes séries d'approche</div>
+      <p class="soft" style="font-size:13px">Sur ton premier exercice lourd, avec un pourcentage de la charge de ta première série de travail. C'est une pratique courante, pas un protocole validé par des essais.</p>
+      <div class="ech-ex" style="padding-left:0;padding-right:0"><div class="t"><b>Série 1</b><span class="vol">50 % × 8</span></div><p>Mouvement propre, rythme lent. Repos 1 min. C'est la ligne E1 de ta séance dans l'app.</p></div>
+      <div class="ech-ex" style="padding-left:0;padding-right:0"><div class="t"><b>Série 2</b><span class="vol">75 % × 3 à 5</span></div><p>Repos 1 à 2 min. C'est la ligne E2 de l'app. Ensuite, ta première série de travail.</p></div>
+      <div class="ech-ex" style="padding-left:0;padding-right:0"><div class="t"><b>Série 3, si ta série de travail est très lourde</b><span class="vol">90 % × 1 ou 2</span></div><p>Rapide, contrôlée, loin de l'échec. Repos 2 min.</p></div>
+      <p class="soft" style="font-size:13px;margin-top:8px">Exercices suivants : une série d'approche légère suffit, ou aucune si la machine est légère.</p>
+    </div>
     <div class="card">
       <div class="eyebrow">Les règles</div>
-      <ul class="rule" style="--x:0"><li>Mouvements lents et contrôlés, jamais de rebond.</li><li>Charges légères : l'échauffement ne doit pas te fatiguer.</li><li>Une gêne qui monte ou une vraie douleur : tu arrêtes l'exercice et tu m'écris.</li></ul>
+      <ul class="rule" style="--x:0"><li>Mouvements lents et contrôlés, jamais de rebond.</li><li>Charges légères : l'échauffement ne doit pas te fatiguer.</li><li>Pas d'étirement statique long (60 s et plus) juste avant une séance lourde : il baisse un peu la performance. Garde-les pour après ou pour le soir.</li><li>Une gêne qui monte ou une vraie douleur : tu arrêtes l'exercice et tu m'écris.</li></ul>
     </div>
+    <div id="ech-sci"></div>
+    <a class="card" href="#mobilite"><div class="eyebrow">Ressource liée</div><h3>La mobilité</h3><p class="soft" style="font-size:14px">Une routine du matin, une du soir, et une ciblée sur ta limite.</p></a>
+    <p class="soft" style="font-size:11px">Ce guide est informatif et éducatif. Il ne remplace pas un avis médical ou paramédical. En cas de douleur persistante ou de doute, consulte un professionnel de santé.</p>
+    <button class="btn ghost block no-print" type="button" data-pdf-page>Télécharger en PDF</button>
+  </main>
+
+  <!-- ============ GUIDE MOBILITÉ (espace élève, contenu en base : mobilite.json) ============ -->
+  <main class="view" id="v-mobilite" hidden>
+    <a class="back" href="#ressources">‹ Tes ressources</a>
+    <div class="page-head">
+      <div class="eyebrow">Guide · Mobilité</div>
+      <h1>Ta mobilité</h1>
+      <p class="lede">4 routines, de 6 à 12 minutes.</p>
+    </div>
+    <div class="chips" id="mob-choix" role="radiogroup" aria-label="Choisis ta routine"></div>
+    <div class="stack" id="mob-routine"><p class="soft">Chargement du guide…</p></div>
+    <div class="card"><div class="eyebrow">Les règles</div><ul class="rule" style="--x:0" id="mob-rappel"></ul></div>
+    <div id="mob-sci"></div>
+    <a class="card" href="#echauffement"><div class="eyebrow">Ressource liée</div><h3>L'échauffement</h3><p class="soft" style="font-size:14px">Ce que tu fais juste avant ta séance.</p></a>
     <p class="soft" style="font-size:11px">Ce guide est informatif et éducatif. Il ne remplace pas un avis médical ou paramédical. En cas de douleur persistante ou de doute, consulte un professionnel de santé.</p>
     <button class="btn ghost block no-print" type="button" data-pdf-page>Télécharger en PDF</button>
   </main>
@@ -1846,6 +1873,7 @@ var RESSOURCES = [
   {t:'Posing bikini, WNBF et NPC', d:'Les règles pose par pose, et ce qui change entre fédérations.', v:'bikini', end:'Guide'},
   {t:'Le guide posing hommes', d:"Men's Physique, Classic et Bodybuilding.", l:'posing', end:'Guide'},
   {t:"L'échauffement", d:'Ta routine selon la séance du jour, avec la démo de chaque exercice.', v:'echauffement', end:'Guide'},
+  {t:'La mobilité', d:'Ta routine du matin, du soir ou ciblée sur ta limite, avec les démos.', v:'mobilite', end:'Guide'},
   {t:'Prendre ses mensurations', d:'Les 11 mesures et la bonne méthode.', l:'mensurations', end:'Guide'},
   {t:'Ton potentiel naturel', d:'Combien de muscle tu peux encore gagner sans produits.', l:'potentiel', end:'Outil'},
   {t:'De pratiquant à athlète', d:'Le test pour savoir où tu en es, les 5 piliers et ton plan sur 30 jours.', l:'testGuide', end:'Guide'}
@@ -2341,7 +2369,7 @@ satisRendu();
 /* ================= COMPTES : visiteur / élève / coach ================= */
 /* Ressources natives : vue = nom, contenu = fiche-<nom>.html dans Supabase. Le PDF se fabrique depuis la page (bouton Télécharger en PDF). */
 var FICHES={tuto:{t:"Tuto de l'app"},vacuum:{t:'Ressource vacuum'},cheatmeals:{t:'Ressource cheat meals',cle:'cheat-meals'}};
-var VUES_ELEVE=['messages','suivi','prepa','paiements','demarrer','formation','ressources','bikini','echauffement','parrainage','notifs','parametres'].concat(Object.keys(FICHES));
+var VUES_ELEVE=['messages','suivi','prepa','paiements','demarrer','formation','ressources','bikini','echauffement','mobilite','parrainage','notifs','parametres'].concat(Object.keys(FICHES));
 var sb=null,apresCx=null;
 if(SUPA.url&&SUPA.anon){MOI.role='visiteur';if(window.supabase){try{sb=window.supabase.createClient(SUPA.url,SUPA.anon,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}})}catch(e){sb=null}}}
 function aAcces(){return MOI.role==='eleve'||MOI.role==='coach'||MOI.role==='ouvert'}
@@ -5262,7 +5290,7 @@ $('#co-ct-fichier').addEventListener('change',function(e){
 });
 
 /* Signaler un bug ou une idée : ouvre WhatsApp vers Leni avec un message prérempli */
-var NOMS_VUES={vacuum:'Ressource vacuum',cheatmeals:'Ressource cheat meals',echauffement:'Guide échauffement',demarrer:'Démarrer',formation:'Formation',ressources:'Ressources',bikini:'Guide bikini',parrainage:'Parrainage',coach:'Espace coach',notifs:'Notifications',parametres:'Paramètres'};
+var NOMS_VUES={vacuum:'Ressource vacuum',cheatmeals:'Ressource cheat meals',echauffement:'Guide échauffement',mobilite:'Guide mobilité',demarrer:'Démarrer',formation:'Formation',ressources:'Ressources',bikini:'Guide bikini',parrainage:'Parrainage',coach:'Espace coach',notifs:'Notifications',parametres:'Paramètres'};
 $('#bug-btn').addEventListener('click',function(){
   var v=(location.hash||'').replace('#','')||'accueil';
   var qui=(MOI.eleve&&MOI.eleve.prenom)||MOI.email||'';
@@ -5280,7 +5308,7 @@ function echRendu(){
   $('#ech-zones').innerHTML=ECH.zones.map(function(z){
     var j=duJour.indexOf(z.z)>=0;
     return '<details class="card ech-z'+(j?' du-jour':'')+'"'+(j?' open':'')+'><summary><span>'+esc(z.z)+' <small>'+z.ex.length+' exercices</small></span><span aria-hidden="true">›</span></summary>'+
-      z.ex.map(function(e){return '<div class="ech-ex"><div class="t"><b>'+esc(e.n)+'</b><span class="vol">'+esc(e.v)+'</span></div><p>'+esc(e.s)+' · '+esc(e.u)+'</p><button class="lien" type="button" data-vid="'+esc(e.id)+'">▶ Voir la démo</button></div>'}).join('')+'</details>';
+      z.ex.map(function(e){return '<div class="ech-ex"><div class="t"><b>'+esc(e.n)+'</b><span class="vol">'+esc(e.v)+'</span></div><p>'+esc(e.s)+' · '+esc(e.u)+'</p>'+(e.id?'<button class="lien" type="button" data-vid="'+esc(e.id)+'">Voir la démo</button>':'')+'</div>'}).join('')+'</details>';
   }).join('')+'<div class="card"><div class="eyebrow">Montée en température</div>'+ECH.cardio.map(function(c){return '<div class="ech-ex" style="padding-left:0;padding-right:0"><div class="t"><b>'+esc(c[0])+'</b><span class="vol">'+esc(c[1])+'</span></div><p>'+esc(c[2])+'</p></div>'}).join('')+'</div>';
 }
 /* coche un groupe d'échauffement si un muscle de la séance y correspond (bouton « Mon échauffement pour cette séance ») */
@@ -5292,24 +5320,57 @@ function chargerEchauffement(){
     ECH=JSON.parse(c.donnees);
     var G=ECH.groupes||ECH.seances,deja=[];try{deja=JSON.parse(localStorage.getItem('lf-ech-groupes')||'[]')||[]}catch(e){}
     $('#ech-seances').innerHTML=Object.keys(G).map(function(k){return '<label><input type="checkbox" name="ech-s" value="'+esc(k)+'"'+(echCoche(k,deja)?' checked':'')+'><span>'+esc(k)+'</span></label>'}).join('');
-    echRendu();
+    echRendu();sciRendu('#ech-sci',ECH.science,ECH.sources,ECH.lu);
   }).catch(function(){$('#ech-zones').innerHTML='<p class="soft">Guide indisponible pour le moment.</p>'});
 }
 $('#ech-seances').addEventListener('change',echRendu);
-$('#ech-zones').addEventListener('click',function(e){
+/* Démo vidéo d'un exercice (échauffement et mobilité) */
+function demoBascule(e){
   var b=e.target.closest('[data-vid]');if(!b)return;
   var ex=b.parentNode,f=$('.ech-vid',ex);
-  if(f){f.remove();b.textContent='▶ Voir la démo';return}
+  if(f){f.remove();b.textContent='Voir la démo';return}
   var id=b.getAttribute('data-vid');if(!/^[\w-]{10,}$/.test(id))return;
   ex.insertAdjacentHTML('beforeend','<div class="ech-vid"><iframe src="https://drive.google.com/file/d/'+id+'/preview" allow="autoplay" allowfullscreen loading="lazy" title="Démo"></iframe></div>');
   b.textContent='Fermer la démo';
-});
+}
+$('#ech-zones').addEventListener('click',demoBascule);
+$('#mob-routine').addEventListener('click',demoBascule);
+/* Bloc « Où en est la science » : établi, débattu, inconnu + sources lues */
+function sciRendu(sel,S,src,lu){
+  var h=$(sel);if(!h||!S)return;
+  var col=[['etabli','Établi'],['debattu','Débattu'],['inconnu','Inconnu']];
+  h.innerHTML='<div class="stack"><section><div class="sec-head"><h2>Où en est la science</h2></div><div class="stack">'+col.map(function(c){return (S[c[0]]||[]).length?'<div class="card"><div class="eyebrow">'+c[1]+'</div><ul class="rule" style="--x:0">'+S[c[0]].map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div>':''}).join('')+'</div></section>'+
+    ((src||[]).length?'<details class="card"><summary>Sources</summary><ul class="rule" style="--x:0;margin-top:8px">'+src.map(function(x){return '<li><a class="lien" href="https://doi.org/'+encodeURI(x[1])+'" target="_blank" rel="noopener">'+esc(x[0])+'</a></li>'}).join('')+'</ul>'+(lu?'<p class="soft" style="font-size:12px;margin-top:8px">'+esc(lu)+'</p>':'')+'</details>':'')+'</div>';
+}
+/* Guide mobilité : page native, données en base (mobilite.json) ; les démos sont celles de l'échauffement */
+var MOB=null,MOBVID={};
+function mobRoutine(k){
+  var r=(MOB.routines||[]).filter(function(x){return x.k===k})[0];if(!r)return;
+  try{localStorage.setItem('lf-mob-routine',k)}catch(e){}
+  function ligne(e){var id=e.vid&&MOBVID[e.vid];return '<div class="ech-ex"><div class="t"><b>'+esc(e.n)+'</b><span class="vol">'+esc(e.v)+'</span></div><p>'+esc(e.s)+'</p>'+(id?'<button class="lien" type="button" data-vid="'+esc(id)+'">Voir la démo</button>':'')+'</div>'}
+  var corps=r.zones?r.zones.map(function(z){return '<details class="card ech-z"><summary><span>'+esc(z.z)+' <small>'+z.ex.length+' exercices</small></span><span aria-hidden="true">›</span></summary><div class="ech-ex"><p><b>Test.</b> '+esc(z.test)+'</p></div>'+z.ex.map(ligne).join('')+'</details>'}).join(''):'<div class="card ech-z" style="padding:0">'+r.ex.map(ligne).join('')+'</div>';
+  $('#mob-routine').innerHTML='<div class="card cream"><div class="eyebrow">'+esc(r.d)+'</div><p>'+esc(r.q)+'</p></div>'+corps;
+}
+function chargerMobilite(){
+  if(MOB)return;
+  if(!sb){$('#mob-routine').innerHTML='<p class="soft">Ce guide est réservé aux élèves connectés.</p>';return}
+  Promise.all([contenu('mobilite.json'),contenu('echauffement.json').catch(function(){return null})]).then(function(r){
+    MOB=JSON.parse(r[0].donnees);
+    if(r[1]){try{JSON.parse(r[1].donnees).zones.forEach(function(z){z.ex.forEach(function(e){MOBVID[e.n]=e.id})})}catch(e){}}
+    var k0='matin';try{k0=localStorage.getItem('lf-mob-routine')||'matin'}catch(e){}
+    if(!MOB.routines.some(function(x){return x.k===k0}))k0='matin';
+    $('#mob-choix').innerHTML=MOB.routines.map(function(x){return '<label><input type="radio" name="mob-r" value="'+esc(x.k)+'"'+(x.k===k0?' checked':'')+'><span>'+esc(x.t)+'</span></label>'}).join('');
+    $('#mob-rappel').innerHTML=(MOB.rappel||[]).map(function(x){return '<li>'+esc(x)+'</li>'}).join('');
+    mobRoutine(k0);sciRendu('#mob-sci',MOB.science,MOB.sources,MOB.lu);
+  }).catch(function(){$('#mob-routine').innerHTML='<p class="soft">Guide indisponible pour le moment.</p>'});
+}
+$('#mob-choix').addEventListener('change',function(e){if(MOB&&e.target.name==='mob-r')mobRoutine(e.target.value)});
 
 /* Navigation */
 /* Outils publics : vue = nom, fichier servi dans guides/ */
 var OUTILS={mensurations:'mensurations.html',potentiel:'potentiel.html',posing:'posing.html',scene:'scene.html'};
-var VUES=['competitions','messages','suivi','prepa','paiements','accueil','appel','guides','contact','demarrer','formation','ressources','bikini','echauffement','parrainage','connexion','coach','notifs','parametres','point','formation-info'].concat(Object.keys(FICHES),Object.keys(OUTILS));
-var TAB_DE={point:'accueil','formation-info':'formation',competitions:'coach',messages:'messages',guides:'accueil',contact:'accueil',bikini:'ressources',echauffement:'ressources',parrainage:'ressources',coach:'coach',notifs:'accueil',parametres:'accueil'};
+var VUES=['competitions','messages','suivi','prepa','paiements','accueil','appel','guides','contact','demarrer','formation','ressources','bikini','echauffement','mobilite','parrainage','connexion','coach','notifs','parametres','point','formation-info'].concat(Object.keys(FICHES),Object.keys(OUTILS));
+var TAB_DE={point:'accueil','formation-info':'formation',competitions:'coach',messages:'messages',guides:'accueil',contact:'accueil',bikini:'ressources',echauffement:'ressources',mobilite:'ressources',parrainage:'ressources',coach:'coach',notifs:'accueil',parametres:'accueil'};
 Object.keys(FICHES).forEach(function(k){TAB_DE[k]='ressources'});
 Object.keys(OUTILS).forEach(function(k){TAB_DE[k]='accueil'});
 /* Statistiques anonymes (aucune donnée personnelle, pas de cookie) : arrivée du jour + source,
@@ -5668,6 +5729,7 @@ function route(){
   setTimeout(badgesMaj,0);setTimeout(csFlot,0);
   if(v==='bikini')chargerBikini();
   if(v==='echauffement')chargerEchauffement();
+  if(v==='mobilite')chargerMobilite();
   if(v==='formation'&&aAcces())chargerFormation();
   if(FICHES[v])chargerFiche(v);
   if(v==='coach'){coachRendu();ctRendu();coVide()}
@@ -5699,7 +5761,7 @@ function remonter(){window.scrollTo(0,0);requestAnimationFrame(function(){window
    (module de formation ouvert, créneau en cours de réservation) comptent comme niveau 2.
    Dans l'app installée, glisser depuis le bord gauche fait la même chose (iOS ne le fait pas tout seul). */
 var NIV1=['accueil','appel','demarrer','formation','ressources','coach'];
-var PARENT={prepa:'accueil',paiements:'accueil',guides:'accueil',contact:'accueil',connexion:'accueil',notifs:'accueil',parametres:'notifs',bikini:'ressources',echauffement:'ressources',parrainage:'ressources'};
+var PARENT={prepa:'accueil',paiements:'accueil',guides:'accueil',contact:'accueil',connexion:'accueil',notifs:'accueil',parametres:'notifs',bikini:'ressources',echauffement:'ressources',mobilite:'ressources',parrainage:'ressources'};
 var PILE=[];
 function sousEtat(v){if(v==='suivi'){var r=$('#cs [data-cs-reduire]');return r&&r.offsetParent!==null?r:null}var sel={formation:'#lfa-home',appel:'#rdv-back'}[v],b=sel&&$(sel);return b&&b.offsetParent!==null?b:null}
 function majRetour(){var v=document.body.dataset.vue;$('#retour').hidden=NIV1.indexOf(v)>=0&&!sousEtat(v)}
