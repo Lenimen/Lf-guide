@@ -609,4 +609,22 @@ for(const W of [390,1280]){const p=await b.newPage({viewport:{width:W,height:900
   await p.screenshot({path:path.join(OUT,'contenu-liens-390.png'),fullPage:true});
   if(r.length){pb++;log('✗ contenu, liens des vidéos à valider : '+r.join(' ; '))}else log('✓ contenu : lien direct « Voir la vidéo » sur chaque élément à valider, absence signalée, lien obligatoire à l\'ajout, champ pas noir');
   await p.close()}
+/* v246 (Leni 09/12) : banque Crelan en lecture seule : bouton de connexion, totaux du mois, catégories proposées, aucune écriture depuis l'app sauf l'appel à la fonction « banque » */
+{const h=fs.readFileSync(path.join(APP,'index.html'),'utf8'),bl=h.slice(h.indexOf('/* ===== v246 BANQUE'),h.indexOf('/* v229 RUBRIQUE CONTENU')),e=[];
+  if(/from\('banque_(operations|connexion)'\)\.(insert|upsert|update|delete)/.test(bl))e.push('banque : écriture directe dans les tables (réservé à la fonction)');
+  if(/payments|paiement_initi|\/payments/.test(bl))e.push('banque : trace d\'initiation de paiement');
+  const p=await b.newPage({viewport:{width:390,height:900}});const errs=[];p.on('pageerror',x=>errs.push(x.message));
+  await p.goto('http://localhost:'+PORT+'/');await p.waitForTimeout(800);
+  await p.evaluate(([contenus,eleves,fx])=>{window.LF_TOUT_COACH=0;window.sb=eval('('+fx+')')(contenus,eleves);sb=window.sb;MOI.role='coach';QE_ETAT='fini';MOI.email='x@exemple.com';document.body.dataset.role='coach';if(window.appliquerRole)appliquerRole()},[contenus,ELEVES,faux.toString()]);
+  const r=await p.evaluate(()=>{const o=[];if(typeof bkRendu!=='function')return ['bkRendu absente'];let box=document.getElementById('co-banque');if(!box)return ['carte banque absente'];
+    BK.cx=null;BK.op=[];bkRendu();if(!box.querySelector('[data-bk-go]'))o.push('pas de bouton « Connecter Crelan » sans connexion');
+    const m=jourLocal().slice(0,7);BK.cx={session_id:'s',comptes:[{uid:'u',iban:'BE00'}],valide_jusqu:new Date(Date.now()+5*864e5).toISOString(),derniere_synchro:new Date().toISOString()};
+    BK.op=[{id:'1',jour:m+'-02',montant:-25,contrepartie:'Supabase',libelle:'Supabase Pro',categorie_proposee:'Logiciels et abonnements'},{id:'2',jour:m+'-03',montant:-10.5,contrepartie:'SNCB',libelle:'SNCB',categorie_proposee:'Déplacements'},{id:'3',jour:m+'-04',montant:600,contrepartie:'Élève',libelle:'Virement',categorie_proposee:null}];bkRendu();
+    const t=box.textContent;if(!/35,5\s?€/.test(t))o.push('total dépensé du mois faux');if(!/600\s?€/.test(t))o.push('total entré du mois faux');if(!/Renouveler/.test(t))o.push('accord bientôt expiré pas signalé');
+    if(box.querySelectorAll('[data-bk-op]').length!==3)o.push('opérations pas toutes listées');if(!/classeur Finances/.test(t))o.push('rappel « classement final dans le classeur » absent');return o});
+  if(errs.length)r.push('erreurs JS : '+errs.join(' | '));r.forEach(x=>e.push(x));
+  await p.screenshot({path:path.join(OUT,'banque-390.png'),fullPage:true});
+  const dbg=await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1);if(dbg)e.push('banque : la page déborde à droite');
+  if(e.length){pb++;log('✗ banque : '+e.join(' ; '))}else log('✓ banque : connexion Crelan en lecture seule, totaux du mois, catégories proposées, renouvellement signalé, aucune écriture directe');
+  await p.close()}
 log("webhooks Make interceptés (aucun envoyé) : "+(global.HOOKS||0));await b.close();srv.close();log("FIN "+pb);process.exit(pb?1:0)})();
