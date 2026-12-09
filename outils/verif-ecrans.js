@@ -13,6 +13,18 @@ const {chromium}=require('playwright');const http=require('http');const fs=requi
 const PORT=+process.env.PORT||8768;
 /* SAUT AU CLAVIER (Leni 05/12 puis 09/12 : « quand je rentre dans une case pour écrire, ça me met tout en bas de la page ») :
    on entre dans chaque case visible, on tape, et la page ne doit ni sauter, ni remplacer la case pendant la saisie (sinon iOS perd le focus et file en bas). */
+/* v243 (Leni 09/12) : « Préc. » = dernière fois que l'exercice a été fait (données réelles de Leni : salle sans historique pour l'exercice, vieilles séances importées sans lieu, séance du même nom plus ancienne) */
+const PREC=()=>{const o=[];if(typeof csDerniere!=='function')return ['csDerniere absente'];
+  const SL=[{jour:'2026-12-02',seance:'Legs B',exercice:'Presse incliné - Machine',lieu:'Jemeppe',series:[{kg:50,reps:7}]},
+    {jour:'2026-10-20',seance:'Lower',exercice:'Presse incliné - Machine',lieu:null,series:[{kg:210,reps:8}]},
+    {jour:'2026-09-19',seance:'Leg',exercice:'Presse incliné - Machine',lieu:null,series:[{kg:200,reps:7}]},
+    {jour:'2026-09-19',seance:'Legs B',exercice:'Curl',lieu:null,series:[{kg:20,reps:10}]},{jour:'2026-12-06',seance:'Legs A',exercice:'Curl',lieu:'Saint nicolas',series:[{kg:30,reps:10}]},
+    {jour:'2026-12-01',seance:'Legs B',exercice:'Squat',lieu:'Saint nicolas',series:[{kg:100,reps:5}]},{jour:'2026-12-06',seance:'Legs A',exercice:'Squat',lieu:'Saint nicolas',series:[{kg:80,reps:12}]}];
+  const r1=csDerniere('Presse incliné - Machine',SL.slice().reverse(),'Legs B','Saint nicolas');if(!r1||r1.jour!=='2026-12-02')o.push('« Préc. » : salle sans historique, attendu la dernière fois (02/12), obtenu '+(r1&&r1.jour));
+  const r2=csDerniere('Curl',SL,'Legs B','Saint nicolas');if(!r2||r2.jour!=='2026-12-06')o.push('« Préc. » : une vieille séance du même nom passe avant la dernière fois ('+(r2&&r2.jour)+')');
+  const r3=csDerniere('Squat',SL,'Legs B','Saint nicolas');if(!r3||r3.jour!=='2026-12-01')o.push('« Préc. » : séance du même nom récente non prioritaire ('+(r3&&r3.jour)+')');
+  const r4=csDerniere('Presse incliné - Machine',SL,'Legs B','Jemeppe');if(!r4||r4.jour!=='2026-12-02')o.push('« Préc. » : même salle non prioritaire');
+  return o};
 const SAUT=async(lim)=>{const o=[];document.body.classList.add('clavier');if(getComputedStyle(document.documentElement).overscrollBehaviorY==='none'||getComputedStyle(document.body).overscrollBehaviorY==='none')o.push('anti-rebond actif pendant la saisie (iOS : la page ne revient plus sur la case)');document.body.classList.remove('clavier');if(getComputedStyle(document.body).overscrollBehaviorY!=='none')o.push('anti-rebond absent hors saisie');const w=n=>new Promise(r=>setTimeout(r,n)),vu=document.querySelector('.cpp')||[...document.querySelectorAll('main.view')].find(m=>!m.hidden);if(!vu)return o;
   const C=[...vu.querySelectorAll('input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=range]):not([type=hidden]):not([type=date]):not([type=time]),textarea')].filter(e=>e.offsetParent&&!e.disabled&&!e.readOnly&&!e.closest('[hidden],details:not([open])')).slice(0,lim||12);
   for(const el of C){if(!el.isConnected||!el.offsetParent)continue;el.scrollIntoView({block:'center'});await w(60);const y0=scrollY,sel=el.getAttribute('aria-label')||el.name||el.placeholder||[...el.attributes].map(a=>a.name).filter(n=>/^data-/.test(n)).join(' ')||el.tagName;
@@ -193,6 +205,7 @@ if(typeof scA!=='function'||(courbe([{d:'2026-11-01',v:80},{d:'2026-11-08',v:79}
     if(role==='eleve'){const o=[];await p.evaluate(()=>{localStorage.removeItem('lf-seance-cours');document.body.classList.add('athlete');location.hash='#suivi-entrainement';route()});await p.waitForTimeout(700);
       /* l'onglet ouvert dépend du jour de la semaine : on ouvre le premier jour (séance 0) avant de lancer */await p.evaluate(()=>{const t=document.querySelector('#su-prog .pjt-tabs button');if(t)t.click()});await p.waitForTimeout(150);const go=await p.$('#su-prog [data-cs-go="0"]');if(!go)o.push('carnet de séances absent de l\'onglet Entraînement');else{await go.click();await p.waitForTimeout(300);
         if(W===390&&!ENC){const sj=await p.evaluate(SAUT,16);sj.forEach(x=>o.push('séance en cours : '+x))}
+        (await p.evaluate(PREC)).forEach(x=>o.push(x));
         const r=await p.evaluate(async()=>{const o=[],c=document.getElementById('cs');if(!c||!c.querySelector('[data-cs-r]'))return ['séance lancée sans champs de saisie'];
           const kg=c.querySelector('[data-cs-kg]'),rp=c.querySelector('[data-cs-r]');kg.value='80';kg.dispatchEvent(new Event('input',{bubbles:true}));rp.value='8';rp.dispatchEvent(new Event('input',{bubbles:true}));
           const sv=JSON.parse(localStorage.getItem('lf-seance-cours')||'null');if(!sv||sv.exos[0].series[0].reps!==8)o.push('saisie non gardée sur le téléphone');
