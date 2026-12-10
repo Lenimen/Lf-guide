@@ -662,11 +662,16 @@ for(const W of [390,1280]){const p=await b.newPage({viewport:{width:W,height:900
      const A={id:'a',onglet:'aujourdhui',titre:'Filmer X',statut:'attente',echeance:dj(4),extra:{premiere:dj(-3)}},B={id:'b',onglet:'aujourdhui',titre:'Futur',statut:'attente',echeance:dj(2),extra:{premiere:dj(2)}},C={id:'c',onglet:'aujourdhui',titre:'Reporté',statut:'attente',echeance:dj(-1),extra:{reporte_le:t0}};
      if(!afDu(A))o.push('carte déjà due repoussée par un fil : disparaît');if(afRetard(A)!==3)o.push('jours de retard faux ('+afRetard(A)+')');if(afDu(B))o.push('carte future affichée');if(afDu(C))o.push('« Demain » ne cache pas la carte pour aujourd\'hui');
      AF.ok=true;AF.l=[A,B];const ab=document.getElementById('co-afaire');if(ab){CO_SEC='jour';afaireAffiche();if(!/En retard de 3 j/.test(ab.textContent))o.push('« En retard de 3 j » absent de la liste')}}
+    /* v249 (Leni 10/12) : diète sans rééquilibrage, pastille « à filmer », carte urgente en tête, lien du contexte WhatsApp */
+    {if(/jaGrpApplique|jaGrpPlan/.test(jaGrpReparti.toString())||/jaGrpPlan/.test(jaQte.toString()))o.push('la diète rééquilibre encore les aliments d\'une alternative');
+     FILM_P={};FILM_P[exN('Leg curl allongé')]=1;if(!filmPrio({n:'Leg curl allongé',series:[{}]}))o.push('pastille « à filmer » absente');if(filmPrio({n:'Leg curl allongé',series:[{vid:1}]}))o.push('pastille encore là après la vidéo');if(filmPrio({n:'Curl',series:[{}]}))o.push('pastille sur un exercice non demandé');FILM_P=null;
+     const t1=jourLocal(),U={id:'u',statut:'attente',echeance:t1,extra:{urgence:'haute',premiere:t1}},L3={id:'l',statut:'attente',echeance:t1,extra:{premiere:'2026-01-01'}};if(!(afUrg(U)[0]<afUrg(L3)[0]))o.push('carte urgente pas en tête devant les cartes en retard');
+     let cx='';try{cx=contexte({prenom:'T',email:'t@exemple.com',_re:[],_rm:[],_bi:[{semaine_du:t1,contexte_wa:'Photos : https://drive.google.com/drive/folders/abc'}]})}catch(er){cx='ERR '+er.message}if(!/<a class="lien" href="https:\/\/drive\.google\.com/.test(cx))o.push('lien Drive du contexte non cliquable ('+cx.slice(0,80)+')')}
     /* compte ignoré */
     BK.cx={session_id:'s',comptes:[{uid:'u',iban:'BE97103085416349'},{uid:'v',iban:'BE76750707919195',ignore:true}],valide_jusqu:new Date(Date.now()+90*864e5).toISOString()};BK.op=[];bkRendu();const t=document.getElementById('co-crelan').textContent;if(!/1 compte suivi/.test(t)||/9195/.test(t))o.push('compte ignoré encore affiché');
     return o});
   if(errs.length)r.push('erreurs JS : '+errs.join(' | '));r.forEach(x=>e.push(x));
   await p.screenshot({path:path.join(OUT,'v247-390.png'),fullPage:true});
-  if(e.length){pb++;log('✗ v247 : '+e.join(' ; '))}else log('✓ v247 : variantes d\'exercices regroupées, descriptions à relire puis vues par l\'élève, Ciqual dans la recherche, formulaire d\'aliment, alertes groupées et triées, compte ignoré masqué');
+  if(e.length){pb++;log('✗ v247 : '+e.join(' ; '))}else log('✓ v247 : variantes d\'exercices regroupées, descriptions à relire puis vues par l\'élève, Ciqual dans la recherche, formulaire d\'aliment, alertes groupées et triées, compte ignoré masqué ; v249 : diète sans rééquilibrage, pastille à filmer, carte urgente en tête, lien du contexte');
   await p.close()}
 log("webhooks Make interceptés (aucun envoyé) : "+(global.HOOKS||0));await b.close();srv.close();log("FIN "+pb);process.exit(pb?1:0)})();
