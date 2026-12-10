@@ -2221,7 +2221,7 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp
 var APERCU=null,APERCU_MEM={};try{APERCU=JSON.parse(sessionStorage.getItem('lf-apercu')||'null')}catch(e){}
 function store(k,v){if(APERCU){if(v===undefined)return APERCU_MEM.hasOwnProperty(k)?APERCU_MEM[k]:null;APERCU_MEM[k]=v;return}
   try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||'null');localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}
-function toast(t){var el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(toast._t);toast._t=setTimeout(function(){el.classList.remove('on')},1900)}
+function toast(t,ms){var el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(toast._t);toast._t=setTimeout(function(){el.classList.remove('on')},ms||1900)}
 var ONSITE=location.protocol==='https:'&&!/claude|anthropic|githack|localhost/.test(location.hostname);
 
 /* v169 (Leni 03/12 18 h 03) : petits plus pour aider les gens, tout rassemblé dans l'app. Une ligne n'apparaît que si son lien est rempli.
@@ -4788,7 +4788,8 @@ function jaCalc(){var a=JA.choix;if(!a)return;var q=parseFloat(($('#ja-g').value
 function jaAjoute(){var a=JA.choix,q=parseFloat(($('#ja-g').value||'').replace(',','.'));if(!a||!(q>0)){toast('Indique la quantité en grammes');return}var f=q/100,r1=function(x){return Math.round(x*10)/10};
   var o={email:MOI.email,jour:jaJour(),repas:JA.repas,nom:a.nom+(a.marque?' · '+a.marque:''),code:a.code||null,qte:q,kcal:r1(a.kcal*f),p:r1(a.p*f),g:r1(a.g*f),l:r1(a.l*f),nut:nutF(a.n||a.nut,f)};
   sb.from('journal_alim').insert(o).select().then(function(r){if(r&&r.error){toast('Erreur, réessaie');return}if(r&&r.data&&r.data[0])o=r.data[0];
-    if(!a.id){sb.from('aliments').upsert({email:MOI.email,nom:a.nom,marque:a.marque||null,code:a.code,kcal:a.kcal,p:a.p,g:a.g,l:a.l,nut:a.n||null,portion:q,source:a.source||'off'},{onConflict:'email,nom',ignoreDuplicates:true}).then(function(){JA.mes=null})}
+    if(!a.id){/* v250 : l'index unique est (email, lower(nom)) : un upsert onConflict email,nom renvoyait 400 à chaque ajout et rien n'était gardé. Simple insert, un doublon (409) est ignoré. */
+      sb.from('aliments').insert({email:MOI.email,nom:a.nom,marque:a.marque||null,code:a.code||null,kcal:a.kcal,p:a.p,g:a.g,l:a.l,nut:a.n||null,portion:q,source:a.source||'off'}).then(function(){JA.mes=null},function(){})}
     jaFerme();toast('Ajouté');JA.lignes.push(o);jaSync();jaRendu()})}
 /* Scan : BarcodeDetector quand le téléphone l'a, sinon ZXing chargé à la demande */
 var JA_SC=null;
@@ -5365,8 +5366,12 @@ function recBarre(){var b=$('#rec-barre');if(!REC){if(b)b.remove();clearInterval
   if(!RECT)RECT=setInterval(recBarre,1000)}
 function recPause(){if(!REC)return;var m=REC.mr;if(m.state==='recording'){m.pause();REC.acc=recMs(REC);REC.t1=0;toast('Enregistrement en pause')}else if(m.state==='paused'){m.resume();REC.t1=Date.now();toast('Enregistrement repris')}recBarre()}
 function recStop(){if(REC&&REC.mr.state!=='inactive'){if(REC.t1){REC.acc=recMs(REC);REC.t1=0}REC.mr.stop()}}
+/* v250 (Leni 10/12 : un enregistrement d'écran a filmé la fenêtre Claude avec une conversation privée) : le navigateur propose d'abord CET onglet,
+   pas d'écran entier, pas de changement de source en cours ; si Leni choisit quand même une fenêtre ou l'écran, avertissement visible. */
+var ECR_O={preferCurrentTab:true,selfBrowserSurface:'include',surfaceSwitching:'exclude',monitorTypeSurfaces:'exclude'};
+function ecranVerif(sc){try{var t=sc.getVideoTracks()[0],ds=t&&t.getSettings&&t.getSettings().displaySurface;if(ds&&ds!=='browser')toast(ds==='monitor'?'Attention : tu enregistres tout ton écran. Ferme tout ce qui est privé (Claude, messages).':'Attention : tu enregistres une fenêtre, pas l\'onglet de l\'app. Vérifie qu\'aucune conversation privée n\'est visible.',9000)}catch(e){}}
 function ecranRec(id){if(REC){recStop();return}
-  navigator.mediaDevices.getDisplayMedia({video:{frameRate:30},audio:true}).then(function(sc){return navigator.mediaDevices.getUserMedia({audio:true}).then(function(m){return [sc,m]},function(){return [sc,null]})}).then(function(a){
+  navigator.mediaDevices.getDisplayMedia(Object.assign({video:{frameRate:30,displaySurface:'browser'},audio:true},ECR_O)).then(function(sc){ecranVerif(sc);return navigator.mediaDevices.getUserMedia({audio:true}).then(function(m){return [sc,m]},function(){return [sc,null]})}).then(function(a){
     var sc=a[0],mic=a[1],st=new MediaStream(sc.getVideoTracks().concat(mic?mic.getAudioTracks():sc.getAudioTracks())),mr=new MediaRecorder(st),part=Date.now(),n=0,R={mr:mr,id:id,part:part,acc:0,t1:Date.now(),ch:[]};REC=R;
     mr.ondataavailable=function(e){if(!(e.data&&e.data.size))return;R.ch.push(e.data);rdbPut({id:id,part:part,i:n++,b:e.data,mime:mr.mimeType||'video/webm',ms:recMs(R)})};
     mr.onstop=function(){sc.getTracks().forEach(function(t){t.stop()});if(mic)mic.getTracks().forEach(function(t){t.stop()});
@@ -5500,7 +5505,7 @@ function rvrMenu(){var f=$('#rvr');if(!f)return;var ecran=!!(navigator.mediaDevi
     '<label class="btn ghost block rvr-f"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h6l2 2h10v11H3z"/></svg>Envoyer une vidéo déjà faite<input type="file" accept="video/*" data-rvrfile hidden></label></div>'}
 function rvrLance(mode){var f=$('#rvr');if(!f||!RVR)return;var md=navigator.mediaDevices;RVR.mode=mode;
   var pCam=md.getUserMedia({video:{facingMode:'user',width:{ideal:1280}},audio:true});
-  var pr=mode==='ecran'?md.getDisplayMedia({video:true,audio:false}).then(function(sc){return pCam.then(function(c){return [sc,c]})}):pCam.then(function(c){return [null,c]});
+  var pr=mode==='ecran'?md.getDisplayMedia(Object.assign({video:{displaySurface:'browser'},audio:false},ECR_O)).then(function(sc){ecranVerif(sc);return pCam.then(function(c){return [sc,c]})}):pCam.then(function(c){return [null,c]});
   pr.then(function(r){var sc=r[0],cam=r[1];RVR.streams=[cam].concat(sc?[sc]:[]);var out;
     if(sc){var vs=document.createElement('video'),vc=document.createElement('video');vs.muted=vc.muted=true;vs.playsInline=vc.playsInline=true;vs.srcObject=sc;vc.srcObject=cam;vs.play();vc.play();
       var cv=document.createElement('canvas'),x=cv.getContext('2d');cv.width=1280;cv.height=720;
