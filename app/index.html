@@ -1268,7 +1268,7 @@ footer{font-size:11px;color:var(--doux);text-align:center;padding-top:4px}
 .cpp .pg-e.ouv .pg-res{display:none}
 .pg-act{position:absolute;top:6px;right:4px;display:flex;gap:10px;z-index:1}.pg-act .lien{font-size:12px;padding:2px 0;min-height:0}
 .cpp .pg-e .pg-n>span{display:block;line-height:24px;padding-right:170px}.cpp .pg-act{top:8px}.cpp .pg-act .lien{line-height:24px;padding:0}.cpp .pg-e.ouv .pg-act{right:12px}
-.cpp .pg-e:not(.ouv) .pg-rpl,.cpp.tout .pg-rpl{display:none}
+.cpp.tout .pg-rpl{display:none}.pg-rpl{display:inline-flex;align-items:center;justify-content:center;width:26px;height:24px;padding:0;border:0;background:none;color:var(--doux);cursor:pointer}.pg-rpl svg{transition:transform .15s}.pg-e.ouv .pg-rpl svg{transform:rotate(180deg)}.pg-rpl:hover{color:var(--creme)}
 .cpp .pg-n>span{padding-right:150px}
 .cpp .pg-cy{max-width:1000px}.pg-sem{grid-column:1/-1;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:6px 0 0}
 .pg-sem label{display:grid;gap:4px;border:1px solid var(--filet);border-radius:12px;padding:8px 6px;min-width:0;text-align:center}
@@ -1302,6 +1302,17 @@ footer{font-size:11px;color:var(--doux);text-align:center;padding-top:4px}
 /* v256 file d'envoi des vidéos */
 .cs-film.att{border-style:dashed;border-color:var(--creme);color:var(--creme)}.cs-film.att .cs-vok{background:var(--petrole,#192E33);color:var(--creme);border:1px solid var(--creme);width:auto;min-width:15px;padding:0 3px;border-radius:8px;font-size:9px}
 .cs-film.ko{border-color:#c0573f;color:#e08a75}.cs-film.ko .cs-vok{background:#c0573f;color:#fff}
+
+/* v257 fiche élève en page en grand */
+.cpp [data-cpp-p=fiche]>.cpf{max-width:1240px;margin:0 auto;display:grid;gap:14px}
+.cpf-h{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}.cpf-qui{flex:1 1 260px;min-width:0}.cpf-qui .co-top{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}.cpf-qui h3{margin:0;font-size:22px}.cpf-qui p{margin:2px 0 0;font-size:13px}
+.cpf-h .co-fb,.cpf-h>.row{margin:0;display:flex;flex-wrap:wrap;gap:8px}.cpf-h .btn{width:auto;min-height:38px;padding:8px 16px;font-size:14px}.cpf-qui .co-top{justify-content:flex-start}.cpf-qui .co-top small{color:var(--doux)}
+.cpf-r{display:grid;gap:8px}.cpf-r .co-fin{margin:0}
+.cpf-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:14px;align-items:start}.cpf-col{display:grid;gap:14px;align-content:start;min-width:0}
+.cpf-s{position:relative;border:1px solid var(--filet);border-radius:14px;padding:0;background:rgba(235,227,208,.03)}.cpf-s>summary{cursor:pointer;list-style:none;padding:12px 40px 12px 14px;display:flex;flex-direction:column;gap:2px}.cpf-s>summary::-webkit-details-marker{display:none}
+.cpf-s>summary b{font-size:15px}.cpf-s>summary small{font-size:12px;color:var(--doux)}.cpf-s>summary::after{content:'';position:absolute;right:16px;top:18px;width:8px;height:8px;border-right:2px solid var(--doux);border-bottom:2px solid var(--doux);transform:rotate(45deg);transition:transform .15s}.cpf-s[open]>summary::after{transform:rotate(-135deg);top:22px}
+.cpf-b{padding:0 14px 14px;display:grid;gap:10px;min-width:0}.cpf-b>.co-et,.cpf-b>.co-msg{margin:0}
+@media (max-width:820px){.cpf-g{grid-template-columns:1fr}}
 </style>
 <!--shell-->
 </head>
@@ -1748,6 +1759,7 @@ footer{font-size:11px;color:var(--doux);text-align:center;padding-top:4px}
     <details data-cs="jour" class="card" id="co-ass" hidden><summary class="eyebrow">Assiduité de tous les élèves</summary><div id="co-ass-b"></div></details>
     <div data-cs="jour" class="card" id="co-jour" hidden></div>
     <div data-cs="jour" class="card" id="co-alertes" hidden></div>
+    <div data-cs="jour" class="card co-pil" id="co-pil"><div class="eyebrow">Pilotage</div><p class="soft" style="margin:4px 0 8px;font-size:13px">Pages privées, ouvertes avec ton compte Claude.</p><a class="btn ghost small" href="https://claude.ai/artifact/J5T927G5ycXexFCoWTxMB2" target="_blank" rel="noopener">Carte des piliers</a></div>
     <div data-cs="bilans" class="card" id="co-bilan" hidden></div>
     <div data-cs="bilans" class="card" id="co-revoir" hidden></div>
     <div data-cs="videos" class="card" id="co-videos"><p class="soft">Chargement…</p></div>
@@ -7104,13 +7116,31 @@ function cycleLigne(cy,n){if(!cy||(!cy.freq&&!cy.rythme&&cy.mode!=='rotation'))r
 /* ===== v255 (Leni 11/12 12 h 28) : « rassembler le petit menu avec le grand », « comment je crée les jours off ? », « fixer les jours fixes, sur quel jour »,
    « centrer les programmes », « un exercice que je choisis, j'appuie dessus, je le remplace, comme dans Fitbrothers ». ===== */
 /* La fiche de l'élève (l'ancien petit menu) vit dans l'onglet « Fiche » de la page en grand : on y déplace la carte, on ne la copie pas. */
-function cppFiche(){if(!CPP.node)return;var p=$('[data-cpp-p=fiche]',CPP.node);if(!p)return;
-  var c=$$('#co-list .co-cards .co-el').filter(function(z){return z.getAttribute('data-email')===CPP.em})[0];
-  /* v256 (Leni 11/12 : « Désactiver » ne marchait pas sur Arnaud) : un élève qui sort du filtre (désactivé) n'a plus de carte dans la liste ; on la refait ici au lieu de garder l'ancienne */
-  if(!c){var x=(CO.l||[]).filter(function(y){return y.email===CPP.em})[0];if(!x)return;var t=document.createElement('div');t.innerHTML=coCarte(x);c=t.firstElementChild;if(!c)return}
-  var cur=p.firstElementChild,a=document.activeElement;if(cur&&a&&cur.contains(a)&&a.matches&&a.matches('input,textarea,select')){c.remove();return}
-  var ouv=cur?$$('details',cur).map(function(d){return d.open}):null;p.innerHTML='';c.classList.add('sel');p.appendChild(c);
-  var D=$$('details',c);if(ouv&&ouv.length===D.length)D.forEach(function(d,i){d.open=ouv[i]});var g=$('details.co-gerer',c);if(g)g.open=true}
+function cppFiche(){if(!CPP.node)return;var p=$('[data-cpp-p=fiche]',CPP.node);if(!p)return;var em=CPP.em,x=(CO.l||[]).filter(function(y){return y.email===em})[0];if(!x)return;
+  var L=$$('#co-list .co-cards .co-el').filter(function(z){return z.getAttribute('data-email')===em}),cur=p.firstElementChild,a=document.activeElement;
+  L.forEach(function(z){z.parentNode.removeChild(z)});if(cur&&a&&cur.contains(a)&&a.matches&&a.matches('input,textarea,select'))return;
+  var ouv={};if(cur)$$('details',cur).forEach(function(d,k){ouv[d.getAttribute('data-cpf')||('n'+k)]=d.open});
+  p.innerHTML=cppFicheHtml(x);$$('details',p.firstElementChild).forEach(function(d,k){var c=d.getAttribute('data-cpf')||('n'+k);if(c in ouv)d.open=ouv[c]})}
+/* v257 (Leni 11/12 13 h 15 : « trop de trucs, c'est sur la même longueur et c'est super long, il y a des trucs qui se répètent ») :
+   l'essentiel en haut (qui, semaine, alertes, boutons), le reste en 6 blocs repliés sur deux colonnes, et plus rien de ce qui a déjà son onglet
+   (vidéos d'exécution dans Bilan ; repères et questionnaire dans Données ; bouton du plan inutile ici). */
+function cppFicheHtml(x){var t=document.createElement('div');t.innerHTML=coCarte(x);var C=t.firstElementChild,q=function(s){var n=C.querySelector(s);return n?n.outerHTML:''},
+  det=function(re){var d=$$('details.co-et',C).filter(function(z){var m=z.querySelector('summary');return m&&re.test(m.textContent)})[0];return d?d.outerHTML:''},
+  lab=function(k){var n=C.querySelector('[data-k='+k+']');return n?n.closest('label').outerHTML:''},
+  bloc=function(k,ti,sous,h,ouvert){return h.replace(/\s/g,'')?'<details class="cpf-s" data-cpf="'+k+'"'+(ouvert?' open':'')+'><summary><b>'+ti+'</b>'+(sous?'<small>'+sous+'</small>':'')+'</summary><div class="cpf-b">'+h+'</div></details>':''},
+  enreg=C.querySelector('.co-gerer>.row:last-child');
+  return '<div class="card co-el cpf'+(x.actif?'':' off')+' sel" data-email="'+esc(x.email)+'">'+
+    '<div class="cpf-h"><div class="cpf-qui">'+q('.co-top')+'<p class="soft">'+(x.moi?'':'Bilan le '+(x._jb===3?'mercredi':'dimanche')+' · ')+coSem(x)+' · '+coAct(x)+'</p></div>'+q('.co-fb')+(enreg?enreg.outerHTML:'')+'</div>'+
+    '<div class="cpf-r">'+q('.co-bars')+q('.co-pastilles')+q('.co-fin')+'</div>'+
+    '<div class="cpf-g"><div class="cpf-col">'+
+      bloc('admin','Contrat et dates','début, durée, liens, paiements',q('.co-gerer .grid2')+lab('lien_contrat')+lab('lien_suivi')+coPaieEleve(x),true)+
+      bloc('demarrage','Démarrage','étapes, formation, catégorie',det(/^Étapes/)+det(/^Formation :/)+coForm(x)+coCats(x))+
+      bloc('message','Message dans son app','',q('.co-msg').replace('<details class="co-msg"','<details class="co-msg" open'))+
+    '</div><div class="cpf-col">'+
+      bloc('semaine','Suivi de la semaine','missions, assiduité, rappels',coMissions(x)+det(/^Assiduité/)+coRemp(x)+coRappels(x)+coPrepa(x),true)+
+      bloc('reglages','Réglages de l\'élève','ce qu\'il voit, mode recharge',coRgl(x).replace('<details class="co-et co-rgl"','<details class="co-et co-rgl" open')+coRecharge(x))+
+      bloc('mesures','Mesures et photos','poids, charges, photos, micros',coSuivi(x)+coCourbes(x)+coPhotos(x)+coRepasPh(x)+coNutri(x))+
+    '</div></div></div>'}
 /* « Voir son app » ou « Faire son bilan » depuis la fiche : on referme la page en grand derrière */
 document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('.cpp [data-voir],.cpp [data-bof]');if(!t)return;if(t.hasAttribute('data-bof'))CPP_RET={em:CPP.em,ong:CPP.ong};setTimeout(function(){if(CPP.node)cppFerme()},0)},true);
 var CPP_RET=null;var _biFerme255=biFerme;biFerme=function(){var avait=document.body.classList.contains('bi-focus');var r=_biFerme255.apply(this,arguments);
@@ -7153,9 +7183,9 @@ function pgResTxt(e){var t=[];if(e.s)t.push(e.s+(/^\d+$/.test(String(e.s))?' sé
 var _pgExo255=pgExo;pgExo=function(e){e=e||{};var h=_pgExo255(e);
   h=h.replace('<label class="pg-f l4"><span>Exercice</span>','<label class="pg-f l4 pg-n"><span>Exercice</span>');
   var i=h.indexOf('</textarea></label>');if(i<0)return h;i+='</textarea></label>'.length;
-  return h.slice(0,i)+'<p class="pg-res" data-pg-res>'+esc(pgResTxt(e))+'</p><span class="pg-act"><button type="button" class="lien pg-rmp" data-bq-a="remplacer">Remplacer</button><button type="button" class="lien pg-rpl" data-pg-rpl>Replier</button></span>'+h.slice(i)};
+  return h.slice(0,i)+'<p class="pg-res" data-pg-res>'+esc(pgResTxt(e))+'</p><span class="pg-act"><button type="button" class="lien pg-rmp" data-bq-a="remplacer">Remplacer</button><button type="button" class="pg-rpl" data-pg-rpl aria-label="Déplier ou replier l\'exercice"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></span>'+h.slice(i)};
 function pgOuvre(pe){var r=pe.closest('.cpp');if(!r||pe.classList.contains('ouv'))return;$$('.pg-e.ouv',r).forEach(function(z){z.classList.remove('ouv')});pe.classList.add('ouv');setTimeout(function(){pgTaille(pe)},10)}
-document.addEventListener('click',function(e){var t=e.target;if(!t.closest)return;var rp=t.closest('[data-pg-rpl]');if(rp){var p0=rp.closest('.pg-e');if(p0)p0.classList.remove('ouv');return}
+document.addEventListener('click',function(e){var t=e.target;if(!t.closest)return;var rp=t.closest('[data-pg-rpl]');if(rp){var p0=rp.closest('.pg-e');if(p0){if(p0.classList.contains('ouv'))p0.classList.remove('ouv');else pgOuvre(p0)}return}
   var pe=t.closest('.cpp .pg-e');if(!pe||t.closest('.pg-act,.bq-sug'))return;pgOuvre(pe)});
 document.addEventListener('focusin',function(e){var pe=e.target.closest&&e.target.closest('.cpp .pg-e');if(pe&&!e.target.closest('.pg-act'))pgOuvre(pe)});
 
