@@ -730,7 +730,7 @@ body{background:#192E33;margin:0}
   /* ---------- Inscription : même webhook Make que le guide, type=scene ---------- */
   var HOOK='https://hook.eu1.make.com/yuj106tsuw4yoglspqcu4ee14zmbcmn1';
   // N'envoie que depuis la page publique (Systeme.io) : les aperçus et tests ne créent pas d'inscrits.
-  var LIVE=false&&/systeme\.io$|thelfmethod\.com$/.test(location.hostname); /* À RALLUMER (retirer « false&& ») sur le « fusionne » de Leni : les réponses partent en type « score » (onglet Scores) et un « test terminé » dans Visites, sans modifier Make */
+  var LIVE=/systeme\.io$|thelfmethod\.com$/.test(location.hostname); /* À RALLUMER (retirer « false&& ») sur le « fusionne » de Leni : les réponses partent en type « score » (onglet Scores) et un « test terminé » dans Visites, sans modifier Make */
   $('gate').addEventListener('submit',function(e){
     e.preventDefault();
     var pr=$('g-prenom').value.trim(),em=$('g-email').value.trim().toLowerCase(),ig=$('g-ig').value.trim().replace(/^@/,''),wa=$('g-wa').value.replace(/[^\d+]/g,''),m=$('g-msg');
