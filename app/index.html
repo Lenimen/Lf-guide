@@ -2883,12 +2883,12 @@ function ouvrirOutil(n){
 }
 (function(){
   var f=$('#outil-frame');
-  function ajuste(){try{var d=f.contentDocument;if(!d||!d.body)return;var h=f.dataset.n==='scene'?d.body.offsetHeight+8:Math.max(d.documentElement.scrollHeight,d.body.scrollHeight);if(h>200)f.style.height=h+'px'}catch(e){}}
+  function ajuste(){try{var d=f.contentDocument;if(!d||!d.body)return;var lf=f.dataset.n==='scene'&&d.querySelector('.lfs'),h=lf?lf.offsetHeight+8:Math.max(d.documentElement.scrollHeight,d.body.scrollHeight);if(h>200)f.style.height=h+'px'}catch(e){}}
   f.addEventListener('load',function(){
     try{var d=f.contentDocument;if(!d)return;
       d.querySelectorAll('a[href^="http"]').forEach(function(a){a.target='_blank';a.rel='noopener'});
       if(clCompte()){var cc=store('lf-compte')||{},pf=[['g-prenom',cc.prenom],['g-email',MOI.email],['g-ig',cc.ig]];pf.forEach(function(x){var i=d.getElementById(x[0]);if(i&&!i.value&&x[1])i.value=x[1]})}
-      if(window.ResizeObserver)new ResizeObserver(ajuste).observe(d.body);ajuste();setTimeout(ajuste,600);
+      if(window.ResizeObserver){var ro=new ResizeObserver(ajuste);ro.observe(d.body);var l0=d.querySelector('.lfs');if(l0)ro.observe(l0)}ajuste();setTimeout(ajuste,600);
     }catch(e){}
   });
   $('#outil-pdf').addEventListener('click',function(){var d=null;try{d=f.contentDocument}catch(e){}if(d&&d.body&&!window.LF_PRINT){pdfFabrique(d.body,(d.title||'Guide')+' - '+MARQUE.nom).catch(function(){try{f.contentWindow.focus();f.contentWindow.print()}catch(e){window.print()}});return}try{f.contentWindow.focus();f.contentWindow.print()}catch(e){window.print()}});
