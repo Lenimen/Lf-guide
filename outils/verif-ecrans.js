@@ -774,4 +774,24 @@ for(const W of [390,1280]){const p=await b.newPage({viewport:{width:W,height:900
   if(errs.length)o.push('erreurs JS : '+errs.slice(0,3).join(' | '));
   if(o.length){pb++;log('✗ v256 : '+o.join(' ; '))}else log('✓ v256 : vidéo gardée dans l\'appareil, envoi par morceaux qui reprend après une coupure, « reçue par Leni », trop lourde signalée ; Désactiver suit dans la fiche ; photos de la fiche vacuum');
   await p.close()}
+/* v257 (Leni 11/12 13 h 15) : fiche élève de la page en grand = l'essentiel en haut, blocs repliés sur deux colonnes, rien de répété depuis les autres onglets. */
+{const p=await b.newPage({viewport:{width:1440,height:900}});const errs=[];p.on('pageerror',e=>errs.push(e.message));
+  await p.goto('http://localhost:'+PORT+'/');await p.waitForTimeout(800);
+  await p.evaluate(([contenus,eleves,fx])=>{window.LF_TOUT_COACH=0;window.sb=eval('('+fx+')')(contenus,eleves);sb=window.sb;MOI.role='coach';QE_ETAT='fini';MOI.email='x@exemple.com';document.body.dataset.role='coach';if(window.appliquerRole)appliquerRole()},[contenus,ELEVES,faux.toString()]);
+  await p.evaluate(()=>{location.hash='#coach-eleves';route()});await p.waitForTimeout(1500);
+  await p.evaluate(()=>{const tr=document.querySelector('#co-list tr[data-sel="b@exemple.com"]');if(tr)tr.click()});await p.waitForTimeout(500);
+  const o=await p.evaluate(()=>{const o=[],f=document.querySelector('.cpp [data-cpp-p=fiche]');if(!f||f.hidden)return ['onglet Fiche absent'];
+    const B=f.querySelectorAll('.cpf-s');if(B.length<5)o.push('fiche pas rangée en blocs ('+B.length+')');
+    if(f.querySelector('.co-film,[data-cqe],.co-gerer'))o.push('fiche : vidéos d\'exécution, questionnaire ou ancien bloc encore répétés');
+    const g=f.querySelector('.cpf-g');if(g&&getComputedStyle(g).gridTemplateColumns.split(' ').length<2)o.push('fiche pas sur deux colonnes à 1440 px');
+    const h=f.querySelector('.cpf-h'),bt=h&&h.querySelector('[data-co=save]'),ac=h&&h.querySelector('[data-co=actif]');if(!bt||!ac)o.push('Enregistrer / Désactiver pas en haut de la fiche');
+    if(document.querySelectorAll('#co-list .co-el[data-email="b@exemple.com"]').length!==1)o.push('fiche en double');
+    if(f.scrollHeight>2.2*innerHeight)o.push('fiche encore trop longue ('+f.scrollHeight+' px)');
+    cppOnglet('entr');const rp=document.querySelector('.cpp .pg-rpl');if(!rp||!rp.querySelector('svg')||/Replier/.test(rp.textContent))o.push('pas de petite flèche pour déplier / replier un exercice (Leni 11/12)');cppOnglet('fiche');
+    if(!document.querySelector('#co-pil a[href*="claude.ai/artifact/"]'))o.push('lien vers la carte des piliers absent de l\'espace coach');
+    return o});
+  await p.screenshot({path:path.join(OUT,'v257-fiche-1440.png')});
+  if(errs.length)o.push('erreurs JS : '+errs.slice(0,3).join(' | '));
+  if(o.length){pb++;log('✗ v257 : '+o.join(' ; '))}else log('✓ v257 : fiche élève en blocs repliés sur deux colonnes, boutons en haut, plus de doublons');
+  await p.close()}
 log("webhooks Make interceptés (aucun envoyé) : "+(global.HOOKS||0));await b.close();srv.close();log("FIN "+pb);process.exit(pb?1:0)})();
