@@ -1177,6 +1177,37 @@ body .toast{z-index:400}body #bi-pb{z-index:330}
 .cpp-rvf{margin:8px 0 4px}.cpp-rvb{height:6px;border-radius:3px;background:rgba(25,46,51,.12);overflow:hidden}.cpp-rvb i{display:block;height:100%;background:#192E33}.cpp-rvf small{display:block;margin-top:4px;font-size:12px;color:var(--doux)}
 .cpp [data-cpp-mg] #co-msg{display:block!important;position:static;max-width:none;margin:0}
 @media(max-width:760px){.cpp .cpp-o button.cpp-who{display:flex;width:auto;padding:0 10px;margin:0;border:0;min-height:36px;white-space:nowrap}.cpp-who .cpp-av,.cpp-who small{display:none}}
+/* v264 : Timeline des maquettes, pense-bête à droite, Messages sans avatar en double */
+.tl2{display:flex;flex-direction:column;gap:12px}
+.tl2-h{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.tl2-h h3{margin:0;font-size:20px}.tl2-h .soft{flex:1;font-size:13px}
+.tl2-f{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.tl2-f label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--doux);min-width:0}.tl2-f .tl2-w{grid-column:1/-1}
+.tl2-f input,.tl2-f select,.tl2-t input,.tl2-t select{width:100%;min-width:0;font:inherit;font-size:15px;color:var(--creme);background:var(--champ);border:1px solid var(--filet);border-radius:8px;padding:7px 9px}
+.tl2-card{padding:10px 0 6px}
+.tl2-c{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tl2-i{position:relative;height:150px;margin:0 12px}
+.tl2-mo{position:absolute;top:0;bottom:0;border-left:1px solid var(--filet)}.tl2-mo span{position:absolute;top:2px;left:4px;font-size:11px;color:var(--doux);white-space:nowrap}
+.tl2-ph{position:absolute;top:34px;height:48px;border-radius:7px;background:var(--c);color:#EBE3D0;padding:5px 12px 5px 8px;box-sizing:border-box;font-size:11px;line-height:1.25;overflow:hidden;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+.tl2-ph b{display:block;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tl2-ph small{display:block;opacity:.8}
+.tl2-ph.tl2-est{background:transparent;border:2px dashed var(--c);color:var(--c)}
+.tl2-ph.tl2-ouv{background:linear-gradient(90deg,var(--c) 40%,rgba(25,46,51,.08))}
+.tl2-ph.sel{outline:2px solid #A4581C;outline-offset:2px}
+.tl2-grip{position:absolute;top:0;right:0;bottom:0;width:10px;cursor:ew-resize;touch-action:none;background:linear-gradient(90deg,transparent 3px,rgba(255,255,255,.45) 3px,rgba(255,255,255,.45) 5px,transparent 5px)}
+.tl2-est .tl2-grip{background:linear-gradient(90deg,transparent 3px,var(--c) 3px,var(--c) 5px,transparent 5px)}
+.tl2-lab{position:absolute;top:86px;font-size:11px;color:var(--doux);white-space:nowrap}
+.tl2-rp{position:absolute;top:110px;font-size:11px;color:var(--creme);white-space:nowrap;display:flex;align-items:center;gap:5px;transform:translateX(-6px);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+.tl2-rp i{width:10px;height:10px;background:#A4581C;transform:rotate(45deg);flex:none}
+.tl2-now{position:absolute;top:18px;bottom:0;border-left:2px solid #B23A2A;pointer-events:none}.tl2-now span{position:absolute;bottom:0;left:4px;font-size:10px;font-weight:700;color:#B23A2A;white-space:nowrap}
+.tl2-cmp{position:absolute;top:30px;padding-left:8px;border-left:3px solid #7a2e2e;font-size:11px;color:var(--doux);white-space:nowrap;height:56px}.tl2-cmp b{display:block;color:#7a2e2e;font-size:12px}
+.tl2-brk{position:absolute;top:34px;width:30px;height:48px}
+.tl2-lg{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:12px;color:var(--doux);align-items:center}.tl2-lg span{display:inline-flex;align-items:center;gap:6px}
+.tl2-sq{display:inline-block;width:12px;height:12px;border-radius:3px;flex:none;vertical-align:middle}
+.tl2-t{width:100%;border-collapse:collapse;font-size:13px}.tl2-t th{text-align:left;font-size:11px;font-weight:600;color:var(--doux);padding:4px 6px;border-bottom:1px solid var(--filet)}
+.tl2-t td{padding:4px 6px;border-bottom:1px solid var(--filet);vertical-align:middle;white-space:nowrap}.tl2-t td:first-child{display:flex;align-items:center;gap:6px}.tl2-t tr.sel td{background:rgba(164,88,28,.08)}
+.tl2-t [data-tlf=len],.tl2-t [data-tlr=s]{width:60px}.tl2-st{margin:12px 0 4px;font-size:12px;font-weight:700;color:var(--doux)}
+@media(max-width:700px){.tl2-f{grid-template-columns:1fr 1fr}.tl2-t{display:block;overflow-x:auto}}
+.cpp-pbz{display:flex;flex-direction:column;gap:6px;margin-bottom:6px}.cpp-pbz .cpp-t .soft{font-weight:400;font-size:11px}
+.cpp-pb{width:100%;min-height:150px;max-height:50vh;resize:vertical;box-sizing:border-box;font:inherit;font-size:15px;line-height:1.4;color:var(--creme);background:#FFFFFF;border:1px solid var(--filet);border-radius:10px;padding:9px 11px}
+.cpp [data-cpp-mg] .mg-av,.cpp [data-cpp-mg] [data-mg-liste]{display:none}
 body.cpp-ouvert{overflow:hidden}
 /* v232 contournement iOS 26 (bug WebKit 297779) : après le clavier, la barre du bas et les éléments collés en bas restaient au milieu de l'écran. --ios-dy les replace. */
 .tabs,.cs-flot,.toast,.rec-barre{translate:0 var(--ios-dy,0px)}
@@ -6766,7 +6797,7 @@ function cppObj(x){var o=cppObjD(x);return '<div class="cpp-obj" data-cppobj="'+
   '<label><span>Timeline (grandes phases, une par ligne)</span><textarea data-ob="timeline" maxlength="2000" placeholder="Ex. déc.-juin : prise de masse\njuil.-oct. : sèche\nnov. : scène">'+esc(o.timeline||'')+'</textarea></label>'+
   '<div class="cpp-tl" data-cpp-tl>'+cppTl(o)+'</div><p class="soft" data-obm style="font-size:12px;margin:0">'+(o.maj?'Enregistré le '+esc(jourFr(o.maj)):'Enregistré tout seul quand tu quittes un champ.')+'</p></div>'}
 document.addEventListener('change',function(e){var f=e.target.closest&&e.target.closest('[data-cppobj] [data-ob]');if(!f||MOI.role!=='coach'||!sb)return;var w=f.closest('[data-cppobj]'),em=w.getAttribute('data-cppobj'),x=(CO.l||[]).filter(function(y){return y.email===em})[0];if(!x)return;
-  var o={};$$('[data-ob]',w).forEach(function(i){var v=i.value.trim();if(v)o[i.getAttribute('data-ob')]=v});o.maj=jourLocal();x.reglages=Object.assign({},x.reglages||{},{objectif:o});
+  var o=Object.assign({},cppObjD(x));$$('[data-ob]',w).forEach(function(i){var v=i.value.trim(),k=i.getAttribute('data-ob');if(v)o[k]=v;else delete o[k]});o.maj=jourLocal();x.reglages=Object.assign({},x.reglages||{},{objectif:o});
   sb.from('eleves').update({reglages:rgStocke(x)}).eq('email',em).then(function(r){var m=$('[data-obm]',w);if(m)m.textContent=r&&r.error?'Pas enregistré, réessaie':'Enregistré';if(!(r&&r.error)&&CPP.node){var et=$('.cpp-et',CPP.node);if(et)et.outerHTML=cppEtapes(x)}},function(){toast('Pas enregistré, réessaie')})});
 /* v254 (Leni 11/12 : priorité n° 1, « finaliser l'interface coach pour créer les programmes, les plans et les adapter ») : bibliothèque de programmes
    (contenus cle 'bib-programmes', aucune donnée d'élève). Ranger le programme actuel avec un nom ; partir d'un modèle = nouvelle version en brouillon chez l'élève. */
@@ -7572,6 +7603,85 @@ var _cppOnglet263=cppOnglet;cppOnglet=function(o){if(o==='donnees')o='tableau';v
   var x=cppX(),B=(x&&x._bi||[]).slice().sort(function(a,b){return (a.semaine_du||'')<(b.semaine_du||'')?1:-1})[0];try{if(o==='bilan'&&B)pbPanel(B);else if(!document.body.classList.contains('bi-focus'))pbPanel(null)}catch(z){}
   return r};
 var _cppFerme263=cppFerme;cppFerme=function(){var r=_cppFerme263.apply(this,arguments);if(!CPP.node){cppMgRend0();try{if(!document.body.classList.contains('bi-focus'))pbPanel(null)}catch(z){}}return r};
+/* v264 (maquettes v2 validées par Leni 11/12 22 h 31 ; Leni 23 h 53 : « l'onglet Timeline n'a pas été mis à jour avec les maquettes ») :
+   Timeline à l'échelle, 1 case = 1 semaine. Phases à la suite (durée fixée, estimée en pointillés, ouverte en dégradé), repères en losange,
+   ligne « Aujourd'hui », compète à sa date ou après une coupure si la date n'est pas fixée. On glisse une phase pour changer son ordre,
+   son bord droit pour la rallonger, un repère pour le déplacer. Tableau des phases dessous (durée, type, kcal, objectif).
+   Rangé dans eleves.reglages.objectif (phases, reperes, debut) : aucune nouvelle donnée personnelle. */
+var TL={W:16,drag:null,sel:null};
+function tlD(o){return Object.assign({phases:[],reperes:[]},o||{})}
+function tlDebut(x,o){var d=o.debut||x.date_debut||jourLocal(),t=new Date(d+'T12:00:00');t.setDate(t.getDate()-((t.getDay()+6)%7));return t}
+function tlSem(t0,k){var t=new Date(t0.getTime());t.setDate(t.getDate()+7*k);return t}
+function tlCoul(p){var n=String(p.nom||'').toLowerCase();return /d[ée]ficit|s[eè]che|cut/.test(n)?'#8a5a2b':/masse|bulk/.test(n)?'#192E33':/pr[ée]pa|peak|sc[eè]ne/.test(n)?'#7a2e2e':/reverse|maintien|pause/.test(n)?'#5B7A6E':'#4A5B5E'}
+function tlChart(x,o){var t0=tlDebut(x,o),P=o.phases||[],W=TL.W,tot=P.reduce(function(a,p){return a+Math.max(1,+p.len||1)},0),now=Math.floor((Date.now()-t0.getTime())/(7*864e5)),
+    cs=o.date?Math.round((Date.parse(o.date+'T12:00:00')-t0.getTime())/(7*864e5)):null,N=Math.max(40,tot+(cs===null?10:0),(cs||0)+4,now+6),h='',s=0;
+  var M=['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'],m=-1;
+  for(var k=0;k<N;k++){var d=tlSem(t0,k);if(d.getMonth()!==m){m=d.getMonth();h+='<div class="tl2-mo" style="left:'+(k*W)+'px"><span>'+M[m]+(m===0||k===0?' '+String(d.getFullYear()).slice(2):'')+'</span></div>'}}
+  P.forEach(function(p,i){var l=Math.max(1,+p.len||1),w=l*W,c=tlCoul(p),ty=p.type||'fixe';
+    h+='<div class="tl2-ph tl2-'+ty+(TL.sel===i?' sel':'')+'" data-tl-ph="'+i+'" style="left:'+(s*W)+'px;width:'+(w-2)+'px;--c:'+c+'" title="'+esc(p.nom||'Phase')+' · '+l+' sem.">'+(w>70?'<b>'+esc(p.nom||'Phase')+'</b>'+l+' sem.'+(p.kcal?'<small>'+esc(p.kcal)+' kcal</small>':''):'')+(ty!=='ouv'?'<span class="tl2-grip" data-tl-grip="'+i+'" aria-label="Changer la durée"></span>':'')+'</div>'+(w<=70?'<span class="tl2-lab" style="left:'+(s*W)+'px">'+esc(p.nom||'Phase')+' · '+l+' s.</span>':'');s+=l});
+  (o.reperes||[]).forEach(function(r,i){h+='<span class="tl2-rp" data-tl-rp="'+i+'" style="left:'+((+r.s||0)*W)+'px"><i></i>'+esc(r.nom||'Repère')+'</span>'});
+  if(now>=0&&now<N)h+='<div class="tl2-now" style="left:'+(((Date.now()-t0.getTime())/(7*864e5))*W)+'px"><span>Aujourd\'hui</span></div>';
+  if(cs!==null&&cs>=0)h+='<div class="tl2-cmp" style="left:'+(cs*W)+'px"><b>'+esc(o.type==='Monter sur scène'||!o.type?'Compète':'Échéance')+'</b>'+esc(jourCourt(o.date+'T12:00:00'))+'</div>';
+  else if(o.type==='Monter sur scène'||/comp[eè]t|sc[eè]ne|wnbf|classic|physique/i.test(o.titre||''))h+='<svg class="tl2-brk" style="left:'+(s*W+6)+'px" viewBox="0 0 30 44" preserveAspectRatio="none" aria-hidden="true"><path d="M6 0l6 8-6 8 6 8-6 8 6 8-6 4M18 0l6 8-6 8 6 8-6 8 6 8-6 4" fill="none" stroke="#4A5B5E" stroke-width="1.4"/></svg><div class="tl2-cmp" style="left:'+(s*W+42)+'px"><b>Compète</b>date à fixer</div>';
+  return '<div class="tl2-c"><div class="tl2-i" style="width:'+(Math.max(N,(s+12))*W+120)+'px">'+h+'</div></div>'}
+function tlTable(x,o){var t0=tlDebut(x,o),s=0;return '<table class="tl2-t"><thead><tr><th>Phase</th><th>Début</th><th>Durée (sem.)</th><th>Durée</th><th>Kcal / jour</th><th>Objectif</th><th></th></tr></thead><tbody>'+
+  (o.phases||[]).map(function(p,i){var d=tlSem(t0,s);s+=Math.max(1,+p.len||1);return '<tr class="'+(TL.sel===i?'sel':'')+'" data-tl-row="'+i+'"><td><i class="tl2-sq" style="background:'+tlCoul(p)+'"></i><input data-tlf="nom" value="'+esc(p.nom||'')+'" aria-label="Nom de la phase" placeholder="Prise de masse"></td><td>'+jourCourt(d)+'</td>'+
+    '<td><input data-tlf="len" inputmode="numeric" value="'+esc(String(p.len||''))+'" aria-label="Durée en semaines"></td><td><select data-tlf="type" aria-label="Type de durée">'+[['fixe','Fixée'],['est','Estimée'],['ouv','Ouverte']].map(function(z){return '<option value="'+z[0]+'"'+((p.type||'fixe')===z[0]?' selected':'')+'>'+z[1]+'</option>'}).join('')+'</select></td>'+
+    '<td><input data-tlf="kcal" value="'+esc(p.kcal||'')+'" aria-label="Kcal par jour" placeholder="à fixer"></td><td><input data-tlf="obj" value="'+esc(p.obj||'')+'" aria-label="Objectif de la phase"></td><td><button type="button" class="pg-stx" data-tl-x="'+i+'" aria-label="Retirer la phase">×</button></td></tr>'}).join('')+
+  '</tbody></table>'+((o.reperes||[]).length?'<p class="tl2-st">Repères</p><table class="tl2-t"><tbody>'+o.reperes.map(function(r,i){return '<tr data-tl-rrow="'+i+'"><td><input data-tlr="nom" value="'+esc(r.nom||'')+'" aria-label="Nom du repère"></td><td>'+jourCourt(tlSem(t0,+r.s||0))+'</td><td><input data-tlr="s" inputmode="numeric" value="'+esc(String(r.s||0))+'" aria-label="Semaine du repère"></td><td><button type="button" class="pg-stx" data-tl-rx="'+i+'" aria-label="Retirer le repère">×</button></td></tr>'}).join('')+'</tbody></table>':'')}
+cppObj=function(x){var o=tlD(cppObjD(x)),t0=tlDebut(x,o);
+  return '<div class="cpp-obj tl2" data-cppobj="'+esc(x.email)+'"><div class="tl2-h"><h3>Timeline</h3><span class="soft">Début lundi '+jourCourt(t0)+' · 1 case = 1 semaine</span><button type="button" class="btn ghost small" data-tl-add="ph">+ Phase</button><button type="button" class="btn ghost small" data-tl-add="rp">+ Repère</button></div>'+
+    '<div class="tl2-f"><label><span>Objectif, en clair</span><input type="text" data-ob="titre" maxlength="140" value="'+esc(o.titre||'')+'" placeholder="Ex. Classic Physique WNBF, 2028 ou 2029"></label>'+
+    '<label><span>Type</span><select data-ob="type"><option value="">Choisir</option>'+OBJ_T.map(function(t){return '<option'+(o.type===t?' selected':'')+'>'+t+'</option>'}).join('')+'</select></label>'+
+    '<label><span>Compète ou échéance</span><input type="date" data-ob="date" value="'+esc(o.date||'')+'"></label><label><span>Début de la frise</span><input type="date" data-ob="debut" value="'+esc(o.debut||'')+'"></label>'+
+    '<label class="tl2-w"><span>Focus du moment</span><input type="text" data-ob="focus" maxlength="200" value="'+esc(o.focus||'')+'" placeholder="Ex. les bras"></label></div>'+
+    '<div class="card tl2-card" data-tl-chart>'+tlChart(x,o)+'</div>'+
+    '<div class="tl2-lg"><span><i class="tl2-sq" style="background:#4A5B5E"></i>Durée fixée</span><span><i class="tl2-sq" style="border:2px dashed #8a5a2b;box-sizing:border-box"></i>Estimée, à confirmer</span><span><i class="tl2-sq" style="background:linear-gradient(90deg,#192E33,rgba(25,46,51,.1))"></i>Ouverte</span><span>Glisse une phase pour changer l\'ordre, son bord droit pour la rallonger.</span></div>'+
+    '<div class="card" data-tl-tab>'+(o.phases.length?tlTable(x,o):'<p class="soft" style="margin:0;font-size:13px">Pas encore de phase. « + Phase » pour commencer (ex. recomposition 2 sem. fixée, déficit 12 sem. estimée, prise de masse ouverte).</p>')+'</div>'+
+    (o.timeline&&!o.phases.length?'<p class="soft" style="font-size:12px">Ancienne timeline écrite : '+esc(o.timeline).replace(/\n/g,' · ')+'</p>':'')+
+    '<p class="soft" data-obm style="font-size:12px;margin:0">'+(o.maj?'Enregistré le '+esc(jourFr(o.maj)):'Enregistré tout seul à chaque changement.')+'</p></div>'};
+function tlX(w){var em=w.getAttribute('data-cppobj');return (CO.l||[]).filter(function(y){return y.email===em})[0]}
+function tlRedessine(w,tab){var x=tlX(w);if(!x)return;var o=tlD(cppObjD(x)),c=$('[data-tl-chart]',w);if(c){var sc=$('.tl2-c',c),l=sc?sc.scrollLeft:0;c.innerHTML=tlChart(x,o);var n=$('.tl2-c',c);if(n)n.scrollLeft=l}
+  if(tab!==false){var t=$('[data-tl-tab]',w),a=document.activeElement;if(t&&!(a&&t.contains(a)))t.innerHTML=o.phases.length?tlTable(x,o):''}}
+var TLT=null;
+function tlSauve(w,o,vite){var x=tlX(w);if(!x)return;o.maj=jourLocal();x.reglages=Object.assign({},x.reglages||{},{objectif:o});clearTimeout(TLT);
+  var go=function(){sb.from('eleves').update({reglages:rgStocke(x)}).eq('email',x.email).then(function(r){var m=$('[data-obm]',w);if(m)m.textContent=r&&r.error?'Pas enregistré, réessaie':'Enregistré';if(r&&r.error)toast('Timeline pas enregistrée, réessaie')},function(){toast('Timeline pas enregistrée, réessaie')})};
+  if(vite)go();else TLT=setTimeout(go,500)}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-tl-add],[data-tl-x],[data-tl-rx],[data-tl-row]');if(!b)return;var w=b.closest('[data-cppobj]');if(!w)return;var x=tlX(w);if(!x)return;var o=tlD(cppObjD(x));
+  if(b.hasAttribute('data-tl-add')){if(b.getAttribute('data-tl-add')==='ph'){var dp=o.phases[o.phases.length-1];o.phases.push({nom:'',len:dp&&dp.type==='ouv'?8:4,type:'fixe'});TL.sel=o.phases.length-1}else{var s=o.phases.reduce(function(a,p){return a+Math.max(1,+p.len||1)},0);o.reperes.push({nom:'Repère',s:Math.max(0,Math.min(s,Math.floor((Date.now()-tlDebut(x,o).getTime())/(7*864e5))+2))})}}
+  else if(b.hasAttribute('data-tl-x')){o.phases.splice(+b.getAttribute('data-tl-x'),1);TL.sel=null}
+  else if(b.hasAttribute('data-tl-rx')){o.reperes.splice(+b.getAttribute('data-tl-rx'),1)}
+  else{if(e.target.closest('input,select,button'))return;TL.sel=+b.getAttribute('data-tl-row');tlRedessine(w);return}
+  tlSauve(w,o,true);tlRedessine(w);if(b.getAttribute('data-tl-add')==='ph'){var i=$$('[data-tl-row] [data-tlf=nom]',w).pop();if(i)i.focus()}});
+document.addEventListener('change',function(e){var t=e.target;if(!t.matches||!t.matches('[data-cppobj] [data-tlf],[data-cppobj] [data-tlr]'))return;var w=t.closest('[data-cppobj]'),x=tlX(w);if(!x)return;var o=tlD(cppObjD(x));
+  if(t.hasAttribute('data-tlf')){var i=+t.closest('[data-tl-row]').getAttribute('data-tl-row'),k=t.getAttribute('data-tlf'),p=o.phases[i];if(!p)return;p[k]=k==='len'?Math.max(1,Math.min(200,parseInt(t.value,10)||1)):t.value.trim()}
+  else{var j=+t.closest('[data-tl-rrow]').getAttribute('data-tl-rrow'),r=o.reperes[j],kk=t.getAttribute('data-tlr');if(!r)return;r[kk]=kk==='s'?Math.max(0,parseInt(t.value,10)||0):t.value.trim()}
+  tlSauve(w,o);tlRedessine(w,t.getAttribute('data-tlf')==='len'||t.hasAttribute('data-tlr')?true:false)});
+/* glisser : phase = changer l'ordre ; bord droit = durée ; repère = semaine */
+document.addEventListener('pointerdown',function(e){var g=e.target.closest&&e.target.closest('.tl2 [data-tl-grip],.tl2 [data-tl-ph],.tl2 [data-tl-rp]');if(!g||e.button>0)return;var w=g.closest('[data-cppobj]'),x=tlX(w);if(!x)return;var o=tlD(cppObjD(x));
+  var k=g.hasAttribute('data-tl-grip')?'grip':g.hasAttribute('data-tl-rp')?'rp':'ph',i=+(g.getAttribute('data-tl-grip')||g.getAttribute('data-tl-rp')||g.getAttribute('data-tl-ph'));
+  var s0=0;for(var j=0;j<(k==='ph'?i:0);j++)s0+=Math.max(1,+o.phases[j].len||1);
+  TL.drag={k:k,i:i,x0:e.clientX,w:w,o:o,s0:s0,v0:k==='grip'?+o.phases[i].len||1:k==='rp'?+o.reperes[i].s||0:i,bouge:false};TL.sel=k==='rp'?TL.sel:i;e.preventDefault()});
+document.addEventListener('pointermove',function(e){var D=TL.drag;if(!D)return;var dk=Math.round((e.clientX-D.x0)/TL.W);if(!dk&&!D.bouge)return;D.bouge=true;var o=D.o;
+  if(D.k==='grip')o.phases[D.i].len=Math.max(1,D.v0+dk);else if(D.k==='rp')o.reperes[D.i].s=Math.max(0,D.v0+dk);
+  else{var P=o.phases,p=P.splice(D.i,1)[0],c=D.s0+Math.max(1,+p.len||1)/2+dk,acc=0,to=0;P.forEach(function(q){var l=Math.max(1,+q.len||1);if(c>acc+l/2)to++;acc+=l});P.splice(to,0,p);D.i=to;TL.sel=to}
+  var x=tlX(D.w);if(x){x.reglages=Object.assign({},x.reglages||{},{objectif:o});tlRedessine(D.w,false)}});
+document.addEventListener('pointerup',function(){var D=TL.drag;if(!D)return;TL.drag=null;if(D.bouge)tlSauve(D.w,D.o,true);tlRedessine(D.w)});
+/* redessiner la frise quand la date, le début ou le type change (l'enregistrement reste dans le gestionnaire [data-ob] d'origine) */
+document.addEventListener('change',function(e){var t=e.target;if(!t.matches||!t.matches('.tl2 [data-ob]'))return;var w=t.closest('[data-cppobj]');setTimeout(function(){tlRedessine(w,false)},0)});
+/* v264 (Leni 12/12 00 h 11) : pense-bête dans la colonne de droite, toujours affichée ; dans Messages, plus d'avatar « H( » ni de bouton retour (l'élève est déjà ouvert). */
+msgIni=function(n){var p=String(n||'?').replace(/\(.*?\)/g,' ').trim().split(/[^A-Za-zÀ-ÿ0-9]+/).filter(Boolean);return ((p[0]||'?').charAt(0)+(p[1]?p[1].charAt(0):'')).toUpperCase()};
+function cppPbB(x){return (x&&x._bi||[]).slice().sort(function(a,b){return (a.semaine_du||'')<(b.semaine_du||'')?1:-1})[0]}
+function cppPb(){var n=CPP.node,x=cppX();if(!n||!x)return;var sd=$('.cpp-side',n);if(!sd)return;var B=cppPbB(x),z=$('[data-cpp-pbz]',sd);
+  if(!z){sd.insertAdjacentHTML('afterbegin','<div class="cpp-pbz" data-cpp-pbz><p class="cpp-t">Pense-bête <span class="soft" data-cpb-ok></span></p><div data-cpp-pbc></div></div>');z=$('[data-cpp-pbz]',sd)}
+  var c=$('[data-cpp-pbc]',z),t=$('textarea',c);if(!B){c.innerHTML='<div class="cpp-cm soft">Il s\'ouvre avec le premier bilan.</div>';return}
+  if(!t||t.getAttribute('data-cpb')!==String(B.id)){c.innerHTML='<textarea class="cpp-pb" data-cpb="'+B.id+'" maxlength="2000" aria-label="Pense-bête du bilan de la semaine du '+esc(jourCourt(B.semaine_du+'T12:00:00'))+'" placeholder="Tes modifs et tes constats pour le bilan de la semaine du '+esc(jourCourt(B.semaine_du+'T12:00:00'))+'."></textarea>';t=$('textarea',c);t.value=B.pense_bete||''}
+  else if(document.activeElement!==t)t.value=B.pense_bete||''}
+var CPBT=null;document.addEventListener('input',function(e){var t=e.target;if(!t.matches||!t.matches('.cpp [data-cpb]'))return;clearTimeout(CPBT);var ok=$('.cpp [data-cpb-ok]');if(ok)ok.textContent='…';
+  CPBT=setTimeout(function(){var id=+t.getAttribute('data-cpb'),v=t.value;sb.from('bilans').update({pense_bete:v}).eq('id',id).then(function(r){if(ok)ok.textContent=r&&r.error?'non enregistré':'enregistré';if(r&&r.error){toast('Pense-bête non enregistré');return}
+    [].concat(CO.l||[],typeof BL!=='undefined'?BL:[]).forEach(function(x){(x._bi||[]).forEach(function(y){if(y.id===id)y.pense_bete=v})});var P=$('#bi-pb [data-pb="'+id+'"]');if(P&&document.activeElement!==P)P.value=v},function(){toast('Pense-bête non enregistré')})},800)});
+var _cppOuvre264=cppOuvre;cppOuvre=function(){var r=_cppOuvre264.apply(this,arguments);try{cppPb()}catch(z){}return r};
+var _cppOnglet264=cppOnglet;cppOnglet=function(o){var r=_cppOnglet264.apply(this,arguments);try{cppPb();if(innerWidth>=1100&&!document.body.classList.contains('bi-focus'))pbPanel(null)}catch(z){}return r};
 /* v232 iOS 26 : visualViewport.offsetTop ne revient pas à 0 après la fermeture du clavier (bug WebKit 297779, forums Apple 800125).
    Quand aucun champ n'a le focus, on recale la page ; si l'écart persiste, on décale les éléments du bas du même nombre de pixels. */
 (function(){var vv=window.visualViewport;if(!vv)return;
