@@ -344,7 +344,6 @@ body{background:#192E33;margin:0}
 
     <section>
       <button class="link" id="redo" type="button">Refaire le test</button>
-      <button class="link" id="redo" type="button">Refaire le test depuis le début</button>
       <footer>Outil informatif : il t'oriente, il ne remplace ni le règlement de ta fédération ni un avis médical. Les dates de shows ont été relevées le 28/11/2026, celles marquées « date non confirmée » ne viennent pas encore de la fédération, et toutes peuvent changer : vérifie toujours sur leur site avant de t'inscrire. © THE LF METHOD · Leni Fauconnier · @leni_fit_</footer>
     </section>
   </div>
@@ -480,7 +479,6 @@ body{background:#192E33;margin:0}
   $('next').onclick=next;
   $('back').onclick=function(){var j=i-1;while(j>0&&Q[j].only&&!Q[j].only())j--;if(j>=0){i=j;render()}};
   $('back2').onclick=function(){i=Q.length-1;show('s-quiz');render()};
-  $('redo').onclick=function(){try{localStorage.removeItem(KEY)}catch(e){}S={};try{location.reload()}catch(e){}};
   $('redo').onclick=function(){i=0;show('s-quiz');render()};
 
   /* ---------- Les shows : Europe, source officielle uniquement (calendrier du projet, relevé du 28/11/2026) ---------- */
