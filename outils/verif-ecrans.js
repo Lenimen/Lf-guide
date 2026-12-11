@@ -519,7 +519,7 @@ for(const W of [1280,390]){const p=await b.newPage({viewport:{width:W,height:900
     await p.evaluate(h=>{SU_C=null;location.hash=h;route()},hash);await p.waitForTimeout(1300);return p.evaluate(fn)};
   const etat=()=>({pas:!!document.querySelector('#su-jour [data-sj=pas]'),cardio:!!document.querySelector('#su-jour [data-sj=cardio_min]'),sommeil:document.querySelector('#su-jour [data-sj=sommeil_h]')?document.querySelector('#su-jour [data-sj=sommeil_h]').closest('.sj-st').textContent:'',poids:!!document.querySelector('#su-pj'),selles:!!document.querySelector('#su-pj .su-sel-l'),bil:!!document.querySelector('#su-bil'),form:[...document.querySelectorAll('#su-form [data-sq] > span')].map(s=>s.textContent),obj:(document.querySelector('#su-jour .sj-obj')||{}).textContent||'',dig:!!document.querySelector('#su-jour [data-sj=digestion]'),plan:!!document.querySelector('#su-jour [data-sj=plan_resp]'),hash:location.hash,rows:document.querySelectorAll('#su-jour .sj-st,#su-jour .sj-5').length});
   const A=await eleve({},'#suivi-bilan',etat);
-  if(!A.pas||!A.cardio||!A.poids||!A.selles||!A.bil||A.dig||A.plan)o.push('sans réglage, l\'écran de l\'élève a changé ('+JSON.stringify({pas:A.pas,cardio:A.cardio,poids:A.poids,selles:A.selles,bil:A.bil,dig:A.dig,plan:A.plan})+')');
+  if(!A.pas||!A.cardio||!A.poids||!A.selles||!A.bil||!A.dig||!A.plan)o.push('sans réglage (Leni 11/12 : tout coché d\'office, digestion et plan respecté compris), l\'écran de l\'élève a changé ('+JSON.stringify({pas:A.pas,cardio:A.cardio,poids:A.poids,selles:A.selles,bil:A.bil,dig:A.dig,plan:A.plan})+')');
   if(!A.form.length)o.push('bilan de la semaine : aucune question affichée (contrôle impossible)');
   /* v253 (Leni 11/12) : le bilan hebdo se remplit tous les jours, avec brouillon gardé */
   const HB=await p.evaluate(async()=>{const w=ms=>new Promise(r=>setTimeout(r,ms));window.jbOuvert=function(){return false};SU_C=null;suiviRendu();await w(900);const f=document.querySelector('#su-form'),d=document.querySelector('#su-bil');const r={form:!!f,envoi:!!document.getElementById('su-envoi'),ouvert:!!(d&&d.open),txt:d?d.textContent:'',brouillon:null,fn:typeof bilSem==='function'&&typeof bilBrRemet==='function'};const l=f&&f.querySelector('[data-t=tx],[data-t=nb]');if(l){const k=l.getAttribute('data-sq');const i=l.querySelector('input,textarea');i.value='42';i.dispatchEvent(new Event('input',{bubbles:true}));SU_C=null;suiviRendu();await w(900);const j=document.querySelector('#su-form [data-sq="'+k+'"] input,#su-form [data-sq="'+k+'"] textarea');r.brouillon=j?j.value:'';bilBrEfface()}window.jbOuvert=function(){return true};SU_C=null;return r});
@@ -545,7 +545,7 @@ for(const W of [1280,390]){const p=await b.newPage({viewport:{width:W,height:900
   /* sections : l'onglet disparaît, la route ramène à l'accueil, l'écran n'affiche plus la nutrition */
   const N=await eleve({sections:{nutrition:false,documents:false}},'#suivi-nutrition',()=>{const vis=t=>{const a=document.querySelector('.tabs a[data-tab="'+t+'"]');return !!a&&getComputedStyle(a).display!=='none'};return {hash:location.hash,nut:vis('suivi-nutrition'),doc:vis('ressources'),ent:vis('suivi-entrainement'),bil:vis('suivi-bilan'),njs:!!document.querySelector('#su-nj,#su-nut')}});
   if(N.nut||N.doc)o.push('sections : onglet Nutrition ou Documents encore visible');if(!N.ent||!N.bil)o.push('sections : un onglet non coupé a disparu');if(N.hash==='#suivi-nutrition'||N.njs)o.push('sections : la page Nutrition reste ouverte pour un élève qui ne l\'a pas');
-  const S=await eleve({sections:{bilan:false},journal:{poids:false,cardio:false,pas:false,eau:false,sommeil:false,energie:false,moral:false,satiete:false,stress:false}},'#suivi-bilan',()=>{const a=document.querySelector('.tabs a[data-tab="suivi-bilan"]');return {hash:location.hash,tab:getComputedStyle(a).display!=='none'}});
+  const S=await eleve({sections:{bilan:false},journal:{poids:false,cardio:false,pas:false,eau:false,sommeil:false,energie:false,moral:false,satiete:false,stress:false,digestion:false,plan:false}},'#suivi-bilan',()=>{const a=document.querySelector('.tabs a[data-tab="suivi-bilan"]');return {hash:location.hash,tab:getComputedStyle(a).display!=='none'}});
   if(S.tab||S.hash==='#suivi-bilan')o.push('sections : bilan coupé et journal vide, mais l\'onglet Bilan reste ouvert');
   const T=await eleve({sections:{bilan:false}},'#suivi-bilan',etat);if(T.bil)o.push('sections : le bilan de la semaine reste affiché alors que le coach l\'a coupé');if(!T.pas)o.push('sections : bilan coupé, mais le journal du jour a disparu avec');
   /* missions : une mission d'une section coupée n'est pas proposée */
@@ -566,7 +566,7 @@ for(const W of [390,1280]){const p=await b.newPage({viewport:{width:W,height:900
   const r=await p.evaluate(()=>{const q=[],x=(CO.l||[]).filter(y=>y.email==='b@exemple.com')[0];if(!x)return ['élève de test absent'];
     const d=document.querySelector('.co-el[data-email="b@exemple.com"]');if(!d)return ['carte de l\'élève absente'];
     if(typeof coRgl!=='function'||!d.querySelector('[data-rgl]'))q.push('panneau « Réglages de l\'élève » absent de la fiche');else{const g=d.querySelector('[data-rgl]');if(g.open)q.push('panneau de réglages ouvert par défaut (blocs secondaires repliés)');
-      if(g.querySelectorAll('[data-rgs]').length!==4)q.push('sections : 4 boutons attendus');if(g.querySelectorAll('[data-rgj]').length<12)q.push('journal : éléments manquants');if(!g.querySelector('[data-rgo=pas]')||!g.querySelector('[data-rgo=eau]')||!g.querySelector('[data-rgo=sommeil]')||!g.querySelector('[data-rgo=cardio_mode]'))q.push('objectifs : champs manquants')}
+      if(g.querySelectorAll('[data-rgs]').length!==4)q.push('sections : 4 boutons attendus');if(g.querySelectorAll('[data-rgj]').length<12)q.push('journal : éléments manquants');if(!g.querySelector('[data-cpp-o=nutri]'))q.push('objectifs : bouton « Régler ses objectifs » absent (v258, objectifs par type de jour dans Nutrition)')}
     if(!d.querySelector('.co-pastilles'))q.push('pastilles de 7 jours absentes de la fiche');
     x._sj=[0,1,2,3,4,5,6].map(i=>({jour:jourLocal(-i),pas:9000,cardio_min:i<3?30:0,sommeil_h:7.5,adherence:i<5?'plan':'hors',digestion:2,stress:4,energie:2}));x.reglages={objectifs:{pas:10000,cardio_mode:'semaine',cardio_sem:150}};
     const h=coPast(x),box=document.createElement('div');box.innerHTML=h;const P=[...box.querySelectorAll('.rg-p')];if(P.length!==7)q.push('pastilles : 7 attendues, '+P.length);
@@ -575,10 +575,9 @@ for(const W of [390,1280]){const p=await b.newPage({viewport:{width:W,height:900
     x.reglages={};return q});
   r.forEach(m=>o.push(m));
   /* clic sur « Pas » du journal puis enregistrement */
-  await p.evaluate(()=>{const g=document.querySelector('.co-el[data-email="b@exemple.com"] [data-rgl]');g.open=true;const b=g.querySelector('[data-rgj=pas]');b.click();const s=g.querySelector('[data-rgs=nutrition]');s.click();const e=g.querySelector('[data-rgo=pas]');e.value='11000';e.dispatchEvent(new Event('input',{bubbles:true}));const m=g.querySelector('[data-rgo=cardio_mode]');m.value='jours';m.dispatchEvent(new Event('change',{bubbles:true}))});await p.waitForTimeout(1000);
-  const u=await p.evaluate(()=>{const l=__upd.filter(a=>a[0]==='eleves'&&a[1].reglages);const x=(CO.l||[]).filter(y=>y.email==='b@exemple.com')[0],g=document.querySelector('.co-el[data-email="b@exemple.com"] [data-rgl]');return {n:l.length,r:l.length?l[l.length-1][1].reglages:null,jours:!g.querySelector('[data-rgcj]').hidden,sem:g.querySelector('[data-rgcs]').hidden,ex:x&&x.reglages}});
-  if(!u.n)o.push('réglages : aucun enregistrement dans eleves.reglages après un clic');else{const R=u.r;if(!R.journal||R.journal.pas!==false)o.push('réglages : « Pas » coupé non enregistré');if(!R.sections||R.sections.nutrition!==false)o.push('réglages : section Nutrition coupée non enregistrée');if(!R.objectifs||R.objectifs.pas!==11000)o.push('réglages : objectif de pas non enregistré');if(R.objectifs&&R.objectifs.cardio_mode!=='jours')o.push('réglages : mode de cardio non enregistré')}
-  if(!u.jours)o.push('cardio jour par jour : les 7 jours ne s\'affichent pas');
+  await p.evaluate(()=>{const g=document.querySelector('.co-el[data-email="b@exemple.com"] [data-rgl]');g.open=true;const b=g.querySelector('[data-rgj=pas]');b.click();const s=g.querySelector('[data-rgs=nutrition]');s.click()});await p.waitForTimeout(1000);
+  const u=await p.evaluate(()=>{const l=__upd.filter(a=>a[0]==='eleves'&&a[1].reglages);const x=(CO.l||[]).filter(y=>y.email==='b@exemple.com')[0],g=document.querySelector('.co-el[data-email="b@exemple.com"] [data-rgl]');return {n:l.length,r:l.length?l[l.length-1][1].reglages:null,ex:x&&x.reglages}});
+  if(!u.n)o.push('réglages : aucun enregistrement dans eleves.reglages après un clic');else{const R=u.r._brouillon||u.r; /* v258 : les réglages passent par un brouillon, objectifs testés dans le bloc v258 */if(!R.journal||R.journal.pas!==false)o.push('réglages : « Pas » coupé non enregistré');if(!R.sections||R.sections.nutrition!==false)o.push('réglages : section Nutrition coupée non enregistrée');}
   /* questions : ajouter une question personnalisée et en retirer une du modèle */
   await p.evaluate(()=>{RG_MOD=[{id:1,nom:'Modèle',questions:['Poids moyen de la semaine (kg)','Énergie (1-5)']}];const g=document.querySelector('.co-el[data-email="b@exemple.com"] [data-rgl]');g.querySelector('[data-rgq]').innerHTML=coRglQ((CO.l||[]).filter(y=>y.email==='b@exemple.com')[0]);const c=g.querySelector('[data-rgqb="1"]');c.checked=false;c.dispatchEvent(new Event('change',{bubbles:true}));g.querySelector('[data-rgqt]').value='Ta nuit ?';g.querySelector('[data-rgqk]').value=' (1-5)';g.querySelector('[data-rgqadd]').click()});await p.waitForTimeout(900);
   const qq=await p.evaluate(()=>{const x=(CO.l||[]).filter(y=>y.email==='b@exemple.com')[0];return x.reglages&&x.reglages.qbilan});
@@ -793,5 +792,40 @@ for(const W of [390,1280]){const p=await b.newPage({viewport:{width:W,height:900
   await p.screenshot({path:path.join(OUT,'v257-fiche-1440.png')});
   if(errs.length)o.push('erreurs JS : '+errs.slice(0,3).join(' | '));
   if(o.length){pb++;log('✗ v257 : '+o.join(' ; '))}else log('✓ v257 : fiche élève en blocs repliés sur deux colonnes, boutons en haut, plus de doublons');
+  await p.close()}
+/* v258 (Leni 11/12 14 h 12) : objectifs par type de jour (cycle hors semaine), brouillon + Publier rouge, réglages comme l'écran de l'élève, fiche sans mesures, photos comparées dans Bilan, courbes dans Tableau. */
+{const p=await b.newPage({viewport:{width:1440,height:900}});const errs=[];p.on('pageerror',e=>errs.push(e.message));
+  await p.goto('http://localhost:'+PORT+'/');await p.waitForTimeout(800);
+  const u=await p.evaluate(()=>{const o=[],J=[{nom:'Pec-dos'},{nom:'Legs'},{nom:'Bras-épaules'}],t=jourLocal(),h=jourLocal(-1);
+    if(rgTypeJour(t,J,[{jour:t,seance:'Pec-dos'}])!=='Pec-dos')o.push('type du jour : séance enregistrée pas reconnue');
+    if(rgTypeJour(t,J,[{jour:h,seance:'Pec-dos'}])!=='Legs')o.push('type du jour : séance suivante du cycle pas trouvée');
+    if(rgTypeJour(t,J,[],'off')!=='OFF')o.push('type du jour : jour basculé OFF ignoré');
+    const sv={r:MOI.role,e:MOI.eleve};MOI.role='eleve';MOI.eleve={reglages:{objectifs:{cardio_mode:'types',par_type:{defaut:{pas:10000},'Pec-dos':{min:15,type:'Vélo'},OFF:{min:0}}}}};RG_PE={contenu:{jours:J}};RG_SL=[{jour:t,seance:'Pec-dos'}];
+    let ob=rgOB({},t);if(ob.cardio_obj!==15||ob.pas_obj!==10000)o.push('objectif du jour faux un jour pec-dos ('+ob.cardio_obj+' min, '+ob.pas_obj+' pas)');
+    RG_SL=[{jour:h,seance:'Pec-dos'}];ob=rgOB({},t);if(ob.cardio_obj!==0)o.push('cardio prévu un jour legs');
+    MOI.role=sv.r;MOI.eleve=sv.e;RG_PE=null;RG_SL=[];
+    if(!/class="btn small pub"[^>]*>Publier</.test(pgBrouillon({id:1,actif:false},'le programme')))o.push('brouillon de programme sans bouton rouge « Publier »');
+    return o});
+  await p.evaluate(([contenus,eleves,fx])=>{window.LF_TOUT_COACH=0;window.sb=eval('('+fx+')')(contenus,eleves);sb=window.sb;MOI.role='coach';QE_ETAT='fini';MOI.email='x@exemple.com';document.body.dataset.role='coach';if(window.appliquerRole)appliquerRole()},[contenus,ELEVES,faux.toString()]);
+  await p.evaluate(()=>{location.hash='#coach-eleves';route()});await p.waitForTimeout(1500);
+  await p.evaluate(()=>{const tr=document.querySelector('#co-list tr[data-sel="b@exemple.com"]');if(tr)tr.click()});await p.waitForTimeout(600);
+  const o=await p.evaluate(()=>{const o=[],n=document.querySelector('.cpp');if(!n)return ['page en grand absente'];
+    const f=n.querySelector('[data-cpp-p=fiche]');if(f.querySelector('[data-cpf=mesures]'))o.push('mesures et photos encore dans la Fiche');
+    if(!f.querySelector('.rg-jr'))o.push('journal de l\'élève pas présenté comme son écran');if(f.querySelector('[data-rgo=cardio_mode]'))o.push('objectifs encore en double dans Réglages');
+    cppOnglet('nutri');const w=n.querySelector('[data-ot-w]');if(!w)return o.concat('pas d\'objectifs par type de jour dans Nutrition');
+    if(!/Jour OFF/.test(w.textContent))o.push('ligne Jour OFF absente');const I=[...w.querySelectorAll('input[data-of=min]')];if(I.length<3)o.push('pas une ligne par séance');
+    const B=[...n.querySelectorAll('.nu-s button')].filter(b=>b.offsetParent);if(B.some(b=>b.getBoundingClientRect().width<24))o.push('boutons ON/OFF de la semaine type encore écrasés');
+    I[1].value='15';I[1].dispatchEvent(new Event('change',{bubbles:true}));return o});
+  await p.waitForTimeout(900);
+  const o2=await p.evaluate(()=>{const o=[],n=document.querySelector('.cpp'),x=cppX();if(!n.querySelector('.pub-bar [data-rg-pub]'))o.push('pas de bandeau « Publier » après une modification');if(!n.querySelector('.cpp-o .pub-br'))o.push('onglet sans pastille rouge de brouillon');
+    if(!x||!x._pub||(x._pub.objectifs&&x._pub.objectifs.par_type))o.push('la modification est publiée sans « Publier »');if(!/15 min/.test((n.querySelector('[data-ot-ap]')||{}).textContent||''))o.push('aperçu de ce qu\'il voit absent');
+    cppOnglet('bilan');const bi=n.querySelector('[data-cpp-p=bilan]');if(!bi.querySelector('details[data-cph]'))o.push('comparaison des photos absente du Bilan');if(/Courbes|Volume du programme/.test([...bi.querySelectorAll('h3')].map(h=>h.textContent).join('|')))o.push('courbes ou volume encore en bas du Bilan');
+    cppOnglet('tableau');if(!n.querySelector('.cpp-cb'))o.push('courbes absentes de Tableau et courbes');if(!/Tableau et courbes/.test(n.querySelector('.cpp-o').textContent))o.push('onglet pas renommé');
+    return o});
+  await p.evaluate(()=>{const b=document.querySelector('.cpp [data-rg-pub]');b.click();b.click()});await p.waitForTimeout(900);
+  const o3=await p.evaluate(()=>{const x=cppX(),o=[];if(document.querySelector('.cpp .pub-bar'))o.push('bandeau resté après « Publier »');if(!(x&&x._pub&&x._pub.objectifs&&x._pub.objectifs.cardio_mode==='types'))o.push('« Publier » n\'a pas publié');return o});
+  await p.screenshot({path:path.join(OUT,'v258-publier-1440.png')});
+  const all=u.concat(o,o2,o3);if(errs.length)all.push('erreurs JS : '+errs.slice(0,3).join(' | '));
+  if(all.length){pb++;log('✗ v258 : '+all.join(' ; '))}else log('✓ v258 : objectifs par type de jour, brouillon et Publier, réglages comme son écran, Fiche allégée, photos dans Bilan, courbes dans Tableau');
   await p.close()}
 log("webhooks Make interceptés (aucun envoyé) : "+(global.HOOKS||0));await b.close();srv.close();log("FIN "+pb);process.exit(pb?1:0)})();
