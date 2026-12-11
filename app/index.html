@@ -1167,6 +1167,16 @@ body[data-role=coach]:not(.apercu) .card,body[data-role=coach]:not(.apercu) .co-
 /* v262 : sur fond clair, les accents pêche, vert et rouge sont foncés pour rester lisibles */
 :is(.cpp,body[data-role=coach]:not(.apercu) .wrap) .su-bil-jt,:is(.cpp,body[data-role=coach]:not(.apercu) .wrap) .mv-n,:is(.cpp,body[data-role=coach]:not(.apercu) .wrap) .pa-s.ko,:is(.cpp,body[data-role=coach]:not(.apercu) .wrap) .co-kpi .alerte b,:is(.cpp,body[data-role=coach]:not(.apercu) .wrap) .cp-h .ko,:is(.cpp,body[data-role=coach]:not(.apercu) .wrap) .pr-t .ko,:is(.cpp,body[data-role=coach]:not(.apercu) .wrap) .ja-mi .trop,:is(.cpp,body[data-role=coach]:not(.apercu) .wrap) .cs-remp-c,:is(.cpp,body[data-role=coach]:not(.apercu) .wrap) .cs-remp-o,:is(.cpp,body[data-role=coach]:not(.apercu) .wrap) .bi-n i.up,:is(.cpp,body[data-role=coach]:not(.apercu) .wrap) .bi-k .ko b,:is(.cpp,body[data-role=coach]:not(.apercu) .wrap) .bq-rel,:is(.cpp,body[data-role=coach]:not(.apercu) .wrap) .bq-relb b,:is(.cpp,body[data-role=coach]:not(.apercu) .wrap) .bk-m,:is(.cpp,body[data-role=coach]:not(.apercu) .wrap) .co-fin.ko,:is(.cpp,body[data-role=coach]:not(.apercu) .wrap) .co-alerte,:is(.cpp,body[data-role=coach]:not(.apercu) .wrap) .ent-k b.ko,:is(.cpp,body[data-role=coach]:not(.apercu) .wrap) .ent-prc.ko,:is(.cpp,body[data-role=coach]:not(.apercu) .wrap) .ent-prs.ko,:is(.cpp,body[data-role=coach]:not(.apercu) .wrap) .ent-vt td.ko,:is(.cpp,body[data-role=coach]:not(.apercu) .wrap) .ent-rt td.ko,:is(.cpp,body[data-role=coach]:not(.apercu) .wrap) .al .chips span,:is(.cpp,body[data-role=coach]:not(.apercu) .wrap) .ko,:is(.cpp,body[data-role=coach]:not(.apercu) .wrap) [style*="color:#E8B48A"]{color:#A4581C!important}
 :is(.cpp,body[data-role=coach]:not(.apercu) .wrap) .pr-t .up,:is(.cpp,body[data-role=coach]:not(.apercu) .wrap) .cp-h .up,:is(.cpp,body[data-role=coach]:not(.apercu) .wrap) .dn,:is(.cpp,body[data-role=coach]:not(.apercu) .wrap) [style*="color:#9fd3a8"],:is(.cpp,body[data-role=coach]:not(.apercu) .wrap) [style*="color:#7FD08B"]{color:#2E7D4F!important}:is(.cpp,body[data-role=coach]:not(.apercu) .wrap) [style*="color:#E07A6A"],:is(.cpp,body[data-role=coach]:not(.apercu) .wrap) .bi-k .ko2 b{color:#B23A2A!important}
+/* v263 : onglets répartis, nom de l'élève = Infos et départ, messages de confirmation et pense-bête au-dessus de la page de l'élève */
+body .toast{z-index:400}body #bi-pb{z-index:330}
+.cpp .cpp-o button.cpp-who{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:8px;padding:8px 16px 12px;margin-bottom:8px;border-bottom:1px solid rgba(235,227,208,.15);cursor:pointer;color:#EBE3D0;width:100%}
+.cpp .cpp-o button.cpp-who:hover,.cpp .cpp-o button.cpp-who[aria-selected=true]{background:rgba(235,227,208,.08)}
+.cpp .cpp-o button.cpp-who:focus-visible{outline:2px solid #EBE3D0;outline-offset:-2px}
+.cpp-who .cpp-inf{margin-top:3px;text-decoration:underline;text-underline-offset:2px}
+.cpp-slot:empty{display:none}.cpp-slot{margin-top:14px}
+.cpp-rvf{margin:8px 0 4px}.cpp-rvb{height:6px;border-radius:3px;background:rgba(25,46,51,.12);overflow:hidden}.cpp-rvb i{display:block;height:100%;background:#192E33}.cpp-rvf small{display:block;margin-top:4px;font-size:12px;color:var(--doux)}
+.cpp [data-cpp-mg] #co-msg{display:block!important;position:static;max-width:none;margin:0}
+@media(max-width:760px){.cpp .cpp-o button.cpp-who{display:flex;width:auto;padding:0 10px;margin:0;border:0;min-height:36px;white-space:nowrap}.cpp-who .cpp-av,.cpp-who small{display:none}}
 body.cpp-ouvert{overflow:hidden}
 /* v232 contournement iOS 26 (bug WebKit 297779) : après le clavier, la barre du bas et les éléments collés en bas restaient au milieu de l'écran. --ios-dy les replace. */
 .tabs,.cs-flot,.toast,.rec-barre{translate:0 var(--ios-dy,0px)}
@@ -7507,6 +7517,61 @@ var _tdbHtml258=tdbHtml;tdbHtml=function(x,R){var h=_tdbHtml258(x,R),t=document.
   if(plein)return h;var db=x.date_debut&&x.date_debut>jourLocal()?' Son suivi commence le '+jourFr(x.date_debut)+'.':'';return '<p class="tdb-vide">Le tableau est vide : '+esc(x.prenom||'l\'élève')+' n\'a encore rien noté.'+db+' Il se remplit tout seul, une colonne par semaine, dès qu\'il note son poids, sa journée ou son bilan.</p>'+h};
 var _cppFiche258=cppFiche;cppFiche=function(){var r=_cppFiche258.apply(this,arguments);try{pubMaj()}catch(z){}return r};
 
+/* v263 (Leni 11/12 23 h 52 : « l'onglet fiche, il peut sauter et ça peut être réparti dans les autres ») :
+   menu de l'élève = Bilan, Suivi (tableau et courbes), Entraînement, Nutrition, Timeline, Messages ; son nom en haut ouvre « Infos et départ »
+   (contrat, dates, paiements, démarrage, réglages, questionnaire, photos d'entrée, notes, repères).
+   Missions → Bilan ; assiduité, mesures et charges → Suivi ; révision et rappels → Entraînement ; mode recharge → Timeline ;
+   message dans son app et discussion → Messages. La liste « Prépa compétition » disparaît (la Timeline fait le travail). */
+CPP_IC.tableau='<path d="M4 18l5-6 4 4 7-9"/>';CPP_IC.msg='<path d="M4 5h16v11H8l-4 4z"/>';
+cppNav=function(x){var O=[['bilan','Bilan'],['tableau','Suivi'],['entr','Entraînement'],['nutri','Nutrition'],['obj','Timeline'],['msg','Messages']],E=cppEtat(x),ok={};E.forEach(function(t){ok[t[0]]=t[2]});
+  var ob=cppObjD(x),ini=String(x.prenom||'?').trim().slice(0,1).toUpperCase()+String(x.nom||'').trim().slice(0,1).toUpperCase(),ic=function(k){return '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+CPP_IC[k]+'</svg>'},
+    todo=function(k){return k in ok&&!ok[k]?'<i class="cpp-todo" title="Étape à faire"></i>':''};
+  return '<nav class="cpp-nav" aria-label="Plan de '+esc(x.prenom)+'"><button type="button" class="cpp-back" data-cpp-ferme aria-label="Fermer et revenir à la liste"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Élèves</button>'+
+    '<div class="cpp-o" role="tablist" aria-orientation="vertical"><button type="button" role="tab" class="cpp-who" data-cpp-o="fiche" aria-selected="'+(CPP.ong==='fiche')+'" title="Infos et départ : contrat, dates, paiements, questionnaire"><span class="cpp-av">'+esc(ini)+'</span><span><b>'+esc(x.prenom)+(x.nom?' '+esc(String(x.nom).slice(0,1))+'.':'')+todo('fiche')+'</b><small>'+esc(ob.titre||'Objectif à poser')+'</small><small class="cpp-inf">Infos et départ</small></span></button>'+
+    O.map(function(o){return '<button type="button" role="tab" data-cpp-o="'+o[0]+'" aria-selected="'+(o[0]===CPP.ong)+'">'+ic(o[0])+o[1]+todo(o[0])+'</button>'}).join('')+'</div>'+
+    '<div class="cpp-navb"><button type="button" class="cpp-x" data-cpp-tout aria-pressed="false">Tout afficher</button><p>Rien n\'est visible par '+esc(x.prenom||'l\'élève')+' tant que ce n\'est pas publié.</p></div></nav>'};
+/* Infos : la fiche garde contrat, démarrage, réglages ; le reste part dans son onglet */
+var _cppFicheHtml263=cppFicheHtml;cppFicheHtml=function(x){var S={m:coMissions,r:coRappels,p:coPrepa,c:coRecharge,rm:coRemp,su:coSuivi,co:coCourbes,ph:coPhotos,rp:coRepasPh,nu:coNutri};
+  coMissions=coRappels=coPrepa=coRecharge=coRemp=coSuivi=coCourbes=coPhotos=coRepasPh=coNutri=function(){return ''};
+  var h;try{h=_cppFicheHtml263(x)}finally{coMissions=S.m;coRappels=S.r;coPrepa=S.p;coRecharge=S.c;coRemp=S.rm;coSuivi=S.su;coCourbes=S.co;coPhotos=S.ph;coRepasPh=S.rp;coNutri=S.nu}
+  var t=document.createElement('div');t.innerHTML=h;var C=t.firstElementChild;
+  $$('details.cpf-s',C).forEach(function(d){var k=d.getAttribute('data-cpf');if(k==='semaine'){var a=$('details.co-et',d);d.setAttribute('data-cpf-ass','');if(!a){d.remove()}}if(k==='message')d.remove()});
+  var se=$('[data-cpf=semaine]',C);if(se)se.remove();
+  return C.outerHTML};
+function cppSlotHtml(x,k){var ass=function(){var t=document.createElement('div');t.innerHTML=coCarte(x);var d=$$('details.co-et',t).filter(function(z){var m=z.querySelector('summary');return m&&/^Assiduité/.test(m.textContent)})[0];return d?d.outerHTML:''};
+  if(k==='bilan')return coMissions(x);
+  if(k==='tableau')return ass()+coSuivi(x)+coCourbes(x);
+  if(k==='entr')return coRappels(x).replace('<details class="co-et"','<details class="co-et" open')+coRemp(x);
+  if(k==='obj')return coRecharge(x);
+  if(k==='msg'){var t=document.createElement('div');t.innerHTML=coCarte(x);var m=$('.co-msg',t);return m?m.outerHTML.replace('<details class="co-msg"','<details class="co-msg" open'):''}
+  return ''}
+function cppSlots(){var n=CPP.node,x=cppX();if(!n||!x)return;var a=document.activeElement;
+  $$('[data-cpp-slot]',n).forEach(function(s){if(a&&s.contains(a)&&a.matches&&a.matches('input,textarea,select'))return;var ouv={};$$('details',s).forEach(function(d,i){ouv[i]=d.open});s.innerHTML=cppSlotHtml(x,s.getAttribute('data-cpp-slot'));$$('details',s).forEach(function(d,i){if(i in ouv)d.open=ouv[i]})})}
+var _cppFiche263=cppFiche;cppFiche=function(){var r=_cppFiche263.apply(this,arguments);try{cppSlots()}catch(z){}return r};
+/* Rappels : frise des semaines avant le prochain point de contrôle du programme */
+var _coRappels263=coRappels;coRappels=function(x){var h=_coRappels263(x),rv=rcRevision(x);if(!rv||!h)return h;var tot=(+x.revision_sem||8)*7,j=Math.max(0,Math.min(tot,rv.j)),pc=Math.round((tot-j)/tot*100);
+  var fr='<div class="cpp-rvf" aria-label="'+(j?'Prochain point de contrôle dans '+j+' jours':'Point de contrôle à faire')+'"><div class="cpp-rvb"><i style="width:'+pc+'%"></i></div><small>'+(j?'Prochain point de contrôle dans '+Math.ceil(j/7)+' sem. ('+jourCourt(rv.d)+')':'Point de contrôle à faire')+'</small></div>';
+  var i=h.indexOf('</summary>');return i<0?h:h.slice(0,i+10)+fr+h.slice(i+10)};
+var CPP_MG=null;
+function cppMgRend(){var n=CPP.node,box=$('#co-msg');if(!n||!box)return;var host=$('[data-cpp-mg]',n);if(!host)return;
+  if(!CPP_MG)CPP_MG={p:box.parentNode,s:box.nextSibling};host.appendChild(box);MSG_CO=CPP.em;try{msgCoach()}catch(z){}
+  var x=cppX(),no=$('[data-cpp-mgn]',n);if(no)no.hidden=!!(x&&x.bascule&&!x.test)}
+function cppMgRend0(){var box=$('#co-msg');if(CPP_MG&&box&&CPP_MG.p){CPP_MG.p.insertBefore(box,CPP_MG.s&&CPP_MG.s.parentNode===CPP_MG.p?CPP_MG.s:null)}CPP_MG=null}
+var _cppOuvre263=cppOuvre;cppOuvre=function(em,ong){if(ong==='donnees')ong='tableau';if(!ong&&CPP.ong==='donnees')CPP.ong='tableau';
+  var r=_cppOuvre263.apply(this,arguments),n=CPP.node;if(!n)return r;
+  var bt=$$('.cpp-o [data-cpp-o="tableau"]',n);bt.slice(1).forEach(function(b){b.remove()});if(bt[0]){bt[0]._ic=1;bt[0].innerHTML='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+CPP_IC.tableau+'</svg>Suivi'}
+  var c=$('.cpp-c',n);if(c&&!$('[data-cpp-p="msg"]',n)){var m=document.createElement('div');m.className='cpp-p';m.setAttribute('data-cpp-p','msg');m.hidden=true;
+    m.innerHTML='<div class="cpp-g"><section style="grid-column:1/-1"><h3>Discussion</h3><p class="soft" data-cpp-mgn style="font-size:13px">'+esc((cppX()||{}).prenom||'Il')+' n\'utilise pas encore la messagerie de l\'app : la discussion apparaît ici dès sa bascule. Les anciens messages restent sur WhatsApp.</p><div data-cpp-mg></div></section><section style="grid-column:1/-1"><h3>Message dans son app</h3><div data-cpp-slot="msg"></div></section></div>';c.appendChild(m)}
+  [['bilan','afterbegin'],['entr','beforeend'],['obj','beforeend']].forEach(function(z){var p=$('[data-cpp-p="'+z[0]+'"]',n);if(p&&!$('[data-cpp-slot="'+z[0]+'"]',p))p.insertAdjacentHTML(z[1],'<section class="cpp-slot" data-cpp-slot="'+z[0]+'"></section>')});
+  var cb=$('.cpp-cb[data-cpp-p="tableau"]',n);if(cb&&!$('[data-cpp-slot="tableau"]',cb))cb.insertAdjacentHTML('beforeend','<section class="cpp-slot" data-cpp-slot="tableau"></section>');
+  var dn=$('[data-cpp-p="donnees"]',n),fi=$('[data-cpp-p="fiche"]',n);if(dn&&fi&&dn.previousElementSibling!==fi)fi.parentNode.insertBefore(dn,fi.nextSibling);
+  cppSlots();cppOnglet(CPP.ong);return r};
+var _cppOnglet263=cppOnglet;cppOnglet=function(o){if(o==='donnees')o='tableau';var r=_cppOnglet263.call(this,o),n=CPP.node;if(!n)return r;
+  var dn=$('[data-cpp-p="donnees"]',n);if(dn)dn.hidden=o!=='fiche';
+  if(o==='msg')cppMgRend();else cppMgRend0();
+  var x=cppX(),B=(x&&x._bi||[]).slice().sort(function(a,b){return (a.semaine_du||'')<(b.semaine_du||'')?1:-1})[0];try{if(o==='bilan'&&B)pbPanel(B);else if(!document.body.classList.contains('bi-focus'))pbPanel(null)}catch(z){}
+  return r};
+var _cppFerme263=cppFerme;cppFerme=function(){var r=_cppFerme263.apply(this,arguments);if(!CPP.node){cppMgRend0();try{if(!document.body.classList.contains('bi-focus'))pbPanel(null)}catch(z){}}return r};
 /* v232 iOS 26 : visualViewport.offsetTop ne revient pas à 0 après la fermeture du clavier (bug WebKit 297779, forums Apple 800125).
    Quand aucun champ n'a le focus, on recale la page ; si l'écart persiste, on décale les éléments du bas du même nombre de pixels. */
 (function(){var vv=window.visualViewport;if(!vv)return;

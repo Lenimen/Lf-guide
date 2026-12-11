@@ -356,7 +356,7 @@ for(const W of [1280,390]){const p=await b.newPage({viewport:{width:W,height:900
   await p.evaluate(()=>{location.hash='#coach-eleves';route()});await p.waitForTimeout(1500);
   const o=[];const ok=await p.evaluate(()=>{if(typeof cppOuvre!=='function')return 'cppOuvre absent';const x=(CO.l||[]).filter(y=>y.email==='b@exemple.com')[0];if(!x)return 'élève de test absent';cppOuvre('b@exemple.com','entr');return ''});if(ok)o.push(ok);
   await p.waitForTimeout(600);
-  for(const t of ['entr','nutri','donnees','bilan']){await p.evaluate(t=>cppOnglet(t),t);await p.waitForTimeout(500);
+  for(const t of ['entr','nutri','fiche','bilan'])/* v263 : Données dans Infos */{await p.evaluate(t=>cppOnglet(t),t);await p.waitForTimeout(500);
     if(W===390){const sj=await p.evaluate(SAUT,20);if(sj.length){pb++;log('✗ saut au clavier, page du plan '+t+' : '+sj.join(' ; '))}}
     if(W===390)await p.evaluate(()=>{try{cplEtat('b@exemple.com').sale=false}catch(e){}document.querySelectorAll('.cpp [data-cplsale]').forEach(x=>x.hidden=true)});
     const r=await p.evaluate(([t,W])=>{const q=[],d=document.querySelector('.cpp');if(!d)return ['page absente'];const rc=d.getBoundingClientRect();if(rc.width<innerWidth-2||rc.height<innerHeight-2)q.push('la page ne couvre pas l\'écran');
@@ -788,13 +788,21 @@ for(const W of [390,1280]){const p=await b.newPage({viewport:{width:W,height:900
   await p.evaluate(()=>{location.hash='#coach-eleves';route()});await p.waitForTimeout(1500);
   await p.evaluate(()=>{const tr=document.querySelector('#co-list tr[data-sel="b@exemple.com"]');if(tr)tr.click()});await p.waitForTimeout(500);
   const o=await p.evaluate(()=>{const o=[],f=document.querySelector('.cpp [data-cpp-p=fiche]');if(!f||f.hidden)return ['onglet Fiche absent'];
-    const B=f.querySelectorAll('.cpf-s');if(B.length<5)o.push('fiche pas rangée en blocs ('+B.length+')');
+    const B=f.querySelectorAll('.cpf-s');/* v263 : missions, rappels, mesures et message partent dans leurs onglets */if(B.length<3)o.push('fiche pas rangée en blocs ('+B.length+')');
     if(f.querySelector('.co-film,[data-cqe],.co-gerer'))o.push('fiche : vidéos d\'exécution, questionnaire ou ancien bloc encore répétés');
     const g=f.querySelector('.cpf-g');if(g&&getComputedStyle(g).gridTemplateColumns.split(' ').length<2)o.push('fiche pas sur deux colonnes à 1440 px');
     const h=f.querySelector('.cpf-h'),bt=h&&h.querySelector('[data-co=save]'),ac=h&&h.querySelector('[data-co=actif]');if(!bt||!ac)o.push('Enregistrer / Désactiver pas en haut de la fiche');
     if(document.querySelectorAll('#co-list .co-el[data-email="b@exemple.com"]').length!==1)o.push('fiche en double');
     if(f.scrollHeight>2.2*innerHeight)o.push('fiche encore trop longue ('+f.scrollHeight+' px)');
     cppOnglet('entr');const rp=document.querySelector('.cpp .pg-rpl');if(!rp||!rp.querySelector('svg')||/Replier/.test(rp.textContent))o.push('pas de petite flèche pour déplier / replier un exercice (Leni 11/12)');cppOnglet('fiche');
+    /* v263 (Leni 11/12 23 h 52) : plus d'onglet Fiche, nom = Infos, Messages dans le menu, missions dans Bilan, rappels dans Entraînement, toast visible */
+    {const n=document.querySelector('.cpp'),T=[...n.querySelectorAll('.cpp-o [data-cpp-o]')].map(b=>b.getAttribute('data-cpp-o'));if(T.join()!=='fiche,bilan,tableau,entr,nutri,obj,msg')o.push('menu de l\'élève pas réparti ('+T.join()+')');
+      if([...n.querySelectorAll('.cpp-o button')].some(b=>/^\s*Fiche\s*$/.test(b.textContent)))o.push('onglet Fiche encore là');
+      if(!n.querySelector('[data-cpp-p=bilan] [data-cpp-slot=bilan]')||!/Missions de la semaine/.test(n.querySelector('[data-cpp-p=bilan]').textContent))o.push('missions pas dans Bilan');
+      if(!/Révision et rappels/.test(n.querySelector('[data-cpp-p=entr]').textContent))o.push('rappels pas dans Entraînement');
+      if(f.querySelector('[data-cpf=semaine],[data-cpf=message]'))o.push('missions ou message encore dans Infos');
+      cppOnglet('msg');if(!n.querySelector('[data-cpp-p=msg] #co-msg'))o.push('discussion absente de Messages');cppOnglet('fiche');if(n.querySelector('#co-msg'))o.push('discussion pas remise à sa place');
+      if(+getComputedStyle(document.getElementById('toast')).zIndex<=+getComputedStyle(n).zIndex)o.push('messages de confirmation sous la page de l\'élève')}
     if(!document.querySelector('#co-pil a[href*="claude.ai/artifact/"]'))o.push('lien vers la carte des piliers absent de l\'espace coach');
     return o});
   await p.screenshot({path:path.join(OUT,'v257-fiche-1440.png')});
@@ -828,7 +836,7 @@ for(const W of [390,1280]){const p=await b.newPage({viewport:{width:W,height:900
   const o2=await p.evaluate(()=>{const o=[],n=document.querySelector('.cpp'),x=cppX();if(!n.querySelector('.pub-bar [data-rg-pub]'))o.push('pas de bandeau « Publier » après une modification');if(!n.querySelector('.cpp-o .pub-br'))o.push('onglet sans pastille rouge de brouillon');
     if(!x||!x._pub||(x._pub.objectifs&&x._pub.objectifs.par_type))o.push('la modification est publiée sans « Publier »');if(!/15 min/.test((n.querySelector('[data-ot-ap]')||{}).textContent||''))o.push('aperçu de ce qu\'il voit absent');
     cppOnglet('bilan');const bi=n.querySelector('[data-cpp-p=bilan]');if(!bi.querySelector('details[data-cph]'))o.push('comparaison des photos absente du Bilan');if(/Courbes|Volume du programme/.test([...bi.querySelectorAll('h3')].map(h=>h.textContent).join('|')))o.push('courbes ou volume encore en bas du Bilan');
-    cppOnglet('tableau');if(!n.querySelector('.cpp-cb'))o.push('courbes absentes de Tableau et courbes');if(!/Tableau et courbes/.test(n.querySelector('.cpp-o').textContent))o.push('onglet pas renommé');
+    cppOnglet('tableau');if(!n.querySelector('.cpp-cb'))o.push('courbes absentes de Tableau et courbes');if(!/Suivi/.test(n.querySelector('.cpp-o [data-cpp-o=tableau]').textContent))o.push('onglet pas renommé');/* v263 : Tableau et courbes = Suivi */
     return o});
   await p.evaluate(()=>{const b=document.querySelector('.cpp [data-rg-pub]');b.click();b.click()});await p.waitForTimeout(900);
   const o3=await p.evaluate(()=>{const x=cppX(),o=[];if(document.querySelector('.cpp .pub-bar'))o.push('bandeau resté après « Publier »');if(!(x&&x._pub&&x._pub.objectifs&&x._pub.objectifs.cardio_mode==='types'))o.push('« Publier » n\'a pas publié');return o});
