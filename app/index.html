@@ -1115,6 +1115,41 @@ body:not([data-cosec=contenu]) #co-contenu{display:none!important}
 .tdb td.txt{white-space:normal;text-align:left;vertical-align:top;font-size:12px;line-height:1.35;min-width:150px;max-width:200px;height:auto;overflow-wrap:anywhere}
 .tdb td.lien{white-space:nowrap}.tdb .lien{font-size:13px}
 .tdb-n{font-size:12px;margin:8px 0 0;max-width:900px}
+/* v260 : plan de l'élève, maquettes v2 (Leni 11/12) : thème clair, menu à gauche, suivi à droite, texte compact */
+.cpp{--petrole:#EBE3D0;--abysse:#EBE3D0;--carte:#FFFFFF;--carte-2:#FFFFFF;--creme:#192E33;--papier:#E5DDC7;--doux:#4A5E5F;--filet:rgba(25,46,51,.15);--lueur:transparent;--champ:#FBF8F1;--sheet:rgba(25,46,51,.04);color-scheme:light;background:#EBE3D0;color:#192E33;flex-direction:row;font-size:13px}
+.cpp-nav{--creme:#EBE3D0;--doux:#B7B09E;--filet:rgba(235,227,208,.15);flex:0 0 196px;background:#192E33;color:#EBE3D0;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top) + 10px) 0 calc(env(safe-area-inset-bottom) + 10px);overflow-y:auto}
+.cpp-back{display:flex;align-items:center;gap:6px;background:none;border:0;color:#B7B09E;font:inherit;font-size:12px;padding:0 16px;min-height:32px;cursor:pointer;text-align:left}
+.cpp-back:hover{color:#EBE3D0}
+.cpp-who{display:flex;align-items:center;gap:8px;padding:8px 16px 14px;border-bottom:1px solid rgba(235,227,208,.15);margin-bottom:8px}
+.cpp-who b{display:block;font-family:var(--display);font-size:14px}
+.cpp-who small{display:block;color:#B7B09E;font-size:11px;line-height:1.3}
+.cpp-av{width:30px;height:30px;border-radius:50%;background:#EBE3D0;color:#192E33;display:grid;place-items:center;font-family:var(--display);font-weight:700;font-size:12px;flex:none}
+.cpp .cpp-o{display:flex;flex-direction:column;gap:0;padding:0;border:0;overflow:visible}
+.cpp .cpp-o button{display:flex;align-items:center;gap:10px;min-height:38px;padding:0 16px;border:0;border-bottom:0;background:none;color:#B7B09E;font:inherit;font-size:13px;font-weight:500;cursor:pointer;text-align:left;border-radius:0}
+.cpp .cpp-o button:hover{color:#EBE3D0;background:rgba(235,227,208,.06)}
+.cpp .cpp-o button[aria-selected=true]{color:#EBE3D0;background:rgba(235,227,208,.1);box-shadow:inset 3px 0 0 #EBE3D0;border-bottom:0}
+.cpp-todo{width:7px;height:7px;border-radius:50%;background:#c98a2b;margin-left:auto}
+.cpp-navb{margin-top:auto;padding:12px 16px 0;display:grid;gap:6px}
+.cpp-navb p{margin:0;font-size:11px;color:#B7B09E;line-height:1.35}
+.cpp-navb .cpp-x{color:#EBE3D0;border-color:rgba(235,227,208,.3);min-height:30px;font-size:12px;border-radius:2px}
+.cpp>.cpp-c{flex:1;min-width:0;padding:14px 18px calc(env(safe-area-inset-bottom) + 30px)}
+.cpp-side{flex:0 0 280px;border-left:1px solid rgba(25,46,51,.15);background:#E5DDC7;padding:calc(env(safe-area-inset-top) + 14px) 14px 20px;overflow-y:auto;display:flex;flex-direction:column;gap:6px}
+.cpp-t{font-family:var(--display);font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:11px;color:#4A5E5F;margin:8px 0 2px}
+.cpp-7{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
+.cpp-d7{background:#FBF8F1;border-radius:2px;text-align:center;padding:4px 0;font-size:10px;color:#4A5E5F;overflow:hidden}
+.cpp-d7 b{display:block;font-size:9px;color:#192E33;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 2px}
+.cpp-d7.on{background:#cfe6d6}.cpp-d7.vu{background:#f1e8d2}
+.cpp-k{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.cpp-k>div{background:#FBF8F1;border-radius:2px;padding:5px 8px}
+.cpp-k b{display:block;font-family:var(--display);font-size:15px}
+.cpp-k span{font-size:10px;color:#4A5E5F}
+.cpp-cm{background:#FBF8F1;padding:6px 8px;border-radius:2px;font-size:12px;line-height:1.4}
+.cpp-cm small{display:block;color:#4A5E5F;font-size:10px;text-transform:uppercase;letter-spacing:.04em}
+.cpp .cpp-p h3{font-size:13px;font-family:var(--display);text-transform:uppercase;letter-spacing:.05em;color:#4A5E5F}
+.cpp-nu>section,.cpp-g>section{border-radius:2px;background:#fff}
+@media(min-width:900px){.cpp input[type=number],.cpp input[type=text],.cpp input[type=search],.cpp select,.cpp textarea{font-size:13px;padding:5px 8px;border-radius:2px}}
+@media(max-width:1100px){.cpp-side{display:none}}
+@media(max-width:760px){.cpp{flex-direction:column}.cpp-nav{flex:none;flex-direction:row;align-items:center;padding:calc(env(safe-area-inset-top) + 6px) 8px 6px;overflow-x:auto;gap:4px}.cpp-who,.cpp-navb{display:none}.cpp .cpp-o{flex-direction:row}.cpp .cpp-o button{min-height:36px;padding:0 10px;white-space:nowrap}.cpp .cpp-o button[aria-selected=true]{box-shadow:inset 0 -3px 0 #EBE3D0}.cpp-back{padding:0 8px}}
 body.cpp-ouvert{overflow:hidden}
 /* v232 contournement iOS 26 (bug WebKit 297779) : après le clavier, la barre du bas et les éléments collés en bas restaient au milieu de l'écran. --ios-dy les replace. */
 .tabs,.cs-flot,.toast,.rec-barre{translate:0 var(--ios-dy,0px)}
@@ -1283,7 +1318,7 @@ footer{font-size:11px;color:var(--doux);text-align:center;padding-top:4px}
 .cpp [data-cpp-p=fiche] .co-gerer>summary,.cpp [data-cpp-p=fiche] .cpp-b{display:none}
 @media (max-width:640px){.pg-sem{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media (min-width:1000px){
-  .cpp-h,.cpp-et,.cpp-o,.cpp-c>.cpp-p{width:100%;max-width:1320px;margin-left:auto;margin-right:auto;box-sizing:border-box}
+  .cpp-h,.cpp-et,.cpp-c>.cpp-p{width:100%;max-width:1320px;margin-left:auto;margin-right:auto;box-sizing:border-box}
   .cpp-obj{margin:0 auto}
   .co-grid{grid-template-columns:minmax(0,1fr)}
   .co-grid>.co-cards{display:none}
@@ -6646,21 +6681,37 @@ var CPP={em:null,ong:'entr',node:null};
 function cppBouton(x){if(x.moi)return '';var pg=x._pg||[],e=pg.filter(function(p){return p.type==='entrainement'})[0],pl=pg.filter(function(p){return p.type==='plan'})[0];
   var ob=cppObjD(x);
   return '<div class="cpp-b"><p><b>Plan de '+esc(x.prenom)+'</b>'+(ob.titre?'<small><b>Objectif :</b> '+esc(ob.titre)+(ob.date?' · '+esc(jourCourt(ob.date+'T12:00:00')):'')+'</small>':'<small>Objectif pas encore posé</small>')+'<small>'+(e?'Programme v'+e.version+(e.actif===false?' (brouillon)':''):'Pas encore de programme')+' · '+(pl?'plan alimentaire v'+pl.version+(pl.actif===false?' (brouillon)':''):'pas encore de plan alimentaire')+'</small></p><button class="btn small" type="button" data-cpp-ouvre="'+esc(x.email)+'">Ouvrir le plan en grand</button></div>'}
+/* v260 (Leni 11/12, maquettes v2 validées) : un seul menu, à gauche, comme l'espace élève ; le suivi de l'élève dans une colonne à droite ; thème clair, texte compact */
+var CPP_IC={bilan:'<path d="M5 5h14v14H5z"/><path d="M9 12l2 2 4-4"/>',donnees:'<path d="M4 18l5-6 4 4 7-9"/>',entr:'<path d="M2 12h20M5 8v8M8 6v12M16 6v12M19 8v8"/>',nutri:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/>',obj:'<path d="M2 12h20M6 8v8M13 8v8M19 8v8"/>',fiche:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 15-5 16 0"/>'};
+function cppNav(x){var O=[['bilan','Bilan'],['donnees','Suivi'],['entr','Entraînement'],['nutri','Nutrition'],['obj','Timeline'],['fiche','Fiche']],E=cppEtat(x),ok={};E.forEach(function(t){ok[t[0]]=t[2]});
+  var ob=cppObjD(x),ini=String(x.prenom||'?').trim().slice(0,1).toUpperCase()+String(x.nom||'').trim().slice(0,1).toUpperCase();
+  return '<nav class="cpp-nav" aria-label="Plan de '+esc(x.prenom)+'"><button type="button" class="cpp-back" data-cpp-ferme aria-label="Fermer et revenir à la liste"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Élèves</button>'+
+    '<div class="cpp-who"><span class="cpp-av">'+esc(ini)+'</span><span><b>'+esc(x.prenom)+(x.nom?' '+esc(String(x.nom).slice(0,1))+'.':'')+'</b><small>'+esc(ob.titre||'Objectif à poser')+'</small></span></div>'+
+    '<div class="cpp-o" role="tablist" aria-orientation="vertical">'+O.map(function(o){return '<button type="button" role="tab" data-cpp-o="'+o[0]+'" aria-selected="'+(o[0]===CPP.ong)+'"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+CPP_IC[o[0]]+'</svg>'+o[1]+(o[0] in ok&&!ok[o[0]]?'<i class="cpp-todo" title="Étape à faire"></i>':'')+'</button>'}).join('')+'</div>'+
+    '<div class="cpp-navb"><button type="button" class="cpp-x" data-cpp-tout aria-pressed="false">Tout afficher</button><p>Rien n\'est visible par '+esc(x.prenom||'l\'élève')+' tant que ce n\'est pas publié.</p></div></nav>'}
+function cppSide(x){var J=['D','L','M','M','J','V','S'],h='',i,sl=x._sl||[],sj=x._sj||[],dj={};sl.forEach(function(r){if(r.jour)dj[r.jour]=r.seance||'Séance'});
+  for(i=6;i>=0;i--){var d=jourLocal(-i),dt=new Date(d+'T12:00:00'),se=dj[d],j=sj.filter(function(y){return y.jour===d})[0];h+='<div class="cpp-d7 '+(se?'on':j?'vu':'')+'"><span>'+J[dt.getDay()]+'</span><b>'+(se?esc(String(se).slice(0,9)):j?'OFF':'·')+'</b></div>'}
+  var me=(x._me||[]).filter(function(m){return m.poids&&m.jour>=jourLocal(-7)}),pm=me.length?me.reduce(function(a,m){return a+(+m.poids||0)},0)/me.length:0,
+    me2=(x._me||[]).filter(function(m){return m.poids&&m.jour>=jourLocal(-14)&&m.jour<jourLocal(-7)}),pm2=me2.length?me2.reduce(function(a,m){return a+(+m.poids||0)},0)/me2.length:0,
+    pas=sj.filter(function(y){return y.pas&&y.jour>=jourLocal(-7)}),pa=pas.length?Math.round(pas.reduce(function(a,y){return a+(+y.pas||0)},0)/pas.length):0,
+    cm=sl.filter(function(r){return r.note&&!/^↺/.test(r.note)}).slice(0,4),b=(x._bi||[]).slice().sort(function(a,c){return (a.semaine_du||'')<(c.semaine_du||'')?1:-1})[0];
+  return '<aside class="cpp-side" aria-label="Suivi de '+esc(x.prenom)+'"><p class="cpp-t">Cette semaine</p><div class="cpp-7">'+h+'</div>'+
+    '<div class="cpp-k"><div><b>'+(pm?nb(pm,1)+' kg':'–')+'</b><span>poids moyen'+(pm&&pm2?' ('+(pm-pm2>0?'+':'')+nb(pm-pm2,1)+')':'')+'</span></div><div><b>'+(pa?pa.toLocaleString('fr-FR'):'–')+'</b><span>pas / jour</span></div></div>'+
+    '<p class="cpp-t">Dernier bilan</p><div class="cpp-cm">'+(b?'Semaine du '+jourCourt(b.semaine_du+'T12:00:00')+(b.traite_le?'':' · <b>à traiter</b>'):'Pas encore de bilan')+'</div>'+
+    '<p class="cpp-t">Commentaires de séance</p>'+(cm.length?cm.map(function(r){return '<div class="cpp-cm"><small>'+esc(jourCourt(r.jour+'T12:00:00'))+' · '+esc(r.exercice||'')+'</small>'+esc(String(r.note).slice(0,160))+'</div>'}).join(''):'<div class="cpp-cm soft">Aucun pour l\'instant.</div>')+'</aside>'}
 function cppX(){return (CO.l||[]).filter(function(y){return y.email===CPP.em})[0]}
 function cppOuvre(em,ong){var x=(CO.l||[]).filter(function(y){return y.email===em})[0];if(!x)return;CPP.em=em;if(ong)CPP.ong=ong;
   var host=$('#co-list');if(!host)return;if(CPP.node)CPP.node.remove();
   var d=document.createElement('div');d.className='cpp';d.setAttribute('data-email',em);d.setAttribute('role','dialog');d.setAttribute('aria-label','Plan de '+x.prenom);
   var pg=x._pg||[],e=pg.filter(function(p){return p.type==='entrainement'})[0],O=[['fiche','Fiche'],['obj','Objectif'],['entr','Entraînement'],['nutri','Nutrition'],['donnees','Données'],['bilan','Bilan']];
-  d.innerHTML='<div class="cpp-h"><button type="button" class="cpp-x" data-cpp-ferme>Fermer</button><h2>Plan de '+esc(x.prenom)+'</h2><button type="button" class="cpp-x" data-cpp-tout aria-pressed="false">Tout afficher</button><p class="cpp-st">Chaque onglet s\'enregistre avec son bouton. Rien n\'est visible par l\'élève tant que c\'est un brouillon.</p></div>'+
-    cppEtapes(x)+'<div class="cpp-o" role="tablist">'+O.map(function(o){return '<button type="button" role="tab" data-cpp-o="'+o[0]+'" aria-selected="'+(o[0]===CPP.ong)+'">'+o[1]+'</button>'}).join('')+'</div>'+
-    '<div class="cpp-c">'+
+  d.innerHTML=cppNav(x)+'<div class="cpp-c">'+
       '<div class="cpp-p" data-cpp-p="fiche"></div>'+
       '<div class="cpp-p" data-cpp-p="obj">'+cppObj(x)+'</div>'+
       '<div class="cpp-p" data-cpp-p="entr">'+cppEntr(x)+'</div>'+
       '<div class="cpp-p" data-cpp-p="nutri"><div class="cpp-nu"><section><h3>Semaine type et objectifs</h3><div class="co-et">'+coProgramme(x,'n')+'</div></section><section><h3>Plan alimentaire</h3><div class="cpl" data-cpl="'+esc(em)+'"><p class="soft">Chargement…</p></div></section><section>'+coComp(x).replace('<details class="co-et"','<details class="co-et" open')+'</section></div></div>'+
       '<div class="cpp-p" data-cpp-p="donnees">'+cppDonnees(x)+'</div>'+
       '<div class="cpp-p" data-cpp-p="bilan">'+cppBilan(x)+'</div>'+
-    '</div>';
+    '</div>'+cppSide(x);
   host.appendChild(d);CPP.node=d;document.body.classList.add('cpp-ouvert');cppFiche();cppOnglet(CPP.ong);
   var b=$('[data-cpl]',d);if(b)cplRendu(b);
   setTimeout(function(){$$('details[data-cqe],details[data-cpln]',d).forEach(function(z){z.open=true});pgSemTout(d);pgTaille(d)},30)}
@@ -7402,7 +7453,7 @@ function v258Pose(){var n=CPP.node,x=cppX();if(!n||!x)return;
     var mj=$('[data-nu="modej"]',nu);if(mj){var ma=function(){var ns=$('.nu-s',nu);if(ns)ns.classList.toggle('nu-cy',mj.checked)};ma();mj.addEventListener('change',ma)}
     var ex=coRepasPh(x)+coNutri(x);if(ex.replace(/\s/g,'')){var s2=document.createElement('section');s2.style.gridColumn='1/-1';s2.innerHTML='<h3>Photos de repas et micronutriments</h3>'+ex;nu.appendChild(s2)}}
   var en=$('[data-cpp-p="entr"]',n),e=(x._pg||[]).filter(function(p){return p.type==='entrainement'})[0];if(en&&e&&!$('.vt,.vt-2,[data-cpp-vol]',en)){var v=document.createElement('section');v.setAttribute('data-cpp-vol','');v.className='cpp-vol';v.innerHTML='<h3>Volume du programme</h3>'+volTable(e.contenu.jours,x);en.appendChild(v)}
-  var tb=$('.cpp-o [data-cpp-o="tableau"]',n);if(tb)tb.textContent='Tableau et courbes';
+  var tb=$('.cpp-o [data-cpp-o="tableau"]',n);if(tb&&!tb._ic){tb._ic=1;tb.innerHTML='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v14H4zM4 10h16M4 15h16M10 5v14"/></svg>Tableau et courbes'}
   var tp=$('[data-cpp-p="tableau"]',n);if(tp&&!$('[data-cpp-p="tableau"].cpp-cb',n)){var g='';try{g=graphe(x,x.email)||''}catch(z){}var c=document.createElement('div');c.className='cpp-p cpp-cb';c.setAttribute('data-cpp-p','tableau');c.hidden=tp.hidden;
     c.innerHTML='<div class="cpp-g"><section style="grid-column:1/-1"><h3>Courbes</h3>'+(g||'<p class="soft">Les courbes apparaissent dès qu\'il note son poids ou sa journée.</p>')+'</section>'+((coSuivi(x)+coCourbes(x)).replace(/\s/g,'')?'<section style="grid-column:1/-1"><h3>Mesures et charges</h3>'+coSuivi(x)+coCourbes(x)+'</section>':'')+'</div>';tp.parentNode.insertBefore(c,tp.nextSibling)}
   var dn=$('[data-cpp-p="donnees"] .cpp-g',n);if(dn&&!$('[data-cpp-phn]',dn))dn.insertAdjacentHTML('afterbegin','<p class="soft" data-cpp-phn style="grid-column:1/-1;margin:0;font-size:13px">Ses photos de bilan se comparent dans l\'onglet Bilan.</p>');
