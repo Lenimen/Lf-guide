@@ -151,14 +151,15 @@ body{background:#192E33;margin:0}
       <div class="big">
         <div class="label">C'est prêt</div>
         <h2>Ton verdict est calculé</h2>
-        <p>Ton verdict, puis ta marche à suivre (catégorie, fédération, échéance, shows, budget, prochaines étapes) et le guide. Dis-moi où te les envoyer, ils s'affichent tout de suite.</p>
+        <p>Ton verdict, puis ta marche à suivre (catégorie, fédération, échéance, shows, budget, prochaines étapes) et le guide. Dis-moi où je peux te répondre (Instagram ou WhatsApp) : ils s'affichent tout de suite, et je te réponds en personne avec tes réponses sous les yeux.</p>
       </div>
       <form class="box" id="gate" novalidate>
         <div class="f"><label for="g-prenom">Prénom</label><input type="text" id="g-prenom" autocomplete="given-name"></div>
-        <div class="f"><label for="g-email">E-mail</label><input type="email" id="g-email" autocomplete="email" inputmode="email"></div>
-        <div class="f"><label for="g-ig">Pseudo Instagram (facultatif)</label><input type="text" id="g-ig" autocapitalize="none" placeholder="@"></div>
+        <div class="f"><label for="g-ig">Ton pseudo Instagram</label><input type="text" id="g-ig" autocapitalize="none" placeholder="@"></div>
+        <div class="f"><label for="g-wa">Ou ton numéro WhatsApp</label><input type="tel" id="g-wa" autocomplete="tel" inputmode="tel" placeholder="+32 …"></div>
+        <div class="f"><label for="g-email">E-mail (facultatif)</label><input type="email" id="g-email" autocomplete="email" inputmode="email"></div>
         <input type="text" id="g-hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
-        <label class="consent" for="g-ok"><input type="checkbox" id="g-ok"> J'accepte que LF Coaching garde mes réponses et m'envoie des emails (conseils, contenus, offres). Désinscription en un clic à tout moment.</label>
+        <label class="consent" for="g-ok"><input type="checkbox" id="g-ok"> J'accepte que LF Coaching garde mes réponses et me recontacte (Instagram, WhatsApp ou e-mail) à propos de mon test. Je peux demander l'effacement à tout moment.</label>
         <button class="btn solid" type="submit">Voir mon verdict</button>
         <p class="msg" id="g-msg" role="status"></p>
       </form>
@@ -358,7 +359,8 @@ body{background:#192E33;margin:0}
       {k:"but",l:"Ce que je cherche",o:[["scene","Le présenter sur scène, devant des juges"],["physique","Surtout avoir un physique ouf, la scène est un plus"],["nsp","Je ne sais pas encore"]]},
       {k:"fier",l:"Aujourd'hui, je suis fier de mon physique",o:[["oui","Oui"],["moy","En partie"],["non","Pas vraiment"]],row:1},
       {k:"alim",l:"Mon rapport à l'alimentation aujourd'hui",o:[["ok","Serein"],["moy","Parfois compliqué"],["dur","Compliqué en ce moment"]],row:1},
-      {k:"deficit",l:"Un déficit calorique (une sèche)",o:[["jamais","Jamais fait"],["mal","Déjà fait, mal vécu"],["bien","Déjà fait, bien vécu"]],row:1}]},
+      {k:"deficit",l:"Un déficit calorique (une sèche)",o:[["jamais","Jamais fait"],["mal","Déjà fait, mal vécu"],["bien","Déjà fait, bien vécu"]],row:1},
+      {k:"paie",l:"Qui paierait ton accompagnement",o:[["moi","Moi"],["parents","Mes parents"],["partage","On partage"],["nsp","Je ne sais pas encore"]],row:1}]},
     {t:"Ce que tu suis aujourd'hui",h:"Une prépa se pilote avec des chiffres. Réponds à ce que tu fais vraiment, pas à ce que tu aimerais faire.",g:[
       {k:"s_seances",l:"Je note mes charges et mes répétitions à chaque séance",o:[["o","Oui"],["p","En partie"],["n","Non"]],row:1},
       {k:"s_nutri",l:"Je suis mes calories et mes macros",o:[["o","Oui"],["p","En partie"],["n","Non"]],row:1},
@@ -698,7 +700,7 @@ body{background:#192E33;margin:0}
         'Pourquoi la compète : '+({scene:'la présenter sur scène',physique:'surtout un physique ouf',nsp:'ne sait pas encore'}[a.but]||'')+' · fier du physique : '+({oui:'oui',moy:'en partie',non:'pas vraiment'}[a.fier]||'')+' · déficit : '+({jamais:'jamais fait',mal:'mal vécu',bien:'bien vécu'}[a.deficit]||'')+' · rapport à l\'alimentation : '+({ok:'serein',moy:'parfois compliqué',dur:'compliqué'}[a.alim]||''),
         'Situation : travail '+({ok:'laisse du temps',moy:'juste',non:'presque pas de temps'}[a.temps]||'')+' · stress '+({bas:'faible',moy:'moyen',haut:'élevé'}[a.stress]||'')+' · voyages/restos '+({rare:'rarement',parfois:'parfois',tjs:'presque tout le temps'}[a.deplace]||'')+' · blessure/restriction '+({non:'aucune',leger:'gérable',forte:'importante'}[a.blessure]||''),
         'Aide : '+({seul:'veut tout faire seul',conseil:'demande des conseils',deleguer:'prêt à déléguer'}[a.aide]||''),
-        'Ancienneté : '+a.anc+' · séances/sem : '+a.seances+' · quand : '+a.quand+' · pays : '+a.pays,
+        'Qui paie : '+({moi:'lui-même',parents:'ses parents',partage:'partagé',nsp:'à voir'}[a.paie]||'')+' · Ancienneté : '+a.anc+' · séances/sem : '+a.seances+' · quand : '+a.quand+' · pays : '+a.pays,
         'À renforcer : '+(r.gaps.length?r.gaps.join(' ; '):'rien de bloquant')];
       if(obj)T.push('','Mon objectif : '+obj);
       if($('rv-prog')&&$('rv-prog').checked)T.push('J\'ai un ancien programme à te montrer.');
@@ -728,19 +730,31 @@ body{background:#192E33;margin:0}
   /* ---------- Inscription : même webhook Make que le guide, type=scene ---------- */
   var HOOK='https://hook.eu1.make.com/yuj106tsuw4yoglspqcu4ee14zmbcmn1';
   // N'envoie que depuis la page publique (Systeme.io) : les aperçus et tests ne créent pas d'inscrits.
-  var LIVE=false&&/systeme\.io$|thelfmethod\.com$/.test(location.hostname); /* À RALLUMER (retirer « false&& ») quand la route type=scene existe dans le scénario Make 7754855 et que Leni a validé l'outil */
+  var LIVE=/systeme\.io$|thelfmethod\.com$/.test(location.hostname); /* À RALLUMER (retirer « false&& ») sur le « fusionne » de Leni : les réponses partent en type « score » (onglet Scores) et un « test terminé » dans Visites, sans modifier Make */
   $('gate').addEventListener('submit',function(e){
     e.preventDefault();
-    var pr=$('g-prenom').value.trim(),em=$('g-email').value.trim().toLowerCase(),ig=$('g-ig').value.trim().replace(/^@/,''),m=$('g-msg');
+    var pr=$('g-prenom').value.trim(),em=$('g-email').value.trim().toLowerCase(),ig=$('g-ig').value.trim().replace(/^@/,''),wa=$('g-wa').value.replace(/[^\d+]/g,''),m=$('g-msg');
     if($('g-hp').value)return;
-    if(!pr||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){m.textContent='Il me faut ton prénom et un mail valide.';return}
-    if(!$('g-ok').checked){m.textContent='Coche la case pour que je puisse t\'envoyer ta feuille de route.';return}
+    if(!pr){m.textContent='Il me faut ton prénom.';return}
+    if(em&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){m.textContent='Ton e-mail ne semble pas valide : corrige-le ou laisse-le vide.';return}
+    if(!ig&&wa.replace(/\D/g,'').length<8&&!em){m.textContent='Donne-moi au moins un moyen de te répondre : Instagram, WhatsApp ou e-mail.';return}
+    if(!$('g-ok').checked){m.textContent='Coche la case pour que je puisse te répondre.';return}
     S.prenom=pr;S.ok=1;save();
     var r=road(),a=S.a;
-    // La réponse sur les produits n'est jamais envoyée.
-    var d={type:'scene',prenom:pr,email:em,instagram:ig,sexe:a.sexe==='f'?'femme':'homme',age:a.age,anciennete:a.anc,seances:a.seances,taille:a.taille||'',poids:a.poids||'',seche:a.seche,gout:a.cat,categorie:$('r-cat').textContent,masse:a.masse||'',but:a.but||'',aide:a.aide||'',fier:a.fier||'',deficit:a.deficit||'',quotidien:a.vie||'',verdict:r.verdict,domaines:['base','suivi','analyse','mental','aide','vie','posing'].map(function(k){return k+':'+Math.round(r.D[k]*100)}).join(' '),pays:a.pays,voyage:a.voyage,quand:a.quand,echeance:$('r-when').textContent,source:SRC,consentement:'oui'};
-    if(LIVE){var b=new URLSearchParams();for(var k in d)b.append(k,d[k]==null?'':d[k]);
-      try{fetch(HOOK,{method:'POST',mode:'no-cors',body:b}).catch(function(){})}catch(err){}}
+    var key=em||('sans-email+'+(ig||wa.replace(/\D/g,''))+'@lf.invalid');
+    var CONTACT=(ig?'IG @'+ig:'')+(ig&&wa?' / ':'')+(wa?'WA '+wa:'');
+    var DN={base:'Base',suivi:'Suivi',analyse:'Analyse',mental:'Mental et projet',aide:'Aide',vie:'Cadre de vie',posing:'Posing'};
+    var faibles=Object.keys(DN).filter(function(k){return r.D[k]<.6}).map(function(k){return DN[k]}).join(', ')||'aucun';
+    var moy=Math.round(Object.keys(DN).reduce(function(t,k){return t+r.D[k]},0)/7*100);
+    var PAIE={moi:'lui-même',parents:'ses parents',partage:'partagé',nsp:'à voir'}[a.paie]||'';
+    // Jamais envoyé : produits dopants, blessure, alimentation. Mineur : contact gardé, aucun suivi commercial.
+    var manques='TEST PRÊT | '+r.verdict+(r.mineur?' | MINEUR : pas de suivi commercial':'')+' | contact : '+CONTACT+(em?' | mail : '+em:' | sans mail')+' | à renforcer : '+faibles+' | but : '+(a.but||'')+' | échéance : '+$('r-when').textContent+' | catégorie : '+$('r-cat').textContent+' | paie : '+PAIE+' | aide : '+(a.aide||'')+' | âge : '+a.age+' | ancienneté : '+a.anc+' | pays : '+(a.pays||'');
+    var d={type:'score',email:key,instagram:CONTACT,score:moy,profil:'Test prêt : '+r.verdict,source:SRC,manques:manques};
+    if(LIVE){
+      var post=function(o){var b=new URLSearchParams();for(var k in o)b.append(k,o[k]==null?'':o[k]);try{fetch(HOOK,{method:'POST',mode:'no-cors',body:b}).catch(function(){})}catch(err){}};
+      post(d);
+      post({type:'test',source:SRC,statut:'terminé',page:'scene'});
+    }
   });
 
   // Retour sur la page : la feuille de route déjà débloquée se rouvre directement
