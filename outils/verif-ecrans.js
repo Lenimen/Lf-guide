@@ -733,4 +733,45 @@ for(const W of [390,1280]){const p=await b.newPage({viewport:{width:W,height:900
   if(errs.length)o.push('erreurs JS : '+errs.join(' | '));
   if(o.length){pb++;log('✗ v255 : '+o.join(' ; '))}else log('✓ v255 : un seul menu (fiche dans la page en grand), page et séances centrées, exercices repliés qui s\'ouvrent au clic, semaine type avec jours OFF enregistrée, Remplacer depuis la banque');
   await p.close()}
+/* v256 (Leni 11/12) : vidéos d'exécution gardées dans l'appareil et envoyées par morceaux qui reprennent (Hugo : toute sa séance perdue, > 50 Mo),
+   bouton Désactiver qui marche dans la page en grand (Arnaud), photos dans la fiche vacuum. */
+{const p=await b.newPage({viewport:{width:1440,height:900}});const errs=[];p.on('pageerror',e=>errs.push(e.message));
+  await p.goto('http://localhost:'+PORT+'/');await p.waitForTimeout(800);
+  const o=[];
+  const r1=await p.evaluate(async()=>{const out=[];if(EX_MAX<500*1024*1024)out.push('limite vidéo encore à '+Math.round(EX_MAX/1048576)+' Mo');
+    if(typeof exFile!=='function'||typeof exqPompe!=='function'||typeof exqTus!=='function')return out.concat('file d\'envoi des vidéos absente');
+    const L={ins:[],up:[],req:[]};let coupe=false,off=0;
+    window.sb={storage:{from:()=>({upload:(ch,b)=>{L.up.push(ch);return Promise.resolve({data:{},error:null})}})},auth:{getSession:()=>Promise.resolve({data:{session:{access_token:'t'}}})},
+      from:t=>({insert:x=>{L.ins.push([t,x]);return Promise.resolve({error:null})},select:()=>({eq:()=>({maybeSingle:()=>Promise.resolve({data:null})})})})};sb=window.sb;
+    MOI.role='eleve';MOI.email='b@exemple.com';
+    window.fetch=(u,o2)=>{L.req.push(o2.method);if(coupe)return Promise.reject(new TypeError('réseau'));const h=k=>({location:'https://x.supabase.co/storage/v1/upload/resumable/abc','upload-offset':String(off)})[k.toLowerCase()];
+      if(o2.method==='POST'){off=0;return Promise.resolve({ok:true,status:201,headers:{get:h}})}if(o2.method==='HEAD')return Promise.resolve({ok:true,status:200,headers:{get:h}});
+      if(o2.method==='PATCH'){off=+o2.headers['upload-offset']+o2.body.size;if(off>=6*1024*1024&&L.cut===undefined){L.cut=1;coupe=true;return Promise.reject(new TypeError('coupé'))}return Promise.resolve({ok:true,status:204,headers:{get:h}})}};
+    const f=new File([new Uint8Array(14*1024*1024)],'serie.mov',{type:'video/quicktime'});
+    await exFile(f,'Squat','0.1');await new Promise(r=>setTimeout(r,300));
+    const b1=(document.getElementById('ex-env')||{}).textContent||'';if(!/gardée/.test(b1))out.push('coupure : bandeau ne dit pas que la vidéo est gardée ('+b1+')');
+    let J=await exqTous();if(J.length!==1||!J[0].url)out.push('coupure : vidéo pas gardée dans l\'appareil ('+J.length+')');if(L.ins.length)out.push('ligne executions écrite avant la fin de l\'envoi');
+    coupe=false;await exqPompe();await new Promise(r=>setTimeout(r,300));
+    J=await exqTous();if(J.length)out.push('vidéo restée en attente après la reprise');
+    if(L.req.filter(m=>m==='POST').length!==1)out.push('reprise : l\'envoi a recommencé du début ('+L.req.join(',')+')');if(L.req.indexOf('HEAD')<0)out.push('reprise sans demander où l\'envoi s\'était arrêté');
+    if(L.ins.length!==1||L.ins[0][0]!=='executions'||L.ins[0][1].exercice!=='Squat'||!/\.mov$/.test(L.ins[0][1].video_url))out.push('ligne executions absente ou fausse après l\'envoi');
+    const b2=(document.getElementById('ex-env')||{}).textContent||'';if(!/reçue par Leni/.test(b2))out.push('pas de « reçue par Leni » à la fin ('+b2+')');
+    await exFile(new File([new Uint8Array(1000)],'p.mp4',{type:'video/mp4'}),'Curl','1.1');await new Promise(r=>setTimeout(r,200));if(L.up.length!==1||L.ins.length!==2)out.push('petite vidéo : envoi simple raté');
+    window.fetch=(u,o2)=>Promise.resolve({ok:false,status:413,headers:{get:()=>null}});await exFile(new File([new Uint8Array(7*1024*1024)],'g.mov',{type:'video/quicktime'}),'Dips','2.1');await new Promise(r=>setTimeout(r,200));
+    const b3=(document.getElementById('ex-env')||{}).textContent||'';J=await exqTous();if(!/trop lourde/.test(b3)||!J.length||!J[0].trop)out.push('vidéo refusée par le serveur : pas de message clair');
+    const h=document.documentElement.innerHTML;if(!/q\.vid==='att'\?'…'/.test(h))out.push('série sans état « en attente »');
+    return out});
+  o.push(...r1);
+  await p.evaluate(([contenus,eleves,fx])=>{window.LF_TOUT_COACH=0;window.sb=eval('('+fx+')')(contenus,eleves);sb=window.sb;MOI.role='coach';QE_ETAT='fini';MOI.email='x@exemple.com';document.body.dataset.role='coach';if(window.appliquerRole)appliquerRole()},[contenus,ELEVES,faux.toString()]);
+  await p.evaluate(()=>{location.hash='#coach-eleves';route()});await p.waitForTimeout(1500);
+  const r2=await p.evaluate(async()=>{const tr=document.querySelector('#co-list tr[data-sel="b@exemple.com"]');if(!tr)return 'ligne élève absente';tr.click();await new Promise(r=>setTimeout(r,400));
+    const x=CO.l.filter(y=>y.email==='b@exemple.com')[0];x.actif=false;coachAffiche();cppFiche();const f=document.querySelector('.cpp [data-cpp-p=fiche] .co-el');
+    const bt=f&&f.querySelector('[data-co=actif]');x.actif=true;return !f||!f.classList.contains('off')||!bt||bt.textContent!=='Réactiver'?'élève désactivé : la fiche garde « Désactiver » (Arnaud, Leni 11/12)':''});if(r2)o.push(r2);
+  const r3=await p.evaluate(async()=>{cppOnglet('entr');await new Promise(r=>setTimeout(r,300));const e=document.querySelectorAll('.cpp .pg-e')[1]||document.querySelector('.cpp .pg-e');if(!e)return 'pas d\'exercice dans le programme';
+    const ch=()=>{const a=e.querySelector('.pg-act').getBoundingClientRect(),t=e.querySelector('.pg-n textarea').getBoundingClientRect();return a.bottom<=t.top+1};const f1=ch();pgOuvre(e);await new Promise(r=>setTimeout(r,100));const f2=ch();return f1&&f2?'':'Remplacer / Replier chevauchent le nom de l\'exercice ('+(f1?'':'replié ')+(f2?'':'ouvert')+', Leni 11/12)'});if(r3)o.push(r3);
+  const fv=fs.readFileSync(path.join(process.argv[3]||'/mnt/project-files/outils/app-lf/fiches','vacuum.html'),'utf8');const ph=(fv.match(/src="photos\/vacuum\/[^"]+"/g)||[]);
+  if(ph.length<6)o.push('fiche vacuum sans ses photos ('+ph.length+'/6)');ph.forEach(s=>{const f=s.slice(5,-1);if(!fs.existsSync(path.join(__dirname,'..','app',f)))o.push('photo absente du dépôt : '+f)});
+  if(errs.length)o.push('erreurs JS : '+errs.slice(0,3).join(' | '));
+  if(o.length){pb++;log('✗ v256 : '+o.join(' ; '))}else log('✓ v256 : vidéo gardée dans l\'appareil, envoi par morceaux qui reprend après une coupure, « reçue par Leni », trop lourde signalée ; Désactiver suit dans la fiche ; photos de la fiche vacuum');
+  await p.close()}
 log("webhooks Make interceptés (aucun envoyé) : "+(global.HOOKS||0));await b.close();srv.close();log("FIN "+pb);process.exit(pb?1:0)})();
