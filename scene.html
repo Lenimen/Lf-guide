@@ -357,6 +357,7 @@ body{background:#192E33;margin:0}
   function $(id){return document.getElementById(id)}
   var CLIENT=(location.hash==='#client'||/[?&]client=1/.test(location.search));
   var KEY=CLIENT?'lf-scene-v1-client':'lf-scene-v1',S={};
+  if(/[?&]reset=1/.test(location.search)){try{localStorage.removeItem('lf-scene-v1');localStorage.removeItem('lf-scene-v1-client')}catch(e){}}
   try{S=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){S={}}
   S.a=S.a||{};
   function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
