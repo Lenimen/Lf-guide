@@ -4400,6 +4400,8 @@ function csDerniere(n,SL,se,li){var k=exN(n),lk=csLieuK(li),t=function(x){return
     l=(SL||[]).filter(function(x){return exN(x.exercice)===k}).slice().sort(function(a,b){return t(a)<t(b)?1:t(a)>t(b)?-1:0}),
     sal=function(L){return lk?L.filter(function(x){return x.lieu&&csLieuK(x.lieu)===lk}):[]};
   if(!l.length)return null;
+  /* v259 (Leni 11/12 19 h 44 : « Les perfs de la semaine antérieure ne varient pas en fonction du lieu ») : un lieu choisi = seulement les perfs de ce lieu, puis les anciennes séances sans lieu ; jamais celles d'une autre salle (machines différentes) */
+  if(lk)l=l.filter(function(x){return !x.lieu||csLieuK(x.lieu)===lk});if(!l.length)return null;
   if(se){var ms=l.filter(function(x){return exN(x.seance)===exN(se)});if(ms.length)return sal(ms)[0]||ms[0]}
   return sal(l)[0]||l[0]}
 function csSuivante(jours,SL){if(!jours.length)return 0;var d=(SL||[])[0];if(!d)return 0;var k=exN(d.seance),i=jours.findIndex(function(j){var n=exN(j.nom);return n&&(n===k||k.indexOf(n)>=0||n.indexOf(k)>=0)});
