@@ -695,7 +695,7 @@ for(const W of [390,1280]){const p=await b.newPage({viewport:{width:W,height:900
   const r2=await p.evaluate(()=>{const o=[],d=document.querySelector('.cpp');if(!d)return ['clic sur un élève : la page en grand ne s\'ouvre pas'];const f=d.querySelector('[data-cpp-p=fiche]');if(!f||f.hidden)o.push('onglet Fiche absent ou fermé');
     if(!f||!f.querySelector('.co-el [data-co=save]')||!f.querySelector('[data-k=date_debut]'))o.push('fiche incomplète dans la page en grand');
     if(document.querySelectorAll('#co-list .co-el[data-email="b@exemple.com"]').length!==1)o.push('fiche en double');
-    const h=d.querySelector('.cpp-o').getBoundingClientRect();if(Math.abs((h.left+h.right)/2-innerWidth/2)>4)o.push('page en grand pas centrée ('+Math.round(h.left)+' / '+Math.round(innerWidth-h.right)+')');
+    /* v260 : menu à gauche, suivi à droite : le contenu est centré dans sa colonne */const cc=d.querySelector('.cpp-c').getBoundingClientRect(),h=f.getBoundingClientRect();if(Math.abs((h.left+h.right)/2-(cc.left+cc.right)/2)>12)o.push('page en grand pas centrée ('+Math.round(h.left-cc.left)+' / '+Math.round(cc.right-h.right)+')');if(!d.querySelector('.cpp-nav .cpp-o'))o.push('menu à gauche absent');
     const sm=f&&f.querySelector('.co-et>summary');if(sm&&!sm.offsetParent)o.push('sections de la fiche impossibles à déplier');return o});o.push(...r2);
   await p.screenshot({path:path.join(OUT,'v255-fiche-1440.png')});
   /* enregistrer depuis la fiche */
