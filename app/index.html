@@ -1150,6 +1150,9 @@ body:not([data-cosec=contenu]) #co-contenu{display:none!important}
 @media(min-width:900px){.cpp input[type=number],.cpp input[type=text],.cpp input[type=search],.cpp select,.cpp textarea{font-size:13px;padding:5px 8px;border-radius:2px}}
 @media(max-width:1100px){.cpp-side{display:none}}
 @media(max-width:760px){.cpp{flex-direction:column}.cpp-nav{flex:none;flex-direction:row;align-items:center;padding:calc(env(safe-area-inset-top) + 6px) 8px 6px;overflow-x:auto;gap:4px}.cpp-who,.cpp-navb{display:none}.cpp .cpp-o{flex-direction:row}.cpp .cpp-o button{min-height:36px;padding:0 10px;white-space:nowrap}.cpp .cpp-o button[aria-selected=true]{box-shadow:inset 0 -3px 0 #EBE3D0}.cpp-back{padding:0 8px}}
+.cpp .pg-e.pg-st-on .pg-f:has(>[data-pe=s]),.cpp .pg-e.pg-st-on .pg-f:has(>[data-pe=r]),.cpp .pg-e.pg-st-on .pg-f:has(>[data-pe=rep]),.cpp .pg-e.pg-st-on .pg-rirs{display:none}
+.cpp .pg-st{grid-column:1/-1}.cpp .pg-st table{width:100%;border-collapse:collapse;font-size:12px}.cpp .pg-st th{font-weight:600;color:var(--doux);text-align:left;padding:2px 4px;font-size:11px}.cpp .pg-st tbody th{width:38px;color:var(--creme);font-weight:700}
+.cpp .pg-st td{padding:2px 3px}.cpp .pg-st input{width:100%;min-height:30px;padding:4px 6px;font-size:13px;border-radius:2px}.cpp .pg-st td:last-child{width:28px}.cpp .pg-stx{border:0;background:none;color:var(--doux);font-size:16px;min-height:30px;cursor:pointer}.cpp .pg-st [data-st-plus]{margin-top:4px;font-size:13px}
 body.cpp-ouvert{overflow:hidden}
 /* v232 contournement iOS 26 (bug WebKit 297779) : après le clavier, la barre du bas et les éléments collés en bas restaient au milieu de l'écran. --ios-dy les replace. */
 .tabs,.cs-flot,.toast,.rec-barre{translate:0 var(--ios-dy,0px)}
@@ -7261,6 +7264,26 @@ var _pgExo255=pgExo;pgExo=function(e){e=e||{};var h=_pgExo255(e);
   h=h.replace('<label class="pg-f l4"><span>Exercice</span>','<label class="pg-f l4 pg-n"><span>Exercice</span>');
   var i=h.indexOf('</textarea></label>');if(i<0)return h;i+='</textarea></label>'.length;
   return h.slice(0,i)+'<p class="pg-res" data-pg-res>'+esc(pgResTxt(e))+'</p><span class="pg-act"><button type="button" class="lien pg-rmp" data-bq-a="remplacer">Remplacer</button><button type="button" class="pg-rpl" data-pg-rpl aria-label="Déplier ou replier l\'exercice"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></span>'+h.slice(i)};
+/* v261 (maquettes v2 validées par Leni 11/12 22 h 31) : dans la page du plan, séries, reps, repos et RIR se règlent dans un tableau, une ligne par série.
+   « + Série » recopie tous les réglages de la série juste au-dessus (Leni 11/12 22 h 31 : « si je rajoute une série, ça reprend les mêmes paramètres que la série juste au-dessus, pré-rempli »).
+   Le tableau écrit dans les champs d'avant (séries, reps, repos, RIR par série) : l'enregistrement et l'écran de l'élève ne changent pas. */
+function pgStLit(e){var n=nbSeries(e.s)||parseInt(e.s,10)||3,R=[],P=[],I=e.rirs||[],dft=csRirC(intens(e));n=Math.min(20,Math.max(1,n));
+  var sx=String(e.s||''),re=/(\d+)\s*[×x]\s*(\d+(?:\s*[-–à]\s*\d+)?)/gi,m;if(/[×x]\s*\d/.test(sx))while((m=re.exec(sx)))for(var k=0;k<+m[1];k++)R.push(m[2].replace(/\s/g,'').replace('–','-'));
+  if(!R.length)String(e.r||'').split('/').forEach(function(q){q=q.trim();if(!q)return;var z=q.match(/^(\d+)\s*x\s*(.+)$/i);if(z)for(var k=0;k<+z[1];k++)R.push(z[2].trim());else R.push(q)});
+  String(e.rep||'').split('/').forEach(function(q){q=q.trim();if(q)P.push(q)});
+  var L=[];for(var i=0;i<n;i++)L.push({r:R.length?(R[i]||R[R.length-1]):'',p:P.length?(P[i]||P[P.length-1]):'',i:I[i]!=null&&String(I[i])!==''?String(I[i]):(dft==='–'?'':dft)});return L}
+function pgStRow(z,i){return '<tr><th>'+(i+1)+'</th><td><input type="text" data-st="r" value="'+esc(z.r)+'" placeholder="8-10" aria-label="Reps série '+(i+1)+'"></td><td><input type="text" inputmode="numeric" data-st="i" value="'+esc(z.i)+'" placeholder="–" aria-label="RIR série '+(i+1)+'"></td><td><input type="text" data-st="p" value="'+esc(z.p)+'" placeholder="2\'00" aria-label="Repos série '+(i+1)+'"></td><td><button type="button" class="pg-stx" data-st-x aria-label="Retirer la série '+(i+1)+'">×</button></td></tr>'}
+function pgStHtml(e){return '<div class="pg-f l4 pg-st"><table><thead><tr><th>Série</th><th>Reps</th><th>RIR</th><th>Repos</th><th></th></tr></thead><tbody>'+pgStLit(e).map(pgStRow).join('')+'</tbody></table><button type="button" class="lien" data-st-plus>+ Série</button></div>'}
+function pgStJoin(L){L=L.map(function(v){return v.trim()});if(!L.some(Boolean))return '';return L.every(function(v){return v===L[0]})?L[0]:L.join(' / ')}
+function pgStEcrit(pe){var tr=$$('.pg-st tbody tr',pe),g=function(k){return tr.map(function(t){return $('[data-st='+k+']',t).value})},set=function(k,v){var i=$('[data-pe='+k+']',pe);if(i)i.value=v};
+  tr.forEach(function(t,i){t.firstChild.textContent=i+1});set('s',String(tr.length));set('r',pgStJoin(g('r')));set('rep',pgStJoin(g('p')));
+  var I=g('i'),bx=$('[data-pe-rirs]',pe);if(bx)bx.innerHTML=pgRirsHtml(I,tr.length);
+  var s=$('[data-pe=s]',pe);if(s)s.dispatchEvent(new Event('input',{bubbles:true}));var rs=$('[data-pg-res]',pe);if(rs)rs.textContent=pgResTxt(pgResLit(pe))}
+var _pgExo261=pgExo;pgExo=function(e){e=e||{};var h=_pgExo261(e);if(h.indexOf('<div class="pg-f l4 pg-rirs">')<0)return h;return h.replace('<div class="pg-e"','<div class="pg-e pg-st-on"').replace('<div class="pg-f l4 pg-rirs">',pgStHtml(e)+'<div class="pg-f l4 pg-rirs">')};
+document.addEventListener('input',function(e){var t=e.target;if(t.matches&&t.matches('.pg-st [data-st]'))pgStEcrit(t.closest('.pg-e'))});
+document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-st-plus],[data-st-x]');if(!t)return;var pe=t.closest('.pg-e'),tb=pe&&$('.pg-st tbody',pe);if(!tb)return;
+  if(t.hasAttribute('data-st-plus')){if(tb.children.length>=20)return;var l=tb.lastElementChild,z=l?{r:$('[data-st=r]',l).value,i:$('[data-st=i]',l).value,p:$('[data-st=p]',l).value}:{r:'',i:'',p:''};tb.insertAdjacentHTML('beforeend',pgStRow(z,tb.children.length))}
+  else{if(tb.children.length<=1)return;tb.removeChild(t.closest('tr'))}pgStEcrit(pe)});
 function pgOuvre(pe){var r=pe.closest('.cpp');if(!r||pe.classList.contains('ouv'))return;$$('.pg-e.ouv',r).forEach(function(z){z.classList.remove('ouv')});pe.classList.add('ouv');setTimeout(function(){pgTaille(pe)},10)}
 document.addEventListener('click',function(e){var t=e.target;if(!t.closest)return;var rp=t.closest('[data-pg-rpl]');if(rp){var p0=rp.closest('.pg-e');if(p0){if(p0.classList.contains('ouv'))p0.classList.remove('ouv');else pgOuvre(p0)}return}
   var pe=t.closest('.cpp .pg-e');if(!pe||t.closest('.pg-act,.bq-sug'))return;pgOuvre(pe)});
