@@ -387,6 +387,7 @@ body{background:#192E33;margin:0}
     {t:"Quel posing t'attire le plus ?",h:"Le premier critère, c'est ton goût : les poses de la catégorie que tu as envie de présenter.",g:[{k:"cat",cat:1}]},
     {t:"Pourquoi une compétition ?",h:"Pas de bonne ou de mauvaise réponse : ça change juste ce qu'on te conseille.",g:[
       {k:"but",l:"Ce que je cherche",o:[["scene","Le présenter sur scène, devant des juges"],["physique","Surtout avoir un physique ouf, la scène est un plus"],["nsp","Je ne sais pas encore"]]},
+      {k:"att",l:"Mon état d'esprit",o:[["perf","Je veux performer tout de suite : perdre me ferait mal"],["exp","Je veux une première expérience, pour voir si ça vaut la peine de m'investir des années"],["nsp","Je ne sais pas encore"]]},
       {k:"fier",l:"Aujourd'hui, je suis fier de mon physique",o:[["oui","Oui"],["moy","En partie"],["non","Pas vraiment"]],row:1},
       {k:"alim",l:"Mon rapport à l'alimentation aujourd'hui",o:[["ok","Serein"],["moy","Parfois compliqué"],["dur","Compliqué en ce moment"]],row:1},
       {k:"deficit",l:"Un déficit calorique (une sèche)",o:[["jamais","Jamais fait"],["mal","Déjà fait, mal vécu"],["bien","Déjà fait, bien vécu"]],row:1}]},
@@ -584,12 +585,12 @@ body{background:#192E33;margin:0}
     D.aide=(a.aide==='deleguer'?1:a.aide==='conseil'?.7:.3);
     r.D=D;
     var TXT={base:"ta base : plus de muscle et un point de départ plus proche avant la sèche",suivi:"ton suivi : carnet de séances, calories et macros, dépense, alimentation ajustée à l'entraînement",analyse:"ton analyse : voir tes progrès en chiffres, prendre du recul chaque semaine, ajuster",posing:"ton posing : travailler souvent et connaître les poses de ta catégorie et de ta fédération",mental:"ton projet : savoir pourquoi tu montes sur scène, et comment tu vis un déficit",vie:"ton cadre de vie : du temps, moins de stress et de charge mentale, des déplacements et des repas au restaurant qu'on peut cadrer, du sommeil",aide:"ta façon de te faire aider : poser des questions, déléguer, avoir un regard extérieur"};
-    var gaps=[];['base','suivi','analyse','mental','aide','vie','posing'].forEach(function(k){if(D[k]<.6)gaps.push(TXT[k])});
+    var gaps=[];['suivi','analyse','mental','aide','vie','posing'].forEach(function(k){if(D[k]<.6)gaps.push(TXT[k])});
     if(a.blessure==='forte')gaps.push("ta blessure ou ta restriction : fais-la évaluer par un professionnel de santé avant de te lancer, elle change le plan");
     r.gaps=gaps;
     // off (construire d'abord) : base trop faible ; process : le cadre manque ; prêt sinon
     r.alim=(a.alim==='dur');
-    r.verdict=(r.dope||r.alim||a.anc==='0'||(a.anc==='1'&&a.masse==='peu')||a.seche==='loin'||D.base<.45)?'pas':(gaps.length>=3||D.suivi<.35||D.analyse<.35?'presque':(gaps.length?'oui_mais':'pret'));
+    r.verdict=(r.alim)?'pas':(gaps.length>=3||D.suivi<.35||D.analyse<.35?'presque':(gaps.length?'oui_mais':'pret'));
     return r;
   }
   function li(ol,html){var e=document.createElement('li');e.innerHTML=html;ol.appendChild(e)}
@@ -743,7 +744,7 @@ body{background:#192E33;margin:0}
         'Domaines : '+Object.keys(DNN).map(function(k){return DNN[k]+' '+LB(r.D[k])}).join(' · '),
         'Pourquoi la compète : '+({scene:'la présenter sur scène',physique:'surtout un physique ouf',nsp:'ne sait pas encore'}[a.but]||'')+' · fier du physique : '+({oui:'oui',moy:'en partie',non:'pas vraiment'}[a.fier]||'')+' · déficit : '+({jamais:'jamais fait',mal:'mal vécu',bien:'bien vécu'}[a.deficit]||'')+' · rapport à l\'alimentation : '+({ok:'serein',moy:'parfois compliqué',dur:'compliqué'}[a.alim]||''),
         'Situation : travail '+({ok:'laisse du temps',moy:'juste',non:'presque pas de temps'}[a.temps]||'')+' · stress '+({bas:'faible',moy:'moyen',haut:'élevé'}[a.stress]||'')+' · voyages/restos '+({rare:'rarement',parfois:'parfois',tjs:'presque tout le temps'}[a.deplace]||'')+' · blessure/restriction '+({non:'aucune',leger:'gérable',forte:'importante'}[a.blessure]||''),
-        'Déjà coaché : '+({non:'jamais',fini:'oui, terminé',en:'oui, en ce moment'}[a.coache]||'')+(a.bloque?' · Ce qui le bloque : '+String(a.bloque).replace(/\s+/g,' ').slice(0,300):''),
+        'État d\'esprit : '+({perf:'veut performer tout de suite',exp:'première expérience',nsp:'ne sait pas'}[a.att]||'')+' · Déjà coaché : '+({non:'jamais',fini:'oui, terminé',en:'oui, en ce moment'}[a.coache]||'')+(a.bloque?' · Ce qui le bloque : '+String(a.bloque).replace(/\s+/g,' ').slice(0,300):''),
         'Aide : '+({seul:'veut tout faire seul',conseil:'demande des conseils',deleguer:'prêt à déléguer'}[a.aide]||''),
         'Ancienneté : '+a.anc+' · séances/sem : '+a.seances+' · quand : '+a.quand+' · pays : '+a.pays,
         'À renforcer : '+(r.gaps.length?r.gaps.join(' ; '):'rien de bloquant')];
