@@ -411,7 +411,9 @@ body{background:#192E33;margin:0}
       {k:"blessure",l:"Blessure ou restriction (médicale, alimentaire, autre)",o:[["non","Aucune"],["leger","Oui, gérable"],["forte","Oui, importante"]],row:1},
       {k:"aide",l:"Pour ma prépa",o:[["seul","Je veux tout faire seul"],["conseil","Je demande des conseils quand je bloque"],["deleguer","Je suis prêt à déléguer et à me faire accompagner"]]},
       {k:"sommeil",l:"Je dors en moyenne 7 heures ou plus",o:[["o","Oui"],["p","En partie"],["n","Non"]],row:1}]},
-    {t:"Où en es-tu avec les produits dopants ?",h:"Cette réponse reste sur ton téléphone, elle ne m'est pas envoyée. Elle sert seulement à savoir quelles fédérations te sont ouvertes.",g:[{k:"nat",o:[["tjs","Je n'en ai jamais pris"],["10+","J'ai arrêté depuis 10 ans ou plus"],["-10","J'ai arrêté depuis moins de 10 ans"],["now","J'en prends actuellement"]]}]},
+    {t:"Ton parcours",h:"Ça me permet de te répondre vraiment, pas avec un message tout fait.",g:[
+      {k:"coache",l:"As-tu déjà été coaché ?",o:[["non","Jamais"],["fini","Oui, c'est terminé"],["en","Oui, je le suis en ce moment"]]},
+      {k:"bloque",txt:1,l:"Ce qui te bloque le plus aujourd'hui (facultatif)"}]},
     {t:"Où vis-tu, et quand te vois-tu sur scène ?",h:"Dis ce que tu as en tête, je te dirai si c'est réaliste.",g:[
       {k:"pays",l:"Je vis en",o:[["BE","Belgique"],["FR","France"],["LU","Luxembourg"],["CH","Suisse"],["XX","Ailleurs"]],row:1},
       {k:"voyage",l:"Pour ma première compète",o:[["pres","Le plus près possible"],["europe","Prêt à voyager en Europe"],["monde","Prêt à aller partout dans le monde"]]},
@@ -432,6 +434,11 @@ body{background:#192E33;margin:0}
     q.g.forEach(function(g){
       var w=document.createElement('div');w.className='grp';
       if(g.l){var l=document.createElement('span');l.className='label';l.textContent=g.l;w.appendChild(l)}
+      if(g.txt){
+        w.innerHTML='<label class="label" for="n-bloque">'+g.l+'</label><textarea id="n-bloque" rows="3" maxlength="400" style="width:100%;font:16px var(--body);color:var(--ink);background:var(--champ);border:1px solid transparent;border-radius:12px;padding:12px 14px"></textarea>';
+        box.appendChild(w);var tb=$('n-bloque');tb.value=S.a.bloque||'';tb.oninput=function(){S.a.bloque=tb.value;save()};
+        return;
+      }
       if(g.num){
         w.innerHTML='<span class="label">Facultatif</span><div class="two"><div class="f"><label for="n-taille">Taille (cm)</label><input type="number" id="n-taille" inputmode="numeric" min="130" max="220"></div><div class="f"><label for="n-poids">Poids (kg)</label><input type="number" id="n-poids" inputmode="decimal" min="35" max="200"></div></div>';
         box.appendChild(w);
@@ -562,7 +569,7 @@ body{background:#192E33;margin:0}
     r.totTxt=(/^[ao]/.test(MOIS[d.getMonth()])?"d'":"de ")+MOIS[d.getMonth()]+' '+d.getFullYear();
     r.debutant=(a.anc==='0');
     r.d2028=r.debutant||d.getFullYear()>2027||(d.getFullYear()===2027&&d.getMonth()>=10);
-    r.mineur=(a.age==='m18');r.dope=(a.nat==='now');r.wnbf=(a.nat==='tjs'||a.nat==='10+');
+    r.mineur=(a.age==='m18');r.dope=false;r.wnbf=true;
     // Verdict « prêt à faire ta compétition ? » (Leni 06/12/2026) : 6 domaines, chacun de 0 à 100 %. Réponses : o = oui (2), p = en partie (1), n = non (0).
     var V={o:2,p:1,n:0},sc=function(ks){var t=0,m=0;ks.forEach(function(k){if(a[k]!=null){t+=V[a[k]];m+=2}});return m?t/m:0};
     var D={};
@@ -676,7 +683,7 @@ body{background:#192E33;margin:0}
       if(a.quand==='2028'&&!r.d2028)wn=(wn?wn+" ":"")+"Tu visais 2028 : bonne nouvelle, 2027 est jouable si tu le veux.";
     }
     if(r.mineur)wn=(wn?wn+" ":"")+"Monter sur scène avant 18 ans, c'est tout à fait possible : regarde la classe teen ou junior de ta fédération et l'âge minimum dans son règlement.";
-    var VH={pret:"Tu es prêt à faire ta compétition",oui_mais:"Oui, mais fais attention à "+(r.gaps.length>1?"deux points":"un point"),presque:"Pas encore : il te manque du cadre et des process",pas:r.dope?"Pas en fédération naturelle":r.alim?"Pas maintenant : ton rapport à l'alimentation d'abord":"Pas maintenant : une période de construction d'abord"};
+    var VH={pret:"Tu es prêt à faire ta compétition",oui_mais:"Oui, mais fais attention à "+(r.gaps.length>1?"deux points":"un point"),presque:"Tu as du travail : il te manque du cadre et des process",pas:r.dope?"Pas en fédération naturelle":r.alim?"Pas maintenant : ton rapport à l'alimentation d'abord":"Tu as du travail : une période de construction d'abord"};
     head=VH[r.verdict];
     var ALL=" Un projet de compète, c'est la construction, la sèche, le jour J et l'après : la phase de récupération après la scène (en surplus, ou au minimum au maintien) et le retour à la vie normale. Le but est d'y arriver et d'en sortir en bonne santé.";
     if(r.verdict==='pret')sub="Ta base, ton suivi, ton analyse et ton cadre tiennent la route : tu peux te lancer dans une préparation, la tenir et la mener jusqu'à l'après."+ALL;
@@ -736,6 +743,7 @@ body{background:#192E33;margin:0}
         'Domaines : '+Object.keys(DNN).map(function(k){return DNN[k]+' '+LB(r.D[k])}).join(' · '),
         'Pourquoi la compète : '+({scene:'la présenter sur scène',physique:'surtout un physique ouf',nsp:'ne sait pas encore'}[a.but]||'')+' · fier du physique : '+({oui:'oui',moy:'en partie',non:'pas vraiment'}[a.fier]||'')+' · déficit : '+({jamais:'jamais fait',mal:'mal vécu',bien:'bien vécu'}[a.deficit]||'')+' · rapport à l\'alimentation : '+({ok:'serein',moy:'parfois compliqué',dur:'compliqué'}[a.alim]||''),
         'Situation : travail '+({ok:'laisse du temps',moy:'juste',non:'presque pas de temps'}[a.temps]||'')+' · stress '+({bas:'faible',moy:'moyen',haut:'élevé'}[a.stress]||'')+' · voyages/restos '+({rare:'rarement',parfois:'parfois',tjs:'presque tout le temps'}[a.deplace]||'')+' · blessure/restriction '+({non:'aucune',leger:'gérable',forte:'importante'}[a.blessure]||''),
+        'Déjà coaché : '+({non:'jamais',fini:'oui, terminé',en:'oui, en ce moment'}[a.coache]||'')+(a.bloque?' · Ce qui le bloque : '+String(a.bloque).replace(/\s+/g,' ').slice(0,300):''),
         'Aide : '+({seul:'veut tout faire seul',conseil:'demande des conseils',deleguer:'prêt à déléguer'}[a.aide]||''),
         'Ancienneté : '+a.anc+' · séances/sem : '+a.seances+' · quand : '+a.quand+' · pays : '+a.pays,
         'À renforcer : '+(r.gaps.length?r.gaps.join(' ; '):'rien de bloquant')];
