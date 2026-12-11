@@ -107,6 +107,44 @@ body{background:#192E33;margin:0}
 .lfs .cat b{font-family:var(--display);letter-spacing:.05em;text-transform:uppercase}
 .lfs footer{margin-top:28px;padding-top:16px;border-top:1px solid var(--line);font-size:12px;color:var(--ink-soft);line-height:1.5}
 @media (max-width:420px){.lfs .opts.pics b{font-size:11px;letter-spacing:.02em}}
+/* DA actuelle de l'app (goûts de Leni 05/12 et 11/12) : Outfit partout, titres en casse normale, champs pétrole plus clair et arrondis, boutons pilule, un seul bouton plein par écran, déplier avec une flèche */
+.lfs{--body:"Outfit","Helvetica Neue",Arial,sans-serif;--champ:#26444B;--carte:#1F383E;--filet:rgba(235,227,208,.12);font-size:16px}
+.lfs h1,.lfs h2,.lfs h3{text-transform:none;letter-spacing:-.01em;line-height:1.1}
+.lfs .hero h1 em{background:none;color:var(--ink);padding:0;line-height:inherit;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px;text-decoration-color:rgba(235,227,208,.4)}
+.lfs .top{border-bottom:1px solid var(--filet)}
+.lfs.inapp .top{display:none}
+.lfs.inapp .wrap{padding-top:8px}
+.lfs .gets,.lfs .gets li,.lfs .step,.lfs details,.lfs details:last-of-type,.lfs footer{border-color:var(--filet)}
+.lfs .box{background:var(--carte);border:1px solid var(--filet);border-radius:18px}
+.lfs .btn{border-radius:999px;border:0;text-transform:none;letter-spacing:.01em;font:600 16px var(--body)}
+.lfs .btn.solid{background:var(--ink);color:var(--paper)}
+.lfs .btn.ghost{background:transparent;color:var(--ink);border:1px solid rgba(235,227,208,.32)}
+.lfs .big .btn.solid{background:var(--paper);color:var(--ink)}
+.lfs .big .btn.ghost{color:var(--paper);border-color:rgba(25,46,51,.35)}
+.lfs .bar,.lfs .bar i{border-radius:999px}
+.lfs .opt{background:var(--carte);border:1px solid var(--filet);border-radius:12px;font-family:var(--body)}
+.lfs .opt b{text-transform:none;letter-spacing:0;font-weight:600;font-size:16px}
+.lfs .opt[aria-pressed=true]{background:var(--ink);border-color:var(--ink)}
+.lfs .opts.pics .opt{overflow:hidden;border-radius:14px}
+.lfs .opts.pics b{font-size:13px}
+.lfs input[type=number],.lfs input[type=text],.lfs input[type=email],.lfs input[type=tel]{width:100%;font:16px var(--body);color:var(--ink);background:var(--champ);border:1px solid transparent;border-radius:12px;padding:12px 14px;min-height:50px;-webkit-appearance:none;appearance:none}
+.lfs input:focus{outline:0;border-color:rgba(235,227,208,.5)}
+.lfs .big{border-radius:18px;font-family:var(--body)}
+.lfs .big input[type=text]{background:rgba(25,46,51,.08);color:var(--paper);border-color:rgba(25,46,51,.18)}
+.lfs .big input::placeholder{color:rgba(25,46,51,.5)}
+.lfs .big .f label{color:var(--paper);opacity:.7}
+.lfs .offer,.lfs .shows li{border-radius:12px}
+.lfs .shows .d,.lfs .step .v,.lfs .cat b{text-transform:none;letter-spacing:0}
+.lfs summary{text-transform:none;letter-spacing:0;font-weight:600;font-size:17px}
+.lfs summary::after{content:"";margin-left:auto;width:9px;height:9px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-3px);transition:transform .2s;flex:none}
+.lfs details[open]>summary::after{content:"";transform:rotate(-135deg) translateY(-3px)}
+.lfs details.poses{border:1px solid var(--filet);border-radius:12px;padding:0 14px;margin-top:4px;background:var(--carte)}
+.lfs details.poses .label{margin:14px 0 8px}
+.lfs .thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;margin-bottom:6px}
+.lfs .thumbs figure{margin:0;display:grid;gap:4px}
+.lfs .thumbs img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:top;border-radius:10px;display:block}
+.lfs .thumbs figcaption{font-size:11px;color:var(--ink-soft);line-height:1.3}
+.lfs .consent input{accent-color:var(--ink);width:18px;height:18px}
 </style>
 
 <div class="lfs" id="lfs">
@@ -200,7 +238,7 @@ body{background:#192E33;margin:0}
       <div class="big">
         <div class="label">Pour aller plus loin</div>
         <h2>Fais revoir ton objectif par Leni</h2>
-        <p>Je regarde ton résultat, tes photos et, si tu veux, ton ancien programme, puis je te propose quelque chose de correct. Tu verras ensuite si tu veux le mettre en place avec moi. C'est gratuit.</p>
+        <p id="rv-p">Je regarde ton résultat, tes photos et, si tu veux, ton ancien programme, puis je te propose quelque chose de correct. Tu verras ensuite si tu veux le mettre en place avec moi. C'est gratuit.</p>
         <div class="f"><label for="rv-obj">Ton objectif, en une phrase</label><input type="text" id="rv-obj" maxlength="200" placeholder="Ex. monter sur scène en Men's Physique à l'automne 2027"></div>
         <label class="consent" for="rv-prog"><input type="checkbox" id="rv-prog"> J'ai un ancien programme que je peux te montrer</label>
         <ol class="small">
@@ -210,6 +248,8 @@ body{background:#192E33;margin:0}
         </ol>
         <p class="soft small" id="rv-minor">Moins de 18 ans : demande d'abord à un parent avant d'envoyer des photos.</p>
         <button class="btn solid" id="rv-go" type="button">Copier mon résumé et écrire à Leni</button>
+        <a class="btn ghost" id="cta-app" href="https://lfauconnier27.systeme.io/98dd870d?source=outil-scene" target="_blank" rel="noopener">Ou réserver un appel</a>
+        <p class="soft small" id="o-c" hidden></p>
       </div>
     </section>
 
@@ -220,19 +260,6 @@ body{background:#192E33;margin:0}
         <p>Copie ce texte et envoie-le-moi sur WhatsApp. On s'en sert à l'appel pour poser ta timeline et confirmer ton objectif.</p>
         <textarea id="r-sum" readonly rows="12" style="width:100%;background:#122E33;color:#EBE3D0;border:1px solid #3A5359;padding:12px;font:13px/1.5 Verdana,sans-serif"></textarea>
         <button class="btn solid" id="r-copy" type="button">Copier le résumé</button>
-      </div>
-    </section>
-
-    <section id="r-offer-wrap">
-      <div class="offer">
-        <div class="label" id="o-label">Sur scène en 2027</div>
-        <h2 id="o-h">Je paie ta compète</h2>
-        <p id="o-p">Si tu démarres mon accompagnement (payant) pour préparer ta compète et que tu montes sur scène en 2027, je te rembourse tes frais (licence, inscription, test antidopage, tan) jusqu'à 400 €. Le prix de la compète ne doit pas être la raison qui t'empêche de monter.</p>
-        <p class="soft small" id="o-c">Conditions : être en accompagnement avec moi (payant, le prix se voit en appel), fédération naturelle testée, remboursé sur reçus après la scène.</p>
-        <p class="small" id="o-m" hidden>Tu as moins de 18 ans : un parent valide le contrat avec toi. <a data-src href="https://lfauconnier27.systeme.io/5e2d6ea8?g=parents" target="_blank" rel="noopener">La page à lui montrer</a>.</p>
-        <a class="btn solid" id="cta-dm" href="https://ig.me/m/leni_fit_" target="_blank" rel="noopener">Écris-moi SCÈNE en DM</a>
-        <a class="btn ghost" id="cta-app" href="https://lfauconnier27.systeme.io/98dd870d?source=outil-scene" target="_blank" rel="noopener">Revoir ma marche à suivre en appel</a>
-        <p class="soft small">Ton verdict et ta marche à suivre disent quoi viser et quand. Le comment (ton plan de prépa, tes calories, ta dernière semaine, la correction de ton posing), on le construit ensemble.</p>
       </div>
     </section>
 
@@ -335,10 +362,12 @@ body{background:#192E33;margin:0}
 
   // Source : ?source=xxx de la page, ajoutée aux liens sortants (comme hub.html et potentiel.html)
   var src='';try{var q=new URLSearchParams(location.search).get('source');if(q&&/^[\w-]{1,40}$/.test(q))src=q}catch(e){}
+  try{if(window.self!==window.top)root.classList.add('inapp')}catch(e){root.classList.add('inapp')}
   var SRC=(src?src+'-':'')+'outil-scene';
   root.querySelectorAll('#cta-app,a[data-src]').forEach(function(a){try{var u=new URL(a.href);u.searchParams.set('source',SRC);a.href=u.toString()}catch(e){}});
 
-  var IMG='https://cdn.jsdelivr.net/gh/lenimen/lf-guide@main/media/posing/';
+  var IMG='https://raw.githubusercontent.com/Lenimen/Lf-guide/main/media/posing/';
+  var POSES={mp:[['face','De face'],['dos','De dos'],['profil-1','Profil'],['profil-2','Profil, bras']],cp:[['face','De face'],['double-biceps-face','Double biceps'],['dos','De dos'],['double-biceps-dos','Double biceps, dos'],['profil-1','Profil'],['side-triceps','Triceps de profil'],['abdos-cuisses','Abdos et cuisses']],bb:[['face','De face'],['double-biceps-face','Double biceps'],['front-lat-spread','Front lat spread'],['side-chest','Side chest'],['back-lat-spread','Back lat spread'],['dos','De dos'],['side-triceps','Side triceps'],['abdos-cuisses','Abdos et cuisses'],['most-muscular','Most muscular']]};
 
   /* ---------- Les questions ---------- */
   var CAT_H=[["mp","Men's Physique","Haut du corps, forme en V, short de bain",IMG+"mp-face.jpg"],["cp","Classic Physique","Lignes, proportions, poses classiques",IMG+"cp-double-biceps-face.jpg"],["bb","Bodybuilding","Masse, densité, toutes les poses",IMG+"bb-double-biceps-face.jpg"]];
@@ -354,18 +383,17 @@ body{background:#192E33;margin:0}
       {k:"masse",l:"Ma masse musculaire",o:[["peu","Encore légère"],["ok","Correcte"],["bcp","Importante pour mon gabarit"]]},
       {k:"seche",l:"Mon niveau de gras",o:[["sec","Assez sec","Mes abdos sont visibles sans contracter fort"],["moyen","Entre les deux","Un peu de gras, on devine mes abdos"],["gras","Du gras à perdre","Mes abdos ne sont pas visibles"],["loin","Beaucoup de poids à perdre","Je pars de loin, en net surpoids"]]},
       {k:"mesures",num:1}]},
-    {t:"Quel physique t'attire le plus ?",h:"Le premier critère, c'est ton goût : la catégorie que tu as envie de présenter.",g:[{k:"cat",cat:1}]},
+    {t:"Quel posing t'attire le plus ?",h:"Le premier critère, c'est ton goût : les poses de la catégorie que tu as envie de présenter.",g:[{k:"cat",cat:1}]},
     {t:"Pourquoi une compétition ?",h:"Pas de bonne ou de mauvaise réponse : ça change juste ce qu'on te conseille.",g:[
       {k:"but",l:"Ce que je cherche",o:[["scene","Le présenter sur scène, devant des juges"],["physique","Surtout avoir un physique ouf, la scène est un plus"],["nsp","Je ne sais pas encore"]]},
       {k:"fier",l:"Aujourd'hui, je suis fier de mon physique",o:[["oui","Oui"],["moy","En partie"],["non","Pas vraiment"]],row:1},
       {k:"alim",l:"Mon rapport à l'alimentation aujourd'hui",o:[["ok","Serein"],["moy","Parfois compliqué"],["dur","Compliqué en ce moment"]],row:1},
-      {k:"deficit",l:"Un déficit calorique (une sèche)",o:[["jamais","Jamais fait"],["mal","Déjà fait, mal vécu"],["bien","Déjà fait, bien vécu"]],row:1},
-      {k:"paie",l:"Qui paierait ton accompagnement",o:[["moi","Moi"],["parents","Mes parents"],["partage","On partage"],["nsp","Je ne sais pas encore"]],row:1}]},
+      {k:"deficit",l:"Un déficit calorique (une sèche)",o:[["jamais","Jamais fait"],["mal","Déjà fait, mal vécu"],["bien","Déjà fait, bien vécu"]],row:1}]},
     {t:"Ce que tu suis aujourd'hui",h:"Une prépa se pilote avec des chiffres. Réponds à ce que tu fais vraiment, pas à ce que tu aimerais faire.",g:[
       {k:"s_seances",l:"Je note mes charges et mes répétitions à chaque séance",o:[["o","Oui"],["p","En partie"],["n","Non"]],row:1},
       {k:"s_nutri",l:"Je suis mes calories et mes macros",o:[["o","Oui"],["p","En partie"],["n","Non"]],row:1},
       {k:"s_depense",l:"Je suis mes pas par jour et je fais déjà un peu de cardio régulier",o:[["o","Oui"],["p","En partie"],["n","Non"]],row:1},
-      {k:"s_adapt",l:"J'ai adapté mon alimentation à mon entraînement (jours de séance, jours de repos)",o:[["o","Oui"],["p","En partie"],["n","Non"]],row:1}]},
+      {k:"s_adapt",l:"J'organise mon alimentation autour de mon entraînement (avant, après, repas de la journée)",o:[["o","Oui"],["p","En partie"],["n","Non"]],row:1}]},
     {t:"Ce que tu en fais",h:"Suivre ne suffit pas : il faut voir l'évolution, l'analyser et ajuster.",g:[
       {k:"a_prog",l:"Je vois mes progrès chiffrés d'un mois à l'autre",o:[["o","Oui"],["p","En partie"],["n","Non"]],row:1},
       {k:"a_recul",l:"Je prends du recul chaque semaine pour analyser et adapter",o:[["o","Oui"],["p","En partie"],["n","Non"]],row:1},
@@ -416,6 +444,14 @@ body{background:#192E33;margin:0}
           var p=document.createElement('div');p.className='opts pics';
           CAT_H.forEach(function(c){var b=btn(c[0],c[1],c[2],S.a.cat===c[0]);var im=document.createElement('img');im.src=c[3];im.alt='Leni en '+c[1];im.loading='lazy';b.insertBefore(im,b.firstChild);p.appendChild(b)});
           w.appendChild(p);opts=[opts[opts.length-1]];
+          var dt=document.createElement('details');dt.className='poses';
+          var sm=document.createElement('summary');sm.textContent='Voir toutes les poses de chaque catégorie';dt.appendChild(sm);
+          [['mp',"Men's Physique"],['cp','Classic Physique'],['bb','Bodybuilding']].forEach(function(c){
+            var h=document.createElement('p');h.className='label';h.textContent=c[1];dt.appendChild(h);
+            var gr=document.createElement('div');gr.className='thumbs';
+            POSES[c[0]].forEach(function(x){var f=document.createElement('figure');var im=document.createElement('img');im.src=IMG+c[0]+'-'+x[0]+'.jpg';im.alt=c[1]+' : '+x[1];im.loading='lazy';im.onerror=function(){f.remove()};var cap=document.createElement('figcaption');cap.textContent=x[1];f.appendChild(im);f.appendChild(cap);gr.appendChild(f)});
+            dt.appendChild(gr)});
+          w.appendChild(dt);
         }
       }
       if(g.row){o.style.gridTemplateColumns='repeat(auto-fit,minmax(120px,1fr))'}
@@ -700,7 +736,7 @@ body{background:#192E33;margin:0}
         'Pourquoi la compète : '+({scene:'la présenter sur scène',physique:'surtout un physique ouf',nsp:'ne sait pas encore'}[a.but]||'')+' · fier du physique : '+({oui:'oui',moy:'en partie',non:'pas vraiment'}[a.fier]||'')+' · déficit : '+({jamais:'jamais fait',mal:'mal vécu',bien:'bien vécu'}[a.deficit]||'')+' · rapport à l\'alimentation : '+({ok:'serein',moy:'parfois compliqué',dur:'compliqué'}[a.alim]||''),
         'Situation : travail '+({ok:'laisse du temps',moy:'juste',non:'presque pas de temps'}[a.temps]||'')+' · stress '+({bas:'faible',moy:'moyen',haut:'élevé'}[a.stress]||'')+' · voyages/restos '+({rare:'rarement',parfois:'parfois',tjs:'presque tout le temps'}[a.deplace]||'')+' · blessure/restriction '+({non:'aucune',leger:'gérable',forte:'importante'}[a.blessure]||''),
         'Aide : '+({seul:'veut tout faire seul',conseil:'demande des conseils',deleguer:'prêt à déléguer'}[a.aide]||''),
-        'Qui paie : '+({moi:'lui-même',parents:'ses parents',partage:'partagé',nsp:'à voir'}[a.paie]||'')+' · Ancienneté : '+a.anc+' · séances/sem : '+a.seances+' · quand : '+a.quand+' · pays : '+a.pays,
+        'Ancienneté : '+a.anc+' · séances/sem : '+a.seances+' · quand : '+a.quand+' · pays : '+a.pays,
         'À renforcer : '+(r.gaps.length?r.gaps.join(' ; '):'rien de bloquant')];
       if(obj)T.push('','Mon objectif : '+obj);
       if($('rv-prog')&&$('rv-prog').checked)T.push('J\'ai un ancien programme à te montrer.');
@@ -716,13 +752,11 @@ body{background:#192E33;margin:0}
     $('r-posing').hidden=CLIENT||(r.D.posing>=.6);
     $('r-review').hidden=CLIENT||r.dope;$('rv-minor').hidden=!r.mineur;
     $('r-client').hidden=!CLIENT;
-    $('r-offer-wrap').hidden=r.dope||CLIENT;$('o-m').hidden=!r.mineur;
+
     var tard=(r.debutant||r.d2028||r.verdict==='pas');
-    $('o-label').textContent="Et maintenant";
-    $('o-h').textContent="On optimise ta marche à suivre";
-    $('o-p').textContent=(r.verdict==='pas'?"Ta marche à suivre commence par la construction : c'est le muscle bâti maintenant qui fera la différence le jour J. ":"Ta marche à suivre est un point de départ. ")+"En appel, on la revoit ensemble, on l'optimise pour ta situation, et on décide si on la met en place avec moi. Si on ne le fait pas, tu repars quand même avec un avis clair.";
+    $('rv-p').textContent=(r.verdict==='pas'?"Ta marche à suivre commence par la construction : c'est le muscle bâti maintenant qui fera la différence le jour J. ":"")+"Je regarde ton résultat, tes photos et, si tu veux, ton ancien programme, puis je te propose quelque chose de correct. Tu verras ensuite si tu veux le mettre en place avec moi. C'est gratuit.";
     $('o-c').textContent="Si tu démarres mon accompagnement (payant, le prix se voit en appel) et que tu montes sur scène en 2027 dans une fédération naturelle testée, je rembourse tes frais de compète (licence, inscription, test antidopage, tan) jusqu'à 400 €, sur reçus après la scène.";
-    $('o-c').hidden=tard;
+    $('o-c').hidden=tard||CLIENT;$('cta-app').hidden=CLIENT;
     show('s-road');
     return r;
   }
@@ -746,9 +780,8 @@ body{background:#192E33;margin:0}
     var DN={base:'Base',suivi:'Suivi',analyse:'Analyse',mental:'Mental et projet',aide:'Aide',vie:'Cadre de vie',posing:'Posing'};
     var faibles=Object.keys(DN).filter(function(k){return r.D[k]<.6}).map(function(k){return DN[k]}).join(', ')||'aucun';
     var moy=Math.round(Object.keys(DN).reduce(function(t,k){return t+r.D[k]},0)/7*100);
-    var PAIE={moi:'lui-même',parents:'ses parents',partage:'partagé',nsp:'à voir'}[a.paie]||'';
     // Jamais envoyé : produits dopants, blessure, alimentation. Mineur : contact gardé, aucun suivi commercial.
-    var manques='TEST PRÊT | '+r.verdict+(r.mineur?' | MINEUR : pas de suivi commercial':'')+' | contact : '+CONTACT+(em?' | mail : '+em:' | sans mail')+' | à renforcer : '+faibles+' | but : '+(a.but||'')+' | échéance : '+$('r-when').textContent+' | catégorie : '+$('r-cat').textContent+' | paie : '+PAIE+' | aide : '+(a.aide||'')+' | âge : '+a.age+' | ancienneté : '+a.anc+' | pays : '+(a.pays||'');
+    var manques='TEST PRÊT | '+r.verdict+(r.mineur?' | MINEUR : pas de suivi commercial':'')+' | contact : '+CONTACT+(em?' | mail : '+em:' | sans mail')+' | à renforcer : '+faibles+' | but : '+(a.but||'')+' | échéance : '+$('r-when').textContent+' | catégorie : '+$('r-cat').textContent+'  | aide : '+(a.aide||'')+' | âge : '+a.age+' | ancienneté : '+a.anc+' | pays : '+(a.pays||'');
     var d={type:'score',email:key,instagram:CONTACT,score:moy,profil:'Test prêt : '+r.verdict,source:SRC,manques:manques};
     if(LIVE){
       var post=function(o){var b=new URLSearchParams();for(var k in o)b.append(k,o[k]==null?'':o[k]);try{fetch(HOOK,{method:'POST',mode:'no-cors',body:b}).catch(function(){})}catch(err){}};
