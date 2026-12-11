@@ -518,6 +518,9 @@
         {t:"Budget et logistique",proof:'Connaissance enseignable',html:
           "<p>Une compétition coûte plus que l'inscription : licence, inscription, polygraphe éventuel, tan, maillot ou short, posing, déplacement, hôtel, nourriture du jour J.</p>"+
           "<p>Fais la liste tôt : ça évite de stresser pour l'argent en fin de prépa, quand tu as moins d'énergie.</p>"},
+        {t:"Prêt à démarrer ? Les cases à cocher",proof:'Stratégie LF',html:
+          "<p>Avant de lancer une prépa, chaque case doit être cochée. S'il en manque une, on la règle d'abord : c'est du temps gagné, pas perdu.</p>",
+          check:["1. Ta masse musculaire est suffisante pour ta catégorie (Leni l'a validée sur tes photos)","2. Le gras à perdre tient dans 16 à 24 semaines, à environ 1 % du poids par semaine","3. Ton rapport à la nourriture est serein : pas de crises, pas de culpabilité qui dure","4. Ta vie pro et perso, et ton sommeil, sont assez stables pour tenir des mois de déficit","5. Ta fédération, ta catégorie et ta date sont choisies, avec assez de semaines devant toi","6. Ton budget est listé (licence, inscription, tan, tenue, posing, déplacement, hôtel)","7. Tu as commencé le posing, pas seulement prévu de le faire"]},
         {t:"Action : ta fiche de décision",proof:'Stratégie LF',action:true,html:
           "<p>Remplis ta fiche. Leni la relit avec toi au bilan.</p>",
           builder:[["Ma fédération","Naturelle testée ou non, laquelle."],["Ma catégorie","Et pourquoi."],["Ma date","Et combien de semaines de sèche ça me laisse."],["Mon budget","Les grosses dépenses prévues."],["Go ou pas encore","Et ce qui me fait dire ça."]],
@@ -818,6 +821,61 @@
         {t:"Motivation et discipline",proof:'Stratégie LF',html:
           "<p>Des routines et des objectifs de processus (tes pas, ta pesée, tes séances) tiennent mieux que la motivation.</p>"}
       ]},
+    s10:{
+      code:'S10',f:2,draft:true,title:'Bien-être au quotidien',time:'12 min',
+      goal:"À la fin, tu sais ce qui compte pour ta santé et ta progression en dehors de la salle, et comment l'ajuster sans tout bouleverser.",
+      lessons:[
+        {t:"Le stress, une charge comme une autre",proof:'Science établie',html:
+          "<p>Ton travail, ta vie perso et tes séances puisent dans la même capacité de récupération. Quand le stress reste élevé des semaines, la récupération et la progression en pâtissent souvent.</p>"+
+          "<p>On ne supprime pas le stress : on ajuste l'entraînement quand il monte. C'est pour ça que ton bilan te demande ton niveau de stress : <b>tu le notes, Leni adapte</b>.</p>"},
+        {t:"Bouger en dehors des séances",proof:'Science établie',html:
+          "<p>Les pas quotidiens sont liés à une meilleure santé, avec un bénéfice qui grimpe jusqu'à environ 8 000 à 10 000 pas par jour chez l'adulte, puis plafonne. C'est aussi ta plus grosse dépense d'énergie en dehors du sport.</p>"+
+          "<p>Ton objectif de pas est fixé avec Leni. Le plus important, c'est qu'il soit <b>stable d'une semaine à l'autre</b> : sinon, tes calories et ton poids deviennent illisibles.</p>"},
+        {t:"Le cardio pour la santé",proof:'Science établie',html:
+          "<p>Les repères de l'OMS : 150 à 300 minutes d'effort modéré par semaine, ou 75 à 150 minutes d'effort intense. Cœur, tension, sensibilité à l'insuline : le cardio a des effets que la musculation seule n'apporte pas.</p>"+
+          "<p>Il gêne peu tes gains s'il reste raisonnable. Marche et vélo sont les plus faciles à caser ; évite une longue course juste avant une séance de jambes, et laisse quelques heures entre les deux quand c'est possible.</p>",
+          quiz:{q:"Tu veux faire du cardio sans freiner tes jambes. Le meilleur choix ?",o:["Une longue course juste avant ta séance de jambes","Du vélo ou de la marche, à quelques heures de ta séance","Aucun cardio, jamais"],a:1,
+            fb:"Le cardio gêne peu s'il reste raisonnable. Vélo et marche fatiguent moins les jambes que la course, et quelques heures d'écart suffisent souvent."}},
+        {t:"La mobilité qui sert vraiment",proof:'Science',html:
+          "<p>La musculation en grande amplitude améliore la souplesse à peu près autant que les étirements. Tu n'as donc pas besoin d'une longue routine pour « compenser » la salle.</p>"+
+          "<p>Les étirements servent quand une limite te gêne pour prendre une position (squat profond, bras au-dessus de la tête). Tu trouves les routines ciblées dans la fiche Mobilité de l'app. Juste avant une série lourde, évite de tenir un étirement plus de 60 secondes sur le même muscle : la force peut baisser légèrement.</p>"},
+        {t:"Les bases d'hygiène de vie",proof:'Connaissance enseignable',html:
+          "<ul class='plain'><li><b>Alcool</b> : il abîme la qualité du sommeil, et à forte dose il freine la construction musculaire. Il compte aussi dans tes calories (7 kcal par gramme).</li>"+
+          "<li><b>Lumière du jour le matin</b> : elle aide à caler ton horloge interne, donc ton endormissement le soir.</li>"+
+          "<li><b>Eau</b> : bois régulièrement ; la couleur de tes urines est un repère simple.</li>"+
+          "<li><b>Routine</b> : des heures de lever, de repas et de séance à peu près fixes rendent tout le reste plus facile à tenir.</li></ul>"},
+        {t:"Action : ta semaine hors salle",proof:'Stratégie LF',action:true,html:"<p>Fais le point sur ta semaine.</p>",
+          builder:[["Mes pas moyens","Sur les 7 derniers jours."],["Mon stress de 1 à 5","Et ce qui le fait monter."],["Une chose à changer","Une seule, réaliste cette semaine."]],
+          after:"<p>Envoie-la dans ton prochain retour.</p>"}
+      ]},
+    s11:{
+      code:'S11',f:2,draft:true,title:'Un peu de chimie : l\'énergie du muscle',time:'12 min',
+      goal:"À la fin, tu sais d'où vient l'énergie de tes muscles et ce que deviennent les glucides, les lipides et les protéines que tu manges.",
+      lessons:[
+        {t:"L'ATP, la monnaie d'énergie",proof:'Science établie',html:
+          "<p>Un muscle se contracte grâce à une seule molécule : l'ATP. Il n'en stocke que pour quelques secondes d'effort. Ton corps la recharge donc en continu, grâce à trois filières.</p>"},
+        {t:"Trois filières qui travaillent ensemble",proof:'Science établie',html:
+          "<ul class='plain'><li><b>La phosphocréatine</b> : les toutes premières secondes, l'effort explosif. La créatine en complément augmente ces réserves, ce qui explique son effet sur les séries courtes et lourdes.</li>"+
+          "<li><b>La glycolyse</b> : le glucose et le glycogène, pour les efforts de quelques secondes à environ deux minutes. C'est la filière principale d'une série de musculation.</li>"+
+          "<li><b>La filière oxydative</b> : graisses et glucides brûlés avec l'oxygène, pour les efforts longs, le repos et la récupération entre tes séries.</li></ul>"+
+          "<p>Les trois tournent toujours en même temps ; seule leur part change selon l'effort.</p>",
+          quiz:{q:"La brûlure en fin de série vient…",o:["De l'acide lactique qui reste dans le muscle plusieurs jours","De l'accumulation de produits de l'effort, qui disparaît en quelques minutes","D'un manque d'eau"],a:1,
+            fb:"La brûlure vient de l'accumulation de produits de l'effort, éliminés en quelques minutes. Le lactate est même recyclé comme carburant, et il ne cause pas les courbatures du lendemain."}},
+        {t:"Ce que deviennent les glucides",proof:'Science établie',html:
+          "<p>Ils deviennent du glucose : de l'énergie tout de suite, ou du glycogène stocké dans les muscles et le foie. Chaque gramme de glycogène est stocké avec environ 3 grammes d'eau.</p>"+
+          "<p class='key'>C'est pour ça que ton poids peut prendre un kilo après une journée riche en glucides, sans un gramme de gras en plus. Et c'est la base de la recharge en peak week.</p>"},
+        {t:"Ce que deviennent les lipides",proof:'Science établie',html:
+          "<p>9 kcal par gramme : la source d'énergie la plus dense. Au repos et pendant les efforts légers, ton corps brûle surtout des graisses.</p>"+
+          "<p>Ils ne servent pas qu'à l'énergie : certaines hormones (dont la testostérone) sont fabriquées à partir du cholestérol, et les vitamines A, D, E et K ont besoin de graisses pour être absorbées. C'est pour ça qu'on ne les descend jamais trop bas, même en sèche.</p>"},
+        {t:"Ce que deviennent les protéines",proof:'Science établie',html:
+          "<p>Elles sont découpées en acides aminés, les briques de ton muscle. Ton muscle se construit et se dégrade en permanence : il grossit quand la construction l'emporte, ce que l'entraînement et un apport suffisant en protéines favorisent.</p>"+
+          "<p>La leucine, un acide aminé, sert de signal pour lancer la construction. Ton corps utilise peu les protéines comme carburant, sauf en déficit marqué. Ta quantité est fixée par Leni (leçon C05), répartie sur la journée.</p>"},
+        {t:"Les calories, c'est de la chimie",proof:'Science établie',html:
+          "<p>Une calorie mesure une quantité d'énergie. Glucides et protéines en apportent 4 par gramme, les lipides 9, l'alcool 7. Que tu prennes ou perdes du poids dépend de l'écart entre ce que tu manges et ce que tu dépenses (leçon S05).</p>"},
+        {t:"Action : explique-le avec tes mots",proof:'Stratégie LF',action:true,html:"<p>Réponds en une ou deux phrases chacune.</p>",
+          builder:[["Pourquoi mon poids monte après un repas riche en glucides ?",""],["Quelle filière travaille pendant une série de 10 reps ?",""],["Pourquoi on ne supprime pas les graisses en sèche ?",""]],
+          after:"<p>Envoie tes réponses dans ton prochain retour : Leni corrige au bilan.</p>"}
+      ]},
     s09:{
       code:'S09',f:2,draft:true,title:'Femmes : cycle, entraînement et prépa',time:'12 min',
       goal:"À la fin, tu comprends comment ton cycle interagit avec l'entraînement, la balance et la prépa.",
@@ -834,13 +892,13 @@
           "<p>Chez LF, on garde les lipides au maximum chez les femmes, jamais sous 1 g par kg ; les glucides comptent un peu moins.</p>"}
       ]}
   };
-  var ORDER=['c01','c02','c03','c04','c05','c06','a06','a01','a02','a03','a04','e01','a05','s04','s09','s03','s01','s02','s05','s06','s07','s08','p01','p02','p03','p04','p05','p06','p07'];
+  var ORDER=['c01','c02','c03','c04','c05','c06','a06','a01','a02','a03','a04','e01','a05','s04','s09','s03','s01','s02','s05','s11','s06','s07','s08','s10','p01','p02','p03','p04','p05','p06','p07'];
   /* 3 formations (Leni 08/12) : 1 obligatoire, prise en main ; 2 facultative, la science (« pour les curieux ») ; 3 compétition, obligatoire pour les athlètes.
      Tout le monde voit les 3. Seule la 1 est ouverte au départ ; l'accès aux autres se demande, ou Leni le débloque pendant un bilan.
      L'app pose window.LF_FORMATION = {coach:bool, acces:[2,3], demander:function(n){}} puis peut envoyer l'évènement « lf-formation ». */
-  var FORMATIONS={1:{t:'Prendre en main ton coaching',d:'Obligatoire. Comment marche ton accompagnement, l\'app, et comment poser les bonnes questions.'},
-    2:{t:'Comprendre ton corps : la science',d:'Facultative, pour les curieux. Entraînement, nutrition, physiologie, hormones, et où en est la science.'},
-    3:{t:'Préparer ta compétition',d:'Obligatoire pour les athlètes. La prépa, la peak week, le jour J et l\'après.'}};
+  var FORMATIONS={1:{t:'Prendre en main ton coaching',d:'Obligatoire. Comment marche ton accompagnement, l\'app, comment poser les bonnes questions et gagner en autonomie.'},
+    2:{t:'Comprendre ton corps : la science',d:'Facultative, la plus complète : pour les curieux et les futurs coachs. Entraînement en résistance, anatomie, physiologie, nutrition, hormones, bien-être, et où en est la science.'},
+    3:{t:'Préparer ta compétition',d:'Obligatoire pour les athlètes. Les cases à cocher avant de démarrer, la prépa, la peak week, le jour J et l\'après.'}};
   ORDER.forEach(function(k){var m=MODULES[k];if(!m.f)m.f=(/^c/.test(k)||k==='a06')?1:2});
   /* Modules déjà promis aux élèves avant le 08/12 : restent ouverts même sans accès à la formation 2 (choisi par Leni le 08/12 : « Ils restent ouverts »). */
   var DEJA_OUVERTS=['a01','a02','a03','a04','e01','a05'];
