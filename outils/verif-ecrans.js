@@ -683,4 +683,54 @@ for(const W of [390,1280]){const p=await b.newPage({viewport:{width:W,height:900
   await p.screenshot({path:path.join(OUT,'v247-390.png'),fullPage:true});
   if(e.length){pb++;log('✗ v247 : '+e.join(' ; '))}else log('✓ v247 : variantes d\'exercices regroupées, descriptions à relire puis vues par l\'élève, Ciqual dans la recherche, formulaire d\'aliment, alertes groupées et triées, compte ignoré masqué ; v249 : diète sans rééquilibrage, pastille à filmer, carte urgente en tête, lien du contexte');
   await p.close()}
+/* v255 (Leni 11/12) : un seul menu sur ordinateur (clic sur un élève = page en grand, onglet Fiche avec toute la fiche, enregistrement qui marche),
+   page centrée, exercices repliés en une ligne qui s'ouvrent au clic, semaine type avec jours OFF enregistrée, bouton Remplacer depuis la banque. */
+{const p=await b.newPage({viewport:{width:1440,height:900}});const errs=[];p.on('pageerror',e=>errs.push(e.message));
+  await p.goto('http://localhost:'+PORT+'/');await p.waitForTimeout(800);
+  await p.evaluate(([contenus,eleves,fx])=>{window.LF_TOUT_COACH=0;window.sb=eval('('+fx+')')(contenus,eleves);sb=window.sb;MOI.role='coach';QE_ETAT='fini';MOI.email='x@exemple.com';document.body.dataset.role='coach';if(window.appliquerRole)appliquerRole()},[contenus,ELEVES,faux.toString()]);
+  await p.evaluate(()=>{location.hash='#coach-eleves';route()});await p.waitForTimeout(1500);
+  const o=[];
+  const r1=await p.evaluate(()=>{const c=document.querySelector('#co-list .co-cards');if(c&&c.offsetParent)return 'petit menu (fiche à droite) encore visible sur ordinateur';const tr=document.querySelector('#co-list tr[data-sel="b@exemple.com"]');if(!tr)return 'ligne élève absente';tr.click();return ''});if(r1)o.push(r1);
+  await p.waitForTimeout(500);
+  const r2=await p.evaluate(()=>{const o=[],d=document.querySelector('.cpp');if(!d)return ['clic sur un élève : la page en grand ne s\'ouvre pas'];const f=d.querySelector('[data-cpp-p=fiche]');if(!f||f.hidden)o.push('onglet Fiche absent ou fermé');
+    if(!f||!f.querySelector('.co-el [data-co=save]')||!f.querySelector('[data-k=date_debut]'))o.push('fiche incomplète dans la page en grand');
+    if(document.querySelectorAll('#co-list .co-el[data-email="b@exemple.com"]').length!==1)o.push('fiche en double');
+    const h=d.querySelector('.cpp-o').getBoundingClientRect();if(Math.abs((h.left+h.right)/2-innerWidth/2)>4)o.push('page en grand pas centrée ('+Math.round(h.left)+' / '+Math.round(innerWidth-h.right)+')');
+    const sm=f&&f.querySelector('.co-et>summary');if(sm&&!sm.offsetParent)o.push('sections de la fiche impossibles à déplier');return o});o.push(...r2);
+  await p.screenshot({path:path.join(OUT,'v255-fiche-1440.png')});
+  /* enregistrer depuis la fiche */
+  const r3=await p.evaluate(async()=>{const f=document.querySelector('.cpp [data-cpp-p=fiche]');const i=f.querySelector('[data-k=date_debut]');i.value='2026-07-06';const U=[];const o0=sb.from;sb.from=function(t){const q=o0.apply(this,arguments);if(t==='eleves'){const u=q.update;q.update=function(m){U.push(m);return u.apply(this,arguments)}}return q};f.querySelector('[data-co=save]').click();await new Promise(r=>setTimeout(r,600));sb.from=o0;return U.some(m=>m.date_debut==='2026-07-06')?'':'Enregistrer depuis la fiche n\'envoie pas la date de début'});if(r3)o.push(r3);
+  await p.evaluate(()=>cppOnglet('entr'));await p.waitForTimeout(500);
+  const r4=await p.evaluate(()=>{const o=[],d=document.querySelector('.cpp');const ed=d.querySelector('[data-pg-ed]');if(!ed)return ['éditeur absent'];const R=ed.getBoundingClientRect(),P=ed.parentNode.getBoundingClientRect();
+    if(R.width<P.width-2&&Math.abs((R.left+R.right)/2-(P.left+P.right)/2)>4)o.push('séances pas centrées');
+    const pe=d.querySelector('.pg-e');if(!pe)return ['aucun exercice'];if(pe.classList.contains('ouv'))o.push('exercice ouvert par défaut');const s=pe.querySelector('[data-pe=s]');if(s&&s.offsetParent)o.push('exercice replié : séries encore affichées');
+    const res=pe.querySelector('[data-pg-res]');if(!res||!res.offsetParent||!/séries?|reps/.test(res.textContent))o.push('ligne résumé (séries · reps · repos) absente');
+    pe.querySelector('[data-pg-res]').click();if(!pe.classList.contains('ouv')||!s||!s.offsetParent)o.push('un clic n\'ouvre pas l\'exercice');
+    const pe2=d.querySelectorAll('.pg-e')[1];if(pe2){pe2.querySelector('[data-pg-res]').click();if(pe.classList.contains('ouv'))o.push('l\'exercice précédent reste ouvert')}
+    const sem=d.querySelector('[data-pg-sem]');if(!sem||sem.querySelectorAll('select[data-pgw]').length!==7)o.push('semaine type (7 jours) absente');return o});o.push(...r4);
+  await p.screenshot({path:path.join(OUT,'v255-entr-1440.png')});
+  /* jours fixes : lundi = 1re séance, jeudi = 1re séance, reste OFF ; enregistrement */
+  const r5=await p.evaluate(async()=>{const d=document.querySelector('.cpp'),sem=d.querySelector('[data-pg-sem]');const set=(j,v)=>{const s=sem.querySelector('[data-pgw="'+j+'"]');s.value=v;s.dispatchEvent(new Event('change',{bubbles:true}))};
+    [0,1,2,3,4,5,6].forEach(j=>set(j,''));set(1,'0');set(4,'0');const sem2=d.querySelector('[data-pg-sem]');
+    const off=sem2.querySelectorAll('label.off').length;const I=[];const o0=sb.from;sb.from=function(t){const q=o0.apply(this,arguments);if(t==='programmes'){const u=q.insert;q.insert=function(m){I.push(m);return u.apply(this,arguments)}}return q};
+    d.querySelector('[data-co=pg-save]').click();await new Promise(r=>setTimeout(r,600));sb.from=o0;const j0=I[0]&&I[0].contenu.jours[0];
+    return (off!==5?'jours OFF : '+off+' au lieu de 5 ; ':'')+(!j0||JSON.stringify(j0.jours)!=='[1,4]'?'jours de la séance non enregistrés ('+JSON.stringify(j0&&j0.jours)+')':'')});if(r5)o.push(r5);
+  /* côté élève : la séance du jour vient des jours choisis */
+  const r6=await p.evaluate(()=>{const dj=new Date().getDay(),h=progOnglets([{nom:'Haut',jours:[dj],exos:[]},{nom:'Bas',jours:[(dj+3)%7],exos:[]}],()=>'',{});return /aujourd'hui/.test(h)&&/aria-selected="true"><b>Haut/.test(h)?'':'élève : la séance du jour n\'est pas mise en avant'});if(r6)o.push(r6);
+  /* Remplacer depuis la banque */
+  await p.evaluate(()=>cppOuvre('b@exemple.com','entr'));await p.waitForTimeout(600);
+  const r7=await p.evaluate(async()=>{BQ=[{id:'bx1',n:'Leg curl allongé - Machine',m:'Ischios',mat:'Machine'},{id:'bx2',n:'Tirage vertical - Poulie',m:'Grand dorsal',mat:'Poulie'}];const d=document.querySelector('.cpp'),pe=d.querySelector('.pg-e');const s0=pe.querySelector('[data-pe=s]').value;
+    const bt=pe.querySelector('[data-bq-a=remplacer]');if(!bt||!bt.offsetParent)return 'bouton Remplacer absent';bt.click();await new Promise(r=>setTimeout(r,500));const k=document.querySelector('.bq-pick [data-bq-id="bx2"] [data-bq-a=prendre]')||document.querySelector('.bq-pick [data-bq-a=prendre]');if(!k)return 'banque de remplacement vide';
+    const nm=k.closest('[data-bq-id]').querySelector('b').textContent;k.click();await new Promise(r=>setTimeout(r,200));
+    if(document.querySelector('.bq-pick'))return 'la banque reste ouverte après le choix';if(pe.querySelector('[data-pe=n]').value!==nm)return 'exercice non remplacé';if(pe.querySelector('[data-pe=s]').value!==s0)return 'séries perdues au remplacement';return ''});if(r7)o.push(r7);
+  await p.screenshot({path:path.join(OUT,'v255-remplacer-1440.png')});
+  const r9=await p.evaluate(()=>{const h=cppTl({timeline:'déc.-juin : prise de masse\njuil.-oct. : sèche\nnov. : scène',date:'2027-11-15'});const d=document.createElement('div');d.innerHTML=h;const S=[...d.querySelectorAll('.tl-s')];if(S.length!==3)return 'frise : '+S.length+' phases au lieu de 3';if(!(parseFloat(S[0].style.flex)>parseFloat(S[2].style.flex)))return 'frise : la durée des phases n\'est pas respectée';if(!d.querySelector('.tl-e'))return 'frise : échéance absente';return ''});if(r9)o.push(r9);
+  await p.evaluate(()=>{cppOnglet('obj');const w=document.querySelector('.cpp [data-cppobj]');w.querySelector('[data-ob=timeline]').value='déc.-juin : prise de masse\njuil.-oct. : sèche\nnov. : scène';w.querySelector('[data-ob=date]').value='2027-11-15';w.querySelector('[data-ob=timeline]').dispatchEvent(new Event('input',{bubbles:true}))});await p.waitForTimeout(300);
+  await p.screenshot({path:path.join(OUT,'v255-objectif-1440.png')});
+  const r10=await p.evaluate(()=>{exBandeau('ok','✓ Vidéo reçue par Leni');const b=document.getElementById('ex-env');return b&&!b.hidden&&getComputedStyle(b).display!=='none'&&b.getBoundingClientRect().height>20?'':'bandeau de confirmation de la vidéo absent'});if(r10)o.push(r10);
+  await p.evaluate(()=>cppFerme());await p.waitForTimeout(400);
+  const r8=await p.evaluate(()=>document.querySelectorAll('#co-list .co-el[data-email="b@exemple.com"]').length===1?'':'fiche perdue après fermeture');if(r8)o.push(r8);
+  if(errs.length)o.push('erreurs JS : '+errs.join(' | '));
+  if(o.length){pb++;log('✗ v255 : '+o.join(' ; '))}else log('✓ v255 : un seul menu (fiche dans la page en grand), page et séances centrées, exercices repliés qui s\'ouvrent au clic, semaine type avec jours OFF enregistrée, Remplacer depuis la banque');
+  await p.close()}
 log("webhooks Make interceptés (aucun envoyé) : "+(global.HOOKS||0));await b.close();srv.close();log("FIN "+pb);process.exit(pb?1:0)})();
