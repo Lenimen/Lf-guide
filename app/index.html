@@ -1267,7 +1267,7 @@ footer{font-size:11px;color:var(--doux);text-align:center;padding-top:4px}
 .pg-res{order:-1;grid-column:1/-1;margin:0;font-size:13px;color:var(--doux);line-height:1.35}
 .cpp .pg-e.ouv .pg-res{display:none}
 .pg-act{position:absolute;top:6px;right:4px;display:flex;gap:10px;z-index:1}.pg-act .lien{font-size:12px;padding:2px 0;min-height:0}
-.cpp .pg-e.ouv .pg-act{top:12px;right:8px}
+.cpp .pg-e .pg-n>span{display:block;line-height:24px;padding-right:170px}.cpp .pg-act{top:8px}.cpp .pg-act .lien{line-height:24px;padding:0}.cpp .pg-e.ouv .pg-act{right:12px}
 .cpp .pg-e:not(.ouv) .pg-rpl,.cpp.tout .pg-rpl{display:none}
 .cpp .pg-n>span{padding-right:150px}
 .cpp .pg-cy{max-width:1000px}.pg-sem{grid-column:1/-1;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:6px 0 0}
@@ -1298,6 +1298,10 @@ footer{font-size:11px;color:var(--doux);text-align:center;padding-top:4px}
 #ex-env{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 84px);z-index:140;max-width:min(92vw,440px);padding:12px 16px;border-radius:14px;font-size:14px;font-weight:600;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.35)}
 #ex-env[hidden]{display:none}#ex-env.encours{background:var(--creme);color:var(--petrole,#192E33)}#ex-env.ok{background:#2f6b45;color:#fff}#ex-env.ko{background:#8a3b2e;color:#fff}
 .cs-film.envoi{opacity:.6;animation:exPulse 1s ease-in-out infinite alternate}@keyframes exPulse{to{opacity:1}}
+
+/* v256 file d'envoi des vidéos */
+.cs-film.att{border-style:dashed;border-color:var(--creme);color:var(--creme)}.cs-film.att .cs-vok{background:var(--petrole,#192E33);color:var(--creme);border:1px solid var(--creme);width:auto;min-width:15px;padding:0 3px;border-radius:8px;font-size:9px}
+.cs-film.ko{border-color:#c0573f;color:#e08a75}.cs-film.ko .cs-vok{background:#c0573f;color:#fff}
 </style>
 <!--shell-->
 </head>
@@ -4414,7 +4418,7 @@ function csCarte(pe,SL){
           /* v109 (Leni 01/12) : exercices au poids du corps lestés (dips, tractions) : un % du lest n'a pas de sens. Échauffements au poids du corps, le dernier avec la moitié du lest. */
           if(csLeste(e.n))dq={kg:ref&&wi===nW-1&&nW>1?'≈ '+nb(csArr(ref*.5)):'PDC',reps:pc.r};else dq={kg:ref?'≈ '+nb(csArr(ref*pc.p)):(dq.kg),reps:pc.r}}
         var fz=q.w?null:csFz(e.r,nk-1);if(fz&&!q.w)dq={kg:csAjuste(dq.kg,dq.reps,fz),reps:dq.reps};
-        return '<div class="cs-s'+(q.ok?' ok':'')+(q.w?' w':'')+(q.cote==='D'?' cd':'')+'"><label class="cs-film'+(q.vid?' fait':'')+'" aria-label="'+(q.vid?'Vidéo envoyée pour la série '+lab+' (toucher pour en envoyer une autre)':'Vidéo de la série '+lab+' : filmer ou choisir dans la galerie')+'"><input type="file" accept="video/*" hidden data-film="'+esc(e.n)+'" data-film-k="'+k+'">'+IC.video+(q.vid?'<i class="cs-vok" aria-hidden="true">✓</i>':'')+'</label><span class="cs-n">'+lab+'</span><span class="cs-p">'+esc(prec)+'</span>'+
+        return '<div class="cs-s'+(q.ok?' ok':'')+(q.w?' w':'')+(q.cote==='D'?' cd':'')+'"><label class="cs-film'+(q.vid===1||q.vid===true?' fait':q.vid==='ko'?' ko':q.vid?' att':'')+'" aria-label="'+(q.vid==='att'?'Vidéo en attente d\'envoi pour la série '+lab:q.vid==='ko'?'Vidéo trop lourde pour la série '+lab+' (toucher pour en envoyer une plus courte)':q.vid?'Vidéo envoyée pour la série '+lab+' (toucher pour en envoyer une autre)':'Vidéo de la série '+lab+' : filmer ou choisir dans la galerie')+'"><input type="file" accept="video/*" hidden data-film="'+esc(e.n)+'" data-film-k="'+k+'">'+IC.video+(q.vid?'<i class="cs-vok" aria-hidden="true">'+(q.vid==='att'?'…':q.vid==='ko'?'!':'✓')+'</i>':'')+'</label><span class="cs-n">'+lab+'</span><span class="cs-p">'+esc(prec)+'</span>'+
           '<input type="text" inputmode="decimal" data-cs-kg="'+k+'" value="'+esc(q.kg==null?'':String(q.kg))+'" placeholder="'+esc(dq.kg==null?'':String(dq.kg))+'" aria-label="Charge série '+lab+'"'+dis+'>'+
           '<input type="text" inputmode="numeric" data-cs-r="'+k+'" value="'+esc(q.reps==null?'':String(q.reps))+'" placeholder="'+esc(dq.reps!=null?String(dq.reps):(q.w?'':String(e.r||'').split('/')[0].replace(/^\d+x/,'').trim()))+'" aria-label="Répétitions série '+lab+'"'+dis+'>'+
           '<button type="button" class="cs-v" data-cs-ok="'+k+'" aria-label="'+(q.ok?'Décocher pour modifier':'Série faite')+'">'+IC.check+'</button><button type="button" class="cs-cb cs-plus'+(q.c||(q.rir!=null&&q.rir!=='')?' plein':'')+(q.co?' on':'')+'" data-cs-cb="'+k+'" aria-label="'+(q.co?'Fermer':'RIR et remarque')+' série '+lab+'" aria-expanded="'+(!!q.co)+'"><i aria-hidden="true"></i><b class="cs-cbl">RIR</b></button></div>'+
@@ -5033,14 +5037,12 @@ function njPasse(j,sj){var CL=(JA.cp||[]).filter(function(o){return compDuJour(o
 $('#su-body').addEventListener('click',function(e){var m=e.target.closest('[data-sjm]');if(m){var i=$('[data-sj="'+m.getAttribute('data-sjm')+'"]',m.parentNode),d=parseFloat(m.getAttribute('data-d')),v=parseFloat((i.value||'0').replace(',','.'))||0,n=Math.max(0,Math.round((v+d)*10)/10);i.value=String(n).replace('.',',');sjSauve();return}
   var c5=e.target.closest('[data-sj5]');if(c5){var on=c5.classList.contains('on');$$('[data-sj5]',c5.parentNode).forEach(function(b){b.classList.remove('on')});if(!on)c5.classList.add('on');$('[data-sj]',c5.closest('.sj-5')).value=on?'':c5.getAttribute('data-v');sjSauve()}});
 /* v111 (Leni 01/12) : vidéo d'exécution filmée OU choisie dans la galerie (plus de capture forcée), et le fichier est vraiment envoyé (avant : seule une ligne sans vidéo arrivait) */
-var EX_MAX=50*1024*1024;
+var EX_MAX=500*1024*1024;
 function exChemin(email,f){var t=(f&&f.type)||'',x=/quicktime|mov/.test(t)||/\.mov$/i.test(f&&f.name||'')?'.mov':/webm/.test(t)?'.webm':'.mp4';return email+'/execution/'+Date.now()+x}
 $('#su-body').addEventListener('change',function(e){suReste();var f=e.target.closest('[data-film]');if(f&&f.files&&f.files[0]){var fi=f.files[0],ex=f.getAttribute('data-film'),fk=f.getAttribute('data-film-k');f.value='';
   if(APERCU){toast('Aperçu : rien n\'est envoyé');return}
-  if(fi.size>EX_MAX){toast('Vidéo trop lourde ('+Math.round(fi.size/1048576)+' Mo, max 50). Coupe-la sur la série ou filme en 1080p.');return}
-  var ch=exChemin(MOI.email,fi);toast('Envoi de la vidéo…');
-  sb.storage.from('bilan-photos').upload(ch,fi,{contentType:fi.type||'video/mp4',upsert:false}).then(function(r){if(r&&r.error)throw r.error;
-    var cv0=csCours(),pv0=String(fk||'').split('.'),q0=cv0&&cv0.exos[+pv0[0]]&&cv0.exos[+pv0[0]].series[+pv0[1]];return sb.from('executions').insert({email:MOI.email,exercice:ex,video_url:ch,note:'Vidéo envoyée depuis la séance'+(q0&&q0.cote?' · côté '+(q0.cote==='D'?'droit':'gauche'):'')})}).then(function(r){if(r&&r.error)throw r.error;toast('Vidéo envoyée à Leni');var cv=csCours(),pv=String(fk||'').split('.'),qv=cv&&cv.exos[+pv[0]]&&cv.exos[+pv[0]].series[+pv[1]];if(qv){qv.vid=1;csEcrit(CS_K,cv)}suiviRendu()}).catch(function(){toast('Vidéo pas envoyée, réessaie')})}});
+  if(fi.size>EX_MAX){toast('Vidéo trop lourde ('+Math.round(fi.size/1048576)+' Mo, max 500). Coupe-la sur la série ou filme en 1080p.',9000);return}
+  exFile(fi,ex,fk)}});
 /* Annotation des vidéos d'exécution (Leni 01/12) : le coach met la vidéo en pause, ✏️ fige l'image, il dessine dessus ;
    un trait maintenu immobile ~0,5 s devient une ligne droite (comme sur iPhone). L'image part dans le dossier privé de l'élève
    (email/annotation/horodatage.jpg) et s'affiche avec ses corrections. */
@@ -5776,8 +5778,8 @@ $('#co-list').addEventListener('click',function(e){
     sb.from('paiements').insert({email:em,echeance:d,montant:+m,moyen:g('moyen'),lien:li||null}).then(function(r){toast(r&&r.error?'Erreur, réessaie':'Échéance ajoutée');if(!(r&&r.error))coachRendu()});return}
   else if(b.getAttribute('data-co')==='msg'){var t=$('[data-k=msg]',c).value.trim();if(!t){toast('Message vide');return}
     sb.from('notifs').insert({email:em,type:'leni',titre:t.length>70?t.slice(0,67)+'…':t,texte:t.length>70?t:null,lien:null}).then(function(r){toast(r.error?'Erreur, réessaie':'Envoyé dans son app');if(!r.error)$('[data-k=msg]',c).value=''});return}
-  else maj.actif=c.classList.contains('off');
-  sb.from('eleves').update(maj).eq('email',em).then(function(r){toast(r.error?'Erreur, réessaie':'Enregistré');coachRendu()});
+  else{var xa=(CO.l||[]).filter(function(y){return y.email===em})[0];maj.actif=xa?!xa.actif:c.classList.contains('off')}
+  sb.from('eleves').update(maj).eq('email',em).then(function(r){toast(r.error?'Erreur, réessaie':'actif' in maj?(maj.actif?'Élève réactivé':'Élève désactivé : il est maintenant dans le filtre « Inactifs »'):'Enregistré');coachRendu()});
 });
 $('#co-ajout').addEventListener('click',function(){var f=$('#co-form');f.hidden=!f.hidden;this.textContent=f.hidden?'+ Ajouter un élève':'Fermer';if(!f.hidden)$('#co-prenom').focus()});
 $('#co-form').addEventListener('submit',function(e){e.preventDefault();
@@ -5933,7 +5935,7 @@ function vsEtapes(){
 var ASTUCES={
   'suivi-entrainement':[
     {sel:['#cs','#su-prog','#su-body'],t:'Entraînement',d:"Ta séance du jour. Touche « Commencer », puis note chaque série."},
-    {sel:['#cs .cs-film'],t:'Caméra',d:"Filme ta série ou choisis une vidéo dans ta galerie. Elle part à Leni pour corriger ton exécution. Un ✓ s'affiche quand elle est envoyée, et l'exercice se coche dans ta mission « Filmer une série de chaque exercice »."},
+    {sel:['#cs .cs-film'],t:'Caméra',d:"Filme ta série ou choisis une vidéo dans ta galerie. Elle part à Leni pour corriger ton exécution. Un ✓ s'affiche quand Leni l'a reçue. Sans réseau, elle reste gardée dans l'app et repart toute seule, et l'exercice se coche dans ta mission « Filmer une série de chaque exercice »."},
     {sel:['#cs .cs-p'],t:'Préc.',d:"Ce que tu as fait la dernière fois sur cette série : charge × reps."},
     {sel:['#cs [data-cs-kg]'],t:'kg, Rép., RIR',d:"Les chiffres en gris sont proposés : charge ajustée d'après ta dernière séance, reps et RIR du programme. Valide sans rien taper s'ils sont bons. RIR = reps que tu aurais encore pu faire."},
     {sel:['#cs .cs-v'],t:'Valider la série',d:"Touche ✓ quand la série est faite : le minuteur de repos démarre. Retouche ✓ pour corriger."},
@@ -7103,7 +7105,9 @@ function cycleLigne(cy,n){if(!cy||(!cy.freq&&!cy.rythme&&cy.mode!=='rotation'))r
    « centrer les programmes », « un exercice que je choisis, j'appuie dessus, je le remplace, comme dans Fitbrothers ». ===== */
 /* La fiche de l'élève (l'ancien petit menu) vit dans l'onglet « Fiche » de la page en grand : on y déplace la carte, on ne la copie pas. */
 function cppFiche(){if(!CPP.node)return;var p=$('[data-cpp-p=fiche]',CPP.node);if(!p)return;
-  var c=$$('#co-list .co-cards .co-el').filter(function(z){return z.getAttribute('data-email')===CPP.em})[0];if(!c)return;
+  var c=$$('#co-list .co-cards .co-el').filter(function(z){return z.getAttribute('data-email')===CPP.em})[0];
+  /* v256 (Leni 11/12 : « Désactiver » ne marchait pas sur Arnaud) : un élève qui sort du filtre (désactivé) n'a plus de carte dans la liste ; on la refait ici au lieu de garder l'ancienne */
+  if(!c){var x=(CO.l||[]).filter(function(y){return y.email===CPP.em})[0];if(!x)return;var t=document.createElement('div');t.innerHTML=coCarte(x);c=t.firstElementChild;if(!c)return}
   var cur=p.firstElementChild,a=document.activeElement;if(cur&&a&&cur.contains(a)&&a.matches&&a.matches('input,textarea,select')){c.remove();return}
   var ouv=cur?$$('details',cur).map(function(d){return d.open}):null;p.innerHTML='';c.classList.add('sel');p.appendChild(c);
   var D=$$('details',c);if(ouv&&ouv.length===D.length)D.forEach(function(d,i){d.open=ouv[i]});var g=$('details.co-gerer',c);if(g)g.open=true}
@@ -7187,8 +7191,51 @@ document.addEventListener('input',function(e){var t=e.target;if(!t.matches||!t.m
 /* v255 (Leni 11/12 : Hugo « n'a pas vu de petit check » après l'envoi de ses vidéos ; aucune n'est arrivée) : bandeau qui reste pendant tout l'envoi
    (« garde l'app ouverte »), puis « Vidéo reçue par Leni » ou « pas envoyée, réessaie » qui reste affiché. */
 function exBandeau(etat,txt){var b=$('#ex-env');if(!b){b=document.createElement('div');b.id='ex-env';b.setAttribute('role','status');document.body.appendChild(b)}clearTimeout(b._t);b.className=etat;b.textContent=txt;b.hidden=false;if(etat!=='encours')b._t=setTimeout(function(){b.hidden=true},etat==='ok'?5000:12000)}
-document.addEventListener('change',function(e){var f=e.target.closest&&e.target.closest('#su-body [data-film]');if(!f||!f.files||!f.files[0]||APERCU||f.files[0].size>EX_MAX)return;var lab=f.closest('.cs-film');if(lab)lab.classList.add('envoi');exBandeau('encours','Envoi de ta vidéo… garde l\'app ouverte jusqu\'à la coche.')},true);
-var _toast255=toast;toast=function(m){if(m==='Vidéo envoyée à Leni'){exBandeau('ok','✓ Vidéo reçue par Leni');$$('.cs-film.envoi').forEach(function(l){l.classList.remove('envoi')})}else if(m==='Vidéo pas envoyée, réessaie'){exBandeau('ko','Vidéo pas envoyée. Vérifie ta connexion et renvoie-la avec le bouton vidéo de la série.');$$('.cs-film.envoi').forEach(function(l){l.classList.remove('envoi')})}return _toast255.apply(this,arguments)};
+
+
+/* v256 (Leni 11/12 : toute la séance filmée de Hugo n'est jamais arrivée ; vidéos de plus de 50 Mo refusées sans trace) :
+   la vidéo est gardée dans l'appareil (IndexedDB) jusqu'à son arrivée, envoyée par morceaux de 6 Mo qui reprennent après une coupure
+   (envoi « resumable » de Supabase), relancée toute seule (retour du réseau, réouverture de l'app, toutes les 30 s) ;
+   chaque série montre son état (… en attente, %, ✓ reçue, ! trop lourde) et le bandeau dit ce qui se passe. */
+var EXQ_CH=6*1024*1024,EXQ_DB=null,EXQ_EN=0,EXQ_P={},EXQ_M={},EXQ_N=0;
+function exqDb(){return EXQ_DB||(EXQ_DB=new Promise(function(ok,ko){try{var q=indexedDB.open('lf-envois',1);q.onupgradeneeded=function(){q.result.createObjectStore('j',{keyPath:'id'})};q.onsuccess=function(){ok(q.result)};q.onerror=function(){ko(q.error)}}catch(e){ko(e)}}))}
+function exqOp(mode,fn){return exqDb().then(function(db){return new Promise(function(ok,ko){var t=db.transaction('j',mode),r=fn(t.objectStore('j'));t.oncomplete=function(){ok(r&&r.result)};t.onerror=function(){ko(t.error)};t.onabort=function(){ko(t.error)}})})}
+function exqTous(){return exqOp('readonly',function(s){return s.getAll()}).then(function(a){return a||[]},function(){return []}).then(function(a){var v={};a.concat(Object.keys(EXQ_M).map(function(k){return EXQ_M[k]})).forEach(function(j){if(j&&j.email===MOI.email)v[j.id]=Object.assign(v[j.id]||{},j)});var R=Object.keys(v).map(function(k){return v[k]}).sort(function(x,y){return x.cree-y.cree});EXQ_N=R.length;return R})}
+function exqMet(j){EXQ_M[j.id]=j;return exqOp('readwrite',function(s){return s.put(j)})}
+function exqSuppr(id){delete EXQ_M[id];delete EXQ_P[id];return exqOp('readwrite',function(s){return s.delete(id)}).catch(function(){})}
+function exFile(fi,ex,fk){var cv=csCours(),pv=String(fk||'').split('.'),q=cv&&cv.exos[+pv[0]]&&cv.exos[+pv[0]].series[+pv[1]],
+  j={id:String(Date.now())+Math.random().toString(36).slice(2,6),email:MOI.email,ch:exChemin(MOI.email,fi),ex:ex,fk:fk,type:fi.type||'video/mp4',taille:fi.size,blob:fi,url:null,cree:Date.now(),note:'Vidéo envoyée depuis la séance'+(q&&q.cote?' · côté '+(q.cote==='D'?'droit':'gauche'):'')};
+  exSerie(j,'att');exBandeau('encours','Vidéo gardée dans l\'app, envoi en cours…');
+  return exqMet(j).catch(function(){}).then(function(){return exqPompe()})}
+function exSerie(j,v){try{var cv=csCours(),pv=String(j.fk||'').split('.'),e=cv&&cv.exos[+pv[0]],q=e&&e.series[+pv[1]];if(q&&e.n===j.ex){q.vid=v;csEcrit(CS_K,cv)}}catch(x){}
+  if(v===1&&document.querySelector('#su-body #cs'))suiviRendu();else exqMaj()}
+function exqMaj(){return exqTous().then(function(L){L.forEach(function(j){var l=null;$$('#su-body [data-film-k]').forEach(function(i){if(i.getAttribute('data-film-k')===String(j.fk)&&i.getAttribute('data-film')===j.ex)l=i.closest('.cs-film')});if(!l)return;
+  l.classList.remove('fait');l.classList.toggle('ko',!!j.trop);l.classList.toggle('att',!j.trop);var b=$('.cs-vok',l);if(!b){b=document.createElement('i');b.className='cs-vok';b.setAttribute('aria-hidden','true');l.appendChild(b)}
+  b.textContent=j.trop?'!':EXQ_P[j.id]!=null?Math.floor(EXQ_P[j.id]*100)+'%':'…';l.classList.toggle('envoi',EXQ_P[j.id]!=null)});return L})}
+function exqTus(j,prog){return sb.auth.getSession().then(function(r){var tk=r&&r.data&&r.data.session&&r.data.session.access_token;if(!tk)throw new Error('session');
+  var base=SUPA.url+'/storage/v1/upload/resumable',H={authorization:'Bearer '+tk,apikey:SUPA.anon,'tus-resumable':'1.0.0'},b64=function(x){return btoa(unescape(encodeURIComponent(x)))},T=j.blob.size;
+  function cree(){return fetch(base,{method:'POST',headers:Object.assign({'upload-length':String(T),'upload-metadata':'bucketName '+b64('bilan-photos')+',objectName '+b64(j.ch)+',contentType '+b64(j.type)+',cacheControl '+b64('3600'),'x-upsert':'true'},H)}).then(function(x){
+    if(x.status===413)throw {trop:1};if(!x.ok)throw new Error('creation '+x.status);var u=x.headers.get('location');if(!u)throw new Error('location');j.url=/^https?:/.test(u)?u:new URL(u,base).href;return exqMet(j).catch(function(){}).then(function(){return 0})})}
+  var debut=j.url?fetch(j.url,{method:'HEAD',headers:H}).then(function(x){if(!x.ok){j.url=null;return cree()}return +(x.headers.get('upload-offset')||0)},function(e){throw e}):cree();
+  return debut.then(function(o){function morceau(o){prog(o/T);if(o>=T)return;var f=Math.min(o+EXQ_CH,T);
+    return fetch(j.url,{method:'PATCH',headers:Object.assign({'upload-offset':String(o),'content-type':'application/offset+octet-stream'},H),body:j.blob.slice(o,f)}).then(function(x){
+      if(x.status===413)throw {trop:1};if(x.status===409||x.status===404||x.status===410){j.url=null;return cree().then(morceau)}if(!x.ok)throw new Error('morceau '+x.status);return morceau(+(x.headers.get('upload-offset')||f))})}
+    return morceau(o)})})}
+function exqEnvoi(j,prog){if(j.envoye)return Promise.resolve();var fin=function(){j.envoye=1;return exqMet(j).catch(function(){})};
+  if(j.taille<=EXQ_CH)return sb.storage.from('bilan-photos').upload(j.ch,j.blob,{contentType:j.type,upsert:false}).then(function(r){var m=r&&r.error&&String(r.error.message||r.error.statusCode||'');if(m&&!/exist|duplicate/i.test(m))throw (/maximum allowed size|too large|413/i.test(m)?{trop:1}:r.error);prog(1);return fin()});
+  return exqTus(j,prog).then(fin)}
+function exqPompe(){if(EXQ_EN||!sb||APERCU||!MOI.email||MOI.role!=='eleve')return Promise.resolve();EXQ_EN=1;
+  return exqTous().then(function(L){L=L.filter(function(j){return !j.trop});if(!L.length){EXQ_EN=0;return}var n=L.length,i=0,lib=function(){return 'Envoi de ta vidéo'+(n>1?' '+(i+1)+'/'+n:'')};
+    if(typeof navigator!=='undefined'&&navigator.onLine===false){EXQ_EN=0;exBandeau('ko','Pas de réseau : '+(n>1?'tes '+n+' vidéos sont gardées':'ta vidéo est gardée')+' dans l\'app et repartira toute seule.');return}
+    function suivant(){if(i>=n){EXQ_EN=0;exBandeau('ok',n>1?'✓ '+n+' vidéos reçues par Leni':'✓ Vidéo reçue par Leni');return}var j=L[i];exBandeau('encours',lib()+'… 0 %');
+      return exqEnvoi(j,function(p){EXQ_P[j.id]=p;exBandeau('encours',lib()+'… '+Math.floor(p*100)+' %. Si tu quittes l\'app, elle repartira à ton retour.');exqMaj()})
+        .then(function(){return sb.from('executions').insert({email:j.email,exercice:j.ex,video_url:j.ch,note:j.note})}).then(function(r){if(r&&r.error)throw r.error;return exqSuppr(j.id)}).then(function(){exSerie(j,1);i++;return suivant()})
+        .catch(function(e){EXQ_EN=0;delete EXQ_P[j.id];if(e&&e.trop){j.trop=1;exqMet(j).catch(function(){});exSerie(j,'ko');exBandeau('ko','Vidéo trop lourde. Coupe-la sur la série dans ta galerie, puis renvoie-la avec le bouton vidéo.')}
+          else exBandeau('ko','Envoi coupé : '+(n-i>1?'tes vidéos sont gardées':'ta vidéo est gardée')+' dans l\'app et repart toute seule. Tu n\'as rien à refaire.');exqMaj()})}
+    return suivant()},function(){EXQ_EN=0})}
+window.addEventListener('online',function(){exqPompe()});document.addEventListener('visibilitychange',function(){if(!document.hidden)exqPompe()});
+setTimeout(function(){exqPompe()},4000);setInterval(function(){exqPompe()},30000);
+(function(){var bx=$('#su-body'),t=0;if(!bx||!window.MutationObserver)return;new MutationObserver(function(M){if(!EXQ_N||!M.some(function(m){return [].some.call(m.addedNodes,function(n){return n.nodeType===1&&(n.matches('.cs-film')||n.querySelector('.cs-film'))})}))return;clearTimeout(t);t=setTimeout(exqMaj,60)}).observe(bx,{childList:true,subtree:true})})();
 
 /* v232 iOS 26 : visualViewport.offsetTop ne revient pas à 0 après la fermeture du clavier (bug WebKit 297779, forums Apple 800125).
    Quand aucun champ n'a le focus, on recale la page ; si l'écart persiste, on décale les éléments du bas du même nombre de pixels. */
