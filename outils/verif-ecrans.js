@@ -21,7 +21,7 @@ const PREC=()=>{const o=[];if(typeof csDerniere!=='function')return ['csDerniere
     {jour:'2026-09-19',seance:'Legs B',exercice:'Curl',lieu:null,series:[{kg:20,reps:10}]},{jour:'2026-12-06',seance:'Legs A',exercice:'Curl',lieu:'Saint nicolas',series:[{kg:30,reps:10}]},
     {jour:'2026-12-01',seance:'Legs B',exercice:'Squat',lieu:'Saint nicolas',series:[{kg:100,reps:5}]},{jour:'2026-12-06',seance:'Legs A',exercice:'Squat',lieu:'Saint nicolas',series:[{kg:80,reps:12}]}];
   const r1=csDerniere('Presse incliné - Machine',SL.slice().reverse(),'Legs B','Saint nicolas');if(!r1||r1.jour!=='2026-10-20')o.push('« Préc. » : jamais la perf d\'une autre salle (Leni 11/12 19 h 44), séance sans lieu la plus récente attendue (20/10), obtenu '+(r1&&r1.jour));
-  const r5=csDerniere('Presse incliné - Machine',SL.slice(0,1),'Legs B','Saint nicolas');if(r5)o.push('« Préc. » : perf d\'une autre salle affichée ('+r5.lieu+')');
+  const r5=csDerniere('Presse incliné - Machine',SL.slice(0,1),'Legs B','Saint nicolas');/* v311 (Leni 12/12 16 h 22) : rien dans ce lieu = perf d'ailleurs permise, mais marquée _ailleurs (affichée entre parenthèses) */if(r5&&!r5._ailleurs)o.push('« Préc. » : perf d\'une autre salle affichée sans parenthèses ('+r5.lieu+')');
   const r2=csDerniere('Curl',SL,'Legs B','Saint nicolas');if(!r2||r2.jour!=='2026-09-19')o.push('« Préc. » : doit comparer à la même séance la fois d\'avant, même ancienne (Leni 09/12 17 h 33), obtenu '+(r2&&r2.jour));
   const r3=csDerniere('Squat',SL,'Legs B','Saint nicolas');if(!r3||r3.jour!=='2026-12-01')o.push('« Préc. » : séance du même nom récente non prioritaire ('+(r3&&r3.jour)+')');
   const r4=csDerniere('Presse incliné - Machine',SL,'Legs B','Jemeppe');if(!r4||r4.jour!=='2026-12-02')o.push('« Préc. » : même salle non prioritaire');
@@ -251,7 +251,7 @@ if(typeof scA!=='function'||(courbe([{d:'2026-11-01',v:80},{d:'2026-11-08',v:79}
     /* visite guidée (remplace la vidéo tuto, Leni 29/11) : chaque étape montre sa cible EN ENTIER, la bulle reste dans l'écran sans la cacher, et la fin coche l'étape */
     if(role==='eleve'){const o=[];await p.evaluate(()=>{delete done.tuto;location.hash='#visite';route()});await p.waitForTimeout(900);
       const n=await p.evaluate(()=>VS?VS.e.length:0);if(!n)o.push('la visite ne démarre pas');
-      for(let i=0;i<n;i++){await p.waitForTimeout(700);
+      for(let i=0;i<n;i++){await p.waitForTimeout(1200);if(!await p.evaluate(()=>!!VS))break;/* v311 : une étape sans cible est sautée, la visite peut finir avant n */
         const r=await p.evaluate(()=>{const o=[],st=VS.e[VS.i],W=innerWidth,H=innerHeight,b=document.getElementById('vs-bulle').getBoundingClientRect(),sp=document.getElementById('vs-spot'),el=vsCible(st);
           if(st.sel.length&&!el)o.push('cible introuvable');
           if(b.left<0||b.top<0||b.right>W+1||b.bottom>H+1)o.push('bulle hors de l\'écran');
