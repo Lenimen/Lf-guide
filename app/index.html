@@ -2813,11 +2813,13 @@ document.addEventListener('click',function(e){
     var win=window.open('','_blank');toast('Ouverture…');
     contenu(a.getAttribute('data-pdf')).then(function(c){var u=blobUrl(c);if(win)win.location=u;else location.href=u}).catch(function(){if(win)win.close();toast('Ressource indisponible pour le moment')});}
 });
+/* Un lien d'une fiche (ex. vidéo) vient de contenus liens.json : il n'apparaît que s'il est renseigné. */
+function ficheLiens(box){[].forEach.call(box.querySelectorAll('[data-lien]'),function(a){var u=LIENS[a.getAttribute('data-lien')];if(u){a.href=u;a.hidden=false}})}
 function chargerFiche(n){
   var box=$('#fiche-body'),f=FICHES[n];if(box.dataset.ok===n)return;
   if(!sb){box.innerHTML='<p class="soft">Cette ressource est réservée aux élèves connectés.</p>';return}
   box.innerHTML='<p class="soft">Chargement…</p>';box.dataset.ok='';
-  contenu('fiche-'+(f.cle||n)+'.html').then(function(c){if((location.hash||'').slice(1)!==n)return;box.innerHTML=c.donnees;box.dataset.ok=n})
+  contenu('fiche-'+(f.cle||n)+'.html').then(function(c){if((location.hash||'').slice(1)!==n)return;box.innerHTML=c.donnees;box.dataset.ok=n;ficheLiens(box)})
     .catch(function(){box.innerHTML='<p class="soft">Ressource indisponible pour le moment.</p>'});
 }
 /* Formation : même fichier que l'Academy Systeme.io (academy.html du dépôt), affiché dans l'app.
