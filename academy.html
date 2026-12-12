@@ -51,6 +51,7 @@
 #lfa .screen-body{padding:18px 16px;display:grid;gap:14px}
 #lfa .proof{justify-self:start;font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:bold;border:1px solid var(--ink-soft);color:var(--ink-soft);padding:2px 8px}
 #lfa .key{border-left:4px solid var(--ink);padding:10px 14px;background:var(--sheet);font-weight:bold}
+#lfa .tb{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}#lfa .tb th,#lfa .tb td{border-bottom:1px solid rgba(128,128,128,.3);padding:8px 6px;text-align:left}#lfa .tb th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;opacity:.7}
 #lfa details.sci{border:1px solid var(--line);padding:8px 14px;margin:14px 0;background:var(--sheet)}
 #lfa details.sci summary{cursor:pointer;font-weight:bold}
 #lfa .vids{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(150px,1fr);gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
@@ -205,6 +206,24 @@
           vids:[['leg-extension-amplitude','Leg extension',"Récupérer l'amplitude que la machine te vole."],['rowing-reglages','Rowing buste supporté','Régler la machine avant de charger.'],['elevation-poulie-standardiser','Élévations à la poulie','Refaire le même mouvement à chaque série.']],
           check:["Je note mes réglages (siège, dossier, poulie, prise…)","Je sais où se trouve mon amplitude de travail","Je garde la même trajectoire d'une série à l'autre","J'ai mes repères personnels pour me replacer vite"],
           after:"<p class='key'>Contrôle ne veut pas forcément dire tempo lent. Le but est une exécution précise, que Leni peut vraiment juger.</p>"},
+        {t:"Ton échauffement : préparer la tâche avant de charger",proof:'Stratégie LF',html:
+          "<p>L'échauffement sert à une chose : arriver à ta première série de travail avec des articulations qui bougent, des muscles stabilisateurs réveillés et tes repères en place. Il dure <b>8 à 10 minutes</b>, pas plus, et il ne doit pas te fatiguer.</p>"+
+          "<p><b>Les 3 étapes</b></p><ol>"+
+          "<li><b>Température (3 à 5 min).</b> Air bike, rameur tranquille ou marche inclinée. Tu dois avoir un peu chaud, sans être essoufflé.</li>"+
+          "<li><b>Les articulations de ta séance (4 à 6 min).</b> Tu regardes ce que ta séance va solliciter, puis tu fais 2 ou 3 exercices sur ces articulations. Pas besoin de tout faire.</li>"+
+          "<li><b>Séries d'approche.</b> Sur ton premier exercice, tu montes en charge avant la première série de travail. C'est ça qui prépare vraiment le mouvement, et c'est le moment de retrouver tes réglages et ton amplitude (la leçon d'avant).</li></ol>"+
+          "<table class='tb'><thead><tr><th>Séance</th><th>Articulations à réveiller</th></tr></thead><tbody>"+
+          "<tr><td>Push</td><td>Épaules, coudes, poignets, thoracique</td></tr>"+
+          "<tr><td>Pull</td><td>Épaules, coudes, thoracique, cou</td></tr>"+
+          "<tr><td>Jambes</td><td>Hanches, genoux, chevilles</td></tr>"+
+          "<tr><td>Haut du corps</td><td>Épaules, thoracique, poignets</td></tr></tbody></table>"+
+          "<p>Une articulation te gêne en ce moment ? Ajoute-la, même si la séance ne la sollicite pas.</p>"+
+          "<p class='key'>Règles : mouvements lents et contrôlés, jamais de rebond ; charges légères ; si une gêne monte ou qu'une vraie douleur apparaît, tu arrêtes l'exercice et tu préviens Leni.</p>"+
+          "<p>Tes exercices, avec la vidéo de chaque démo, sont dans <a href='#echauffement'>l'échauffement de l'app</a> : choisis l'articulation, puis 2 ou 3 exercices.</p>",
+          check:["Je sais quelles articulations ma prochaine séance sollicite","Je fais 3 à 5 min de cardio léger avant de commencer","Je monte en charge sur mon premier exercice avant la série de travail"],
+          after:"<p class='key'>Informatif : ça ne remplace pas un avis médical. En cas de douleur persistante ou de doute, consulte un professionnel de santé.</p>",
+          quiz:{q:"Tu as push aujourd'hui. Quel échauffement colle le mieux à ce que tu viens de lire ?",o:["15 minutes d'étirements longs, puis directement ta charge de travail","Un peu de cardio léger, 2 ou 3 exercices sur épaules, coudes, poignets ou thoracique, puis des séries d'approche sur ton premier exercice","Aucun échauffement : la première série de travail suffit"],a:1,
+            fb:"8 à 10 minutes, dans cet ordre : température, articulations de la séance, séries d'approche. Ça te rend plus précis dès la première série sans te fatiguer."}},
         {t:"Une correction doit être observable",proof:'Stratégie LF',html:
           "<p>Après une correction, tu dois pouvoir dire quel paramètre a changé : réglage, amplitude, trajectoire, prise, stabilité, charge ou autre.</p>"+
           "<p>Si la correction t'oblige à baisser la charge, ce n'est pas une régression automatique.</p>",
@@ -1062,6 +1081,11 @@
   function fallback(txt){var a=document.createElement('textarea');a.value=txt;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(a)}
   function top(){var r=document.getElementById('lfa');if(r&&r.scrollIntoView)r.scrollIntoView({behavior:'smooth',block:'start'})}
 
+  /* Raccourci depuis l'app : ouvre la leçon précise (code module + numéro), sans valider les modules précédents. */
+  window.lfaOpen=function(code,n){
+    for(var k in MODULES){if(MODULES[k].code===code){open(k);cur=Math.max(0,Math.min((n||1)-1,M.lessons.length-1));render();top();return true}}
+    return false;
+  };
   window.addEventListener('lf-formation',function(){if(!fixed&&(!M||estCoach()))home()});
   if(fixed)open(id);else if(auto&&!estCoach()){var nk0=nextMod();if(nk0)open(nk0);else home()}else if(MODULES[(location.hash||'').slice(1)])open(location.hash.slice(1));else home();
 })();
