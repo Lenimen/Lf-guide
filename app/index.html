@@ -1302,6 +1302,8 @@ body .toast{z-index:400}body #bi-pb{z-index:330}
 .cpp .opt13-l span{display:grid;gap:2px}.cpp .opt13-l small{opacity:.65;font-size:12px}
 .cpp .opt13-l input{width:22px;height:22px;flex:none}
 .cs-ssc{background:var(--creme,#EBE3D0);color:#192E33}
+.cpl-ouL{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;width:100%;margin:-2px 0 6px;padding:4px 10px;border:0;border-left:2px solid var(--filet,#C9C4B2);background:none;font:inherit;font-size:12.5px;color:inherit;text-align:left;cursor:pointer}.cpl-ouL i{font-style:normal;opacity:.6}.cpl-ouL span{white-space:nowrap}.cpl-grp:has(.cpl-eqs:not([hidden])) .cpl-ouL{display:none}
+.cpp [data-cpl] .cpl-al input[data-cf="nom"]{min-height:34px;padding:5px 10px;font-size:14px}.cpp [data-cpl] .cpl-al input[data-cf="qte"]{min-height:30px;padding:3px 6px;font-size:14px}.cpp [data-cpl] .cpl-pm,.cpp [data-cpl] .cpl-al .cpl-dm>summary{min-height:30px;width:30px;height:30px}.cpp [data-cpl] .cpl-al{row-gap:2px;margin-bottom:4px}.cpp [data-cpl] .cpl-mac{font-size:12px}
 .cpp [data-cpp-mg] .mg-av,.cpp [data-cpp-mg] [data-mg-liste]{display:none}
 body.cpp-ouvert{overflow:hidden}
 /* v232 contournement iOS 26 (bug WebKit 297779) : après le clavier, la barre du bas et les éléments collés en bas restaient au milieu de l'écran. --ios-dy les replace. */
@@ -8463,6 +8465,10 @@ window.cplBrouillonGarde=garde})();
 function coSsEl(x){var R={},L=[];(x._sl||[]).forEach(function(r){var m=/⇄ Superset avec « (.+?) »/.exec(r.note||'');if(!m)return;var k=r.exercice+'+'+m[1];if(!R[k]){R[k]={a:r.exercice,b:m[1],n:0,j:r.jour};L.push(R[k])}R[k].n++;if(r.jour>R[k].j)R[k].j=r.jour});if(!L.length)return '';
   return '<details class="co-et"><summary>Supersets faits par l\'élève <span class="co-alerte">'+L.length+'</span></summary>'+L.map(function(r){return '<div class="co-j co-remp"><div>'+esc(r.a)+' + <b>'+esc(r.b)+'</b><small>'+r.n+' fois, dernière le '+jourCourt(r.j)+' · modification mineure</small></div></div>'}).join('')+'</details>'}
 (function(){var av=coRemp;coRemp=function(x){return av(x)+coSsEl(x)}})();
+/* v280 (Leni 12/12 02 h 45 : « alternatives de repas, les rendre visibles », « Nutrition plus dense ») : sous chaque aliment au choix, la ligne « ou … » toujours visible ; un clic ouvre les équivalences */
+(function(){var av=cplRendu;cplRendu=function(box){var r=av.apply(this,arguments);try{$$('.cpl-grp',box).forEach(function(gp){if($('.cpl-ouL',gp))return;var eqs=$$('.cpl-eqs .cpl-eq',gp),m=$('.cpl-main',gp);if(!eqs.length||!m)return;
+  var t=eqs.map(function(r){var n=$('[data-cf="nom"]',r),q=$('[data-cf="qte"]',r),k=$('[data-cplk]',r);return '<span><b>'+esc(n?n.value:'')+'</b> '+esc(q?q.value:'')+' g'+(k?' · '+esc(k.textContent):'')+'</span>'}).join('');
+  var p=document.createElement('button');p.type='button';p.className='cpl-ouL';p.innerHTML='<i>ou</i>'+t;p.addEventListener('click',function(){var b=$('.cpl-eqt',gp);if(b)b.click()});m.after(p)})}catch(z){}return r}})();
 /* v232 iOS 26 : visualViewport.offsetTop ne revient pas à 0 après la fermeture du clavier (bug WebKit 297779, forums Apple 800125).
    Quand aucun champ n'a le focus, on recale la page ; si l'écart persiste, on décale les éléments du bas du même nombre de pixels. */
 (function(){var vv=window.visualViewport;if(!vv)return;
