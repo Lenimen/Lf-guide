@@ -1443,6 +1443,7 @@ body.en13-glisse,body.en13-glisse *{cursor:grabbing!important;-webkit-user-selec
 .en13-pop{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:16px;background:rgba(10,20,22,.45)}
 .en13-popc{width:min(380px,100%);background:#fff;color:#192E33;border-radius:18px;padding:20px;display:grid;gap:10px;box-shadow:0 18px 50px rgba(0,0,0,.25)}
 .en13-popc b{font-size:17px}.en13-popc p{margin:0;font-size:14px;opacity:.8;line-height:1.4}.en13-popc .row{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}.en13-popc .lien{justify-self:center;font-size:13px}
+@media (max-width:999px){#co-list .co-cards .co-el .co-gerer>:not(summary){display:none!important}#co-list .co-cards .co-el .co-gerer{border:0;padding:0}#co-list .co-cards .co-el .co-gerer>summary{list-style:none;display:flex;justify-content:center;align-items:center;min-height:44px;border-radius:999px;background:#192E33;color:#EBE3D0;font-weight:700;cursor:pointer}#co-list .co-cards .co-el .co-gerer>summary::-webkit-details-marker{display:none}#co-list .co-cards .co-el .co-top{cursor:pointer}}
 .cpp [data-cpp-mg] .mg-av,.cpp [data-cpp-mg] [data-mg-liste],.cpp [data-cpp-mg] .mg-nom .ic{display:none}.cpp [data-cpp-mg] .mg-nom{pointer-events:none}
 body.cpp-ouvert{overflow:hidden}
 /* v232 contournement iOS 26 (bug WebKit 297779) : après le clavier, la barre du bas et les éléments collés en bas restaient au milieu de l'écran. --ios-dy les replace. */
@@ -1666,6 +1667,7 @@ footer{font-size:11px;color:var(--doux);text-align:center;padding-top:4px}
 .cpf-leg{font-size:12px;margin:0}.cpf-leg i{display:inline-block;width:9px;height:9px;border-radius:50%;margin:0 2px 0 4px;vertical-align:middle}.cpf-leg i[data-s=ok]{background:#4caf73}.cpf-leg i[data-s=mid]{background:#e0a84a}.cpf-leg i[data-s=ko]{background:#d0603f}
 .tdb{min-width:100%}.tdb-vide{margin:0 0 10px;padding:10px 14px;border:1px dashed var(--filet);border-radius:12px;font-size:14px}.ot-t{max-width:900px}
 .cpp-cb{margin-top:16px}.cpp-vol{margin-top:16px}
+
 
 
 
@@ -1908,6 +1910,7 @@ footer{font-size:11px;color:var(--doux);text-align:center;padding-top:4px}
 :where(body.clair:not([data-role=coach])) .cs-ssc:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){background:var(--creme,#192E33);color:#EBE3D0}
 :where(body.clair:not([data-role=coach])) .mi8-g i:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){background:rgba(235,227,208,.1)}
 :where(body.clair:not([data-role=coach])) .en13-popc:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){color:#EBE3D0}
+@media (max-width:999px){:where(body.clair:not([data-role=coach])) #co-list .co-cards .co-el .co-gerer>summary:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){background:#EBE3D0;color:#192E33}}
 :where(body.clair:not([data-role=coach])) .co-menu-b:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.1)}
 :where(body.clair:not([data-role=coach])) .co-tiroir:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){background:var(--petrole,#EBE3D0)}
 :where(body.clair:not([data-role=coach])) .co-tiroir a[aria-current=page]:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.12)}
@@ -4020,7 +4023,7 @@ $('#co-filtres').addEventListener('change',coachAffiche);
 function coCarte(x){
       return '<div class="card co-el'+(x.actif?'':' off')+(x.email===CO.sel?' sel':'')+'" data-email="'+esc(x.email)+'"><div class="co-top"><h3>'+esc(x.prenom)+(x.test?' <span class="pa-s">faux élève</span>':'')+'</h3><small>'+esc(x.email)+'</small></div>'+(x.moi?'':'<p class="soft" style="margin:0;font-size:13px">Bilan le '+(x._jb===3?'mercredi':'dimanche')+'</p>')+
         '<p class="soft" style="font-size:13px;margin:0">'+coSem(x)+' · '+coAct(x)+' · actif '+coAct730(x)+'</p>'+coBars(x)+coPast(x)+coFin(x)+coAss(x)+
-        '<details class="co-gerer"'+(window.innerWidth>=1200?' open':'')+'><summary>Ouvrir sa fiche</summary>'+
+        '<details class="co-gerer"'+(window.innerWidth>=1200?' open':'')+'><summary>Ouvrir sa page</summary>'+
         (function(){var bo=(x._bi||[]).filter(function(b){return !b.traite_le})[0];return '<div class="row co-fb">'+(x.actif?'<button class="btn ghost small" type="button" data-voir="'+esc(x.email)+'">Voir son app</button>':'')+(bo?'<button class="btn small" type="button" data-bof="'+bo.id+'">Faire son bilan</button>':'<span class="soft" style="font-size:12px">Pas de bilan en attente</span>')+'</div>'})()+
         '<details class="co-et"><summary>Formation : '+x._fo.length+'/'+MODULES.length+' modules terminés'+(x._foBloque?' · <span class="co-alerte">rien depuis plus de 14 j</span>':'')+'</summary><div class="stack" style="margin-top:8px;gap:4px">'+
           MODULES.map(function(m){var f=x._fo.filter(function(y){return y.module===m.c})[0];return '<p class="soft" style="font-size:13px;margin:0">'+(f?'✓ ':'○ ')+esc(m.c)+' · '+esc(m.t)+(f&&f.fait_le?' · le '+new Date(f.fait_le).toLocaleDateString('fr-BE',{day:'numeric',month:'numeric'}):'')+(f&&f.envoye_le?' · exercice envoyé':'')+'</p>'}).join('')+'</div></details>'+
@@ -9103,6 +9106,10 @@ var _en13Exo304=en13Exo;en13Exo=function(e,n){var a=$('.pg-act',e),neuf=a&&!a.ge
   var g=document.createElement('button');g.type='button';g.className='en13-g';g.setAttribute('data-en13g','');g.setAttribute('aria-label','Glisser pour déplacer '+en13Nom(e));g.title='Glisser pour déplacer, ou lâcher sur un autre exercice pour un superset';g.innerHTML=EN13_G;e.insertBefore(g,e.firstChild);
   var mc=$('.en13-dm .cpl-dmc',e);if(mc)mc.insertAdjacentHTML('afterbegin','<button type="button" class="cpl-mi" role="menuitem" data-en13mv="-1"><span>Monter</span></button><button type="button" class="cpl-mi" role="menuitem" data-en13mv="1"><span>Descendre</span></button>')};
 var _en13R304=en13Rendu;en13Rendu=function(c){var r=_en13R304.apply(this,arguments);c=c||(CPP.node&&CPP.node.querySelector('[data-cpp-p="entr"]'));if(c)$$('[data-pg-ed] .pg-j',c).forEach(en13Maj);return r};
+/* v306 (Leni 12/12 16 h 38, iPhone : « l'interface mobile coach est pas à jour ? ») : sur téléphone et tablette, toucher un élève dans Mes élèves ouvre sa page (nouvelle DA, onglets Bilan, Suivi, Entraînement, Nutrition, Timeline, Fiche) au lieu de déplier l'ancienne fiche dans la liste ; l'ancienne fiche reste dans l'onglet Fiche. */
+document.addEventListener('click',function(e){var c=e.target.closest&&e.target.closest('#co-list .co-cards .co-el');if(!c||!(window.matchMedia&&matchMedia('(max-width:999px)').matches))return;
+  var s=e.target.closest('.co-gerer>summary'),top=e.target.closest('.co-top,.co-bars,.co-el>p.soft');if(!s&&!top)return;if(e.target.closest('a,button,input,select,textarea,label')&&!s)return;
+  e.preventDefault();e.stopPropagation();var em=c.getAttribute('data-email');CO.sel=em;cppOuvre(em)},true);
 /* v232 iOS 26 : visualViewport.offsetTop ne revient pas à 0 après la fermeture du clavier (bug WebKit 297779, forums Apple 800125).
    Quand aucun champ n'a le focus, on recale la page ; si l'écart persiste, on décale les éléments du bas du même nombre de pixels. */
 (function(){var vv=window.visualViewport;if(!vv)return;
