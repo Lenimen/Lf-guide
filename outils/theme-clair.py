@@ -10,7 +10,7 @@ P = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'app', 'index
 s = open(P, encoding='utf8').read()
 D, F = '/*CLAIR-AUTO-DEBUT*/', '/*CLAIR-AUTO-FIN*/'
 s0 = re.sub(re.escape(D) + '.*?' + re.escape(F), '', s, flags=re.S)
-SOMBRES = '.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash'
+SOMBRES = '.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash'
 EXCL = ':where(:not(:is(' + SOMBRES + ') *))'
 PREF = ':where(body.clair:not([data-role=coach])) '
 # :where() : la règle claire garde la spécificité de la règle d'origine (placée après, elle la remplace, sans écraser les règles plus précises)
@@ -39,7 +39,7 @@ def split_top(t, ch):
     out.append(cur); return out
 def sel_clair(sel):
     sel = sel.strip()
-    if not sel or re.search(r'cpp|data-role=coach|body\.clair|^(html|body|:root)\b|\b(tabs|cream|feat|cover|splash|apercu-barre)\b|^\.top\b|\s\.top\b|@', sel): return None
+    if not sel or re.search(r'cpp|data-role=coach|body\.clair|^(html|body|:root)\b|\b(tabs|cream|feat|cover|splash|apercu-barre|banner)\b|^\.top\b|\s\.top\b|@', sel): return None
     m = re.search(r'::?(before|after|placeholder|marker|-webkit-[\w-]+|selection|backdrop)\b', sel)
     base, pe = (sel[:m.start()], sel[m.start():]) if m else (sel, '')
     if not base.strip(): return None

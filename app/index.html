@@ -1173,7 +1173,7 @@ body.clair .card,body.clair .co-blk{box-shadow:0 1px 2px rgba(25,46,51,.06)}
 :is(.cpp,body.clair .wrap) .su-bil-jt,:is(.cpp,body.clair .wrap) .mv-n,:is(.cpp,body.clair .wrap) .pa-s.ko,:is(.cpp,body.clair .wrap) .co-kpi .alerte b,:is(.cpp,body.clair .wrap) .cp-h .ko,:is(.cpp,body.clair .wrap) .pr-t .ko,:is(.cpp,body.clair .wrap) .ja-mi .trop,:is(.cpp,body.clair .wrap) .cs-remp-c,:is(.cpp,body.clair .wrap) .cs-remp-o,:is(.cpp,body.clair .wrap) .bi-n i.up,:is(.cpp,body.clair .wrap) .bi-k .ko b,:is(.cpp,body.clair .wrap) .bq-rel,:is(.cpp,body.clair .wrap) .bq-relb b,:is(.cpp,body.clair .wrap) .bk-m,:is(.cpp,body.clair .wrap) .co-fin.ko,:is(.cpp,body.clair .wrap) .co-alerte,:is(.cpp,body.clair .wrap) .ent-k b.ko,:is(.cpp,body.clair .wrap) .ent-prc.ko,:is(.cpp,body.clair .wrap) .ent-prs.ko,:is(.cpp,body.clair .wrap) .ent-vt td.ko,:is(.cpp,body.clair .wrap) .ent-rt td.ko,:is(.cpp,body.clair .wrap) .al .chips span,:is(.cpp,body.clair .wrap) .ko,:is(.cpp,body.clair .wrap) [style*="color:#E8B48A"]{color:#A4581C!important}
 :is(.cpp,body.clair .wrap) .pr-t .up,:is(.cpp,body.clair .wrap) .cp-h .up,:is(.cpp,body.clair .wrap) .dn,:is(.cpp,body.clair .wrap) [style*="color:#9fd3a8"],:is(.cpp,body.clair .wrap) [style*="color:#7FD08B"]{color:#2E7D4F!important}:is(.cpp,body.clair .wrap) [style*="color:#E07A6A"],:is(.cpp,body.clair .wrap) .bi-k .ko2 b{color:#B23A2A!important}
 /* Mode clair de l'élève et du visiteur (Leni 12/12) : mêmes couleurs que le coach ; les blocs « mis en avant » (photo de couverture, cartes crème) deviennent des blocs pétrole */
-body.clair :is(.cover,.card.cream,.line.feat,.apercu-barre){--petrole:#192E33;--abysse:#10211F;--carte:#1F383E;--carte-2:#26444B;--champ:#26444B;--creme:#EBE3D0;--doux:#B7B09E;--filet:rgba(235,227,208,.15);--lueur:rgba(235,227,208,.07);color-scheme:dark;color:#EBE3D0}
+body.clair :is(.cover,.card.cream,.line.feat,.apercu-barre,.banner){--petrole:#192E33;--abysse:#10211F;--carte:#1F383E;--carte-2:#26444B;--champ:#26444B;--creme:#EBE3D0;--doux:#B7B09E;--filet:rgba(235,227,208,.15);--lueur:rgba(235,227,208,.07);color-scheme:dark;color:#EBE3D0}
 body.clair :is(.card.cream,.line.feat){background:#192E33;color:#EBE3D0;box-shadow:0 6px 18px -12px rgba(25,46,51,.45)}
 body.clair :is(.card.cream,.line.feat) :is(.soft,.eyebrow,p){color:#B7B09E}
 body.clair .card.cream .btn.small:not(.plein){color:#EBE3D0;border-color:rgba(235,227,208,.35)}
@@ -1224,6 +1224,30 @@ body.clair{--champ:#FBF8F1}body.clair:not([data-role=coach]){--m-p:#3B6FB6;--m-g
 .cs-num{flex:none;align-self:flex-start;margin-top:1px}
 .cs-pill{padding:7px 11px;font-size:13px;border-radius:999px}
 .cs-foot button{font-size:13px;white-space:nowrap}
+/* v302 : calendrier des compètes compact, Liste ou Carte */
+.cp-filtres{gap:8px}
+.cp-sel{grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
+.cp-sel select{padding:9px 30px 9px 11px;font-size:15px}
+#cp-f{gap:6px}
+#cp-f label span{padding:6px 11px;font-size:13px}
+.cp-pied{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.cp-pied .cp-n{flex:1 1 140px}
+.cp-vue{display:inline-flex;border:1px solid var(--filet);border-radius:999px;padding:3px;gap:2px;flex:none}
+.cp-vue button{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;font-size:13px;font-weight:600;color:var(--doux)}
+.cp-vue button[aria-pressed=true]{background:var(--creme);color:var(--petrole)}
+.cp-vue button:focus-visible{outline:2px solid var(--creme)}
+.cp-it2{grid-template-columns:46px minmax(0,1fr);display:grid;gap:12px;align-items:start;padding:12px}
+.cp-cal{display:grid;justify-items:center;padding:6px 0;border-radius:12px;border:1px solid var(--filet);border-top:4px solid var(--cp-c);line-height:1.05}
+.cp-cal b{font-size:19px;font-weight:700}
+.cp-cal small{font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--doux)}
+.cp-cc{display:grid;gap:2px;min-width:0}
+.cp-cc>b{font-size:15px;line-height:1.25}
+.cp-it2 .cp-d{font-weight:600;color:var(--doux)}
+#cp-list{gap:8px}
+#cp-list .cp-m{margin:12px 0 0}
+body.clair .cp-t.q{color:#192E33!important;background:#F4D35E!important}
+body.clair .cp-map .cp-tuiles{filter:saturate(.45) brightness(1.02)}
+body.clair .cp-map,body.clair .cp-map.leaflet-container{background:#E5DDC7}
 /* v263 : onglets répartis, nom de l'élève = Infos et départ, messages de confirmation et pense-bête au-dessus de la page de l'élève */
 body .toast{z-index:400}body #bi-pb{z-index:330}
 .cpp .cpp-o button.cpp-who{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:8px;padding:8px 16px 12px;margin-bottom:8px;border-bottom:1px solid rgba(235,227,208,.15);cursor:pointer;color:#EBE3D0;width:100%}
@@ -1611,250 +1635,249 @@ footer{font-size:11px;color:var(--doux);text-align:center;padding-top:4px}
 
 
 
+
+
 /*CLAIR-AUTO-DEBUT*/
-:where(body.clair:not([data-role=coach])) .maj-b:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){background:#192E33;color:#EBE3D0}
-:where(body.clair:not([data-role=coach])) .maj-b [data-maj]:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){background:#EBE3D0!important;color:#192E33!important}
-:where(body.clair:not([data-role=coach])) .nu-alt:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){border-top:1px solid rgba(25,46,51,.15)}
-:where(body.clair:not([data-role=coach])) .vi-ok:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){color:#2E7D4F}
-:where(body.clair:not([data-role=coach])) .rvr-in:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){background:#EBE3D0}
-:where(body.clair:not([data-role=coach])) .rvr-bar:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){background:#EBE3D0}
-:where(body.clair:not([data-role=coach])) .su-bil-jt:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){color:#A4581C}
-:where(body.clair:not([data-role=coach])) .su-bil-j:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){border-color:#A4581C}
-:where(body.clair:not([data-role=coach])) .pg-r em:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){color:#2E7D4F}
-:where(body.clair:not([data-role=coach])) .sj-nb:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){border:1px solid rgba(25,46,51,.18)}
-:where(body.clair:not([data-role=coach])) .mv-n:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){color:#A4581C}
-:where(body.clair:not([data-role=coach])) .mv-g:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){border-top:1px solid rgba(25,46,51,.12)}
-:where(body.clair:not([data-role=coach])) .mv-it:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){border-top:1px dashed rgba(25,46,51,.1)}
-:where(body.clair:not([data-role=coach])) #pf-m a:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.06)}
-:where(body.clair:not([data-role=coach])) #vue-m button:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)),:where(body.clair:not([data-role=coach])) #pf-m button:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.06)}
-:where(body.clair:not([data-role=coach])) .ja-modej:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.08)}
-:where(body.clair:not([data-role=coach])) .rg-p i:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.3)}
-:where(body.clair:not([data-role=coach])) .rg-p[data-s=ok] i:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){background:#2E7D4F}
-:where(body.clair:not([data-role=coach])) .rg-p[data-s=mid] i:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){background:#A4581C}
-:where(body.clair:not([data-role=coach])) .rg-p[data-s=ko] i:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){background:#B23A2A}
-:where(body.clair:not([data-role=coach])) .chip:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.12);border:1px solid rgba(25,46,51,.18)}
-:where(body.clair:not([data-role=coach])) .btn:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){box-shadow:0 8px 24px -10px rgba(25,46,51,.45)}
-:where(body.clair:not([data-role=coach])) .btn.ghost:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){border:1px solid rgba(25,46,51,.32)}
-:where(body.clair:not([data-role=coach])) #v-suivi:has(.su-bil-j) [data-cs-go].btn:not(.ghost):where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){border:1px solid rgba(25,46,51,.32)}
-:where(body.clair:not([data-role=coach])) .btn.small:not(.plein):not(.dark):not(.dark-ghost):where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){border:1px solid rgba(25,46,51,.32)}
-:where(body.clair:not([data-role=coach])) .card.dash:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){border:1px dashed rgba(25,46,51,.25)}
-:where(body.clair:not([data-role=coach])) .ico:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.1)}
-:where(body.clair:not([data-role=coach])) .line .badge:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.08)}
-:where(body.clair:not([data-role=coach])) .bar-card.full:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){border-color:rgba(25,46,51,.6);box-shadow:0 0 0 1px rgba(25,46,51,.25),0 20px 50px -18px rgba(25,46,51,.35)}
-:where(body.clair:not([data-role=coach])) .step.next:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){border-color:rgba(25,46,51,.55)}
-:where(body.clair:not([data-role=coach])) .step .chk:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){border:2px solid rgba(25,46,51,.5)}
-:where(body.clair:not([data-role=coach])) .step.done h3:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){text-decoration-color:rgba(25,46,51,.4)}
-:where(body.clair:not([data-role=coach])) .banner:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *))::after{background:linear-gradient(180deg,rgba(235,227,208,.1),rgba(235,227,208,.92))}
-:where(body.clair:not([data-role=coach])) .banner.tall:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){background:#E5DDC7}
-:where(body.clair:not([data-role=coach])) .banner.tall:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *))::after{background:linear-gradient(180deg,rgba(235,227,208,0) 45%,rgba(235,227,208,.75) 70%,#E5DDC7 86%)}
-:where(body.clair:not([data-role=coach])) .parr-code .q input[type=text]:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){background:rgba(235,227,208,.06);border-color:rgba(235,227,208,.25)}
-:where(body.clair:not([data-role=coach])) .parr-code .code:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){border:2px dashed rgba(235,227,208,.35)}
-:where(body.clair:not([data-role=coach])) .btn.dark-ghost:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){border:1px solid rgba(235,227,208,.35)}
-:where(body.clair:not([data-role=coach])) .tl-e:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *))::before{border:2px solid rgba(25,46,51,.5)}
-:where(body.clair:not([data-role=coach])) .tl-e.scene:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *))::before{background:#A4581C;border-color:#A4581C}
-:where(body.clair:not([data-role=coach])) .pa-s.ok:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.16)}
-:where(body.clair:not([data-role=coach])) .pa-s.ko:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){color:#A4581C}
-:where(body.clair:not([data-role=coach])) #mi .mi-r:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.07);border:1px solid rgba(25,46,51,.14)}
-:where(body.clair:not([data-role=coach])) #mi .mi-r.ok .mi-k:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){color:var(--petrole,#EBE3D0)}
-:where(body.clair:not([data-role=coach])) #mi .mi-g:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.12)}
-:where(body.clair:not([data-role=coach])) .co-tbl tbody tr:hover:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.05)}
-:where(body.clair:not([data-role=coach])) .co-tbl tbody tr.sel:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.12)}
-:where(body.clair:not([data-role=coach])) .co-kpi .alerte b:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){color:#A4581C}
-:where(body.clair:not([data-role=coach])) .co-kpi i:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.15)}
-:where(body.clair:not([data-role=coach])) .ph-r div:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.05)}
-:where(body.clair:not([data-role=coach])) .pr-t .up:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){color:#2E7D4F}
-:where(body.clair:not([data-role=coach])) .cp-h .up:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){color:#2E7D4F}
-:where(body.clair:not([data-role=coach])) .cp-h .ko:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){color:#A4581C}
-:where(body.clair:not([data-role=coach])) .pr-t .ko:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){color:#A4581C}
-:where(body.clair:not([data-role=coach])) .su-mode button.on:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){color:#EBE3D0}
-:where(body.clair:not([data-role=coach])) .su-n5 button.on:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){color:#EBE3D0}
-:where(body.clair:not([data-role=coach])) .su-bulle:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.06)}
-:where(body.clair:not([data-role=coach])) .pg-ss-l:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.08)}
-:where(body.clair:not([data-role=coach])) .mg-cam-m:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){background:var(--petrole,#EBE3D0)}
-:where(body.clair:not([data-role=coach])) .mg-av:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.14)}
-:where(body.clair:not([data-role=coach])) .zm-x:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.18)}
-:where(body.clair:not([data-role=coach])) .cp-map .leaflet-popup-content:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){color:#EBE3D0}
-:where(body.clair:not([data-role=coach])) .ja-mi i:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.12)}
-:where(body.clair:not([data-role=coach])) .ja-mi .trop:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)),:where(body.clair:not([data-role=coach])) .ja-mi em.trop:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){color:#A4581C;background:#A4581C}
-:where(body.clair:not([data-role=coach])) .ja-b i:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.12)}
-:where(body.clair:not([data-role=coach])) .ja-b em.trop:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){background:#A4581C}
-:where(body.clair:not([data-role=coach])) .ja-mb i:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.14)}
-:where(body.clair:not([data-role=coach])) .ja-mb em.trop:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){background:#A4581C}
-:where(body.clair:not([data-role=coach])) .dz-svg .dz:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){fill:rgba(25,46,51,.13);stroke:#EBE3D0}
-:where(body.clair:not([data-role=coach])) .dz-svg .dz.n1:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){fill:#A4581C}
-:where(body.clair:not([data-role=coach])) .dz-svg .dz.v1:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){fill:rgba(25,46,51,.32)}
-:where(body.clair:not([data-role=coach])) .dz-svg .dz.v2:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){fill:rgba(25,46,51,.55)}
-:where(body.clair:not([data-role=coach])) .dz-svg .dz.v3:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){fill:rgba(25,46,51,.78)}
-:where(body.clair:not([data-role=coach])) .dz-svg .dz.v4:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){fill:#192E33}
-:where(body.clair:not([data-role=coach])) .vc-l .v1:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.32)}
-:where(body.clair:not([data-role=coach])) .vc-l .v2:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.55)}
-:where(body.clair:not([data-role=coach])) .vc-l .v3:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.78)}
-:where(body.clair:not([data-role=coach])) .vc-l .v4:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){background:#192E33}
-:where(body.clair:not([data-role=coach])) .dz-svg .dz-t:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){fill:rgba(25,46,51,.07)}
-:where(body.clair:not([data-role=coach])) .pl-g.cible:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.08)}
-:where(body.clair:not([data-role=coach])) .ja-r.cible:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.08)}
-:where(body.clair:not([data-role=coach])) .pl-k:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){border:1.5px solid rgba(25,46,51,.45)}
-:where(body.clair:not([data-role=coach])) .pl-c:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){border:1px solid rgba(25,46,51,.25)}
-:where(body.clair:not([data-role=coach])) .ph-ong button:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){border:1px solid rgba(25,46,51,.25)}
-:where(body.clair:not([data-role=coach])) .ph-i:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){border:1.5px dashed rgba(25,46,51,.35);background:rgba(25,46,51,.04)}
-:where(body.clair:not([data-role=coach])) .cph-im:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.05)}
-:where(body.clair:not([data-role=coach])) .cph-fl:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){background:rgba(235,227,208,.25)}
-:where(body.clair:not([data-role=coach])) .phx-cv:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.05)}
-:where(body.clair:not([data-role=coach])) .phx-mp:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.06)}
-:where(body.clair:not([data-role=coach])) .lfv-spot:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){outline:2px solid #192E33}
-:where(body.clair:not([data-role=coach])) .ja-i:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.04)}
-:where(body.clair:not([data-role=coach])) .cs-s.ok:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.10)}
-:where(body.clair:not([data-role=coach])) .an-col:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){border:2px solid rgba(25,46,51,.25)}
-:where(body.clair:not([data-role=coach])) .an-col.on:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){border-color:#192E33}
-:where(body.clair:not([data-role=coach])) .nu-s button:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){color:#EBE3D0}
-:where(body.clair:not([data-role=coach])) .cs-ex.remp .cs-exn>b:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)),:where(body.clair:not([data-role=coach])) .cs-remp-c:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){color:#A4581C}
-:where(body.clair:not([data-role=coach])) .cs-remp-o:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){color:#A4581C}
-:where(body.clair:not([data-role=coach])) .cs-fp:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){color:#A4581C}
-:where(body.clair:not([data-role=coach])) .exr-i:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){border:1px solid rgba(25,46,51,.18);background:rgba(25,46,51,.04)}
-:where(body.clair:not([data-role=coach])) .rv-x:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.1)}
-:where(body.clair:not([data-role=coach])) .rv-c>button:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.1)}
-:where(body.clair:not([data-role=coach])) .rv-p span:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.07)}
-:where(body.clair:not([data-role=coach])) .nc:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){background:rgba(255,255,255,.35)}
-:where(body.clair:not([data-role=coach])) .ja-shj:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){border:1px solid rgba(25,46,51,.25)}
-:where(body.clair:not([data-role=coach])) .cs-flot:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.96)}
-:where(body.clair:not([data-role=coach])) .cs-fl-n:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){background:rgba(235,227,208,.1)}
-:where(body.clair:not([data-role=coach])) #su-nj input.cpk:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){border:1.5px solid rgba(25,46,51,.45)}
-:where(body.clair:not([data-role=coach])) .cg-inf:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){border:1px solid rgba(25,46,51,.3)}
-:where(body.clair:not([data-role=coach])) .cg-inf:active:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.12)}
-:where(body.clair:not([data-role=coach])) .ph-poign:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.25)}
-:where(body.clair:not([data-role=coach])) .ph-ov-c p.cpi-c:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.06)}
-:where(body.clair:not([data-role=coach])) .pa-code code:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.08)}
-:where(body.clair:not([data-role=coach])) .nb:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.08)}
-:where(body.clair:not([data-role=coach])) .jo:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){background:rgba(255,255,255,.35)}
-:where(body.clair:not([data-role=coach])) .jo-bar:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.12)}
-:where(body.clair:not([data-role=coach])) .jo em.trop:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){background:#A4581C!important}
-:where(body.clair:not([data-role=coach])) .jo-t:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.06)}
-:where(body.clair:not([data-role=coach])) .jo-t i:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.12)}
-:where(body.clair:not([data-role=coach])) #cs .cs-ex:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.05);border:1px solid rgba(25,46,51,.09)}
-:where(body.clair:not([data-role=coach])) #cs .cs-exh .cs-cnt:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.08)}
-:where(body.clair:not([data-role=coach])) #cs .cs-exh .cs-ic.plein:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)):after{background:var(--m-l,#B7791F)}
-:where(body.clair:not([data-role=coach])) .cs-cor:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){color:var(--m-l,#B7791F)}
-:where(body.clair:not([data-role=coach])) .seg:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.07);border:1px solid rgba(25,46,51,.12)}
-:where(body.clair:not([data-role=coach])) .su-n5:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)):before{background:linear-gradient(90deg,#D9776A,#E3A65F,#B7791F,#B5C978,#7FC48A)}
-:where(body.clair:not([data-role=coach])) .su-n5.inv:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)):before{background:linear-gradient(90deg,#7FC48A,#B5C978,#B7791F,#E3A65F,#D9776A)}
-:where(body.clair:not([data-role=coach])) .su-n5 button:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)):before{background:rgba(235,227,208,.55)}
-:where(body.clair:not([data-role=coach])) .su-n5 button.on:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)):before,:where(body.clair:not([data-role=coach])) .su-n5.glisse button.vis:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)):before{box-shadow:0 0 0 4px rgba(25,46,51,.18),0 2px 6px rgba(0,0,0,.35)}
-:where(body.clair:not([data-role=coach])) .su-n5.glisse button.on:not(.vis):where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)):before{background:rgba(235,227,208,.55)}
-:where(body.clair:not([data-role=coach])) .mp-fr:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)):before{background:rgba(25,46,51,.18)}
-:where(body.clair:not([data-role=coach])) .mp-fr .cours i:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){box-shadow:0 0 0 4px rgba(25,46,51,.18)}
-:where(body.clair:not([data-role=coach])) .mp-in:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){border-bottom:1px solid rgba(25,46,51,.3)}
-:where(body.clair:not([data-role=coach])) .nj-t:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){border:1px solid rgba(25,46,51,.25)}
-:where(body.clair:not([data-role=coach])) .nj-t.on:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.12)}
-:where(body.clair:not([data-role=coach])) .nj .sj-comp>summary:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){border:1px solid rgba(25,46,51,.25)}
-:where(body.clair:not([data-role=coach])) .ph-ov-i:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.05)}
-:where(body.clair:not([data-role=coach])) .ph-ov-ex:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){background:rgba(235,227,208,.85)}
-:where(body.clair:not([data-role=coach])) .ann-x:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){background:rgba(235,227,208,.1)}
-:where(body.clair:not([data-role=coach])) .qe-p:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.12)}
-:where(body.clair:not([data-role=coach])) .qe-q.ko .qe-l:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){color:#A4581C}
-:where(body.clair:not([data-role=coach])) .qe-pt span:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){background:rgba(235,227,208,.85)}
-:where(body.clair:not([data-role=coach])) .qe-err:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){color:#A4581C}
-:where(body.clair:not([data-role=coach])) #ja-colle:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){background:rgba(235,227,208,.97)}
-:where(body.clair:not([data-role=coach])) #ja-colle i:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.12)}
-:where(body.clair:not([data-role=coach])) #ja-colle em.trop:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){background:#A4581C}
-:where(body.clair:not([data-role=coach])) .tj-b.on:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){color:#EBE3D0}
-:where(body.clair:not([data-role=coach])) #bi-cam .cam-rs:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *))::before{border-right:2px solid #EBE3D0;border-bottom:2px solid #EBE3D0}
-:where(body.clair:not([data-role=coach])) .bi-ctx:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.04)}
-:where(body.clair:not([data-role=coach])) .bi-n.ok:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *))::before{background:#2E7D4F}
-:where(body.clair:not([data-role=coach])) .bi-n.moy:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *))::before{background:#A4581C}
-:where(body.clair:not([data-role=coach])) .bi-n.bas:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *))::before{background:#B23A2A}
-:where(body.clair:not([data-role=coach])) .bi-n i.up:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){color:#A4581C}
-:where(body.clair:not([data-role=coach])) .bi-n i.dn:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){color:#2E7D4F}
-:where(body.clair:not([data-role=coach])) .bi-phi.ok:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){background:#FBF8F1}
-:where(body.clair:not([data-role=coach])) #bi-pb:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){border:1px solid rgba(25,46,51,.35)}
-:where(body.clair:not([data-role=coach])) #bi-pb .pb-bar:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.08)}
-:where(body.clair:not([data-role=coach])) #bi-pb .pb-rs:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){background:linear-gradient(135deg,transparent 50%,rgba(25,46,51,.5) 50%,rgba(25,46,51,.5) 58%,transparent 58%,transparent 68%,rgba(25,46,51,.5) 68%,rgba(25,46,51,.5) 76%,transparent 76%)}
-:where(body.clair:not([data-role=coach])) #bi-draw-t [data-bcoul].on:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){box-shadow:0 0 0 2px #EBE3D0 inset}
-:where(body.clair:not([data-role=coach])) .bi-k .ko b:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){color:#A4581C}
-:where(body.clair:not([data-role=coach])) .bi-k .ko2 b:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){color:#B23A2A}
-:where(body.clair:not([data-role=coach])) .bi-ia:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.06)}
-:where(body.clair:not([data-role=coach])) .bq-rel:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){color:#A4581C}
-:where(body.clair:not([data-role=coach])) .bq-relb b:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){color:#A4581C}
-:where(body.clair:not([data-role=coach])) .bq-r textarea:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)),:where(body.clair:not([data-role=coach])) .bq-form textarea:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){border:1px solid rgba(25,46,51,.25)}
-:where(body.clair:not([data-role=coach])) .al-form:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){border:1px solid rgba(25,46,51,.18)}
-:where(body.clair:not([data-role=coach])) .al .chips span:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){color:#A4581C}
-:where(body.clair:not([data-role=coach])) .su-v>div:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.07)}
-:where(body.clair:not([data-role=coach])) .ass-h span.ko:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){background:#A4581C}
-:where(body.clair:not([data-role=coach])) .ass-t td:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)),:where(body.clair:not([data-role=coach])) .ass-t th:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){border-bottom:1px solid rgba(25,46,51,.12)}
-:where(body.clair:not([data-role=coach])) .co-bars i:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.15)}
-:where(body.clair:not([data-role=coach])) .co-bars i em.ko:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){background:#A4581C}
-:where(body.clair:not([data-role=coach])) .mi-fp:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){color:#192E33}
-:where(body.clair:not([data-role=coach])) .co-film .cof-l button.on:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){background:#192E33;color:#EBE3D0;border-color:#192E33}
-:where(body.clair:not([data-role=coach])) .mi-l input:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){accent-color:#192E33}
-:where(body.clair:not([data-role=coach])) .bk-m:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){color:#A4581C}
-:where(body.clair:not([data-role=coach])) .co-fin.ko:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){color:#A4581C}
-:where(body.clair:not([data-role=coach])) .acc-suivi i:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.15)}
-:where(body.clair:not([data-role=coach])) .co-jauge i:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.15)}
-:where(body.clair:not([data-role=coach])) .co-alerte:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){color:#A4581C}
-:where(body.clair:not([data-role=coach])) .param input[type=checkbox]:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.18)}
-:where(body.clair:not([data-role=coach])) input[type=checkbox].mi:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)),:where(body.clair:not([data-role=coach])) input[type=checkbox]:indeterminate:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){background:linear-gradient(90deg,var(--doux) 50%,rgba(25,46,51,.18) 50%)}
-:where(body.clair:not([data-role=coach])) .step .verif:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.1)}
-:where(body.clair:not([data-role=coach])) .ring:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){background:conic-gradient(var(--creme) calc(var(--p)*1%),rgba(25,46,51,.18) 0)}
-:where(body.clair:not([data-role=coach])) .fed.alt:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){border:1px solid rgba(25,46,51,.4)}
-:where(body.clair:not([data-role=coach])) .academy-box #lfa .steps button:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.14)}
-:where(body.clair:not([data-role=coach])) .academy-box #lfa .steps button.done:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.45)}
-:where(body.clair:not([data-role=coach])) .academy-box #lfa .screen-head:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.05)}
-:where(body.clair:not([data-role=coach])) .academy-box #lfa .key:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.08)}
-:where(body.clair:not([data-role=coach])) .academy-box #lfa .vs div.good:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){border-color:rgba(25,46,51,.45)}
-:where(body.clair:not([data-role=coach])) .academy-box #lfa .builder textarea:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){border:1px solid rgba(25,46,51,.22)}
-:where(body.clair:not([data-role=coach])) .academy-box #lfa .who input:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){border:1px solid rgba(25,46,51,.22)}
-:where(body.clair:not([data-role=coach])) .academy-box #lfa .out-head:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.08)}
-:where(body.clair:not([data-role=coach])) .academy-box #lfa .btn.ghost:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.08);border:1px solid rgba(25,46,51,.22)}
-:where(body.clair:not([data-role=coach])) .q input:focus:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)),:where(body.clair:not([data-role=coach])) .q textarea:focus:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){border-color:rgba(25,46,51,.6)}
-:where(body.clair:not([data-role=coach])) .chips span:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){border:1px solid rgba(25,46,51,.25)}
-@media print{:where(body.clair:not([data-role=coach])) .card:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)),:where(body.clair:not([data-role=coach])) .etape:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){border:1px solid rgba(235,227,208,.25)!important}}
-@media print{:where(body.clair:not([data-role=coach])) .fed:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){background:#EBE3D0!important}}
-@media print{:where(body.clair:not([data-role=coach])) .fed.alt:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){color:#EBE3D0!important;border:1px solid #EBE3D0}}
-@media print{:where(body.clair:not([data-role=coach])) .steps3 li:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *))::before,:where(body.clair:not([data-role=coach])) .etape .num:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){background:#EBE3D0!important}}
-@media print{:where(body.clair:not([data-role=coach])) .rule li:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *))::before{background:#EBE3D0!important}}
-:where(body.clair:not([data-role=coach])) .bq-sug:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){background:var(--petrole,#EBE3D0)}
-:where(body.clair:not([data-role=coach])) .bq-sug button:hover:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)),:where(body.clair:not([data-role=coach])) .bq-sug button:focus-visible:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.08)}
-:where(body.clair:not([data-role=coach])) .bq-g button[aria-pressed=true]:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)),:where(body.clair:not([data-role=coach])) .ent-seg button[aria-pressed=true]:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)),:where(body.clair:not([data-role=coach])) .ent-nav button[aria-selected=true]:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){color:var(--petrole,#EBE3D0)}
-:where(body.clair:not([data-role=coach])) .bq-i.pris .bq-plus:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){color:var(--petrole,#EBE3D0)}
-:where(body.clair:not([data-role=coach])) .bq-pk:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){background:var(--petrole,#EBE3D0)}
-:where(body.clair:not([data-role=coach])) .ent-k b.up:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){color:#2E7D4F}
-:where(body.clair:not([data-role=coach])) .ent-k b.ko:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){color:#A4581C}
-:where(body.clair:not([data-role=coach])) .ent-prc.up:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)),:where(body.clair:not([data-role=coach])) .ent-prs.up:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){color:#2E7D4F}
-:where(body.clair:not([data-role=coach])) .ent-prc.ko:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)),:where(body.clair:not([data-role=coach])) .ent-prs.ko:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){color:#A4581C}
-:where(body.clair:not([data-role=coach])) .ent-vt td.up:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)),:where(body.clair:not([data-role=coach])) .ent-rt td.up:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){color:#2E7D4F}
-:where(body.clair:not([data-role=coach])) .ent-vt td.ko:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)),:where(body.clair:not([data-role=coach])) .ent-rt td.ko:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){color:#A4581C}
-:where(body.clair:not([data-role=coach])) .ent-rt tr.auj td:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.05)}
-:where(body.clair:not([data-role=coach])) .cda .ko:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){color:#A4581C}
-:where(body.clair:not([data-role=coach])) .tdb th:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)),:where(body.clair:not([data-role=coach])) .tdb td:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){border-left:1px solid rgba(25,46,51,.08);background:var(--petrole,#EBE3D0)}
-:where(body.clair:not([data-role=coach])) .sj-st input:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)),:where(body.clair:not([data-role=coach])) .sj-st select:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){background:var(--champ,rgba(25,46,51,.06))}
-:where(body.clair:not([data-role=coach])) .badge.logo.lf:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){background:#EBE3D0}
-:where(body.clair:not([data-role=coach])) .tl2-ph:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){color:#192E33}
-:where(body.clair:not([data-role=coach])) .tl2-ph.tl2-ouv:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){background:linear-gradient(90deg,var(--c) 40%,rgba(235,227,208,.08))}
-:where(body.clair:not([data-role=coach])) .cpl-bul:hover:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){background:rgba(235,227,208,.06)}
-:where(body.clair:not([data-role=coach])) .ot-sw:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){background:rgba(235,227,208,.18)}
-:where(body.clair:not([data-role=coach])) .cpl-star:hover:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){background:rgba(235,227,208,.06)}
-:where(body.clair:not([data-role=coach])) .cpl-vlf.cree:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){background:rgba(235,227,208,.08)}
-:where(body.clair:not([data-role=coach])) .cpl-ib-f:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){background:#EBE3D0;color:#192E33;border-color:#EBE3D0}
-:where(body.clair:not([data-role=coach])) .cpl-ib-f:hover:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){background:#E5DDC7}
-:where(body.clair:not([data-role=coach])) .cpl-dmc:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){box-shadow:0 10px 28px rgba(235,227,208,.18)}
-:where(body.clair:not([data-role=coach])) .cpl-eqt[aria-expanded="true"]:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){background:#EBE3D0;color:#192E33;border-color:#EBE3D0}
-:where(body.clair:not([data-role=coach])) #vue-m .vm11:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){border-left:2px solid rgba(235,227,208,.15)}
-:where(body.clair:not([data-role=coach])) .foc12-l:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){box-shadow:0 8px 24px rgba(235,227,208,.15)}
-:where(body.clair:not([data-role=coach])) .mi12-g:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){background:rgba(235,227,208,.1)}
-:where(body.clair:not([data-role=coach])) #cs .cs-s input:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)),:where(body.clair:not([data-role=coach])) .cs-s input:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){background:#FBF8F1!important;border:1px solid rgba(25,46,51,.28)!important}
-:where(body.clair:not([data-role=coach])) #cs .cs-s input:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *))::placeholder{color:rgba(25,46,51,.45)}
-:where(body.clair:not([data-role=coach])) .cs-ssc:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){background:var(--creme,#192E33);color:#EBE3D0}
-:where(body.clair:not([data-role=coach])) .mi8-g i:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){background:rgba(235,227,208,.1)}
-:where(body.clair:not([data-role=coach])) .co-menu-b:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.1)}
-:where(body.clair:not([data-role=coach])) .co-tiroir:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){background:var(--petrole,#EBE3D0)}
-:where(body.clair:not([data-role=coach])) .co-tiroir a[aria-current=page]:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.12)}
-:where(body.clair:not([data-role=coach])) .cl:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){background:var(--carte-2,rgba(25,46,51,.05))}
-:where(body.clair:not([data-role=coach])) .tl-c0:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.22)}
-:where(body.clair:not([data-role=coach])) #ex-env.encours:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){color:var(--petrole,#EBE3D0)}
-:where(body.clair:not([data-role=coach])) .cs-film.att .cs-vok:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){background:var(--petrole,#EBE3D0)}
-:where(body.clair:not([data-role=coach])) .cpf-s:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.03)}
-:where(body.clair:not([data-role=coach])) .ot-apl:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.05)}
-:where(body.clair:not([data-role=coach])) .rg-jr i:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.2)}
-:where(body.clair:not([data-role=coach])) .rg-jr.on:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.05)}
+:where(body.clair:not([data-role=coach])) .maj-b:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){background:#192E33;color:#EBE3D0}
+:where(body.clair:not([data-role=coach])) .maj-b [data-maj]:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){background:#EBE3D0!important;color:#192E33!important}
+:where(body.clair:not([data-role=coach])) .nu-alt:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){border-top:1px solid rgba(25,46,51,.15)}
+:where(body.clair:not([data-role=coach])) .vi-ok:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){color:#2E7D4F}
+:where(body.clair:not([data-role=coach])) .rvr-in:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){background:#EBE3D0}
+:where(body.clair:not([data-role=coach])) .rvr-bar:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){background:#EBE3D0}
+:where(body.clair:not([data-role=coach])) .su-bil-jt:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){color:#A4581C}
+:where(body.clair:not([data-role=coach])) .su-bil-j:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){border-color:#A4581C}
+:where(body.clair:not([data-role=coach])) .pg-r em:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){color:#2E7D4F}
+:where(body.clair:not([data-role=coach])) .sj-nb:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){border:1px solid rgba(25,46,51,.18)}
+:where(body.clair:not([data-role=coach])) .mv-n:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){color:#A4581C}
+:where(body.clair:not([data-role=coach])) .mv-g:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){border-top:1px solid rgba(25,46,51,.12)}
+:where(body.clair:not([data-role=coach])) .mv-it:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){border-top:1px dashed rgba(25,46,51,.1)}
+:where(body.clair:not([data-role=coach])) #pf-m a:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.06)}
+:where(body.clair:not([data-role=coach])) #vue-m button:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)),:where(body.clair:not([data-role=coach])) #pf-m button:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.06)}
+:where(body.clair:not([data-role=coach])) .ja-modej:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.08)}
+:where(body.clair:not([data-role=coach])) .rg-p i:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.3)}
+:where(body.clair:not([data-role=coach])) .rg-p[data-s=ok] i:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){background:#2E7D4F}
+:where(body.clair:not([data-role=coach])) .rg-p[data-s=mid] i:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){background:#A4581C}
+:where(body.clair:not([data-role=coach])) .rg-p[data-s=ko] i:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){background:#B23A2A}
+:where(body.clair:not([data-role=coach])) .chip:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.12);border:1px solid rgba(25,46,51,.18)}
+:where(body.clair:not([data-role=coach])) .btn:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){box-shadow:0 8px 24px -10px rgba(25,46,51,.45)}
+:where(body.clair:not([data-role=coach])) .btn.ghost:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){border:1px solid rgba(25,46,51,.32)}
+:where(body.clair:not([data-role=coach])) #v-suivi:has(.su-bil-j) [data-cs-go].btn:not(.ghost):where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){border:1px solid rgba(25,46,51,.32)}
+:where(body.clair:not([data-role=coach])) .btn.small:not(.plein):not(.dark):not(.dark-ghost):where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){border:1px solid rgba(25,46,51,.32)}
+:where(body.clair:not([data-role=coach])) .card.dash:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){border:1px dashed rgba(25,46,51,.25)}
+:where(body.clair:not([data-role=coach])) .ico:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.1)}
+:where(body.clair:not([data-role=coach])) .line .badge:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.08)}
+:where(body.clair:not([data-role=coach])) .bar-card.full:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){border-color:rgba(25,46,51,.6);box-shadow:0 0 0 1px rgba(25,46,51,.25),0 20px 50px -18px rgba(25,46,51,.35)}
+:where(body.clair:not([data-role=coach])) .step.next:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){border-color:rgba(25,46,51,.55)}
+:where(body.clair:not([data-role=coach])) .step .chk:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){border:2px solid rgba(25,46,51,.5)}
+:where(body.clair:not([data-role=coach])) .step.done h3:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){text-decoration-color:rgba(25,46,51,.4)}
+:where(body.clair:not([data-role=coach])) .parr-code .q input[type=text]:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){background:rgba(235,227,208,.06);border-color:rgba(235,227,208,.25)}
+:where(body.clair:not([data-role=coach])) .parr-code .code:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){border:2px dashed rgba(235,227,208,.35)}
+:where(body.clair:not([data-role=coach])) .btn.dark-ghost:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){border:1px solid rgba(235,227,208,.35)}
+:where(body.clair:not([data-role=coach])) .tl-e:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *))::before{border:2px solid rgba(25,46,51,.5)}
+:where(body.clair:not([data-role=coach])) .tl-e.scene:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *))::before{background:#A4581C;border-color:#A4581C}
+:where(body.clair:not([data-role=coach])) .pa-s.ok:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.16)}
+:where(body.clair:not([data-role=coach])) .pa-s.ko:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){color:#A4581C}
+:where(body.clair:not([data-role=coach])) #mi .mi-r:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.07);border:1px solid rgba(25,46,51,.14)}
+:where(body.clair:not([data-role=coach])) #mi .mi-r.ok .mi-k:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){color:var(--petrole,#EBE3D0)}
+:where(body.clair:not([data-role=coach])) #mi .mi-g:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.12)}
+:where(body.clair:not([data-role=coach])) .co-tbl tbody tr:hover:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.05)}
+:where(body.clair:not([data-role=coach])) .co-tbl tbody tr.sel:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.12)}
+:where(body.clair:not([data-role=coach])) .co-kpi .alerte b:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){color:#A4581C}
+:where(body.clair:not([data-role=coach])) .co-kpi i:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.15)}
+:where(body.clair:not([data-role=coach])) .ph-r div:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.05)}
+:where(body.clair:not([data-role=coach])) .pr-t .up:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){color:#2E7D4F}
+:where(body.clair:not([data-role=coach])) .cp-h .up:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){color:#2E7D4F}
+:where(body.clair:not([data-role=coach])) .cp-h .ko:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){color:#A4581C}
+:where(body.clair:not([data-role=coach])) .pr-t .ko:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){color:#A4581C}
+:where(body.clair:not([data-role=coach])) .su-mode button.on:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){color:#EBE3D0}
+:where(body.clair:not([data-role=coach])) .su-n5 button.on:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){color:#EBE3D0}
+:where(body.clair:not([data-role=coach])) .su-bulle:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.06)}
+:where(body.clair:not([data-role=coach])) .pg-ss-l:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.08)}
+:where(body.clair:not([data-role=coach])) .mg-cam-m:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){background:var(--petrole,#EBE3D0)}
+:where(body.clair:not([data-role=coach])) .mg-av:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.14)}
+:where(body.clair:not([data-role=coach])) .zm-x:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.18)}
+:where(body.clair:not([data-role=coach])) .cp-map .leaflet-popup-content:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){color:#EBE3D0}
+:where(body.clair:not([data-role=coach])) .ja-mi i:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.12)}
+:where(body.clair:not([data-role=coach])) .ja-mi .trop:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)),:where(body.clair:not([data-role=coach])) .ja-mi em.trop:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){color:#A4581C;background:#A4581C}
+:where(body.clair:not([data-role=coach])) .ja-b i:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.12)}
+:where(body.clair:not([data-role=coach])) .ja-b em.trop:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){background:#A4581C}
+:where(body.clair:not([data-role=coach])) .ja-mb i:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.14)}
+:where(body.clair:not([data-role=coach])) .ja-mb em.trop:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){background:#A4581C}
+:where(body.clair:not([data-role=coach])) .dz-svg .dz:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){fill:rgba(25,46,51,.13);stroke:#EBE3D0}
+:where(body.clair:not([data-role=coach])) .dz-svg .dz.n1:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){fill:#A4581C}
+:where(body.clair:not([data-role=coach])) .dz-svg .dz.v1:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){fill:rgba(25,46,51,.32)}
+:where(body.clair:not([data-role=coach])) .dz-svg .dz.v2:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){fill:rgba(25,46,51,.55)}
+:where(body.clair:not([data-role=coach])) .dz-svg .dz.v3:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){fill:rgba(25,46,51,.78)}
+:where(body.clair:not([data-role=coach])) .dz-svg .dz.v4:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){fill:#192E33}
+:where(body.clair:not([data-role=coach])) .vc-l .v1:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.32)}
+:where(body.clair:not([data-role=coach])) .vc-l .v2:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.55)}
+:where(body.clair:not([data-role=coach])) .vc-l .v3:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.78)}
+:where(body.clair:not([data-role=coach])) .vc-l .v4:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){background:#192E33}
+:where(body.clair:not([data-role=coach])) .dz-svg .dz-t:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){fill:rgba(25,46,51,.07)}
+:where(body.clair:not([data-role=coach])) .pl-g.cible:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.08)}
+:where(body.clair:not([data-role=coach])) .ja-r.cible:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.08)}
+:where(body.clair:not([data-role=coach])) .pl-k:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){border:1.5px solid rgba(25,46,51,.45)}
+:where(body.clair:not([data-role=coach])) .pl-c:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){border:1px solid rgba(25,46,51,.25)}
+:where(body.clair:not([data-role=coach])) .ph-ong button:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){border:1px solid rgba(25,46,51,.25)}
+:where(body.clair:not([data-role=coach])) .ph-i:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){border:1.5px dashed rgba(25,46,51,.35);background:rgba(25,46,51,.04)}
+:where(body.clair:not([data-role=coach])) .cph-im:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.05)}
+:where(body.clair:not([data-role=coach])) .cph-fl:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){background:rgba(235,227,208,.25)}
+:where(body.clair:not([data-role=coach])) .phx-cv:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.05)}
+:where(body.clair:not([data-role=coach])) .phx-mp:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.06)}
+:where(body.clair:not([data-role=coach])) .lfv-spot:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){outline:2px solid #192E33}
+:where(body.clair:not([data-role=coach])) .ja-i:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.04)}
+:where(body.clair:not([data-role=coach])) .cs-s.ok:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.10)}
+:where(body.clair:not([data-role=coach])) .an-col:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){border:2px solid rgba(25,46,51,.25)}
+:where(body.clair:not([data-role=coach])) .an-col.on:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){border-color:#192E33}
+:where(body.clair:not([data-role=coach])) .nu-s button:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){color:#EBE3D0}
+:where(body.clair:not([data-role=coach])) .cs-ex.remp .cs-exn>b:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)),:where(body.clair:not([data-role=coach])) .cs-remp-c:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){color:#A4581C}
+:where(body.clair:not([data-role=coach])) .cs-remp-o:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){color:#A4581C}
+:where(body.clair:not([data-role=coach])) .cs-fp:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){color:#A4581C}
+:where(body.clair:not([data-role=coach])) .exr-i:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){border:1px solid rgba(25,46,51,.18);background:rgba(25,46,51,.04)}
+:where(body.clair:not([data-role=coach])) .rv-x:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.1)}
+:where(body.clair:not([data-role=coach])) .rv-c>button:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.1)}
+:where(body.clair:not([data-role=coach])) .rv-p span:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.07)}
+:where(body.clair:not([data-role=coach])) .nc:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){background:rgba(255,255,255,.35)}
+:where(body.clair:not([data-role=coach])) .ja-shj:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){border:1px solid rgba(25,46,51,.25)}
+:where(body.clair:not([data-role=coach])) .cs-flot:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.96)}
+:where(body.clair:not([data-role=coach])) .cs-fl-n:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){background:rgba(235,227,208,.1)}
+:where(body.clair:not([data-role=coach])) #su-nj input.cpk:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){border:1.5px solid rgba(25,46,51,.45)}
+:where(body.clair:not([data-role=coach])) .cg-inf:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){border:1px solid rgba(25,46,51,.3)}
+:where(body.clair:not([data-role=coach])) .cg-inf:active:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.12)}
+:where(body.clair:not([data-role=coach])) .ph-poign:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.25)}
+:where(body.clair:not([data-role=coach])) .ph-ov-c p.cpi-c:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.06)}
+:where(body.clair:not([data-role=coach])) .pa-code code:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.08)}
+:where(body.clair:not([data-role=coach])) .nb:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.08)}
+:where(body.clair:not([data-role=coach])) .jo:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){background:rgba(255,255,255,.35)}
+:where(body.clair:not([data-role=coach])) .jo-bar:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.12)}
+:where(body.clair:not([data-role=coach])) .jo em.trop:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){background:#A4581C!important}
+:where(body.clair:not([data-role=coach])) .jo-t:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.06)}
+:where(body.clair:not([data-role=coach])) .jo-t i:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.12)}
+:where(body.clair:not([data-role=coach])) #cs .cs-ex:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.05);border:1px solid rgba(25,46,51,.09)}
+:where(body.clair:not([data-role=coach])) #cs .cs-exh .cs-cnt:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.08)}
+:where(body.clair:not([data-role=coach])) #cs .cs-exh .cs-ic.plein:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)):after{background:var(--m-l,#B7791F)}
+:where(body.clair:not([data-role=coach])) .cs-cor:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){color:var(--m-l,#B7791F)}
+:where(body.clair:not([data-role=coach])) .seg:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.07);border:1px solid rgba(25,46,51,.12)}
+:where(body.clair:not([data-role=coach])) .su-n5:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)):before{background:linear-gradient(90deg,#D9776A,#E3A65F,#B7791F,#B5C978,#7FC48A)}
+:where(body.clair:not([data-role=coach])) .su-n5.inv:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)):before{background:linear-gradient(90deg,#7FC48A,#B5C978,#B7791F,#E3A65F,#D9776A)}
+:where(body.clair:not([data-role=coach])) .su-n5 button:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)):before{background:rgba(235,227,208,.55)}
+:where(body.clair:not([data-role=coach])) .su-n5 button.on:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)):before,:where(body.clair:not([data-role=coach])) .su-n5.glisse button.vis:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)):before{box-shadow:0 0 0 4px rgba(25,46,51,.18),0 2px 6px rgba(0,0,0,.35)}
+:where(body.clair:not([data-role=coach])) .su-n5.glisse button.on:not(.vis):where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)):before{background:rgba(235,227,208,.55)}
+:where(body.clair:not([data-role=coach])) .mp-fr:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)):before{background:rgba(25,46,51,.18)}
+:where(body.clair:not([data-role=coach])) .mp-fr .cours i:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){box-shadow:0 0 0 4px rgba(25,46,51,.18)}
+:where(body.clair:not([data-role=coach])) .mp-in:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){border-bottom:1px solid rgba(25,46,51,.3)}
+:where(body.clair:not([data-role=coach])) .nj-t:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){border:1px solid rgba(25,46,51,.25)}
+:where(body.clair:not([data-role=coach])) .nj-t.on:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.12)}
+:where(body.clair:not([data-role=coach])) .nj .sj-comp>summary:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){border:1px solid rgba(25,46,51,.25)}
+:where(body.clair:not([data-role=coach])) .ph-ov-i:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.05)}
+:where(body.clair:not([data-role=coach])) .ph-ov-ex:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){background:rgba(235,227,208,.85)}
+:where(body.clair:not([data-role=coach])) .ann-x:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){background:rgba(235,227,208,.1)}
+:where(body.clair:not([data-role=coach])) .qe-p:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.12)}
+:where(body.clair:not([data-role=coach])) .qe-q.ko .qe-l:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){color:#A4581C}
+:where(body.clair:not([data-role=coach])) .qe-pt span:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){background:rgba(235,227,208,.85)}
+:where(body.clair:not([data-role=coach])) .qe-err:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){color:#A4581C}
+:where(body.clair:not([data-role=coach])) #ja-colle:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){background:rgba(235,227,208,.97)}
+:where(body.clair:not([data-role=coach])) #ja-colle i:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.12)}
+:where(body.clair:not([data-role=coach])) #ja-colle em.trop:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){background:#A4581C}
+:where(body.clair:not([data-role=coach])) .tj-b.on:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){color:#EBE3D0}
+:where(body.clair:not([data-role=coach])) #bi-cam .cam-rs:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *))::before{border-right:2px solid #EBE3D0;border-bottom:2px solid #EBE3D0}
+:where(body.clair:not([data-role=coach])) .bi-ctx:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.04)}
+:where(body.clair:not([data-role=coach])) .bi-n.ok:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *))::before{background:#2E7D4F}
+:where(body.clair:not([data-role=coach])) .bi-n.moy:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *))::before{background:#A4581C}
+:where(body.clair:not([data-role=coach])) .bi-n.bas:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *))::before{background:#B23A2A}
+:where(body.clair:not([data-role=coach])) .bi-n i.up:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){color:#A4581C}
+:where(body.clair:not([data-role=coach])) .bi-n i.dn:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){color:#2E7D4F}
+:where(body.clair:not([data-role=coach])) .bi-phi.ok:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){background:#FBF8F1}
+:where(body.clair:not([data-role=coach])) #bi-pb:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){border:1px solid rgba(25,46,51,.35)}
+:where(body.clair:not([data-role=coach])) #bi-pb .pb-bar:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.08)}
+:where(body.clair:not([data-role=coach])) #bi-pb .pb-rs:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){background:linear-gradient(135deg,transparent 50%,rgba(25,46,51,.5) 50%,rgba(25,46,51,.5) 58%,transparent 58%,transparent 68%,rgba(25,46,51,.5) 68%,rgba(25,46,51,.5) 76%,transparent 76%)}
+:where(body.clair:not([data-role=coach])) #bi-draw-t [data-bcoul].on:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){box-shadow:0 0 0 2px #EBE3D0 inset}
+:where(body.clair:not([data-role=coach])) .bi-k .ko b:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){color:#A4581C}
+:where(body.clair:not([data-role=coach])) .bi-k .ko2 b:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){color:#B23A2A}
+:where(body.clair:not([data-role=coach])) .bi-ia:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.06)}
+:where(body.clair:not([data-role=coach])) .bq-rel:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){color:#A4581C}
+:where(body.clair:not([data-role=coach])) .bq-relb b:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){color:#A4581C}
+:where(body.clair:not([data-role=coach])) .bq-r textarea:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)),:where(body.clair:not([data-role=coach])) .bq-form textarea:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){border:1px solid rgba(25,46,51,.25)}
+:where(body.clair:not([data-role=coach])) .al-form:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){border:1px solid rgba(25,46,51,.18)}
+:where(body.clair:not([data-role=coach])) .al .chips span:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){color:#A4581C}
+:where(body.clair:not([data-role=coach])) .su-v>div:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.07)}
+:where(body.clair:not([data-role=coach])) .ass-h span.ko:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){background:#A4581C}
+:where(body.clair:not([data-role=coach])) .ass-t td:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)),:where(body.clair:not([data-role=coach])) .ass-t th:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){border-bottom:1px solid rgba(25,46,51,.12)}
+:where(body.clair:not([data-role=coach])) .co-bars i:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.15)}
+:where(body.clair:not([data-role=coach])) .co-bars i em.ko:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){background:#A4581C}
+:where(body.clair:not([data-role=coach])) .mi-fp:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){color:#192E33}
+:where(body.clair:not([data-role=coach])) .co-film .cof-l button.on:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){background:#192E33;color:#EBE3D0;border-color:#192E33}
+:where(body.clair:not([data-role=coach])) .mi-l input:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){accent-color:#192E33}
+:where(body.clair:not([data-role=coach])) .bk-m:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){color:#A4581C}
+:where(body.clair:not([data-role=coach])) .co-fin.ko:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){color:#A4581C}
+:where(body.clair:not([data-role=coach])) .acc-suivi i:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.15)}
+:where(body.clair:not([data-role=coach])) .co-jauge i:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.15)}
+:where(body.clair:not([data-role=coach])) .co-alerte:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){color:#A4581C}
+:where(body.clair:not([data-role=coach])) .param input[type=checkbox]:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.18)}
+:where(body.clair:not([data-role=coach])) input[type=checkbox].mi:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)),:where(body.clair:not([data-role=coach])) input[type=checkbox]:indeterminate:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){background:linear-gradient(90deg,var(--doux) 50%,rgba(25,46,51,.18) 50%)}
+:where(body.clair:not([data-role=coach])) .step .verif:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.1)}
+:where(body.clair:not([data-role=coach])) .ring:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){background:conic-gradient(var(--creme) calc(var(--p)*1%),rgba(25,46,51,.18) 0)}
+:where(body.clair:not([data-role=coach])) .fed.alt:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){border:1px solid rgba(25,46,51,.4)}
+:where(body.clair:not([data-role=coach])) .academy-box #lfa .steps button:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.14)}
+:where(body.clair:not([data-role=coach])) .academy-box #lfa .steps button.done:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.45)}
+:where(body.clair:not([data-role=coach])) .academy-box #lfa .screen-head:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.05)}
+:where(body.clair:not([data-role=coach])) .academy-box #lfa .key:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.08)}
+:where(body.clair:not([data-role=coach])) .academy-box #lfa .vs div.good:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){border-color:rgba(25,46,51,.45)}
+:where(body.clair:not([data-role=coach])) .academy-box #lfa .builder textarea:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){border:1px solid rgba(25,46,51,.22)}
+:where(body.clair:not([data-role=coach])) .academy-box #lfa .who input:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){border:1px solid rgba(25,46,51,.22)}
+:where(body.clair:not([data-role=coach])) .academy-box #lfa .out-head:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.08)}
+:where(body.clair:not([data-role=coach])) .academy-box #lfa .btn.ghost:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.08);border:1px solid rgba(25,46,51,.22)}
+:where(body.clair:not([data-role=coach])) .q input:focus:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)),:where(body.clair:not([data-role=coach])) .q textarea:focus:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){border-color:rgba(25,46,51,.6)}
+:where(body.clair:not([data-role=coach])) .chips span:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){border:1px solid rgba(25,46,51,.25)}
+@media print{:where(body.clair:not([data-role=coach])) .card:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)),:where(body.clair:not([data-role=coach])) .etape:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){border:1px solid rgba(235,227,208,.25)!important}}
+@media print{:where(body.clair:not([data-role=coach])) .fed:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){background:#EBE3D0!important}}
+@media print{:where(body.clair:not([data-role=coach])) .fed.alt:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){color:#EBE3D0!important;border:1px solid #EBE3D0}}
+@media print{:where(body.clair:not([data-role=coach])) .steps3 li:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *))::before,:where(body.clair:not([data-role=coach])) .etape .num:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){background:#EBE3D0!important}}
+@media print{:where(body.clair:not([data-role=coach])) .rule li:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *))::before{background:#EBE3D0!important}}
+:where(body.clair:not([data-role=coach])) .bq-sug:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){background:var(--petrole,#EBE3D0)}
+:where(body.clair:not([data-role=coach])) .bq-sug button:hover:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)),:where(body.clair:not([data-role=coach])) .bq-sug button:focus-visible:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.08)}
+:where(body.clair:not([data-role=coach])) .bq-g button[aria-pressed=true]:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)),:where(body.clair:not([data-role=coach])) .ent-seg button[aria-pressed=true]:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)),:where(body.clair:not([data-role=coach])) .ent-nav button[aria-selected=true]:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){color:var(--petrole,#EBE3D0)}
+:where(body.clair:not([data-role=coach])) .bq-i.pris .bq-plus:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){color:var(--petrole,#EBE3D0)}
+:where(body.clair:not([data-role=coach])) .bq-pk:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){background:var(--petrole,#EBE3D0)}
+:where(body.clair:not([data-role=coach])) .ent-k b.up:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){color:#2E7D4F}
+:where(body.clair:not([data-role=coach])) .ent-k b.ko:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){color:#A4581C}
+:where(body.clair:not([data-role=coach])) .ent-prc.up:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)),:where(body.clair:not([data-role=coach])) .ent-prs.up:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){color:#2E7D4F}
+:where(body.clair:not([data-role=coach])) .ent-prc.ko:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)),:where(body.clair:not([data-role=coach])) .ent-prs.ko:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){color:#A4581C}
+:where(body.clair:not([data-role=coach])) .ent-vt td.up:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)),:where(body.clair:not([data-role=coach])) .ent-rt td.up:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){color:#2E7D4F}
+:where(body.clair:not([data-role=coach])) .ent-vt td.ko:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)),:where(body.clair:not([data-role=coach])) .ent-rt td.ko:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){color:#A4581C}
+:where(body.clair:not([data-role=coach])) .ent-rt tr.auj td:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.05)}
+:where(body.clair:not([data-role=coach])) .cda .ko:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){color:#A4581C}
+:where(body.clair:not([data-role=coach])) .tdb th:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)),:where(body.clair:not([data-role=coach])) .tdb td:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){border-left:1px solid rgba(25,46,51,.08);background:var(--petrole,#EBE3D0)}
+:where(body.clair:not([data-role=coach])) .sj-st input:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)),:where(body.clair:not([data-role=coach])) .sj-st select:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){background:var(--champ,rgba(25,46,51,.06))}
+:where(body.clair:not([data-role=coach])) .badge.logo.lf:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){background:#EBE3D0}
+:where(body.clair:not([data-role=coach])) .tl2-ph:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){color:#192E33}
+:where(body.clair:not([data-role=coach])) .tl2-ph.tl2-ouv:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){background:linear-gradient(90deg,var(--c) 40%,rgba(235,227,208,.08))}
+:where(body.clair:not([data-role=coach])) .cpl-bul:hover:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){background:rgba(235,227,208,.06)}
+:where(body.clair:not([data-role=coach])) .ot-sw:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){background:rgba(235,227,208,.18)}
+:where(body.clair:not([data-role=coach])) .cpl-star:hover:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){background:rgba(235,227,208,.06)}
+:where(body.clair:not([data-role=coach])) .cpl-vlf.cree:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){background:rgba(235,227,208,.08)}
+:where(body.clair:not([data-role=coach])) .cpl-ib-f:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){background:#EBE3D0;color:#192E33;border-color:#EBE3D0}
+:where(body.clair:not([data-role=coach])) .cpl-ib-f:hover:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){background:#E5DDC7}
+:where(body.clair:not([data-role=coach])) .cpl-dmc:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){box-shadow:0 10px 28px rgba(235,227,208,.18)}
+:where(body.clair:not([data-role=coach])) .cpl-eqt[aria-expanded="true"]:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){background:#EBE3D0;color:#192E33;border-color:#EBE3D0}
+:where(body.clair:not([data-role=coach])) #vue-m .vm11:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){border-left:2px solid rgba(235,227,208,.15)}
+:where(body.clair:not([data-role=coach])) .foc12-l:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){box-shadow:0 8px 24px rgba(235,227,208,.15)}
+:where(body.clair:not([data-role=coach])) .mi12-g:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){background:rgba(235,227,208,.1)}
+:where(body.clair:not([data-role=coach])) #cs .cs-s input:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)),:where(body.clair:not([data-role=coach])) .cs-s input:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){background:#FBF8F1!important;border:1px solid rgba(25,46,51,.28)!important}
+:where(body.clair:not([data-role=coach])) #cs .cs-s input:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *))::placeholder{color:rgba(25,46,51,.45)}
+:where(body.clair:not([data-role=coach])) .cs-ssc:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){background:var(--creme,#192E33);color:#EBE3D0}
+:where(body.clair:not([data-role=coach])) .mi8-g i:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){background:rgba(235,227,208,.1)}
+:where(body.clair:not([data-role=coach])) .co-menu-b:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.1)}
+:where(body.clair:not([data-role=coach])) .co-tiroir:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){background:var(--petrole,#EBE3D0)}
+:where(body.clair:not([data-role=coach])) .co-tiroir a[aria-current=page]:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.12)}
+:where(body.clair:not([data-role=coach])) .cl:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){background:var(--carte-2,rgba(25,46,51,.05))}
+:where(body.clair:not([data-role=coach])) .tl-c0:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.22)}
+:where(body.clair:not([data-role=coach])) #ex-env.encours:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){color:var(--petrole,#EBE3D0)}
+:where(body.clair:not([data-role=coach])) .cs-film.att .cs-vok:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){background:var(--petrole,#EBE3D0)}
+:where(body.clair:not([data-role=coach])) .cpf-s:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.03)}
+:where(body.clair:not([data-role=coach])) .ot-apl:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.05)}
+:where(body.clair:not([data-role=coach])) .rg-jr i:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.2)}
+:where(body.clair:not([data-role=coach])) .rg-jr.on:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.05)}
 /*CLAIR-AUTO-FIN*/
 </style>
 <!--shell-->
@@ -1863,7 +1886,7 @@ footer{font-size:11px;color:var(--doux);text-align:center;padding-top:4px}
 <script>/* Mode clair / sombre (Leni 12/12) : l'élève et le visiteur suivent le réglage du téléphone, ou le choix forcé dans Paramètres (lf-theme = auto | clair | sombre). Le coach reste clair. */
 function lfThemeClair(){var p='auto';try{p=JSON.parse(localStorage.getItem('lf-theme')||'"auto"')||'auto'}catch(e){}var b=document.body;
   var coach=b.dataset.role==='coach'&&!b.classList.contains('apercu');return coach||p==='clair'||(p!=='sombre'&&!!(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches))}
-function lfTheme(){var c=lfThemeClair();document.body.classList.toggle('clair',c);var m=document.querySelector('meta[name=theme-color]');if(m)m.content=c?'#EBE3D0':'#192E33'}
+function lfTheme(){var c=lfThemeClair();document.body.classList.toggle('clair',c);if(window.outilTheme)outilTheme();var m=document.querySelector('meta[name=theme-color]');if(m)m.content=c?'#EBE3D0':'#192E33'}
 lfTheme();try{matchMedia('(prefers-color-scheme: light)').addEventListener('change',lfTheme)}catch(e){}</script>
 <!--/shell-->
 <div id="splash" aria-hidden="true"><img src="icons/logo-creme.png" alt=""><i></i></div>
@@ -2427,7 +2450,7 @@ lfTheme();try{matchMedia('(prefers-color-scheme: light)').addEventListener('chan
   <main class="view" id="v-competitions" hidden>
     <div class="page-head">
       <div class="eyebrow">Compétitions naturelles</div>
-      <h1>Calendrier des compètes</h1>
+      <h1>Les compètes</h1>
       <p class="lede">Les compétitions natural à venir dans le monde, avec le type de contrôle antidopage de chaque fédération.</p>
     </div>
     <div id="cp-verrou"></div>
@@ -2435,9 +2458,9 @@ lfTheme();try{matchMedia('(prefers-color-scheme: light)').addEventListener('chan
     <div class="card cp-filtres">
       <div class="cp-sel"><label><span>Mois</span><select id="cp-mois" aria-label="Mois"></select></label><label><span>Fédération</span><select id="cp-fed" aria-label="Fédération"></select></label></div>
       <div class="chips" id="cp-f"></div>
-      <p class="soft cp-n" id="cp-n"></p>
+      <div class="cp-pied"><p class="soft cp-n" id="cp-n"></p><div class="cp-vue" role="group" aria-label="Affichage"><button type="button" data-cpv="liste" aria-pressed="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>Liste</button><button type="button" data-cpv="carte" aria-pressed="false"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg>Carte</button></div></div>
     </div>
-    <div class="card cp-carte"><div id="cp-map" class="cp-map" role="img" aria-label="Carte du monde des compétitions"></div>
+    <div class="card cp-carte" hidden><div id="cp-map" class="cp-map" role="img" aria-label="Carte du monde des compétitions"></div>
       <div class="cp-leg" id="cp-leg"><span><i style="background:#F4D35E"></i>Moins de 3 mois</span><span><i style="background:#E8935A"></i>3 à 6 mois</span><span><i style="background:#5FB3A1"></i>6 à 12 mois</span><span><i style="background:#7C8B88"></i>Plus tard</span><span><i class="creux"></i>Ville pas encore annoncée (placée au centre du pays)</span></div></div>
     <div class="stack" id="cp-list"></div>
     <p class="soft" style="font-size:12px">Dates lues sur le site de chaque fédération ou organisateur. Une date peut changer : vérifie toujours sur le lien officiel avant de t'inscrire.</p>
@@ -3286,6 +3309,9 @@ document.addEventListener('click',function(e){
   var titre=document.title,h=$('main.view:not([hidden]) h1');if(h)document.title=h.textContent.trim()+' - '+MARQUE.nom;
   setTimeout(function(){window.print();document.title=titre;fermes.forEach(function(d){d.open=false})},150);
 });
+/* v302 (Leni 12/12 03 h 43 : « nouvelle DA partout, y compris les ressources, la Formation et le test première compète ») : les outils ouverts dans l'app (test première compète, potentiel naturel, guides, ressources) suivent le mode clair : variables de couleur remplacées dans la page de l'outil (même origine). */
+var OUTIL_CLAIR=':root,body,.lfs,.lfp,.lfg{--sheet-deep:#E5DDC7!important;--signal:#192E33!important;--good:#2E7D4F!important;--warn:#A4581C!important;--soft:#4A5E5F!important;--paper:#EBE3D0!important;--deep:#E5DDC7!important;--sheet:#FBF8F1!important;--ink:#192E33!important;--ink-soft:#4A5E5F!important;--line:rgba(25,46,51,.18)!important;--champ:#FBF8F1!important;--carte:#FFFFFF!important;--filet:rgba(25,46,51,.12)!important;color-scheme:light}html,body{background:#EBE3D0!important;color:#192E33}';
+function outilTheme(){var f=document.getElementById('outil-frame');if(!f)return;var c=document.body.classList.contains('clair');f.style.background=c?'#EBE3D0':'';try{var d=f.contentDocument;if(!d||!d.head)return;var st=d.getElementById('lf-clair');if(c&&!st){st=d.createElement('style');st.id='lf-clair';st.textContent=OUTIL_CLAIR;d.head.appendChild(st)}else if(!c&&st)st.remove()}catch(e){}}
 function ouvrirOutil(n){
   var f=$('#outil-frame'),u='guides/'+OUTILS[n]+'?source='+(n==='guide'?'app-guide':encodeURIComponent(SRC)+'-app');
   $('#outil-back').href=aAcces()&&(MOI.role!=='ouvert'||store('lf-eleve'))?'#formation':'#guides';
@@ -3300,7 +3326,7 @@ function ouvrirOutil(n){
   function ajuste(){try{var d=f.contentDocument;if(!d||!d.body)return;var lf=f.dataset.n==='scene'&&d.querySelector('.lfs'),h=lf?lf.offsetHeight+8:Math.max(d.documentElement.scrollHeight,d.body.scrollHeight);if(h>200)f.style.height=h+'px'}catch(e){}}
   f.addEventListener('load',function(){
     try{var d=f.contentDocument;if(!d)return;
-      d.querySelectorAll('a[href^="http"]').forEach(function(a){a.target='_blank';a.rel='noopener'});
+      d.querySelectorAll('a[href^="http"]').forEach(function(a){a.target='_blank';a.rel='noopener'});outilTheme();
       if(clCompte()){var cc=store('lf-compte')||{},pf=[['g-prenom',cc.prenom],['g-email',MOI.email],['g-ig',cc.ig]];pf.forEach(function(x){var i=d.getElementById(x[0]);if(i&&!i.value&&x[1])i.value=x[1]})}
       if(window.ResizeObserver){var ro=new ResizeObserver(ajuste);ro.observe(d.body);var l0=d.querySelector('.lfs');if(l0)ro.observe(l0)}ajuste();setTimeout(ajuste,600);
     }catch(e){}
@@ -3525,10 +3551,13 @@ function cpRendu(){var av=$('#cp-av');if(av)av.hidden=CP_PUBLIC||MOI.role!=='coa
   var l=cpListe(),sansVille=l.filter(function(c){return !c.loc}).length;
   $('#cp-n').textContent=l.length+' compétition'+(l.length>1?'s':'')+(sansVille?' · '+sansVille+' sans ville annoncée, placée'+(sansVille>1?'s':'')+' au centre du pays':'');
   var mo2='',o='';l.forEach(function(c){var m=new Date(c.d+'T12:00:00').toLocaleDateString('fr-BE',{month:'long',year:'numeric'});if(m!==mo2){o+='<p class="eyebrow cp-m">'+esc(m)+'</p>';mo2=m}
-    var k=CP_CTL[c.c]||CP_CTL.a_verifier,j=cpJ(c);o+='<div class="cp-it"><div class="cp-d"><i class="cp-pt" style="background:'+cpCoul(c)+'"></i>'+esc(cpDate(c))+(j>=0?' · dans '+(j<60?j+' j':Math.round(j/30.4)+' mois'):' · en cours')+'</div><b>'+esc(c.n)+'</b><span class="soft">'+esc((c.v?c.v+', ':'Ville pas encore annoncée, ')+c.p)+' · '+esc(c.fe)+'</span>'+
+    var k=CP_CTL[c.c]||CP_CTL.a_verifier,j=cpJ(c),dd=new Date(c.d+'T12:00:00');o+='<div class="cp-it cp-it2"><div class="cp-cal" style="--cp-c:'+cpCoul(c)+'"><b>'+(c.pr==='mois'?'?':dd.getDate())+'</b><small>'+esc(dd.toLocaleDateString('fr-BE',{month:'short'}).replace('.',''))+'</small></div><div class="cp-cc"><div class="cp-d">'+esc(cpDate(c))+(j>=0?' · dans '+(j<60?j+' j':Math.round(j/30.4)+' mois'):' · en cours')+'</div><b>'+esc(c.n)+'</b><span class="soft">'+esc((c.v?c.v+', ':'Ville pas encore annoncée, ')+c.p)+' · '+esc(c.fe)+'</span>'+
       (c.nv?'<span class="cp-nv">'+esc(c.nv)+'</span>':'')+
-      '<span class="cp-b"><span class="cp-t '+k[1]+'">'+k[0]+'</span>'+(c.qa?'<span class="cp-t q">Pro-qualifier</span>':'')+(c.rq?'<span class="cp-t">Qualification requise</span>':'')+(c.pr==='approx'?'<span class="cp-t">Date approximative</span>':'')+(c.pr==='mois'?'<span class="cp-t">Jour pas encore annoncé</span>':'')+(c.u?'<a href="'+esc(c.u)+'" target="_blank" rel="noopener">Site officiel</a>':'')+'</span></div>'});
-  $('#cp-list').innerHTML=(o||'<p class="soft">Aucune compétition avec ces filtres.</p>')+cpNa();cpCarte(l)}
+      '<span class="cp-b"><span class="cp-t '+k[1]+'">'+k[0]+'</span>'+(c.qa?'<span class="cp-t q">Pro-qualifier</span>':'')+(c.rq?'<span class="cp-t">Qualification requise</span>':'')+(c.pr==='approx'?'<span class="cp-t">Date approximative</span>':'')+(c.pr==='mois'?'<span class="cp-t">Jour pas encore annoncé</span>':'')+(c.u?'<a href="'+esc(c.u)+'" target="_blank" rel="noopener">Site officiel</a>':'')+'</span></div></div>'});
+  $('#cp-list').innerHTML=(o||'<p class="soft">Aucune compétition avec ces filtres.</p>')+cpNa();cpVue();if(CP_V==='carte')cpCarte(l)}
+/* v302 (Leni 12/12 03 h 08 : « interface du calendrier à revoir ») : Liste ou Carte, un seul affichage à la fois ; la carte se construit à l'ouverture (avant : construite cachée, cadrée au mauvais endroit) */
+var CP_V='liste';function cpVue(){var c=$('.cp-carte'),li=$('#cp-list');if(c)c.hidden=CP_V!=='carte';if(li)li.hidden=CP_V==='carte';$$('[data-cpv]').forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-cpv')===CP_V))})}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-cpv]');if(!b)return;CP_V=b.getAttribute('data-cpv');cpVue();if(CP_V==='carte')cpCarte(cpListe())});
 /* v177 (Leni 03/12 23 h 34 : « il n'y a pas WNBF France, Italie, Portugal, Allemagne ») : affiliés WNBF européens actifs en 2026 dont la date 2027 n'est pas encore annoncée (page European Events de worldnaturalbb.com lue le 03/12/2026). Retirer une ligne dès que sa date 2027 sort et l'ajouter à CP. */
 var CP_NA=[['Italie','5 shows en 2026 (Rome, Milan, Cesena, Naples, finale Pro Am)'],['Espagne','4 shows en 2026 dont le championnat d\'Espagne et la Minotaur Pro Cup'],['Allemagne','championnat d\'Allemagne Pro Qualifier et Iron Walhalla Pro en 2026'],['Portugal','Legends League en septembre 2026'],['Pologne','2 shows en 2026'],['Suisse','Swiss Pro Cup en octobre 2026'],['Norvège','Natural Grand Prix en octobre 2026'],['Chypre / Grèce','Achilles Rage en septembre 2026'],['Hongrie','date jamais annoncée'],['Bulgarie, Turquie, Ukraine','un show chacun en 2026']];
 function cpNa(){if(CP_M!=='tout'||!(CP_F==='tout'||CP_F==='europe')||!(CP_FE==='tout'||CP_FE==='WNBF*'))return '';
@@ -3538,11 +3567,11 @@ function cpCarte(l){var el=$('#cp-map');if(!el)return;
     var sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js';sc.onload=function(){cpCarte(cpListe())};sc.onerror=function(){el.innerHTML='<p class="soft" style="padding:12px">Carte indisponible (pas de réseau ?). La liste ci-dessous reste à jour.</p>'};document.head.appendChild(sc)}return}
   if(!CP_MAP){CP_MAP=L.map(el,{worldCopyJump:true,scrollWheelZoom:false,attributionControl:true}).setView([30,10],1);
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:12,minZoom:1,className:'cp-tuiles',attribution:'© OpenStreetMap'}).addTo(CP_MAP);CP_MAP._lfc=L.layerGroup().addTo(CP_MAP)}
-  setTimeout(function(){CP_MAP.invalidateSize()},50);CP_MAP._lfc.clearLayers();var pts=[],vu={};
+  setTimeout(function(){CP_MAP.invalidateSize();if(CP_MAP._lfp&&CP_MAP._lfp.length>1)CP_MAP.fitBounds(CP_MAP._lfp,{padding:[24,24],maxZoom:5})},60);CP_MAP._lfc.clearLayers();var pts=[],vu={};
   l.forEach(function(c){if(!c.xy)return;var xy=c.xy.slice(),k=xy.join(',');if(vu[k]){xy=[xy[0]+0.18*vu[k],xy[1]+0.22*vu[k]]}vu[k]=(vu[k]||0)+1;pts.push(xy);var co=cpCoul(c);
     L.circleMarker(xy,c.loc?{radius:8,color:'#0f1d20',weight:2,fillColor:co,fillOpacity:1}:{radius:8,color:co,weight:3,dashArray:'3 3',fillColor:'#0f1d20',fillOpacity:.6})
      .bindPopup('<b>'+esc(c.n)+'</b><br>'+esc(cpDate(c))+'<br>'+esc(c.loc?(c.v||c.p):'Ville pas encore annoncée ('+c.p+')')+(c.qa?'<br>Pro-qualifier':'')+(c.u?'<br><a href="'+esc(c.u)+'" target="_blank" rel="noopener">Site officiel</a>':'')).addTo(CP_MAP._lfc)});
-  if(pts.length>1)CP_MAP.fitBounds(pts,{padding:[24,24],maxZoom:5});else if(pts.length)CP_MAP.setView(pts[0],5)}
+  CP_MAP._lfp=pts;if(pts.length>1)CP_MAP.fitBounds(pts,{padding:[24,24],maxZoom:5});else if(pts.length)CP_MAP.setView(pts[0],5)}
 document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('[data-cpraz]')){CP_F='tout';CP_TE=CP_QA=false;CP_M='tout';CP_FE='tout';cpRendu()}});
 document.addEventListener('change',function(e){var b=e.target;if(b.hasAttribute&&b.hasAttribute('data-cpf')){var k=b.getAttribute('data-cpf');if(k==='teste')CP_TE=b.checked;else if(k==='qualif')CP_QA=b.checked;else CP_F=b.checked&&k!=='tout'?k:'tout';cpRendu()}else if(b.id==='cp-mois'){CP_M=b.value;cpRendu()}else if(b.id==='cp-fed'){CP_FE=b.value;cpRendu()}});
 /* Une séance à la fois : onglets par jour, ouvert sur la séance du jour (nom contenant « lundi », « mardi »…), sinon la 1re. */
