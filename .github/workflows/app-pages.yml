@@ -23,7 +23,7 @@ jobs:
           mkdir -p _site
           rsync -a --exclude 'LISEZ-MOI.md' app/ _site/
           # Guides publics affichés dans l'app (même fichier que sur Systeme.io : une seule source)
-          mkdir -p _site/guides && cp guide.html mensurations.html potentiel.html posing.html scene.html _site/guides/
+          mkdir -p _site/guides && cp guide.html mensurations.html potentiel.html posing.html scene.html res-*.html _site/guides/
           echo 'app.thelfmethod.com' > _site/CNAME
           touch _site/.nojekyll
       - uses: actions/configure-pages@v5
