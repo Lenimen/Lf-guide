@@ -1186,6 +1186,12 @@ body.clair{--champ:#FBF8F1}body.clair:not([data-role=coach]){--m-p:#3B6FB6;--m-g
 #theme-b .th-soleil{display:none}body.clair #theme-b .th-soleil{display:none}body.clair #theme-b .th-lune{display:block}body:not(.clair) #theme-b .th-lune{display:none}body:not(.clair) #theme-b .th-soleil{display:block}
 /* Barre du haut avec le bouton soleil / lune (Leni 12/12) : boutons plus serrés sur téléphone pour garder le nom de l'écran lisible */
 @media(max-width:480px){.top{gap:5px}.top .brand{margin-right:auto}.top .cloche{margin-left:0!important;width:34px;height:34px}.top .cloche svg{width:18px;height:18px}.top .pill{margin-left:0;padding:7px 9px}.top>img{width:24px;height:24px}.top .retour{flex:none}}
+/* Tout cocher en bouton à icône (Leni 12/12 03 h 08 « Tout cocher à revoir », règle BOUTONS) */
+.pl-tout{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:32px;height:32px;padding:0 7px;border-radius:9px;border:1px solid var(--filet);color:var(--creme);font-size:13px;font-weight:600;flex:none}.pl-tout:hover{background:var(--lueur)}.pl-tout:focus-visible{outline:2px solid currentColor;outline-offset:2px}.pl-tout-j{padding:0 12px;margin:8px 0 2px;border-radius:999px}.pl-h .pl-tout{margin-left:auto}
+/* Visiteur (Leni 12/12 03 h 08) : un seul écran, section Gratuit, outils repliés, vrais logos */
+.badge.logo{padding:0;overflow:hidden;background:#FFFFFF;border:1px solid var(--filet)}.badge.logo img{width:100%;height:100%;object-fit:contain;display:block}.badge.logo.lf{background:#192E33}.badge.logo.rond{border-radius:50%}.badge.logo.rond img{object-fit:cover}
+.acc-outils>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer}.acc-outils>summary::-webkit-details-marker{display:none}.acc-outils>summary>span{display:grid;gap:3px;min-width:0}.acc-outils>summary small{font-size:13px;line-height:1.35}.acc-outils .acc-ch{flex:none;transition:transform .2s;color:var(--doux)}.acc-outils[open] .acc-ch{transform:rotate(180deg)}.acc-outils[open]>summary{margin-bottom:10px}
+.acc-gratuit{display:grid;gap:12px}.acc-gratuit>.sec-head{margin-bottom:0}
 /* v263 : onglets répartis, nom de l'élève = Infos et départ, messages de confirmation et pense-bête au-dessus de la page de l'élève */
 body .toast{z-index:400}body #bi-pb{z-index:330}
 .cpp .cpp-o button.cpp-who{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:8px;padding:8px 16px 12px;margin-bottom:8px;border-bottom:1px solid rgba(235,227,208,.15);cursor:pointer;color:#EBE3D0;width:100%}
@@ -1788,6 +1794,7 @@ footer{font-size:11px;color:var(--doux);text-align:center;padding-top:4px}
 :where(body.clair:not([data-role=coach])) .cda .ko:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){color:#A4581C}
 :where(body.clair:not([data-role=coach])) .tdb th:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)),:where(body.clair:not([data-role=coach])) .tdb td:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){border-left:1px solid rgba(25,46,51,.08);background:var(--petrole,#EBE3D0)}
 :where(body.clair:not([data-role=coach])) .sj-st input:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)),:where(body.clair:not([data-role=coach])) .sj-st select:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){background:var(--champ,rgba(25,46,51,.06))}
+:where(body.clair:not([data-role=coach])) .badge.logo.lf:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){background:#EBE3D0}
 :where(body.clair:not([data-role=coach])) .tl2-ph:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){color:#192E33}
 :where(body.clair:not([data-role=coach])) .tl2-ph.tl2-ouv:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){background:linear-gradient(90deg,var(--c) 40%,rgba(235,227,208,.08))}
 :where(body.clair:not([data-role=coach])) .cpl-bul:hover:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.cpp-nav,.splash,#splash) *)){background:rgba(235,227,208,.06)}
@@ -1887,14 +1894,6 @@ lfTheme();try{matchMedia('(prefers-color-scheme: light)').addEventListener('chan
     <div class="card" id="acc-mot" hidden><div class="eyebrow">Le mot de Leni</div><p id="acc-mot-t" style="margin:6px 0 0;white-space:pre-wrap;font-size:15px;line-height:1.5"></p></div>
     <div class="card" id="acc-missions" hidden><div class="eyebrow" id="acc-missions-t">Tes missions de la semaine</div><div id="acc-missions-l" style="margin-top:6px"></div></div>
     <div class="grid2">
-      <a class="card visiteur-seul" href="#competitions" data-ev="acc-calendrier">
-        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/></svg></span>
-        <div><h3>Compètes 2027</h3><p class="soft" style="font-size:13px">Le calendrier des shows naturels</p></div>
-      </a>
-      <a class="card visiteur-seul" href="#guides">
-        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 5a2 2 0 0 1 2-2h12v15H6a2 2 0 0 0-2 2z"/><path d="M4 20a2 2 0 0 1 2-2h12v3H6a2 2 0 0 1-2-1z"/></svg></span>
-        <div><h3>Ressources gratuites</h3><p class="soft" style="font-size:13px">Analyse offerte, test, posing</p></div>
-      </a>
       <a class="card" href="#contact">
         <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></span>
         <div><h3>Me contacter</h3><p class="soft" style="font-size:13px">Instagram ou e-mail</p></div>
@@ -1913,12 +1912,31 @@ lfTheme();try{matchMedia('(prefers-color-scheme: light)').addEventListener('chan
       </a>
     </div>
 
-    <div class="visiteur-seul"><a class="card cream" href="https://ig.me/m/leni_fit_" target="_blank" rel="noopener" data-ev="analyse" style="text-decoration:none">
+    <section class="visiteur-seul acc-gratuit" id="gratuit">
+      <div class="sec-head"><h2>Gratuit</h2></div>
+    <a class="card cream" href="https://ig.me/m/leni_fit_" target="_blank" rel="noopener" data-ev="analyse" style="text-decoration:none">
       <div class="eyebrow">Offert · réponse en vidéo sous 72 h</div>
       <h2>Analyse physique + stratégie offertes</h2>
       <p class="soft">Tu m'écris ANALYSE en DM, tu réponds à quelques questions et tu m'envoies tes photos. Je te réponds en vidéo : ce que je vois, ta priorité n°1 et comment je m'y prendrais.</p>
       <span class="arrow">Écrire ANALYSE en DM</span>
-    </a></div>
+    </a>
+    <div class="stack" id="guides-list"></div>
+    <a class="line visiteur-seul" href="#competitions" data-ev="guides-calendrier" style="text-decoration:none;color:inherit"><span class="badge"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg></span><h3>Le calendrier des compètes 2027</h3><span class="end">Compte gratuit</span><p>Les shows naturels, leurs dates, leurs fédérations et leurs contrôles antidopage.</p></a>
+    <details class="card acc-outils" id="outils-prepa">
+      <summary><span><b>Mes outils et codes partenaires</b><small class="soft">Ce que j'utiliserais si je me coachais seul : appli, modèle Sheet, compléments, matériel</small></span><svg class="acc-ch" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+      <a class="line" href="https://fitbrothers.netlify.app/?ref=LENI" target="_blank" rel="noopener" data-ev="fitbrothers" style="text-decoration:none;color:inherit"><span class="badge logo"><img src="photos/logos/fitbrothers.png" alt="" width="40" height="40" loading="lazy"></span><h3>Fitbrothers · 1 mois offert</h3><p>Pour te coacher toi-même : programme, séances, nutrition, bilans. Très complet mais payant ; avec mon lien, ton premier mois Premium est offert (code LENI). Alternatives gratuites : Hevy, MyFitnessPal.</p></a>
+      <a class="line" href="https://docs.google.com/spreadsheets/d/1GBfMcf3UUGaECfguAJGmGqSwAQHj7p3NP3tjBmvoqkM/copy" target="_blank" rel="noopener" data-ev="sheet-modele" style="text-decoration:none;color:inherit"><span class="badge logo lf"><img src="icons/icon-192.png" alt="" width="40" height="40" loading="lazy"></span><h3>Mon modèle Google Sheet · gratuit</h3><p>Données, nutrition, entraînement, bilan photo et courbes de progression. Le bouton crée ta copie dans ton Drive : tes chiffres restent chez toi. Le mode d'emploi est dans le premier onglet, « Accueil ».</p></a>
+      <div id="partenaires"></div>
+    </details>
+    <a class="line carte-verrou visiteur-seul" href="#ressources" data-verrouille="ressources"><span class="badge"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><h3>Les ressources des élèves</h3><span class="end">Élèves</span><p>Cheat meals, échauffement, mobilité, posing bikini : réservées aux élèves LF.</p></a>
+    <a class="card cream" data-cfg="correctionPosing" href="#" style="text-decoration:none">
+      <div class="eyebrow">Offre ponctuelle · 49 €</div>
+      <h2>Correction posing en vidéo</h2>
+      <p class="soft">Tu m'envoies tes poses filmées, je te renvoie une vidéo où je les corrige une par une, puis un contrôle 14 jours après.</p>
+      <span class="arrow">Voir l'offre</span>
+    </a>
+    <p class="soft" style="margin:-6px 4px 14px;font-size:13px">Pas encore prêt ? Réserve d'abord un <a href="#appel" data-posing-gratuit>appel posing gratuit de 20 min</a>.</p>
+    </section>
 
     <a class="card cream parr-card" href="#parrainage" id="parr-accueil" hidden><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M3 12h18M12 8v13M12 8c-2-4-6-4-6-1.5S9 8 12 8zM12 8c2-4 6-4 6-1.5S15 8 12 8z"/></svg></span><div style="min-width:0"><div class="eyebrow">Parrainage élèves</div><h3>Un pote signe, tu gagnes un mois</h3><p class="soft" style="font-size:13px">Ton code perso et ton lien à partager</p></div></a>
 
@@ -1972,60 +1990,7 @@ lfTheme();try{matchMedia('(prefers-color-scheme: light)').addEventListener('chan
 
   <!-- ============ GUIDES (public) ============ -->
   <main class="view" id="v-guides" hidden>
-    <div class="page-head">
-      <div class="eyebrow">Gratuit · par Leni Fauconnier</div>
-      <h1>Mes ressources gratuites</h1>
-      <p class="lede">Tout ce que je partage pour t'aider à progresser en naturel, au même endroit. Tu veux mon avis sur ton physique ? Commence par l'analyse offerte. Sinon, le test.</p>
-    </div>
-    <a class="card cream" href="https://ig.me/m/leni_fit_" target="_blank" rel="noopener" data-ev="analyse" style="text-decoration:none">
-      <div class="eyebrow">Offert · réponse en vidéo sous 72 h</div>
-      <h2>Analyse physique + stratégie offertes</h2>
-      <p class="soft">Tu m'écris ANALYSE en DM, tu réponds à quelques questions et tu m'envoies tes photos. Je te réponds en vidéo : ce que je vois, ta priorité n°1 et comment je m'y prendrais.</p>
-      <span class="arrow">Écrire ANALYSE en DM</span>
-    </a>
-    <a class="card scene27" href="https://ig.me/m/leni_fit_" target="_blank" rel="noopener" data-ev="scene2027" style="text-decoration:none">
-      <div class="eyebrow">Compétition 2027</div>
-      <h2>Tu montes sur scène en 2027 ? Je paie ta compète.</h2>
-      <p class="soft">Si tu démarres mon accompagnement (payant) pour préparer ta compète et que tu montes sur scène, je te rembourse tes frais (licence, inscription, test antidopage, tan) jusqu'à 400 €, sur reçus, une fois monté.</p>
-      <p class="soft" style="font-size:13px">Offre réservée aux élèves en accompagnement : le coaching reste payant, le prix se voit en appel. Prépa faite ensemble, dans une fédération naturelle testée, une compète en 2027. C'est écrit dans un avenant au contrat.</p>
-      <span class="arrow">Écrire SCÈNE en DM</span>
-    </a>
-    <a class="card cream" href="#scene" data-ev="scene-app" style="text-decoration:none">
-      <div class="eyebrow">Gratuit · le test</div>
-      <h2>De pratiquant à athlète : es-tu prêt à faire ta compétition ?</h2>
-      <p class="soft">Un test en quelques minutes : ton verdict, les piliers à renforcer et ton plan pour être prêt. Je te réponds ensuite en personne.</p>
-      <span class="arrow">Faire le test</span>
-    </a>
-    <a class="card cream" href="#guide" data-ev="guide-app" style="text-decoration:none">
-      <div class="eyebrow">Gratuit · le guide</div>
-      <h2>Le guide : de pratiquant à athlète</h2>
-      <p class="soft">Le guide complet, directement ici : où tu en es, ce qu'il te manque et par quoi commencer.</p>
-      <span class="arrow">Ouvrir le guide</span>
-    </a>
-    <div class="stack" id="guides-list"></div>
-    <a class="line visiteur-seul" href="#competitions" data-ev="guides-calendrier" style="text-decoration:none;color:inherit"><span class="badge"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg></span><h3>Le calendrier des compètes 2027</h3><span class="end">Compte gratuit</span><p>Les shows naturels, leurs dates, leurs fédérations et leurs contrôles antidopage.</p></a>
-    <div class="card" id="outils-prepa">
-      <div class="eyebrow">Pour te suivre toi-même</div>
-      <h2>Les outils à avoir pour ta première prépa</h2>
-      <p class="soft">Ce que j'utiliserais si je me coachais seul.</p>
-      <a class="line" href="https://fitbrothers.netlify.app/?ref=R88HFR" target="_blank" rel="noopener" data-ev="fitbrothers" style="text-decoration:none;color:inherit"><span class="badge"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 3h6v3H9zM9 11h6M9 15h4"/></svg></span><h3>Fitbrothers · 1 mois offert</h3><p>Pour te coacher toi-même : programme, séances, nutrition, bilans. Très complet mais payant ; avec mon lien, ton premier mois Premium est offert (code R88HFR). Alternatives gratuites : Hevy, MyFitnessPal.</p></a>
-      <a class="line" href="https://docs.google.com/spreadsheets/d/1GBfMcf3UUGaECfguAJGmGqSwAQHj7p3NP3tjBmvoqkM/copy" target="_blank" rel="noopener" data-ev="sheet-modele" style="text-decoration:none;color:inherit"><span class="badge"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18M7 15l4-4 3 3 5-6"/></svg></span><h3>Mon modèle Google Sheet · gratuit</h3><p>Données, nutrition, entraînement, bilan photo et courbes de progression. Le bouton crée ta copie dans ton Drive : tes chiffres restent chez toi. Le mode d'emploi est dans le premier onglet, « Accueil ».</p></a>
-      <div id="partenaires"></div>
-    </div>
-    <a class="line carte-verrou visiteur-seul" href="#ressources" data-verrouille="ressources"><span class="badge"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><h3>Les ressources des élèves</h3><span class="end">Élèves</span><p>Vacuum, cheat meals, échauffement, posing bikini : réservées aux élèves LF.</p></a>
-    <a class="card cream" data-cfg="correctionPosing" href="#" style="text-decoration:none">
-      <div class="eyebrow">Offre ponctuelle · 49 €</div>
-      <h2>Correction posing en vidéo</h2>
-      <p class="soft">Tu m'envoies tes poses filmées, je te renvoie une vidéo où je les corrige une par une, puis un contrôle 14 jours après.</p>
-      <span class="arrow">Voir l'offre</span>
-    </a>
-    <p class="soft" style="margin:-6px 4px 14px;font-size:13px">Pas encore prêt ? Réserve d'abord un <a href="#appel" data-posing-gratuit>appel posing gratuit de 20 min</a>.</p>
-    <a class="card" href="#appel" data-ev="candidature" style="text-decoration:none">
-      <div class="eyebrow">Coaching individuel</div>
-      <h2>Tu veux qu'on aille plus loin ensemble ?</h2>
-      <p class="soft">Les guides te donnent la méthode. L'accompagnement l'adapte à toi : ton physique, ta salle, ton emploi du temps. Quelques questions, puis on regarde ensemble si c'est fait pour toi.</p>
-      <span class="arrow">Réserver mon appel</span>
-    </a>
+    <!-- 12/12 (Leni 03 h 08 : « Accueil fait doublon avec Ressources : en garder un ») : tout le gratuit est sur l'accueil, section #gratuit ; #guides y renvoie -->
   </main>
 
   <!-- ============ TA PREMIÈRE COMPÈTE (public, Leni 03/12) ============ -->
@@ -2269,7 +2234,7 @@ lfTheme();try{matchMedia('(prefers-color-scheme: light)').addEventListener('chan
       <div class="eyebrow">Compte pas encore activé</div>
       <h3>Je ne te trouve pas dans mes élèves</h3>
       <p class="soft" style="font-size:14px">Si tu viens de t'inscrire, je t'ajoute en général dans la journée. Écris-moi sur WhatsApp ou Instagram si ça bloque. Tu peux déjà profiter des guides gratuits.</p>
-      <div class="row"><a class="btn ghost" href="#guides">Ressources gratuites</a><button class="btn ghost" type="button" data-deco>Se déconnecter</button></div>
+      <div class="row"><a class="btn ghost" href="#accueil">Ressources gratuites</a><button class="btn ghost" type="button" data-deco>Se déconnecter</button></div>
     </div>
     <p class="soft" style="font-size:12px;text-align:center">Pas encore de compte ? <a href="#point" style="color:var(--creme)">Crée ton compte gratuit</a> ou <a href="#appel" style="color:var(--creme)">réserve un appel découverte</a>.</p>
   </main>
@@ -2413,7 +2378,7 @@ lfTheme();try{matchMedia('(prefers-color-scheme: light)').addEventListener('chan
   </main>
   <!-- ============ OUTIL PUBLIC (guides/<fichier>.html, copié depuis la racine du dépôt à la mise en ligne) ============ -->
   <main class="view" id="v-outil" hidden>
-    <a class="back" href="#guides" id="outil-back">‹ Retour</a>
+    <a class="back" href="#accueil" id="outil-back">‹ Retour</a>
     <iframe id="outil-frame" title="Guide" src="about:blank" style="width:calc(100% + 32px);margin:0 -16px;border:0;min-height:80vh;display:block;background:var(--petrole)"></iframe>
     <button class="btn ghost block no-print" type="button" id="outil-pdf">Télécharger en PDF</button>
   </main>
@@ -2578,7 +2543,7 @@ var SUPA = { url: 'https://cjxedjshafmjgrkhdaqp.supabase.co', anon: 'eyJhbGciOiJ
 var MOI = {role:'ouvert',email:null,eleve:null};   /* statut de la personne connectée */
 
 var GUIDES = [
-  {t:'De pratiquant à athlète', d:'Le test pour savoir où tu en es, les 5 piliers et ton plan sur 30 jours.', l:'testGuide', end:'Commence ici', feat:1},
+  {t:'Le guide : de pratiquant à athlète', d:"Où tu en es, ce qu'il te manque et par quoi commencer. Le test est en haut de la page.", h:'#guide', end:'Commence ici', feat:1},
   {t:'Le vacuum', d:"Rentrer le ventre sous la cage, du sol jusqu'à la scène, étape par étape.", l:'vacuum', end:'Guide'},
   {t:'Prendre ses mensurations', d:'Les 11 mesures avec le schéma et la bonne méthode.', l:'mensurations', end:'Outil'},
   {t:'Ton potentiel naturel', d:'Combien de muscle tu peux encore gagner sans produits.', l:'potentiel', end:'Outil'},
@@ -2824,11 +2789,11 @@ var ONSITE=location.protocol==='https:'&&!/claude|anthropic|githack|localhost/.t
 /* v169 (Leni 03/12 18 h 03) : petits plus pour aider les gens, tout rassemblé dans l'app. Une ligne n'apparaît que si son lien est rempli.
    Codes partenaires : mention « code partenaire » obligatoire (communication commerciale identifiable). */
 var PARTENAIRES=[
-  {id:'nutrimuscle',ico:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.5 20.5a5 5 0 0 1-7-7l7-7a5 5 0 0 1 7 7zM7 10l7 7"/></svg>',t:'Compléments · Nutrimuscle',d:'Les compléments que j\'utilise. Code partenaire, il te fait une réduction.',url:'https://www.nutrimuscle.com',code:'NMC_LENI'},
-  {id:'0rir',ico:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7v10M3 9v6M18 7v10M21 9v6M6 12h12"/></svg>',t:'Équipement de salle · 0RIR Shop',d:'Sangles, ceinture, accessoires. Code partenaire, il te fait une réduction.',url:'https://0rir-shop.com',code:'LENI10'}];
+  {id:'nutrimuscle',ico:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.5 20.5a5 5 0 0 1-7-7l7-7a5 5 0 0 1 7 7zM7 10l7 7"/></svg>',logo:'photos/logos/nutrimuscle.png',t:'Compléments · Nutrimuscle',d:'Les compléments que j\'utilise. Code partenaire, il te fait une réduction.',url:'https://www.nutrimuscle.com',code:'NMC_LENI'},
+  {id:'0rir',ico:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7v10M3 9v6M18 7v10M21 9v6M6 12h12"/></svg>',logo:'photos/logos/0rir.png',t:'Équipement de salle · 0RIR Shop',d:'Sangles, ceinture, accessoires. Code partenaire, il te fait une réduction.',url:'https://0rir-shop.com',code:'LENI10'}];
 var YT_CHAINE='https://www.youtube.com/@lenifit';
-function partRendu(){var b=$('#partenaires');if(b)b.innerHTML=PARTENAIRES.filter(function(p){return p.url}).map(function(p){return '<div class="line" style="color:inherit"><span class="badge">'+p.ico+'</span><h3>'+esc(p.t)+'</h3><p>'+esc(p.d)+'</p><div class="copyline part-c"><code id="code-'+p.id+'">'+esc(p.code)+'</code><button class="btn small ghost" type="button" data-copy="code-'+p.id+'">Copier</button><a class="btn small" href="'+esc(p.url)+'" target="_blank" rel="noopener" data-ev="part-'+p.id+'">Ouvrir</a></div></div>'}).join('')+
-    (YT_CHAINE?'<a class="line" href="'+esc(YT_CHAINE)+'" target="_blank" rel="noopener" data-ev="youtube" style="text-decoration:none;color:inherit"><span class="badge">▶️</span><h3>Ma chaîne YouTube</h3><p>Mes vlogs et mes guides en vidéo.</p></a>':'');
+function partRendu(){var b=$('#partenaires');if(b)b.innerHTML=PARTENAIRES.filter(function(p){return p.url}).map(function(p){return '<div class="line" style="color:inherit">'+(p.logo?'<span class="badge logo"><img src="'+p.logo+'" alt="" width="40" height="40" loading="lazy"></span>':'<span class="badge">'+p.ico+'</span>')+'<h3>'+esc(p.t)+'</h3><p>'+esc(p.d)+'</p><div class="copyline part-c"><code id="code-'+p.id+'">'+esc(p.code)+'</code><button class="btn small ghost" type="button" data-copy="code-'+p.id+'">Copier</button><a class="btn small" href="'+esc(p.url)+'" target="_blank" rel="noopener" data-ev="part-'+p.id+'">Ouvrir</a></div></div>'}).join('')+
+    (YT_CHAINE?'<a class="line" href="'+esc(YT_CHAINE)+'" target="_blank" rel="noopener" data-ev="youtube" style="text-decoration:none;color:inherit"><span class="badge logo rond"><img src="photos/logos/youtube-leni.jpg" alt="" width="40" height="40" loading="lazy"></span><h3>Ma chaîne YouTube</h3><p>Mes vlogs et mes guides en vidéo.</p></a>':'');
   var c=$('#contact-yt');if(c)c.innerHTML=YT_CHAINE?'<a class="card" href="'+esc(YT_CHAINE)+'" target="_blank" rel="noopener" data-ev="youtube" style="text-decoration:none"><div class="eyebrow">YouTube</div><h2>Mes vidéos</h2><span class="arrow">Ouvrir la chaîne</span></a>':''}
 partRendu();
 document.title=MARQUE.nom;
@@ -2838,7 +2803,7 @@ $$('[data-cfg]').forEach(function(a){a.href=lien(a.getAttribute('data-cfg'));a.t
 function line(o,i,href,target){
   return '<a class="line'+(o.feat?' feat':'')+'" href="'+esc(href)+'"'+(target&&href.charAt(0)!=='#'?' target="_blank" rel="noopener"':'')+'><span class="badge">'+o.badge+'</span><h3>'+esc(o.t)+'</h3><span class="end'+(o.feat?'':'')+'">'+esc(o.end)+'</span><p>'+esc(o.d)+'</p></a>';
 }
-$('#guides-list').innerHTML=GUIDES.map(function(g,i){g.badge=String(i+1).padStart(2,'0');return line(g,i,lien(g.l),true)}).join('');
+$('#guides-list').innerHTML=GUIDES.map(function(g,i){g.badge=String(i+1).padStart(2,'0');return line(g,i,g.h||lien(g.l),!g.h)}).join('');
 function renderRes(){$('#res-list').innerHTML=RESSOURCES.map(function(r,i){
   r.badge=r.v==='bikini'||/posing/i.test(r.t)?ICO.pose:(/mensur/i.test(r.t)?ICO.tape:ICO.doc);
   return r.v?line(r,i,'#'+r.v,false):(r.pdf?line(r,i,'#',false).replace('<a class="line','<a data-pdf="'+esc(r.pdf)+'" class="line'):line(r,i,lien(r.l),true));
@@ -3207,7 +3172,7 @@ function appliquerRole(){
   var el=aAcces()&&(MOI.role!=='ouvert'||store('lf-eleve'));
   /* visiteur : Démarrer et Formation verrouillés, Ressources ouvre les ressources gratuites */
   ['demarrer','formation'].forEach(function(t){var a=$('.tabs a[data-tab="'+t+'"]');a.classList.toggle('verrou',!aAcces());a.setAttribute('aria-label',a.textContent.trim()+(aAcces()?'':' (réservé aux élèves)'))});
-  $('.tabs a[data-tab="ressources"]').setAttribute('href',aAcces()?'#formation':'#guides');$('.tabs a[data-tab="ressources"]').classList.toggle('nav-off',aAcces());
+  $('.tabs a[data-tab="ressources"]').setAttribute('href','#formation');$('.tabs a[data-tab="ressources"]').classList.add('nav-off');
   $$('.eleve-seul').forEach(function(x){x.hidden=!el});$$('.visiteur-seul').forEach(function(x){x.hidden=el});
   $('#cloche').hidden=!(sb&&MOI.email&&(MOI.role==='eleve'||MOI.role==='coach'));$('#reglage-b').hidden=!(MOI.email&&MOI.role==='eleve');/* v170 (Leni 03/12 : « pas intuitif d'aller chercher les paramètres dans les notifications ») */if(!$('#cloche').hidden)compterNotifs();
   var ml=$('#moi-ligne');ml.hidden=!(sb&&MOI.email&&aAcces());
@@ -4842,7 +4807,8 @@ function scCondense(t,sansKg){var T=String(t||'').split(' · ').map(function(z){
   var G=[];P.forEach(function(q){var l=G[G.length-1];if(l&&l.kg===q.kg)l.r.push(q.r);else G.push({kg:q.kg,r:[q.r]})});
   return G.map(function(g){return (g.kg==='–'?'PDC':g.kg)+' × '+g.r.join(', ')}).join(' · ')}
 function scWrap(x,t,w){var m=String(t||'').split(' '),L=[],l='';m.forEach(function(w2){var e=l?l+' '+w2:w2;if(x.measureText(e).width>w&&l){L.push(l);l=w2}else l=e});if(l)L.push(l);return L}
-var SC_MC={p:'#8DB8E8',g:'#9CCB8A',l:'#E3C26F'};
+/* mode clair (Leni 12/12) : couleurs des macros foncées sur fond clair */
+var SC_MC={get p(){return document.body.classList.contains('clair')?'#3B6FB6':'#8DB8E8'},get g(){return document.body.classList.contains('clair')?'#2E7D4F':'#9CCB8A'},get l(){return document.body.classList.contains('clair')?'#B7791F':'#E3C26F'}};
 function scRR(x,a,b,w,h,r){x.beginPath();if(x.roundRect)x.roundRect(a,b,w,h,r);else x.rect(a,b,w,h)}
 function scDessine(){var W=1080,P=64,cr='#EBE3D0',dx='rgba(235,227,208,.68)',F='Outfit,Arial,sans-serif',d=SC.d||{},det=SC.v==='det';
   function corps(x){var y=P,cw=W-2*P;
@@ -5127,7 +5093,7 @@ function jaPlTrouve(id){var o=null;((jaPl()&&jaPl().repas)||[]).forEach(function
 /* UNE seule interface (Leni 30/11) : chaque aliment = une ligne avec sa case. Plan : case vide = pas mangé (grisé), cochée = compte.
    Alternative = petit titre « au choix » puis une ligne par choix. Aliment ajouté soi-même = ligne déjà cochée (décocher = retirer).
    Toucher le nom : quantité et repas (ligne cochée) ou cocher (ligne vide). */
-function jaPlanRepas(n,l,noms){if(jaLibre())return '';var R=((jaPl()&&jaPl().repas)||[]).filter(function(r){return r.nom===n})[0];return R?'<div class="pl-h"><span class="soft">'+esc(R.titre||'Mon plan')+'</span><button type="button" class="lien" data-plall="'+esc(n)+'">Tout cocher</button></div>':''}
+function jaPlanRepas(n,l,noms){if(jaLibre())return '';var R=((jaPl()&&jaPl().repas)||[]).filter(function(r){return r.nom===n})[0];return R?'<div class="pl-h"><span class="soft">'+esc(R.titre||'Mon plan')+'</span><button type="button" class="pl-tout" data-plall="'+esc(n)+'" aria-label="Tout cocher : '+esc(n)+'" title="Tout cocher"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12.5l4.5 4.5L15 8.5M11 16.5l.5.5L22 6.5"/></svg></button></div>':''}
 function jaRangOn(x,noms){var c=x.coche!==false;return '<div class="ja-row sw'+(c?'':' off')+'" data-sw="ja:'+x.id+'"><div class="sw-c"><button type="button" class="pl-k'+(c?' on':'')+'" data-jaoff="'+x.id+'" role="checkbox" aria-checked="'+c+'" aria-label="'+(c?'Décocher ':'Cocher ')+esc(x.nom)+'"></button><div class="ja-rc">'+jaLigne(x,noms)+'</div></div><button type="button" class="sw-mod" data-sw-mod="'+x.id+'" tabindex="-1">Modifier</button><button type="button" class="sw-del" data-sw-ok tabindex="-1">Supprimer</button></div>'}
 function jaMien(x){return (JA.mes||[]).filter(function(a){return jaEstMien(a)&&a.nom===x.nom&&(!x.code||!a.code||a.code===x.code)})[0]||null}
 function jaEdMac(x){var mi=x.qte?jaMien(x):null;return '<div class="ja-ed" data-jaid="'+x.id+'"><b class="ja-edt">Valeurs de cette ligne'+(x.qte?' ('+nb(x.qte,0)+' g)':'')+'</b>'+
@@ -5141,7 +5107,7 @@ function jaRangOff(a,n){var v=jaPlVal(a),at=' data-plc="'+esc(a.id)+'" data-plr=
    comme sur Fitbrothers. Le menu suit le jour ON/OFF (bascule de l'élève comprise). */
 function jaPl(){var P=JA.plan;if(!P)return null;if(P.off&&P.off.length){var c=JA.pn&&JA.pn.contenu;if(c&&c.on&&!jourOn(c,jaJour()))return {repas:P.off}}return P}
 function jaLibre(){return !!(jaPl()&&store('lf-ja-libre:'+jaJour())==='1')}
-function jaModeSel(){if(!(jaPl()&&jaPl().repas&&jaPl().repas.length))return '';var lb=jaLibre();return '<div class="ja-modej" role="group" aria-label="Ce jour-là"><button type="button" data-jalibre="0" class="'+(lb?'':'on')+'" aria-pressed="'+!lb+'">Mon plan</button><button type="button" data-jalibre="1" class="'+(lb?'on':'')+'" aria-pressed="'+lb+'">Journal libre</button></div>'+(lb?'':'<button type="button" class="lien ja-tout" data-pljour="1">Tout cocher la journée</button>')}
+function jaModeSel(){if(!(jaPl()&&jaPl().repas&&jaPl().repas.length))return '';var lb=jaLibre();return '<div class="ja-modej" role="group" aria-label="Ce jour-là"><button type="button" data-jalibre="0" class="'+(lb?'':'on')+'" aria-pressed="'+!lb+'">Mon plan</button><button type="button" data-jalibre="1" class="'+(lb?'on':'')+'" aria-pressed="'+lb+'">Journal libre</button></div>'+(lb?'':'<button type="button" class="pl-tout pl-tout-j" data-pljour="1"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12.5l4.5 4.5L15 8.5M11 16.5l.5.5L22 6.5"/></svg>Tout cocher la journée</button>')}
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-jalibre]');if(!b)return;store('lf-ja-libre:'+jaJour(),b.getAttribute('data-jalibre')==='1'?'1':'0');jaRendu()});
 function jaRangs(n,l,noms){var R=jaLibre()?null:((jaPl()&&jaPl().repas)||[]).filter(function(r){return r.nom===n})[0],vus={},h='';
   var rang=function(a){var x=l.filter(function(y){return y.code==='plan:'+a.id})[0];if(x){vus[x.id]=1;return jaRangOn(x,noms)}return jaRangOff(a,n)};
@@ -5324,7 +5290,7 @@ function nutComp(j){var c=JA.pn&&JA.pn.contenu;if(!c||!c.on)return '';var M=JA.s
       sc.push([cx,top,new Date(dj+'T12:00:00').toLocaleDateString('fr-BE',{weekday:'short',day:'numeric'})+' · '+Math.round(m.kcal)+' kcal ('+(cb.kcal?Math.round(m.kcal/cb.kcal*100):0)+' %) · P '+Math.round(m.p)+' · G '+Math.round(m.g)+' · L '+Math.round(m.l)])}
     else svg+='<rect x="'+(cx-15)+'" y="'+(B-2)+'" width="30" height="2" rx="1" fill="#EBE3D0" opacity="'+(fut?.12:.25)+'"/>';
     svg+='<text x="'+cx.toFixed(1)+'" y="'+(B+16)+'" fill="#EBE3D0" opacity="'+(dj===j?1:.65)+'" font-size="10.5" font-weight="'+(dj===j?700:500)+'" text-anchor="middle">'+n+'</text><text x="'+cx.toFixed(1)+'" y="'+(B+30)+'" fill="#EBE3D0" opacity=".45" font-size="8.5" letter-spacing=".5" text-anchor="middle">'+(o?'ON':'OFF')+'</text>'});
-  return '<div class="nc"><div class="nc-h"><b>Objectifs de la semaine</b>'+(nb0?'<small>'+ok+' jour'+(ok>1?'s':'')+' sur '+nb0+' dans les calories</small>':'')+'</div><div class="nc-l">'+K.map(function(k){return '<span><i style="background:'+k[1]+'"></i>'+({kcal:'Calories',p:'Protéines',g:'Glucides',l:'Lipides'})[k[0]]+'</span>'}).join('')+'</div>'+
+  return '<div class="nc"><div class="nc-h"><b>Objectifs de la semaine</b>'+(nb0?'<small>'+ok+' jour'+(ok>1?'s':'')+' sur '+nb0+' dans les calories</small>':'')+'</div><div class="nc-l">'+K.map(function(k){return '<span><i style="background:'+(k[0]==='kcal'?'var(--creme)':k[1])+'"></i>'+({kcal:'Calories',p:'Protéines',g:'Glucides',l:'Lipides'})[k[0]]+'</span>'}).join('')+'</div>'+
     '<svg class="nc-g" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Objectifs atteints jour par jour"'+scA(sc)+'>'+svg+'</svg></div>'}
 /* v186 (Leni 04/12 03 h 16 : « comment on intègre son alternative saumon en diminuant les lipides ») : alternatives de repas, réutilisables pour tous.
    contenu.alternatives du programme nutrition = liste d'ids de ALT_BIB ou d'objets {t,d} propres à l'élève. Quantités d'huile = écart de lipides avec la viande blanche (~1,5 g / 100 g), arrondi. */
@@ -6845,6 +6811,7 @@ function faitEnTete(v){try{
 function route(){
   var Y0=location.hash===ROUTE_H?scrollY:0;if(Y0>0)document.body.style.minHeight=document.documentElement.scrollHeight+'px';
   if(location.hash==='#visite'){location.replace('#accueil');setTimeout(vsDemarre,350);return}
+  if(location.hash==='#guides'){location.replace(aAcces()?'#formation':'#accueil');if(!aAcces())setTimeout(function(){var g=$('#gratuit');if(g)g.scrollIntoView({block:'start'})},120);return}
   if(rgBloque(location.hash)){location.replace('#accueil');return}
   var v=(location.hash||'').replace('#',''),su=v.match(/^suivi-(entrainement|nutrition|bilan)$/);if(su){if(SU_JV!==su[1]){SU_J=0;SU_JV=su[1]}SU_ONG=su[1];v='suivi'}else if(v==='suivi')SU_ONG=null;var cse=v.match(/^coach-(discussion|bilans|videos|contenu|eleves|paiements|reglages)$/);if(cse){CO_SEC=cse[1];v='coach'}else if(v==='coach')CO_SEC='jour';if(window.LF_TOUT_COACH)delete document.body.dataset.cosec;else document.body.dataset.cosec=CO_SEC;if(v==='coach')afaireAffiche();if(VUES.indexOf(v)<0)v='accueil';
   if(MOI.role==='coach'&&['accueil','demarrer','ressources','suivi'].indexOf(v)>=0){location.replace('#coach');return}
