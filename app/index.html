@@ -1292,6 +1292,13 @@ body .toast{z-index:400}body #bi-pb{z-index:330}
 .cpp [data-pg-ed].en13 .pg-j>[data-co="pg-exo"]{all:unset;box-sizing:border-box;cursor:pointer;display:flex;justify-content:center;align-items:center;gap:6px;width:100%;margin-top:10px;padding:10px;border:1px dashed rgba(25,46,51,.3);border-radius:10px;font-weight:600;font-size:13px}
 .cpp [data-pg-ed].en13 .pg-j>[data-co="pg-exo"]:hover{background:rgba(25,46,51,.04)}
 @media(max-width:700px){.cpp [data-pg-ed].en13 .pg-e .en13-pg{grid-template-columns:1fr 1fr}.cpp .en13-vm{grid-template-columns:90px 1fr 26px}}
+/* v276 : options du suivi par élève */
+.cpp .opt13{border:1px solid rgba(25,46,51,.12);border-radius:12px;padding:0 12px;margin:12px 0;background:var(--carte,#fff)}
+.cpp .opt13>summary{display:flex!important;gap:8px;align-items:baseline;padding:12px 0;cursor:pointer;list-style:none}
+.cpp .opt13>summary::-webkit-details-marker{display:none}
+.cpp .opt13-l{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-top:1px solid rgba(25,46,51,.08)}
+.cpp .opt13-l span{display:grid;gap:2px}.cpp .opt13-l small{opacity:.65;font-size:12px}
+.cpp .opt13-l input{width:22px;height:22px;flex:none}
 .cpp [data-cpp-mg] .mg-av,.cpp [data-cpp-mg] [data-mg-liste]{display:none}
 body.cpp-ouvert{overflow:hidden}
 /* v232 contournement iOS 26 (bug WebKit 297779) : après le clavier, la barre du bas et les éléments collés en bas restaient au milieu de l'écran. --ios-dy les replace. */
@@ -4351,7 +4358,7 @@ var JB_C=0;function suiviRendu(){sbEcoute();assEleve();if(!JB_C&&MOI.role==='ele
     var pes=progActifs(pg,'entrainement'),pns=progActifs(pg,'nutrition'),pe=progChoisi(pes,'lf-prog-choisi'),pn=progChoisi(pns,'lf-diete-choisie');RG_SL=SLx;RG_PE=pe||null;
     /* hors ligne : le carnet repart de la dernière copie gardée sur le téléphone */
     if(r[1].error||r[4].error){var cc=csLit('lf-carnet-cache',null);if(cc&&cc.email===em){pe=pe||cc.pe;if(r[4].error)SLx=cc.SL||[]}}else if(pe)csEcrit('lf-carnet-cache',{email:em,pe:pe,SL:SLx.slice(0,150)});
-    var qs=rgQuestions(suQsFiltre(mo.questions,av));PH_DEM=(mo.questions||[]).some(function(q){return /\(photo\)/.test(q)});PH_PREPA=(mo.questions||[]).some(function(q){return /posing/i.test(q)});
+    var qs=rgQuestions(suQsFiltre(mo.questions,suOpt('qs')));PH_DEM=(mo.questions||[]).some(function(q){return /\(photo\)/.test(q)});PH_PREPA=(mo.questions||[]).some(function(q){return /posing/i.test(q)});
     var dB=jourLocal(-6),jS={};SLx.forEach(function(x){if(String(x.jour).slice(0,10)>=dB)jS[String(x.jour).slice(0,10)]=1});var nPrev=((pe&&pe.contenu&&pe.contenu.jours)||[]).length,seB=Object.keys(jS).length?Object.keys(jS).length+(nPrev?' / '+nPrev:''):'',pB=me.filter(function(x){return x.poids&&String(x.jour).slice(0,10)>=dB}),moyB=pB.length?pB.reduce(function(a,x){return a+(+x.poids)},0)/pB.length:null;
     var champ=function(q,i){var t=/^mensurations/i.test(q)?'mens':/\(1-5\)/.test(q)?'n5':(/\((photo|vidéo)\)/.test(q)?'f':(/\((kg|%)\)|séances|pas par|minutes/i.test(q)?'nb':'tx'));
       return '<label class="q" data-sq="'+i+'" data-t="'+t+'"'+(/^libido|nourriture|\(facultatif\)/i.test(q)?' data-opt="1"':'')+'><span>'+esc(q.replace(/\s*\((1-5|photo|vidéo)\)/,''))+'</span>'+
@@ -4373,7 +4380,7 @@ var JB_C=0;function suiviRendu(){sbEcoute();assEleve();if(!JB_C&&MOI.role==='ele
     var jour='<div class="card" id="su-jour" data-sjbox><div class="eyebrow">Ma journée</div>'+sjNav()+(obTxt?'<p class="sj-obj">'+obTxt+'</p>':'')+
       pasx('Pas'+(OB.pas_obj?' · objectif '+Number(OB.pas_obj).toLocaleString('fr-FR'):''),'pas',1000,'',"numeric")+pasx('Eau'+(eo?' · objectif '+nb(eo)+' L':''),'eau_l',0.5,eo?'':'L')+pasx('Cardio'+(OB.cardio_obj>0?' · objectif '+OB.cardio_obj+' min':OB.cardio_obj===0?' · pas prévu':''),'cardio_min',5,'min',"numeric")+
       '<div class="sj-st"><span>Type de cardio</span><select data-sjx="cardio_type" aria-label="Type de cardio"><option value="">–</option>'+['Marche inclinée','Vélo','Elliptique','Escalier','Rameur','Course','Autre'].map(function(o){return '<option'+(sjj.cardio_type===o?' selected':'')+'>'+o+'</option>'}).join('')+'</select></div>'+
-      pasx('Sommeil','sommeil_h',0.5,'h')+(av?pasx('Sel','sel_g',1,'g'):'')+cinq('Énergie','energie','épuisé','en pleine forme')+(SCH.moral?cinq('Moral','moral','au plus bas','au top'):'')+cinq('Satiété','satiete','toujours faim','jamais faim')+cinq('Stress','stress','calme','très stressé')+(rgJOn('digestion')?cinq('Digestion','digestion','aucune gêne','très gênée'):'')+(rgJOn('plan')?cinq('Plan respecté','plan_resp','pas du tout','à la lettre'):'')+
+      pasx('Sommeil','sommeil_h',0.5,'h')+(suOpt('sel')?pasx('Sel','sel_g',1,'g'):'')+cinq('Énergie','energie','épuisé','en pleine forme')+(SCH.moral?cinq('Moral','moral','au plus bas','au top'):'')+cinq('Satiété','satiete','toujours faim','jamais faim')+cinq('Stress','stress','calme','très stressé')+(rgJOn('digestion')?cinq('Digestion','digestion','aucune gêne','très gênée'):'')+(rgJOn('plan')?cinq('Plan respecté','plan_resp','pas du tout','à la lettre'):'')+
       '<p class="soft" style="font-size:11px;margin:10px 0 0">Enregistré tout seul.</p></div>';
     if(SCH.cycle&&SEXF)jour+=cyBloc(CY);
     if(SCH.recharge&&RCM)jour+=rcBloc(RCM,(r[11]&&r[11].data)||[],(r[12]&&r[12].data&&r[12].data[0])||null);
@@ -4397,7 +4404,7 @@ var JB_C=0;function suiviRendu(){sbEcoute();assEleve();if(!JB_C&&MOI.role==='ele
     CS.EX=ex;var carnet=csCarte(pe,SLx);
     var corps=sec==='entrainement'?carnet+(csCours()&&!CS.mini?prog.replace('<div class="card" id="su-prog">','<div class="card" id="su-prog" hidden>'):prog):sec==='nutrition'?(pn?'':nut)+nutJour+'<div id="ja" class="card"><p class="soft">Chargement…</p></div>':sec==='bilan'?poids+jour+bil+mvHtml(ex)+mbHtml(bl)+pgrHtml(me,SLx,nPrev):poids+jour+carnet+bil+pgrHtml(me,SLx,nPrev)+prog+nut+nutJour;
     corps=rgFiltre(corps);
-    box.innerHTML='<div class="su-mode" role="group" aria-label="Affichage"><button type="button" data-mode="normal" class="'+(av?'':'on')+'">Normal</button><button type="button" data-mode="avance" class="'+(av?'on':'')+'">Avancé</button></div>'+corps;
+    box.innerHTML=corps;
     if(sec==='nutrition'){JA.pn=pn||null;jaRendu()}
     CS.pe=pe||null;CS.SL=SLx;csEnvoie();csSrvReprend();csReposMaj();var md0=$('#su-body .su-mode');if(md0&&csCours())md0.hidden=true;
     bilBrRemet();suReste()})}
@@ -4632,7 +4639,7 @@ function csCarte(pe,SL){
       csCor(e.n)+
       (e.open?'<div class="cs-opt"><label class="q"><span>Paramètres : réglages, standardisation, équipement <small class="soft">(gardés pour toutes tes séances)</small></span><textarea class="cs-auto" rows="1" data-cs-regv="'+i+'" placeholder="Ex. siège 4, dossier 2, poignée neutre, machine Panatta">'+esc(e.reglage||'')+'</textarea></label>'+
       '<label class="q"><span>Commentaire sur l\'exercice</span><textarea class="cs-auto" rows="1" data-cs-note="'+i+'" placeholder="Ex. épaule qui tire">'+esc(e.note||'')+'</textarea></label>'+
-      '<div class="row" style="margin-top:8px;gap:8px;flex-wrap:wrap"><button type="button" class="btn ghost small" data-cs-uni="'+i+'">'+(e.uni?'Passer en bilatéral':'Passer en unilatéral')+'</button><button type="button" class="btn ghost small" data-cs-remp="'+i+'">↺ Remplacer l\'exercice</button></div></div>':'')+
+      '<div class="row" style="margin-top:8px;gap:8px;flex-wrap:wrap"><button type="button" class="btn ghost small" data-cs-uni="'+i+'">'+(e.uni?'Passer en bilatéral':'Passer en unilatéral')+'</button></div></div>':'')+
       '<div class="cs-t"><span></span><span>S</span><span>Préc.</span><span>kg</span><span>Rép.</span><span></span><span></span></div>'+
       (function(){var W=e.series.filter(function(q){return q.w}),wf=W.filter(function(q){return q.ok}).length;return W.length?'<button type="button" class="cs-wt" data-cs-wt="'+i+'" aria-expanded="'+(!!e.wopen)+'"><span>Échauffement · '+W.length+' série'+(W.length>1?'s':'')+(wf?' · '+wf+' faite'+(wf>1?'s':''):'')+'</span><span aria-hidden="true">'+(e.wopen?'▴':'▾')+'</span></button>':''})()+
       e.series.map(function(q,j){var dq=q.w?(dW[nw]||dW[dW.length-1]||{}):(dK[na]||dK[dK.length-1]||{}),lab=q.w?'E'+(nw+1):String(q.cote==='D'?nk:nk+1)+(q.cote||''),dis=q.ok?' disabled':'',k=i+'.'+j,wi=nw;if(q.w)nw++;else{na++;if(q.cote!=='D')nk++}
@@ -4755,8 +4762,8 @@ var EAU_MES=/avoine|flocons?|porridge|cr[eè]me de (riz|bl[eé])|farine de riz|c
 function eauMesure(n){return EAU_MES.test(String(n||''))}
 function jaEauRepas(L){var t=0,noms=[],it=[];(L||[]).forEach(function(x){if(x.coche===false||!/^plan:/.test(x.code||''))return;var a=jaPlTrouve(String(x.code).slice(5));if(!a)return;var me=eauMesure(a.nom),dj=x.nut&&x.nut.eau_ml!=null;if(!me&&!(+a.eau>0))return;
   var f=+a.qte>0&&+x.qte>0?(+x.qte)/(+a.qte):1,ml=dj?+x.nut.eau_ml:(me?null:Math.round((+a.eau)*f));if(ml)t+=ml;it.push({id:x.id,nom:a.nom,ml:ml,me:me});if(noms.indexOf(a.nom)<0)noms.push(a.nom)});return {ml:Math.round(t),noms:noms,it:it}}
-function jaEau(L){if(suMode()!=='avance')return '';var e=jaEauRepas(L);if(!e.it.length)return '';var an=e.it.filter(function(x){return x.ml==null}).length;/* v217 (Leni 05/12 : « le menu eau, mets-le en dépliant […] pas rajouter des trucs à rallonge ») : toujours replié, le résumé dit ce qui reste à noter */return '<details class="ja-eau"><summary><b>Eau des repas : '+nb(e.ml/1000,2)+' L</b> <small class="soft">en plus de l\'eau bue · '+(an?an+' à noter':'modifier')+'</small></summary>'+e.it.map(function(x){return '<label class="ja-eau-l"><span>'+esc(x.nom)+(x.me?' <small class="soft">(eau que tu as mise)</small>':'')+'</span><input type="text" inputmode="numeric" data-jaeau="'+x.id+'" value="'+(x.ml==null?'':x.ml)+'" placeholder="à noter" aria-label="Eau de '+esc(x.nom)+' en ml"><small class="soft">ml</small></label>'}).join('')+'</details>'}
-function eauDemande(x,nom){if(suMode()!=='avance'||!x||!eauMesure(nom))return;var o=document.createElement('div');o.className='rg-fond';o.id='eau-f';var der=store('lf-eau:'+String(nom).toLowerCase());
+function jaEau(L){if(!suOpt('eau'))return '';var e=jaEauRepas(L);if(!e.it.length)return '';var an=e.it.filter(function(x){return x.ml==null}).length;/* v217 (Leni 05/12 : « le menu eau, mets-le en dépliant […] pas rajouter des trucs à rallonge ») : toujours replié, le résumé dit ce qui reste à noter */return '<details class="ja-eau"><summary><b>Eau des repas : '+nb(e.ml/1000,2)+' L</b> <small class="soft">en plus de l\'eau bue · '+(an?an+' à noter':'modifier')+'</small></summary>'+e.it.map(function(x){return '<label class="ja-eau-l"><span>'+esc(x.nom)+(x.me?' <small class="soft">(eau que tu as mise)</small>':'')+'</span><input type="text" inputmode="numeric" data-jaeau="'+x.id+'" value="'+(x.ml==null?'':x.ml)+'" placeholder="à noter" aria-label="Eau de '+esc(x.nom)+' en ml"><small class="soft">ml</small></label>'}).join('')+'</details>'}
+function eauDemande(x,nom){if(!suOpt('eau')||!x||!eauMesure(nom))return;var o=document.createElement('div');o.className='rg-fond';o.id='eau-f';var der=store('lf-eau:'+String(nom).toLowerCase());
   o.innerHTML='<div class="rg-boite" role="dialog" aria-modal="true" aria-labelledby="eau-t" style="max-width:340px"><h3 id="eau-t" style="margin:0 0 6px">Eau dans ta '+esc(String(nom).toLowerCase())+'</h3><p class="soft" style="margin:0 0 10px;font-size:14px">Combien d\'eau as-tu mis ? Elle compte dans l\'eau des repas.</p><label class="ja-eau-l"><input type="text" inputmode="numeric" id="eau-v" value="'+(der||'')+'" placeholder="ex. 400" aria-label="Eau en ml"><small class="soft">ml</small></label><div class="row" style="margin-top:12px;gap:8px;display:flex"><button type="button" class="btn small" data-eauok="'+x.id+'">Noter</button><button type="button" class="btn ghost small" data-eauok="'+x.id+'" data-eau0>Pas d\'eau</button><button type="button" class="btn ghost small" data-eaux>Plus tard</button></div></div>';
   o._nom=nom;document.body.appendChild(o);setTimeout(function(){var i=$('#eau-v');if(i)i.focus()},60)}
 document.addEventListener('click',function(e){var f=$('#eau-f');if(!f)return;if(e.target.closest('[data-eaux]')||e.target===f){f.remove();return}var b=e.target.closest('[data-eauok]');if(!b)return;var id=+b.getAttribute('data-eauok'),v=b.hasAttribute('data-eau0')?0:parseInt(($('#eau-v')||{}).value,10);if(!(v>=0)){toast('Écris un nombre de ml');return}
@@ -8420,6 +8427,26 @@ function en13Exo(e,n){var a=$('.pg-act',e);if(!a||a.getAttribute('data-en13'))re
 })();
 /* v274 (Leni 12/12 03 h 51, maquette Bilan.dc.html) : le dernier bilan s'affiche directement dans l'onglet, sans bouton « Faire le bilan » */
 (function(){var av=cppBilan;cppBilan=function(x){try{if(x&&x.email&&!_bc273(x)&&b12Tri(x)[0])B12F[x.email]=1}catch(z){}var h=av(x);return h.replace(/<section class="b12-f"[\s\S]*?<\/section>/,'')}})();
+/* v275 (Leni 12/12 03 h 49 : « Tu peux supprimer le mode et les boutons ») : une seule interface élève.
+   Plus de bouton Normal / Avancé : Leni active depuis la fiche de l'élève trois options de suivi (reglages.avance). */
+var OPT13=[['sel','Sel dans « Ma journée »','grammes de sel par jour'],['qs','Questions digestion, faim, satiété, FC au repos','dans le bilan de la semaine'],['eau','Eau contenue dans les aliments','comptée à part de l\'eau bue']];
+function suOpt(k){var r=(MOI&&MOI.eleve&&MOI.eleve.reglages)||{},a=r.avance||{};return !!a[k]}
+(function(){var rs=rgStocke;rgStocke=function(x){var br=x.reglages||{};if(br.avance)x._pub=Object.assign({},x._pub||{},{avance:br.avance});return rs(x)}})();
+function opt13Html(x){var a=((x.reglages||{}).avance)||{};
+  return '<details class="cpp-d opt13" data-opt13="'+esc(x.email)+'"><summary><b>Options du suivi</b><span class="soft">'+(OPT13.filter(function(o){return a[o[0]]}).length||'aucune')+' activée'+(OPT13.filter(function(o){return a[o[0]]}).length>1?'s':'')+'</span></summary>'+
+    OPT13.map(function(o){return '<label class="opt13-l"><span><b>'+esc(o[1])+'</b><small>'+esc(o[2])+'</small></span><input type="checkbox" role="switch" data-opt13k="'+o[0]+'"'+(a[o[0]]?' checked':'')+'></label>'}).join('')+
+    '<p class="soft opt13-m" data-opt13m style="font-size:12px;margin:6px 0 0">'+esc(x.prenom||'L\'élève')+' voit ces éléments dès que tu les actives.</p></details>'}
+(function(){var av=cppFiche;cppFiche=function(){var r=av.apply(this,arguments);try{var x=cppX(),n=CPP.node&&CPP.node.querySelector('[data-cpp-p="fiche"]');if(x&&n&&!n.querySelector('[data-opt13]')){var h=n.querySelector('.b12-h');(h?h:n.lastElementChild||n).insertAdjacentHTML(h?'beforebegin':'beforeend',opt13Html(x))}}catch(z){console.error(z)}return r}})();
+document.addEventListener('change',function(e){var t=e.target.closest&&e.target.closest('[data-opt13k]');if(!t||APERCU)return;var d=t.closest('[data-opt13]'),em=d.getAttribute('data-opt13'),x=(CO.l||[]).filter(function(y){return y.email===em})[0];if(!x||!sb)return;
+  x.reglages=Object.assign({},x.reglages||{});x.reglages.avance=Object.assign({},x.reglages.avance||{});x.reglages.avance[t.getAttribute('data-opt13k')]=t.checked?1:0;
+  var m=$('[data-opt13m]',d);sb.from('eleves').update({reglages:rgStocke(x)}).eq('email',em).then(function(r){if(m)m.textContent=r&&r.error?'Pas enregistré, réessaie.':'Enregistré : '+(x.prenom||'l\'élève')+' le voit maintenant.'},function(){if(m)m.textContent='Pas enregistré, réessaie.'})});
+/* v276 (Leni 12/12 04 h 19, alternatives du plan de Hugo rééquilibrées puis perdues) : le plan en cours d'édition est gardé sur cet appareil tant qu'il n'est pas enregistré, et revient à la réouverture */
+(function(){var K='lf-cpl-br-';
+function garde(em){try{var E=CPL[em];if(!E)return;if(!E.sale){localStorage.removeItem(K+em);return}localStorage.setItem(K+em,JSON.stringify({v:E.v||0,plan:E.plan,autre:E.autre,vue:E.vue,t:Date.now()}))}catch(z){}}
+var avE=cplEtat;cplEtat=function(em){var neuf=!CPL[em],E=avE(em);if(!neuf)return E;try{var s=localStorage.getItem(K+em);if(s){var d=JSON.parse(s);if(d&&d.plan&&(d.v||0)===(E.v||0)){E.plan=d.plan;E.autre=d.autre||[];E.vue=d.vue||'on';E.sale=true;E.restaure=1;setTimeout(function(){toast('Plan non enregistré retrouvé : pense à l\'enregistrer')},50)}else localStorage.removeItem(K+em)}}catch(z){}return E};
+var avR=cplRendu;cplRendu=function(box){var r=avR.apply(this,arguments);try{garde(box.getAttribute('data-cpl'))}catch(z){}return r};
+var avS=cplSale;cplSale=function(box){var r=avS.apply(this,arguments);try{garde(box.getAttribute('data-cpl'))}catch(z){}return r};
+window.cplBrouillonGarde=garde})();
 /* v232 iOS 26 : visualViewport.offsetTop ne revient pas à 0 après la fermeture du clavier (bug WebKit 297779, forums Apple 800125).
    Quand aucun champ n'a le focus, on recale la page ; si l'écart persiste, on décale les éléments du bas du même nombre de pixels. */
 (function(){var vv=window.visualViewport;if(!vv)return;
