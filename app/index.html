@@ -1245,6 +1245,53 @@ body .toast{z-index:400}body #bi-pb{z-index:330}
 .cpp [data-cpp-p="entr"] .pg-e{padding-top:8px;padding-bottom:8px}
 .cpp [data-cpp-p="entr"] .pg-res{margin-top:0}
 .cpp .en12-rmp{width:28px;height:24px;min-height:0}
+/* v274 : Entraînement d'après la maquette (une séance à la fois) */
+.cpp [data-pg-ed].en13{display:block;width:auto;max-width:none;overflow:visible;padding:0}
+.cpp [data-pg-ed].en13 .pg-j{display:none;border:1px solid rgba(25,46,51,.12);background:var(--carte,#fff);border-radius:12px;padding:12px 14px}
+.cpp [data-pg-ed].en13 .pg-j.en13-on{display:block}
+.cpp .en13-cy{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:0 0 10px}
+.cpp .en13-s{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:baseline;gap:6px;padding:7px 12px;border-radius:999px;border:1px solid rgba(25,46,51,.18);font-size:13px;font-weight:600;background:transparent}
+.cpp .en13-s small{font-weight:400;opacity:.6;font-size:11px}
+.cpp .en13-s.on{background:#192E33;color:#EBE3D0;border-color:#192E33}
+.cpp .en13-s.en13-off{cursor:default;opacity:.55;font-weight:400}
+.cpp .en13-s:focus-visible{outline:2px solid #A4581C}
+.cpp .en13-hd{margin:2px 0 10px}
+.cpp .en13-l{margin:0 0 8px;font-size:12px;letter-spacing:.04em;text-transform:uppercase;opacity:.7}
+.cpp .en13-vol{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:4px 16px}
+.cpp .en13-vm{display:grid;grid-template-columns:110px 1fr 28px;align-items:center;gap:8px;font-size:12px}
+.cpp .en13-vm span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cpp .en13-vb{height:6px;border-radius:3px;background:rgba(25,46,51,.08);overflow:hidden}
+.cpp .en13-vb i{display:block;height:100%;background:#192E33;border-radius:3px}
+.cpp .en13-vm b{text-align:right;font-variant-numeric:tabular-nums}
+.cpp [data-pg-ed].en13 .pg-j>.pg-tot{display:none}
+.cpp [data-pg-ed].en13 .pg-j>[data-pj]{font-size:18px;border-color:transparent;background:transparent;padding-left:0}
+.cpp [data-pg-ed].en13 .pg-j>[data-pj]:focus{border-color:rgba(25,46,51,.3);background:#fff;padding-left:8px}
+.cpp [data-pg-ed].en13 .pg-e{position:relative;padding:8px 0 8px 30px;border-top:1px solid rgba(25,46,51,.08);border-radius:0;background:transparent}
+.cpp [data-pg-ed].en13 .pg-e>.en13-n{display:block!important;position:absolute;left:4px;top:12px;width:20px;height:20px;border-radius:50%;background:rgba(25,46,51,.08);font-size:11px;font-weight:700;text-align:center;line-height:20px}
+.cpp [data-pg-ed].en13 .pg-e .pg-n>span{display:none!important}
+.cpp [data-pg-ed].en13 .pg-e .pg-n textarea{padding-right:84px!important;min-height:0}
+.cpp [data-pg-ed].en13 .pg-e .pg-act{position:absolute;top:8px;right:0;display:flex;gap:4px;align-items:center}
+.cpp [data-pg-ed].en13 .pg-e.ouv .pg-act{right:0}
+.cpp [data-pg-ed].en13 .pg-e .pg-res{margin:0;font-size:12px;opacity:.7}
+.cpp [data-pg-ed].en13 .pg-e .en13-dm .cpl-dmc{right:0;left:auto;min-width:260px}
+.cpp .en13-red{color:#B3261E!important}
+.cpp [data-pg-ed].en13 .pg-e .en13-plus{grid-column:1/-1;margin-top:8px;border-top:1px dashed rgba(25,46,51,.15);padding-top:6px}
+.cpp [data-pg-ed].en13 .pg-e .en13-plus>summary{cursor:pointer;font-size:12px;opacity:.75}
+.cpp [data-pg-ed].en13 .pg-e .en13-pg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:8px}
+.cpp [data-pg-ed].en13 .pg-e .en13-pg>.l4{grid-column:1/-1}
+.cpp [data-pg-ed].en13 .pg-e .en13-pg>.l2{grid-column:span 2}
+.cpp [data-pg-ed].en13 .pg-e .en13-note>span{display:none}
+.cpp [data-pg-ed].en13 .pg-e .pg-st table{width:100%}
+.cpp [data-pg-ed].en13 .pg-e:has(.en13-dm[open]){z-index:20}
+.cpp [data-pg-ed].en13 .pg-e .en13-dm[open]{z-index:21;position:relative}
+.cpp [data-pg-ed].en13 .pg-e.ouv .pg-st{display:block!important;width:100%;grid-column:1/-1}
+.cpp [data-pg-ed].en13 .pg-e .pg-st table{table-layout:fixed;width:100%!important;max-width:520px}
+.cpp [data-pg-ed].en13 .pg-e .pg-st th:first-child{width:44px}
+.cpp [data-pg-ed].en13 .pg-e .pg-st th:last-child{width:36px}
+.cpp [data-pg-ed].en13 .pg-e .pg-st input{width:100%!important;min-width:0;box-sizing:border-box;height:36px;padding:4px 8px;font-size:14px}
+.cpp [data-pg-ed].en13 .pg-j>[data-co="pg-exo"]{all:unset;box-sizing:border-box;cursor:pointer;display:flex;justify-content:center;align-items:center;gap:6px;width:100%;margin-top:10px;padding:10px;border:1px dashed rgba(25,46,51,.3);border-radius:10px;font-weight:600;font-size:13px}
+.cpp [data-pg-ed].en13 .pg-j>[data-co="pg-exo"]:hover{background:rgba(25,46,51,.04)}
+@media(max-width:700px){.cpp [data-pg-ed].en13 .pg-e .en13-pg{grid-template-columns:1fr 1fr}.cpp .en13-vm{grid-template-columns:90px 1fr 26px}}
 .cpp [data-cpp-mg] .mg-av,.cpp [data-cpp-mg] [data-mg-liste]{display:none}
 body.cpp-ouvert{overflow:hidden}
 /* v232 contournement iOS 26 (bug WebKit 297779) : après le clavier, la barre du bas et les éléments collés en bas restaient au milieu de l'écran. --ios-dy les replace. */
@@ -8300,7 +8347,7 @@ function en12Maj(c){c=c||(CPP.node&&CPP.node.querySelector('[data-cpp-p="entr"]'
   var dots=(typeof IC9!=='undefined'&&IC9.dots)||'⋯';
   var avant=cppEntr;cppEntr=function(x){var h=avant(x),d=document.createElement('div');d.innerHTML=h;
     var bar=d.querySelector('.cpp-bar');
-    if(bar){bar.className='cpp-bar en12-bar';bar.innerHTML='<div class="en12-v" data-en12v></div><span class="en12-act"><button type="button" class="cpl-ib en12-ib" data-co="pg-jour" aria-label="Ajouter une séance" title="Ajouter une séance">'+IC.plus+'</button>'+
+    if(bar){bar.className='cpp-bar en12-bar';bar.innerHTML='<div class="en12-v" data-en12v></div><span class="en12-act">'+
       '<details class="cpl-dm"><summary class="cpl-ib" aria-label="Plus d\'actions" title="Plus d\'actions">'+dots+'</summary><div class="cpl-dmc" role="menu">'+
       '<button type="button" class="cpl-mi" role="menuitem" data-co="pg-save">'+IC.save+'<span>Enregistrer une nouvelle version</span></button>'+
       '<button type="button" class="cpl-mi" role="menuitem" data-bpg-ouvre>'+IC.livre+'<span>Bibliothèque de programmes</span></button></div></details></span>'}
@@ -8318,6 +8365,59 @@ function en12Maj(c){c=c||(CPP.node&&CPP.node.querySelector('[data-cpp-p="entr"]'
 })();
 /* v274 (Leni 12/12) : offre posing payante, lien vers l'appel posing gratuit pour qui n'est pas prêt */
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-posing-gratuit]');if(!a)return;setTimeout(function(){try{openMotif('posing')}catch(z){}},250)});
+/* v274 (Leni 12/12 03 h 51 : « même les maquettes ne sont pas en place sur l'entraînement ») : onglet Entraînement
+   d'après la maquette Main.dc.html, améliorée : une séance à la fois en onglets, ligne « séries · durée », volume de la
+   séance en barres, exercices compacts (numéro, nom, résumé, chevron, menu ⋯), ouverts : note + tableau des séries,
+   le reste dans « Plus de réglages ». Les champs d'origine restent dans la page : l'enregistrement ne change pas. */
+var EN13={i:0};
+function en13Rep(v){v=String(v||'');var m=v.match(/(\d+)\s*['’:]\s*(\d{1,2})?/);if(m)return (+m[1])*60+(+(m[2]||0));m=v.match(/(\d+)\s*s/);return m?+m[1]:90}
+function en13Duree(j){var t=0;$$('.pg-e',j).forEach(function(e){var g=function(k){var f=$('[data-pe='+k+']',e);return f?f.value:''},n=nbSeries(g('s'))||($$('[data-st=r]',e).length);var r=en13Rep(g('rep'));t+=n*(45+r)+120});return Math.max(0,Math.round(t/300)*5)}
+function en13Ser(j){return $$('.pg-e',j).reduce(function(a,e){var f=$('[data-pe=s]',e);return a+nbSeries(f?f.value:'')},0)}
+function en13Vol(j){var V={};$$('.pg-e',j).forEach(function(e){var g=function(k){var f=$('[data-pe='+k+']',e);return f?f.value:''},n=nbSeries(g('s'));if(!n)return;muscles(g('m')).forEach(function(m){var k=m.toLowerCase();V[k]=V[k]||{n:m,v:0};V[k].v+=n});muscles(g('mi')).forEach(function(m){var k=m.toLowerCase();V[k]=V[k]||{n:m,v:0};V[k].v+=n/2})});
+  var L=Object.keys(V).map(function(k){return V[k]}).sort(function(a,b){return b.v-a.v}),mx=L.length?L[0].v:1;
+  return L.map(function(x){return '<div class="en13-vm"><span>'+esc(x.n)+'</span><span class="en13-vb"><i style="width:'+Math.round(100*x.v/mx)+'%"></i></span><b>'+String(Math.round(x.v*2)/2).replace('.',',')+'</b></div>'}).join('')||'<p class="soft" style="margin:0;font-size:12px">Indique le muscle ciblé de chaque exercice pour voir le volume.</p>'}
+function en13Rendu(c){c=c||(CPP.node&&CPP.node.querySelector('[data-cpp-p="entr"]'));if(!c)return;var ed=$('[data-pg-ed]',c);if(!ed)return;var J=$$('.pg-j',ed);if(!J.length)return;
+  $$('[data-co="pg-exo"]',ed).forEach(function(b){b.textContent='+ Ajouter un exercice'});if(EN13.i>=J.length)EN13.i=J.length-1;if(EN13.i<0)EN13.i=0;ed.classList.add('en13');
+  J.forEach(function(j,i){j.classList.toggle('en13-on',i===EN13.i);$$('.pg-e',j).forEach(function(e,k){en13Exo(e,k+1)})});
+  var cy=$('[data-en13cy]',c);if(!cy){cy=document.createElement('div');cy.className='en13-cy';cy.setAttribute('data-en13cy','');cy.setAttribute('role','tablist');cy.setAttribute('aria-label','Séances du programme');ed.parentNode.insertBefore(cy,ed)}
+  var sem=$$('[data-pgw]',c),off=sem.filter(function(s){return s.value===''}).length;
+  cy.innerHTML=J.map(function(j,i){var n=($('[data-pj]',j)||{}).value||('Séance '+(i+1));return '<button type="button" role="tab" class="en13-s'+(i===EN13.i?' on':'')+'" data-en13s="'+i+'" aria-selected="'+(i===EN13.i)+'">'+esc(n)+'<small>'+$$('.pg-e',j).length+' exos</small></button>'}).join('')+(off?'<span class="en13-s en13-off">'+off+' OFF</span>':'')+'<button type="button" class="cpl-ib en13-add" data-co="pg-jour" aria-label="Ajouter une séance" title="Ajouter une séance"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>';
+  var j=J[EN13.i],hd=$('.en13-hd',j);if(!hd){hd=document.createElement('div');hd.className='en13-hd';var tot=$('.pg-tot',j);(tot||j.firstChild).insertAdjacentElement(tot?'afterend':'afterend',hd)}
+  hd.innerHTML='<p class="en13-l">'+en13Ser(j)+' séries · ≈ '+en13Duree(j)+' min</p><div class="en13-vol" aria-label="Volume par muscle de la séance">'+en13Vol(j)+'</div>'}
+function en13Exo(e,n){var a=$('.pg-act',e);if(!a||a.getAttribute('data-en13'))return;a.setAttribute('data-en13','1');
+  var num=document.createElement('span');num.className='en13-n';num.textContent=n;e.insertBefore(num,e.firstChild);
+  var rm=$('.pg-rmp',a);if(rm)rm.hidden=true;
+  var ck=function(k){var f=$('[data-pe='+k+']',e);return f&&f.checked};
+  var m=document.createElement('details');m.className='cpl-dm en13-dm';
+  m.innerHTML='<summary class="cpl-ib" aria-label="Options de l\'exercice" title="Options de l\'exercice">'+((typeof IC9!=='undefined'&&IC9.dots)||'⋯')+'</summary><div class="cpl-dmc" role="menu">'+
+    '<button type="button" class="cpl-mi" role="menuitem" data-en13m="m"><span>Groupe musculaire</span></button>'+
+    '<button type="button" class="cpl-mi" role="menuitem" data-en13m="reg"><span>Réglages machine</span></button>'+
+    '<button type="button" class="cpl-mi" role="menuitem" data-en13m="uni"><span>Côté G / D (unilatéral) : '+(ck('uni')?'oui':'non')+'</span></button>'+
+    '<button type="button" class="cpl-mi" role="menuitem" data-en13m="ss"><span>'+(ck('ss')?'Délier de l\'exercice suivant':'Lier à l\'exercice suivant (superset)')+'</span></button>'+
+    '<button type="button" class="cpl-mi" role="menuitem" data-en13m="ech"><span>Séries d\'échauffement</span></button>'+
+    '<button type="button" class="cpl-mi" role="menuitem" data-en13m="rmp"><span>Remplacer l\'exercice</span></button>'+
+    '<button type="button" class="cpl-mi en13-red" role="menuitem" data-en13m="x"><span>Retirer cet exercice</span></button></div>';
+  a.appendChild(m);
+  /* ouvert : note puis tableau des séries ; le reste replié */
+  var st=$('.pg-st',e),note=$('[data-pe=note]',e);var plus=document.createElement('details');plus.className='en13-plus';plus.innerHTML='<summary>Plus de réglages</summary><div class="en13-pg"></div>';
+  var pg=$('.en13-pg',plus);$$(':scope > .pg-f',e).forEach(function(f){if(f===st||f.classList.contains('pg-n')||(note&&f.contains(note)))return;pg.appendChild(f)});e.appendChild(plus);
+  if(note){var nl=note.closest('.pg-f');nl.classList.add('en13-note');note.placeholder='Note pour l\'élève (ex. banc à 30°, échec)';e.insertBefore(nl,st||plus)}}
+(function(){var avant=cppEntr;cppEntr=function(x){var h=avant(x);setTimeout(function(){en13Rendu()},40);return h};
+  var og=cppOnglet;cppOnglet=function(o){og.apply(this,arguments);if(o==='entr')setTimeout(function(){en13Rendu()},50)};
+  document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-en13s],[data-en13m],[data-cpp-p="entr"] [data-co="pg-jour"],[data-cpp-p="entr"] [data-co="pg-exo"]');if(!t)return;var c=t.closest('[data-cpp-p="entr"]');if(!c)return;
+    if(t.hasAttribute('data-en13s')){EN13.i=+t.getAttribute('data-en13s');en13Rendu(c);return}
+    if(t.getAttribute('data-co')==='pg-jour'){setTimeout(function(){EN13.i=$$('[data-pg-ed] .pg-j',c).length-1;en13Rendu(c)},150);return}
+    if(t.getAttribute('data-co')==='pg-exo'){setTimeout(function(){en13Rendu(c);var j=$$('[data-pg-ed] .pg-j',c)[EN13.i],L=j?$$('.pg-e',j):[];if(L.length){pgOuvre(L[L.length-1]);var f=$('[data-pe=n]',L[L.length-1]);if(f)f.focus()}},150);return}
+    var k=t.getAttribute('data-en13m'),ex=t.closest('.pg-e'),dm=t.closest('details');if(dm)dm.open=false;if(!ex)return;
+    if(k==='x'){if(!confirmeDoux(t,'Retirer cet exercice de la séance ?'))return;ex.remove();en13Rendu(c);try{en12Maj(c)}catch(z){}return}
+    if(k==='rmp'){var r=$('.pg-rmp',ex);if(r)r.click();return}
+    if(k==='uni'||k==='ss'){var cb=$('[data-pe='+k+']',ex);if(cb){cb.checked=!cb.checked;cb.dispatchEvent(new Event('change',{bubbles:true}))}var lab=t.querySelector('span');if(lab)lab.textContent=k==='uni'?'Côté G / D (unilatéral) : '+(cb&&cb.checked?'oui':'non'):(cb&&cb.checked?'Délier de l\'exercice suivant':'Lier à l\'exercice suivant (superset)');return}
+    pgOuvre(ex);var pl=$('.en13-plus',ex);if(pl)pl.open=true;var f=$('[data-pe='+k+']',ex);if(f){setTimeout(function(){f.focus();f.scrollIntoView({block:'center'})},60)}},true);
+  var tm=null;document.addEventListener('input',function(e){var c=e.target.closest&&e.target.closest('[data-cpp-p="entr"]');if(!c||!e.target.closest('[data-pg-ed]'))return;clearTimeout(tm);tm=setTimeout(function(){en13Rendu(c)},300)},true);
+  document.addEventListener('change',function(e){var c=e.target.closest&&e.target.closest('[data-cpp-p="entr"]');if(c)setTimeout(function(){en13Rendu(c)},80)},true);
+})();
+/* v274 (Leni 12/12 03 h 51, maquette Bilan.dc.html) : le dernier bilan s'affiche directement dans l'onglet, sans bouton « Faire le bilan » */
+(function(){var av=cppBilan;cppBilan=function(x){try{if(x&&x.email&&!_bc273(x)&&b12Tri(x)[0])B12F[x.email]=1}catch(z){}var h=av(x);return h.replace(/<section class="b12-f"[\s\S]*?<\/section>/,'')}})();
 /* v232 iOS 26 : visualViewport.offsetTop ne revient pas à 0 après la fermeture du clavier (bug WebKit 297779, forums Apple 800125).
    Quand aucun champ n'a le focus, on recale la page ; si l'écart persiste, on décale les éléments du bas du même nombre de pixels. */
 (function(){var vv=window.visualViewport;if(!vv)return;
