@@ -1255,6 +1255,11 @@ body.clair .cp-map,body.clair .cp-map.leaflet-container{background:#E5DDC7}
 body.clair .pl-rempt{color:#A4581C!important}
 .ja-remp{margin:0 0 12px;padding:10px 12px;border-radius:12px;border:1px solid var(--filet);font-size:14px}
 .ja-remp-ko{margin:0;color:#E07A6A}body.clair .ja-remp-ko{color:#B23A2A}
+/* v304 « Ma semaine » : plus d'onglet Missions pour l'élève suivi */
+body.athlete:not(.rg-no-bilan) .tabs a[data-tab=demarrer],body.suivi:not(.rg-no-bilan) .tabs a[data-tab=demarrer]{display:none!important}
+body.athlete .tabs nav,body.suivi .tabs nav{grid-template-columns:repeat(5,1fr)!important}
+#v-suivi .mis-box{margin-top:18px}
+.mis-t{margin:4px 0 -4px}
 /* v263 : onglets répartis, nom de l'élève = Infos et départ, messages de confirmation et pense-bête au-dessus de la page de l'élève */
 body .toast{z-index:400}body #bi-pb{z-index:330}
 .cpp .cpp-o button.cpp-who{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:8px;padding:8px 16px 12px;margin-bottom:8px;border-bottom:1px solid rgba(235,227,208,.15);cursor:pointer;color:#EBE3D0;width:100%}
@@ -2529,7 +2534,7 @@ lfTheme();try{matchMedia('(prefers-color-scheme: light)').addEventListener('chan
   <a href="#messages" data-tab="messages" class="tab-ath"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 21l1.9-5.4A8 8 0 1 1 21 12z"/></svg></span>Messages</a>
   <a href="#suivi-entrainement" data-tab="suivi-entrainement" class="tab-ath"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 12h20M5 8v8M8 6v12M16 6v12M19 8v8"/></svg></span><span class="l-lg">Entraînement</span><span class="l-cr">Séance</span></a>
   <a href="#suivi-nutrition" data-tab="suivi-nutrition" class="tab-ath"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3v8a3 3 0 0 0 6 0V3M7 3v18M17 3c-2 2-3 5-3 8h4v10"/></svg></span>Nutrition</a>
-  <a href="#suivi-bilan" data-tab="suivi-bilan" class="tab-ath"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></span>Bilan</a>
+  <a href="#suivi-bilan" data-tab="suivi-bilan" class="tab-ath"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></span>Ma semaine</a>
   <a href="#ressources" data-tab="ressources"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span>Ressources</a>
 </nav></div>
 <div class="co-tiroir-f" id="co-tiroir-f" hidden></div><nav class="co-tiroir" id="co-tiroir" aria-label="Menu coach" hidden></nav>
@@ -4172,10 +4177,18 @@ function mbHtml(bl){var L=(bl||[]).filter(function(b){return b.semaine_du<lundi(
   return '<details class="card mv"><summary class="eyebrow">Mes bilans passés · '+L.length+'</summary>'+L.map(function(b){return '<div class="mv-it"><small class="soft">Semaine du '+jourCourt(b.semaine_du)+(b.poids?' · '+nb(b.poids)+' kg':'')+(b.seances!=null?' · '+b.seances+' séance'+(b.seances>1?'s':''):'')+'</small>'+(b.reponse?'<p class="mv-c"><b>Leni :</b> '+esc(b.reponse)+'</p>':'<p class="soft mv-c">'+(b.traite_le?'Réponse donnée en vidéo':'En attente de réponse')+'</p>')+rgRetourLien(b)+'</div>'}).join('')+'</details>'}
 document.addEventListener('toggle',function(e){var d=e.target;if(!d||d.id!=='su-mv'||!d.open)return;store('lf-cor-vu:'+(MOI.email||''),String(Date.now()));if(typeof badgesMaj==='function')badgesMaj()},true);
 function pastille(el,n){if(!el)return;var b=$('.tab-n',el);if(!n){if(b)b.remove();return}if(!b){b=document.createElement('b');b.className='tab-n';el.appendChild(b)}b.textContent=n>9?'9+':n}
+/* v304 « Ma semaine » : les missions (barre à charger, étapes, missions de la semaine) déplacées sous le bilan pour l'élève suivi ; remises dans Missions sinon. Les nœuds gardent leurs id : autoEtapes et miRendu les retrouvent. */
+function misBox(){var b=$('#mis-box');if(b)return b;var d=$('#v-demarrer');if(!d)return null;b=document.createElement('div');b.id='mis-box';b.className='stack mis-box';
+  ['.bar-card','#done-banner','#steps','#reset','#mi'].forEach(function(q){var n=$(q,d);if(!n||n.closest('details.dem8'))return;if(q==='#reset')n=n.closest('p');if(n)b.appendChild(n)});var d8=$('details.dem8',d);if(d8)b.appendChild(d8);
+  var h=$('.page-head',d);if(h)h.after(b);else d.appendChild(b);return b}
+function misPlace(v){var suivi=MOI.role==='eleve'&&(document.body.classList.contains('suivi')||MOI.athlete),b=misBox();if(!b)return;
+  if(v==='suivi'&&suivi&&SU_ONG==='bilan'){var vs=$('#v-suivi');if(b.parentNode!==vs)vs.appendChild(b);b.hidden=false;if(!$('.mis-t',b))b.insertAdjacentHTML('afterbegin','<p class="eyebrow mis-t">Mes missions</p>');autoEtapes();miRendu();if(window.badgesMaj)badgesMaj()}
+  else if(v==='suivi'){b.hidden=true}
+  else if(v==='demarrer'){var d=$('#v-demarrer'),h=$('.page-head',d);if(b.parentNode!==d){if(h)h.after(b);else d.appendChild(b)}var t=$('.mis-t',b);if(t)t.remove();b.hidden=false}}
 function badgesMaj(force){var el=MOI.role==='eleve'&&MOI.email;var rest=el?ETAPES.filter(function(e){return !done[e.id]&&e.qui!=='Leni'}).length:0;
   pastille($('.tabs a[data-tab="demarrer"] .ti'),rest||(document.body.classList.contains('mi-ok')?MI.reste||0:0));pastille($('#v-accueil .grid2.acces a[href="#demarrer"] .ico'),rest);
   var we=typeof jbOuvert==='function'?jbOuvert():[0,6].indexOf(new Date().getDay())>=0,ok=el&&((typeof suiviOk==='function'&&suiviOk())||!!(APERCU&&MOI.vrai==='coach'));
-  var mets=function(){pastille($('.tabs a[data-tab="suivi-bilan"] .ti'),(ok&&we&&BADGE.bil===false?1:0)+(ok?mvNouv(BADGE.cor):0))};mets();
+  var misN=(document.body.classList.contains('suivi')||MOI.athlete)?(rest||(document.body.classList.contains('mi-ok')?MI.reste||0:0)):0,mets=function(){pastille($('.tabs a[data-tab="suivi-bilan"] .ti'),(ok&&we&&BADGE.bil===false?1:0)+(ok?mvNouv(BADGE.cor):0)+misN)};mets();
   if(!ok||!sb||(!force&&Date.now()-BADGE.t<300000))return;BADGE.t=Date.now();
   sb.from('executions').select('corrige_le').eq('email',MOI.email).not('corrige_le','is',null).then(function(r){BADGE.cor=(r&&r.data)||[];mets()},function(){});
   if(!we)return;
@@ -4776,7 +4789,7 @@ var JB_C=0;function suiviRendu(){sbEcoute();assEleve();if(!JB_C&&MOI.role==='ele
       '<p class="soft" style="font-size:12px;margin:8px 0 0">'+(moy?'Moyenne des 7 derniers jours : <b>'+nb(moy)+' kg</b> ('+p7.length+' pesée'+(p7.length>1?'s':'')+').':'')+'</p></div>'+
       '<div class="card"><div class="eyebrow">Ma courbe de poids</div>'+(po.length>1?courbe(po,'Ta courbe de poids'):'<p class="soft" style="margin:6px 0 0">Ta courbe apparaît dès 2 pesées.</p>')+
       (po.length?'<details class="su-hist"><summary>Mes pesées</summary>'+me.filter(function(x){return x.poids}).slice(-14).reverse().map(function(x){return '<div><span>'+jourCourt(x.jour)+'</span><b>'+nb(x.poids)+' kg</b><small class="soft">'+esc(x.heure||'')+(x.selles?' · '+esc(selTxt(x.selles)):'')+'</small></div>'}).join('')+'</details>':'')+'</div>';
-    var sec=SU_ONG,TS={entrainement:['Entraînement',''],nutrition:['Ma nutrition',''],bilan:['Mon bilan','']};
+    var sec=SU_ONG,TS={entrainement:['Entraînement',''],nutrition:['Ma nutrition',''],bilan:['Ma semaine','']};
     if(sec&&ph){$('h1',ph).textContent=TS[sec][0];$('.lede',ph).textContent=TS[sec][1]}
     CS.EX=ex;var carnet=csCarte(pe,SLx);
     var corps=sec==='entrainement'?carnet+(csCours()&&!CS.mini?prog.replace('<div class="card" id="su-prog">','<div class="card" id="su-prog" hidden>'):prog):sec==='nutrition'?(pn?'':nut)+nutJour+'<div id="ja" class="card"><p class="soft">Chargement…</p></div>':sec==='bilan'?poids+jour+bil+mvHtml(ex)+mbHtml(bl)+pgrHtml(me,SLx,nPrev):poids+jour+carnet+bil+pgrHtml(me,SLx,nPrev)+prog+nut+nutJour;
@@ -6924,7 +6937,9 @@ function route(){
   if(rgBloque(location.hash)){location.replace('#accueil');return}
   var v=(location.hash||'').replace('#',''),su=v.match(/^suivi-(entrainement|nutrition|bilan)$/);if(su){if(SU_JV!==su[1]){SU_J=0;SU_JV=su[1]}SU_ONG=su[1];v='suivi'}else if(v==='suivi')SU_ONG=null;var cse=v.match(/^coach-(discussion|bilans|videos|contenu|eleves|paiements|reglages)$/);if(cse){CO_SEC=cse[1];v='coach'}else if(v==='coach')CO_SEC='jour';if(window.LF_TOUT_COACH)delete document.body.dataset.cosec;else document.body.dataset.cosec=CO_SEC;if(v==='coach')afaireAffiche();if(VUES.indexOf(v)<0)v='accueil';
   if(MOI.role==='coach'&&['accueil','demarrer','ressources','suivi'].indexOf(v)>=0){location.replace('#coach');return}
-  if(v==='accueil'&&MOI.role==='eleve'&&(document.body.classList.contains('suivi')||MOI.athlete)){location.replace('#demarrer');return}
+  if(v==='accueil'&&MOI.role==='eleve'&&(document.body.classList.contains('suivi')||MOI.athlete)){location.replace(document.body.classList.contains('rg-no-bilan')?'#demarrer':'#suivi-bilan');return}
+  /* v304 (Leni 12/12 15 h 17, carte « Oui, onglet Ma semaine ») : pour l'élève suivi, Missions est dans « Ma semaine » (ancien onglet Bilan) */
+  if(v==='demarrer'&&MOI.role==='eleve'&&(document.body.classList.contains('suivi')||MOI.athlete)&&!document.body.classList.contains('rg-no-bilan')){location.replace('#suivi-bilan');return}
   if(v==='ressources'&&aAcces()){location.replace('#formation');return}
   if(v==='formation'&&!aAcces())v='formation-info';
   if(VUES_ELEVE.indexOf(v)>=0&&!aAcces()){apresCx=v;v='connexion'}
@@ -6955,7 +6970,7 @@ function route(){
   if(v==='coach'){coachRendu();ctRendu();coVide()}
   if(v==='notifs'){notifsRendu();compterNotifs()}
   if(v==='parametres'){paramsRendu();rgParams()}
-  if(v==='demarrer'||v==='formation'){autoEtapes();syncFormation()}if(v==='demarrer')miRendu();
+  if(v==='demarrer'||v==='formation'){autoEtapes();syncFormation()}if(v==='demarrer')miRendu();misPlace(v);
   /* Pile par adresse complète (Entraînement, Nutrition et Bilan sont la même vue « suivi ») : la flèche revient à la page d'avant (Leni 29/11) */
   var hk=location.hash||'#accueil';if(PILE[PILE.length-2]===hk)PILE.pop();else if(PILE[PILE.length-1]!==hk)PILE.push(hk);
   majRetour();majLecon(v);
@@ -8887,7 +8902,7 @@ function coSsEl(x){var R={},L=[];(x._sl||[]).forEach(function(r){var m=/⇄ Supe
     g.push('<div class="mi8-g '+cl+'"><div class="mi8-h"><b>'+esc(c[0].textContent)+'</b><span>'+(trop?'trop':isNaN(n)?'–':n+' %')+'</span></div><i><u style="width:'+w+'%"></u></i><small>'+esc(c[2].textContent.trim()==='–'?'pas de donnée':c[2].textContent)+' / '+esc(c[1].textContent)+'</small></div>')});
   var w=t.closest('.tab-s')||t;var n2=document.createElement('div');n2.className='mi8';n2.innerHTML=g.join('');w.parentNode.replaceChild(n2,w);return d.innerHTML}catch(z){return h}}})();
 /* v286 (Leni 12/12 03 h 08 : « missions d'onboarding dans un menu replié pour voir d'abord Aujourd'hui et Cette semaine ») : quand l'élève a déjà ses missions du jour, les étapes de démarrage (barre + étapes) passent dans un bloc replié sous les missions */
-function dem8Range(){var v=$('#v-demarrer'),mi=$('#mi');if(!v||!mi)return;var d=$('details.dem8',v),act=!mi.hidden&&!document.body.classList.contains('mi-ok');
+function dem8Range(){var mi=$('#mi'),v=mi&&mi.parentNode;if(!v||!mi)return;var d=$('details.dem8',v),act=!mi.hidden&&!document.body.classList.contains('mi-ok');
   if(!act){if(d){Array.prototype.slice.call(d.querySelectorAll(':scope > :not(summary)')).forEach(function(n){v.insertBefore(n,d)});d.remove()}return}
   if(!d){d=document.createElement('details');d.className='card dem8';d.innerHTML='<summary><span>Démarrage</span><b data-dem8n></b></summary>';
     ['.bar-card','#done-banner','#steps'].forEach(function(s){var n=$(s,v);if(n)d.appendChild(n)});var rs=$('#reset',v),p=rs&&rs.closest('p');if(p)d.appendChild(p);mi.after(d)}
