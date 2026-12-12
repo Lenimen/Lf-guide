@@ -431,7 +431,7 @@ body{background:#192E33;margin:0}
 
   function show(id){['s-home','s-quiz','s-gate','s-road'].forEach(function(s){$(s).hidden=(s!==id)});try{root.scrollIntoView({block:'start'})}catch(e){}}
   function btn(v,label,sub,pressed){var b=document.createElement('button');b.type='button';b.className='opt';b.setAttribute('aria-pressed',pressed?'true':'false');b.dataset.v=v;var s=document.createElement('b');s.textContent=label;b.appendChild(s);if(sub){var x=document.createElement('span');x.textContent=sub;b.appendChild(x)}return b}
-  function done(q){return (q.only&&!q.only())||q.g.every(function(g){return g.num||S.a[g.k]})}
+  function done(q){return (q.only&&!q.only())||q.g.every(function(g){return g.num||g.txt||S.a[g.k]})}
   function act(){return Q.filter(function(q){return !q.only||q.only()})}
 
   function render(){
