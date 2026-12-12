@@ -1326,6 +1326,10 @@ body .toast{z-index:400}body #bi-pb{z-index:330}
 [data-cpp-p=tableau]>.sv-nav{margin:0 0 14px}
 [data-cpp-p=tableau][data-sv=tab]>.sv-p{display:none}
 [data-cpp-p=tableau][data-sv=seances]>:not(.sv-nav):not([data-ent-p=seances]),[data-cpp-p=tableau][data-sv=progr]>:not(.sv-nav):not([data-ent-p=progr]){display:none}
+/* v297 (Leni 12/12 12 h 57, iPad : « c'est à cause du fait que je suis sur iPad que ça dépasse ? ») : les lignes « ou … » des alternatives passent à la ligne au lieu de sortir de la carte, et la ligne d'un aliment au choix rétrécit avec sa colonne */
+.cpl-ouL{max-width:100%;min-width:0;box-sizing:border-box}.cpl-ouL span{white-space:normal;overflow-wrap:anywhere;min-width:0}
+.cpl .cpl-grp,.cpl .cpl-main,.cpl .cpl-al,.cpl .cpl-eqs{min-width:0;max-width:100%;box-sizing:border-box}
+.cpl .cpl-al>*{min-width:0}.cpl .cpl-al input[data-cf="nom"]{flex:1 1 120px;width:auto;min-width:0}
 .cpp [data-cpp-mg] .mg-av,.cpp [data-cpp-mg] [data-mg-liste]{display:none}
 body.cpp-ouvert{overflow:hidden}
 /* v232 contournement iOS 26 (bug WebKit 297779) : après le clavier, la barre du bas et les éléments collés en bas restaient au milieu de l'écran. --ios-dy les replace. */
