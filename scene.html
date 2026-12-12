@@ -373,6 +373,12 @@ body{background:#192E33;margin:0}
   try{if(window.self!==window.top)root.classList.add('inapp')}catch(e){root.classList.add('inapp')}
   var SRC=(src?src+'-':'')+'outil-scene';
   root.querySelectorAll('#cta-app,a[data-src]').forEach(function(a){try{var u=new URL(a.href);u.searchParams.set('source',SRC);a.href=u.toString()}catch(e){}});
+  /* Dans l'app : plus de renvoi vers Systeme.io, les boutons ouvrent la page de l'app (Leni 12/12) */
+  if(root.classList.contains('inapp')){
+    var go=function(a,h){a.href='#'+h;a.removeAttribute('target');a.onclick=function(e){e.preventDefault();try{window.top.location.hash='#'+h}catch(x){window.open('https://app.thelfmethod.com/#'+h,'_top')}}};
+    var ca=$('cta-app');if(ca)go(ca,'appel');
+    root.querySelectorAll('a[data-src]').forEach(function(a){if(/g=posing/.test(a.href))go(a,'posing')});
+  }
 
   var IMG='https://raw.githubusercontent.com/Lenimen/Lf-guide/main/media/posing/';
   var POSES={mp:[['face','De face'],['dos','De dos'],['profil-1','Profil'],['profil-2','Profil, bras']],cp:[['face','De face'],['double-biceps-face','Double biceps'],['dos','De dos'],['double-biceps-dos','Double biceps, dos'],['profil-1','Profil'],['side-triceps','Triceps de profil'],['abdos-cuisses','Abdos et cuisses']],bb:[['face','De face'],['double-biceps-face','Double biceps'],['front-lat-spread','Front lat spread'],['side-chest','Side chest'],['back-lat-spread','Back lat spread'],['dos','De dos'],['side-triceps','Side triceps'],['abdos-cuisses','Abdos et cuisses'],['most-muscular','Most muscular']]};
