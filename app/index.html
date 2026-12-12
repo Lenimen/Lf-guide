@@ -38,6 +38,8 @@ body[data-role=coach]:not(.apercu) #who-link:not([data-sortie])::after,body[data
 .ja-eau{margin:8px 0 0;font-size:13.5px;line-height:1.4}.ja-eau small{font-size:12px}.ja-eau summary{cursor:pointer;list-style:none}.ja-eau summary::-webkit-details-marker{display:none}.ja-eau-l{display:flex;align-items:center;gap:8px;margin-top:6px}.ja-eau-l span{flex:1;min-width:0}.ja-eau-l input{width:80px;text-align:right}
 .ja-modej{display:flex;gap:4px;margin:10px 0 2px;padding:3px;border-radius:999px;background:rgba(235,227,208,.08);width:max-content;max-width:100%}.ja-modej button{border:0;background:none;color:var(--doux);font:inherit;font-size:13px;font-weight:600;padding:7px 14px;border-radius:999px;cursor:pointer}.ja-modej button.on{background:var(--creme);color:var(--petrole)}
 /* v239 : réglages par élève, pastilles de fiche, retour vidéo */
+.tabs a.nav-off{display:none!important}
+.form-res{margin-bottom:18px}
 body.rg-no-nutrition a[href="#suivi-nutrition"],body.rg-no-entrainement a[href="#suivi-entrainement"],body.rg-no-bilan a[href="#suivi-bilan"],body.rg-no-documents a[href="#ressources"]{display:none!important}
 .ph-ong.rg-w{flex-wrap:wrap;overflow:visible}
 .rg-q{display:flex;align-items:flex-start;gap:10px;margin:4px 0;font-size:14px;line-height:1.35}.rg-q input[type=checkbox]{flex:none;margin-top:3px}.rg-qa{justify-content:space-between}
@@ -1530,7 +1532,7 @@ footer{font-size:11px;color:var(--doux);text-align:center;padding-top:4px}
 
     <a class="card cream parr-card" href="#parrainage" id="parr-accueil" hidden><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M3 12h18M12 8v13M12 8c-2-4-6-4-6-1.5S9 8 12 8zM12 8c2-4 6-4 6-1.5S15 8 12 8z"/></svg></span><div style="min-width:0"><div class="eyebrow">Parrainage élèves</div><h3>Un pote signe, tu gagnes un mois</h3><p class="soft" style="font-size:13px">Ton code perso et ton lien à partager</p></div></a>
 
-    <a class="card cream parr-card" href="#ressources" id="satis-accueil" hidden><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8 11h8M8 14h5"/></svg></span><div style="min-width:0"><div class="eyebrow">2 minutes</div><h3 id="satis-accueil-t">Ton avis sur le coaching</h3><p class="soft" style="font-size:13px">C'est le moment, ça m'aide à mieux te suivre</p></div></a>
+    <a class="card cream parr-card" href="#formation" id="satis-accueil" hidden><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8 11h8M8 14h5"/></svg></span><div style="min-width:0"><div class="eyebrow">2 minutes</div><h3 id="satis-accueil-t">Ton avis sur le coaching</h3><p class="soft" style="font-size:13px">C'est le moment, ça m'aide à mieux te suivre</p></div></a>
 
     <a class="card visiteur-seul scene27" href="https://ig.me/m/leni_fit_" target="_blank" rel="noopener" data-ev="scene2027" style="text-decoration:none">
       <div class="eyebrow">Compétition 2027</div>
@@ -1700,6 +1702,11 @@ footer{font-size:11px;color:var(--doux);text-align:center;padding-top:4px}
         <div class="ring" id="ring"><b id="ring-txt">0<small>sur 12</small></b></div>
       </div>
     </div>
+    <section id="form-res-box" class="form-res">
+      <div class="sec-head"><h2>Tes guides</h2></div>
+      <p class="soft">Chaque guide est un extrait de la formation : même contenu, en accès direct, sans suivre les modules dans l'ordre. Prends celui dont tu as besoin.</p>
+    </section>
+    <div class="sec-head"><h2>Les modules</h2></div>
     <p class="soft">Un module sort chaque lundi. Commence par C01 à C03 pendant que je prépare ton plan. Tu arrives directement sur ton prochain module.</p>
     <div id="lf-root" class="academy-box" data-lf-module="academy"><p class="soft">Chargement de la formation…</p></div>
   </main>
@@ -1947,7 +1954,7 @@ footer{font-size:11px;color:var(--doux);text-align:center;padding-top:4px}
 
   <!-- ============ GUIDE ÉCHAUFFEMENT (espace élève, contenu en base) ============ -->
   <main class="view" id="v-echauffement" hidden>
-    <a class="back" href="#ressources">‹ Tes ressources</a>
+    <a class="back" href="#formation">‹ La formation</a>
     <div class="page-head">
       <div class="eyebrow">Guide · Échauffement</div>
       <h1>Ton échauffement</h1>
@@ -1984,7 +1991,7 @@ footer{font-size:11px;color:var(--doux);text-align:center;padding-top:4px}
 
   <!-- ============ GUIDE MOBILITÉ (espace élève, contenu en base : mobilite.json) ============ -->
   <main class="view" id="v-mobilite" hidden>
-    <a class="back" href="#ressources">‹ Tes ressources</a>
+    <a class="back" href="#formation">‹ La formation</a>
     <div class="page-head">
       <div class="eyebrow">Guide · Mobilité</div>
       <h1>Ta mobilité</h1>
@@ -2001,7 +2008,7 @@ footer{font-size:11px;color:var(--doux);text-align:center;padding-top:4px}
 
   <!-- ============ GUIDE POSING BIKINI (espace élève, pas lié depuis l'accueil) ============ -->
   <main class="view" id="v-bikini" hidden>
-    <a class="back" href="#ressources">‹ Tes ressources</a>
+    <a class="back" href="#formation">‹ La formation</a>
     <div id="bikini-body"><p class="soft">Chargement du guide…</p></div>
     <button class="btn ghost block no-print" type="button" data-pdf-page>Télécharger en PDF</button>
   </main>
@@ -2068,7 +2075,7 @@ footer{font-size:11px;color:var(--doux);text-align:center;padding-top:4px}
 
   <!-- ============ FICHE NATIVE (contenu dans Supabase : fiche-<nom>.html) ============ -->
   <main class="view" id="v-fiche" hidden>
-    <a class="back" href="#ressources">‹ Tes ressources</a>
+    <a class="back" href="#formation">‹ La formation</a>
     <div id="fiche-body"><p class="soft">Chargement…</p></div>
     <button class="btn ghost block no-print" type="button" data-pdf-page>Télécharger en PDF</button>
   </main>
@@ -2436,6 +2443,8 @@ function renderRes(){$('#res-list').innerHTML=RESSOURCES.map(function(r,i){
   return r.v?line(r,i,'#'+r.v,false):(r.pdf?line(r,i,'#',false).replace('<a class="line','<a data-pdf="'+esc(r.pdf)+'" class="line'):line(r,i,lien(r.l),true));
 }).join('');}
 renderRes();
+/* v272 (Leni 12/12) : plus d'onglet Ressources pour l'élève, tout est dans la Formation. On déplace les blocs de la vue Ressources (guides, parrainage, calendrier, avis, offre scène) dans la Formation ; les identifiants restent les mêmes. */
+(function(){var src=$('#v-ressources'),dst=$('#form-res-box');if(!src||!dst)return;Array.prototype.slice.call(src.children).forEach(function(n){if(!n.classList.contains('page-head'))dst.appendChild(n)})})();
 
 (function(){
   var today=jourLocal(),dispo=0;
@@ -2796,7 +2805,7 @@ function appliquerRole(){
   var el=aAcces()&&(MOI.role!=='ouvert'||store('lf-eleve'));
   /* visiteur : Démarrer et Formation verrouillés, Ressources ouvre les ressources gratuites */
   ['demarrer','formation'].forEach(function(t){var a=$('.tabs a[data-tab="'+t+'"]');a.classList.toggle('verrou',!aAcces());a.setAttribute('aria-label',a.textContent.trim()+(aAcces()?'':' (réservé aux élèves)'))});
-  $('.tabs a[data-tab="ressources"]').setAttribute('href',aAcces()?'#ressources':'#guides');
+  $('.tabs a[data-tab="ressources"]').setAttribute('href',aAcces()?'#formation':'#guides');$('.tabs a[data-tab="ressources"]').classList.toggle('nav-off',aAcces());
   $$('.eleve-seul').forEach(function(x){x.hidden=!el});$$('.visiteur-seul').forEach(function(x){x.hidden=el});
   $('#cloche').hidden=!(sb&&MOI.email&&(MOI.role==='eleve'||MOI.role==='coach'));$('#reglage-b').hidden=!(MOI.email&&MOI.role==='eleve');/* v170 (Leni 03/12 : « pas intuitif d'aller chercher les paramètres dans les notifications ») */if(!$('#cloche').hidden)compterNotifs();
   var ml=$('#moi-ligne');ml.hidden=!(sb&&MOI.email&&aAcces());
@@ -2877,9 +2886,9 @@ document.addEventListener('click',function(e){
 });
 function ouvrirOutil(n){
   var f=$('#outil-frame'),u='guides/'+OUTILS[n]+'?source='+(n==='guide'?'app-guide':encodeURIComponent(SRC)+'-app');
-  $('#outil-back').href=aAcces()&&(MOI.role!=='ouvert'||store('lf-eleve'))?'#ressources':'#guides';
+  $('#outil-back').href=aAcces()&&(MOI.role!=='ouvert'||store('lf-eleve'))?'#formation':'#guides';
   if(n==='scene'&&!aAcces())$('#outil-back').href='#point';
-  $('#outil-back').textContent=$('#outil-back').getAttribute('href')==='#ressources'?'‹ Tes ressources':$('#outil-back').getAttribute('href')==='#point'?'‹ Ton point':'‹ Ressources gratuites';
+  $('#outil-back').textContent=$('#outil-back').getAttribute('href')==='#formation'?'‹ La formation':$('#outil-back').getAttribute('href')==='#point'?'‹ Ton point':'‹ Ressources gratuites';
   /* v218 (Leni 06/12 : « j'appuie une fois sur retour, ça met un écran blanc ») : changer f.src ajoutait une page à l'historique ; location.replace n'en ajoute pas */
   var vide=true;try{vide=!f.contentWindow||f.contentWindow.location.href==='about:blank'}catch(e){vide=false}
   if(f.dataset.n===n&&!vide)return;f.dataset.n=n;f.style.height=n==='scene'?'60vh':'80vh';f.style.minHeight=n==='scene'?'0':'80vh';try{f.contentWindow.location.replace(u)}catch(e){f.src=u}
@@ -6046,8 +6055,8 @@ $('#mob-choix').addEventListener('change',function(e){if(MOB&&e.target.name==='m
 /* Outils publics : vue = nom, fichier servi dans guides/ */
 var OUTILS={guide:'guide.html',mensurations:'mensurations.html',potentiel:'potentiel.html',posing:'posing.html',scene:'scene.html'};
 var VUES=['competitions','messages','suivi','prepa','paiements','accueil','appel','guides','contact','demarrer','formation','ressources','bikini','echauffement','mobilite','parrainage','connexion','coach','notifs','parametres','point','formation-info'].concat(Object.keys(FICHES),Object.keys(OUTILS));
-var TAB_DE={point:'accueil','formation-info':'formation',competitions:'coach',messages:'messages',guides:'accueil',contact:'accueil',bikini:'ressources',echauffement:'ressources',mobilite:'ressources',parrainage:'ressources',coach:'coach',notifs:'accueil',parametres:'accueil'};
-Object.keys(FICHES).forEach(function(k){TAB_DE[k]='ressources'});
+var TAB_DE={point:'accueil','formation-info':'formation',competitions:'coach',messages:'messages',guides:'accueil',contact:'accueil',bikini:'formation',echauffement:'formation',mobilite:'formation',parrainage:'formation',coach:'coach',notifs:'accueil',parametres:'accueil'};
+Object.keys(FICHES).forEach(function(k){TAB_DE[k]='formation'});
 Object.keys(OUTILS).forEach(function(k){TAB_DE[k]='accueil'});
 /* Statistiques anonymes (aucune donnée personnelle, pas de cookie) : arrivée du jour + source,
    pages vues, clics importants (analyse offerte, candidature, créneau). Le coach n'est pas compté. */
@@ -6408,6 +6417,7 @@ function route(){
   var v=(location.hash||'').replace('#',''),su=v.match(/^suivi-(entrainement|nutrition|bilan)$/);if(su){if(SU_JV!==su[1]){SU_J=0;SU_JV=su[1]}SU_ONG=su[1];v='suivi'}else if(v==='suivi')SU_ONG=null;var cse=v.match(/^coach-(discussion|bilans|videos|contenu|eleves|paiements|reglages)$/);if(cse){CO_SEC=cse[1];v='coach'}else if(v==='coach')CO_SEC='jour';if(window.LF_TOUT_COACH)delete document.body.dataset.cosec;else document.body.dataset.cosec=CO_SEC;if(v==='coach')afaireAffiche();if(VUES.indexOf(v)<0)v='accueil';
   if(MOI.role==='coach'&&['accueil','appel','demarrer','ressources','suivi'].indexOf(v)>=0){location.replace('#coach');return}
   if(v==='accueil'&&MOI.role==='eleve'&&(document.body.classList.contains('suivi')||MOI.athlete)){location.replace('#demarrer');return}
+  if(v==='ressources'&&aAcces()){location.replace('#formation');return}
   if(v==='formation'&&!aAcces())v='formation-info';
   if(VUES_ELEVE.indexOf(v)>=0&&!aAcces()){apresCx=v;v='connexion'}
   /* v232 (Leni 09/12 02 h 00 : « j'ai toujours la page de connexion quand je change de vision ») : en aperçu élève ou en athlète, un lien coach mène à l'accueil de l'élève, jamais à « Connecte-toi » */
