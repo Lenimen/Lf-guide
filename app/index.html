@@ -2729,7 +2729,7 @@ function $(s,r){return (r||document).querySelector(s)}
 function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
 /* Accueil élève, carte « Ton bilan » : son fichier de suivi s'il existe, sinon le tuto de l'app de suivi (Fitbrothers) */
 /* Ressource -> leçon de la Formation qui en parle (élèves seulement) */
-var LECON_DE={cheatmeals:'C05.4',echauffement:'C03.2',mensurations:'A01.2'};
+var LECON_DE={cheatmeals:'C05.4',echauffement:'C03.3',mensurations:'A01.2'};
 function majLecon(v){var vue=$('#v-'+(FICHES[v]?'fiche':(OUTILS[v]?'outil':v)));$$('.lecon-liee').forEach(function(x){x.parentNode.removeChild(x)});
   if(!vue||!LECON_DE[v]||!aAcces())return;var a=document.createElement('a');a.className='card lecon-liee no-print';a.href='#formation';a.setAttribute('data-lecon',LECON_DE[v]);
   a.innerHTML='<div class="eyebrow">Dans ta formation</div><h3>Leçon '+LECON_DE[v]+'</h3><p class="soft" style="font-size:14px">La leçon qui explique pourquoi et quand t\'en servir.</p>';
