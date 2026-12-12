@@ -1316,6 +1316,16 @@ body .toast{z-index:400}body #bi-pb{z-index:330}
 .ent-nav [data-ent-o=banque]{display:none}.ent-sec{margin:0 0 22px}.ent-sh{font-size:15px;margin:4px 0 8px}.ent-ret{display:inline-block;margin:0 0 10px}
 .pgv{border:1px solid var(--filet);border-radius:14px;padding:10px 14px;margin:0 0 14px;background:var(--carte,transparent)}.pgv-h{display:flex;justify-content:space-between;align-items:center}.pgv-h h3{margin:0;font-size:15px}
 .pgv-r{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px 10px;padding:8px 0;border-top:1px solid var(--filet)}.pgv-t{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center}.pgv-t small{flex:1 1 100%;color:var(--doux)}.pgv-b{font-size:11px;padding:1px 8px;border-radius:9px}.pgv-b.on{background:rgba(78,138,91,.18);color:#4E8A5B}.pgv-b.br{background:rgba(192,57,43,.14);color:#c0392b}.pgv-c{grid-column:1/-1;font-size:13px}.pgv-j ol{margin:4px 0 8px;padding-left:20px}
+/* v296 : mini bouton Publier à côté du nom de l'onglet, point de contrôle automatique, Suivi en 3 sous-onglets */
+.cpp-c>.pub-g{display:none}.cpp .pg-br{display:none}
+.cpp .cpp-o .cpp-pub{align-self:flex-end;margin:-33px 10px 5px 0;position:relative;z-index:1;display:inline-flex;align-items:center;justify-content:center;gap:6px;height:28px;min-width:28px;min-height:0;padding:0 7px;border:0;border-radius:8px;background:#C0392B;color:#fff;font:inherit;font-size:12px;font-weight:700;cursor:pointer;box-shadow:none}
+.cpp .cpp-o .cpp-pub:hover{background:#A93226}.cpp .cpp-o .cpp-pub:disabled{opacity:.6}
+@media(max-width:760px){.cpp .cpp-o .cpp-pub{align-self:center;margin:0 6px 0 -4px}}
+.cpp [data-cpp-p=entr] .ent-nav{display:none}
+.rc-auto{margin:14px 0 4px}
+[data-cpp-p=tableau]>.sv-nav{margin:0 0 14px}
+[data-cpp-p=tableau][data-sv=tab]>.sv-p{display:none}
+[data-cpp-p=tableau][data-sv=seances]>:not(.sv-nav):not([data-ent-p=seances]),[data-cpp-p=tableau][data-sv=progr]>:not(.sv-nav):not([data-ent-p=progr]){display:none}
 .cpp [data-cpp-mg] .mg-av,.cpp [data-cpp-mg] [data-mg-liste]{display:none}
 body.cpp-ouvert{overflow:hidden}
 /* v232 contournement iOS 26 (bug WebKit 297779) : après le clavier, la barre du bas et les éléments collés en bas restaient au milieu de l'écran. --ios-dy les replace. */
@@ -8586,6 +8596,45 @@ var _cplTotaux290=cplTotaux;cplTotaux=function(box){_cplTotaux290(box);try{var e
   var t=function(L){return (L||[]).reduce(function(a,R){return a+cplTotR(R).k},0)},a=t(E.plan.repas),b=t(E.autre),kon=E.vue==='on'?a:b,koff=E.vue==='on'?b:a,m=Math.round(kon*P.on+koff*(1-P.on));
   var w=$('[data-cplmoy]',box);if(!w){w=document.createElement('p');w.className='soft cpl-moy';w.setAttribute('data-cplmoy','');j.insertAdjacentElement('afterend',w)}
   w.textContent='Moyenne de la semaine : '+nb(m,0)+' kcal / jour ('+P.txt+', soit '+nb(m*7,0)+' kcal sur 7 jours)'}catch(z){}};
+/* v296 (Leni 12/12 12 h 43 et 12 h 49 : « le bouton publier qui reste en superposition transparente… un mini bouton avec un logo à côté du nom de l'onglet », « il apparaît que quand il y a une modif »)
+   Plus de bandeau collé en haut : un petit bouton rouge avec une flèche à côté du nom de l'onglet (Entraînement, Nutrition), seulement quand une version non publiée
+   diffère vraiment de la version publiée (une copie identique ne compte pas). Premier appui : « Publier ? », deuxième appui : publie tout ce qui attend dans cet onglet. */
+var PUB_N={entrainement:'le programme',nutrition:'la semaine type',plan:'le plan alimentaire',complements:'les compléments'},PUB_IC='<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"/></svg>';
+function pubDiff(x){var pg=x._pg||[],R={entr:[],nutri:[]},T={entrainement:'entr',nutrition:'nutri',plan:'nutri',complements:'nutri'};if(rgBrouillon(x))R.nutri.push({rg:1});
+  Object.keys(T).forEach(function(ty){var L=pg.filter(function(p){return p.type===ty}),d=L[0];if(!d||d.actif!==false||!d.id)return;var a=L.filter(function(p){return p.actif!==false})[0];
+    if(a&&JSON.stringify(a.contenu||{})===JSON.stringify(d.contenu||{}))return;R[T[ty]].push({id:d.id,ty:ty})});return R}
+pubEtat=function(x){var D=pubDiff(x);return {fiche:false,nutri:D.nutri.length>0,entr:D.entr.length>0}};
+pubGlobal=function(){if(!CPP.node)return;var x=cppX();if(!x)return;var c=$('.cpp-c',CPP.node),g=c&&$(':scope>.pub-g',c);if(g)g.parentNode.removeChild(g);var D=pubDiff(x);
+  $$('.cpp-o [data-cpp-o]',CPP.node).forEach(function(b){var k=b.getAttribute('data-cpp-o'),L=D[k]||[],s=b.nextElementSibling,m=s&&s.classList.contains('cpp-pub')?s:null;b.classList.remove('pub-br');
+    if(!L.length){if(m)m.parentNode.removeChild(m);return}
+    if(!m){m=document.createElement('button');m.type='button';m.className='cpp-pub';m.innerHTML=PUB_IC;b.parentNode.insertBefore(m,b.nextSibling)}
+    var lab='Publier '+L.map(function(z){return z.rg?'les réglages et objectifs':PUB_N[z.ty]}).join(', ');m.setAttribute('data-cpp-pub',k);m.title=lab;m.setAttribute('aria-label',lab)})};
+document.addEventListener('click',function(e){var m=e.target.closest&&e.target.closest('[data-cpp-pub]');if(!m||!sb)return;e.stopPropagation();var x=cppX();if(!x)return;var L=pubDiff(x)[m.getAttribute('data-cpp-pub')]||[];if(!L.length){m.parentNode.removeChild(m);return}
+  if(m.dataset.ok!=='1'){m.dataset.ok='1';m.classList.add('conf');m.innerHTML=PUB_IC+'<span>Publier ?</span>';clearTimeout(m._t);m._t=setTimeout(function(){m.dataset.ok='';m.classList.remove('conf');m.innerHTML=PUB_IC},3500);return}
+  clearTimeout(m._t);m.disabled=true;var P=L.filter(function(z){return z.id}),rg=L.some(function(z){return z.rg});
+  Promise.all(P.map(function(z){return sb.from('programmes').update({actif:true}).eq('id',z.id).then(function(r){if(r&&r.error)throw r.error;return sb.from('programmes').update({actif:false}).eq('email',x.email).eq('type',z.ty).neq('id',z.id)})})).then(function(){
+    if(P.length){toast('Publié : '+(x.prenom||'l\'élève')+' le voit maintenant');Object.keys(CPL).forEach(function(k){delete CPL[k]})}
+    if(rg)rgPublie(x,null);else coachRendu()},function(){m.disabled=false;toast('Erreur, réessaie')})},true);
+
+/* v296 (Leni 12/12 12 h 45 : « le rappel, on le met automatiquement tous les 2 mois à partir du premier jour (bilan 8/16/24), pas besoin de le programmer, le focus je le sais » ;
+   « le champ de programmation en fait disparaît ») : point de contrôle calculé tout seul toutes les 8 semaines depuis le premier jour de l'élève ; plus aucun champ. */
+rcRevision=function(x){var L=(x._pg||[]).filter(function(p){return p.type==='entrainement'}),f=L[L.length-1],b=x.date_debut||(f&&(f.debut||f.cree_le))||x.cree_le;if(!b)return null;
+  var d=new Date(String(b).slice(0,10)+'T12:00:00'),auj=jourLocal(),n=8;d.setDate(d.getDate()+56);while(d.toISOString().slice(0,10)<auj){d.setDate(d.getDate()+56);n+=8}
+  return {d:d,j:joursAvant(d),v:L[0]?L[0].version:'',sem:8,n:n}};
+coRappels=function(x){var rv=rcRevision(x);if(!rv)return '';var j=Math.max(0,Math.min(56,rv.j)),pc=Math.round((56-j)/56*100);
+  return '<div class="cpp-rvf rc-auto" data-rc-auto><div class="cpp-rvb"><i style="width:'+pc+'%"></i></div><small>Prochain point de contrôle : semaine '+rv.n+' (le '+jourCourt(rv.d)+(rv.j>0?', dans '+rv.j+' j':', aujourd\'hui')+')</small></div>'};
+
+/* v296 (Leni 12/12 12 h 49 : « pour les trackings de progression, on rassemble tout dans Suivi ? Comme ça l'onglet entraînement et nutrition ne servent qu'à faire des changements »)
+   Suivi : Tableau et nutrition · Séances · Progression. Entraînement ne garde que le programme (banque et versions dans son menu ⋯). */
+ENT_O=[['prog','Programme'],['banque','Banque d\'exercices']];
+var SV={},SV_O=[['tab','Tableau et nutrition'],['seances','Séances'],['progr','Progression']];
+function svPane(n){return $('[data-cpp-p="tableau"]',n)}
+function svPose(rendre){var n=CPP.node,x=cppX();if(!n||!x)return;var p=svPane(n);if(!p)return;
+  if(!$(':scope>.sv-nav',p))p.insertAdjacentHTML('afterbegin','<div class="ent-nav sv-nav" role="tablist" aria-label="Suivi">'+SV_O.map(function(o){return '<button type="button" role="tab" data-sv-o="'+o[0]+'">'+o[1]+'</button>'}).join('')+'</div><div class="ent-p sv-p" data-ent-p="seances"></div><div class="ent-p sv-p" data-ent-p="progr"></div>');
+  var k=SV[x.email]||'tab';$$('[data-cpp-p="tableau"]',n).forEach(function(q){q.setAttribute('data-sv',k)});$$(':scope>.sv-nav [data-sv-o]',p).forEach(function(b){b.setAttribute('aria-selected',String(b.getAttribute('data-sv-o')===k))});$$(':scope>.sv-p',p).forEach(function(q){q.hidden=false});
+  if(k!=='tab'){var q=$(':scope>[data-ent-p="'+k+'"]',p);if(q&&(rendre||!q.innerHTML))entRendu(q,x,k)}}
+document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-sv-o]');if(!t)return;var x=cppX();if(!x)return;SV[x.email]=t.getAttribute('data-sv-o');svPose(true)});
+(function(){var og=cppOnglet;cppOnglet=function(o){var r=og.apply(this,arguments);if(o==='tableau'){setTimeout(function(){try{svPose()}catch(z){}},80);setTimeout(function(){try{svPose()}catch(z){}},700)}return r}})();
 /* v232 iOS 26 : visualViewport.offsetTop ne revient pas à 0 après la fermeture du clavier (bug WebKit 297779, forums Apple 800125).
    Quand aucun champ n'a le focus, on recale la page ; si l'écart persiste, on décale les éléments du bas du même nombre de pixels. */
 (function(){var vv=window.visualViewport;if(!vv)return;
