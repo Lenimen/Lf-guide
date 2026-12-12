@@ -1433,7 +1433,7 @@ body.en13-glisse,body.en13-glisse *{cursor:grabbing!important;-webkit-user-selec
 .cpp [data-pg-ed].en13 .pg-e.en13-ssb{border-top:0;padding-top:30px}
 .cpp [data-pg-ed].en13 .pg-e.en13-ss1{border-radius:10px 10px 0 0;padding-top:28px}
 .cpp [data-pg-ed].en13 .pg-e.en13-ssb:not(.en13-ssa){border-radius:0 0 10px 10px;margin-bottom:6px}
-.cpp [data-pg-ed].en13 .pg-e.en13-ss1::before{content:'SUPERSET';position:absolute;left:30px;top:8px;font-size:10px;font-weight:800;letter-spacing:.12em;opacity:.7}
+.cpp [data-pg-ed].en13 .pg-e.en13-ss1::before{content:'SUPERSET · repos après le dernier exercice';position:absolute;left:30px;top:8px;font-size:10px;font-weight:800;letter-spacing:.12em;opacity:.7}
 .cpp [data-pg-ed].en13 .pg-e.en13-ss1>.en13-n,.cpp [data-pg-ed].en13 .pg-e.en13-ssb>.en13-n{top:30px}.cpp [data-pg-ed].en13 .pg-e.en13-ss1>.en13-g,.cpp [data-pg-ed].en13 .pg-e.en13-ssb>.en13-g{top:56px}
 .cpp [data-pg-ed].en13 .pg-e.en13-ss1 .pg-act,.cpp [data-pg-ed].en13 .pg-e.en13-ssb .pg-act{top:28px}
 .cpp [data-pg-ed].en13 .pg-e>.en13-del{position:absolute;left:50%;bottom:-13px;transform:translateX(-50%);z-index:2;display:inline-flex!important;align-items:center;gap:4px;padding:3px 10px;border-radius:999px;border:1px solid rgba(25,46,51,.2);background:#fff;color:#192E33;font:inherit;font-size:11px;font-weight:700;cursor:pointer}
@@ -1667,6 +1667,7 @@ footer{font-size:11px;color:var(--doux);text-align:center;padding-top:4px}
 .cpf-leg{font-size:12px;margin:0}.cpf-leg i{display:inline-block;width:9px;height:9px;border-radius:50%;margin:0 2px 0 4px;vertical-align:middle}.cpf-leg i[data-s=ok]{background:#4caf73}.cpf-leg i[data-s=mid]{background:#e0a84a}.cpf-leg i[data-s=ko]{background:#d0603f}
 .tdb{min-width:100%}.tdb-vide{margin:0 0 10px;padding:10px 14px;border:1px dashed var(--filet);border-radius:12px;font-size:14px}.ot-t{max-width:900px}
 .cpp-cb{margin-top:16px}.cpp-vol{margin-top:16px}
+
 
 
 
@@ -9110,6 +9111,27 @@ var _en13R304=en13Rendu;en13Rendu=function(c){var r=_en13R304.apply(this,argumen
 document.addEventListener('click',function(e){var c=e.target.closest&&e.target.closest('#co-list .co-cards .co-el');if(!c||!(window.matchMedia&&matchMedia('(max-width:999px)').matches))return;
   var s=e.target.closest('.co-gerer>summary'),top=e.target.closest('.co-top,.co-bars,.co-el>p.soft');if(!s&&!top)return;if(e.target.closest('a,button,input,select,textarea,label')&&!s)return;
   e.preventDefault();e.stopPropagation();var em=c.getAttribute('data-email');CO.sel=em;cppOuvre(em)},true);
+/* v308 (Leni 12/12 16 h 53 : « ça recalcule les temps de repos et l'organisation dans le bloc unique ? ») : superset = les exercices liés (ss coach ou ssu élève) se font en alternance.
+   Séance de l'élève : une série validée sur un exercice du bloc qui n'est pas le dernier = pas de repos, l'app ouvre l'exercice suivant du bloc ;
+   après le dernier exercice du bloc = repos (celui prévu pour ce dernier exercice), puis retour au premier exercice du bloc qui a encore des séries.
+   Durée estimée côté coach : un seul repos par tour de superset. */
+function csGroupe(c,i){var X=c.exos,lie=function(k){return X[k]&&(X[k].ss||X[k].ssu)&&X[k+1]},s=i,e=i;while(s>0&&lie(s-1))s--;while(lie(e))e++;var r=[];for(var k=s;k<=e;k++)r.push(k);return r}
+function csReste(x){return x&&x.series&&x.series.some(function(z){return !z.w&&!z.ok})}
+document.addEventListener('click',function(ev){var o=ev.target.closest&&ev.target.closest('[data-cs-ok]');if(!o)return;var c=csCours();if(!c||!c.exos)return;var ij=o.getAttribute('data-cs-ok').split('.'),i=+ij[0],ex=c.exos[i],q=ex&&ex.series[+ij[1]];if(!q||!q.ok||q.w)return;
+  var G=csGroupe(c,i);if(G.length<2)return;var p=G.indexOf(i),dernier=p===G.length-1;
+  /* côté G puis D en unilatéral : on attend que les deux côtés soient faits avant de passer à l'exercice suivant du bloc */
+  if(q.cote==='G'&&ex.series[+ij[1]+1]&&ex.series[+ij[1]+1].cote==='D'&&!ex.series[+ij[1]+1].ok)return;
+  var cible=null;if(!dernier){for(var k=p+1;k<G.length;k++)if(csReste(c.exos[G[k]])){cible=G[k];break}}
+  if(cible===null){for(var k2=0;k2<G.length;k2++)if(csReste(c.exos[G[k2]])){cible=G[k2];break}}
+  c.exos.forEach(function(x,xi){if(x.ouv===undefined)x.ouv=xi===CS.auto});
+  if(!dernier&&cible!==null&&G.indexOf(cible)>p){delete c.reposFin;G.forEach(function(k){c.exos[k].ouv=k===cible});csEcrit(CS_K,c);csRendu();csReposMaj();toast('Superset : enchaîne sur '+c.exos[cible].n);return}
+  /* fin d'un tour : le repos part (celui du dernier exercice du bloc), puis retour au premier exercice qui a encore des séries */
+  var der=c.exos[G[G.length-1]];c.reposFin=Date.now()+Math.round(csSecs(der.rep)||120)*1000;if(cible!==null)G.forEach(function(k){c.exos[k].ouv=k===cible});csEcrit(CS_K,c);csRendu();csReposMaj()});
+/* Durée estimée d'une séance côté coach : dans un superset, chaque tour = les séries enchaînées puis un seul repos */
+en13Duree=function(j){var L=$$('.pg-e',j),t=0,i=0,g=function(e,k){var f=$('[data-pe='+k+']',e);return f?f.value:''},ns=function(e){return nbSeries(g(e,'s'))||$$('[data-st=r]',e).length};
+  while(i<L.length){var G=[L[i]];while(i+1<L.length&&$('[data-pe=ss]',L[i])&&$('[data-pe=ss]',L[i]).checked){i++;G.push(L[i])}i++;
+    var tours=Math.max.apply(null,G.map(ns)),r=en13Rep(g(G[G.length-1],'rep'));t+=G.reduce(function(a,e){return a+ns(e)*45},0)+tours*r+120*G.length}
+  return Math.max(0,Math.round(t/300)*5)};
 /* v232 iOS 26 : visualViewport.offsetTop ne revient pas à 0 après la fermeture du clavier (bug WebKit 297779, forums Apple 800125).
    Quand aucun champ n'a le focus, on recale la page ; si l'écart persiste, on décale les éléments du bas du même nombre de pixels. */
 (function(){var vv=window.visualViewport;if(!vv)return;
