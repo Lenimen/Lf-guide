@@ -3031,9 +3031,10 @@ $('#rdv-form').addEventListener('submit',function(e){stat('clic','creneau-'+(mot
 /* Démarrage : la barre */
 var done=store('lf-onboarding')||{};
 /* Disques ajoutés de chaque côté, étape par étape (kg par côté) : les gros d'abord, comme en vrai */
-var DISQUES=[25,25,20,20,15,15,10,5,5];
+/* v315 (bug 12/12 20 h 49 : app bloquée sur le logo) : un disque par étape ; 10 étapes cochées sur 9 disques faisaient planter le démarrage */
+var DISQUES=[25,25,20,20,15,15,10,10,5,5];
 var DIM={25:[100,16],20:[90,14],15:[76,12],10:[62,10],5:[46,8]}; // hauteur, épaisseur
-function charge(n){var t=20;for(var i=0;i<n;i++)t+=2*DISQUES[i];return t}
+function charge(n){var t=20;for(var i=0;i<n;i++)t+=2*(DISQUES[i]||5);return t}
 function drawBar(n,anim){
   var W=440,cy=58,L=150,R=W-150,full=n===ETAPES.length;
   var h='<defs><linearGradient id="pl" x1="0" x2="1"><stop offset="0" stop-color="#F6F1E4"/><stop offset=".5" stop-color="#EBE3D0"/><stop offset="1" stop-color="#BFB7A3"/></linearGradient>'+
@@ -3049,7 +3050,7 @@ function drawBar(n,anim){
   /* disques */
   var off=0;
   for(var i=0;i<n;i++){
-    var kg=DISQUES[i],d=DIM[kg],ph=d[0],pw=d[1],cls=(anim===i)?' class="plate"':'';
+    var kg=DISQUES[i]||5,d=DIM[kg]||DIM[5],ph=d[0],pw=d[1],cls=(anim===i)?' class="plate"':'';
     var xl=L-6-off-pw-1.5, xr=R+6+off+1.5;
     [xl,xr].forEach(function(x){
       h+='<g'+cls+'><rect x="'+x+'" y="'+(cy-ph/2)+'" width="'+pw+'" height="'+ph+'" rx="3" fill="url(#pl)" stroke="#192E33" stroke-opacity=".25"/>'+
