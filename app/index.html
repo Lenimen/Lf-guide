@@ -3147,7 +3147,7 @@ function chargerEtapes(){
    Formation C01 à C03 terminés -> étape cochée toute seule */
 function autoEtapes(){
   /* v308 (Leni 12/12 « je n'ai pas de contrat à valider ») : pas de contrat pour l'athlète ni pour un faux élève sans lien DocuSeal (local, rien en base) */
-  if(MOI.role==='eleve'&&(MOI.athlete||(MOI.eleve&&MOI.eleve.test&&!MOI.eleve.lien_contrat))){var ch0=0;['contrat','video'].forEach(function(k){if(!done[k]){done[k]=1;ch0=1}});if(ch0)renderSteps(false)}
+  if(MOI.role==='eleve'&&(MOI.athlete||suOpt('sanscontrat')||(MOI.eleve&&MOI.eleve.test&&!MOI.eleve.lien_contrat))){var ch0=0;['contrat','video'].forEach(function(k){if(!done[k]){done[k]=1;ch0=1}});if(ch0)renderSteps(false)}
   if(MOI.role==='eleve'&&!done.start){done.start=1;store('lf-onboarding',done);syncEtape('start',true,'auto');renderSteps(false)}
   var a=store('lf-academy-v1')||{};
   if(!done.academy&&['c01','c02','c03'].every(function(k){return a[k]&&a[k].done})){done.academy=1;store('lf-onboarding',done);syncEtape('academy',true,'auto');renderSteps(false);toast('Formation C01 à C03 terminée : étape cochée')}
@@ -8951,7 +8951,7 @@ function en13Exo(e,n){var a=$('.pg-act',e);if(!a||a.getAttribute('data-en13'))re
 (function(){var av=cppBilan;cppBilan=function(x){try{if(x&&x.email&&!_bc273(x)&&b12Tri(x)[0])B12F[x.email]=1}catch(z){}var h=av(x);return h.replace(/<section class="b12-f"[\s\S]*?<\/section>/,'')}})();
 /* v275 (Leni 12/12 03 h 49 : « Tu peux supprimer le mode et les boutons ») : une seule interface élève.
    Plus de bouton Normal / Avancé : Leni active depuis la fiche de l'élève trois options de suivi (reglages.avance). */
-var OPT13=[['sel','Sel dans « Ma journée »','grammes de sel par jour'],['qs','Questions digestion, faim, satiété, FC au repos','dans le bilan de la semaine'],['eau','Eau contenue dans les aliments','comptée à part de l\'eau bue']];
+var OPT13=[['sel','Sel dans « Ma journée »','grammes de sel par jour'],['qs','Questions digestion, faim, satiété, FC au repos','dans le bilan de la semaine'],['eau','Eau contenue dans les aliments','comptée à part de l\'eau bue'],['sanscontrat','Pas de contrat à signer','étapes « contrat » et « vidéo perso » cochées d\'office (Leni 12/12)']];
 function suOpt(k){var r=(MOI&&MOI.eleve&&MOI.eleve.reglages)||{},a=r.avance||{};return !!a[k]}
 (function(){var rs=rgStocke;rgStocke=function(x){var br=x.reglages||{};if(br.avance)x._pub=Object.assign({},x._pub||{},{avance:br.avance});return rs(x)}})();
 function opt13Html(x){var a=((x.reglages||{}).avance)||{};
@@ -8960,7 +8960,7 @@ function opt13Html(x){var a=((x.reglages||{}).avance)||{};
     '<p class="soft opt13-m" data-opt13m style="font-size:12px;margin:6px 0 0">'+esc(x.prenom||'L\'élève')+' voit ces éléments dès que tu les actives.</p></details>'}
 (function(){var av=cppFiche;cppFiche=function(){var r=av.apply(this,arguments);try{var x=cppX(),n=CPP.node&&CPP.node.querySelector('[data-cpp-p="fiche"]');if(x&&n&&!n.querySelector('[data-opt13]')){var h=n.querySelector('.b12-h');(h?h:n.lastElementChild||n).insertAdjacentHTML(h?'beforebegin':'beforeend',opt13Html(x))}}catch(z){console.error(z)}return r}})();
 document.addEventListener('change',function(e){var t=e.target.closest&&e.target.closest('[data-opt13k]');if(!t||APERCU)return;var d=t.closest('[data-opt13]'),em=d.getAttribute('data-opt13'),x=(CO.l||[]).filter(function(y){return y.email===em})[0];if(!x||!sb)return;
-  x.reglages=Object.assign({},x.reglages||{});x.reglages.avance=Object.assign({},x.reglages.avance||{});x.reglages.avance[t.getAttribute('data-opt13k')]=t.checked?1:0;
+  x.reglages=Object.assign({},x.reglages||{});x.reglages.avance=Object.assign({},x.reglages.avance||{});x.reglages.avance[t.getAttribute('data-opt13k')]=t.checked?1:0;if(t.getAttribute('data-opt13k')==='sanscontrat'&&t.checked)sb.from('etapes_eleve').upsert(['contrat','video'].map(function(k){return {email:em,etape:k,coche:true,par:'coach',quand:new Date().toISOString(),message:null,lien:null}})).then(function(){},function(){});
   var m=$('[data-opt13m]',d);sb.from('eleves').update({reglages:rgStocke(x)}).eq('email',em).then(function(r){if(m)m.textContent=r&&r.error?'Pas enregistré, réessaie.':'Enregistré : '+(x.prenom||'l\'élève')+' le voit maintenant.'},function(){if(m)m.textContent='Pas enregistré, réessaie.'})});
 /* v276 (Leni 12/12 04 h 19, alternatives du plan de Hugo rééquilibrées puis perdues) : le plan en cours d'édition est gardé sur cet appareil tant qu'il n'est pas enregistré, et revient à la réouverture */
 (function(){var K='lf-cpl-br-';
