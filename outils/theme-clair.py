@@ -18,8 +18,8 @@ PREF = ':where(body.clair:not([data-role=coach])) '
 SW = [(r'rgba\(\s*235\s*,\s*227\s*,\s*208\s*,', 'rgba(25,46,51,'),
       (r'rgba\(\s*16\s*,\s*33\s*,\s*31\s*,', 'rgba(235,227,208,'),
       (r'rgba\(\s*25\s*,\s*46\s*,\s*51\s*,', 'rgba(235,227,208,'),
-      (r'#EBE3D0\b', '#192E33'), (r'#192E33\b', '#EBE3D0'), (r'#10211F\b', '#E5DDC7'), (r'#0B1517\b', '#FBF8F1'),
-      (r'#1F383E\b', '#FFFFFF'), (r'#26444B\b', '#FBF8F1'), (r'#B7B09E\b', '#4A5E5F'), (r'#D6D2C4\b', '#4A5E5F'),
+      (r'#EBE3D0\b', '#192E33'), (r'#192E33\b', '#EBE3D0'), (r'#10211F\b', '#E5DDC7'), (r'#0B1517\b', '#F8F4EB'),
+      (r'#1F383E\b', '#F4EEE1'), (r'#26444B\b', '#F8F4EB'), (r'#B7B09E\b', '#4A5E5F'), (r'#D6D2C4\b', '#4A5E5F'),
       (r'#E8B48A\b', '#A4581C'), (r'#E8935A\b', '#A4581C'), (r'#7FD08B\b', '#2E7D4F'), (r'#9fd3a8\b', '#2E7D4F'), (r'#E07A6A\b', '#B23A2A'),
       (r'rgba\(\s*10\s*,\s*22\s*,\s*25\s*,', 'rgba(255,255,255,'), (r'#8DB8E8\b', '#3B6FB6'), (r'#9CCB8A\b', '#2E7D4F'), (r'#E3C26F\b', '#B7791F')]
 RX = re.compile('|'.join('(' + a + ')' for a, _ in SW), re.I)
