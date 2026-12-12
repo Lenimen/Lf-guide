@@ -3149,6 +3149,7 @@ $('#pa-push').addEventListener('click',function(e){
     sb.functions.invoke('notifs-push',{body:{mode:'test'}}).then(function(r){toast(r.data&&r.data.ok?'Envoyée : regarde ton téléphone':'Pas reçue : désactive puis réactive')},function(){toast('Erreur, réessaie')});
   }
 });
+window.addEventListener('message',function(e){var d=e.data;if(e.origin===location.origin&&d&&d.lfstat==='etape'&&/^scene-[a-z0-9]{1,12}$/.test(d.cible||''))stat('vue',d.cible)});
 navigator.serviceWorker&&navigator.serviceWorker.addEventListener&&navigator.serviceWorker.addEventListener('message',function(e){if(e.data&&e.data.lien){location.hash=e.data.lien}});
 
 /* Espace coach */
@@ -6516,7 +6517,7 @@ function route(){
   if(location.hash==='#visite'){location.replace('#accueil');setTimeout(vsDemarre,350);return}
   if(rgBloque(location.hash)){location.replace('#accueil');return}
   var v=(location.hash||'').replace('#',''),su=v.match(/^suivi-(entrainement|nutrition|bilan)$/);if(su){if(SU_JV!==su[1]){SU_J=0;SU_JV=su[1]}SU_ONG=su[1];v='suivi'}else if(v==='suivi')SU_ONG=null;var cse=v.match(/^coach-(discussion|bilans|videos|contenu|eleves|paiements|reglages)$/);if(cse){CO_SEC=cse[1];v='coach'}else if(v==='coach')CO_SEC='jour';if(window.LF_TOUT_COACH)delete document.body.dataset.cosec;else document.body.dataset.cosec=CO_SEC;if(v==='coach')afaireAffiche();if(VUES.indexOf(v)<0)v='accueil';
-  if(MOI.role==='coach'&&['accueil','appel','demarrer','ressources','suivi'].indexOf(v)>=0){location.replace('#coach');return}
+  if(MOI.role==='coach'&&['accueil','demarrer','ressources','suivi'].indexOf(v)>=0){location.replace('#coach');return}
   if(v==='accueil'&&MOI.role==='eleve'&&(document.body.classList.contains('suivi')||MOI.athlete)){location.replace('#demarrer');return}
   if(v==='ressources'&&aAcces()){location.replace('#formation');return}
   if(v==='formation'&&!aAcces())v='formation-info';
