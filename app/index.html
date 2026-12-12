@@ -2262,6 +2262,7 @@ var LIENS = {
   agendaFin:        'https://cal.com/leni-fauconnier/bilan', // événement « Bilan de fin de coaching » (vérifié 04/12)
   depart:           'https://lfauconnier27.systeme.io/5e2d6ea8?g=depart',
   testGuide:        'https://lfauconnier27.systeme.io/5e2d6ea8',
+  vacuum:           '#vacuum',
   mensurations:     '#mensurations',
   potentiel:        '#potentiel',
   satisfaction:     'https://lfauconnier27.systeme.io/5e2d6ea8?g=satisfaction',
@@ -2284,6 +2285,7 @@ var MOI = {role:'ouvert',email:null,eleve:null};   /* statut de la personne conn
 
 var GUIDES = [
   {t:'De pratiquant à athlète', d:'Le test pour savoir où tu en es, les 5 piliers et ton plan sur 30 jours.', l:'testGuide', end:'Commence ici', feat:1},
+  {t:'Le vacuum', d:"Rentrer le ventre sous la cage, du sol jusqu'à la scène, étape par étape.", l:'vacuum', end:'Guide'},
   {t:'Prendre ses mensurations', d:'Les 11 mesures avec le schéma et la bonne méthode.', l:'mensurations', end:'Outil'},
   {t:'Ton potentiel naturel', d:'Combien de muscle tu peux encore gagner sans produits.', l:'potentiel', end:'Outil'},
   {t:'Le guide posing', d:"Men's Physique, Classic et Bodybuilding : placements et erreurs.", l:'posing', end:'Guide'}
@@ -2850,8 +2852,9 @@ satisRendu();
 
 /* ================= COMPTES : visiteur / élève / coach ================= */
 /* Ressources natives : vue = nom, contenu = fiche-<nom>.html dans Supabase. Le PDF se fabrique depuis la page (bouton Télécharger en PDF). */
-var FICHES={tuto:{t:"Tuto de l'app"},vacuum:{t:'Ressource vacuum'},cheatmeals:{t:'Ressource cheat meals',cle:'cheat-meals'},etirements:{t:'Étirements du bas du dos',cle:'etirements-bas-dos'}};
-var VUES_ELEVE=['messages','suivi','prepa','paiements','demarrer','formation','ressources','bikini','echauffement','mobilite','parrainage','notifs','parametres'].concat(Object.keys(FICHES));
+/* pub:1 = ressource gratuite lisible sans compte (copie de la fiche dans ressources-publiques/, générée depuis outils/app-lf/fiches/) */
+var FICHES={tuto:{t:"Tuto de l'app"},vacuum:{t:'Ressource vacuum',pub:1},cheatmeals:{t:'Ressource cheat meals',cle:'cheat-meals'},etirements:{t:'Étirements du bas du dos',cle:'etirements-bas-dos'}};
+var VUES_ELEVE=['messages','suivi','prepa','paiements','demarrer','formation','ressources','bikini','echauffement','mobilite','parrainage','notifs','parametres'].concat(Object.keys(FICHES).filter(function(k){return !FICHES[k].pub}));
 var sb=null,apresCx=null;
 if(SUPA.url&&SUPA.anon){MOI.role='visiteur';if(window.supabase){try{sb=window.supabase.createClient(SUPA.url,SUPA.anon,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}})}catch(e){sb=null}}}
 function aAcces(){return MOI.role==='eleve'||MOI.role==='coach'||MOI.role==='ouvert'}
@@ -2931,6 +2934,9 @@ document.addEventListener('click',function(e){
 function ficheLiens(box){[].forEach.call(box.querySelectorAll('[data-lien]'),function(a){var u=LIENS[a.getAttribute('data-lien')];if(u){a.href=u;a.hidden=false}})}
 function chargerFiche(n){
   var box=$('#fiche-body'),f=FICHES[n];if(box.dataset.ok===n)return;
+  var bk=$('#v-fiche .back');if(bk){bk.href=aAcces()?'#formation':'#guides';bk.textContent=aAcces()?'‹ La formation':'‹ Ressources gratuites'}
+  if(f.pub&&!aAcces()){box.innerHTML='<p class="soft">Chargement…</p>';box.dataset.ok='';
+    fetch('ressources-publiques/'+n+'.html').then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){if((location.hash||'').slice(1)!==n)return;box.innerHTML=t;box.dataset.ok=n;ficheLiens(box)}).catch(function(){box.innerHTML='<p class="soft">Ressource indisponible pour le moment.</p>'});return}
   if(!sb){box.innerHTML='<p class="soft">Cette ressource est réservée aux élèves connectés.</p>';return}
   box.innerHTML='<p class="soft">Chargement…</p>';box.dataset.ok='';
   contenu('fiche-'+(f.cle||n)+'.html').then(function(c){if((location.hash||'').slice(1)!==n)return;box.innerHTML=c.donnees;box.dataset.ok=n;ficheLiens(box)})
@@ -6543,7 +6549,7 @@ function route(){
   $('#cx-form').hidden=!$('#cx-refus').hidden||!$('#cx-code').hidden;
   VUES.forEach(function(k){var el=$('#v-'+k);if(el)el.hidden=(k!==v)});document.body.dataset.vue=v;$('#v-fiche').hidden=!FICHES[v];$('#v-outil').hidden=!OUTILS[v];
   if(OUTILS[v])ouvrirOutil(v);
-  var t=TAB_DE[v]||v;if(v==='guides'&&!aAcces())t='ressources';if(v==='suivi'&&SU_ONG)t='suivi-'+SU_ONG;if(v==='coach'&&CO_SEC!=='jour')t='coach-'+CO_SEC;
+  var t=TAB_DE[v]||v;if(v==='guides'&&!aAcces())t='ressources';if(FICHES[v]&&FICHES[v].pub&&!aAcces())t='ressources';if(v==='suivi'&&SU_ONG)t='suivi-'+SU_ONG;if(v==='coach'&&CO_SEC!=='jour')t='coach-'+CO_SEC;
   $$('.tabs a').forEach(function(a){if(a.getAttribute('data-tab')===t)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});if(MOI.role==='coach'&&innerWidth<1200&&/^coach-(contenu|eleves|paiements|reglages)$/.test(t)){var cm=$('.tabs a.co-menu-t');if(cm)cm.setAttribute('aria-current','page')}
   var stt=$('[data-brand="sousTitre"]');if(stt){var tco=$('.tabs a[aria-current]:not(.co-menu-t)'),hv=$('#v-'+v+' .page-head h1'),tl=tco?Array.prototype.filter.call(tco.childNodes,function(n){return n.nodeType===3}).map(function(n){return n.textContent}).join('').trim():'',nmv=v==='scene'?'Test première compète':v==='coach'&&MOI.role==='coach'?({jour:'Aujourd\'hui',discussion:'Discussion',bilans:'Bilans',videos:'Vidéos',contenu:'Contenu',eleves:'Mes élèves',paiements:'Finances',reglages:'Réglages'})[CO_SEC]:(t===v||v==='suivi'||!hv)?(tl||(hv&&hv.textContent.trim())||''):hv.textContent.trim();stt.textContent=nmv||MARQUE.sousTitre;stt.classList.toggle('ong',!!nmv)}
   var fld=$('#v-'+v+' .page-head .lede');if(fld){if(fld.dataset.orig==null)fld.dataset.orig=fld.textContent;var fct=faitEnTete(v);if(fct)fld.textContent=fct.charAt(0).toUpperCase()+fct.slice(1);else if(v!=='suivi')fld.textContent=fld.dataset.orig}
