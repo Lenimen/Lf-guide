@@ -759,6 +759,10 @@ for(const W of [390,1280]){const p=await b.newPage({viewport:{width:W,height:900
     cppOnglet('tableau');await w(200);if(!n.querySelector('[data-jr7]'))return 'suivi : historique des journées absent';
     const x=cppX();x._bi=[{id:991,semaine_du:lundi(0),ressenti:'ok'}];cppOnglet('bilan');await w(300);const cb=document.getElementById('co-bilan');if(!cb||!n.contains(cb))return 'bilan : page du bilan pas dans l\'onglet Bilan';if(!n.querySelector('[data-bi7] .bi7-ks'))return 'bilan : chiffres de la semaine absents';if(document.body.classList.contains('bi-focus'))return 'bilan : la fiche se masque (bi-focus)';
     cppOnglet('entr');await w(100);if(n.contains(document.getElementById('co-bilan')))return 'bilan : la page ne revient pas à sa place en quittant l\'onglet';return ''});if(r14)o.push(r14);
+  const r15=await p.evaluate(async()=>{const w=ms=>new Promise(r=>setTimeout(r,ms));const n=CPP.node;
+    const P=cplPlie([{titre:'Midi',items:[{nom:'Riz',qte:100}]},{ou:true,titre:'Saumon',items:[{nom:'Saumon',qte:150}]},{titre:'Soir',items:[{nom:'Pâtes',qte:80}]}]);if(P.length!==2||!P[0].alts||P[0].alts.length!==1||P[1].nom!=='Repas 2')return 'alternatives de repas : rangement faux';
+    const D=cpl7Deplie(JSON.parse(JSON.stringify(P)));if(D.length!==3||!D[1].ou||D[2].ou)return 'alternatives de repas : relecture fausse';
+    cppOnglet('nutri');await w(300);const b=n.querySelector('[data-cplv="on"] [data-cpl7a="oui"]');if(!b)return 'alternatives de repas : bouton absent';b.click();await w(150);if(!n.querySelector('[data-cplv="on"] .cpl-r.cpl-ou'))return 'alternatives de repas : alternative non ajoutée';return ''});if(r15)o.push(r15);
   await p.screenshot({path:path.join(OUT,'v255-objectif-1440.png')});
   const r10=await p.evaluate(()=>{exBandeau('ok','✓ Vidéo reçue par Leni');const b=document.getElementById('ex-env');return b&&!b.hidden&&getComputedStyle(b).display!=='none'&&b.getBoundingClientRect().height>20?'':'bandeau de confirmation de la vidéo absent'});if(r10)o.push(r10);
   await p.evaluate(()=>cppFerme());await p.waitForTimeout(400);
