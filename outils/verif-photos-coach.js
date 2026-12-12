@@ -75,6 +75,8 @@ const DANS_LA_PAGE=async()=>{const q=[],ok=(c,m)=>{if(!c)q.push(m)};
   ok(T.filter(x=>x.id===id1)[0].pose==='fdb'&&calls.length===n3+1,'déplacement vers une case vide : une seule mise à jour attendue');ok(d.querySelector('[data-phxpose=fdb]'),'la ligne de la nouvelle case n\'apparaît pas');
   /* 6. enregistrer la comparaison : un PNG créé sur l'appareil */
   window.__dl=null;const oc=HTMLAnchorElement.prototype.click;HTMLAnchorElement.prototype.click=function(){if(this.download)window.__dl={n:this.download,u:this.href};else oc.call(this)};
+  /* v299 : la case « fdb » est rangée dans « Autres poses » ; on revient sur Lifestyle */
+  ok(d.querySelector('[data-phxcat=autre][aria-selected=true]'),'après un déplacement, le menu doit montrer la catégorie de la nouvelle case');const tl=d.querySelector('[data-phxcat=ls]');if(tl)tl.click();await new Promise(r=>setTimeout(r,300));
   const pr=d.querySelector('[data-phxpose=dos]');pr.querySelector('[data-phxcmp]').click();await new Promise(r=>setTimeout(r,2500));HTMLAnchorElement.prototype.click=oc;
   ok(window.__dl&&/^comparaison-dos-.*\.png$/.test(window.__dl.n),'« Enregistrer la comparaison » ne crée pas de fichier');
   if(window.__dl){const b=await fetch(window.__dl.u).then(r=>r.blob());const bi=await createImageBitmap(b);ok(bi.width===480*pr.querySelectorAll('canvas.phx-c').length&&bi.height===684,'comparaison : taille attendue '+bi.width+'x'+bi.height)}
