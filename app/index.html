@@ -1433,7 +1433,7 @@ body.en13-glisse,body.en13-glisse *{cursor:grabbing!important;-webkit-user-selec
 .cpp [data-pg-ed].en13 .pg-e.en13-ssb{border-top:0;padding-top:30px}
 .cpp [data-pg-ed].en13 .pg-e.en13-ss1{border-radius:10px 10px 0 0;padding-top:28px}
 .cpp [data-pg-ed].en13 .pg-e.en13-ssb:not(.en13-ssa){border-radius:0 0 10px 10px;margin-bottom:6px}
-.cpp [data-pg-ed].en13 .pg-e.en13-ss1::before{content:'SUPERSET · repos après le dernier exercice';position:absolute;left:30px;top:8px;font-size:10px;font-weight:800;letter-spacing:.12em;opacity:.7}
+.cpp [data-pg-ed].en13 .pg-e.en13-ss1::before{content:'SUPERSET · repos divisé par 2 après chaque série';position:absolute;left:30px;top:8px;font-size:10px;font-weight:800;letter-spacing:.12em;opacity:.7}
 .cpp [data-pg-ed].en13 .pg-e.en13-ss1>.en13-n,.cpp [data-pg-ed].en13 .pg-e.en13-ssb>.en13-n{top:30px}.cpp [data-pg-ed].en13 .pg-e.en13-ss1>.en13-g,.cpp [data-pg-ed].en13 .pg-e.en13-ssb>.en13-g{top:56px}
 .cpp [data-pg-ed].en13 .pg-e.en13-ss1 .pg-act,.cpp [data-pg-ed].en13 .pg-e.en13-ssb .pg-act{top:28px}
 .cpp [data-pg-ed].en13 .pg-e>.en13-del{position:absolute;left:50%;bottom:-13px;transform:translateX(-50%);z-index:2;display:inline-flex!important;align-items:center;gap:4px;padding:3px 10px;border-radius:999px;border:1px solid rgba(25,46,51,.2);background:#fff;color:#192E33;font:inherit;font-size:11px;font-weight:700;cursor:pointer}
@@ -1444,6 +1444,10 @@ body.en13-glisse,body.en13-glisse *{cursor:grabbing!important;-webkit-user-selec
 .en13-popc{width:min(380px,100%);background:#fff;color:#192E33;border-radius:18px;padding:20px;display:grid;gap:10px;box-shadow:0 18px 50px rgba(0,0,0,.25)}
 .en13-popc b{font-size:17px}.en13-popc p{margin:0;font-size:14px;opacity:.8;line-height:1.4}.en13-popc .row{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}.en13-popc .lien{justify-self:center;font-size:13px}
 @media (max-width:999px){#co-list .co-cards .co-el .co-gerer>:not(summary){display:none!important}#co-list .co-cards .co-el .co-gerer{border:0;padding:0}#co-list .co-cards .co-el .co-gerer>summary{list-style:none;display:flex;justify-content:center;align-items:center;min-height:44px;border-radius:999px;background:#192E33;color:#EBE3D0;font-weight:700;cursor:pointer}#co-list .co-cards .co-el .co-gerer>summary::-webkit-details-marker{display:none}#co-list .co-cards .co-el .co-top{cursor:pointer}}
+/* v309 : séance élève, poignée pour changer l'ordre ou lier en superset */
+#cs .cs-g{display:inline-grid;place-items:center;width:26px;height:32px;margin:-4px 2px -4px -6px;flex:none;opacity:.5;cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none;border-radius:6px}#cs .cs-g svg{width:16px;height:16px}#cs .cs-g:hover{opacity:1}
+#cs .cs-ex.en13-drag{opacity:.45}#cs .cs-ex.en13-av{box-shadow:0 -3px 0 currentColor}#cs .cs-ex.en13-ap{box-shadow:0 3px 0 currentColor}#cs .cs-ex.en13-sst{outline:2px dashed currentColor;outline-offset:-2px}
+#cs .cs-ex.cs-ssa,#cs .cs-ex.cs-ssb{box-shadow:inset 3px 0 0 currentColor}#cs .cs-ex.cs-ssa{margin-bottom:0;border-bottom-left-radius:0;border-bottom-right-radius:0}#cs .cs-ex.cs-ssb{margin-top:0;border-top-left-radius:0;border-top-right-radius:0}
 .cpp [data-cpp-mg] .mg-av,.cpp [data-cpp-mg] [data-mg-liste],.cpp [data-cpp-mg] .mg-nom .ic{display:none}.cpp [data-cpp-mg] .mg-nom{pointer-events:none}
 body.cpp-ouvert{overflow:hidden}
 /* v232 contournement iOS 26 (bug WebKit 297779) : après le clavier, la barre du bas et les éléments collés en bas restaient au milieu de l'écran. --ios-dy les replace. */
@@ -1678,6 +1682,8 @@ footer{font-size:11px;color:var(--doux);text-align:center;padding-top:4px}
 
 /* v308 : Mes missions repliables dans Ma semaine */
 #v-suivi .mis-box{margin:0 0 18px}.mis-pli{border:1px solid var(--filet);border-radius:16px;padding:4px 14px;background:var(--carte)}.mis-t{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:10px;width:100%;min-height:48px;color:var(--creme)}.mis-t .eyebrow{margin:0}.mis-t .mis-n{margin-left:auto;font-size:13px}.mis-t svg{flex:none;transition:transform .2s}.mis-ouv .mis-t svg{transform:rotate(180deg)}.mis-pli:not(.mis-ouv)>:not(.mis-t){display:none!important}.mis-pli.mis-ouv{padding-bottom:14px}
+
+
 
 
 
@@ -9137,14 +9143,48 @@ document.addEventListener('click',function(ev){var o=ev.target.closest&&ev.targe
   var cible=null;if(!dernier){for(var k=p+1;k<G.length;k++)if(csReste(c.exos[G[k]])){cible=G[k];break}}
   if(cible===null){for(var k2=0;k2<G.length;k2++)if(csReste(c.exos[G[k2]])){cible=G[k2];break}}
   c.exos.forEach(function(x,xi){if(x.ouv===undefined)x.ouv=xi===CS.auto});
-  if(!dernier&&cible!==null&&G.indexOf(cible)>p){delete c.reposFin;G.forEach(function(k){c.exos[k].ouv=k===cible});csEcrit(CS_K,c);csRendu();csReposMaj();toast('Superset : enchaîne sur '+c.exos[cible].n);return}
-  /* fin d'un tour : le repos part (celui du dernier exercice du bloc), puis retour au premier exercice qui a encore des séries */
-  var der=c.exos[G[G.length-1]];c.reposFin=Date.now()+Math.round(csSecs(der.rep)||120)*1000;if(cible!==null)G.forEach(function(k){c.exos[k].ouv=k===cible});csEcrit(CS_K,c);csRendu();csReposMaj()});
-/* Durée estimée d'une séance côté coach : dans un superset, chaque tour = les séries enchaînées puis un seul repos */
+  /* v309 (Leni 12/12 17 h 23 : « temps de repos divisé par 2 entre les séries de chaque exercice », « même chose qu'en uni ») : après chaque série d'un exercice du bloc, repos = la moitié du repos prévu pour cet exercice, puis l'exercice suivant du bloc */
+  c.reposFin=Date.now()+Math.round((csSecs(ex.rep)||120)*0.5)*1000;if(cible!==null)G.forEach(function(k){c.exos[k].ouv=k===cible});csEcrit(CS_K,c);csRendu();csReposMaj();if(cible!==null&&cible!==i)toast('Superset : ensuite '+c.exos[cible].n)});
+/* Durée estimée d'une séance côté coach : dans un superset, repos divisé par 2 après chaque série (v309) */
 en13Duree=function(j){var L=$$('.pg-e',j),t=0,i=0,g=function(e,k){var f=$('[data-pe='+k+']',e);return f?f.value:''},ns=function(e){return nbSeries(g(e,'s'))||$$('[data-st=r]',e).length};
   while(i<L.length){var G=[L[i]];while(i+1<L.length&&$('[data-pe=ss]',L[i])&&$('[data-pe=ss]',L[i]).checked){i++;G.push(L[i])}i++;
-    var tours=Math.max.apply(null,G.map(ns)),r=en13Rep(g(G[G.length-1],'rep'));t+=G.reduce(function(a,e){return a+ns(e)*45},0)+tours*r+120*G.length}
+    t+=G.reduce(function(a,e){return a+ns(e)*(45+(G.length>1?en13Rep(g(e,'rep'))/2:en13Rep(g(e,'rep'))))+120},0)}
   return Math.max(0,Math.round(t/300)*5)};
+/* v309 (Leni 12/12, demande relayée : l'élève change l'ordre et lie en superset pendant sa séance, même geste que le coach) :
+   séance en cours seulement (le programme de Leni ne change pas). Poignée sur chaque exercice : glisser en haut ou en bas = nouvel ordre ;
+   lâcher au milieu d'un autre exercice = « Les lier en superset ? ». Le lien est noté ssu (lien de l'élève, déjà lu et montré au coach). */
+function csLie(x){return !!(x&&(x.ss||x.ssu))}
+function csDelie(x){if(x){x.ss=false;x.ssu=false}}
+function csSort(c,i){var x=c.exos[i],p=c.exos[i-1];if(p&&csLie(p)&&!csLie(x))csDelie(p);csDelie(x);c.exos.splice(i,1);return x}
+function csDeplace(c,i,j,apres){var x=csSort(c,i),k=c.exos.indexOf(j);c.exos.splice(apres?k+1:k,0,x);var n=c.exos.indexOf(x),p=c.exos[n-1];if(p&&csLie(p))x.ssu=true;return x}
+function csLieA(c,i,j){var garde=csLie(j),x=csSort(c,i),k=c.exos.indexOf(j);c.exos.splice(k+1,0,x);j.ssu=true;if(garde)x.ssu=true;return x}
+function csDdFin(c,msg){c.exos.forEach(function(x){delete x.ouv});csEcrit(CS_K,c);csRendu();csReposMaj();if(msg)toast(msg)}
+function csDdPop(c,i,j){var x=c.exos[i],o=document.createElement('div');o.className='en13-pop';o.setAttribute('role','dialog');o.setAttribute('aria-label','Lier en superset');
+  o.innerHTML='<div class="en13-popc"><b>Les lier en superset ?</b><p>'+esc(j.n)+' puis '+esc(x.n)+', enchaînés sans repos, pour cette séance.</p><div class="row"><button type="button" class="btn ghost small" data-csdd="0">Juste déplacer</button><button type="button" class="btn small" data-csdd="1">Lier en superset</button></div><button type="button" class="lien" data-csdd="x">Annuler</button></div>';
+  document.body.appendChild(o);o._x=x;o._i=i;o._jk=c.exos.indexOf(j);var b=$('[data-csdd="1"]',o);if(b)b.focus()}
+document.addEventListener('click',function(ev){var o=ev.target.closest&&ev.target.closest('.en13-pop');if(!o||!o._x)return;var t=ev.target.closest('[data-csdd]');if(!t&&ev.target!==o)return;var v=t?t.getAttribute('data-csdd'):'x';o.remove();if(v==='x')return;var c=csCours();if(!c)return;
+  var i=o._i,j=c.exos[o._jk];if(!c.exos[i]||!j)return;
+  if(v==='1'){csLieA(c,i,j);csDdFin(c,'Superset pour cette séance')}else{csDeplace(c,i,j,true);csDdFin(c)}});
+var CSD=null;
+document.addEventListener('click',function(ev){if(ev.target.closest&&ev.target.closest('[data-cs-g]')){ev.preventDefault();ev.stopPropagation()}},true);
+document.addEventListener('pointerdown',function(ev){var g=ev.target.closest&&ev.target.closest('[data-cs-g]');if(!g)return;var ex=g.closest('.cs-ex');if(!ex)return;ev.preventDefault();ev.stopPropagation();
+  CSD={ex:ex,i:+g.getAttribute('data-cs-g'),id:ev.pointerId,y0:ev.clientY,parti:false,c:null,m:null};try{g.setPointerCapture(ev.pointerId)}catch(z){}},true);
+function csDdMarque(c,m){$$('#cs .en13-av,#cs .en13-ap,#cs .en13-sst').forEach(function(x){x.classList.remove('en13-av','en13-ap','en13-sst')});if(c&&m)c.classList.add(m==='av'?'en13-av':m==='ap'?'en13-ap':'en13-sst')}
+document.addEventListener('pointermove',function(ev){var D=CSD;if(!D||ev.pointerId!==D.id)return;if(!D.parti){if(Math.abs(ev.clientY-D.y0)<6)return;D.parti=true;D.ex.classList.add('en13-drag');document.body.classList.add('en13-glisse')}
+  ev.preventDefault();if(ev.clientY<80)scrollBy(0,-12);else if(ev.clientY>innerHeight-110)scrollBy(0,12);
+  var L=$$('#cs .cs-ex').filter(function(x){return x!==D.ex}),c=null,m=null;
+  for(var k=0;k<L.length;k++){var r=L[k].getBoundingClientRect();if(ev.clientY>=r.top&&ev.clientY<=r.bottom){c=L[k];var f=(ev.clientY-r.top)/Math.max(1,r.height);m=f<.3?'av':f>.7?'ap':'ss';break}}
+  if(!c&&L.length){var r0=L[0].getBoundingClientRect(),r1=L[L.length-1].getBoundingClientRect();if(ev.clientY<r0.top){c=L[0];m='av'}else if(ev.clientY>r1.bottom){c=L[L.length-1];m='ap'}}
+  D.c=c;D.m=m;csDdMarque(c,m)},{passive:false});
+document.addEventListener('pointerup',function(ev){var D=CSD;if(!D||ev.pointerId!==D.id)return;CSD=null;csDdMarque();D.ex.classList.remove('en13-drag');document.body.classList.remove('en13-glisse');if(!D.parti||!D.c)return;
+  var c=csCours();if(!c)return;var h=$('[data-cs-g]',D.c),j=h?c.exos[+h.getAttribute('data-cs-g')]:null;if(!j)return;
+  if(D.m==='ss'){csDdPop(c,D.i,j);return}csDeplace(c,D.i,j,D.m==='ap');csDdFin(c)});
+document.addEventListener('pointercancel',function(){var D=CSD;if(!D)return;CSD=null;csDdMarque();D.ex.classList.remove('en13-drag');document.body.classList.remove('en13-glisse')});
+/* Poignée + bloc superset dessiné après chaque rendu de la séance */
+var _csRendu309=csRendu;csRendu=function(){var r=_csRendu309.apply(this,arguments);var c=csCours(),B=$('#cs');if(!c||!B||c.etape==='fin')return r;
+  $$('.cs-ex',B).forEach(function(ex){var h=$('.cs-exh[data-cs-ouv]',ex);if(!h)return;var i=+h.getAttribute('data-cs-ouv'),x=c.exos[i];if(!x)return;
+    if(!$('[data-cs-g]',ex)){var g=document.createElement('span');g.className='cs-g';g.setAttribute('data-cs-g',i);g.setAttribute('role','button');g.setAttribute('aria-label','Glisser pour déplacer '+(x.n||'l\'exercice'));g.title='Glisser pour changer l\'ordre, ou lâcher sur un autre exercice pour un superset';g.innerHTML=EN13_G;h.insertBefore(g,h.firstChild)}
+    var a=csLie(x)&&c.exos[i+1],b=i>0&&csLie(c.exos[i-1]);ex.classList.toggle('cs-ssa',!!a);ex.classList.toggle('cs-ssb',!!b)});return r};
 /* v232 iOS 26 : visualViewport.offsetTop ne revient pas à 0 après la fermeture du clavier (bug WebKit 297779, forums Apple 800125).
    Quand aucun champ n'a le focus, on recale la page ; si l'écart persiste, on décale les éléments du bas du même nombre de pixels. */
 (function(){var vv=window.visualViewport;if(!vv)return;
