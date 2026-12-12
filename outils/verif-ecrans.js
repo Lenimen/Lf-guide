@@ -791,6 +791,7 @@ for(const W of [390,1280]){const p=await b.newPage({viewport:{width:W,height:900
   const r28=await p.evaluate(()=>{const h=mi7Rendu({email:'m@x',_pg:[]},null,[]);return /class="mi8"/.test(h)&&/mi8-g/.test(h)&&!/mi7-t/.test(h)?'':'micronutriments : jauges absentes'});if(r28)o.push(r28);
   const r29=await p.evaluate(()=>{const h=document.documentElement.outerHTML;if(h.indexOf("t:'Je veux être coaché'")>=0)return 'rendez-vous : encore « Je veux être coaché »';if(h.indexOf('class="cs-tact"')<0)return 'séance : croix en haut absente';if(h.indexOf('data-cs-stop style=')>=0)return 'séance : « Abandonner » encore en bas';return ''});if(r29)o.push(r29);
   const r30=await p.evaluate(()=>{if(typeof dem8Range!=='function')return 'missions : démarrage replié absent';return ''});if(r30)o.push(r30);
+  const r31=await p.evaluate(()=>{const h=document.documentElement.outerHTML;if(h.indexOf('data-jacam=')<0)return 'nutrition élève : icône photo du repas absente';if(h.indexOf('ja-dm')<0)return 'nutrition élève : actions du repas pas dans le menu ⋯';return ''});if(r31)o.push(r31);
   await p.screenshot({path:path.join(OUT,'v255-objectif-1440.png')});
   const r10=await p.evaluate(()=>{exBandeau('ok','✓ Vidéo reçue par Leni');const b=document.getElementById('ex-env');return b&&!b.hidden&&getComputedStyle(b).display!=='none'&&b.getBoundingClientRect().height>20?'':'bandeau de confirmation de la vidéo absent'});if(r10)o.push(r10);
   await p.evaluate(()=>cppFerme());await p.waitForTimeout(400);
