@@ -287,11 +287,31 @@
           "<p class='key'>Et toujours : tu le signales (journal "+TOOLS.app+" ou bilan), pour que Leni lise correctement tes données.</p>",
           quiz:{q:"Cas rapide : plus de poulet à la maison. Que fais-tu ?",o:["Je saute la protéine de ce repas","Je prends l'alternative prévue (dinde, poisson blanc) en quantité équivalente et je le note","Je prends ce que je trouve sans le dire"],a:1,
             fb:"Tu utilises l'alternative prévue, en quantité équivalente, et tu la notes pour que Leni lise correctement tes données."}},
-        {t:"Hydratation et repas hors de chez toi",proof:'Stratégie LF',html:
+        {t:"Hydratation, repas hors de chez toi et cheat meals",proof:'Stratégie LF',html:
           "<p><b>Hydratation</b> : vise une habitude régulière plutôt qu'un chiffre parfait. Note-la si ton plan le demande ; signale les journées très chaudes ou très actives.</p>"+
-          "<p><b>Restaurant, repas de famille, événement</b> : estime au mieux (portion, type de plat), profite du moment et reprends le plan au repas suivant.</p>"+
-          "<p class='key'>Une photo seule ne permet pas d'estimer : c'est la photo analysée par Leni ou par l'IA qui donne une estimation. Pour que ce soit possible, prends la photo avec ta main ou un objet à côté du plat pour donner l'échelle, et ajoute une courte description. Même ainsi, elle ne permet pas une compensation exacte. Pas besoin de « rattraper » en sautant des repas.</p>",
-          check:["Je prends une photo du plat avec ma main ou un objet à côté, et une courte description, ou j'estime la portion","Je profite du moment","Je reprends mon plan au repas suivant","Je ne saute pas de repas pour « rattraper »"]},
+          "<p><b>Restaurant, repas de famille, événement</b> : un repas ne fait ni gagner ni perdre. Le plus simple : <b>prévoir plutôt que rattraper</b>.</p>"+
+          "<ul><li><b>Prévenu à l'avance</b> : tu le dis à Leni et l'effort se répartit sur plusieurs jours, par exemple -300 kcal sur 3 jours plutôt que -1 000 le jour même.</li>"+
+          "<li><b>Pas prévu</b> : tu reprends ton plan au repas suivant et tu en parles à Leni. C'est lui qui décide d'une éventuelle compensation, avec toi.</li></ul>"+
+          "<p><b>Ce que tu fais dépend de ton profil.</b> Aucun n'est meilleur : c'est celui qui te correspond, et tu peux en changer selon la période.</p>"+
+          "<details class='sci'><summary>Athlète : calories et macros précises (prépa)</summary>"+
+          "<p><b>Petit écart</b> (snack, dessert, verre) : tu le rentres dans l'appli et tu retires l'équivalent en glucides et lipides ailleurs le jour même. Ex. : une barre de 250 kcal, tu retires environ 70 g de riz cru au repas suivant.</p>"+
+          "<p><b>Repas libre complet</b> : estime-le (photo ou description), passe en macro tracking pur pour la journée et ajuste les autres repas pour atteindre tes calories et macros. Ex. : pizza à 1 100 kcal, il te reste 1 400 kcal : tu retires un repas et gardes les protéines avec un shaker de whey.</p>"+
+          "<p><b>Journée ou week-end libre</b> : tu compenses avant et/ou après, sur plusieurs jours, jamais -1 000 kcal le jour même. Ex. : 2 000 kcal de trop sur un week-end prévu, soit environ -300 kcal par jour pendant 7 jours.</p></details>"+
+          "<details class='sci'><summary>Pratiquant avancé : tu gardes tes protéines sans tout peser</summary>"+
+          "<p><b>Petit écart</b> : rentre-le si tu peux, sinon tiens-en compte au repas suivant en retirant un peu de glucides et de lipides.</p>"+
+          "<p><b>Repas libre complet</b> : selon l'ampleur, tu retires un repas de ton plan, voire deux, et tu gardes tes protéines.</p>"+
+          "<p><b>Journée ou week-end libre</b> : tu compenses un peu seulement et tu laisses le reste. Tu regardes ton poids sur le mois, pas sur la semaine.</p></details>"+
+          "<details class='sci'><summary>Pratiquant lifestyle : sans te prendre la tête avec les chiffres</summary>"+
+          "<p>Petit écart : rien de spécial, tu reprends ton plan au repas suivant. Repas libre : profite sans tout peser et choisis de bons plats (une source de protéines, des légumes). Journée ou week-end libre : tu profites, puis tu reviens au plan.</p></details>"+
+          "<p class='key'>Une photo seule ne permet pas d'estimer : c'est la photo analysée par Leni ou par l'IA qui donne une estimation. Pour que ce soit possible, prends la photo avec ta main ou un objet à côté du plat pour donner l'échelle, et ajoute une courte description. Même ainsi, elle ne permet pas une compensation exacte. Pas besoin de « rattraper » en sautant des repas.</p>"+
+          "<details class='sci'><summary>Pour aller plus loin</summary>"+
+          "<p><b>La balance le lendemain</b> : +1,5 kg, c'est surtout de l'eau, parfois du glycogène. Très rarement du muscle, jamais majoritairement du gras : 1 kg de gras, c'est environ 7 700 kcal au-dessus de ton maintien, un seul repas ne s'en approche pas.</p>"+
+          "<p><b>L'alcool</b> : environ 7 kcal par gramme. Même à petite dose, il est mauvais pour la santé et pour la prise de muscle : moins il y en a, mieux c'est.</p>"+
+          "<p><b>Le même repas chaque semaine</b> : si l'écart se répète et qu'il est prévu, prends exactement le même repas. Dis-le à Leni, il l'intègre à ton plan.</p>"+
+          "<p><b>Compétition</b> : sur les 12 dernières semaines, aucun écart n'est acceptable. Si un événement est vraiment inévitable, tu le construis avec Leni.</p></details>",
+          check:["Je prévois mon repas à l'avance et je préviens Leni quand je peux","Je prends une photo du plat avec ma main ou un objet à côté, et une courte description, ou j'estime la portion","Je reprends mon plan au repas suivant","Je ne saute pas de repas pour « rattraper »"],
+          quiz:{q:"Resto prévu samedi soir, tu es en prépa. Quelle approche colle à la leçon ?",o:["Je saute le repas de midi et celui du lendemain pour rattraper","Je préviens Leni à l'avance : l'effort se répartit sur plusieurs jours, et je ne compense pas -1 000 kcal le jour même","Je ne dis rien et je vois sur la balance"],a:1,
+            fb:"Prévoir plutôt que rattraper : répartir l'effort sur plusieurs jours reste tenable, et Leni décide de la compensation avec toi."}},
         {t:"Action : une substitution bien faite",proof:'Stratégie LF',action:true,html:
           "<p>Cette semaine, fais une substitution d'aliment en suivant la hiérarchie de la leçon 3, puis signale-la.</p>",
           builder:[["Aliment prévu","Ex. : 150 g de poulet"],["Aliment choisi","Ex. : 150 g de dinde"],["Quantité","Ex. : même quantité"],["Raison","Ex. : plus de poulet à la maison"]],
@@ -340,6 +360,14 @@
           "<li><b>Poids moyen</b> : il montre si tu manges plus ou moins de calories que tu n'en dépenses, pas une mesure de gras ou de muscle.</li>"+
           "<li><b>Mensurations</b> : utiles si prises toujours au même endroit et dans les mêmes conditions.</li>"+
           "<li><b>Sensations, faim, sommeil, énergie</b> : contexte indispensable pour interpréter le reste.</li></ul>"+
+          "<details class='sci'><summary>Prendre tes mensurations correctement</summary>"+
+          "<p>Une mesure prise n'importe comment ne veut rien dire. Onze mesures (épaule, poitrine, bras droit et gauche, nombril, hanche, fesses, cuisses, mollets), cinq minutes, <b>toujours dans les mêmes conditions</b> :</p>"+
+          "<ul class='plain'><li><b>Le matin, à jeun</b>, après les toilettes, avant de manger, de boire et de t'entraîner.</li>"+
+          "<li><b>Un mètre ruban souple</b>, toujours le même, sur la peau, sans l'enfoncer, bien à plat et horizontal.</li>"+
+          "<li><b>Relâché</b> : muscles détendus, lecture à la fin d'une expiration normale. On ne contracte pas, on ne rentre pas le ventre.</li>"+
+          "<li><b>Deux fois</b> : si l'écart dépasse 0,5 cm, tu mesures une troisième fois et tu gardes la valeur qui revient.</li>"+
+          "<li>Pour la cuisse, note la première fois la hauteur au-dessus de la rotule et reprends toujours la même. Pour le mollet, garde la plus grande valeur.</li></ul>"+
+          "<p>Pour savoir <b>où</b> placer le ruban, mesure par mesure, avec les schémas : <a href='#mensurations'>le guide des mensurations</a>.</p></details>"+
           "<p class='key'>Aucun indicateur ne décide seul. Leni les croise.</p>",
           quiz:{q:"Ton poids moyen a baissé cette semaine. Ça te dit…",o:["Que tu as perdu du gras","Que tu manges probablement moins de calories que tu n'en dépenses, à croiser avec les autres indicateurs","Que tu as perdu du muscle"],a:1,
             fb:"Le poids moyen montre si tu manges plus ou moins de calories que tu n'en dépenses. Il ne mesure ni le gras ni le muscle, et aucun indicateur ne décide seul."}},
@@ -513,6 +541,7 @@
           "<p>Avant la date, on regarde le point de départ :</p>"+
           "<ul class='plain'><li><b>Ton niveau de masse</b> : assez de muscle pour que la sèche révèle quelque chose.</li><li><b>Combien tu as à perdre</b> : plus il y a de kilos, plus la prépa est longue.</li><li><b>Ton rapport à la nourriture</b> : une prépa le met à l'épreuve.</li><li><b>Ta vie pro et perso, ton sommeil</b> : la fin de prépa demande de la place.</li></ul>"+
           "<p>Aucune étude n'a testé de critère d'entrée pour une prépa : ce sont des repères de coach. Mais on sait que la faim, la fatigue et l'humeur sont au plus bas en fin de prépa, d'où ce filtre.</p>"+
+          "<p>Pour te situer : <a href='#potentiel'>ton potentiel naturel</a> (combien de muscle tu peux encore gagner sans produits) et le test « de pratiquant à athlète » dans les guides de l'accueil.</p>"+
           "<p class='key'>Ne pas monter cette année n'est pas un échec. Monter trop tôt en est souvent un.</p>",
           quiz:{q:"Tu as 15 kg à perdre et un show dans 12 semaines. Tu fais quoi ?",o:["Je fonce, je serrerai plus fort","Je vise une date plus tard pour avoir le temps de sécher proprement","Je coupe les glucides dès demain"],a:1,
             fb:"15 kg en 12 semaines, c'est bien plus vite que ce qui protège ton muscle. On choisit une date qui laisse le temps, avec une marge."}},
@@ -618,7 +647,40 @@
       lessons:[
         {t:"L'ordre des poses",proof:'Méthode LF',html:
           "<p><b>Bodybuilding</b> : quarts de tour relâchés, double biceps face, lat spread face, side chest gauche, side triceps gauche, double biceps dos, lat spread dos, side chest droit, side triceps droit, retour face, abs and thighs, most muscular.</p>"+
-          "<p>Chaque catégorie a son ordre : les guides posing de tes ressources donnent le tien.</p>"},
+          "<p>Chaque catégorie a son ordre : pour les hommes, le <a href='#posing'>guide posing</a> donne placements et erreurs ; pour le bikini, la leçon suivante.</p>"},
+        {t:"Bikini : ce que jugent la WNBF et le NPC",proof:'Méthode LF',html:
+          "<p>Les juges ne notent pas « une jolie pose » : ils notent une pose <b>conforme au règlement de ta fédération</b>. En WNBF, la présentation compte pour la moitié de la note.</p>"+
+          "<ul class='plain'><li><b>WNBF</b> : deux rounds à 50/50. Fitness &amp; Balance (épaules rondes, abdos dessinés, jambes aux lignes douces, fessiers fermes, silhouette en X, dos large, muscles séparés sans stries) et Physical Appearance (présentation, maîtrise du posing, maillot, bronzage, transitions fluides). Tu es jugée par rapport au standard pro, pas aux autres filles du plateau.</li>"+
+          "<li><b>NPC</b> : tout se joue à la préjugée. Recherché : base musculaire qui dessine la silhouette, fessiers pleins et ronds, légère séparation ischios-fessiers, sangle tenue. Pénalisé : densité de catégorie figure, fessiers carrés, aspect granuleux, stries.</li></ul>"+
+          "<p><b>Face.</b> WNBF : hanches et orteils face aux juges, une jambe sur le côté, une main sur la hanche, l'autre bras pend 17 à 25 cm sous la hanche ; dorsaux ouverts mais moins qu'en figure. NPC : pose plus libre (main sur la hanche, torsion, jambe avancée), seule règle écrite : pas de bras écarté avec coude plié et poignet cassé.</p>"+
+          "<p><b>Profil (WNBF uniquement).</b> Hanches vers le côté de la scène, haut du corps tourné à 35° vers les juges pour voir l'épaule arrière ; une main sur la hanche, l'autre libre, cheveux longs en arrière. En NPC, pas de profil jugé : tu passes de face à dos par un demi-tour.</p>"+
+          "<p><b>Dos.</b> WNBF, deux options : I, les deux mains sur les fléchisseurs de hanche ou les quadris, devant toi ; II, une main sur la hanche, l'autre bras à 17-25 cm (2 empans max). Talons à largeur d'épaules, dorsaux ouverts sans excès, tête non tournée vers les juges, cheveux devant. Interdit : les deux mains sur les hanches, ou le bras trop loin. NPC : les deux mains devant, cheveux lâchés dans le dos, mais ils sont pénalisés en WNBF : ne copie pas l'Olympia si tu montes en WNBF.</p>"+
+          "<table class='tb'><thead><tr><th></th><th>WNBF</th><th>NPC</th></tr></thead><tbody>"+
+          "<tr><td>Quarts de tour</td><td>Face, profil, dos, profil, toujours vers la droite</td><td>Face et dos seulement</td></tr>"+
+          "<tr><td>Walk</td><td>T-walk</td><td>Model walk : face, demi-tour en pose de dos, retour au centre</td></tr>"+
+          "<tr><td>Transitions</td><td>Fluides, notées</td><td>Libres</td></tr>"+
+          "<tr><td>Maillot</td><td>Deux pièces, coupe pro ou brésilienne, pas de string</td><td>Deux pièces, bas en V, string interdit</td></tr>"+
+          "<tr><td>Talons</td><td>Obligatoires, 10 à 14 cm en général</td><td>Obligatoires</td></tr></tbody></table>"+
+          "<p class='key'>Cette semaine : choisis ton option de dos et garde toujours la même, répète le geste « cheveux devant » pendant le quart de tour profil vers dos, vérifie l'écart bras-hanche avec ta main, filme le tour complet 3 fois et envoie-le à Leni.</p>"+
+          "<p class='soft'>Sources : WNBF Judging Criteria and Rules 2026 (2.1.4), règles officielles NPC Bikini. Les photos de référence sont dans <a href='#bikini'>le guide bikini de l'app</a>.</p>"},
+        {t:"Le vacuum : aspirer le ventre sous la cage",proof:'Méthode LF',html:
+          "<p>Quand tu contractes les abdos de face, le ventre pousse vers l'avant, la cage se ferme, les grands dorsaux sortent moins et la taille paraît plus large. Le vacuum fait l'inverse : <b>ventre rentré, cage ouverte, V plus marqué</b>. C'est une compétence, pas un exercice de force : quelques semaines, un peu tous les jours.</p>"+
+          "<p><b>La technique en 5 temps</b></p><ol>"+
+          "<li><b>Inspire</b> calmement par le nez.</li>"+
+          "<li><b>Vide tout l'air</b> par la bouche jusqu'au bout, puis pousse encore un peu. C'est la clé : poumons pleins, le ventre ne peut pas rentrer.</li>"+
+          "<li><b>Bloque</b>, bouche fermée (au début, pince-toi le nez).</li>"+
+          "<li><b>Fais semblant d'inspirer</b> sans laisser entrer d'air : les côtes s'écartent sur les côtés et le ventre remonte sous la cage. Tire le nombril vers la colonne et vers le haut.</li>"+
+          "<li><b>Relâche le ventre d'abord</b>, puis inspire doucement.</li></ol>"+
+          "<p>Des images qui aident : « colle ton nombril à ta colonne », « les côtes s'ouvrent comme un parapluie ». Épaules basses, cou relâché. En fin de rep, ça tire sous la cage : c'est normal.</p>"+
+          "<p><b>Erreurs à éviter</b> : rentrer le ventre poumons à moitié pleins ; contracter les abdos comme un gainage (c'est l'inverse) ; arrondir le dos ; hausser les épaules ; forcer jusqu'à avoir la tête qui tourne.</p>"+
+          "<p><b>La progression</b>, tu passes à l'étape suivante quand tu valides l'objectif :</p>"+
+          "<table class='tb'><thead><tr><th>Étape</th><th>À faire</th><th>Objectif</th></tr></thead><tbody>"+
+          "<tr><td>1. Sur le dos, genoux pliés, mains sur le ventre</td><td>5 reps de 10 s</td><td>5 reps de 15 s, propres</td></tr>"+
+          "<tr><td>2. Debout, avec appui puis sans</td><td>5 reps de 10 à 15 s</td><td>5 reps de 15 s sans appui</td></tr>"+
+          "<tr><td>3. À quatre pattes ou penché, mains sur les genoux</td><td>5 reps de 10 s, puis 15 s</td><td>5 reps de 15 s, dos plat</td></tr>"+
+          "<tr><td>4. En posing (poses de face)</td><td>5 reps de 8 à 10 s dans la pose</td><td>3 × 20 à 30 s tenue respirée</td></tr></tbody></table>"+
+          "<p class='key'>Sur scène, tu ne tiens pas l'apnée longtemps : c'est la tenue respirée, ventre aspiré avec de petites respirations hautes, qu'il faut avoir travaillée.</p>",
+          check:["Je sais faire les 5 temps allongé","Je valide 5 reps de 15 s avant de passer à l'étape suivante","Je l'intègre à mes poses de face"]},
         {t:"Les transitions",proof:'Méthode LF',html:
           "<p>Rotation <b>toujours vers la droite</b>. Les passages à travailler : face→gauche, gauche→dos, face→dos, dos→droite, dos→face, droite→face, plus les passages hors ordre aux comparaisons.</p>"+
           "<p class='key'>On te donne des repères, pas un modèle figé : ta façon de passer d'une pose à l'autre te différencie.</p>",
@@ -857,7 +919,15 @@
             fb:"Le cardio gêne peu s'il reste raisonnable. Vélo et marche fatiguent moins les jambes que la course, et quelques heures d'écart suffisent souvent."}},
         {t:"La mobilité qui sert vraiment",proof:'Science',html:
           "<p>La musculation en grande amplitude améliore la souplesse à peu près autant que les étirements. Tu n'as donc pas besoin d'une longue routine pour « compenser » la salle.</p>"+
-          "<p>Les étirements servent quand une limite te gêne pour prendre une position (squat profond, bras au-dessus de la tête). Tu trouves les routines ciblées dans la fiche Mobilité de l'app. Juste avant une série lourde, évite de tenir un étirement plus de 60 secondes sur le même muscle : la force peut baisser légèrement.</p>"},
+          "<p>Les étirements servent quand une limite te gêne pour prendre une position (squat profond, bras au-dessus de la tête). Tes routines ciblées (matin, soir, selon ta limite), avec les démos, sont dans <a href='#mobilite'>la mobilité de l'app</a>. Juste avant une série lourde, évite de tenir un étirement plus de 60 secondes sur le même muscle : la force peut baisser légèrement.</p>"+
+          "<details class='sci'><summary>Étirements du bas du dos : un mouvement par direction</summary>"+
+          "<p>Les érecteurs du rachis travaillent à chaque soulevé, tirage et squat. Règle d'or : <b>tension oui, douleur vive non</b>, tu respires et tu relâches, sans rebond ni force pour aller plus loin. Dose : 2 × 30 s par mouvement et par côté, 8 à 10 minutes, 3 à 4 fois par semaine, après la séance ou le soir. Au-delà d'environ 10 minutes d'étirements par semaine, les études ne voient pas de gain de souplesse en plus.</p>"+
+          "<ul class='plain'><li><b>Vers l'avant</b> : flexion debout jambes tendues (tu sens le dos, pas derrière les genoux), ou posture de l'enfant, fessiers collés aux talons.</li>"+
+          "<li><b>Vers l'arrière</b> : cobra, mains sous les épaules, bassin au sol, tu montes jusqu'à une tension agréable, sans pincement.</li>"+
+          "<li><b>Sur le côté</b> : inclinaison latérale jambes écartées, main vers le genou ; le bras opposé au-dessus de la tête augmente l'étirement.</li>"+
+          "<li><b>Rotation</b> : couché, genou plié amené de l'autre côté, épaules au sol ; ou assis au sol, ou sur une chaise. La rotation vient du bassin et du bas du dos, le dos reste long.</li>"+
+          "<li><b>Bonus</b> : chat-vache (8 à 10 allers-retours), ischios allongé, fessier en 4.</li></ul>"+
+          "<p>Les démonstrations en images sont dans <a href='#etirements'>la fiche étirements de l'app</a>.</p></details>"},
         {t:"Les bases d'hygiène de vie",proof:'Connaissance enseignable',html:
           "<ul class='plain'><li><b>Alcool</b> : il abîme la qualité du sommeil, et à forte dose il freine la construction musculaire. Il compte aussi dans tes calories (7 kcal par gramme).</li>"+
           "<li><b>Lumière du jour le matin</b> : elle aide à caler ton horloge interne, donc ton endormissement le soir.</li>"+
