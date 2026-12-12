@@ -145,6 +145,13 @@ body{background:#192E33;margin:0}
 .lfs .thumbs img{width:100%;aspect-ratio:480/853;object-fit:cover;object-position:center;border-radius:10px;display:block}
 .lfs .thumbs figcaption{font-size:11px;color:var(--ink-soft);line-height:1.3}
 .lfs .consent input{accent-color:var(--ink);width:18px;height:18px}
+.lfs .hero h1{font-size:30px;line-height:1.12;font-weight:700}
+.lfs .hero .lede{font-size:17px;color:var(--ink-soft);margin-top:14px}
+.lfs .gcard{background:var(--carte);border:1px solid var(--filet);border-radius:18px;padding:18px 18px 8px;margin:22px 0}
+.lfs .gcard p{margin:0 0 10px;font-weight:600}
+.lfs .gcard ul{list-style:none;margin:0;padding:0}
+.lfs .gcard li{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--filet);font-size:16px;line-height:1.4}
+.lfs .gcard .ck{width:20px;height:20px;flex:none;margin-top:1px;color:var(--ink)}
 </style>
 
 <div class="lfs" id="lfs">
@@ -154,20 +161,20 @@ body{background:#192E33;margin:0}
   <!-- Accueil -->
   <div id="s-home">
     <div class="hero">
-      <div class="label">Bodybuilding naturel · première scène</div>
-      <h1>De pratiquant à athlète : <em>es-tu prêt à faire ta compétition ?</em></h1>
-      <p class="lede">Une compétition, c'est un projet entier : la construction, la sèche, le jour J et l'après (la phase de récupération, le retour à la vie normale). Peu de gens se demandent s'ils sont prêts à le suivre jusqu'au bout. Réponds à quelques questions : tu as ton verdict, puis la marche à suivre qui va avec.</p>
+      <h1>De pratiquant à athlète : es-tu prêt à faire ta compétition ?</h1>
+      <p class="lede">Réponds à quelques questions, et découvre où tu en es et ce qu'il te reste à mettre en place.</p>
     </div>
-    <ul class="gets">
-      <li><b>1</b><span>Ton verdict : prêt, presque prêt, ou pas encore, et pourquoi</span></li>
-      <li><b>2</b><span>La catégorie et la fédération qui te correspondent</span></li>
-      <li><b>3</b><span>Une échéance réaliste, avec des shows aux dates vérifiées dans le monde entier</span></li>
-      <li><b>4</b><span>Le vrai budget d'une compète</span></li>
-      <li><b>5</b><span>Ton plan pour devenir athlète, puis 7 fiches pour comprendre le reste</span></li>
-    </ul>
+    <div class="gcard">
+      <p>En 3 minutes, tu reçois :</p>
+      <ul>
+        <li><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Ton verdict, et pourquoi</li>
+        <li><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Ta catégorie, ton échéance et ton budget</li>
+        <li><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Ton plan, avec une fiche par point à travailler</li>
+      </ul>
+    </div>
     <section>
-      <button class="btn solid" id="go" type="button">Savoir si je suis prêt · 3 minutes</button>
-      <p class="soft small">Par Leni Fauconnier, athlète naturel en compétition (champion BIFBB Men's Physique -23, 4e WNBF bodybuilding junior) et coach.</p>
+      <button class="btn solid" id="go" type="button">Commencer le test</button>
+      <p class="soft small">Par Leni Fauconnier, athlète naturel en compétition et coach.</p>
     </section>
   </div>
 
@@ -379,9 +386,9 @@ body{background:#192E33;margin:0}
     {t:"Quel âge as-tu ?",h:"Il existe des classes junior et masters selon les fédérations.",g:[{k:"age",o:[["m18","Moins de 18 ans"],["18-22","18 à 22 ans"],["23-39","23 à 39 ans"],["40+","40 ans et plus"]]}]},
     {t:"Où en es-tu à l'entraînement ?",h:"Une première scène se construit sur plusieurs années de muscle, pas sur une prépa.",g:[
       {k:"anc",l:"Je m'entraîne sérieusement depuis",o:[["0","Moins d'un an"],["1","1 à 3 ans"],["3","3 à 5 ans"],["5","Plus de 5 ans"]]},
-      {k:"seances",l:"Séances par semaine",o:[["3","3 ou moins"],["4","4"],["5","5"],["6","6 ou plus"]],row:1}]},
+      {k:"seances",l:"Séances par semaine",o:[["3","3 max"],["4","4"],["5","5"],["6","6 et +"]],row:1}]},
     {t:"Où en es-tu physiquement aujourd'hui ?",h:"Sois honnête, c'est ce qui fixe le point de départ et la durée de ta prépa.",g:[
-      {k:"masse",l:"Ma masse musculaire",o:[["peu","Encore légère"],["ok","Correcte"],["bcp","Importante pour mon gabarit"]]},
+      {k:"masse",l:"Ma masse musculaire",o:[["peu","Peu développée"],["ok","Correcte"],["bcp","Bien développée"]]},
       {k:"seche",l:"Mon niveau de gras",o:[["sec","Assez sec","Mes abdos sont visibles sans contracter fort"],["moyen","Entre les deux","Un peu de gras, on devine mes abdos"],["gras","Du gras à perdre","Mes abdos ne sont pas visibles"],["loin","Beaucoup de poids à perdre","Je pars de loin, en net surpoids"]]},
       {k:"mesures",num:1}]},
     {t:"Quel posing t'attire le plus ?",h:"Le premier critère, c'est ton goût : les poses de la catégorie que tu as envie de présenter.",g:[{k:"cat",cat:1}]},
@@ -463,7 +470,7 @@ body{background:#192E33;margin:0}
           w.appendChild(dt);
         }
       }
-      if(g.row){o.style.gridTemplateColumns='repeat(auto-fit,minmax(120px,1fr))'}
+      if(g.row){var court=opts.length<=4&&opts.every(function(c){return c[1].length<=9&&!c[2]});o.style.gridTemplateColumns=court?'repeat('+opts.length+',1fr)':'repeat(auto-fit,minmax(120px,1fr))'}
       opts.forEach(function(c){o.appendChild(btn(c[0],c[1],c[2],S.a[g.k]===c[0]))});
       w.appendChild(o);box.appendChild(w);
       w.addEventListener('click',function(e){
