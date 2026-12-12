@@ -152,6 +152,13 @@ body{background:#192E33;margin:0}
 .lfs .gcard ul{list-style:none;margin:0;padding:0}
 .lfs .gcard li{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--filet);font-size:16px;line-height:1.4}
 .lfs .gcard .ck{width:20px;height:20px;flex:none;margin-top:1px;color:var(--ink)}
+.lfs .rl{display:grid;gap:10px;margin-top:10px}
+.lfs .rl a{display:flex;justify-content:space-between;align-items:center;gap:12px;text-decoration:none;color:var(--ink);background:var(--carte);border:1px solid var(--filet);border-radius:14px;padding:14px 16px;font-weight:600}
+.lfs .rl a:after{content:"›";color:var(--ink-soft)}
+.lfs .rl a.first{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.lfs .rl a.first:after{color:var(--paper)}
+.lfs .rl small{display:block;font-weight:400;color:var(--ink-soft);font-size:13px}
+.lfs .rl a.first small{color:rgba(25,46,51,.7)}
 </style>
 
 <div class="lfs" id="lfs">
@@ -241,6 +248,11 @@ body{background:#192E33;margin:0}
       </div>
     </section>
 
+    <section id="r-res" hidden>
+      <h2>Tes ressources</h2>
+      <p class="soft small" id="r-res-p"></p>
+      <div id="r-res-l" class="rl"></div>
+    </section>
     <section id="r-review" hidden>
       <div class="big">
         <div class="label">Pour aller plus loin</div>
@@ -773,6 +785,12 @@ body{background:#192E33;margin:0}
       $('rv-go').onclick=function(){copyTxt(buildSum(),$('rv-go'),'Résumé copié : colle-le dans le DM');window.open('https://ig.me/m/leni_fit_','_blank','noopener')};
     }
     $('r-posing').hidden=CLIENT||(r.D.posing>=.6);
+    // Ressources par pilier (Leni 12/12) : celle du pilier le plus faible en premier, les autres en dessous
+    (function(){var RES=[['suivi','res-suivi','Installe ton suivi','Ce qu\'il faut noter pour être prêt'],['analyse','res-analyse','Lis tes chiffres et ajuste','Prendre du recul chaque semaine'],['base','res-base','Ta base : plus long, pas impossible','Ton point de départ'],['vie','res-vie','Ton cadre de vie','Ta situation te permet-elle de te lancer ?'],['mental','res-mental','Ton projet et ton mental','Pourquoi, et comment tu vivras le résultat']];
+      var L=RES.slice().sort(function(a,b){return r.D[a[0]]-r.D[b[0]]});var bx=$('r-res-l');bx.innerHTML='';
+      L.forEach(function(q,n){var a=document.createElement('a');a.href='#'+q[1];if(n===0)a.className='first';a.innerHTML='<span>'+q[2]+'<small>'+q[3]+'</small></span>';
+        a.onclick=function(e){e.preventDefault();try{window.top.location.hash='#'+q[1]}catch(x){window.open('https://app.thelfmethod.com/#'+q[1],'_top')}};bx.appendChild(a)});
+      $('r-res-p').textContent='Commence par la première : c\'est ce qui te fera avancer le plus. Les autres restent là pour plus tard.';$('r-res').hidden=false})();
     $('r-review').hidden=CLIENT||r.dope;$('rv-minor').hidden=!r.mineur;
     $('r-client').hidden=!CLIENT;
 
