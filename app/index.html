@@ -598,7 +598,7 @@ svg[data-sc]{touch-action:pan-y;cursor:crosshair}.sc-b{position:fixed;z-index:95
 .cs-exc{padding:0 10px 10px;animation:csOuv .25s ease}@keyframes csOuv{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
 #cs .cs-ex.fini .cs-exn b{color:var(--doux)}#cs .cs-ex.fini .cs-cnt{background:var(--creme);color:var(--petrole)}
 #cs .cs-t,#cs .cs-s{grid-template-columns:22px 20px minmax(0,.95fr) minmax(0,1fr) minmax(0,1fr) 38px 26px}
-.cs-plus i{position:relative;width:14px;height:14px;transition:transform .25s cubic-bezier(.3,.7,.2,1)}.cs-plus i:before,.cs-plus i:after{content:'';position:absolute;left:6px;top:0;width:2px;height:14px;border-radius:2px;background:currentColor}.cs-plus i:after{transform:rotate(90deg)}.cs-plus.on i{transform:rotate(45deg)}
+/* v320 (Leni 12/12 23 h 01 : « laisser le bouton X comme bouton pour supprimer la séance (rouge) ») */#cs .cs-xstop{color:#C8553D;border-color:rgba(200,85,61,.5)}#cs .cs-xstop.arme{background:#C8553D;color:#FFFFFF;border-color:#C8553D}#apf{position:fixed;inset:0;z-index:10000;background:#192E33}#apf iframe{width:100%;height:100%;border:0;display:block}.cs-plus i{position:relative;width:14px;height:14px;transition:transform .25s cubic-bezier(.3,.7,.2,1)}.cs-plus i:before,.cs-plus i:after{content:'';position:absolute;left:6px;top:0;width:2px;height:14px;border-radius:2px;background:currentColor}.cs-plus i:after{transform:rotate(90deg)}.cs-plus.on i{transform:rotate(45deg)}
 #cs .cs-s button.cs-plus.plein{color:var(--creme)}
 .cs-sub{display:flex;gap:8px;align-items:flex-start;margin:4px 0 6px 46px;animation:csOuv .2s ease}.cs-rirl{display:flex;align-items:center;gap:6px;flex:none}.cs-rirl span{font-size:11px;letter-spacing:.06em;color:var(--doux)}.cs-rirl input{width:52px;text-align:center}.cs-sub textarea{flex:1;min-width:0;margin:0!important}
 :root{--m-p:#8DB8E8;--m-g:#9CCB8A;--m-l:#E3C26F}
@@ -5090,7 +5090,7 @@ function csCarte(pe,SL){
       '<button class="btn block" type="button" data-cs-save style="margin-top:12px">Enregistrer la séance</button><button class="btn ghost block" type="button" data-cs-back style="margin-top:8px">Revenir à la séance</button></div>'}
   if(c&&CS.mini)return '<div class="card cs cs-mini" id="cs"><div><div class="eyebrow">Séance en cours</div><b>'+esc(c.seance)+'</b> <small class="soft">commencée à '+esc(c.heure)+' · '+csDuree(c)+' min</small></div><button type="button" class="btn small" data-cs-reprendre>Reprendre</button></div>'+file;
   if(c){filmPrioCharge();var lieux=csLieux(SL);
-    return '<div class="card cs" id="cs"><div class="cs-top"><div><div class="eyebrow">Séance en cours</div><h3 style="margin:4px 0 0">'+esc(c.seance)+'</h3><small class="soft cs-heure">commencée à '+esc(c.heure)+'</small></div><span class="cs-tact"><details class="cpl-dm"><summary class="cpl-ib" aria-label="Plus d\'actions" title="Plus d\'actions">'+IC9.dots+'</summary><div class="cpl-dmc" role="menu"><button type="button" class="cpl-mi" role="menuitem" data-cs-stop>'+IC9.x+'<span>Abandonner la séance</span></button></div></details><button type="button" class="cpl-ib" data-cs-reduire aria-label="Fermer la séance (elle reste en cours)" title="Fermer : la séance reste en cours">'+IC9.x+'</button></span></div>'+
+    return '<div class="card cs" id="cs"><div class="cs-top"><div><div class="eyebrow">Séance en cours</div><h3 style="margin:4px 0 0">'+esc(c.seance)+'</h3><small class="soft cs-heure">commencée à '+esc(c.heure)+'</small></div><span class="cs-tact"><button type="button" class="cpl-ib cs-xstop" data-cs-stop aria-label="Supprimer la séance" title="Supprimer la séance">'+IC9.x+'</button><button type="button" data-cs-reduire hidden aria-label="Fermer la séance (elle reste en cours)"></button></span></div>'+
     '<label class="cs-lieu">'+IC.pin+'<input type="text" data-cs-lieu list="cs-lieux" value="'+esc(c.lieu||'')+'" placeholder="Lieu d\'entraînement (ta salle)" aria-label="Lieu d\'entraînement" autocomplete="off"></label><datalist id="cs-lieux">'+lieux.map(function(l){return '<option value="'+esc(l)+'">'}).join('')+'</datalist>'+
     (lieux.length>1?'<details class="cs-lx"><summary>Mes lieux ('+lieux.length+')</summary><div class="cs-lx-l">'+lieux.map(function(l){return '<button type="button" class="cs-pill'+(csLieuK(l)===csLieuK(c.lieu)?' plein':'')+'" data-cs-lx="'+esc(l)+'">'+esc(l)+'</button>'}).join('')+'</div></details>':'')+
     '<div class="cs-outils"><button type="button" class="cs-pill" data-cs-ech>'+IC.flamme+'<span>Échauffement</span></button><button type="button" class="cs-pill'+(c.commentaire?' plein':'')+'" data-cs-comt aria-expanded="'+(!!c.comOpen)+'">'+IC.note+'<span>Commentaire séance</span></button></div>'+
@@ -5184,7 +5184,7 @@ document.addEventListener('click',function(e){var t=e.target;
       if(ex.series.every(function(z){return z.w||z.ok})){var ixe=+ij[0],nx=c1.exos.findIndex(function(x,xi){return xi>ixe&&x.series.some(function(z){return !z.w&&!z.ok})});c1.exos.forEach(function(x,xi){if(x.ouv===undefined)x.ouv=xi===CS.auto});ex.ouv=false;if(nx>=0)c1.exos[nx].ouv=true}/* v211 (Leni 05/12 : « en uni le temps de repos est pas divisé en deux entre les deux ») : côté G puis D = le repos prévu coupé en deux, une moitié après chaque côté */if(!q.w)c1.reposFin=Date.now()+Math.round((csSecs(ex.rep)||120)*(q.cote==='G'||q.cote==='D'?0.5:1))*1000}else q.ok=false;
     csEcrit(CS_K,c1);csRendu();csReposMaj();return}
   if(t.closest('[data-cs-renvoi]')){csEnvoie();return}
-  var st=t.closest('[data-cs-stop]');if(st){if(Date.now()-CS.stop>4000){CS.stop=Date.now();(st.querySelector('span')||st).textContent='Touche encore pour effacer cette séance';return}csEcrit(CS_K,null);csReposMaj();csRendu();toast('Séance effacée');return}
+  var st=t.closest('[data-cs-stop]');if(st){if(Date.now()-CS.stop>4000){CS.stop=Date.now();var sp=st.querySelector('span');if(sp)sp.textContent='Touche encore pour effacer cette séance';else{st.classList.add('arme');toast('Touche encore la croix pour supprimer la séance');setTimeout(function(){st.classList.remove('arme')},4000)}return}csEcrit(CS_K,null);csReposMaj();csRendu();toast('Séance effacée');return}
   if(t.closest('[data-cs-fin]')){var c3=csCours();if(!c3)return;if(!c3.exos.some(function(x){return x.series.some(function(q){return q.ok&&!q.w})})){toast('Valide au moins une série avec ✓');return}c3.etape='fin';csEcrit(CS_K,c3);csRendu();window.scrollTo(0,0);return}
   if(t.closest('[data-cs-back]')){var cb=csCours();if(cb){delete cb.etape;csEcrit(CS_K,cb);csRendu()}return}
   var rs=t.closest('[data-cs-res]');if(rs){var cr=csCours();if(!cr)return;var v=+rs.getAttribute('data-cs-res');cr.ressenti=cr.ressenti===v?null:v;csEcrit(CS_K,cr);$$('[data-cs-res]').forEach(function(b){b.classList.toggle('on',+b.getAttribute('data-cs-res')===cr.ressenti)});return}
@@ -7081,7 +7081,7 @@ function remonter(){window.scrollTo(0,0);requestAnimationFrame(function(){window
 var NIV1=['accueil','appel','demarrer','formation','ressources','coach'];
 var PARENT={prepa:'accueil',paiements:'accueil',guides:'accueil',contact:'accueil',connexion:'accueil',notifs:'accueil',parametres:'notifs',bikini:'ressources',echauffement:'ressources',mobilite:'ressources',parrainage:'ressources'};
 var PILE=[];
-function sousEtat(v){if(v==='suivi'){var r=$('#cs [data-cs-reduire]');return r&&r.offsetParent!==null?r:null}var sel={formation:'#lfa-home',appel:'#rdv-back'}[v],b=sel&&$(sel);return b&&b.offsetParent!==null?b:null}
+function sousEtat(v){if(v==='suivi'){var r=$('#cs [data-cs-reduire]'),cs=$('#cs');return r&&cs&&cs.offsetParent!==null?r:null}var sel={formation:'#lfa-home',appel:'#rdv-back'}[v],b=sel&&$(sel);return b&&b.offsetParent!==null?b:null}
 function majRetour(){var v=document.body.dataset.vue;$('#retour').hidden=NIV1.indexOf(v)>=0&&!sousEtat(v)}
 function parentDe(v){if(FICHES[v])return 'ressources';if(OUTILS[v])return ($('#outil-back').getAttribute('href')||'#guides').slice(1);return PARENT[v]||TAB_DE[v]||'accueil'}
 function retour(){
@@ -7107,11 +7107,11 @@ document.addEventListener('click',function(e){
   var vc=e.target.closest('[data-vue-choix]');if(vc&&MOI.role==='coach'){e.preventDefault();coAller('reglages');setTimeout(function(){var k=$('.co-vue');if(k){k.scrollIntoView({behavior:'smooth',block:'center'});k.classList.add('flash');setTimeout(function(){k.classList.remove('flash')},1600)}},120);return}
   var b=e.target.closest('[data-apercu]');if(b&&MOI.role==='coach'){var t=b.getAttribute('data-apercu'),a={role:t==='visiteur'?'visiteur':'eleve'};
     if(t==='choisi'){a.email=$('#apercu-el').value;if(!a.email){toast('Choisis un élève');return}}
-    try{sessionStorage.setItem('lf-apercu',JSON.stringify(a))}catch(er){toast('Aperçu indisponible');return}
+    if(apfOuvre(a))return;try{sessionStorage.setItem('lf-apercu',JSON.stringify(a))}catch(er){toast('Aperçu indisponible');return}
     location.hash='#accueil';location.reload();return}
-  if(e.target.closest('#apercu-x,[data-sortie]')){e.preventDefault();try{sessionStorage.removeItem('lf-apercu');sessionStorage.removeItem('lf-athlete');localStorage.removeItem('lf-athlete')}catch(er){}location.hash='#coach';location.reload();return}
+  if(e.target.closest('#apercu-x,[data-sortie]')){e.preventDefault();if(window.parent!==window&&APF_DANS){try{window.parent.postMessage('lf-apf-ferme',location.origin)}catch(er){}return}try{sessionStorage.removeItem('lf-apercu');sessionStorage.removeItem('lf-athlete');localStorage.removeItem('lf-athlete')}catch(er){}location.hash='#coach';location.reload();return}
   if(e.target.closest('[data-athlete]')&&MOI.role==='coach'){try{sessionStorage.setItem('lf-athlete','1');localStorage.setItem('lf-athlete','1')}catch(er){toast('Indisponible sur ce navigateur');return}location.hash='#accueil';location.reload();return}
-  var vo=e.target.closest('[data-voir]');if(vo&&MOI.role==='coach'){try{sessionStorage.setItem('lf-apercu',JSON.stringify({role:'eleve',email:vo.getAttribute('data-voir')}))}catch(er){toast('Aperçu indisponible');return}location.hash='#accueil';location.reload();return}
+  var vo=e.target.closest('[data-voir]');if(vo&&MOI.role==='coach'){if(apfOuvre({role:'eleve',email:vo.getAttribute('data-voir')}))return;try{sessionStorage.setItem('lf-apercu',JSON.stringify({role:'eleve',email:vo.getAttribute('data-voir')}))}catch(er){toast('Aperçu indisponible');return}location.hash='#accueil';location.reload();return}
   var bf=e.target.closest('[data-bof]');if(bf&&MOI.role==='coach'){coAller('bilans');biOuvre(+bf.getAttribute('data-bof'));setTimeout(function(){var c=$('#co-bilan');if(c)c.scrollIntoView({behavior:'smooth',block:'start'})},80);return}
 });
 window.addEventListener('hashchange',route);
@@ -7903,6 +7903,16 @@ function cppFicheHtml(x){var t=document.createElement('div');t.innerHTML=coCarte
       bloc('reglages','Réglages de l\'élève','ce qu\'il voit, mode recharge',coRgl(x).replace('<details class="co-et co-rgl"','<details class="co-et co-rgl" open')+coRecharge(x))+
       bloc('mesures','Mesures et photos','poids, charges, photos, micros',coSuivi(x)+coCourbes(x)+coPhotos(x)+coRepasPh(x)+coNutri(x))+
     '</div></div></div>'}
+/* v320 (Leni 12/12 23 h 08 : « si je filme un bilan ou un onboarding et que je passe sur voir son app, ça s'arrête pas ? ») :
+   pendant un enregistrement d'écran de l'app (REC) ou avec la bulle caméra (CAM), « Voir son app » ne recharge plus la page (ce qui coupait tout) :
+   l'app de l'élève s'ouvre par-dessus, dans un cadre ; la croix de l'aperçu referme le cadre et l'enregistrement continue. */
+var APF_DANS=false;try{APF_DANS=window.parent!==window&&/[?&]apf=1/.test(location.search)}catch(e){}
+function apfOuvre(a){if(!(typeof REC!=='undefined'&&REC)&&!(typeof CAM!=='undefined'&&CAM&&CAM.getTracks))return false;
+  try{sessionStorage.setItem('lf-apercu',JSON.stringify(a))}catch(er){return false}
+  var o=$('#apf');if(o)o.remove();o=document.createElement('div');o.id='apf';o.innerHTML='<iframe title="App de l\'élève" src="./?apf=1#accueil"></iframe>';document.body.appendChild(o);
+  var c=$('#bi-cam');if(c)c.style.zIndex='10001';return true}
+function apfFerme(){var o=$('#apf');if(o)o.remove();try{sessionStorage.removeItem('lf-apercu')}catch(e){}var c=$('#bi-cam');if(c)c.style.zIndex=''}
+window.addEventListener('message',function(e){if(e.origin===location.origin&&e.data==='lf-apf-ferme')apfFerme()});
 /* « Voir son app » ou « Faire son bilan » depuis la fiche : on referme la page en grand derrière */
 document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('.cpp [data-voir],.cpp [data-bof]');if(!t)return;if(t.hasAttribute('data-bof'))CPP_RET={em:CPP.em,ong:CPP.ong};setTimeout(function(){if(CPP.node)cppFerme()},0)},true);
 var CPP_RET=null;var _biFerme255=biFerme;biFerme=function(){var avait=document.body.classList.contains('bi-focus');var r=_biFerme255.apply(this,arguments);
