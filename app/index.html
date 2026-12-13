@@ -1708,6 +1708,7 @@ footer{font-size:11px;color:var(--doux);text-align:center;padding-top:4px}
 
 
 
+
 /*CLAIR-AUTO-DEBUT*/
 :where(body.clair:not([data-role=coach])) .maj-b:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){background:#192E33;color:#EBE3D0}
 :where(body.clair:not([data-role=coach])) .maj-b [data-maj]:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){background:#EBE3D0!important;color:#192E33!important}
@@ -7091,7 +7092,7 @@ var NIV1=['accueil','appel','demarrer','formation','ressources','coach'];
 var PARENT={prepa:'accueil',paiements:'accueil',guides:'accueil',contact:'accueil',connexion:'accueil',notifs:'accueil',parametres:'notifs',bikini:'ressources',echauffement:'ressources',mobilite:'ressources',parrainage:'ressources'};
 var PILE=[];
 function sousEtat(v){if(v==='suivi'){var r=$('#cs [data-cs-reduire]');return r&&r.offsetParent!==null?r:null}var sel={formation:'#lfa-home',appel:'#rdv-back'}[v],b=sel&&$(sel);return b&&b.offsetParent!==null?b:null}
-function majRetour(){var v=document.body.dataset.vue;$('#retour').hidden=NIV1.indexOf(v)>=0&&!sousEtat(v)}
+function majRetour(){var v=document.body.dataset.vue;$('#retour').hidden=(NIV1.indexOf(v)>=0||v==='guides'&&!aAcces())&&!sousEtat(v)}
 function parentDe(v){if(FICHES[v])return 'ressources';if(OUTILS[v])return ($('#outil-back').getAttribute('href')||'#guides').slice(1);return PARENT[v]||TAB_DE[v]||'accueil'}
 function retour(){
   var v=document.body.dataset.vue,s=sousEtat(v);
