@@ -275,13 +275,15 @@ if(typeof scA!=='function'||(courbe([{d:'2026-11-01',v:80},{d:'2026-11-08',v:79}
     const snap=()=>p.evaluate(()=>location.hash+'|'+(document.body.dataset.imprime||'')+'|'+document.body.innerHTML.length+'|'+document.body.innerHTML.slice(0,5000).length+'|'+[...document.querySelectorAll('main.view:not([hidden]),.voile:not([hidden]),.toast.on')].map(e=>e.id+e.className+e.innerHTML.length).join(','));
     const muets=[];
     if(await p.evaluate(()=>{const d=document.querySelector('.tabs a[data-tab="demarrer"]');return d&&getComputedStyle(d).display!=='none'}))muets.push('onglet Démarrer visible pour le visiteur (Leni 03/12 : caché)');
-    /* 12/12 : plus d'onglet Ressources pour le visiteur (tout le gratuit est sur l'accueil) */
+    /* 13/12 (Leni, carte) : visiteur = Test / Appel / Formation / Ressources ; l'ancien onglet élève « ressources » reste caché */
     if(await p.evaluate(()=>{const d=document.querySelector('.tabs a[data-tab="ressources"]');return d&&getComputedStyle(d).display!=='none'}))muets.push('onglet Ressources visible pour le visiteur (Leni 12/12 : doublon de l\'accueil)');
-    if(!(await p.evaluate(()=>!!document.querySelector('#v-accueil #gratuit #guides-list'))))muets.push('section Gratuit absente de l\'accueil visiteur');
-    for(const t of ['accueil','appel','formation']){
+    if(!(await p.evaluate(()=>!!document.querySelector('#v-guides #gratuit #guides-list'))))muets.push('section Gratuit absente de l\'onglet Ressources visiteur (Leni 13/12)');
+    if(!(await p.evaluate(()=>!!document.querySelector('#v-accueil #acc-test #pt'))))muets.push('test absent de la page d\'ouverture visiteur (Leni 13/12)');
+    if(await p.evaluate(()=>[...document.querySelectorAll('.tabs nav a')].filter(a=>a.offsetWidth).map(a=>a.getAttribute('data-tab')).join(',')!=='test,appel,formation,guides'))muets.push('onglets visiteur différents de Test / Appel / Formation / Ressources (Leni 13/12)');
+    for(const t of ['test','appel','formation','guides']){
       await p.evaluate(()=>{location.hash='#accueil';route();document.getElementById('verrou').hidden=true});await p.waitForTimeout(200);
       const avant=await snap();await p.click('.tabs a[data-tab="'+t+'"]');await p.waitForTimeout(350);
-      if(t!=='accueil'&&(await snap())===avant)muets.push('onglet '+t);
+      if(t!=='test'&&(await snap())===avant)muets.push('onglet '+t);
     }
     for(const v of ROLES.visiteur){
       await p.evaluate(v=>{location.hash='#'+v;route();document.getElementById('verrou').hidden=true},v);await p.waitForTimeout(300);
