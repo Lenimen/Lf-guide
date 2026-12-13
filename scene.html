@@ -801,6 +801,8 @@ body{background:#192E33;margin:0}
     $('o-c').textContent="Si tu démarres mon accompagnement (payant, le prix se voit en appel) et que tu montes sur scène en 2027 dans une fédération naturelle testée, je rembourse tes frais de compète (licence, inscription, test antidopage, tan) jusqu'à 400 €, sur reçus après la scène.";
     $('o-c').hidden=tard||CLIENT;$('cta-app').hidden=CLIENT;
     show('s-road');
+    /* v324 (Leni 13/12, statut athlète) : fait dans l'app par un élève connecté, le résultat (verdict, catégorie, échéance, points à renforcer) part sur sa fiche ; rien d'autre (ni santé, ni réponses brutes) */
+    try{if(window.parent!==window&&window.parent.LF_TEST_PRET)window.parent.LF_TEST_PRET({verdict:r.verdict,categorie:$('r-cat').textContent,echeance:$('r-when').textContent,a_renforcer:(r.gaps||[]).join(' ; ')})}catch(err){}
     return r;
   }
 

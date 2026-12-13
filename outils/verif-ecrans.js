@@ -759,6 +759,18 @@ for(const W of [390,1280]){const p=await b.newPage({viewport:{width:W,height:900
     w.querySelector('[data-tl-add="ph"]').click();await new Promise(r=>setTimeout(r,50));if(cppObjD(cppX()).phases.length!==4)return 'timeline : + Phase ne marche pas';
     if(document.documentElement.scrollWidth>innerWidth+1)return 'timeline : la page déborde';return ''});if(r11)o.push(r11);
   await p.screenshot({path:path.join(OUT,'v264-timeline-1440.png')});
+  /* v324 statut athlète (Leni 13/12) : athlètes en tête, badge J-xxx, missions prépa datées depuis la compète, bouton dans la fiche, carte élève */
+  const r324=await p.evaluate(async()=>{if(typeof athEst!=='function')return 'statut athlète : code absent';
+    const d=new Date(Date.now()+120*864e5).toISOString().slice(0,10),A={email:'a@x',prenom:'A',reglages:{statut:'prepa',objectif:{titre:'Lion Cup',date:d}},_pr:[]},B={email:'b@x',prenom:'B',reglages:{}},C={email:'c@x',prenom:'C',reglages:{statut:'prepa'},_pr:[]};
+    if(!(athRang(A)<athRang(C)&&athRang(C)<athRang(B)))return 'statut athlète : ordre de priorité faux';if(!/J-120/.test(athBadge(A)))return 'statut athlète : badge J-xxx absent ('+athBadge(A)+')';if(athBadge(B))return 'statut athlète : badge sur un non-athlète';
+    if(!/data-ath="1"/.test(coForm(B))||!/data-ath="0"/.test(coForm(A)))return 'statut athlète : bouton absent de la fiche';
+    const L=[];const sb0=window.sb;window.sb=sb={from:()=>({insert:r=>{L.push(...r);return {select:()=>Promise.resolve({data:r.map((z,i)=>Object.assign({id:900+i},z))})}},update:()=>({eq:()=>Promise.resolve({})})})};const R0=MOI.role;MOI.role='coach';const ap=APERCU;
+    try{ATH_SYNC={};await athSync(A)}finally{window.sb=sb=sb0;MOI.role=R0}
+    const lic=L.filter(z=>/^Prendre ta licence/.test(z.titre))[0],sc=L.filter(z=>z.scene)[0],ex=L.filter(z=>/Exfolier/.test(z.titre))[0];
+    if(!lic||!sc||!ex)return 'statut athlète : missions prépa non posées ('+L.length+')';const att=new Date(Date.parse(d+'T12:00:00')-112*864e5).toISOString().slice(0,10);if(lic.jour!==att)return 'statut athlète : licence pas 16 semaines avant ('+lic.jour+')';
+    if(ex.jour!==new Date(Date.parse(d+'T12:00:00')-2*864e5).toISOString().slice(0,10))return 'statut athlète : exfoliation pas 2 jours avant';if(L.some(z=>/essai du tan/i.test(z.titre)))return 'statut athlète : essai du tan retiré par Leni (13/12)';
+    const e0=MOI.eleve;MOI.eleve={reglages:{statut:'prepa',objectif:{titre:'Lion Cup',date:d}}};ATH_EL.l=L.map((z,i)=>Object.assign({id:i},z,{jour:z.jour}));const h=athElHtml();MOI.eleve=e0;
+    if(!/Athlète · J-120/.test(h)||!/Missions prépa/.test(h)||!/data-ath-mp/.test(h)||!/À venir/.test(h))return 'statut athlète : carte élève incomplète';return ''});if(r324)o.push(r324);
   const r12=await p.evaluate(async()=>{const x=cppX();x._bi=[{id:987,semaine_du:'2026-12-07',pense_bete:'baisser les glucides'}];cppOnglet('entr');const t=document.querySelector('.cpp .cpp-side [data-cpb="987"]');if(!t||!t.offsetParent)return 'pense-bête absent de la colonne de droite';if(t.value!=='baisser les glucides')return 'pense-bête : texte du bilan non repris';
     cppOnglet('bilan');await new Promise(r=>setTimeout(r,50));if(document.getElementById('bi-pb'))return 'pense-bête flottant encore affiché en grand écran';if(msgIni('Hugo (eichenlaub.hug)')!=='H')return 'initiales : '+msgIni('Hugo (eichenlaub.hug)');return ''});if(r12)o.push(r12);
   const r13=await p.evaluate(async()=>{const w=ms=>new Promise(r=>setTimeout(r,ms));cppOnglet('nutri');await w(250);const n=CPP.node;const c2=n.querySelector('[data-cpl2]');if(!c2)return 'nutrition : colonnes ON/OFF absentes';if(c2.querySelectorAll('.cpl[data-cplv]').length!==2)return 'nutrition : il faut 2 colonnes ON et OFF';
