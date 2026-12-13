@@ -625,12 +625,19 @@
       ]},
     p03:{
       code:'P03',f:3,draft:true,title:"Le déroulé d'une prépa, semaine par semaine",time:'15 min',
-      goal:"À la fin, tu vois ta prépa sur une ligne du temps, avec ce qu'on décide à chaque étape.",
+      goal:"À la fin, tu vois ta prépa sur une timeline, avec ce qu'on décide à chaque étape.",
       lessons:[
-        {t:"La ligne du temps type",proof:'Méthode LF',html:
-          "<ul class='plain'><li><b>Départ</b> : déficit plus grand, beaucoup de pas.</li><li><b>Milieu</b> : déficit qui diminue, premiers tests de recharge quand tu es assez sec.</li><li><b>Dernières semaines</b> : déficit plus petit, refeeds ou diet breaks, posing intensif.</li><li><b>Peak week</b>, puis <b>scène</b>.</li></ul>",
-          quiz:{q:"Tu es à 9 semaines du show et tu n'as encore fait aucun test de recharge. Que priorises-tu ?",o:["J'attends la peak week : le test se fait directement dessus","Je planifie des fenêtres de test dès que je suis assez sec pour lire le résultat","Je teste la veille du show pour ne pas perturber la prépa"],a:1,
-            fb:"On teste pendant la prépa ce qu'on fera en peak week, dès que tu es assez sec pour lire la réponse. Le protocole se construit à partir de tes tests, pas le jour même."}},
+        {t:"La timeline type d'une prépa",proof:'Méthode LF',html:
+          "<p>Repère pour une prépa de 16 à 24 semaines. Les durées bougent avec ton point de départ, ta vitesse de perte et ton calendrier : c'est une trame, pas un calendrier figé. Exemple sur <b>20 semaines</b>.</p>"+
+          "<ul class='plain'>"+
+          "<li><b>Départ (semaines 20 à 15)</b> : déficit le plus grand, beaucoup de pas, cardio léger si besoin. Tu fixes tes repères : pesée standardisée, mensurations, photos, première série de prises de sang. Tu passes à la suite quand la tendance de poids suit la vitesse prévue sur 2 à 3 semaines.</li>"+
+          "<li><b>Milieu (semaines 14 à 9)</b> : le déficit diminue à mesure que tu t'approches de la cible ; premiers diet breaks ou refeeds planifiés si la fatigue et la faim montent ; premiers tests de recharge dès que tu es assez sec pour lire le résultat. Tu passes à la suite quand ta masse grasse baisse sur photos et mensurations, et que tu tiens encore tes séances.</li>"+
+          "<li><b>Dernières semaines (semaines 8 à 2)</b> : déficit plus petit, bilans resserrés (à moins de 12 semaines, pas de grosse modification en une fois), refeeds ou diet breaks selon ta réponse, posing intensif avec ta vidéo envoyée au bilan, essais de tenue et de bronzage. Tu passes à la suite quand ton look est proche de la scène et que tes tests de recharge ont donné une réponse claire.</li>"+
+          "<li><b>Peak week (semaine 1)</b> : dissiper la fatigue, appliquer le protocole construit sur tes tests, répéter le posing.</li>"+
+          "<li><b>Scène</b>, puis les premiers jours de sortie de prépa.</li></ul>"+
+          "<p class='key'>Ce qu'on décide à chaque phase : le déficit, les pas et le cardio, les refeeds et diet breaks, les recharges, le posing, les photos et les bilans. Jamais une décision sur un seul jour.</p>",
+          quiz:{q:"Tu es à 8 semaines du show. Ta tendance de poids stagne depuis deux semaines, tes séances tiennent bien, ta pesée est bien standardisée. Que fais-tu ?",o:["Je baisse les calories de 300 d'un coup pour rattraper le retard","Je regarde la tendance sur plusieurs semaines avec les mensurations et les photos, puis je décide d'un petit ajustement plutôt que d'une grosse baisse","Je lance un refeed d'office pour relancer la perte"],a:1,
+            fb:"À moins de 12 semaines, on évite les grosses modifications en une seule fois. On confirme d'abord la stagnation sur la tendance, les mensurations et les photos, puis on ajuste petit. Un refeed se planifie sur la fatigue et la faim, pas pour relancer la balance."}},
         {t:"Les critères d'ajustement du plan",proof:'Méthode LF',html:
           "<p>Tendance du poids sur la semaine, pesée standardisée (même tenue, même heure, mêmes conditions), mensurations, photos, performances, cycle chez les femmes.</p>"+
           "<p class='key'>Jamais une décision sur un seul jour.</p>"+
@@ -647,17 +654,36 @@
           "<p>Un plateau d'une semaine n'est souvent pas un plateau : la rétention d'eau peut masquer une perte de masse grasse.</p>"},
         {t:"Adapter la prépa aux contraintes du quotidien",proof:'Stratégie LF',html:
           "<p>Repas à l'extérieur, travail, vie sociale, faim, jours durs : on les anticipe. Tu préviens Leni à l'avance, il adapte la journée.</p>"},
-        {t:"Action : ta ligne du temps",proof:'Stratégie LF',action:true,html:"<p>Trace ta prépa, de la date du show jusqu'à aujourd'hui.</p>",
+        {t:"Action : ta timeline",proof:'Stratégie LF',action:true,html:"<p>Trace ta prépa, de la date du show jusqu'à aujourd'hui.</p>",
           builder:[["Date du show",""],["Début de la sèche","Combien de semaines."],["Fenêtres de test","À quelles semaines."],["Événements à prévoir","Vacances, fêtes, travail."]],
           after:"<p>Envoie-la dans ton prochain retour.</p>"}
       ]},
     p04:{
       code:'P04',f:3,draft:true,title:'Poses, transitions et présentation',time:'15 min',
-      goal:"À la fin, tu connais l'ordre officiel de ta catégorie, tu travailles tes transitions et tu sais te filmer pour ton bilan.",
+      goal:"À la fin, tu connais l'ordre officiel de ta catégorie et les commandes de scène en anglais, tu travailles tes transitions et tu sais te filmer pour ton bilan.",
       lessons:[
-        {t:"L'ordre des poses",proof:'Méthode LF',html:
-          "<p><b>Bodybuilding</b> : quarts de tour relâchés, double biceps face, lat spread face, side chest gauche, side triceps gauche, double biceps dos, lat spread dos, side chest droit, side triceps droit, retour face, abs and thighs, most muscular.</p>"+
-          "<p>Chaque catégorie a son ordre : pour les hommes, le <a href='#posing'>guide posing</a> donne placements et erreurs ; pour le bikini, la leçon suivante.</p>"},
+        {t:"L'ordre des poses, avec leurs noms anglais",proof:'Méthode LF',html:
+          "<p>Sur scène, le head judge annonce les poses <b>en anglais</b>, une par une. La langue dépend de la fédération et du head judge, mais tu dois connaître les noms anglais de toutes tes poses et <b>les apprendre par cœur</b> avant ta prépa.</p>"+
+          "<p><b>Bodybuilding, ordre WNBF le plus souvent annoncé</b> (critères de jugement 2026) :</p>"+
+          "<ol class='plain'><li><b>Quarter turns, relaxed</b> : quarts de tour relâchés (face, côté, dos, côté, face)</li><li><b>Front double biceps</b> : double biceps de face</li><li><b>Front lat spread</b> : lat spread de face</li><li><b>Side chest</b>, côté gauche (ton côté gauche face aux juges)</li><li><b>Side triceps</b>, côté gauche</li><li><b>Rear double biceps</b> : double biceps de dos</li><li><b>Rear lat spread</b> : lat spread de dos</li><li><b>Side chest</b>, côté droit (selon la consigne du head judge)</li><li><b>Side triceps</b>, côté droit</li><li><b>Back to the front</b> : retour de face</li><li><b>Abs and thighs</b></li><li><b>Most muscular</b> : parfois optionnel</li></ol>"+
+          "<p>L'ordre peut varier selon la fédération et le show : demande-le au briefing. Pour les hommes, le <a href='#posing'>guide posing</a> donne placements et erreurs ; pour le bikini, la leçon suivante.</p>"},
+        {t:"Le vocabulaire de la scène",proof:'Méthode LF',html:
+          "<p>Les commandes arrivent en anglais et vite. Les formulations exactes changent selon la fédération et le head judge : l'important est de reconnaître chaque expression et de savoir quoi faire sans réfléchir.</p>"+
+          "<table class='tb'><thead><tr><th>Tu entends</th><th>Traduction</th><th>Ce que tu fais</th></tr></thead><tbody>"+
+          "<tr><td>Quarter turn right / left</td><td>Quart de tour à droite / à gauche</td><td>Un quart de tour dans le sens que le juge indique ; sans précision, tu tournes vers la droite, la règle habituelle</td></tr>"+
+          "<tr><td>Face the judges / face the front</td><td>Face aux juges</td><td>Tu te présentes de face, hanches et orteils vers les juges</td></tr>"+
+          "<tr><td>Face to back</td><td>De face à dos</td><td>Tu passes de face à dos en tournant vers la droite (deux quarts de tour)</td></tr>"+
+          "<tr><td>Back to the front</td><td>Retour de face</td><td>Tu reviens de face en tournant vers la droite</td></tr>"+
+          "<tr><td>Please relax</td><td>Relâchez</td><td>Tu relâches la pose, tu restes en place et tu gardes une posture propre</td></tr>"+
+          "<tr><td>Step forward / step back</td><td>Un pas en avant / en arrière</td><td>Un pas net, puis tu te replaces et tu attends la pose suivante</td></tr>"+
+          "<tr><td>Switch places</td><td>Changez de place</td><td>Tu rejoins la position indiquée, sans te précipiter, face aux juges</td></tr>"+
+          "<tr><td>Line up</td><td>Mettez-vous en ligne</td><td>Tu te places dans la ligne avec les autres athlètes, de face</td></tr>"+
+          "<tr><td>Leave the stage</td><td>Quittez la scène</td><td>Tu sors dans le calme, sans relâcher ta tenue avant d'être hors de vue</td></tr>"+
+          "</tbody></table>"+
+          "<p>Les poses se retiennent avec leurs noms de la leçon précédente : <b>front double biceps, front lat spread, side chest, side triceps, rear double biceps, rear lat spread, abs and thighs, most muscular</b>.</p>"+
+          "<p class='key'>Pour ta prépa : apprends toutes ces commandes en anglais, comme tes poses. Entraîne-toi en les faisant lire à voix haute par quelqu'un pendant que tu enchaînes.</p>",
+          quiz:{q:"Au deuxième round, le head judge dit « face to back » puis « please relax », puis « step forward ». Que fais-tu ?",o:["Je tourne à gauche pour passer de face à dos, je relâche, j'avance d'un pas","Je tourne vers la droite jusqu'au dos, je relâche en gardant une posture propre, puis je fais un pas en avant et j'attends la suite","Je tourne vers la droite jusqu'au dos, je quitte la scène, puis j'avance d'un pas"],a:1,
+            fb:"Face to back se fait vers la droite, please relax = tu relâches sans te laisser aller, step forward = un pas en avant. Quitter la scène, c'est « leave the stage », une autre commande."}},
         {t:"Bikini : ce que jugent la WNBF et le NPC",proof:'Méthode LF',html:
           "<p>Les juges ne notent pas « une jolie pose » : ils notent une pose <b>conforme au règlement de ta fédération</b>. En WNBF, la présentation compte pour la moitié de la note.</p>"+
           "<ul class='plain'><li><b>WNBF</b> : deux rounds à 50/50. Fitness &amp; Balance (épaules rondes, abdos dessinés, jambes aux lignes douces, fessiers fermes, silhouette en X, dos large, muscles séparés sans stries) et Physical Appearance (présentation, maîtrise du posing, tenue, bronzage, transitions fluides). Tu es jugée par rapport au standard pro, pas aux autres filles du plateau.</li>"+
