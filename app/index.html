@@ -6037,7 +6037,7 @@ function bilanRendu(l){var box=$('#co-bilan');if(!box)return;var it=[];if(!RECS_
     it.map(function(o){var b=o.b,x=o.x,p=progression(x),na=(x._ex||[]).filter(function(e){return !e.corrige_le}).length,r=[];
       if(b.poids)r.push(nb(b.poids)+' kg');if(b.seances!=null)r.push(b.seances+'/'+(b.seances_obj||'–')+' séances');if(b.diete!=null)r.push('diète '+b.diete+' %');
       if(p&&p.al.length)r.push(p.al.length+' alerte'+(p.al.length>1?'s':'')+' entraînement');if(na)r.push(na+' vidéo'+(na>1?'s':'')+' à corriger');
-      return '<button class="bi-li" type="button" data-bo="'+b.id+'"><span><b>'+esc(x.prenom)+athBadge(x)+(x.test?' <span class="pa-s">faux élève</span>':'')+'</b><small>'+(x._sem?'S'+x._sem+' · ':'')+'semaine du '+jourCourt(b.semaine_du)+(b.pense_bete?' · pense-bête commencé':'')+'</small><small class="soft">'+esc(r.join(' · '))+'</small></span><span class="bi-go">Ouvrir →</span></button>'}).join('')+'</div>';return}
+      return '<button class="bi-li" type="button" data-bo="'+b.id+'"><span><b>'+esc(x.prenom)+athBadge(x)+(athSerre(x)?' <span class="ath-b">à traiter ce soir</span>':'')+(x.test?' <span class="pa-s">faux élève</span>':'')+'</b><small>'+(x._sem?'S'+x._sem+' · ':'')+'semaine du '+jourCourt(b.semaine_du)+(b.pense_bete?' · pense-bête commencé':'')+'</small><small class="soft">'+esc(r.join(' · '))+'</small></span><span class="bi-go">Ouvrir →</span></button>'}).join('')+'</div>';return}
   /* v187 (Leni 04/12 03 h 21, testé sur Maxime) : page bilan refaite sur le modèle de Fitbrothers. Cartes séparées ; poids de la semaine avec moyenne, plus bas, écart et chaque pesée ;
      commentaires de l'élève en blocs aérés ; cases « note moyenne + jours renseignés » ; courbes dans leur carte ; graphique d'entraînement toujours présent, même vide ;
      cases photos selon la catégorie de l'élève ; pense-bête flottant redimensionnable ; bouton Discussion ; dessin à l'écran ; sur iPad et iPhone, pas de capture d'écran web (Centre de contrôle). */
@@ -9329,6 +9329,8 @@ function athJ(x){var d=athDate(x);if(!d)return null;return Math.round((Date.pars
 function athRang(x){if(!athEst(x))return 1e6;var j=athJ(x);return j!=null&&j>=0?j:1e5}
 function athLib(x){var j=athJ(x);return 'Athlète'+(j!=null&&j>=0?' · J-'+j:'')}
 function athBadge(x){return athEst(x)?' <span class="ath-b">'+esc(athLib(x))+'</span>':''}
+/* Leni 13/12 19 h 01 : à 12 semaines ou moins de la compète, bilans le mercredi ET le dimanche, traités le soir même (les autres le lendemain) */
+function athSerre(x){var j=athEst(x)?athJ(x):null;return j!=null&&j>=0&&j<=84}
 function athParEmail(em){return (CO.l||[]).filter(function(y){return y.email===em})[0]}
 /* missions prépa : posées dans prepa_etapes (detail = « Mission prépa »), datées depuis la date de la compète ; sans date, seulement celles « dès la bascule » */
 var ATH_SYNC={};
