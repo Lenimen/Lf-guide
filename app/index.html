@@ -273,7 +273,7 @@ a.line:active{transform:scale(.985);background:var(--carte-2)}
 .pa-l:last-child{border-bottom:0}
 .pa-c{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--filet);font-size:14px}.pa-c b{overflow-wrap:anywhere}.pa-c:last-child{border-bottom:0}
 .pa-l b{font-size:15px}.pa-l small{grid-column:1/-1;color:var(--doux);font-size:13px}
-.ath-b{display:inline-block;margin-left:6px;font-family:var(--body,inherit);font-size:11px;font-weight:700;letter-spacing:.03em;padding:2px 8px;border-radius:999px;background:var(--creme,#EBE3D0);color:var(--petrole,#192E33);vertical-align:middle;white-space:nowrap}.ath-mp .ath-av summary{cursor:pointer;font-size:13px;font-weight:600;padding:8px 0 4px}.ath-el h3{margin:4px 0}
+.ath-b{display:inline-block;margin-left:6px;font-family:var(--body,inherit);font-size:11px;font-weight:700;letter-spacing:.03em;padding:2px 8px;border-radius:999px;background:var(--creme,#EBE3D0);color:var(--petrole,#192E33);vertical-align:middle;white-space:nowrap}.ath-mp .ath-av summary{cursor:pointer;font-size:13px;font-weight:600;padding:8px 0 4px}.ath-el h3{margin:4px 0}.ath-q summary,.ath-notes summary{cursor:pointer;font-weight:600;font-size:14px;padding:6px 0}.ath-q fieldset{border:0;padding:0;margin:0}.ath-q legend{font-size:13px;font-weight:600;margin-bottom:2px}.ath-q textarea,.ath-notes textarea{width:100%;min-width:0;box-sizing:border-box}.ath-notes .row{flex-wrap:wrap;gap:6px}.ath-nt p{margin:2px 0 0;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}
 .pa-s{font-size:12px;font-weight:700;letter-spacing:.04em;padding:4px 10px;border-radius:999px;background:var(--lueur);border:1px solid var(--filet);white-space:nowrap}
 .pa-s.ok{background:rgba(235,227,208,.16)}.pa-s.ko{color:#E8B48A;border-color:rgba(232,180,138,.45)}
 .pa-l label{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--doux);white-space:nowrap}
@@ -6037,7 +6037,7 @@ function bilanRendu(l){var box=$('#co-bilan');if(!box)return;var it=[];if(!RECS_
     it.map(function(o){var b=o.b,x=o.x,p=progression(x),na=(x._ex||[]).filter(function(e){return !e.corrige_le}).length,r=[];
       if(b.poids)r.push(nb(b.poids)+' kg');if(b.seances!=null)r.push(b.seances+'/'+(b.seances_obj||'–')+' séances');if(b.diete!=null)r.push('diète '+b.diete+' %');
       if(p&&p.al.length)r.push(p.al.length+' alerte'+(p.al.length>1?'s':'')+' entraînement');if(na)r.push(na+' vidéo'+(na>1?'s':'')+' à corriger');
-      return '<button class="bi-li" type="button" data-bo="'+b.id+'"><span><b>'+esc(x.prenom)+athBadge(x)+(x.test?' <span class="pa-s">faux élève</span>':'')+'</b><small>'+(x._sem?'S'+x._sem+' · ':'')+'semaine du '+jourCourt(b.semaine_du)+(b.pense_bete?' · pense-bête commencé':'')+'</small><small class="soft">'+esc(r.join(' · '))+'</small></span><span class="bi-go">Ouvrir →</span></button>'}).join('')+'</div>';return}
+      return '<button class="bi-li" type="button" data-bo="'+b.id+'"><span><b>'+esc(x.prenom)+athBadge(x)+(athSerre(x)?' <span class="ath-b">à traiter ce soir</span>':'')+(x.test?' <span class="pa-s">faux élève</span>':'')+'</b><small>'+(x._sem?'S'+x._sem+' · ':'')+'semaine du '+jourCourt(b.semaine_du)+(b.pense_bete?' · pense-bête commencé':'')+'</small><small class="soft">'+esc(r.join(' · '))+'</small></span><span class="bi-go">Ouvrir →</span></button>'}).join('')+'</div>';return}
   /* v187 (Leni 04/12 03 h 21, testé sur Maxime) : page bilan refaite sur le modèle de Fitbrothers. Cartes séparées ; poids de la semaine avec moyenne, plus bas, écart et chaque pesée ;
      commentaires de l'élève en blocs aérés ; cases « note moyenne + jours renseignés » ; courbes dans leur carte ; graphique d'entraînement toujours présent, même vide ;
      cases photos selon la catégorie de l'élève ; pense-bête flottant redimensionnable ; bouton Discussion ; dessin à l'écran ; sur iPad et iPhone, pas de capture d'écran web (Centre de contrôle). */
@@ -9309,7 +9309,12 @@ var ATH_MP=[
   {t:'Poser ta fédération, ta catégorie et ton show',s:null},
   {t:'Lister ton budget : licence, inscription, tan, tenue, posing, déplacement, hôtel',s:null},
   {t:'Commencer le posing',s:null},
+  {t:'Apprendre les noms anglais des poses et les commandes des juges (quarter turn right, front double biceps…)',s:null},
+  {t:'Prendre rendez-vous pour ta prise de sang d\'avant la sèche (les délais sont longs)',s:23},
+  {t:'Prise de sang d\'avant la sèche',s:20},
   {t:'Prendre ta licence',s:16},
+  {t:'Prendre rendez-vous pour ta prise de sang de mi-prépa',s:13},
+  {t:'Prise de sang de mi-prépa',s:10},
   {t:'T\'inscrire au show',s:12},
   {t:'Commander ta tenue de scène et l\'essayer',s:10},
   {t:'Réserver le déplacement et l\'hôtel',s:8},
@@ -9322,7 +9327,10 @@ var ATH_MP=[
   {t:'Trouver quelqu\'un pour t\'aider en backstage',s:1},
   {t:'Dernier rasage complet (1 à 2 jours avant le tan, jamais le jour même)',j:3},
   {t:'Exfolier toute la peau (gommage), la veille du tan',j:2},
-  {t:'Jour du tan : ni crème, ni déodorant, ni parfum ; vêtements larges et foncés',j:1}];
+  {t:'Jour du tan : ni crème, ni déodorant, ni parfum ; vêtements larges et foncés',j:1},
+  {t:'Vérifier que tu connais par cœur les noms des poses et les commandes des juges, avant la peak week',s:2},
+  {t:'Prendre rendez-vous pour ta prise de sang d\'après la compète',j:-3},
+  {t:'Prise de sang d\'après la compète',j:-21}];
 var ATH_MPD='Mission prépa';
 function athRg(x){return (x&&x.reglages&&typeof x.reglages==='object')?x.reglages:{}}
 function athEst(x){return !!(x&&!x.moi&&athRg(x).statut==='prepa')}
@@ -9331,6 +9339,8 @@ function athJ(x){var d=athDate(x);if(!d)return null;return Math.round((Date.pars
 function athRang(x){if(!athEst(x))return 1e6;var j=athJ(x);return j!=null&&j>=0?j:1e5}
 function athLib(x){var j=athJ(x);return 'Athlète'+(j!=null&&j>=0?' · J-'+j:'')}
 function athBadge(x){return athEst(x)?' <span class="ath-b">'+esc(athLib(x))+'</span>':''}
+/* Leni 13/12 19 h 01 : à 12 semaines ou moins de la compète, bilans le mercredi ET le dimanche, traités le soir même (les autres le lendemain) */
+function athSerre(x){var j=athEst(x)?athJ(x):null;return j!=null&&j>=0&&j<=84}
 function athParEmail(em){return (CO.l||[]).filter(function(y){return y.email===em})[0]}
 /* missions prépa : posées dans prepa_etapes (detail = « Mission prépa »), datées depuis la date de la compète ; sans date, seulement celles « dès la bascule » */
 var ATH_SYNC={};
@@ -9386,6 +9396,50 @@ window.LF_TEST_PRET=function(res){if(!sb||MOI.role!=='eleve'||APERCU||MOI.athlet
   sb.rpc('test_pret_enregistre',{res:{verdict:String(res.verdict||'').slice(0,20),categorie:String(res.categorie||'').slice(0,80),echeance:String(res.echeance||'').slice(0,120),a_renforcer:String(res.a_renforcer||'').slice(0,200)}}).then(function(r){if(r&&r.error)console.warn('test prêt',r.error)},function(){})};
 /* chargement des athlètes côté coach : missions prépa posées pour ceux qui n'en ont pas encore */
 var _coachAffiche324=coachAffiche;coachAffiche=function(){var r=_coachAffiche324.apply(this,arguments);try{(CO.l||[]).filter(athEst).forEach(function(x){athSync(x)})}catch(z){}return r};
+
+/* ===== v325 « TA PRÉPA » + NOTES DE PRÉPA (Leni 13/12 18 h 37-18 h 47 : « questionnaire d'entrée en prépa + notes pour qu'on sache que sur la première prépa il avait une meilleure adhésion au cardio, + faim les jours off » ;
+   rien en double avec le test « Es-tu prêt » ni P01 ; les questions sur les prépas passées ne s'ouvrent que s'il a déjà entrepris une prépa ou est déjà monté sur scène).
+   Élève athlète : « Ta prépa » dans la carte Athlète de Ma semaine, envoyé par la fonction prepa_questionnaire (reglages.prepa_q + une note de prépa).
+   Coach : bloc « Notes de prépa » dans la fiche (datées, gardées d'une prépa à l'autre, ajout pendant un bilan) et rappel en tête de la page de bilan d'un athlète. */
+var ATH_Q=[
+  {k:'prepas',av:1,l:'Tes prépas passées : combien, quand, avec qui, et ton résultat'},
+  {k:'bilan',av:1,l:'Sur la dernière : ce qui a marché, ce qui a été dur'},
+  {k:'poids',av:1,l:'Ton poids de scène (ou de fin de prépa) et le poids le plus bas que tu as tenu'},
+  {k:'apres',av:1,l:'Après ta dernière compète ou prépa : combien tu as repris, en combien de temps, et ton moral'},
+  {k:'cardio',l:'Tu préfères…',o:[['plus','Plus de cardio pour manger plus'],['moins','Moins de cardio en mangeant moins'],['nsp','Je ne sais pas encore']]},
+  {k:'faim',l:'En sèche : quand tu as le plus faim (jours OFF, soir, week-end), ce qui te cale, ce qui te fait craquer'},
+  {k:'dates',l:'Les dates à éviter dans les mois qui viennent : examens, voyages, travail'}];
+var ATH_PARC=[['jamais','Jamais fait de prépa'],['prepa','J\'ai déjà entrepris une prépa'],['scene','Je suis déjà monté sur scène']];
+function athQHtml(){var r=(MOI.eleve&&MOI.eleve.reglages)||{},q=r.prepa_q;if(q)return '<p class="soft" style="font-size:13px;margin:8px 0 0">« Ta prépa » envoyé le '+esc(jourFr(q.le))+'. Leni s\'en sert pour régler ta prépa.</p>';
+  return '<details class="ath-q"><summary>Ta prépa · quelques questions pour Leni</summary><form data-athq class="stack" style="gap:10px;margin-top:8px">'+
+    '<fieldset class="ath-parc"><legend>Ton parcours</legend>'+ATH_PARC.map(function(p,i){return '<label class="mi-l"><input type="radio" name="athq-parc" value="'+p[0]+'"'+(i?'':' checked')+'><span>'+esc(p[1])+'</span></label>'}).join('')+'</fieldset>'+
+    ATH_Q.map(function(z){if(z.o)return '<fieldset><legend>'+esc(z.l)+'</legend>'+z.o.map(function(p){return '<label class="mi-l"><input type="radio" name="athq-'+z.k+'" value="'+p[0]+'"><span>'+esc(p[1])+'</span></label>'}).join('')+'</fieldset>';
+      return '<label class="q"'+(z.av?' data-athq-av hidden':'')+'><span>'+esc(z.l)+'</span><textarea rows="2" maxlength="800" data-athqk="'+z.k+'"></textarea></label>'}).join('')+
+    '<button class="btn small" type="submit">Envoyer à Leni</button></form></details>'}
+document.addEventListener('change',function(e){var t=e.target;if(!t||t.name!=='athq-parc')return;var f=t.closest('form');if(!f)return;var av=t.value!=='jamais';$$('[data-athq-av]',f).forEach(function(l){l.hidden=!av})});
+document.addEventListener('submit',function(e){var f=e.target.closest&&e.target.closest('[data-athq]');if(!f)return;e.preventDefault();if(!sb||MOI.role!=='eleve'||APERCU)return;
+  var pc=(f.querySelector('[name=athq-parc]:checked')||{}).value||'jamais',av=pc!=='jamais',rep={parcours:pc},L=['Parcours : '+(ATH_PARC.filter(function(p){return p[0]===pc})[0]||['',''])[1]];
+  ATH_Q.forEach(function(z){if(z.av&&!av)return;var v='';if(z.o){var c=f.querySelector('[name=athq-'+z.k+']:checked');v=c?c.value:'';var lb=z.o.filter(function(p){return p[0]===v})[0];if(lb)L.push('Cardio : '+lb[1].toLowerCase())}else{var a=f.querySelector('[data-athqk="'+z.k+'"]');v=a?a.value.trim():'';if(v)L.push(z.l.split(' :')[0].split(' (')[0]+' : '+v)}if(v)rep[z.k]=v});
+  var b=f.querySelector('button[type=submit]');b.disabled=true;
+  sb.rpc('prepa_questionnaire',{rep:rep,note:'Ta prépa (réponses de l\'élève). '+L.join(' · ')}).then(function(r){if(r&&r.error){toast('Pas envoyé, réessaie');b.disabled=false;return}
+    MOI.eleve.reglages=Object.assign({},MOI.eleve.reglages||{},{prepa_q:Object.assign({le:jourLocal()},rep)});toast('Envoyé à Leni');var o=$('#ath-el');if(o)o.innerHTML=athElHtml()},function(){toast('Pas envoyé, réessaie');b.disabled=false})});
+var _athElHtml325=athElHtml;athElHtml=function(){var h=_athElHtml325.apply(this,arguments),i=h.indexOf('</p></div>');return i<0?h:h.slice(0,i+4)+athQHtml()+h.slice(i+4)};
+/* notes de prépa (coach) */
+function athNotes(x){var n=athRg(x).notes_prepa;return Array.isArray(n)?n:[]}
+function athNotesHtml(x,court){var N=athNotes(x).slice().reverse();
+  return '<details class="ath-notes'+(court?' ath-nb':'')+'"'+(court?' open':'')+'><summary>Notes de prépa'+(N.length?' · '+N.length:'')+'</summary><div class="stack" style="gap:6px;margin-top:6px">'+
+    (N.length?N.map(function(z){return '<div class="ath-nt"><small class="soft">'+esc(jourCourt((z.le||'')+'T12:00:00'))+(z.de==='eleve'?' · réponses de l\'élève':'')+'</small><p>'+esc(z.texte||'')+'</p></div>'}).join(''):'<p class="soft" style="font-size:13px;margin:0">Rien encore. Ex. « Prépa 2027 : meilleure adhésion avec du cardio, plus faim les jours OFF ».</p>')+
+    '<div class="row" data-email="'+esc(x.email)+'"><textarea rows="2" maxlength="1000" data-athnt placeholder="Ajouter une note (gardée d\'une prépa à l\'autre)" aria-label="Nouvelle note de prépa"></textarea><button type="button" class="btn ghost small" data-athnt-ok>Ajouter</button></div></div></details>'}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-athnt-ok]');if(!b||MOI.role!=='coach'||APERCU||!sb)return;var w=b.closest('[data-email]'),x=w&&athParEmail(w.getAttribute('data-email')),t=w&&w.querySelector('[data-athnt]');if(!x||!t)return;var v=t.value.trim();if(!v){toast('Écris ta note');return}
+  var rg=Object.assign({},athRg(x));rg.notes_prepa=athNotes(x).concat([{le:jourLocal(),de:'coach',texte:v.slice(0,1000)}]);b.disabled=true;
+  sb.from('eleves').update({reglages:rg}).eq('email',x.email).then(function(r){b.disabled=false;if(r&&r.error){toast('Note pas enregistrée');return}x.reglages=rg;toast('Note ajoutée');
+    $$('.ath-notes').forEach(function(d){var c=d.classList.contains('ath-nb'),o=d.open,tmp=document.createElement('div');tmp.innerHTML=athNotesHtml(x,c);var nd=tmp.firstChild;nd.open=o;d.parentNode.replaceChild(nd,d)})})});
+var _athBloc325=athBloc;athBloc=function(x){var h=_athBloc325(x);if(!h||!athEst(x))return h;var q=athRg(x).prepa_q;return h.replace(/<\/div>$/,(q?'':'<small class="soft">« Ta prépa » pas encore rempli par l\'élève.</small>')+athNotesHtml(x,false)+'</div>')};
+/* rappel en tête de la page de bilan d'un athlète */
+function athBilanPose(){var box=$('#co-bilan');if(!box)return;var old=$('.ath-bil',box);var x=BO?(CO.l||[]).filter(function(y){return (y._bi||[]).some(function(b){return b.id===BO})})[0]:null;if(!x||!athEst(x)){if(old)old.remove();return}
+  var h='<div class="card cream ath-bil"><div class="eyebrow">'+esc(athLib(x))+'</div>'+athNotesHtml(x,true)+'</div>';
+  if(old)old.outerHTML=h;else box.insertAdjacentHTML('afterbegin',h)}
+var _bilanRendu325=bilanRendu;bilanRendu=function(){var r=_bilanRendu325.apply(this,arguments);try{athBilanPose()}catch(z){console.error(z)}return r};
 
 </script>
 <!--shell-->
