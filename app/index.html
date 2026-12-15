@@ -1521,6 +1521,9 @@ body.cp-verrou #v-competitions>*:not(.page-head):not(#cp-verrou){display:none!im
 .vs-src{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}.vs-src th,.vs-src td{padding:6px 4px;text-align:right;border-bottom:1px solid var(--filet)}.vs-src th:first-child,.vs-src td:first-child{text-align:left}
 @media (prefers-reduced-motion:reduce){.pt-in{animation:none}.pt-g i,.pt-bar i{transition:none}}
 /* Mode athlète (Leni 29/11) : ses onglets à elle à la place d'Appel / Démarrer / Formation */
+body.reserve .tabs a[data-tab=demarrer],body.reserve .tabs a.tab-ath,body.reserve #reglage-b,body.reserve #cloche,body.reserve #v-accueil .eleve-seul.grid2,body.reserve #v-accueil a.eleve-seul,body.reserve #acc-missions,body.reserve #acc-suivi,body.reserve #acc-prog,body.reserve #acc-msg,body.reserve #acc-prepa,body.reserve #parr-accueil,body.reserve #satis-accueil{display:none!important}
+body.reserve .tabs a.tab-vis[data-tab=guides]{display:grid}body.reserve #v-guides #gratuit,body.reserve #v-guides .scene27{display:block!important}body.reserve #v-guides #gratuit .card.cream[href*="ig.me"]{display:none!important}
+.res-place h2{margin:4px 0 8px}.res-place .row{flex-wrap:wrap;gap:8px}
 .tabs a.tab-vis{display:none}body[data-role=visiteur] .tabs a.tab-vis{display:grid}body[data-role=visiteur] .tabs a[data-tab=accueil]:not(.tab-vis){display:none!important}
 #acc-test{margin-top:6px}#acc-test .sec-head{margin-bottom:8px}
 .tabs a.tab-ath{display:none}
@@ -1710,6 +1713,8 @@ footer{font-size:11px;color:var(--doux);text-align:center;padding-top:4px}
 
 
 
+
+
 /*CLAIR-AUTO-DEBUT*/
 :where(body.clair:not([data-role=coach])) .maj-b:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){background:#192E33;color:#EBE3D0}
 :where(body.clair:not([data-role=coach])) .maj-b [data-maj]:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){background:#EBE3D0!important;color:#192E33!important}
@@ -1748,6 +1753,7 @@ footer{font-size:11px;color:var(--doux);text-align:center;padding-top:4px}
 :where(body.clair:not([data-role=coach])) .btn.dark-ghost:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){border:1px solid rgba(235,227,208,.35)}
 :where(body.clair:not([data-role=coach])) .tl-e:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *))::before{border:2px solid rgba(25,46,51,.5)}
 :where(body.clair:not([data-role=coach])) .tl-e.scene:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *))::before{background:#A4581C;border-color:#A4581C}
+:where(body.clair:not([data-role=coach])) .ath-b:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){background:var(--creme,#192E33);color:var(--petrole,#EBE3D0)}
 :where(body.clair:not([data-role=coach])) .pa-s.ok:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.16)}
 :where(body.clair:not([data-role=coach])) .pa-s.ko:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){color:#A4581C}
 :where(body.clair:not([data-role=coach])) #mi .mi-r:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.07);border:1px solid rgba(25,46,51,.14)}
@@ -1830,6 +1836,7 @@ footer{font-size:11px;color:var(--doux);text-align:center;padding-top:4px}
 :where(body.clair:not([data-role=coach])) #cs .cs-exh .cs-cnt:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.08)}
 :where(body.clair:not([data-role=coach])) #cs .cs-exh .cs-ic.plein:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)):after{background:var(--m-l,#B7791F)}
 :where(body.clair:not([data-role=coach])) .cs-cor:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){color:var(--m-l,#B7791F)}
+:where(body.clair:not([data-role=coach])) #apf:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){background:#EBE3D0}
 :where(body.clair:not([data-role=coach])) .seg:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)){background:rgba(25,46,51,.07);border:1px solid rgba(25,46,51,.12)}
 :where(body.clair:not([data-role=coach])) .su-n5:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)):before{background:linear-gradient(90deg,#D9776A,#E3A65F,#B7791F,#B5C978,#7FC48A)}
 :where(body.clair:not([data-role=coach])) .su-n5.inv:where(:not(:is(.tabs,.top,.cover,.card.cream,.line.feat,.apercu-barre,.banner,.cpp-nav,.splash,#splash) *)):before{background:linear-gradient(90deg,#7FC48A,#B5C978,#B7791F,#E3A65F,#D9776A)}
@@ -1993,6 +2000,7 @@ lfTheme();try{matchMedia('(prefers-color-scheme: light)').addEventListener('chan
       <p class="lede"></p>
     </div>
     <div class="ann" id="ann" hidden role="status"></div>
+    <div class="card cream res-place" id="res-place" hidden></div>
     <div class="acc-gros" id="acc-gros" hidden>
       <a class="card ag-e" href="#suivi-entrainement"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 12h20M5 8v8M8 6v12M16 6v12M19 8v8"/></svg></span><div><div class="eyebrow">Entraînement</div><h3 id="ag-e-t">Ma séance</h3><p class="soft" id="ag-e-p"></p></div></a>
       <a class="card ag-n" href="#suivi-nutrition"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 3c-2 0-3 3-3 6s1 4 3 4v8"/></svg></span><div><div class="eyebrow">Diète</div><h3 id="ag-n-t">Mon plan du jour</h3><p class="soft" id="ag-n-p"></p></div></a>
@@ -3275,6 +3283,8 @@ function lectureSeule(c){
     if(k==='functions')return {invoke:function(){return vide()}};
     var v=t[k];return typeof v==='function'?v.bind(t):v}});
 }
+function reserveDe(e){return !!(e&&e.date_debut&&String(e.date_debut).slice(0,10)>jourLocal())}
+function resDate(d){try{return new Date(String(d).slice(0,10)+'T12:00:00').toLocaleDateString('fr-BE',{day:'numeric',month:'long',year:'numeric'})}catch(e){return d}}
 function roleCache(em,r){try{if(r){localStorage.setItem('lf-role-c',JSON.stringify({em:em,r:r}));return r}var c=JSON.parse(localStorage.getItem('lf-role-c')||'null');return c&&em&&c.em===em&&c.r!=='visiteur'?c.r:null}catch(e){return null}}
 function roleRevoit(){if(MOI.roleProv&&navigator.onLine!==false)majSession()}
 window.addEventListener('online',roleRevoit);document.addEventListener('visibilitychange',function(){if(!document.hidden)setTimeout(roleRevoit,1500)});
@@ -3295,6 +3305,8 @@ function majSession(){
       var ath=false;try{ath=sessionStorage.getItem('lf-athlete')==='1'||localStorage.getItem('lf-athlete')==='1'}catch(er){} /* gardé d'une ouverture à l'autre (Leni 29/11 : l'app rouvrait en coach sur une page élève vide) */
       if(MOI.role==='coach'&&!APERCU&&ath){MOI.vrai='coach';MOI.athlete=1;MOI.role='eleve'}else MOI.athlete=0;
       if(MOI.role==='eleve')return sb.from('eleves').select('prenom,date_debut,duree_sem,lien_suivi,lien_contrat,etapes_faites,test,bascule,qe_ancien,categories,formations').eq('email',MOI.email).maybeSingle().then(function(e){MOI.eleve=e.data||null;
+        /* v336 place réservée (offre du 15/12) : avant sa date de début, l'élève lit l'app (Formation, compètes, outils) sans plan ni bilan ; rien n'est écrit */
+        MOI.reserve=!MOI.athlete&&reserveDe(MOI.eleve)?1:0;if(MOI.reserve&&!sb.__ls){window.SB0=window.SB0||sb;sb=lectureSeule(sb);sb.__ls=1;window.sb=sb}
         var f=(MOI.eleve&&MOI.eleve.etapes_faites)||[],chg=0;f.forEach(function(id){if(!done[id]){done[id]=1;chg=1}});if(chg){store('lf-onboarding',done);renderSteps(false)}
         return rgEleveCharge().then(function(){return chargerEtapes()})});
     }).then(function(){if(MOI.role==='eleve'||MOI.role==='coach')return chargerLiens()});
@@ -3303,6 +3315,7 @@ function majSession(){
 function appliquerRole(){
   try{csReposMaj();csFlot()}catch(e){}
   try{rgAppliquer()}catch(e){}
+  if(MOI.role!=='eleve')MOI.reserve=0;document.body.classList.toggle('reserve',!!MOI.reserve);resCarte();
   var w=$('#who-link');document.body.dataset.role=MOI.role;prepaCarte();suiviCarte();missionsCarte();motCarte();var sa=$('#acc-suivi-app');if(sa)sa.hidden=!(MOI.role==='eleve'&&suiviOk()&&MOI.eleve&&MOI.eleve.test&&!MOI.eleve.bascule);accGros();msgCarte();progCarte();renderMotifs();rgVerifie();
   if(MOI.role==='coach'&&['','#','#accueil','#appel','#demarrer','#ressources'].indexOf(location.hash)>=0)location.hash='#coach';
   var horsCoach=!!((APERCU||MOI.athlete)&&MOI.vrai==='coach');document.body.classList.toggle('apercu',horsCoach&&!MOI.athlete);document.body.classList.toggle('athlete',!!MOI.athlete||!!(APERCU&&APERCU.email&&MOI.vrai==='coach'));$('#apercu').hidden=!(horsCoach&&!MOI.athlete);lfTheme();var thb=$('#theme-b');if(thb)thb.hidden=false;
@@ -3695,6 +3708,8 @@ var ANNONCE={id:'parrainage-2026-12',actif:false,titre:'Nouveau : le parrainage'
 function annRendu(){var b=$('#ann');if(!b)return;var a=ANNONCE,vu=null;try{vu=store('lf-ann-'+a.id)}catch(x){}var ok=a&&a.actif&&MOI.role==='eleve'&&!vu;b.hidden=!ok;if(!ok)return;
   b.innerHTML='<a href="'+esc(a.lien)+'" data-ann-ok><b>'+esc(a.titre)+'</b><small>'+esc(a.texte)+'</small><span class="ann-b">'+esc(a.bouton)+' ›</span></a><button type="button" class="ann-x" data-ann-x aria-label="Fermer l\'annonce">×</button>'}
 document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-ann-ok],[data-ann-x]');if(!t)return;try{store('lf-ann-'+ANNONCE.id,'1')}catch(x){}if(t.hasAttribute('data-ann-x'))e.preventDefault();$('#ann').hidden=true});
+function resCarte(){var c=$('#res-place');if(!c)return;c.hidden=!MOI.reserve;if(!MOI.reserve)return;var e=MOI.eleve||{};
+  c.innerHTML='<div class="eyebrow">Ta place est réservée</div><h2>On démarre le '+esc(resDate(e.date_debut))+'</h2><p class="soft">D\'ici là, tu as accès à la formation, au calendrier des compètes et à mes outils, en lecture. Ton programme, ta diète et tes bilans s\'ouvrent le jour du démarrage. Chaque mois, on se retrouve pour un petit point en groupe.</p><div class="row"><a class="btn" href="#formation">Ouvrir la formation</a><a class="btn ghost" href="#competitions">Les compètes</a><a class="btn ghost" href="#guides">Mes outils</a></div>'}
 function accGros(){annRendu();var g=$('#acc-gros');if(!g)return;var ok=MOI.role==='eleve'&&suiviOk()&&!MOI.athlete&&!!(MOI.eleve&&MOI.eleve.bascule);g.hidden=!ok;document.body.classList.toggle('suivi',ok);accDeplace(ok||(MOI.role==='eleve'&&!!MOI.athlete));if(!ok||!sb||!MOI.email)return;
   sb.from('programmes').select('type,nom,contenu').eq('email',MOI.email).eq('actif',true).then(function(r){var L=(r&&r.data)||[],pe=L.filter(function(p){return p.type==='entrainement'})[0],pn=L.filter(function(p){return p.type==='nutrition'})[0],JN=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'],auj=JN[new Date().getDay()];
     var js=(pe&&pe.contenu&&pe.contenu.jours)||[],sj=js.filter(function(j){return new RegExp(auj,'i').test(j.nom||'')})[0],nomd=function(j){return String(j.nom||'').replace(/\s*\((lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche)\)/i,'')};
@@ -3712,7 +3727,7 @@ function baskRafraichit(){if(!(MOI.eleve&&MOI.eleve.bascule))return;var sa=$('#a
 function rgConcerne(){return !!(sb&&MOI.role==='eleve'&&MOI.email&&!(MOI.athlete&&!(MOI.eleve&&MOI.eleve.bascule&&!MOI.eleve.test))&&!(APERCU&&MOI.vrai==='coach')&&(RG_OUVERT||(MOI.eleve&&(MOI.eleve.test||MOI.eleve.bascule))))}
 function rgCharge(){if(!rgConcerne()){RG=null;return Promise.resolve(null)}
   return sb.from('consentements').select('version,accepte,cree_le').eq('email',MOI.email).eq('objet','sante').order('cree_le',{ascending:false}).limit(1).then(function(r){RG=(r&&r.data&&r.data[0])||{aucun:1};return RG},function(){RG=null;return null})}
-function rgVerifie(){rgCharge().then(function(e){if(!e)return;var tard=false;try{tard=sessionStorage.getItem('lf-rg-tard')==='1'}catch(x){}
+function rgVerifie(){if(MOI.reserve)return;rgCharge().then(function(e){if(!e)return;var tard=false;try{tard=sessionStorage.getItem('lf-rg-tard')==='1'}catch(x){}
   var ok=e.accepte&&e.version>=RG_V,retire=e.accepte===false;baskRafraichit();if(!ok&&!retire&&!tard)rgOuvre();else if(ok)qeVerifie()})}
 function rgOuvre(){var o=$('#rg');if(!o)return;$('#rg-c').checked=false;$('#rg-oui').disabled=true;$('#rg-err').hidden=true;o.hidden=false;document.body.classList.add('rg-ouvert')}
 function rgFerme(){$('#rg').hidden=true;document.body.classList.remove('rg-ouvert')}
@@ -3764,7 +3779,7 @@ var QE=[
   ['complements','Compléments que tu prends','txt',{opt:1}],['troisJours','Ce que tu as mangé ces 3 derniers jours','long',{ph:'En gros, repas par repas. Pas besoin de peser.'}]]},
  {t:'Ton point de départ',d:'Tes photos restent privées : seuls toi et Leni les voyez.',q:[['photos','Photos de départ','photos',{aide:'En tenue de sport, debout, avec une bonne lumière.'}]]}
 ];
-function qeConcerne(){var e=MOI.eleve;return !!(sb&&MOI.role==='eleve'&&MOI.email&&e&&!MOI.athlete&&!(APERCU&&MOI.vrai==='coach')&&(e.test||(QE_OUVERT&&e.bascule&&!e.qe_ancien))&&suiviOk())}
+function qeConcerne(){var e=MOI.eleve;return !MOI.reserve&&!!(sb&&MOI.role==='eleve'&&MOI.email&&e&&!MOI.athlete&&!(APERCU&&MOI.vrai==='coach')&&(e.test||(QE_OUVERT&&e.bascule&&!e.qe_ancien))&&suiviOk())}
 function qeVerifie(){if(!qeConcerne()||QE_ETAT)return;sb.from('questionnaires').select('reponses,etape,fini_le').eq('email',MOI.email).maybeSingle().then(function(r){var d=r&&r.data;if(r&&r.error)return;if(d&&d.fini_le){QE_ETAT='fini';return}
   QE_R=(d&&d.reponses)||{};QE_I=Math.min((d&&d.etape)||0,QE.length-1);try{var l=JSON.parse(localStorage.getItem('lf-qe-'+MOI.email)||'null');if(l&&l.r&&(!d||(l.i||0)>=QE_I)){QE_R=Object.assign({},QE_R,l.r);QE_I=Math.min(l.i||0,QE.length-1)}}catch(x){}qeOuvre()},function(){})}
 function qeOuvre(){var o=$('#qe');if(!o){o=document.createElement('div');o.id='qe';o.className='qe-fond';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-labelledby','qe-t');document.body.appendChild(o)}
@@ -4068,7 +4083,7 @@ function coachAffiche(){try{viRendu()}catch(e){}
 $('#co-q').addEventListener('input',coachAffiche);
 $('#co-filtres').addEventListener('change',coachAffiche);
 function coCarte(x){
-      return '<div class="card co-el'+(x.actif?'':' off')+(x.email===CO.sel?' sel':'')+'" data-email="'+esc(x.email)+'"><div class="co-top"><h3>'+esc(x.prenom)+athBadge(x)+(x.test?' <span class="pa-s">faux élève</span>':'')+'</h3><small>'+esc(x.email)+'</small></div>'+(x.moi?'':'<p class="soft" style="margin:0;font-size:13px">Bilan le '+(x._jb===3?'mercredi':'dimanche')+'</p>')+
+      return '<div class="card co-el'+(x.actif?'':' off')+(x.email===CO.sel?' sel':'')+'" data-email="'+esc(x.email)+'"><div class="co-top"><h3>'+esc(x.prenom)+athBadge(x)+(x.test?' <span class="pa-s">faux élève</span>':'')+(reserveDe(x)?' <span class="pa-s">place réservée · début le '+esc(resDate(x.date_debut))+'</span>':'')+'</h3><small>'+esc(x.email)+'</small></div>'+(x.moi?'':'<p class="soft" style="margin:0;font-size:13px">Bilan le '+(x._jb===3?'mercredi':'dimanche')+'</p>')+
         '<p class="soft" style="font-size:13px;margin:0">'+coSem(x)+' · '+coAct(x)+' · actif '+coAct730(x)+'</p>'+coBars(x)+coPast(x)+coFin(x)+coAss(x)+
         '<details class="co-gerer"'+(window.innerWidth>=1200?' open':'')+'><summary>Ouvrir sa page</summary>'+
         (function(){var bo=(x._bi||[]).filter(function(b){return !b.traite_le})[0];return '<div class="row co-fb">'+(x.actif?'<button class="btn ghost small" type="button" data-voir="'+esc(x.email)+'">Voir son app</button>':'')+(bo?'<button class="btn small" type="button" data-bof="'+bo.id+'">Faire son bilan</button>':'<span class="soft" style="font-size:12px">Pas de bilan en attente</span>')+'</div>'})()+
@@ -7031,7 +7046,8 @@ function faitEnTete(v){try{
 function route(){
   var Y0=location.hash===ROUTE_H?scrollY:0;if(Y0>0)document.body.style.minHeight=document.documentElement.scrollHeight+'px';
   if(location.hash==='#visite'){location.replace('#accueil');setTimeout(vsDemarre,350);return}
-  if(location.hash==='#guides'&&aAcces()){location.replace('#formation');return}
+  if(location.hash==='#guides'&&aAcces()&&!MOI.reserve){location.replace('#formation');return}
+  if(MOI.reserve&&['messages','suivi','prepa','paiements','demarrer','parrainage','parametres','notifs','bilan'].indexOf(location.hash.slice(1).replace(/-.*/,''))>=0){location.replace('#accueil');return}
   if(rgBloque(location.hash)){location.replace('#accueil');return}
   var v=(location.hash||'').replace('#',''),su=v.match(/^suivi-(entrainement|nutrition|bilan)$/);if(su){if(SU_JV!==su[1]){SU_J=0;SU_JV=su[1]}SU_ONG=su[1];v='suivi'}else if(v==='suivi')SU_ONG=null;var cse=v.match(/^coach-(discussion|bilans|videos|contenu|eleves|paiements|reglages)$/);if(cse){CO_SEC=cse[1];v='coach'}else if(v==='coach')CO_SEC='jour';if(window.LF_TOUT_COACH)delete document.body.dataset.cosec;else document.body.dataset.cosec=CO_SEC;if(v==='coach')afaireAffiche();if(VUES.indexOf(v)<0)v='accueil';
   if(v==='point'){v='accueil';PT_VA=1}
