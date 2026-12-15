@@ -1691,7 +1691,7 @@ footer{font-size:11px;color:var(--doux);text-align:center;padding-top:4px}
 
 
 /* v308 : Mes missions repliables dans Ma semaine */
-#v-suivi .mis-box{margin:0 0 18px}.mis-pli{border:1px solid var(--filet);border-radius:16px;padding:4px 14px;background:var(--carte)}.mis-t{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:10px;width:100%;min-height:48px;color:var(--creme)}.mis-t .eyebrow{margin:0}.mis-t .mis-n{margin-left:auto;font-size:13px}.mis-t svg{flex:none;transition:transform .2s}.mis-ouv .mis-t svg{transform:rotate(180deg)}.mis-pli:not(.mis-ouv)>:not(.mis-t){display:none!important}.mis-pli.mis-ouv{padding-bottom:14px}
+#v-suivi .mis-box{margin:0 0 18px}#v-suivi .mis-tete{margin:0 0 18px}.mis-pli{border:1px solid var(--filet);border-radius:16px;padding:4px 14px;background:var(--carte)}.mis-t{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:10px;width:100%;min-height:48px;color:var(--creme)}.mis-t .eyebrow{margin:0}.mis-t .mis-n{margin-left:auto;font-size:13px}.mis-t svg{flex:none;transition:transform .2s}.mis-ouv .mis-t svg{transform:rotate(180deg)}.mis-pli:not(.mis-ouv)>:not(.mis-t){display:none!important}.mis-pli.mis-ouv{padding-bottom:14px}
 
 
 
@@ -9440,6 +9440,18 @@ function athBilanPose(){var box=$('#co-bilan');if(!box)return;var old=$('.ath-bi
   var h='<div class="card cream ath-bil"><div class="eyebrow">'+esc(athLib(x))+'</div>'+athNotesHtml(x,true)+'</div>';
   if(old)old.outerHTML=h;else box.insertAdjacentHTML('afterbegin',h)}
 var _bilanRendu325=bilanRendu;bilanRendu=function(){var r=_bilanRendu325.apply(this,arguments);try{athBilanPose()}catch(z){console.error(z)}return r};
+
+/* v334 (Leni 13/12 : « Même moi je ne la vois plus », sa timeline dans son espace athlète) : depuis v304, les missions de l'athlète
+   et de l'élève suivi vivent dans « Ma semaine » ; « Ma prépa », le mot de Leni et l'annonce restaient dans l'ancienne page Missions,
+   qui ne s'ouvre plus. Ils suivent maintenant les missions, en tête de Ma semaine (onglet Bilan). */
+function misTete(v){var suivi=MOI.role==='eleve'&&(document.body.classList.contains('suivi')||MOI.athlete),t=$('#mis-tete'),Q=['#ann','#acc-mot','#acc-moi-prepa'];
+  if(v==='suivi'&&suivi&&SU_ONG==='bilan'){var b=$('#mis-box'),vs=$('#v-suivi');if(!b||!vs||b.parentNode!==vs)return;
+    if(!t){t=document.createElement('div');t.id='mis-tete';t.className='stack mis-tete'}if(t.nextSibling!==b)vs.insertBefore(t,b);
+    Q.forEach(function(q){var n=$(q);if(n&&n.parentNode!==t)t.appendChild(n)});t.hidden=false}
+  else if(v==='suivi'){if(t)t.hidden=true}
+  else if(t&&t.children.length){var dm=$('#v-demarrer'),ph=dm&&$('.page-head',dm);if(ph)Q.slice().reverse().forEach(function(q){var n=$(q,t);if(n)ph.after(n)});t.hidden=true}}
+var _misPlace334=misPlace;misPlace=function(v){var r=_misPlace334.apply(this,arguments);try{misTete(v)}catch(z){console.error(z)}return r};
+var _accDeplace334=accDeplace;accDeplace=function(on){var r=_accDeplace334.apply(this,arguments);try{if(on&&document.body.dataset.vue==='suivi')misTete('suivi')}catch(z){console.error(z)}return r};
 
 </script>
 <!--shell-->
