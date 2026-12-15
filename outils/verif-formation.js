@@ -15,9 +15,9 @@ for(const k in MODULES){
     const txt=(l.html||'').replace(/<[^>]+>/g,' ').replace(/&[a-z]+;/g,' ');
     const mots=txt.split(/\s+/).filter(Boolean).length+(l.check?l.check.join(' ').split(/\s+/).length:0)+(l.after?l.after.replace(/<[^>]+>/g,' ').split(/\s+/).length:0);
     const err=[], warn=[];
-    if(!l.action&&!l.vids&&mots<MOTS_MIN) err.push('courte ('+mots+' mots)');
-    if(!l.action&&!l.vids&&!PQ.test(txt+' '+(l.after||''))) err.push('pas de « pourquoi »');
-    if(!l.action&&!l.vids&&!l.quiz&&!l.check&&!l.builder) err.push('ni quiz ni liste à cocher');
+    if(!l.action&&!l.vids&&!l.loom&&mots<MOTS_MIN) err.push('courte ('+mots+' mots)');
+    if(!l.action&&!l.vids&&!l.loom&&!PQ.test(txt+' '+(l.after||''))) err.push('pas de « pourquoi »');
+    if(!l.action&&!l.vids&&!l.loom&&!l.quiz&&!l.check&&!l.builder) err.push('ni quiz ni liste à cocher');
     BAN.forEach(r=>{if(r.test(txt+' '+JSON.stringify(l.quiz||''))) err.push('mot à éviter '+r)});
     if(l.quiz){ if(l.quiz.o.length<3) err.push('quiz < 3 réponses'); if(l.quiz.a<0||l.quiz.a>=l.quiz.o.length) err.push('quiz : bonne réponse invalide');
       const L=l.quiz.o.map(x=>x.length); if(L[l.quiz.a]>=Math.max(...L)*1.0 && L[l.quiz.a]>1.6*Math.min(...L)) warn.push('quiz : la bonne réponse est la plus longue'); }
