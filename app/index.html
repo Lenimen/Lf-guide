@@ -9552,7 +9552,7 @@ function cpxGraph(x,n){var k=exN(n),sl=(x._sl||[]).filter(function(r){return exN
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-cpx]');if(!b)return;var w=b.closest('.cpx'),em=w&&w.getAttribute('data-cpx-em'),x=((typeof CO!=='undefined'&&CO.l)||[]).filter(function(y){return y.email===em})[0];if(!x)return;
   var on=b.getAttribute('aria-pressed')!=='true';$$('[data-cpx]',w).forEach(function(z){z.setAttribute('aria-pressed','false')});var g=$('.cpx-g',w);if(!on){g.innerHTML='';return}b.setAttribute('aria-pressed','true');g.innerHTML=cpxGraph(x,b.getAttribute('data-cpx'));g.scrollIntoView({block:'nearest',behavior:'smooth'})});
 
-/* v339 (Leni 13/12 : « comparer les looks finaux, les différences de look avant/après et les datas d'un test par rapport à l'autre » ;
+/* v340 (Leni 13/12 : « comparer les looks finaux, les différences de look avant/après et les datas d'un test par rapport à l'autre » ;
    tables validées par Leni le 15/12, spéc outils/app-lf/specs/2026-12-15-tables-tests-recharge.md) : fiche de chaque test de recharge
    (repas types, glucides par jour, activité, poids avant/après, look final, verdict), photos du test côte à côte, comparaison de deux tests. */
 var RCT={};
