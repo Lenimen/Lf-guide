@@ -761,7 +761,7 @@ for(const W of [390,1280]){const p=await b.newPage({viewport:{width:W,height:900
   await p.screenshot({path:path.join(OUT,'v264-timeline-1440.png')});
   /* v324 statut athlète (Leni 13/12) : athlètes en tête, badge J-xxx, missions prépa datées depuis la compète, bouton dans la fiche, carte élève */
   const r324=await p.evaluate(async()=>{if(typeof athEst!=='function')return 'statut athlète : code absent';
-    const d=new Date(Date.now()+120*864e5).toISOString().slice(0,10),A={email:'a@x',prenom:'A',reglages:{statut:'prepa',objectif:{titre:'Lion Cup',date:d}},_pr:[]},B={email:'b@x',prenom:'B',reglages:{}},C={email:'c@x',prenom:'C',reglages:{statut:'prepa'},_pr:[]};
+    const d=new Date(Date.parse(jourLocal()+'T12:00:00Z')+120*864e5).toISOString().slice(0,10),A={email:'a@x',prenom:'A',reglages:{statut:'prepa',objectif:{titre:'Lion Cup',date:d}},_pr:[]},B={email:'b@x',prenom:'B',reglages:{}},C={email:'c@x',prenom:'C',reglages:{statut:'prepa'},_pr:[]};
     if(!(athRang(A)<athRang(C)&&athRang(C)<athRang(B)))return 'statut athlète : ordre de priorité faux';if(!/J-120/.test(athBadge(A)))return 'statut athlète : badge J-xxx absent ('+athBadge(A)+')';if(athBadge(B))return 'statut athlète : badge sur un non-athlète';
     if(!/data-ath="1"/.test(coForm(B))||!/data-ath="0"/.test(coForm(A)))return 'statut athlète : bouton absent de la fiche';
     const L=[];const sb0=window.sb;window.sb=sb={from:()=>({insert:r=>{L.push(...r);return {select:()=>Promise.resolve({data:r.map((z,i)=>Object.assign({id:900+i},z))})}},update:()=>({eq:()=>Promise.resolve({})})})};const R0=MOI.role;MOI.role='coach';const ap=APERCU;
