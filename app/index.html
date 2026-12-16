@@ -9699,10 +9699,27 @@ function exqReOuvre(){exqReListe().then(function(L){var f=$('#exq-rd');if(f)f.re
   document.body.appendChild(f)})}
 document.addEventListener('click',function(e){var t=e.target;if(!t.closest)return;if(t.closest('[data-exqre-ouvre]'))exqReOuvre();else if(t.closest('[data-exqre-x]')||t.id==='exq-rd'){var f=$('#exq-rd');if(f)f.remove()}});
 document.addEventListener('change',function(e){var i=e.target;if(!i.matches||!i.matches('[data-exqre]')||!i.files||!i.files[0])return;var fi=i.files[0],id=i.getAttribute('data-exqre');
-  exqTous().then(function(L){var j=L.filter(function(x){return x.id===id})[0];if(!j)return;j.blob=fi;j.taille=fi.size;j.type=fi.type||'video/mp4';j.ch=exChemin(j.email,fi);j.url=null;delete j.trop;delete j.illisible;delete j.envoye;delete j.deja;
-    var l=i.closest('.exq-rd-l');if(l)l.querySelector('label').outerHTML='<span class="soft">Envoi…</span>';exSerie(j,'att');return exqMet(j).catch(function(){}).then(function(){exqReMaj();return exqPompe()})}).then(function(){exqReMaj()})});
+  exqTous().then(function(L){var j=L.filter(function(x){return x.id===id})[0];if(!j)return;j.blob=fi;delete j.morceaux;delete j.colle;j.taille=fi.size;j.type=fi.type||'video/mp4';j.ch=exChemin(j.email,fi);j.url=null;delete j.trop;delete j.illisible;delete j.envoye;delete j.deja;
+    var l=i.closest('.exq-rd-l');if(l)l.querySelector('label').outerHTML='<span class="soft">Envoi…</span>';exSerie(j,'att');return (typeof exqPrepare==='function'?exqPrepare(j,fi):Promise.resolve()).then(function(){return exqMet(j).catch(function(){})}).then(function(){exqReMaj();return exqPompe()})}).then(function(){exqReMaj()})});
 var _exqPompe349=exqPompe;exqPompe=function(){return Promise.resolve(_exqPompe349.apply(this,arguments)).then(function(r){exqReMaj();return r},function(e){exqReMaj();throw e})};
 setTimeout(exqReMaj,2500);
+
+/* v350 (16/12, cause de fond des vidéos « illisibles » d'Hugo E.) : l'iPhone ne donne à l'app qu'un lien vers une copie temporaire de la vidéo choisie ; iOS l'efface (app en arrière-plan, manque de place) et la vidéo devient illisible. Dès le choix, l'app en fait SA copie, par morceaux de 6 Mo rangés dans l'appareil (IndexedDB), puis envoie depuis cette copie. Si la copie échoue (place), on garde l'ancien chemin. */
+var EXQ_MC=6*1024*1024;
+function exqCopie(j,fi){var n=Math.max(1,Math.ceil(fi.size/EXQ_MC)),k=0;
+  function un(){if(k>=n)return Promise.resolve(n);var a=k*EXQ_MC;return fi.slice(a,a+EXQ_MC).arrayBuffer().then(function(ab){var b=new Blob([ab],{type:j.type});ab=null;return exqOp('readwrite',function(s){return s.put({id:'c:'+j.id+':'+k,b:b})})}).then(function(){k++;if(n>2)exBandeau('encours','Vidéo mise à l\'abri dans l\'app… '+Math.floor(k/n*100)+' %');return un()})}
+  return un()}
+function exqMorceauxSuppr(id){return exqOp('readwrite',function(s){return s.delete(IDBKeyRange.bound('c:'+id+':','c:'+id+':￿'))}).catch(function(){})}
+function exqPrepare(j,fi){return exqMorceauxSuppr(j.id).then(function(){return exqCopie(j,fi)}).then(function(n){j.morceaux=n;j.blob=null;delete j.colle},function(){return exqMorceauxSuppr(j.id).then(function(){delete j.morceaux;j.blob=fi})})}
+function exqRecolle(j){if(!j.morceaux||(j.blob&&j.colle))return Promise.resolve();var ids=[];for(var k=0;k<j.morceaux;k++)ids.push('c:'+j.id+':'+k);
+  return Promise.all(ids.map(function(id){return exqOp('readonly',function(s){return s.get(id)})})).then(function(R){if(R.some(function(r){return !r||!r.b}))throw {illisible:1};j.blob=new Blob(R.map(function(r){return r.b}),{type:j.type});j.colle=1})}
+exFile=function(fi,ex,fk){var cv=csCours(),pv=String(fk||'').split('.'),q=cv&&cv.exos[+pv[0]]&&cv.exos[+pv[0]].series[+pv[1]],
+  j={id:String(Date.now())+Math.random().toString(36).slice(2,6),email:MOI.email,ch:exChemin(MOI.email,fi),ex:ex,fk:fk,type:fi.type||'video/mp4',taille:fi.size,blob:fi,url:null,cree:Date.now(),note:'Vidéo envoyée depuis la séance'+(q&&q.cote?' · côté '+(q.cote==='D'?'droit':'gauche'):'')};
+  exSerie(j,'att');exBandeau('encours','Vidéo mise à l\'abri dans l\'app…');
+  return exqPrepare(j,fi).then(function(){var g=j.blob;j.blob=null;return exqMet(j).catch(function(){}).then(function(){j.blob=g})}).then(function(){return exqPompe()})};
+var _exqMet350=exqMet;exqMet=function(j){if(j&&j.morceaux&&j.blob){var c=Object.assign({},j);c.blob=null;delete c.colle;EXQ_M[j.id]=j;return exqOp('readwrite',function(s){return s.put(c)})}return _exqMet350(j)};
+var _exqSuppr350=exqSuppr;exqSuppr=function(id){return Promise.resolve(_exqSuppr350(id)).then(function(){return exqMorceauxSuppr(id)})};
+var _exqEnvoi350=exqEnvoi;exqEnvoi=function(j,prog){if(j.envoye)return Promise.resolve();return exqRecolle(j).then(function(){return _exqEnvoi350(j,prog)})};
 
 </script>
 <!--shell-->
