@@ -3283,7 +3283,7 @@ function lectureSeule(c){
     if(k==='functions')return {invoke:function(){return vide()}};
     var v=t[k];return typeof v==='function'?v.bind(t):v}});
 }
-/* v339 hotfix (16/12, Hugo E. « plus accès à mon programme ni à ma diète ») : un élève déjà suivi (objectif commencé) n'est jamais en « place réservée », même si son contrat démarre plus tard */
+/* v342 : la fiche chargée à la connexion lit aussi reglages (sinon objectif.debut manquait et le hotfix v339 restait sans effet). v339 hotfix (16/12, Hugo E. « plus accès à mon programme ni à ma diète ») : un élève déjà suivi (objectif commencé) n'est jamais en « place réservée », même si son contrat démarre plus tard */
 function reserveDe(e){if(!(e&&e.date_debut&&String(e.date_debut).slice(0,10)>jourLocal()))return false;var o=e.reglages&&e.reglages.objectif;return !(o&&o.debut&&String(o.debut).slice(0,10)<=jourLocal())}
 function resDate(d){try{return new Date(String(d).slice(0,10)+'T12:00:00').toLocaleDateString('fr-BE',{day:'numeric',month:'long',year:'numeric'})}catch(e){return d}}
 function roleCache(em,r){try{if(r){localStorage.setItem('lf-role-c',JSON.stringify({em:em,r:r}));return r}var c=JSON.parse(localStorage.getItem('lf-role-c')||'null');return c&&em&&c.em===em&&c.r!=='visiteur'?c.r:null}catch(e){return null}}
@@ -3305,7 +3305,7 @@ function majSession(){
         MOI.email=APERCU.email;}
       var ath=false;try{ath=sessionStorage.getItem('lf-athlete')==='1'||localStorage.getItem('lf-athlete')==='1'}catch(er){} /* gardé d'une ouverture à l'autre (Leni 29/11 : l'app rouvrait en coach sur une page élève vide) */
       if(MOI.role==='coach'&&!APERCU&&ath){MOI.vrai='coach';MOI.athlete=1;MOI.role='eleve'}else MOI.athlete=0;
-      if(MOI.role==='eleve')return sb.from('eleves').select('prenom,date_debut,duree_sem,lien_suivi,lien_contrat,etapes_faites,test,bascule,qe_ancien,categories,formations').eq('email',MOI.email).maybeSingle().then(function(e){MOI.eleve=e.data||null;
+      if(MOI.role==='eleve')return sb.from('eleves').select('prenom,date_debut,duree_sem,lien_suivi,lien_contrat,etapes_faites,test,bascule,qe_ancien,categories,formations,reglages').eq('email',MOI.email).maybeSingle().then(function(e){MOI.eleve=e.data||null;
         /* v336 place réservée (offre du 15/12) : avant sa date de début, l'élève lit l'app (Formation, compètes, outils) sans plan ni bilan ; rien n'est écrit */
         MOI.reserve=!MOI.athlete&&reserveDe(MOI.eleve)?1:0;if(MOI.reserve&&!sb.__ls){window.SB0=window.SB0||sb;sb=lectureSeule(sb);sb.__ls=1;window.sb=sb}
         var f=(MOI.eleve&&MOI.eleve.etapes_faites)||[],chg=0;f.forEach(function(id){if(!done[id]){done[id]=1;chg=1}});if(chg){store('lf-onboarding',done);renderSteps(false)}
