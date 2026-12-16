@@ -1642,6 +1642,14 @@ footer{font-size:11px;color:var(--doux);text-align:center;padding-top:4px}
 .tl-c0{background:rgba(235,227,208,.22)}.tl-c1{background:rgba(143,184,232,.25)}.tl-c2{background:rgba(232,180,138,.25)}.tl-c3{background:rgba(159,211,168,.25)}
 .tl-auj{position:absolute;top:0;bottom:-4px;width:2px;background:var(--creme);font-style:normal}.tl-auj span{position:absolute;top:-2px;left:4px;font-size:11px;white-space:nowrap;color:var(--creme)}
 .tl-e{font-size:13px;margin:8px 0 0;color:var(--doux)}.tl-e b{color:var(--creme)}
+#exq-re{position:fixed;right:12px;bottom:calc(env(safe-area-inset-bottom) + 140px);z-index:141;border:0;border-radius:999px;padding:10px 14px;font:600 14px Outfit,system-ui,sans-serif;background:#EBE3D0;color:#192E33;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+#exq-rd{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center}
+#exq-rd .exq-rd-in{background:var(--card,#F4EEE1);color:inherit;width:min(100%,520px);max-height:85vh;overflow:auto;border-radius:18px 18px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom))}
+body:not(.clair) #exq-rd .exq-rd-in{background:#192E33;color:#EBE3D0}
+#exq-rd .exq-rd-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+#exq-rd .exq-rd-l{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 0;border-top:1px solid rgba(127,127,127,.25)}
+#exq-rd .exq-rd-l b{display:block}#exq-rd .exq-rd-l .soft{font-size:13px}
+#exq-rd .exq-rd-l label{flex:none}
 #ex-env{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 84px);z-index:140;max-width:min(92vw,440px);padding:12px 16px;border-radius:14px;font-size:14px;font-weight:600;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.35)}
 #ex-env[hidden]{display:none}#ex-env.encours{background:var(--creme);color:var(--petrole,#192E33)}#ex-env.ok{background:#2f6b45;color:#fff}#ex-env.ko{background:#8a3b2e;color:#fff}
 .cs-film.envoi{opacity:.6;animation:exPulse 1s ease-in-out infinite alternate}@keyframes exPulse{to{opacity:1}}
@@ -9678,6 +9686,21 @@ var SU_DIFF348=0,_suiviRendu348=suiviRendu;
 function suSaisie348(){var a=document.activeElement,b=document.getElementById('su-body');return !!(a&&b&&b.contains(a)&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&!/^(checkbox|radio|button|submit|file|range)$/i.test(a.type||''))}
 suiviRendu=function(){if(suSaisie348()){SU_DIFF348=1;return}SU_DIFF348=0;return _suiviRendu348.apply(this,arguments)};
 document.addEventListener('focusout',function(){if(!SU_DIFF348)return;setTimeout(function(){if(SU_DIFF348&&!suSaisie348())suiviRendu()},200)});
+
+/* v349 (16/12, Hugo E. à la salle : les « ! » de la séance finie ne sont plus sous ses yeux) : un bouton fixe « N vidéos à renvoyer » apparaît dès qu'une vidéo est restée bloquée (illisible ou trop lourde). Il ouvre la liste (exercice, série, heure) ; pour chacune, l'élève choisit la vidéo dans sa galerie et elle repart, sans rouvrir la séance. */
+function exqReListe(){return exqTous().then(function(L){return L.filter(function(j){return j.trop||j.illisible})})}
+function exqReMaj(){if(!sb||APERCU||!MOI||!MOI.email||MOI.role!=='eleve')return;exqReListe().then(function(L){var b=$('#exq-re');if(!L.length){if(b)b.remove();return}if(!b){b=document.createElement('button');b.type='button';b.id='exq-re';b.setAttribute('data-exqre-ouvre','');document.body.appendChild(b)}b.textContent='⚠ '+(L.length>1?L.length+' vidéos à renvoyer':'1 vidéo à renvoyer')})}
+function exqReOuvre(){exqReListe().then(function(L){var f=$('#exq-rd');if(f)f.remove();f=document.createElement('div');f.id='exq-rd';f.setAttribute('role','dialog');f.setAttribute('aria-modal','true');
+  var h=function(t){var d=new Date(t);return d.toLocaleDateString('fr-BE',{weekday:'short',day:'numeric',month:'numeric'})+' à '+d.toLocaleTimeString('fr-BE',{hour:'2-digit',minute:'2-digit'})};
+  f.innerHTML='<div class="exq-rd-in"><div class="exq-rd-h"><b>Vidéos à renvoyer</b><button type="button" class="rv-x" data-exqre-x aria-label="Fermer">'+IC.x+'</button></div><p class="soft">Ces vidéos n\'ont pas pu partir. Pour chacune, choisis la même vidéo dans ta galerie : elle part tout de suite à Leni.</p>'+
+    (L.length?L.map(function(j){var sr=String(j.fk||'').split('.')[1];return '<div class="exq-rd-l"><div><b>'+esc(j.ex||'Exercice')+'</b><span class="soft">'+(sr!==undefined&&sr!==''?'Série '+(+sr+1)+' · ':'')+'ajoutée le '+h(j.cree)+(j.illisible?'':' · trop lourde, coupe-la d\'abord')+'</span></div><label class="btn small">Choisir la vidéo<input type="file" accept="video/*" hidden data-exqre="'+esc(j.id)+'"></label></div>'}).join(''):'<p>Tout est parti ✓</p>')+'</div>';
+  document.body.appendChild(f)})}
+document.addEventListener('click',function(e){var t=e.target;if(!t.closest)return;if(t.closest('[data-exqre-ouvre]'))exqReOuvre();else if(t.closest('[data-exqre-x]')||t.id==='exq-rd'){var f=$('#exq-rd');if(f)f.remove()}});
+document.addEventListener('change',function(e){var i=e.target;if(!i.matches||!i.matches('[data-exqre]')||!i.files||!i.files[0])return;var fi=i.files[0],id=i.getAttribute('data-exqre');
+  exqTous().then(function(L){var j=L.filter(function(x){return x.id===id})[0];if(!j)return;j.blob=fi;j.taille=fi.size;j.type=fi.type||'video/mp4';j.ch=exChemin(j.email,fi);j.url=null;delete j.trop;delete j.illisible;delete j.envoye;delete j.deja;
+    var l=i.closest('.exq-rd-l');if(l)l.querySelector('label').outerHTML='<span class="soft">Envoi…</span>';exSerie(j,'att');return exqMet(j).catch(function(){}).then(function(){exqReMaj();return exqPompe()})}).then(function(){exqReMaj()})});
+var _exqPompe349=exqPompe;exqPompe=function(){return Promise.resolve(_exqPompe349.apply(this,arguments)).then(function(r){exqReMaj();return r},function(e){exqReMaj();throw e})};
+setTimeout(exqReMaj,2500);
 
 </script>
 <!--shell-->
