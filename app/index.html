@@ -5189,7 +5189,7 @@ function csRendu(){var b=$('#cs');if(b){var t=document.createElement('div');t.in
 function csEnvoie(){var q=csLit(CS_Q,[]);if(!q.length||!sb||navigator.onLine===false)return;var a=q[0];
   var fini=function(){var q2=csLit(CS_Q,[]).filter(function(x){return x.id!==a.id});csEcrit(CS_Q,q2);toast('Séance enregistrée');if(q2.length)csEnvoie();else if(!csCours()&&location.hash.indexOf('suivi')>=0&&!csLit(CS_F,null))suiviRendu()};
   sb.from('seances_log').insert(a.lignes).then(function(r){if(r&&r.error)return;if(a.seance)sb.from('seances').insert(a.seance).then(function(){fini()},function(){fini()});else fini()},function(){})}
-addEventListener('online',csEnvoie);
+addEventListener('online',function(){csEnvoie()});
 function csReposMaj(){var c=csCours(),b=$('#cs-repos');if(!b){b=document.createElement('div');b.id='cs-repos';b.className='cs-repos';b.hidden=true;b.innerHTML='<span id="cs-repos-t"></span><button type="button" class="lien" data-cs-passe>Passer</button>';document.body.appendChild(b)}
   clearInterval(CS.t);var fin=c&&c.reposFin,fl=$('#cs-flot'),flr=function(on,tx){var rp=fl&&$('.cs-fl-rp',fl),nn=fl&&$('.cs-fl-n',fl);if(rp)rp.hidden=!on;if(nn)nn.hidden=!!on;if(on&&tx){var z=$('#cs-fl-r');if(z)z.textContent=tx}};if(!fin||fin<Date.now()){b.hidden=true;flr(false);return}b.hidden=!!(fl&&!fl.hidden);
   var tic=function(){var r=Math.round((fin-Date.now())/1000);if(!csCours()){clearInterval(CS.t);b.hidden=true;return}if(r<=0){clearInterval(CS.t);b.hidden=true;flr(false);var c2=csCours();if(c2){delete c2.reposFin;csEcrit(CS_K,c2)}if(navigator.vibrate)try{navigator.vibrate([200,100,200])}catch(e){}toast('Repos terminé, série suivante');return}
@@ -9721,6 +9721,26 @@ exFile=function(fi,ex,fk){var cv=csCours(),pv=String(fk||'').split('.'),q=cv&&cv
 var _exqMet350=exqMet;exqMet=function(j){if(j&&j.morceaux&&j.blob){var c=Object.assign({},j);c.blob=null;delete c.colle;EXQ_M[j.id]=j;return exqOp('readwrite',function(s){return s.put(c)})}return _exqMet350(j)};
 var _exqSuppr350=exqSuppr;exqSuppr=function(id){return Promise.resolve(_exqSuppr350(id)).then(function(){return exqMorceauxSuppr(id)})};
 var _exqEnvoi350=exqEnvoi;exqEnvoi=function(j,prog){if(j.envoye)return Promise.resolve();return exqRecolle(j).then(function(){return _exqEnvoi350(j,prog)})};
+
+/* v352 (16/12, Leni : séance Legs B enregistrée 2 fois, 16 exercices). À la salle sans réseau, la séance terminée reste en attente dans le téléphone et l'effacement de la « séance en cours » côté serveur échoue ; à la réouverture, l'app reprenait cette ancienne séance en cours (dernière série non validée) et la renvoyait une 2e fois.
+   1) jamais de reprise serveur d'une séance déjà terminée (en attente d'envoi ou marquée finie sur ce téléphone) ; la copie serveur est alors effacée ;
+   2) l'effacement serveur qui échoue est retenté (retour du réseau, réouverture) ;
+   3) filet : un envoi remplace une séance du même nom le même jour au lieu de la doubler. */
+var CS_SUP='lf-seance-cours-a-effacer',CS_FAITES='lf-seances-faites';
+function csCleSeance(c){return c?[c.email,c.jour,c.seance,c.debut||''].join('|'):''}
+function csFaite(c){var F=csLit(CS_FAITES,[]),k=csCleSeance(c),k2=c?[c.email,c.jour,c.seance].join('|'):'';if(F.indexOf(k)>=0)return true;return csLit(CS_Q,[]).some(function(a){var x=a.seance||(a.lignes&&a.lignes[0])||{};return [x.email,x.jour,x.seance].join('|')===k2})}
+function csSrvEfface(){if(APERCU||!sb||!MOI.email)return;var em=MOI.email;try{csSto().setItem(CS_SUP,em)}catch(e){}
+  sb.from('seance_cours').delete().eq('email',em).then(function(r){if(!(r&&r.error))try{if(csSto().getItem(CS_SUP)===em)csSto().removeItem(CS_SUP)}catch(e){}},function(){})}
+var _csSrvPousse352=csSrvPousse;csSrvPousse=function(v){if(v==null){clearTimeout(CS_SRV);return csSrvEfface()}return _csSrvPousse352(v)};
+csSrvReprend=function(){if(APERCU||!sb||!MOI.email||CS.srvOk===MOI.email)return;CS.srvOk=MOI.email;if(csCours())return;
+  var sup=null;try{sup=csSto().getItem(CS_SUP)}catch(e){}if(sup===MOI.email)return csSrvEfface();
+  sb.from('seance_cours').select('data').eq('email',MOI.email).maybeSingle().then(function(r){var d=r&&r.data&&r.data.data;if(!d||csCours()||d.email!==MOI.email||csLit(CS_F,null))return;if(csFaite(d))return csSrvEfface();csEcrit(CS_K,d,1);csRendu();toast('Séance en cours reprise')},function(){})};
+document.addEventListener('click',function(e){if(!(e.target.closest&&e.target.closest('[data-cs-save]')))return;var c=csCours();if(!c)return;var F=csLit(CS_FAITES,[]);F.push(csCleSeance(c));csEcrit(CS_FAITES,F.slice(-30),1)},true);
+addEventListener('online',function(){var sup=null;try{sup=csSto().getItem(CS_SUP)}catch(e){}if(sup&&sup===MOI.email)csSrvEfface()});
+csEnvoie=function(){var q=csLit(CS_Q,[]);if(!q.length||!sb||navigator.onLine===false)return;var a=q[0];if(csEnvoie.en===a.id)return;csEnvoie.en=a.id;var x=a.seance||(a.lignes&&a.lignes[0])||null;
+  var fini=function(){csEnvoie.en=null;var q2=csLit(CS_Q,[]).filter(function(y){return y.id!==a.id});csEcrit(CS_Q,q2);toast('Séance enregistrée');if(q2.length)csEnvoie();else if(!csCours()&&location.hash.indexOf('suivi')>=0&&!csLit(CS_F,null))suiviRendu()},rate=function(){csEnvoie.en=null};
+  var vide=x?Promise.resolve().then(function(){return sb.from('seances_log').delete().eq('email',x.email).eq('jour',x.jour).eq('seance',x.seance)}).then(function(r){if(r&&r.error)throw r.error;if(a.seance)return sb.from('seances').delete().eq('email',x.email).eq('jour',x.jour).eq('seance',x.seance)}):Promise.resolve();
+  vide.then(function(){return sb.from('seances_log').insert(a.lignes)}).then(function(r){if(r&&r.error)return rate();if(a.seance)sb.from('seances').insert(a.seance).then(fini,fini);else fini()},rate)};
 
 </script>
 <!--shell-->
