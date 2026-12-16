@@ -1694,7 +1694,7 @@ footer{font-size:11px;color:var(--doux);text-align:center;padding-top:4px}
 
 
 /* v308 : Mes missions repliables dans Ma semaine */
-#v-suivi .mis-box{margin:0 0 18px}#v-suivi .mis-tete{margin:0 0 18px}.mis-pli{border:1px solid var(--filet);border-radius:16px;padding:4px 14px;background:var(--carte)}.mis-t{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:10px;width:100%;min-height:48px;color:var(--creme)}.mis-t .eyebrow{margin:0}.mis-t .mis-n{margin-left:auto;font-size:13px}.mis-t svg{flex:none;transition:transform .2s}.mis-ouv .mis-t svg{transform:rotate(180deg)}.mis-pli:not(.mis-ouv)>:not(.mis-t){display:none!important}.mis-pli.mis-ouv{padding-bottom:14px}
+#v-suivi .mis-box{margin:0 0 18px}#v-suivi .mis-tete{margin:0 0 18px}.rct-t{border:1px solid var(--filet);border-radius:12px;padding:6px 10px;margin-top:8px}.rct-t summary{cursor:pointer;display:flex;gap:8px;align-items:center;font-size:13px}.rct-f{display:grid;gap:6px;margin-top:8px}.rct-f label{display:grid;gap:2px;font-size:12px}.rct-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin-top:8px}.rct-g2{grid-template-columns:1fr 1fr}.rct-g figure{margin:0}.rct-g img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:10px;display:block}.rct-g figcaption{font-size:11px;margin-top:3px}.rct-vide{aspect-ratio:3/4;border:1px dashed var(--filet);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:12px}.rct-tab{width:100%;border-collapse:collapse;font-size:12px;margin-top:8px}.rct-tab th,.rct-tab td{border-top:1px solid var(--filet);padding:5px 6px;text-align:left;vertical-align:top}.rct-tab th{width:30%;font-weight:600}.mis-pli{border:1px solid var(--filet);border-radius:16px;padding:4px 14px;background:var(--carte)}.mis-t{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:10px;width:100%;min-height:48px;color:var(--creme)}.mis-t .eyebrow{margin:0}.mis-t .mis-n{margin-left:auto;font-size:13px}.mis-t svg{flex:none;transition:transform .2s}.mis-ouv .mis-t svg{transform:rotate(180deg)}.mis-pli:not(.mis-ouv)>:not(.mis-t){display:none!important}.mis-pli.mis-ouv{padding-bottom:14px}
 
 
 
@@ -9550,6 +9550,48 @@ function cpxGraph(x,n){var k=exN(n),sl=(x._sl||[]).filter(function(r){return exN
     cor.map(function(c){return '<p class="cpx-cor"><b>'+esc(jourCourt(c.d))+'</b> · '+esc(String(c.t).slice(0,180))+'</p>'}).join('')}
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-cpx]');if(!b)return;var w=b.closest('.cpx'),em=w&&w.getAttribute('data-cpx-em'),x=((typeof CO!=='undefined'&&CO.l)||[]).filter(function(y){return y.email===em})[0];if(!x)return;
   var on=b.getAttribute('aria-pressed')!=='true';$$('[data-cpx]',w).forEach(function(z){z.setAttribute('aria-pressed','false')});var g=$('.cpx-g',w);if(!on){g.innerHTML='';return}b.setAttribute('aria-pressed','true');g.innerHTML=cpxGraph(x,b.getAttribute('data-cpx'));g.scrollIntoView({block:'nearest',behavior:'smooth'})});
+
+/* v339 (Leni 13/12 : « comparer les looks finaux, les différences de look avant/après et les datas d'un test par rapport à l'autre » ;
+   tables validées par Leni le 15/12, spéc outils/app-lf/specs/2026-12-15-tables-tests-recharge.md) : fiche de chaque test de recharge
+   (repas types, glucides par jour, activité, poids avant/après, look final, verdict), photos du test côte à côte, comparaison de deux tests. */
+var RCT={};
+function rctNb(v){v=String(v==null?'':v).replace(',','.').trim();return v===''||isNaN(+v)?null:+v}
+function rctGl(g){return (g||[]).map(function(x){return nb(x)}).join(' / ')}
+function rctFiche(m){var f=function(k,l,v,ph,ty){return '<label><span class="soft">'+l+'</span><input '+(ty?'type="'+ty+'" inputmode="decimal" ':'')+'data-rctf="'+k+'" value="'+esc(v==null?'':String(v))+'" placeholder="'+ph+'"></label>'};
+  return '<details class="rct-t" data-rct="'+m.id+'"><summary><label class="rct-ck" onclick="event.stopPropagation()"><input type="checkbox" data-rctc="'+m.id+'"></label><b>Test du '+jourCourt(m.debut)+' au '+jourCourt(m.fin)+'</b>'+(m.look_note?' <span class="soft">· look '+m.look_note+'/5</span>':'')+'</summary>'+
+   '<div class="rct-f">'+f('repas','Repas types',m.repas,'riz + dinde, crème de riz + miel')+f('glucides','Glucides par jour (g)',rctGl(m.glucides),'450 / 600')+f('activite','Activité',m.activite,'séance pompe, repos')+
+   '<div class="su-dr">'+f('poids_avant','Poids avant (kg)',m.poids_avant,'78,4')+f('poids_apres','Poids après (kg)',m.poids_apres,'79,6')+f('look_note','Look final (1 à 5)',m.look_note,'4')+'</div>'+
+   f('look_texte','Look final',m.look_texte,'plein, un peu flou au bas du dos')+f('verdict','Verdict',m.verdict,'garder 600 g, couper les fibres la veille')+
+   '<button class="btn small" type="button" data-rcts="'+m.id+'">Enregistrer</button></div>'+
+   '<div class="rct-ph" data-rctp="'+m.id+'"><p class="soft" style="font-size:12px;margin:8px 0 0">Photos du test : chargement…</p></div></details>'}
+function rctSection(em,M){if(!(M||[]).length)return '';RCT[em]=M;
+  return '<div class="rct" data-rcte="'+esc(em)+'"><div class="eyebrow" style="margin-top:14px">Tests de recharge</div>'+M.map(rctFiche).join('')+
+   '<button class="btn ghost small" type="button" data-rctcmp style="margin-top:8px">Comparer les 2 tests cochés</button><div class="rct-cmp"></div></div>'}
+var _rcFrise339=rcFrise;rcFrise=function(em,M){var r=_rcFrise339.apply(this,arguments);try{var B=$('[data-crc="'+em.replace(/"/g,'')+'"] .crc-b');if(B&&!$('.rct',B))B.insertAdjacentHTML('beforeend',rctSection(em,M))}catch(z){console.error(z)}return r};
+/* Photos du test, dans l'ordre de la journée : l'avant et l'après d'un repas se lisent côte à côte */
+function rctPhotos(em,m,box){if(!sb||!box)return Promise.resolve([]);
+  return sb.from('recharge_reponses').select('jour,heure,type,donnees,photo').eq('email',em).gte('jour',m.debut).lte('jour',m.fin).order('jour').order('cree_le').then(function(r){var L=((r&&r.data)||[]).filter(function(x){return x.photo});
+    if(!L.length){box.innerHTML='<p class="soft" style="font-size:12px;margin:8px 0 0">Aucune photo pendant ce test.</p>';return L}
+    return sb.storage.from('bilan-photos').createSignedUrls(L.map(function(x){return x.photo}),3600).then(function(u){var U=(u&&u.data)||[];
+      box.innerHTML='<div class="rct-g">'+L.map(function(x,i){var d=x.donnees||{};return '<figure><img loading="lazy" alt="Photo du '+jourCourt(x.jour)+'" src="'+esc((U[i]&&U[i].signedUrl)||'')+'"><figcaption>'+jourCourt(x.jour)+' '+esc(x.heure||'')+(d.repas?' · '+esc(d.repas):'')+'</figcaption></figure>'}).join('')+'</div>';return L})})}
+addEventListener('toggle',function(e){var d=e.target;if(!d.matches||!d.matches('[data-rct]')||!d.open||d.dataset.ok)return;d.dataset.ok=1;var w=d.closest('[data-rcte]'),em=w.getAttribute('data-rcte'),m=(RCT[em]||[]).filter(function(x){return x.id==d.getAttribute('data-rct')})[0];if(m)rctPhotos(em,m,$('[data-rctp]',d))},true);
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-rcts]');if(!b||!sb)return;var d=b.closest('[data-rct]'),w=d.closest('[data-rcte]'),em=w.getAttribute('data-rcte'),id=+b.getAttribute('data-rcts'),v=function(k){var i=$('[data-rctf="'+k+'"]',d);return i?i.value.trim():''};
+  var ln=rctNb(v('look_note'));if(ln!=null&&(ln<1||ln>5)){toast('Look final : une note de 1 à 5');return}
+  var up={repas:v('repas')||null,glucides:v('glucides').split(/[\/;]+/).map(rctNb).filter(function(x){return x!=null}),activite:v('activite')||null,poids_avant:rctNb(v('poids_avant')),poids_apres:rctNb(v('poids_apres')),look_note:ln==null?null:Math.round(ln),look_texte:v('look_texte')||null,verdict:v('verdict')||null};
+  b.disabled=true;sb.from('recharge_modes').update(up).eq('id',id).then(function(r){b.disabled=false;if(r&&r.error){toast('Pas enregistré, réessaie');return}var m=(RCT[em]||[]).filter(function(x){return x.id===id})[0];if(m)Object.assign(m,up);toast('Test enregistré')})});
+/* Comparaison : tableau test contre test + dernière photo de chaque test (look final) côte à côte */
+function rctTable(A){var dg=function(m){var L=(m._r||[]).filter(function(x){return x.type==='digestion'&&x.donnees&&x.donnees.digestion}),s=L.reduce(function(a,x){return a+(+x.donnees.digestion||0)},0);return L.length?nb(Math.round(s/L.length*10)/10)+'/5':'–'};
+  var pd=function(m){return m.poids_avant!=null&&m.poids_apres!=null?nb(m.poids_avant)+' → '+nb(m.poids_apres)+' kg ('+(m.poids_apres-m.poids_avant>=0?'+':'')+nb(Math.round((m.poids_apres-m.poids_avant)*10)/10)+')':'–'};
+  var R=[['Dates',function(m){return jourCourt(m.debut)+' → '+jourCourt(m.fin)}],['Repas types',function(m){return esc(m.repas||'–')}],['Glucides / jour',function(m){return m.glucides&&m.glucides.length?rctGl(m.glucides)+' g':'–'}],['Activité',function(m){return esc(m.activite||'–')}],['Poids du matin',pd],['Digestion moyenne',dg],['Look final',function(m){return (m.look_note?m.look_note+'/5 ':'')+esc(m.look_texte||'')||'–'}],['Verdict',function(m){return esc(m.verdict||'–')}]];
+  return '<table class="rct-tab"><tbody>'+R.map(function(r){return '<tr><th>'+r[0]+'</th>'+A.map(function(m){return '<td>'+r[1](m)+'</td>'}).join('')+'</tr>'}).join('')+'</tbody></table>'}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-rctcmp]');if(!b||!sb)return;var w=b.closest('[data-rcte]'),em=w.getAttribute('data-rcte'),ids=$$('[data-rctc]:checked',w).map(function(c){return +c.getAttribute('data-rctc')}),out=$('.rct-cmp',w);
+  if(ids.length!==2){toast('Coche 2 tests à comparer');return}
+  var A=(RCT[em]||[]).filter(function(m){return ids.indexOf(m.id)>=0}).sort(function(a,b){return a.debut<b.debut?-1:1});out.innerHTML='<p class="soft" style="font-size:12px">Chargement…</p>';
+  Promise.all(A.map(function(m){return sb.from('recharge_reponses').select('jour,heure,type,donnees,photo').eq('email',em).gte('jour',m.debut).lte('jour',m.fin).order('jour').order('cree_le').then(function(r){m._r=(r&&r.data)||[];return m})})).then(function(){
+    var ph=A.map(function(m){var L=m._r.filter(function(x){return x.photo});return L[L.length-1]||null});
+    var fin=function(U){out.innerHTML=rctTable(A)+'<div class="rct-g rct-g2">'+A.map(function(m,i){return '<figure>'+(ph[i]?'<img alt="Look final du test du '+jourCourt(m.debut)+'" src="'+esc(U[i]||'')+'">':'<div class="rct-vide soft">Pas de photo</div>')+'<figcaption>Look final · test du '+jourCourt(m.debut)+'</figcaption></figure>'}).join('')+'</div>'};
+    var P=ph.filter(Boolean).map(function(x){return x.photo});if(!P.length){fin([]);return}
+    sb.storage.from('bilan-photos').createSignedUrls(P,3600).then(function(u){var D=(u&&u.data)||[],k=0;fin(ph.map(function(x){return x?((D[k++]||{}).signedUrl||''):''}))},function(){fin([])})},function(){out.innerHTML='<p class="soft">Erreur de chargement.</p>'})});
 
 </script>
 <!--shell-->
