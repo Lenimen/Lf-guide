@@ -3275,7 +3275,7 @@ satisRendu();
 /* ================= COMPTES : visiteur / élève / coach ================= */
 /* Ressources natives : vue = nom, contenu = fiche-<nom>.html dans Supabase. Le PDF se fabrique depuis la page (bouton Télécharger en PDF). */
 /* pub:1 = ressource gratuite lisible sans compte (copie de la fiche dans ressources-publiques/, générée depuis outils/app-lf/fiches/) */
-var FICHES={tuto:{t:"Tuto de l'app"},vacuum:{t:'Ressource vacuum',pub:1},cheatmeals:{t:'Ressource cheat meals',cle:'cheat-meals'},etirements:{t:'Étirements du bas du dos',cle:'etirements-bas-dos'}};
+var FICHES={tuto:{t:"Tuto de l'app"},vacuum:{t:'Ressource vacuum',pub:1},cheatmeals:{t:'Ressource cheat meals',cle:'cheat-meals'},etirements:{t:'Étirements du bas du dos',cle:'etirements-bas-dos',pub:1}};
 var VUES_ELEVE=['messages','suivi','prepa','paiements','demarrer','formation','ressources','bikini','echauffement','mobilite','parrainage','notifs','parametres'].concat(Object.keys(FICHES).filter(function(k){return !FICHES[k].pub}));
 var sb=null,apresCx=null;
 if(SUPA.url&&SUPA.anon){MOI.role='visiteur';if(window.supabase){try{sb=window.supabase.createClient(SUPA.url,SUPA.anon,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}})}catch(e){sb=null}}}
