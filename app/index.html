@@ -9673,6 +9673,12 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
     var P=ph.filter(Boolean).map(function(x){return x.photo});if(!P.length){fin([]);return}
     sb.storage.from('bilan-photos').createSignedUrls(P,3600).then(function(u){var D=(u&&u.data)||[],k=0;fin(ph.map(function(x){return x?((D[k++]||{}).signedUrl||''):''}))},function(){fin([])})},function(){out.innerHTML='<p class="soft">Erreur de chargement.</p>'})});
 
+/* v348 (Leni 16/12 19 h 27 : « de temps en temps, quand je rentre dans une case pour écrire, ça me descend en bas de la page ») : la page Suivi se redessinait pendant la saisie (fin d'envoi d'une vidéo, message reçu…), ce qui faisait perdre la case et sauter en bas. Tant qu'une case de la page est en cours de saisie, le nouveau rendu attend qu'on la quitte. */
+var SU_DIFF348=0,_suiviRendu348=suiviRendu;
+function suSaisie348(){var a=document.activeElement,b=document.getElementById('su-body');return !!(a&&b&&b.contains(a)&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&!/^(checkbox|radio|button|submit|file|range)$/i.test(a.type||''))}
+suiviRendu=function(){if(suSaisie348()){SU_DIFF348=1;return}SU_DIFF348=0;return _suiviRendu348.apply(this,arguments)};
+document.addEventListener('focusout',function(){if(!SU_DIFF348)return;setTimeout(function(){if(SU_DIFF348&&!suSaisie348())suiviRendu()},200)});
+
 </script>
 <!--shell-->
 </body>
