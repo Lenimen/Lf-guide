@@ -3283,7 +3283,8 @@ function lectureSeule(c){
     if(k==='functions')return {invoke:function(){return vide()}};
     var v=t[k];return typeof v==='function'?v.bind(t):v}});
 }
-function reserveDe(e){return !!(e&&e.date_debut&&String(e.date_debut).slice(0,10)>jourLocal())}
+/* v339 hotfix (16/12, Hugo E. « plus accès à mon programme ni à ma diète ») : un élève déjà suivi (objectif commencé) n'est jamais en « place réservée », même si son contrat démarre plus tard */
+function reserveDe(e){if(!(e&&e.date_debut&&String(e.date_debut).slice(0,10)>jourLocal()))return false;var o=e.reglages&&e.reglages.objectif;return !(o&&o.debut&&String(o.debut).slice(0,10)<=jourLocal())}
 function resDate(d){try{return new Date(String(d).slice(0,10)+'T12:00:00').toLocaleDateString('fr-BE',{day:'numeric',month:'long',year:'numeric'})}catch(e){return d}}
 function roleCache(em,r){try{if(r){localStorage.setItem('lf-role-c',JSON.stringify({em:em,r:r}));return r}var c=JSON.parse(localStorage.getItem('lf-role-c')||'null');return c&&em&&c.em===em&&c.r!=='visiteur'?c.r:null}catch(e){return null}}
 function roleRevoit(){if(MOI.roleProv&&navigator.onLine!==false)majSession()}
