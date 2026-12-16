@@ -3743,7 +3743,7 @@ var QE_J=['Lu','Ma','Me','Je','Ve','Sa','Di'],QE_F=function(){return QE_R.sexe==
 var QE_MAT=['Haltères','Barres et disques','Rack à squat','Smith machine','Banc réglable','Poulies (vis-à-vis)','Presse à cuisses','Hack squat','Leg extension','Leg curl','Pendulum ou belt squat','Hip thrust (machine)','Abducteurs, adducteurs','Développé (machine)','Rowing (machine)','Tirage vertical','Pec deck','Élévations latérales (machine)','Mollets (machine)','Élastiques','Kettlebells','Cardio (tapis, vélo, stairmaster)'];
 var QE=[
  {t:'Toi',d:'Pour adapter tes calories et tes repères.',q:[
-  ['sexe','Sexe','choix',['Homme','Femme']],['naissance','Date de naissance','date'],['taille','Taille','num',{u:'cm'}],['poids','Poids actuel','num',{u:'kg'}],
+  ['sexe','Sexe','choix',['Homme','Femme']],['naissance','Date de naissance','date'],['nationalite','Ta nationalité','txt',{ph:'Ex. française, belge'}],['residence','Le pays où tu vis','txt',{ph:'Ex. France, Australie'}],['taille','Taille','num',{u:'cm'}],['poids','Poids actuel','num',{u:'kg'}],
   ['prof','Ton métier ou tes études','txt'],['hTravail','Heures de travail ou d\'études par semaine','num',{u:'h'}],['joursWork','Jours de travail ou d\'études','jours']]},
  {t:'Ton objectif',q:[
   ['objectif','Ton objectif principal','long',{ph:'Ex. monter sur scène, prendre du muscle, perdre du gras'}],['echeance','Une échéance ? (compétition, événement)','txt',{opt:1,ph:'Ex. compétition en juin 2027'}],
@@ -4138,6 +4138,10 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
 function coCats(x){var m=x.categories||[];return '<div class="co-cat" data-email="'+esc(x.email)+'"><small>Catégorie (photos de bilan)</small><div class="ph-ong">'+CATS.filter(function(c){return c[0]!=='plus'}).map(function(c){return '<button type="button" data-cocat="'+c[0]+'" aria-pressed="'+(m.indexOf(c[0])>=0)+'" class="'+(m.indexOf(c[0])>=0?'on':'')+'">'+esc(c[1])+'</button>'}).join('')+'</div></div>'}
 document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-cocat]');if(!t||!sb)return;var w=t.closest('[data-email]'),em=w&&w.getAttribute('data-email'),k=t.getAttribute('data-cocat');if(!em)return;var x=(CO.l||[]).filter(function(y){return y.email===em})[0];if(!x)return;
   var m=(x.categories||[]).slice(),i=m.indexOf(k);if(i>=0)m.splice(i,1);else m.push(k);sb.from('eleves').update({categories:m}).eq('email',em).then(function(r){if(r&&r.error){toast('Erreur, réessaie');return}x.categories=m;t.classList.toggle('on',m.indexOf(k)>=0);t.setAttribute('aria-pressed',String(m.indexOf(k)>=0));toast(m.length?'Catégorie enregistrée':'Sans catégorie : lifestyle par défaut')})});
+/* v345 (Leni 16/12) : nationalité et pays de résidence sur la fiche élève (règle WNBF du top 5 dans son pays), aussi demandés au questionnaire d'entrée */
+var _coCats345=coCats;coCats=function(x){var r=x.reglages||{},q=(x._qe&&x._qe.reponses)||{};return _coCats345(x)+'<div class="co-cat co-nat" data-email="'+esc(x.email)+'"><small>Nationalité et pays où il vit (règle WNBF du pays)</small><div class="row" style="gap:8px;flex-wrap:wrap;margin-top:4px"><input type="text" data-conat="nationalite" placeholder="Nationalité" value="'+esc(r.nationalite||q.nationalite||'')+'" style="flex:1 1 140px"><input type="text" data-conat="residence" placeholder="Pays où il vit" value="'+esc(r.residence||q.residence||'')+'" style="flex:1 1 140px"></div></div>'};
+document.addEventListener('change',function(e){var t=e.target;if(!t.matches||!t.matches('[data-conat]')||!sb)return;var w=t.closest('[data-email]'),em=w&&w.getAttribute('data-email'),k=t.getAttribute('data-conat'),v=t.value.trim();if(!em)return;
+  sb.from('eleves').select('reglages').eq('email',em).maybeSingle().then(function(r){var g=Object.assign({},(r&&r.data&&r.data.reglages)||{});if(v)g[k]=v;else delete g[k];return sb.from('eleves').update({reglages:g}).eq('email',em).then(function(u){if(u&&u.error)throw u.error;var x=(CO.l||[]).filter(function(y){return y.email===em})[0];if(x)x.reglages=g;toast('Enregistré')})}).catch(function(){toast('Erreur, réessaie')})});
 function coRappels(x){var rv=rcRevision(x),auj=jourLocal(),rc=(x._re||[]).filter(function(r){return r.type==='rappel'}).sort(function(a,b){return (a.jour||'')<(b.jour||'')?-1:1});
   if(!x.test&&!rv&&!rc.length)return '';
   var du=rc.filter(function(r){return r.jour&&r.jour<=auj}).length+(rv&&rv.j<=7?1:0),EX={};(x._sl||[]).forEach(function(r){EX[r.exercice]=1});
@@ -7930,7 +7934,7 @@ function cppFicheHtml(x){var t=document.createElement('div');t.innerHTML=coCarte
     '<div class="cpf-r">'+q('.co-bars')+q('.co-pastilles')+q('.co-fin')+'</div>'+
     '<div class="cpf-g"><div class="cpf-col">'+
       bloc('admin','Contrat et dates','début, durée, liens, paiements',q('.co-gerer .grid2')+lab('lien_contrat')+lab('lien_suivi')+coPaieEleve(x),true)+
-      bloc('demarrage','Démarrage','étapes, formation, catégorie',det(/^Étapes/)+det(/^Formation :/)+coForm(x)+coCats(x))+
+      bloc('demarrage','Démarrage','étapes, formation, catégorie, nationalité',det(/^Étapes/)+det(/^Formation :/)+coForm(x)+coCats(x))+
       bloc('message','Message dans son app','',q('.co-msg').replace('<details class="co-msg"','<details class="co-msg" open'))+
     '</div><div class="cpf-col">'+
       bloc('semaine','Suivi de la semaine','missions, assiduité, rappels',coMissions(x)+det(/^Assiduité/)+coRemp(x)+coRappels(x)+coPrepa(x),true)+
