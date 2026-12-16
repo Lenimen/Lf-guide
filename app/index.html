@@ -1523,7 +1523,7 @@ body.cp-verrou #v-competitions>*:not(.page-head):not(#cp-verrou){display:none!im
 /* Mode athlète (Leni 29/11) : ses onglets à elle à la place d'Appel / Démarrer / Formation */
 body.reserve .tabs a[data-tab=demarrer],body.reserve .tabs a.tab-ath,body.reserve #reglage-b,body.reserve #cloche,body.reserve #v-accueil .eleve-seul.grid2,body.reserve #v-accueil a.eleve-seul,body.reserve #acc-missions,body.reserve #acc-suivi,body.reserve #acc-prog,body.reserve #acc-msg,body.reserve #acc-prepa,body.reserve #parr-accueil,body.reserve #satis-accueil{display:none!important}
 body.reserve .tabs a.tab-vis[data-tab=guides]{display:grid}body.reserve #v-guides #gratuit,body.reserve #v-guides .scene27{display:block!important}body.reserve #v-guides #gratuit .card.cream[href*="ig.me"]{display:none!important}
-.res-place h2{margin:4px 0 8px}.res-place .row{flex-wrap:wrap;gap:8px}
+.res-place h2{margin:4px 0 8px}.res-place .row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}.res-place .row .btn{margin:0;white-space:nowrap;justify-content:center;text-align:center;min-height:44px}.res-place .row .btn:first-child{grid-column:1/-1}body:not(.clair) .res-place{background:#EBE3D0;color:#192E33}body:not(.clair) .res-place .eyebrow,body:not(.clair) .res-place .soft{color:rgba(25,46,51,.72)}body:not(.clair) .res-place h2{color:#192E33}body:not(.clair) .res-place .row .btn{background:transparent;color:#192E33;border:1.5px solid rgba(25,46,51,.35);box-shadow:none}body:not(.clair) .res-place .row .btn:first-child{background:#192E33;color:#EBE3D0;border-color:#192E33}
 .tabs a.tab-vis{display:none}body[data-role=visiteur] .tabs a.tab-vis{display:grid}body[data-role=visiteur] .tabs a[data-tab=accueil]:not(.tab-vis){display:none!important}
 #acc-test{margin-top:6px}#acc-test .sec-head{margin-bottom:8px}
 .tabs a.tab-ath{display:none}
@@ -2237,7 +2237,7 @@ lfTheme();try{matchMedia('(prefers-color-scheme: light)').addEventListener('chan
     </div>
     <a class="card cream parr-card" href="#parrainage"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M3 12h18M12 8v13M12 8c-2-4-6-4-6-1.5S9 8 12 8zM12 8c2-4 6-4 6-1.5S15 8 12 8z"/></svg></span><div style="min-width:0"><div class="eyebrow">Parrainage élèves</div><h3>Un pote signe, tu gagnes un mois</h3><p class="soft" style="font-size:13px">Ton code perso et ton lien à partager</p></div></a>
     <a class="line" href="#competitions" id="res-cal" data-ev="ressources-calendrier" style="text-decoration:none;color:inherit"><span class="badge"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg></span><h3>Le calendrier des compètes 2027</h3><p>Dates, villes, fédérations et contrôles antidopage.</p></a>
-    <a class="line" href="#parametres" id="res-param" style="text-decoration:none;color:inherit"><span class="badge"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg></span><h3>Paramètres</h3><p>Notifications, rappels, tes données, Apple Santé.</p></a>
+    <a class="line" href="#parametres" id="res-param" style="text-decoration:none;color:inherit"><span class="badge"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg></span><h3>Notifications et réglages</h3><p>Ce qui te prévient sur ton téléphone, rappels, tes données, Apple Santé.</p></a>
     <p class="soft moi" id="moi-ligne" hidden></p>
     <div class="card satis" id="satis"></div>
     <div class="stack" id="res-list"></div>
@@ -2283,8 +2283,8 @@ lfTheme();try{matchMedia('(prefers-color-scheme: light)').addEventListener('chan
   <main class="view" id="v-parametres" hidden>
     <div class="page-head">
       <div class="eyebrow">Espace élève</div>
-      <h1>Paramètres</h1>
-      <p class="lede">Tu choisis ce qui te prévient sur ton téléphone. Dans l'app, tout reste visible dans les notifications.</p>
+      <h1>Notifications</h1>
+      <p class="lede">Tu choisis ce qui te prévient sur ton téléphone (affichage, explications et tes données plus bas). Dans l'app, tout reste visible dans les notifications.</p>
     </div>
     <div class="card"><div class="eyebrow">Explications</div><p class="soft" style="font-size:14px">Revoir l'explication de chaque écran la prochaine fois que tu l'ouvres.</p><div class="row"><button type="button" class="btn ghost small" data-astrz>Revoir les explications</button> <a class="btn ghost small" href="#visite">Revoir l'intro</a></div></div>
     <div class="card" id="pa-sante" hidden></div>
@@ -2303,13 +2303,13 @@ lfTheme();try{matchMedia('(prefers-color-scheme: light)').addEventListener('chan
       <div class="row" id="pa-push-b"></div>
     </div>
     <div class="card">
-      <div class="eyebrow">Me prévenir pour</div>
+      <div class="eyebrow">Notifications</div><h3 style="margin:2px 0 4px">M'envoyer une notification pour</h3><p class="soft" style="font-size:13px;margin:0 0 6px">Coche ce que tu veux recevoir.</p>
       <label class="param"><span>Les étapes à faire<small>Une seule relance par étape, et si une étape cochée n'est pas faite (ex. contrat pas signé)</small></span><input type="checkbox" data-pa="etape"></label>
       <label class="param"><span>Les messages de Leni</span><input type="checkbox" data-pa="leni"></label>
       <label class="param"><span>Les nouveaux modules de formation</span><input type="checkbox" data-pa="formation"></label>
     </div>
     <div class="card">
-      <div class="eyebrow">À quelle fréquence</div>
+      <div class="eyebrow">Notifications</div><h3 style="margin:2px 0 8px">À quelle fréquence les recevoir</h3>
       <div class="chips" id="pa-freq">
         <label><input type="radio" name="pa-freq" value="jour"><span>Dès qu'il y a une raison</span></label>
         <label><input type="radio" name="pa-freq" value="semaine"><span>1 résumé par semaine</span></label>
@@ -4135,7 +4135,7 @@ function coRemp(x){var R={},L=[];(x._sl||[]).forEach(function(r){var m=/^↺ Rem
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-co-remp]');if(!b||!sb)return;var w=b.closest('[data-email]'),em=w&&w.getAttribute('data-email'),x=(CO.l||[]).filter(function(y){return y.email===em})[0];if(!x)return;
   var de=b.getAttribute('data-co-remp'),par=b.getAttribute('data-co-par'),pg=(x._pg||[]).filter(function(p){return p.type==='entrainement'})[0];if(!pg)return;var c2=JSON.parse(JSON.stringify(pg.contenu||{})),n=0;(c2.jours||[]).forEach(function(j){(j.exos||[]).forEach(function(z){if(exN(z.n)===exN(de)){z.n=par;delete z.reg;n++}})});if(!n)return;
   sb.from('programmes').insert({email:em,type:'entrainement',nom:pg.nom,version:(pg.version||0)+1,debut:jourLocal(),contenu:c2}).then(function(r){toast(r&&r.error?'Erreur, réessaie':'Programme mis à jour : '+par);if(!(r&&r.error))coachRendu()})});
-function coCats(x){var m=x.categories||[];return '<div class="co-cat" data-email="'+esc(x.email)+'"><small>Catégorie (photos de bilan)</small><div class="ph-ong">'+CATS.map(function(c){return '<button type="button" data-cocat="'+c[0]+'" aria-pressed="'+(m.indexOf(c[0])>=0)+'" class="'+(m.indexOf(c[0])>=0?'on':'')+'">'+esc(c[1])+'</button>'}).join('')+'</div></div>'}
+function coCats(x){var m=x.categories||[];return '<div class="co-cat" data-email="'+esc(x.email)+'"><small>Catégorie (photos de bilan)</small><div class="ph-ong">'+CATS.filter(function(c){return c[0]!=='plus'}).map(function(c){return '<button type="button" data-cocat="'+c[0]+'" aria-pressed="'+(m.indexOf(c[0])>=0)+'" class="'+(m.indexOf(c[0])>=0?'on':'')+'">'+esc(c[1])+'</button>'}).join('')+'</div></div>'}
 document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-cocat]');if(!t||!sb)return;var w=t.closest('[data-email]'),em=w&&w.getAttribute('data-email'),k=t.getAttribute('data-cocat');if(!em)return;var x=(CO.l||[]).filter(function(y){return y.email===em})[0];if(!x)return;
   var m=(x.categories||[]).slice(),i=m.indexOf(k);if(i>=0)m.splice(i,1);else m.push(k);sb.from('eleves').update({categories:m}).eq('email',em).then(function(r){if(r&&r.error){toast('Erreur, réessaie');return}x.categories=m;t.classList.toggle('on',m.indexOf(k)>=0);t.setAttribute('aria-pressed',String(m.indexOf(k)>=0));toast(m.length?'Catégorie enregistrée':'Sans catégorie : lifestyle par défaut')})});
 function coRappels(x){var rv=rcRevision(x),auj=jourLocal(),rc=(x._re||[]).filter(function(r){return r.type==='rappel'}).sort(function(a,b){return (a.jour||'')<(b.jour||'')?-1:1});
@@ -4220,6 +4220,7 @@ var CATS=[['ls','Lifestyle',[['face','Face','De face, bras le long du corps, pie
  ['bb','Bodybuilding',[['bb-face','Quart de tour : face','De face, relâché contrôlé.','bb-face'],['bb-profil-d','Quart de tour : profil droit','Côté droit vers l\'appareil.','bb-profil-1'],['bb-dos','Quart de tour : dos','De dos, relâché contrôlé.','bb-dos'],['bb-profil-g','Quart de tour : profil gauche','Côté gauche vers l\'appareil.','bb-profil-2'],
    ['bb-fdb','Double biceps de face','Bras pliés à hauteur des épaules, biceps contractés.','bb-double-biceps-face'],['bb-front-lat','Front lat spread','Mains sur la taille, dorsaux écartés.','bb-front-lat-spread'],['bb-side-chest','Side chest','De profil, pectoraux et bras contractés.','bb-side-chest'],['bb-side-tri','Side triceps','De profil, bras tendu, triceps contracté.','bb-side-triceps'],['bb-bdb','Double biceps de dos','De dos, bras pliés, dos ouvert.','bb-double-biceps-dos'],['bb-back-lat','Back lat spread','De dos, mains sur la taille, dorsaux écartés.','bb-back-lat-spread'],['bb-abs','Abdos et cuisses','Mains derrière la tête, abdos et cuisses contractés.','bb-abdos-cuisses'],['bb-most-musc','Most muscular','Au choix parmi les 3 versions du guide.','bb-most-muscular']]],
  ['bk','Bikini',[['bk-face','Pose de face','Pose bikini de face.',''],['bk-profil-d','Quart de tour droit','Côté droit vers l\'appareil.',''],['bk-dos','Pose de dos','Pose bikini de dos.',''],['bk-profil-g','Quart de tour gauche','Côté gauche vers l\'appareil.','']]]];
+/* v343 (Leni 16/12 : « Le client peut rajouter + de photos que ceux de sa caté ? ») : onglet « Photos en plus », 3 cases libres pour tout élève */ CATS.push(['plus','Photos en plus',[['plus-1','Photo en plus 1','Une pose libre, un détail, ce que tu veux montrer à Leni.'],['plus-2','Photo en plus 2','Une pose libre, un détail, ce que tu veux montrer à Leni.'],['plus-3','Photo en plus 3','Une pose libre, un détail, ce que tu veux montrer à Leni.']]]);var _poseSvg343=poseSvg;poseSvg=function(id){return _poseSvg343(/^plus-/.test(String(id))?'face':id)};
 CATS.forEach(function(c){c[2].forEach(function(p){if(!POSES.some(function(x){return x[0]===p[0]}))POSES.push([p[0],c[1]+' · '+p[1],p[2]])})});
 function phInfo(id){for(var i=0;i<CATS.length;i++)for(var j=0;j<CATS[i][2].length;j++)if(CATS[i][2][j][0]===id)return {c:CATS[i],p:CATS[i][2][j]};return null}
 function phCats(){var c=(MOI.eleve&&MOI.eleve.categories)||[];return c.length?c:['ls']}
