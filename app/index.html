@@ -9551,6 +9551,73 @@ function cpxGraph(x,n){var k=exN(n),sl=(x._sl||[]).filter(function(r){return exN
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-cpx]');if(!b)return;var w=b.closest('.cpx'),em=w&&w.getAttribute('data-cpx-em'),x=((typeof CO!=='undefined'&&CO.l)||[]).filter(function(y){return y.email===em})[0];if(!x)return;
   var on=b.getAttribute('aria-pressed')!=='true';$$('[data-cpx]',w).forEach(function(z){z.setAttribute('aria-pressed','false')});var g=$('.cpx-g',w);if(!on){g.innerHTML='';return}b.setAttribute('aria-pressed','true');g.innerHTML=cpxGraph(x,b.getAttribute('data-cpx'));g.scrollIntoView({block:'nearest',behavior:'smooth'})});
 
+/* v339 (Leni 16/12 00 h 25) :
+   1. « J'ai appuyé sur le petit bouton ajouter. Ça a fermé le menu » : le détail des vitamines et minéraux reste ouvert quand le journal se redessine.
+   2. « je ne vois pas les aliments vérifiés par LF. Ou même comment mettre en favori un aliment […] il me faut la même interface » : la recherche
+      d'aliments de l'élève est rangée comme celle du coach : Favoris (étoile), Mes plats, Créés par toi, Vérifiés LF, puis la banque de données repliée.
+      Favoris : ceux de Leni (contenus aliments-favoris) pour son propre compte, ceux de l'élève gardés sur son appareil (aucune donnée de santé).
+   3. « mettre la même interface que quand tu es à l'entraînement […] le petit crayon […] mode modification » : « Modifier la séance » dans
+      Mes dernières séances ouvre l'écran de séance avec les séries déjà remplies ; Enregistrer remplace la séance (même jour, même nom). */
+var JA_DET_OUV=false;document.addEventListener('toggle',function(e){var d=e.target;if(d&&d.classList&&d.classList.contains('ja-det'))JA_DET_OUV=d.open},true);
+(function(){var _jd=jaDet;jaDet=function(){var h=_jd.apply(this,arguments);return (JA_DET_OUV||JA.prEd)?h.replace('<details class="ja-det">','<details class="ja-det" open>'):h}})();
+var JFAV=null;
+function jfavCoach(){return MOI.role==='coach'||MOI.email===COACH_EMAIL}
+function jfavCle(){return 'lf-fav-al:'+String(MOI.email||'').toLowerCase()}
+function jfavCharge(){if(jfavCoach())return favCharge().then(function(L){JFAV=L;return L});if(!JFAV)JFAV=csLit(jfavCle(),[]);if(!Array.isArray(JFAV))JFAV=[];return Promise.resolve(JFAV)}
+function jfavEst(a){return (JFAV||[]).some(function(f){return favCle(f)===favCle(a)})}
+function jfavBasc(a){var on=jfavEst(a),k=favCle(a);if(!k)return;var L=(JFAV||[]).filter(function(f){return favCle(f)!==k});if(!on){var f={};['nom','marque','kcal','p','g','l','portion','source','grp','n','code'].forEach(function(c){if(a[c]!=null)f[c]=a[c]});L.unshift(f)}JFAV=L;
+  if(jfavCoach()){FAV_AL=L;if(sb&&!APERCU)sb.from('contenus').upsert({cle:'aliments-favoris',mime:'application/json',donnees:JSON.stringify(L),base64:false,maj_le:new Date().toISOString()}).then(function(r){if(r&&r.error)toast('Favori non enregistré, réessaie')},function(){})}else csEcrit(jfavCle(),L.slice(0,80));
+  toast(on?'Retiré des favoris':'Ajouté aux favoris')}
+function jaItem2(a,i){var on=jfavEst(a);return '<div class="ja-ri">'+jaItem(a,i)+'<button type="button" class="cpl-star ja-star'+(on?' on':'')+'" data-jafav="'+i+'" aria-pressed="'+on+'" aria-label="'+(on?'Retirer des favoris':'Mettre en favori')+'"><svg viewBox="0 0 24 24" width="18" height="18" fill="'+(on?'currentColor':'none')+'" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button></div>'}
+var JA_BQ=false;
+jaCherche=function(q){q=(q||'').trim();if(!CIQ&&q)ciqCharge(function(){var i=$('#ja-q');if(i&&i.value.trim()===q)jaCherche(q)});
+  if(!JFAV){jfavCharge().then(function(){var i=$('#ja-q');jaCherche(i?i.value:q)});JFAV=JFAV||[]}
+  var low=q.toLowerCase(),w=sansAcc(low).split(/\s+/).filter(Boolean),ok=function(a){var n=sansAcc(String(a.nom||'')+' '+String(a.marque||'')).toLowerCase();return w.every(function(z){return n.indexOf(z)>=0})};
+  var vus={},uniq=function(L){return L.filter(function(a){var k=favCle(a);if(!k||vus[k])return false;vus[k]=1;return true})};
+  var fav=uniq((JFAV||[]).filter(ok)).slice(0,low?12:20),mes0=(JA.mes||[]).filter(ok),mi=uniq(mes0.filter(jaEstMien)).slice(0,low?12:20),lf=mes0.filter(function(a){return !jaEstMien(a)}),
+    bs=jaBase(low),vlf=uniq(lf.concat(bs.filter(function(a){return a.source!=='ciqual'})).map(function(a){return Object.assign({},a,{verif:true})})).slice(0,low?14:16),cq=uniq(bs.filter(function(a){return a.source==='ciqual'}));
+  JA_RES=[];var h='',sec=function(t,L){if(!L.length)return;h+='<p class="ja-sec">'+t+'</p>'+L.map(function(a){JA_RES.push(a);return jaItem2(a,JA_RES.length-1)}).join('')};
+  var pls=(JA.plats||[]).filter(function(p){return !low||p.nom.toLowerCase().indexOf(low)>=0}).slice(0,8);
+  sec('Favoris',fav);
+  if(pls.length)h+='<p class="ja-sec">Mes plats</p>'+pls.map(function(p){return '<button type="button" class="ja-res" data-japlat="'+p.id+'"><span><b>'+esc(p.nom)+'</b><small class="soft"> · '+(p.items||[]).length+' aliment'+((p.items||[]).length>1?'s':'')+'</small></span><small class="soft">'+jaPlTot(p)+'</small></button>'}).join('');
+  sec('Créés par toi',mi);sec('Vérifiés LF',vlf);
+  var rien=!h;if(low){var ouv=JA_BQ||rien;h+='<details class="ja-bq" data-jabq'+(ouv?' open':'')+'><summary>Banque de données (Ciqual, Open Food Facts) · '+cq.length+(low.length>=2?'+':'')+' résultats</summary>'+cq.map(function(a){JA_RES.push(a);return jaItem2(a,JA_RES.length-1)}).join('')+(low.length>=2?'<p class="soft ja-sec" id="ja-off-t">Open Food Facts · recherche…</p><div id="ja-off"></div>':'')+'</details>'}
+  if(!low&&rien)h='<p class="soft">Tape le nom d\'un aliment ou scanne son code-barres.</p>';
+  var box=$('#ja-res');if(box)box.innerHTML=h;
+  clearTimeout(JA_T);if(low.length<2)return;var n=++JA_N;JA_T=setTimeout(function(){fetch('https://search.openfoodfacts.org/search?q='+encodeURIComponent(q)+'&page_size=30&langs=fr&fields=code,product_name,product_name_fr,brands,nutriments,serving_quantity').then(function(r){return r.json()}).then(function(d){if(n!==JA_N)return;
+    var L=(d.hits||[]).map(offVers).filter(function(a){return a.nom&&a.kcal}),dep=JA_RES.length;JA_RES=JA_RES.concat(L);var t=$('#ja-off-t');if(t)t.textContent='Open Food Facts'+(L.length?'':' · aucun résultat');var o=$('#ja-off');if(o)o.innerHTML=L.map(function(a,i){return jaItem2(a,dep+i)}).join('')}).catch(function(){var t=$('#ja-off-t');if(t)t.textContent='Open Food Facts injoignable, réessaie.'})},350)};
+document.addEventListener('toggle',function(e){var d=e.target;if(d&&d.matches&&d.matches('[data-jabq]'))JA_BQ=d.open},true);
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-jafav]');if(!b)return;e.preventDefault();e.stopPropagation();var a=JA_RES[+b.getAttribute('data-jafav')];if(!a)return;
+  jfavCharge().then(function(){jfavBasc(a);var on=jfavEst(a);b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));b.setAttribute('aria-label',on?'Retirer des favoris':'Mettre en favori');var p=b.querySelector('path');if(p)p.parentNode.setAttribute('fill',on?'currentColor':'none')})},true);
+(function(){var st=document.createElement('style');st.textContent='.ja-ri{display:flex;align-items:stretch;gap:4px}.ja-ri>.ja-res{flex:1;min-width:0}.ja-star{flex:none;width:40px;min-height:40px;display:grid;place-items:center;background:none;border:0;border-bottom:1px solid var(--filet);color:var(--doux,#B7B09E);cursor:pointer}.ja-star.on{color:#c98a2b}'+
+  '.ja-bq{margin-top:14px;border-top:1px solid var(--filet);padding-top:10px}.ja-bq>summary{cursor:pointer;font-size:13px;font-weight:600;padding:6px 0}'+
+  '#cs .cs-mod{display:none!important}.cs-edit-b{display:inline-flex;align-items:center;gap:6px;margin:8px 14px 0 0}'+
+  '.cs-edit-tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:#EBE3D0;color:#192E33;border-radius:999px;padding:3px 9px;margin-left:6px;vertical-align:middle}';document.head.appendChild(st)})();
+/* 3. séance en mode modification */
+var _csCarte39=csCarte;csCarte=function(pe,SL){/* le rendu (dont le bloc cs-manque des séries non remplies) reste celui de _csCarte39 */var c=csCours();if(c&&c.edit)SL=(SL||[]).filter(function(y){return y.jour<c.edit.jour||(y.jour===c.edit.jour&&y.seance!==c.edit.seance)});var h=_csCarte39.call(this,pe,SL);
+  if(c&&c.edit)h=h.replace(/<div class="eyebrow">Séance en cours<\/div>/,'<div class="eyebrow">Modification · '+esc(jourCourt(c.edit.jour))+'<span class="cs-edit-tag">Séance passée</span></div>').replace(/<small class="soft cs-heure">[^<]*<\/small>/,'<small class="soft cs-heure">Corrige tes séries puis touche « Terminer la séance » pour enregistrer.</small>').replace('>Enregistrer la séance<','>Enregistrer les modifications<').replace('aria-label="Supprimer la séance" title="Supprimer la séance"','aria-label="Annuler la modification" title="Annuler la modification"');
+  else if(!c&&!APERCU)h=h.replace(/<button type="button" class="lien" data-cs-del="([^"]*)">/g,'<button type="button" class="btn small ghost cs-edit-b" data-cs-edit="$1"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3l5 5L8 21H3v-5z"/></svg>Modifier la séance</button><button type="button" class="lien" data-cs-del="$1">');
+  return h};
+function csEditOuvre(k){if(csCours()){toast('Termine ou supprime d\'abord ta séance en cours');return}var jr=k.split('|')[0],sn=k.split('|').slice(1).join('|');
+  var rows=(CS.SL||[]).filter(function(x){return x.jour===jr&&x.seance===sn});if(!rows.length){toast('Séance introuvable, recharge la page');return}
+  var J=((CS.pe&&CS.pe.contenu&&CS.pe.contenu.jours)||[]).filter(function(j){return j.nom===sn})[0],P={};((J&&J.exos)||[]).forEach(function(x){P[exN(x.n)]=x});
+  var t0=Date.now()-3600000,lieu=(rows.filter(function(x){return x.lieu})[0]||{}).lieu||'';
+  var c={email:MOI.email,programme_id:CS.pe&&CS.pe.id,seance:sn,jour:jr,heure:'',debut:t0,lieu:lieu,edit:{jour:jr,seance:sn,duree:60},
+    exos:rows.map(function(x){var p=P[exN(x.exercice)]||{},nt=(x.note||'').split(' · ').filter(function(s){return !/^↺ Remplace|^⇄ Superset/.test(s)}).join(' · ');
+      return {n:x.exercice,m:x.groupe||p.m||'',s:p.s||'',r:p.r||'',int:p.int||'',rep:p.rep||'',regp:p.reg||'',exe:p.ex||'',ech:p.ech||'',mq:p.mq||'',pieds:p.pieds||'',vid:p.vid||'',rirs:p.rirs||undefined,reglage:x.reglage||'',note:nt,ouv:false,
+        series:(x.series||[]).map(function(q){return {kg:q.kg==null?null:q.kg,reps:q.reps==null?null:q.reps,rir:q.rir==null?null:q.rir,ok:true,t:t0+3600000,w:q.w?1:undefined,cote:q.cote||undefined,c:q.c||undefined}})}})};
+  if(c.exos[0])c.exos[0].ouv=true;csEcrit(CS_K,c);csRendu();var cs0=$('#cs');if(cs0&&cs0.scrollIntoView)cs0.scrollIntoView({block:'start'});else window.scrollTo(0,0);
+  if(sb)sb.from('seances').select('ressenti,commentaire,duree_min').eq('email',MOI.email).eq('jour',jr).eq('seance',sn).limit(1).then(function(r){var s=r&&r.data&&r.data[0],c2=csCours();if(!s||!c2||!c2.edit)return;c2.ressenti=s.ressenti||null;c2.commentaire=s.commentaire||'';if(s.duree_min)c2.edit.duree=+s.duree_min;csEcrit(CS_K,c2)},function(){})}
+document.addEventListener('click',function(e){var t=e.target;if(!t.closest)return;
+  var b=t.closest('[data-cs-edit]');if(b){e.preventDefault();e.stopPropagation();csEditOuvre(b.getAttribute('data-cs-edit'));return}
+  var x=t.closest('#cs [data-cs-stop]'),c=csCours();if(x&&c&&c.edit){e.preventDefault();e.stopPropagation();csEcrit(CS_K,null);csReposMaj();csRendu();toast('Modification annulée, la séance reste comme avant');return}
+  var sv=t.closest('[data-cs-save]');if(!sv||!c||!c.edit)return;e.preventDefault();e.stopPropagation();if(!sb||navigator.onLine===false){toast('Pas de réseau : la modification partira quand tu seras connecté, réessaie');return}
+  var fin=c.debut+Math.max(1,c.edit.duree||60)*60000;c.exos.forEach(function(ex){ex.series.forEach(function(q){if(q.ok)q.t=fin})});delete c.reposFin;
+  var jr=c.edit.jour,sn=c.edit.seance;sv.disabled=true;
+  sb.from('seances_log').delete().eq('email',MOI.email).eq('jour',jr).eq('seance',sn).then(function(r){if(r&&r.error){sv.disabled=false;toast('Erreur, réessaie');return}
+    sb.from('seances').delete().eq('email',MOI.email).eq('jour',jr).eq('seance',sn).then(function(){},function(){});
+    CS.SL=(CS.SL||[]).filter(function(y){return !(y.jour===jr&&y.seance===sn)});delete c.edit;c.jour=jr;csEcrit(CS_K,c);sv.disabled=false;sv.click();toast('Séance modifiée')},function(){sv.disabled=false;toast('Erreur, réessaie')})},true);
+
 </script>
 <!--shell-->
 </body>
