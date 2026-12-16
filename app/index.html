@@ -1650,6 +1650,12 @@ body:not(.clair) #exq-rd .exq-rd-in{background:#192E33;color:#EBE3D0}
 #exq-rd .exq-rd-l{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 0;border-top:1px solid rgba(127,127,127,.25)}
 #exq-rd .exq-rd-l b{display:block}#exq-rd .exq-rd-l .soft{font-size:13px}
 #exq-rd .exq-rd-l label{flex:none}
+.bex{margin-top:14px}.bex h3{display:flex;gap:8px;align-items:center}
+.bex-it{padding:12px 0;border-top:1px solid rgba(127,127,127,.22)}.bex-t{display:flex;flex-direction:column;gap:2px;margin-bottom:6px}
+.bex-it video{width:100%;max-height:60vh;border-radius:12px;background:#000}
+.bex-r{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.bex-r input{flex:1 1 200px;min-width:0}
+.bex-ok summary{cursor:pointer;font-weight:600;margin-top:10px}
+[data-bi7]~.bex{display:none}
 #ex-env{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 84px);z-index:140;max-width:min(92vw,440px);padding:12px 16px;border-radius:14px;font-size:14px;font-weight:600;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.35)}
 #ex-env[hidden]{display:none}#ex-env.encours{background:var(--creme);color:var(--petrole,#192E33)}#ex-env.ok{background:#2f6b45;color:#fff}#ex-env.ko{background:#8a3b2e;color:#fff}
 .cs-film.envoi{opacity:.6;animation:exPulse 1s ease-in-out infinite alternate}@keyframes exPulse{to{opacity:1}}
@@ -9741,6 +9747,23 @@ csEnvoie=function(){var q=csLit(CS_Q,[]);if(!q.length||!sb||navigator.onLine===f
   var fini=function(){csEnvoie.en=null;var q2=csLit(CS_Q,[]).filter(function(y){return y.id!==a.id});csEcrit(CS_Q,q2);toast('Séance enregistrée');if(q2.length)csEnvoie();else if(!csCours()&&location.hash.indexOf('suivi')>=0&&!csLit(CS_F,null))suiviRendu()},rate=function(){csEnvoie.en=null};
   var vide=x?Promise.resolve().then(function(){return sb.from('seances_log').delete().eq('email',x.email).eq('jour',x.jour).eq('seance',x.seance)}).then(function(r){if(r&&r.error)throw r.error;if(a.seance)return sb.from('seances').delete().eq('email',x.email).eq('jour',x.jour).eq('seance',x.seance)}):Promise.resolve();
   vide.then(function(){return sb.from('seances_log').insert(a.lignes)}).then(function(r){if(r&&r.error)return rate();if(a.seance)sb.from('seances').insert(a.seance).then(fini,fini);else fini()},rate)};
+
+/* v353 (Leni 16/12 22 h 48 : « quand je fais le bilan, j'ai pas accès aux vidéos d'exécution… corriger toutes les vidéos en même temps que je fais le bilan ») :
+   en tête de l'onglet Bilan de la fiche élève (là où Leni fait le bilan, même quand l'élève l'a rendu ailleurs que dans l'app), un bloc « Vidéos d'exécution à corriger » : chaque vidéo pas encore corrigée, la plus ancienne en premier, avec la vidéo, « Corriger en grand » et une correction en une phrase envoyée sur place. Les corrections des 7 derniers jours restent visibles, repliées. */
+function bexHtml(x){var ex=(x._ex||[]).filter(function(e){return e.video_url}),A=ex.filter(function(e){return !e.corrige_le}).sort(function(a,b){return String(a.cree_le).localeCompare(String(b.cree_le))}),
+  R=ex.filter(function(e){return e.corrige_le&&Date.now()-Date.parse(e.corrige_le)<7*864e5}).sort(function(a,b){return String(b.corrige_le).localeCompare(String(a.corrige_le))});
+  if(!A.length&&!R.length)return '<section class="card bex" data-bexem="'+esc(x.email)+'"><h3>Vidéos d\'exécution</h3><p class="soft" style="margin:0">Rien à corriger : aucune nouvelle vidéo depuis tes dernières corrections.</p></section>';
+  return '<section class="card bex" data-bexem="'+esc(x.email)+'"><h3>Vidéos d\'exécution à corriger'+(A.length?' <span class="co-alerte">'+A.length+'</span>':'')+'</h3>'+
+    (A.length?A.map(function(e){var nt=(e.note||'').replace(/^Vidéo envoyée depuis la séance( · )?/,'');return '<div class="bex-it" data-bexit="'+e.id+'"><div class="bex-t"><b>'+esc(e.exercice||'Exercice')+'</b><small class="soft">'+esc(jourCourt(e.cree_le))+(nt?' · '+esc(nt):'')+'</small></div>'+exVid(e)+(typeof anBloc==='function'?anBloc(e,1):'')+
+      (e.synthese?'<p class="bi-ia" style="margin-top:4px"><em>L\'avis de Claude</em>'+esc(e.synthese)+'</p>':'')+
+      '<div class="row bex-r"><input type="text" data-bexc="'+e.id+'" placeholder="Ta correction en une phrase"><button class="btn small" type="button" data-bexs="'+e.id+'">Envoyer</button><button type="button" class="btn ghost small" data-rv="'+e.id+'" data-rve="'+esc(x.email)+'">Corriger en grand</button></div></div>'}).join(''):'<p class="soft">Tout est corrigé ✓</p>')+
+    (R.length?'<details class="bex-ok"><summary>Corrigées cette semaine ('+R.length+')</summary>'+R.map(function(e){return '<div class="cof-cl"><div><b>'+esc(e.exercice||'')+'</b> <small class="soft">'+esc(jourCourt(e.cree_le))+'</small><p>'+esc(e.correction||'Image annotée')+'</p></div><button type="button" class="btn ghost small" data-rv="'+e.id+'" data-rve="'+esc(x.email)+'">Revoir</button></div>'}).join('')+'</details>':'')+'</section>'}
+function bexMaj(em){$$('.bex[data-bexem]').forEach(function(o){if(o.getAttribute('data-bexem')!==em)return;var x=(CO.l||[]).filter(function(y){return y.email===em})[0];if(!x)return;var keep={};$$('[data-bexc]',o).forEach(function(i){if(i.value)keep[i.getAttribute('data-bexc')]=i.value});var d=document.createElement('div');d.innerHTML=bexHtml(x);o.replaceWith(d.firstChild);Object.keys(keep).forEach(function(k){var i=$('[data-bexc="'+k+'"]');if(i)i.value=keep[k]})})}
+var _cppBilan353=cppBilan;cppBilan=function(x){var h=_cppBilan353.apply(this,arguments);try{return bexHtml(x)+h}catch(z){console.error(z);return h}};
+document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('[data-bexs]');if(!b)return;var id=+b.getAttribute('data-bexs'),i=$('[data-bexc="'+id+'"]'),ct=i&&i.value.trim();if(!ct){toast('Écris ta correction');return}
+  if(APERCU){toast('Aperçu : rien n\'est envoyé');return}b.disabled=true;var t=new Date().toISOString();
+  sb.from('executions').update({correction:ct,corrige_le:t}).eq('id',id).then(function(r){b.disabled=false;if(r&&r.error){toast('Erreur, réessaie');return}toast('Correction envoyée');
+    (CO.l||[]).forEach(function(x){(x._ex||[]).forEach(function(e){if(e.id===id){e.correction=ct;e.corrige_le=t}})});var it=b.closest('.bex'),em=it&&it.getAttribute('data-bexem');if(em)bexMaj(em)},function(){b.disabled=false;toast('Erreur, réessaie')})});
 
 </script>
 <!--shell-->
