@@ -9685,6 +9685,8 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
 var SU_DIFF348=0,_suiviRendu348=suiviRendu;
 function suSaisie348(){var a=document.activeElement,b=document.getElementById('su-body');return !!(a&&b&&b.contains(a)&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&!/^(checkbox|radio|button|submit|file|range)$/i.test(a.type||''))}
 suiviRendu=function(){if(suSaisie348()){SU_DIFF348=1;return}SU_DIFF348=0;return _suiviRendu348.apply(this,arguments)};
+function suLache348(){if(suSaisie348())try{document.activeElement.blur()}catch(e){}}
+var _route348=route;route=function(){suLache348();return _route348.apply(this,arguments)};window.addEventListener('hashchange',suLache348,true);
 document.addEventListener('focusout',function(){if(!SU_DIFF348)return;setTimeout(function(){if(SU_DIFF348&&!suSaisie348())suiviRendu()},200)});
 
 /* v349 (16/12, Hugo E. à la salle : les « ! » de la séance finie ne sont plus sous ses yeux) : un bouton fixe « N vidéos à renvoyer » apparaît dès qu'une vidéo est restée bloquée (illisible ou trop lourde). Il ouvre la liste (exercice, série, heure) ; pour chacune, l'élève choisit la vidéo dans sa galerie et elle repart, sans rouvrir la séance. */
