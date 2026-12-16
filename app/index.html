@@ -1642,6 +1642,14 @@ footer{font-size:11px;color:var(--doux);text-align:center;padding-top:4px}
 .tl-c0{background:rgba(235,227,208,.22)}.tl-c1{background:rgba(143,184,232,.25)}.tl-c2{background:rgba(232,180,138,.25)}.tl-c3{background:rgba(159,211,168,.25)}
 .tl-auj{position:absolute;top:0;bottom:-4px;width:2px;background:var(--creme);font-style:normal}.tl-auj span{position:absolute;top:-2px;left:4px;font-size:11px;white-space:nowrap;color:var(--creme)}
 .tl-e{font-size:13px;margin:8px 0 0;color:var(--doux)}.tl-e b{color:var(--creme)}
+#exq-re{position:fixed;right:12px;bottom:calc(env(safe-area-inset-bottom) + 140px);z-index:141;border:0;border-radius:999px;padding:10px 14px;font:600 14px Outfit,system-ui,sans-serif;background:#EBE3D0;color:#192E33;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+#exq-rd{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center}
+#exq-rd .exq-rd-in{background:var(--card,#F4EEE1);color:inherit;width:min(100%,520px);max-height:85vh;overflow:auto;border-radius:18px 18px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom))}
+body:not(.clair) #exq-rd .exq-rd-in{background:#192E33;color:#EBE3D0}
+#exq-rd .exq-rd-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+#exq-rd .exq-rd-l{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 0;border-top:1px solid rgba(127,127,127,.25)}
+#exq-rd .exq-rd-l b{display:block}#exq-rd .exq-rd-l .soft{font-size:13px}
+#exq-rd .exq-rd-l label{flex:none}
 #ex-env{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 84px);z-index:140;max-width:min(92vw,440px);padding:12px 16px;border-radius:14px;font-size:14px;font-weight:600;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.35)}
 #ex-env[hidden]{display:none}#ex-env.encours{background:var(--creme);color:var(--petrole,#192E33)}#ex-env.ok{background:#2f6b45;color:#fff}#ex-env.ko{background:#8a3b2e;color:#fff}
 .cs-film.envoi{opacity:.6;animation:exPulse 1s ease-in-out infinite alternate}@keyframes exPulse{to{opacity:1}}
@@ -8086,17 +8094,19 @@ function exqEnvoi(j,prog){if(j.envoye)return Promise.resolve();var fin=function(
   if(j.taille<=EXQ_CH)return sb.storage.from('bilan-photos').upload(j.ch,j.blob,{contentType:j.type,upsert:false}).then(function(r){var m=r&&r.error&&String(r.error.message||r.error.statusCode||'');if(m&&!/exist|duplicate/i.test(m))throw (/maximum allowed size|too large|413/i.test(m)?{trop:1}:r.error);prog(1);return fin()});
   return exqTus(j,prog).then(fin)}
 /* v345 hotfix (16/12, Hugo E. « toujours le bug avec les vidéos ») : une vidéo déjà reçue le 14/12 était restée dans la file de l'iPhone ; renvoyée en boucle (409 « existe déjà »), elle bloquait les 5 suivantes. Avant l'envoi : si Leni l'a déjà (ligne executions ou fichier complet), on la retire de la file sans la renvoyer ; et une vidéo qui coince ne bloque plus les suivantes. */
-var _exqEnvoi345=exqEnvoi;exqEnvoi=function(j,prog){if(j.envoye)return Promise.resolve();var nul=function(){return _exqEnvoi345(j,prog)};
+var _exqEnvoi345=exqEnvoi;exqEnvoi=function(j,prog){if(j.envoye)return Promise.resolve();var nul=function(){if(!(j.blob&&j.blob.slice&&j.blob.slice(0,1).arrayBuffer))return _exqEnvoi345(j,prog);return j.blob.slice(0,65536).arrayBuffer().then(function(){return _exqEnvoi345(j,prog)},function(){throw {illisible:1}})};
   return Promise.resolve().then(function(){return sb.from('executions').select('id').eq('email',j.email).eq('video_url',j.ch).limit(1)}).then(function(r){if(r&&r.data&&r.data.length){j.deja=1;j.envoye=1;prog(1);return}
     var k=j.ch.lastIndexOf('/'),d=j.ch.slice(0,k),nm=j.ch.slice(k+1);
     return Promise.resolve().then(function(){return sb.storage.from('bilan-photos').list(d,{search:nm,limit:5})}).then(function(x){var f=x&&x.data&&x.data.filter(function(o){return o.name===nm})[0];if(f&&f.metadata&&+f.metadata.size===+j.taille){j.envoye=1;prog(1);return exqMet(j).catch(function(){})}return nul()},nul)},nul)};
+/* v347 (16/12, Hugo E. : 3 vidéos bloquées après le correctif v345) : l'iPhone n'arrive plus à relire certaines vidéos gardées dans l'app (le serveur ne reçoit plus aucun morceau). On teste la lecture avant l'envoi : une vidéo illisible est marquée « ! » sur sa série avec un message clair, sort de la file et les autres partent. */
+var EXQ_KO347=0;
 function exqPompe(){if(EXQ_EN||!sb||APERCU||!MOI.email||MOI.role!=='eleve')return Promise.resolve();EXQ_EN=1;
   return exqTous().then(function(L){L=L.filter(function(j){return !j.trop});if(!L.length){EXQ_EN=0;return}var n=L.length,i=0,lib=function(){return 'Envoi de ta vidéo'+(n>1?' '+(i+1)+'/'+n:'')};
     if(typeof navigator!=='undefined'&&navigator.onLine===false){EXQ_EN=0;exBandeau('ko','Pas de réseau : '+(n>1?'tes '+n+' vidéos sont gardées':'ta vidéo est gardée')+' dans l\'app et repartira toute seule.');return}
-    function suivant(){if(i>=n){EXQ_EN=0;exBandeau('ok',n>1?'✓ '+n+' vidéos reçues par Leni':'✓ Vidéo reçue par Leni');return}var j=L[i];exBandeau('encours',lib()+'… 0 %');
+    function suivant(){if(i>=n){EXQ_EN=0;var ko=EXQ_KO347||0;EXQ_KO347=0;if(ko){exBandeau('ko',(ko>1?ko+' vidéos ne sont':'Une vidéo n\'est')+' plus lisible'+(ko>1?'s':'')+' sur ton téléphone (marquée ! sur la série) : renvoie-la depuis ta galerie avec le bouton vidéo de la série.'+(n-ko>0?' Les autres sont bien reçues par Leni.':''));return}exBandeau('ok',n>1?'✓ '+n+' vidéos reçues par Leni':'✓ Vidéo reçue par Leni');return}var j=L[i];exBandeau('encours',lib()+'… 0 %');
       return exqEnvoi(j,function(p){EXQ_P[j.id]=p;exBandeau('encours',lib()+'… '+Math.floor(p*100)+' %. Si tu quittes l\'app, elle repartira à ton retour.');exqMaj()})
         .then(function(){if(EXQ_ANN[j.id])throw {annule:1};return j.deja?null:sb.from('executions').insert({email:j.email,exercice:j.ex,video_url:j.ch,note:j.note})}).then(function(r){if(r&&r.error)throw r.error;return exqSuppr(j.id)}).then(function(){exSerie(j,1);i++;return suivant()})
-        .catch(function(e){delete EXQ_P[j.id];if(e&&e.annule){try{sb.storage.from('bilan-photos').remove([j.ch])}catch(z){}delete EXQ_ANN[j.id];i++;return suivant()}EXQ_EN=0;if(e&&e.trop){j.trop=1;exqMet(j).catch(function(){});exSerie(j,'ko');exBandeau('ko','Vidéo trop lourde. Coupe-la sur la série dans ta galerie, puis renvoie-la avec le bouton vidéo.')}
+        .catch(function(e){delete EXQ_P[j.id];if(e&&e.illisible){j.trop=1;j.illisible=1;exqMet(j).catch(function(){});exSerie(j,'ko');EXQ_KO347=(EXQ_KO347||0)+1;i++;return suivant()}if(e&&e.annule){try{sb.storage.from('bilan-photos').remove([j.ch])}catch(z){}delete EXQ_ANN[j.id];i++;return suivant()}EXQ_EN=0;if(e&&e.trop){j.trop=1;exqMet(j).catch(function(){});exSerie(j,'ko');exBandeau('ko','Vidéo trop lourde. Coupe-la sur la série dans ta galerie, puis renvoie-la avec le bouton vidéo.')}
           else{if(i<n-1&&!(typeof navigator!=='undefined'&&navigator.onLine===false)){EXQ_EN=1;i++;exqMaj();return suivant()}exBandeau('ko','Envoi coupé : '+(n>1?'tes vidéos sont gardées':'ta vidéo est gardée')+' dans l\'app et repart toute seule. Tu n\'as rien à refaire.')}exqMaj()})}
     return suivant()},function(){EXQ_EN=0})}
 window.addEventListener('online',function(){exqPompe()});document.addEventListener('visibilitychange',function(){if(!document.hidden)exqPompe()});
@@ -9671,6 +9681,29 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
     var fin=function(U){out.innerHTML=rctTable(A)+'<div class="rct-g rct-g2">'+A.map(function(m,i){return '<figure>'+(ph[i]?'<img alt="Look final du test du '+jourCourt(m.debut)+'" src="'+esc(U[i]||'')+'">':'<div class="rct-vide soft">Pas de photo</div>')+'<figcaption>Look final · test du '+jourCourt(m.debut)+'</figcaption></figure>'}).join('')+'</div>'};
     var P=ph.filter(Boolean).map(function(x){return x.photo});if(!P.length){fin([]);return}
     sb.storage.from('bilan-photos').createSignedUrls(P,3600).then(function(u){var D=(u&&u.data)||[],k=0;fin(ph.map(function(x){return x?((D[k++]||{}).signedUrl||''):''}))},function(){fin([])})},function(){out.innerHTML='<p class="soft">Erreur de chargement.</p>'})});
+
+/* v348 (Leni 16/12 19 h 27 : « de temps en temps, quand je rentre dans une case pour écrire, ça me descend en bas de la page ») : la page Suivi se redessinait pendant la saisie (fin d'envoi d'une vidéo, message reçu…), ce qui faisait perdre la case et sauter en bas. Tant qu'une case de la page est en cours de saisie, le nouveau rendu attend qu'on la quitte. */
+var SU_DIFF348=0,_suiviRendu348=suiviRendu;
+function suSaisie348(){var a=document.activeElement,b=document.getElementById('su-body');return !!(a&&b&&b.contains(a)&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&!/^(checkbox|radio|button|submit|file|range)$/i.test(a.type||''))}
+suiviRendu=function(){if(suSaisie348()){SU_DIFF348=1;return}SU_DIFF348=0;return _suiviRendu348.apply(this,arguments)};
+function suLache348(){if(suSaisie348())try{document.activeElement.blur()}catch(e){}}
+var _route348=route;route=function(){suLache348();return _route348.apply(this,arguments)};window.addEventListener('hashchange',suLache348,true);
+document.addEventListener('focusout',function(){if(!SU_DIFF348)return;setTimeout(function(){if(SU_DIFF348&&!suSaisie348())suiviRendu()},200)});
+
+/* v349 (16/12, Hugo E. à la salle : les « ! » de la séance finie ne sont plus sous ses yeux) : un bouton fixe « N vidéos à renvoyer » apparaît dès qu'une vidéo est restée bloquée (illisible ou trop lourde). Il ouvre la liste (exercice, série, heure) ; pour chacune, l'élève choisit la vidéo dans sa galerie et elle repart, sans rouvrir la séance. */
+function exqReListe(){return exqTous().then(function(L){return L.filter(function(j){return j.trop||j.illisible})})}
+function exqReMaj(){if(!sb||APERCU||!MOI||!MOI.email||MOI.role!=='eleve')return;exqReListe().then(function(L){var b=$('#exq-re');if(!L.length){if(b)b.remove();return}if(!b){b=document.createElement('button');b.type='button';b.id='exq-re';b.setAttribute('data-exqre-ouvre','');document.body.appendChild(b)}b.textContent='⚠ '+(L.length>1?L.length+' vidéos à renvoyer':'1 vidéo à renvoyer')})}
+function exqReOuvre(){exqReListe().then(function(L){var f=$('#exq-rd');if(f)f.remove();f=document.createElement('div');f.id='exq-rd';f.setAttribute('role','dialog');f.setAttribute('aria-modal','true');
+  var h=function(t){var d=new Date(t);return d.toLocaleDateString('fr-BE',{weekday:'short',day:'numeric',month:'numeric'})+' à '+d.toLocaleTimeString('fr-BE',{hour:'2-digit',minute:'2-digit'})};
+  f.innerHTML='<div class="exq-rd-in"><div class="exq-rd-h"><b>Vidéos à renvoyer</b><button type="button" class="rv-x" data-exqre-x aria-label="Fermer">'+IC.x+'</button></div><p class="soft">Ces vidéos n\'ont pas pu partir. Pour chacune, choisis la même vidéo dans ta galerie : elle part tout de suite à Leni.</p>'+
+    (L.length?L.map(function(j){var sr=String(j.fk||'').split('.')[1];return '<div class="exq-rd-l"><div><b>'+esc(j.ex||'Exercice')+'</b><span class="soft">'+(sr!==undefined&&sr!==''?'Série '+(+sr+1)+' · ':'')+'ajoutée le '+h(j.cree)+(j.illisible?'':' · trop lourde, coupe-la d\'abord')+'</span></div><label class="btn small">Choisir la vidéo<input type="file" accept="video/*" hidden data-exqre="'+esc(j.id)+'"></label></div>'}).join(''):'<p>Tout est parti ✓</p>')+'</div>';
+  document.body.appendChild(f)})}
+document.addEventListener('click',function(e){var t=e.target;if(!t.closest)return;if(t.closest('[data-exqre-ouvre]'))exqReOuvre();else if(t.closest('[data-exqre-x]')||t.id==='exq-rd'){var f=$('#exq-rd');if(f)f.remove()}});
+document.addEventListener('change',function(e){var i=e.target;if(!i.matches||!i.matches('[data-exqre]')||!i.files||!i.files[0])return;var fi=i.files[0],id=i.getAttribute('data-exqre');
+  exqTous().then(function(L){var j=L.filter(function(x){return x.id===id})[0];if(!j)return;j.blob=fi;j.taille=fi.size;j.type=fi.type||'video/mp4';j.ch=exChemin(j.email,fi);j.url=null;delete j.trop;delete j.illisible;delete j.envoye;delete j.deja;
+    var l=i.closest('.exq-rd-l');if(l)l.querySelector('label').outerHTML='<span class="soft">Envoi…</span>';exSerie(j,'att');return exqMet(j).catch(function(){}).then(function(){exqReMaj();return exqPompe()})}).then(function(){exqReMaj()})});
+var _exqPompe349=exqPompe;exqPompe=function(){return Promise.resolve(_exqPompe349.apply(this,arguments)).then(function(r){exqReMaj();return r},function(e){exqReMaj();throw e})};
+setTimeout(exqReMaj,2500);
 
 </script>
 <!--shell-->
