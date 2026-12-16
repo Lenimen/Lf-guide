@@ -8082,9 +8082,9 @@ function exqEnvoi(j,prog){if(j.envoye)return Promise.resolve();var fin=function(
   return exqTus(j,prog).then(fin)}
 /* v345 hotfix (16/12, Hugo E. « toujours le bug avec les vidéos ») : une vidéo déjà reçue le 14/12 était restée dans la file de l'iPhone ; renvoyée en boucle (409 « existe déjà »), elle bloquait les 5 suivantes. Avant l'envoi : si Leni l'a déjà (ligne executions ou fichier complet), on la retire de la file sans la renvoyer ; et une vidéo qui coince ne bloque plus les suivantes. */
 var _exqEnvoi345=exqEnvoi;exqEnvoi=function(j,prog){if(j.envoye)return Promise.resolve();var nul=function(){return _exqEnvoi345(j,prog)};
-  return sb.from('executions').select('id').eq('email',j.email).eq('video_url',j.ch).limit(1).then(function(r){if(r&&r.data&&r.data.length){j.deja=1;j.envoye=1;prog(1);return}
+  return Promise.resolve().then(function(){return sb.from('executions').select('id').eq('email',j.email).eq('video_url',j.ch).limit(1)}).then(function(r){if(r&&r.data&&r.data.length){j.deja=1;j.envoye=1;prog(1);return}
     var k=j.ch.lastIndexOf('/'),d=j.ch.slice(0,k),nm=j.ch.slice(k+1);
-    return sb.storage.from('bilan-photos').list(d,{search:nm,limit:5}).then(function(x){var f=x&&x.data&&x.data.filter(function(o){return o.name===nm})[0];if(f&&f.metadata&&+f.metadata.size===+j.taille){j.envoye=1;prog(1);return exqMet(j).catch(function(){})}return nul()},nul)},nul)};
+    return Promise.resolve().then(function(){return sb.storage.from('bilan-photos').list(d,{search:nm,limit:5})}).then(function(x){var f=x&&x.data&&x.data.filter(function(o){return o.name===nm})[0];if(f&&f.metadata&&+f.metadata.size===+j.taille){j.envoye=1;prog(1);return exqMet(j).catch(function(){})}return nul()},nul)},nul)};
 function exqPompe(){if(EXQ_EN||!sb||APERCU||!MOI.email||MOI.role!=='eleve')return Promise.resolve();EXQ_EN=1;
   return exqTous().then(function(L){L=L.filter(function(j){return !j.trop});if(!L.length){EXQ_EN=0;return}var n=L.length,i=0,lib=function(){return 'Envoi de ta vidéo'+(n>1?' '+(i+1)+'/'+n:'')};
     if(typeof navigator!=='undefined'&&navigator.onLine===false){EXQ_EN=0;exBandeau('ko','Pas de réseau : '+(n>1?'tes '+n+' vidéos sont gardées':'ta vidéo est gardée')+' dans l\'app et repartira toute seule.');return}
