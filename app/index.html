@@ -1659,6 +1659,34 @@ body:not(.clair) #exq-rd .exq-rd-in{background:#192E33;color:#EBE3D0}
 /* v353 (Leni 16/12 : « le petit truc rouge et le 9, pas très bien fait, et ça clignote ») : une seule pastille propre, même style que celles des onglets, plus de point qui se bat avec le chiffre. */
 #co-menu-b .co-menu-n{position:absolute;top:-5px;right:-6px;left:auto;width:auto;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:var(--creme);color:var(--petrole);font-size:11px;font-weight:800;line-height:18px;text-align:center;box-shadow:0 0 0 2px var(--petrole);font-style:normal}
 #co-menu-b .co-menu-n[hidden]{display:none}
+/* v354 : espace coach refait (Tâches, bilans dans Mes élèves, graphique Finances, doublons retirés) */
+body[data-cosec=taches] #v-coach>[data-cs]:not([data-cs~=taches]){display:none!important}
+body[data-role=coach] .co-vue,#vue-m .vue-m-f,#vue-m [data-vue-choix],#co-fin{display:none!important}
+.taf-s{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}.taf-s button{border:1px solid var(--filet);background:none;color:inherit;font:inherit;font-size:14px;font-weight:600;border-radius:999px;padding:8px 14px;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.taf-s button[aria-selected=true]{background:var(--petrole);color:var(--creme);border-color:var(--petrole)}.taf-s button b{font-size:12px;background:var(--orange,#C8642D);color:#fff;border-radius:999px;min-width:20px;height:20px;line-height:20px;text-align:center;padding:0 5px}
+.taf-i{font-size:12px;margin:4px 0 8px}.taf-ls{display:grid;gap:8px}
+.taf-r{display:flex;gap:6px;align-items:stretch;border:1px solid var(--filet);border-radius:14px;background:rgba(255,255,255,.35)}
+.taf-o{flex:1;min-width:0;display:flex;align-items:center;gap:10px;justify-content:space-between;background:none;border:0;color:inherit;font:inherit;text-align:left;padding:12px 14px;cursor:pointer}
+.taf-o span{min-width:0;display:grid;gap:3px}.taf-o b{font-size:15px;line-height:1.3}.taf-o small{font-size:12px;color:var(--doux)}.taf-o i{font-style:normal;font-size:22px;opacity:.5}.taf-o .pa-s{display:inline-block;width:auto;margin-right:4px}
+.taf-r .af-mv{display:flex;flex-direction:column;justify-content:center;padding-right:6px}
+.taf-f h2{font-size:22px;line-height:1.25;margin:8px 0 4px}.taf-f h3{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--doux);margin:0 0 6px}.taf-f section{margin-top:16px;padding-top:14px;border-top:1px solid var(--filet)}
+.taf-m{font-size:13px;margin:0}.taf-f .af-c,.taf-f .af-d p,.taf-f .af-ol{font-size:15px;line-height:1.5}.taf-l,.taf-b{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.taf-b textarea{width:100%;min-height:110px;box-sizing:border-box}
+.taf-c{white-space:pre-wrap;font:inherit;font-size:14px;background:rgba(25,46,51,.06);border-radius:12px;padding:12px;margin:0 0 8px;max-height:320px;overflow:auto}
+.taf-w{font-size:12px;margin:18px 0 0}.taf-x{font-size:14px}
+.bj-l{display:grid;gap:8px;margin-top:8px}.bj-r{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid var(--filet);border-radius:14px;padding:10px 12px}
+.bj-r span{min-width:0;display:grid;gap:2px}.bj-r small{font-size:12px;color:var(--doux)}.bj-r .btn{flex:none}
+.fg-ch{display:inline-flex;border:1px solid var(--filet);border-radius:999px;padding:3px;margin:8px 0;gap:2px}.fg-ch button{border:0;background:none;color:inherit;font:inherit;font-size:13px;font-weight:600;border-radius:999px;padding:7px 12px;cursor:pointer}
+.fg-ch button[aria-checked=true]{background:var(--petrole);color:var(--creme)}
+.fg-k{grid-template-columns:repeat(3,minmax(0,1fr))}.fg-k .ko b{color:#A4581C}@media(max-width:520px){.fg-k{grid-template-columns:1fr 1fr}}
+.fg-lg{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;margin:4px 0 6px}.fg-lg label,.fg-lg span{display:inline-flex;align-items:center;gap:6px}.fg-lg i{display:inline-block;width:12px;height:12px;border-radius:3px}
+.fg-lg i.fg-b{height:3px;border-radius:2px;background:#5E7B80}
+.fg-sc{overflow-x:auto;-webkit-overflow-scrolling:touch}.fg-sc svg{display:block;max-width:none}
+.fg-g{stroke:rgba(25,46,51,.12);stroke-width:1}.fg-g.z{stroke:rgba(25,46,51,.4)}.fg-t{font-size:11px;fill:var(--doux,#5d6b6d)}
+.fg-ca,i.fg-ca{fill:#192E33;background:#192E33}.fg-dp,i.fg-dp{fill:#C8642D;background:#C8642D}.fg-dv,i.fg-dv{fill:#E3A98A;background:#E3A98A}.fg-ds,i.fg-ds{fill:#8A5A3B;background:#8A5A3B}
+.fg-b{fill:none;stroke:#5E7B80;stroke-width:2.5;stroke-dasharray:6 4}.fg-bp{fill:#5E7B80}
+[data-fgm]{cursor:pointer}.fg-d{font-size:13px;margin:6px 0 0}
+body[data-role=coach]:not(.clair) .fg-ca{fill:#EBE3D0}body[data-role=coach]:not(.clair) i.fg-ca{background:#EBE3D0}body[data-role=coach]:not(.clair) .taf-r{background:rgba(235,227,208,.05)}body[data-role=coach]:not(.clair) .taf-c{background:rgba(235,227,208,.08)}body[data-role=coach]:not(.clair) .taf-s button[aria-selected=true],body[data-role=coach]:not(.clair) .fg-ch button[aria-checked=true]{background:var(--creme);color:var(--petrole)}body[data-role=coach]:not(.clair) .fg-g{stroke:rgba(235,227,208,.14)}body[data-role=coach]:not(.clair) .fg-g.z{stroke:rgba(235,227,208,.45)}
+
 #ex-env{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 84px);z-index:140;max-width:min(92vw,440px);padding:12px 16px;border-radius:14px;font-size:14px;font-weight:600;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.35)}
 #ex-env[hidden]{display:none}#ex-env.encours{background:var(--creme);color:var(--petrole,#192E33)}#ex-env.ok{background:#2f6b45;color:#fff}#ex-env.ko{background:#8a3b2e;color:#fff}
 .cs-film.envoi{opacity:.6;animation:exPulse 1s ease-in-out infinite alternate}@keyframes exPulse{to{opacity:1}}
@@ -2410,8 +2438,8 @@ lfTheme();try{matchMedia('(prefers-color-scheme: light)').addEventListener('chan
       <h1>Tes élèves</h1>
       <p class="lede">Connexion en coach. Ajoute ici chaque élève qui démarre : il pourra se connecter avec son e-mail. Désactive-le à la fin de son suivi.</p>
     </div>
-    <div data-cs="jour discussion bilans paiements eleves" class="card" id="co-afaire" hidden></div>
-    <div data-cs="jour" class="card" id="co-questions" hidden></div>
+    <div data-cs="taches" class="card" id="co-afaire" hidden></div>
+    <div data-cs="taches" class="card" id="co-questions" hidden></div>
     <div data-cs="jour" class="card" id="co-prepa" hidden></div>
     <div data-cs="discussion" class="card mg" id="co-msg" hidden></div>
     <div data-cs="jour" class="co-kpi" id="co-kpi" hidden></div>
@@ -2420,12 +2448,14 @@ lfTheme();try{matchMedia('(prefers-color-scheme: light)').addEventListener('chan
     <div data-cs="jour" class="card" id="co-alertes" hidden></div>
     <div data-cs="jour" class="card co-pil" id="co-pil"><div class="eyebrow">Pilotage</div><p class="soft" style="margin:4px 0 8px;font-size:13px">Pages privées, ouvertes avec ton compte Claude.</p><a class="btn ghost small" href="https://claude.ai/artifact/J5T927G5ycXexFCoWTxMB2" target="_blank" rel="noopener">Carte des piliers</a></div>
     <div data-cs="bilans" class="card" id="co-bilan" hidden></div>
-    <div data-cs="bilans" class="card" id="co-revoir" hidden></div>
+    <div data-cs="eleves" class="card" id="co-revoir" hidden></div>
     <div data-cs="videos" class="card" id="co-videos"><p class="soft">Chargement…</p></div>
     <div data-cs="contenu" class="card" id="co-contenu"><p class="soft">Chargement…</p></div>
+    <div data-cs="paiements" class="card" id="co-fg" hidden></div>
     <div data-cs="paiements" class="card" id="co-paie" hidden></div>
     <div data-cs="paiements" class="card" id="co-fin" hidden></div>
     <div data-cs="paiements" class="card" id="co-crelan" hidden></div>
+    <div data-cs="eleves" class="card" id="co-bj" hidden></div>
     <div data-cs="eleves" class="co-barre">
       <input type="search" id="co-q" placeholder="Rechercher un élève" autocomplete="off" aria-label="Rechercher un élève">
       <div class="chips" id="co-filtres">
@@ -2619,8 +2649,8 @@ lfTheme();try{matchMedia('(prefers-color-scheme: light)').addEventListener('chan
   <a href="#formation" data-tab="formation"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg></span>Formation</a>
   <a href="#guides" data-tab="guides" class="tab-vis"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h7"/></svg></span>Ressources</a>
   <a href="#coach" data-tab="coach" class="tab-coach"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span>Aujourd'hui</a>
+  <a href="#coach-taches" data-tab="coach-taches" class="tab-coach"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M3.5 6l1.5 1.5L7.5 5M3.5 12l1.5 1.5L7.5 11M3.5 18l1.5 1.5L7.5 17"/></svg></span>Tâches</a>
   <a href="#coach-discussion" data-tab="coach-discussion" class="tab-coach"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>Discussion</a>
-  <a href="#coach-bilans" data-tab="coach-bilans" class="tab-coach"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></span>Bilans</a>
   <a href="#coach-videos" data-tab="coach-videos" class="tab-coach"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="14" height="14" rx="2"/><path d="M16 10l6-4v12l-6-4z"/></svg></span>Vidéos</a>
   <a href="#coach-contenu" data-tab="coach-contenu" class="tab-coach"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10l6-3v10l-6-3"/></svg></span><span class="l-ord">Contenu</span><span class="l-mob">Contenu</span></a>
   <a href="#coach-eleves" data-tab="coach-eleves" class="tab-coach"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg></span>Mes élèves</a>
@@ -7073,7 +7103,7 @@ function route(){
   if(location.hash==='#guides'&&aAcces()&&!MOI.reserve){location.replace('#formation');return}
   if(MOI.reserve&&['messages','suivi','prepa','paiements','demarrer','parrainage','parametres','notifs','bilan'].indexOf(location.hash.slice(1).replace(/-.*/,''))>=0){location.replace('#accueil');return}
   if(rgBloque(location.hash)){location.replace('#accueil');return}
-  var v=(location.hash||'').replace('#',''),su=v.match(/^suivi-(entrainement|nutrition|bilan)$/);if(su){if(SU_JV!==su[1]){SU_J=0;SU_JV=su[1]}SU_ONG=su[1];v='suivi'}else if(v==='suivi')SU_ONG=null;var cse=v.match(/^coach-(discussion|bilans|videos|contenu|eleves|paiements|reglages)$/);if(cse){CO_SEC=cse[1];v='coach'}else if(v==='coach')CO_SEC='jour';if(window.LF_TOUT_COACH)delete document.body.dataset.cosec;else document.body.dataset.cosec=CO_SEC;if(v==='coach')afaireAffiche();if(VUES.indexOf(v)<0)v='accueil';
+  var v=(location.hash||'').replace('#',''),su=v.match(/^suivi-(entrainement|nutrition|bilan)$/);if(su){if(SU_JV!==su[1]){SU_J=0;SU_JV=su[1]}SU_ONG=su[1];v='suivi'}else if(v==='suivi')SU_ONG=null;var cse=v.match(/^coach-(discussion|bilans|taches|videos|contenu|eleves|paiements|reglages)$/);if(cse){CO_SEC=cse[1];v='coach'}else if(v==='coach')CO_SEC='jour';if(window.LF_TOUT_COACH)delete document.body.dataset.cosec;else document.body.dataset.cosec=CO_SEC;if(v==='coach')afaireAffiche();if(VUES.indexOf(v)<0)v='accueil';
   if(v==='point'){v='accueil';PT_VA=1}
   if(MOI.role==='coach'&&['accueil','demarrer','ressources','suivi'].indexOf(v)>=0){location.replace('#coach');return}
   if(v==='accueil'&&MOI.role==='eleve'&&(document.body.classList.contains('suivi')||MOI.athlete)){location.replace(document.body.classList.contains('rg-no-bilan')?'#demarrer':'#suivi-bilan');return}
@@ -7094,7 +7124,7 @@ function route(){
   if(OUTILS[v])ouvrirOutil(v);
   var t=TAB_DE[v]||v;if(v==='guides'&&!aAcces())t='guides';if(!aAcces()&&(OUTILS[v]&&v!=='scene'||v==='contact'||v==='competitions'))t='guides';if(!aAcces()&&t==='accueil')t='test';if(FICHES[v]&&FICHES[v].pub&&!aAcces())t='ressources';if(v==='suivi'&&SU_ONG)t='suivi-'+SU_ONG;if(v==='coach'&&CO_SEC!=='jour')t='coach-'+CO_SEC;
   $$('.tabs a').forEach(function(a){if(a.getAttribute('data-tab')===t)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});if(MOI.role==='coach'&&innerWidth<1200&&/^coach-(contenu|eleves|paiements|reglages)$/.test(t)){var cm=$('.tabs a.co-menu-t');if(cm)cm.setAttribute('aria-current','page')}
-  var stt=$('[data-brand="sousTitre"]');if(stt){var tco=$('.tabs a[aria-current]:not(.co-menu-t)'),hv=$('#v-'+v+' .page-head h1'),tl=tco?Array.prototype.filter.call(tco.childNodes,function(n){return n.nodeType===3}).map(function(n){return n.textContent}).join('').trim():'',nmv=v==='scene'?'Test première compète':v==='coach'&&MOI.role==='coach'?({jour:'Aujourd\'hui',discussion:'Discussion',bilans:'Bilans',videos:'Vidéos',contenu:'Contenu',eleves:'Mes élèves',paiements:'Finances',reglages:'Réglages'})[CO_SEC]:(t===v||t==='test'||t==='guides'||v==='suivi'||!hv)?(tl||(hv&&hv.textContent.trim())||''):hv.textContent.trim();stt.textContent=nmv||MARQUE.sousTitre;stt.classList.toggle('ong',!!nmv)}
+  var stt=$('[data-brand="sousTitre"]');if(stt){var tco=$('.tabs a[aria-current]:not(.co-menu-t)'),hv=$('#v-'+v+' .page-head h1'),tl=tco?Array.prototype.filter.call(tco.childNodes,function(n){return n.nodeType===3}).map(function(n){return n.textContent}).join('').trim():'',nmv=v==='scene'?'Test première compète':v==='coach'&&MOI.role==='coach'?({jour:'Aujourd\'hui',taches:'Tâches',discussion:'Discussion',bilans:'Bilans',videos:'Vidéos',contenu:'Contenu',eleves:'Mes élèves',paiements:'Finances',reglages:'Réglages'})[CO_SEC]:(t===v||t==='test'||t==='guides'||v==='suivi'||!hv)?(tl||(hv&&hv.textContent.trim())||''):hv.textContent.trim();stt.textContent=nmv||MARQUE.sousTitre;stt.classList.toggle('ong',!!nmv)}
   var fld=$('#v-'+v+' .page-head .lede');if(fld){if(fld.dataset.orig==null)fld.dataset.orig=fld.textContent;var fct=faitEnTete(v);if(fct)fld.textContent=fct.charAt(0).toUpperCase()+fct.slice(1);else if(v!=='suivi')fld.textContent=fld.dataset.orig}
   if(MOI.role==='ouvert'&&VUES_ELEVE.indexOf(v)>=0)store('lf-eleve',true);
   $('#parr-accueil').hidden=!(MOI.role==='eleve'||MOI.role==='coach'||(MOI.role==='ouvert'&&store('lf-eleve')));
@@ -9768,6 +9798,110 @@ document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.targe
   sb.from('executions').update({correction:ct,corrige_le:t}).eq('id',id).then(function(r){b.disabled=false;if(r&&r.error){toast('Erreur, réessaie');return}toast('Correction envoyée');
     (CO.l||[]).forEach(function(x){(x._ex||[]).forEach(function(e){if(e.id===id){e.correction=ct;e.corrige_le=t}})});var it=b.closest('.bex'),em=it&&it.getAttribute('data-bexem');if(em)bexMaj(em)},function(){b.disabled=false;toast('Erreur, réessaie')})});
 
+/* v354 (Leni 16/12 23 h 46) : espace coach refait.
+   1. Doublons retirés : « Formation (relecture) » et « Un élève précis… » quittent le menu du haut (Formation reste à gauche, « Un élève type » y déplie déjà la liste des élèves),
+      la carte « Voir l'app comme » des Réglages disparaît (même chose que le menu du haut).
+   2. Un seul menu « Tâches » : sous-menus Aujourd'hui, Contenu, Finances, Questions. Chaque tâche ouvre sa fiche (tout ce qu'il faut pour la faire : texte complet, liens, texte à copier, réponse).
+      Lien direct d'une fiche : #tache-<id> (bouton du widget iPhone).
+   3. Plus de page Bilans : les bilans du jour sont en haut de Mes élèves, « Faire le bilan » ouvre la fiche de l'élève sur l'onglet Bilan (photos, mesures, courbes, ressenti, vidéos à corriger).
+   4. Finances : graphique depuis janvier 2026 (table finances_historique, coach seul) : CA, dépenses, bénéfice, en pro, perso ou tout. */
+var TA={sub:null,id:null},TA_SUB=[['aujourdhui','Aujourd\'hui'],['contenu','Contenu'],['finances','Finances'],['questions','Questions']];
+AF_SEC.taches='taches';AF_NOM.contenu='Contenu';CO_VIDE.taches='Aucune tâche pour l\'instant.';
+function taCat(x){return x.onglet==='contenu'||x.onglet==='finances'||x.onglet==='questions'?x.onglet:'aujourdhui'}
+function taListe(c){return AF.l.filter(function(x){if(taCat(x)!==c)return false;if(c==='questions')return x.statut==='attente';return afDu(x)&&!afRap(x)}).sort(afTri)}
+function taLien(id){return location.origin+location.pathname+'#tache-'+encodeURIComponent(id)}
+function taLigne(x,mv){var nr=afRetard(x);return '<div class="taf-r"><button type="button" class="taf-o" data-taf="'+esc(x.id)+'"><span><b>'+esc(x.titre)+'</b><small>'+(nr>0?'<span class="pa-s ko">En retard de '+nr+' j</span> ':'')+(x.echeance&&x.onglet!=='questions'?esc(jourFr(x.echeance))+' · ':'')+esc((x.extra||{}).temps||'')+(x.fil?' · '+esc(x.fil):'')+'</small></span><i aria-hidden="true">›</i></button>'+(mv?'<span class="af-mv"><button type="button" data-af-mv="-1" data-afid="'+esc(x.id)+'" aria-label="Monter dans la liste">↑</button><button type="button" data-af-mv="1" data-afid="'+esc(x.id)+'" aria-label="Descendre dans la liste">↓</button></span>':'')+'</div>'}
+function taFiche(x){var e=x.extra||{},o=Array.isArray(x.options)?x.options:[],nr=afRetard(x),L=[],q=x.onglet==='questions';
+  if(e.lien&&/^https:\/\//.test(e.lien))L.push({texte:e.lien_texte||'Ouvrir',url:e.lien});(Array.isArray(e.liens)?e.liens:[]).forEach(function(k){if(k&&/^https:\/\//.test(k.url))L.push(k)});
+  var bt;if(x.statut==='plus_tard')bt='<button class="btn ghost" type="button" data-af="'+esc(x.id)+'" data-v="__attente">Remettre dans la liste</button>';
+  else if(e.type==='carte')bt='<p class="soft">Ça part à l\'extérieur : l\'accord se donne dans le fil'+(x.fil?' « '+esc(x.fil)+' »':'')+'.</p>';
+  else if(o.length&&!q)bt=o.map(function(v,i){return '<button class="btn'+(i?' ghost':'')+'" type="button" data-af="'+esc(x.id)+'" data-v="'+esc(v)+'">'+esc(v)+'</button>'}).join('')+(o.indexOf('Plus tard')<0?'<button class="lien" type="button" data-af="'+esc(x.id)+'" data-v="Plus tard">Demain</button>':'');
+  else bt='<textarea maxlength="2000" placeholder="Ta réponse (tape ou dicte)" aria-label="Ta réponse" data-af-t="'+esc(x.id)+'"></textarea><button class="btn" type="button" data-af="'+esc(x.id)+'" data-v="__texte">Envoyer'+(q?' la réponse':'')+'</button><button class="lien" type="button" data-af="'+esc(x.id)+'" data-v="Plus tard">'+(q?'Plus tard':'Demain')+'</button>';
+  var ctx=x.contexte?afTexte(x.contexte).replace(/<details class="af-d">/g,'<details class="af-d" open>'):'';
+  return '<div class="taf-f" data-afc="'+esc(x.id)+'"><button type="button" class="lien taf-x" data-taf-x>‹ Toutes les tâches</button>'+
+    '<h2>'+esc(x.titre)+'</h2><p class="soft taf-m">'+'<span class="af-tag">'+esc(AF_NOM[x.onglet]||'Aujourd\'hui')+'</span> '+(nr>0?'<span class="pa-s ko">En retard de '+nr+' j</span> ':'')+(x.echeance?'Échéance '+esc(jourFr(x.echeance))+' · ':'')+esc(e.temps||'')+(x.fil?' · fil « '+esc(x.fil)+' »':'')+'</p>'+
+    (ctx?'<section><h3>Ce qu\'il faut faire</h3>'+ctx+'</section>':'')+(x.reco?'<section><h3>Ma reco</h3><p class="reco">'+afLiens(esc(x.reco))+'</p></section>':'')+
+    (L.length?'<section><h3>Liens et fichiers</h3><div class="taf-l">'+L.map(function(k,i){return '<a class="btn'+(i?' ghost':' dark')+'" href="'+esc(k.url)+'" target="_blank" rel="noopener">'+esc(k.texte||'Ouvrir')+' ↗</a>'}).join('')+'</div></section>':'')+
+    (e.copier?'<section><h3>Texte prêt</h3><pre class="taf-c">'+esc(e.copier)+'</pre><button class="btn ghost small" type="button" data-af-copy="'+esc(x.id)+'">Copier le texte</button></section>':'')+
+    '<section><h3>'+(q?'Ta réponse':'C\'est fait ?')+'</h3><div class="taf-b">'+bt+'</div></section>'+
+    '<p class="soft taf-w">Lien direct de cette fiche (pour le widget iPhone) : <button type="button" class="lien" data-taf-lien="'+esc(x.id)+'">copier le lien</button></p></div>'}
+function taRendu(box){var x=TA.id&&AF.l.filter(function(z){return z.id===TA.id})[0];
+  if(TA.id&&!x){TA.id=null;toast('Cette tâche est déjà faite')}
+  if(x){box.innerHTML=taFiche(x);box.hidden=false;return}
+  var N={};TA_SUB.forEach(function(s){N[s[0]]=taListe(s[0]).length});if(!TA.sub)TA.sub=N.aujourdhui||!TA_SUB.some(function(s){return N[s[0]]})?'aujourdhui':TA_SUB.filter(function(s){return N[s[0]]})[0][0];
+  var c=TA.sub,d=taListe(c),R=c==='aujourdhui'?AF.l.filter(afDu).filter(afRap):[],pt=c==='questions'?[]:AF.l.filter(function(x){return x.statut==='plus_tard'&&taCat(x)===c});AF.ordre=c==='questions'?[]:d.map(function(x){return x.id});
+  box.innerHTML='<div class="taf-s" role="tablist">'+TA_SUB.map(function(s){return '<button type="button" role="tab" aria-selected="'+(s[0]===c)+'" data-taf-s="'+s[0]+'">'+s[1]+(N[s[0]]?' <b>'+N[s[0]]+'</b>':'')+'</button>'}).join('')+'</div>'+
+    (c==='questions'?'<p class="soft taf-i">Méthode, setting, contenu… Réponds quand tu as un moment ; la réponse repart au fil qui l\'a posée.</p>':'')+afRapBloc(R)+
+    (d.length?(c!=='questions'&&d.length>1?'<p class="soft taf-i">Par priorité. Les flèches ↑ ↓ changent l\'ordre ; il reste tel que tu le laisses.</p>':'')+'<div class="taf-ls">'+d.map(function(x){return taLigne(x,c!=='questions')}).join('')+'</div>':'<p class="soft" style="margin:10px 0 0">'+(c==='questions'?'Aucune question en attente.':'Rien à faire ici.')+'</p>')+
+    (pt.length?'<details style="margin-top:12px"><summary class="eyebrow" style="cursor:pointer">Plus tard · '+pt.length+'</summary><div class="taf-ls">'+pt.map(function(x){return taLigne(x,false)}).join('')+'</div></details>':'');
+  box.hidden=false}
+afaireAffiche=function(){afPastilles();var box=$('#co-afaire');if(!box)return;if(MOI.role!=='coach'||!AF.ok||(CO_SEC!=='taches'&&!window.LF_TOUT_COACH)){box.hidden=true;afQuestions();return}taRendu(box);afQuestions()};
+afQuestions=function(){var b=$('#co-questions');if(b)b.hidden=true};
+afPastilles=function(){var n=AF.ok?AF.l.filter(afDu).filter(function(x){return !afRap(x)}).length:0;
+  [['coach-taches',n],['coach-paiements',(window.AF_RET||0)+(window.AF_S7||0)+(window.AF_FIN||0)],['coach',0],['coach-eleves',0],['coach-discussion',0]].forEach(function(p){var el=$('.tabs a[data-tab="'+p[0]+'"] .ti');if(!el)return;var b=$('.tab-a',el);if(!p[1]){if(b)b.remove();return}if(!b){b=document.createElement('b');b.className='tab-a';b.setAttribute('aria-label','tâches à faire');el.appendChild(b)}b.textContent=p[1]>9?'9+':p[1]})};
+document.addEventListener('click',function(e){if(MOI.role!=='coach'||!e.target.closest)return;var s=e.target.closest('[data-taf-s]');if(s){TA.sub=s.getAttribute('data-taf-s');TA.id=null;afaireAffiche();return}
+  var o=e.target.closest('[data-taf]');if(o){TA.id=o.getAttribute('data-taf');afaireAffiche();scrollTo(0,0);return}
+  if(e.target.closest('[data-taf-x]')){TA.id=null;afaireAffiche();return}
+  var l=e.target.closest('[data-taf-lien]');if(l){try{navigator.clipboard.writeText(taLien(l.getAttribute('data-taf-lien'))).then(function(){toast('Lien copié')},function(){toast('Copie impossible')})}catch(z){toast('Copie impossible')}}});
+/* une réponse envoyée depuis la fiche ramène à la liste */
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.taf-f [data-af]');if(b)TA.id=null},true);
+/* liens directs : #tache-<id> ouvre la fiche, l'ancienne page #coach-bilans mène à Mes élèves */
+function ta354Hash(){var h=location.hash||'',m=h.match(/^#tache-(.+)$/);if(m){TA.id=decodeURIComponent(m[1]);TA.sub=null;history.replaceState(null,'','#coach-taches')}else if(h==='#coach-bilans')history.replaceState(null,'','#coach-eleves')}
+window.addEventListener('hashchange',ta354Hash,true);ta354Hash();var _route354=route;route=function(){ta354Hash();return _route354.apply(this,arguments)};
+/* 3. Bilans du jour en haut de Mes élèves */
+function bjListe(){var wd=new Date(jourLocal()+'T12:00:00').getDay(),hier=(wd+6)%7,L=[];
+  (CO.l||[]).forEach(function(x){if(x.actif===false||x.test)return;var nb0=(x._bi||[]).filter(function(b){return !b.traite_le}),r=null;
+    if(nb0.length)r='Bilan reçu'+(nb0.length>1?' ('+nb0.length+')':'')+' · semaine du '+jourCourt(nb0[0].semaine_du);
+    else if(x._jb===hier)r='Bilan d\'hier ('+(hier===0?'dimanche':hier===3?'mercredi':'jour '+hier)+') : ton retour aujourd\'hui';
+    else if(x._jb===wd)r='Envoie son bilan aujourd\'hui';
+    if(r)L.push({x:x,t:r,k:nb0.length?0:x._jb===hier?1:2})});
+  return L.sort(function(a,b){return (a.k-b.k)||(athRang(a.x)-athRang(b.x))||String(a.x.prenom||'').localeCompare(String(b.x.prenom||''))})}
+function bjRendu(){var box=$('#co-bj');if(!box)return;if(MOI.role!=='coach'){box.hidden=true;return}var L=bjListe();
+  box.innerHTML='<div class="eyebrow">Bilans du jour · '+(L.length||'aucun')+'</div>'+(L.length?'<div class="bj-l">'+L.map(function(o){var x=o.x,na=(x._ex||[]).filter(function(e){return !e.corrige_le}).length;
+    return '<div class="bj-r"><span><b>'+esc(x.prenom||x.email)+athBadge(x)+(athSerre(x)?' <span class="ath-b">à traiter ce soir</span>':'')+'</b><small>'+esc(o.t)+(na?' · '+na+' vidéo'+(na>1?'s':'')+' à corriger':'')+'</small></span><button class="btn small'+(o.k===2?' ghost':'')+'" type="button" data-bj="'+esc(x.email)+'">Faire le bilan</button></div>'}).join('')+'</div>':'<p class="soft" style="margin:6px 0 0">Personne n\'a son bilan aujourd\'hui.</p>');box.hidden=false;
+  pastille($('.tabs a[data-tab="coach-eleves"] .ti'),L.filter(function(o){return o.k<2}).length)}
+bil11Compte=function(){try{bjRendu()}catch(z){console.error(z)}};
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-bj]');if(!b||MOI.role!=='coach')return;cppOuvre(b.getAttribute('data-bj'),'bilan')});
+/* 4. Finances : graphique depuis le début */
+var FG={l:null,mode:'pro',s:{ca:1,dep:1,ben:1}},FG_M={pro:'Pro',perso:'Perso',tout:'Pro + perso'};
+function fgDep(m){var p=+m.dep_pro||0,v=+m.dep_a_verifier||0,s=+m.dep_perso||0;return FG.mode==='pro'?{a:p,b:v,c:0}:FG.mode==='perso'?{a:0,b:0,c:s}:{a:p,b:v,c:s}}
+function fgCharge(){if(!sb||MOI.role!=='coach'||FG.l)return;FG.l=[];sb.from('finances_historique').select('*').order('mois').then(function(r){FG.l=(r&&r.data)||[];FG.err=!!(r&&r.error);fgRendu()},function(){FG.err=true;fgRendu()})}
+function fgSvg(L){var W=Math.max(320,L.length*54),H=220,P={l:44,r:8,t:12,b:28},iw=W-P.l-P.r,ih=H-P.t-P.b,D=L.map(function(m){var d=fgDep(m),t=d.a+d.b+d.c,ca=FG.mode==='perso'?0:+m.ca||0;return {m:m,d:d,t:t,ca:ca,ben:ca-t}});
+  var mx=Math.max(1,Math.max.apply(null,D.map(function(o){return Math.max(FG.s.ca?o.ca:0,FG.s.dep?o.t:0,FG.s.ben?o.ben:0)}))),mn=Math.min(0,Math.min.apply(null,D.map(function(o){return FG.s.ben?o.ben:0})));
+  var y=function(v){return P.t+ih*(mx-v)/(mx-mn)},bw=iw/L.length,g='';
+  var st=Math.pow(10,Math.floor(Math.log10((mx-mn)/4||1))),k=[1,2,5,10].filter(function(f){return (mx-mn)/(f*st)<=5})[0]*st;
+  for(var v=Math.ceil(mn/k)*k;v<=mx;v+=k)g+='<line x1="'+P.l+'" x2="'+(W-P.r)+'" y1="'+y(v)+'" y2="'+y(v)+'" class="fg-g'+(v===0?' z':'')+'"/><text x="'+(P.l-6)+'" y="'+(y(v)+4)+'" text-anchor="end" class="fg-t">'+(Math.abs(v)>=1000?Math.round(v/100)/10+' k':Math.round(v))+'</text>';
+  D.forEach(function(o,i){var x0=P.l+i*bw,w=(bw-10)/2,lab=new Date(o.m.mois+'-15T12:00:00').toLocaleDateString('fr-BE',{month:'short'}).replace('.','');
+    g+='<g data-fgm="'+i+'"><rect x="'+x0+'" y="'+P.t+'" width="'+bw+'" height="'+ih+'" fill="transparent"/>';
+    if(FG.s.ca&&o.ca)g+='<rect class="fg-ca" x="'+(x0+4)+'" y="'+y(o.ca)+'" width="'+w+'" height="'+Math.max(0,y(0)-y(o.ca))+'" rx="2"/>';
+    if(FG.s.dep){var b0=0;[['a','fg-dp'],['b','fg-dv'],['c','fg-ds']].forEach(function(q){var v=o.d[q[0]];if(!v)return;g+='<rect class="'+q[1]+'" x="'+(x0+6+w)+'" y="'+y(b0+v)+'" width="'+w+'" height="'+Math.max(0,y(b0)-y(b0+v))+'" rx="2"/>';b0+=v})}
+    g+='<text x="'+(x0+bw/2)+'" y="'+(H-10)+'" text-anchor="middle" class="fg-t">'+esc(lab)+(o.m.mois.slice(5)==='01'?' '+o.m.mois.slice(2,4):'')+'</text></g>'});
+  if(FG.s.ben){var pts=D.map(function(o,i){return (P.l+i*bw+bw/2)+','+y(o.ben)}).join(' ');g+='<polyline class="fg-b" points="'+pts+'"/>'+D.map(function(o,i){return '<circle class="fg-bp" cx="'+(P.l+i*bw+bw/2)+'" cy="'+y(o.ben)+'" r="3"/>'}).join('')}
+  return '<div class="fg-sc"><svg viewBox="0 0 '+W+' '+H+'" style="width:100%;min-width:'+W+'px;height:auto" role="img" aria-label="Chiffre d\'affaires, dépenses et bénéfice par mois">'+g+'</svg></div>'}
+function fgRendu(){var box=$('#co-fg');if(!box)return;if(MOI.role!=='coach'){box.hidden=true;return}box.hidden=false;
+  if(FG.l===null){fgCharge();box.innerHTML='<div class="eyebrow">Depuis le début</div><p class="soft">Chargement…</p>';return}
+  var L=FG.l;if(!L.length){box.innerHTML='<div class="eyebrow">Depuis le début</div><p class="soft">'+(FG.err?'Chiffres indisponibles, recharge l\'app.':'Aucun chiffre encore.')+'</p>';return}
+  var tot=function(f){return L.reduce(function(s,m){return s+f(m)},0)},ca=FG.mode==='perso'?0:tot(function(m){return +m.ca||0}),dp=tot(function(m){var d=fgDep(m);return d.a+d.b+d.c}),av=FG.mode==='perso'?0:tot(function(m){return +m.dep_a_verifier||0});
+  var fr=L.filter(function(m){return m.mois>='2026-07'&&m.mois<='2026-12'}).reduce(function(s,m){return s+(+m.ca||0)},0),pct=Math.round(fr/FIN_TVA*1000)/10;window.AF_FIN=pct>90?1:0;
+  var lst=L[L.length-1],notes=L.filter(function(m){return m.note});
+  var tile=function(v,t,c){return '<div'+(c?' class="'+c+'"':'')+'><b>'+v+'</b><small>'+t+'</small></div>'};
+  box.innerHTML='<div class="eyebrow">Depuis le début · '+esc(finMois(L[0].mois))+' à '+esc(finMois(lst.mois))+'</div>'+
+    '<div class="fg-ch" role="radiogroup" aria-label="Dépenses">'+Object.keys(FG_M).map(function(k){return '<button type="button" role="radio" aria-checked="'+(FG.mode===k)+'" data-fgmode="'+k+'">'+FG_M[k]+'</button>'}).join('')+'</div>'+
+    '<div class="bk-t fg-k">'+(FG.mode!=='perso'?tile(euros(Math.round(ca)),'chiffre d\'affaires encaissé'):'')+tile(euros(Math.round(dp)),FG.mode==='perso'?'dépenses perso notées':'dépenses '+(FG.mode==='pro'?'pro':'pro + perso')+(av?' (dont '+euros(Math.round(av))+' à vérifier)':''))+(FG.mode!=='perso'?tile(euros(Math.round(ca-dp)),FG.mode==='pro'?'bénéfice':'reste après tout',ca-dp<0?'ko':''):'')+'</div>'+
+    '<div class="fg-lg">'+[['ca','fg-ca','CA'],['dep','fg-dp','Dépenses'],['ben','fg-b','Bénéfice']].filter(function(s){return !(FG.mode==='perso'&&s[0]!=='dep')}).map(function(s){return '<label><input type="checkbox" data-fgs="'+s[0]+'"'+(FG.s[s[0]]?' checked':'')+'><i class="'+s[1]+'"></i>'+s[2]+'</label>'}).join('')+(FG.s.dep&&FG.mode!=='perso'?'<span><i class="fg-dv"></i>à vérifier</span>':'')+(FG.s.dep&&FG.mode!=='pro'?'<span><i class="fg-ds"></i>perso</span>':'')+'</div>'+
+    fgSvg(L)+'<p class="soft fg-d" data-fgd>Touche un mois pour le détail.</p>'+
+    '<p class="soft" style="font-size:12px;margin:8px 0 0">Franchise TVA : '+euros(Math.round(fr))+' encaissés depuis le 1er juillet sur '+euros(FIN_TVA)+' ('+pct+' %). Source : ton classeur « Finances 2026 » (onglets Synthèse et Dépenses). Les dépenses perso sont celles notées « Non (privé) » dans le classeur, pas tout le compte Crelan.</p>'+
+    (notes.length?'<details style="margin-top:8px"><summary class="eyebrow" style="cursor:pointer">À savoir · '+notes.length+'</summary>'+notes.map(function(m){return '<p style="font-size:13px;margin:6px 0"><b style="text-transform:capitalize">'+esc(finMois(m.mois))+'</b> : '+esc(m.note)+'</p>'}).join('')+'</details>':'');afPastilles()}
+function fgDetail(i){var m=FG.l&&FG.l[i],p=$('[data-fgd]');if(!m||!p)return;var d=fgDep(m),t=d.a+d.b+d.c,ca=FG.mode==='perso'?0:+m.ca||0;
+  p.innerHTML='<b style="text-transform:capitalize">'+esc(finMois(m.mois))+'</b> · '+(FG.mode!=='perso'?'CA '+euros(ca)+' · ':'')+'dépenses '+euros(Math.round(t*100)/100)+(d.b?' (dont '+euros(d.b)+' à vérifier)':'')+(FG.mode!=='perso'?' · bénéfice '+euros(Math.round((ca-t)*100)/100):'')+(m.note?'<br><small>'+esc(m.note)+'</small>':'')}
+document.addEventListener('click',function(e){if(!e.target.closest)return;var b=e.target.closest('[data-fgmode]');if(b){FG.mode=b.getAttribute('data-fgmode');fgRendu();return}var g=e.target.closest('#co-fg [data-fgm]');if(g)fgDetail(+g.getAttribute('data-fgm'))});
+document.addEventListener('change',function(e){var c=e.target.closest&&e.target.closest('[data-fgs]');if(!c)return;FG.s[c.getAttribute('data-fgs')]=c.checked?1:0;fgRendu()});
+coFinRendu=function(){var b=$('#co-fin');if(b)b.hidden=true;fgRendu()};
+var _bilanRendu354=bilanRendu;bilanRendu=function(){var r=_bilanRendu354.apply(this,arguments);try{bjRendu()}catch(z){console.error(z)}return r};
+window.addEventListener('hashchange',function(){if(location.hash==='#coach-paiements')setTimeout(fgRendu,0)});
+var _coachRendu354=coachRendu;coachRendu=function(){var r=_coachRendu354.apply(this,arguments);try{bjRendu();fgRendu();afaireAffiche()}catch(z){console.error(z)}return r};
+/* 1. Doublons du menu du haut */
+document.addEventListener('click',function(e){if(!(e.target.closest&&e.target.closest('#who-link')))return;setTimeout(function(){var m=$('#vue-m');if(!m)return;$$('.vue-m-f,[data-vue-choix]',m).forEach(function(n){n.remove()})},5)});
 </script>
 <!--shell-->
 </body>
