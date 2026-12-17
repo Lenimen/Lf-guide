@@ -695,6 +695,8 @@ for(const W of [390,1280]){const p=await b.newPage({viewport:{width:W,height:900
      if(!document.getElementById('co-bj')||typeof bjListe!=='function')o.push('v354 : bilans du jour absents de Mes élèves');
      if(!/<svg/.test(fgSvg([{mois:'2026-01',ca:100,dep_pro:50,dep_a_verifier:0,dep_perso:10}])))o.push('v354 : graphique Finances absent');
      const cv=document.querySelector('.co-vue');if(cv&&getComputedStyle(cv).display!=='none')o.push('v354 : carte « Voir l\'app comme » encore dans les Réglages (doublon du menu du haut)')}
+    /* v355 (Leni 17/12) : qui a installé le raccourci Santé */
+    {if(!document.getElementById('co-rac')||typeof racEtat!=='function')o.push('v355 : carte « Raccourci Santé » absente de Mes élèves');else{const l0=RAC.l;RAC.l={'z@x':{cree_le:'2026-12-08T10:00:00Z',dernier_envoi:null}};if(racEtat('z@x').k!==2||racEtat('y@x').t!=='Pas installé')o.push('v355 : état du raccourci faux');RAC.l=l0}}
     /* v249 (Leni 10/12) : diète sans rééquilibrage, pastille « à filmer », carte urgente en tête, lien du contexte WhatsApp */
     {if(/jaGrpApplique|jaGrpPlan/.test(jaGrpReparti.toString())||/jaGrpPlan/.test(jaQte.toString()))o.push('la diète rééquilibre encore les aliments d\'une alternative');
      if(/from\('aliments'\)\.upsert/.test(document.documentElement.innerHTML))o.push('v250 : upsert sur aliments (index unique sur lower(nom), renvoie 400)');

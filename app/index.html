@@ -1687,6 +1687,8 @@ body[data-role=coach] .co-vue,#vue-m .vue-m-f,#vue-m [data-vue-choix],#co-fin{di
 [data-fgm]{cursor:pointer}.fg-d{font-size:13px;margin:6px 0 0}
 body[data-role=coach]:not(.clair) .fg-ca{fill:#EBE3D0}body[data-role=coach]:not(.clair) i.fg-ca{background:#EBE3D0}body[data-role=coach]:not(.clair) .taf-r{background:rgba(235,227,208,.05)}body[data-role=coach]:not(.clair) .taf-c{background:rgba(235,227,208,.08)}body[data-role=coach]:not(.clair) .taf-s button[aria-selected=true],body[data-role=coach]:not(.clair) .fg-ch button[aria-checked=true]{background:var(--creme);color:var(--petrole)}body[data-role=coach]:not(.clair) .fg-g{stroke:rgba(235,227,208,.14)}body[data-role=coach]:not(.clair) .fg-g.z{stroke:rgba(235,227,208,.45)}
 
+/* v355 : raccourci Santé par élève */
+.rac-l{display:grid;gap:6px;margin-top:10px}.rac-r{display:flex;justify-content:space-between;gap:10px;font-size:14px;border-bottom:1px solid var(--filet);padding:6px 0}.rac-r span{text-align:right;color:var(--doux);font-size:13px}.rac-ko{color:#A4581C!important}
 #ex-env{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 84px);z-index:140;max-width:min(92vw,440px);padding:12px 16px;border-radius:14px;font-size:14px;font-weight:600;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.35)}
 #ex-env[hidden]{display:none}#ex-env.encours{background:var(--creme);color:var(--petrole,#192E33)}#ex-env.ok{background:#2f6b45;color:#fff}#ex-env.ko{background:#8a3b2e;color:#fff}
 .cs-film.envoi{opacity:.6;animation:exPulse 1s ease-in-out infinite alternate}@keyframes exPulse{to{opacity:1}}
@@ -2456,6 +2458,7 @@ lfTheme();try{matchMedia('(prefers-color-scheme: light)').addEventListener('chan
     <div data-cs="paiements" class="card" id="co-fin" hidden></div>
     <div data-cs="paiements" class="card" id="co-crelan" hidden></div>
     <div data-cs="eleves" class="card" id="co-bj" hidden></div>
+    <details data-cs="eleves" class="card" id="co-rac" hidden></details>
     <div data-cs="eleves" class="co-barre">
       <input type="search" id="co-q" placeholder="Rechercher un élève" autocomplete="off" aria-label="Rechercher un élève">
       <div class="chips" id="co-filtres">
@@ -9902,6 +9905,18 @@ window.addEventListener('hashchange',function(){if(location.hash==='#coach-paiem
 var _coachRendu354=coachRendu;coachRendu=function(){var r=_coachRendu354.apply(this,arguments);try{bjRendu();fgRendu();afaireAffiche()}catch(z){console.error(z)}return r};
 /* 1. Doublons du menu du haut */
 document.addEventListener('click',function(e){if(!(e.target.closest&&e.target.closest('#who-link')))return;setTimeout(function(){var m=$('#vue-m');if(!m)return;$$('.vue-m-f,[data-vue-choix]',m).forEach(function(n){n.remove()})},5)});
+/* v355 (Leni 17/12 0 h 00 : « on peut voir ceux qui ont déjà mis l'automatisation ou pas ? ») : état du raccourci Santé de chaque élève.
+   Table sante_jetons (lecture coach) : pas de lien = pas installé ; lien sans envoi = installé à moitié ; dernier envoi daté. Carte repliée dans Mes élèves + ligne dans la colonne de droite de la fiche élève. */
+var RAC={l:null,pend:0};
+function racCharge(){if(!sb||MOI.role!=='coach'||RAC.l||RAC.pend)return;RAC.pend=1;sb.from('sante_jetons').select('email,cree_le,dernier_envoi').then(function(r){var M={};((r&&r.data)||[]).forEach(function(z){M[z.email]=z});RAC.l=M;racRendu();var x=CPP&&CPP.node&&cppX();if(x){var s=CPP.node.querySelector('.cpp-rac');if(s)s.outerHTML=racBloc(x)}},function(){})}
+function racEtat(em){var z=RAC.l&&RAC.l[em];if(!RAC.l)return {t:'…',k:0};if(!z)return {t:'Pas installé',k:2};if(!z.dernier_envoi)return {t:'Lien créé le '+jourCourt(z.cree_le)+', rien reçu',k:2};
+  var d=new Date(z.dernier_envoi),h=(Date.now()-d)/36e5;return {t:'Dernier envoi '+d.toLocaleDateString('fr-BE',{weekday:'long',day:'2-digit',month:'2-digit'})+' à '+d.toLocaleTimeString('fr-BE',{hour:'2-digit',minute:'2-digit'}).replace(':',' h '),k:h>36?1:0}}
+function racBloc(x){var e=racEtat(x.email);return '<div class="cpp-rac"><p class="cpp-t">Raccourci Santé</p><div class="cpp-cm'+(e.k?' rac-ko':'')+'">'+esc(e.t)+(e.k===1?' · <b>plus rien depuis</b>':'')+'</div></div>'}
+var _cppSide355=cppSide;cppSide=function(x){var h=_cppSide355.apply(this,arguments);racCharge();return h.replace('<p class="cpp-t">Dernier bilan</p>',racBloc(x)+'<p class="cpp-t">Dernier bilan</p>')};
+function racRendu(){var box=$('#co-rac');if(!box)return;if(MOI.role!=='coach'){box.hidden=true;return}racCharge();var L=(CO.l||[]).filter(function(x){return x.actif!==false&&!x.test&&x.bascule});if(!L.length){box.hidden=true;return}
+  var R=L.map(function(x){return {x:x,e:racEtat(x.email)}}).sort(function(a,b){return (b.e.k-a.e.k)||String(a.x.prenom||'').localeCompare(String(b.x.prenom||''))}),ok=R.filter(function(o){return o.e.k===0}).length;
+  box.innerHTML='<summary class="eyebrow" style="cursor:pointer;margin:0">Raccourci Santé · '+ok+' sur '+L.length+' envoient</summary><div class="rac-l">'+R.map(function(o){return '<div class="rac-r"><b>'+esc(o.x.prenom||o.x.email)+'</b><span class="'+(o.e.k?'rac-ko':'')+'">'+esc(o.e.t)+'</span></div>'}).join('')+'</div><p class="soft" style="font-size:12px;margin:8px 0 0">Élèves qui ont l\'app. « Rien reçu » : le lien est créé mais l\'automatisation n\'a jamais envoyé.</p>';box.hidden=false}
+var _bjRendu355=bjRendu;bjRendu=function(){var r=_bjRendu355.apply(this,arguments);try{racRendu()}catch(z){console.error(z)}return r};
 </script>
 <!--shell-->
 </body>
