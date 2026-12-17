@@ -1756,6 +1756,25 @@ body.clair[data-role=coach]:not(.apercu) .dz-svg .dz.v4,body.clair[data-role=coa
 details.mp-det{margin:12px 0 4px}details.mp-det>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;padding:8px 0}details.mp-det>summary::-webkit-details-marker{display:none}
 details.mp-det>summary small{font-weight:500;opacity:.6}details.mp-det>summary::after{content:'';width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin-left:auto;margin-right:4px;transition:transform .2s}
 details.mp-det[open]>summary::after{transform:rotate(-135deg)}
+/* v363 (Leni 17/12 22 h 15, Entraînement d'Hugo en sombre) : cartes « Organisation de la semaine » et du jour restées blanches avec texte crème */
+body[data-role=coach]:not(.clair):not(.apercu) .cpp{--carte:#132529}
+body[data-role=coach]:not(.clair):not(.apercu) .cpp .en12-org,body[data-role=coach]:not(.clair):not(.apercu) .cpp [data-pg-ed].en13 .pg-j{border-color:rgba(235,227,208,.12)}
+body[data-role=coach]:not(.clair):not(.apercu) .cpp [data-pg-ed].en13 .pg-j>[data-pj]{background:transparent!important;border-color:transparent!important}
+body[data-role=coach]:not(.clair):not(.apercu) .en13 .pg-e>.en13-n{background:rgba(235,227,208,.12)}
+body[data-role=coach]:not(.clair):not(.apercu) .en13-vb{background:rgba(235,227,208,.12)!important}body[data-role=coach]:not(.clair):not(.apercu) .en13-vb>i{background:#EBE3D0!important}
+/* v363 : douleurs visibles sur la silhouette en coach clair (gêne orange clair, douleur rouge) */
+body[data-role=coach] .dz-svg .dz.n1{fill:#E8B48A!important}body[data-role=coach] .dz-svg .dz.n2{fill:#D9534F!important}
+/* v363 (Leni 17/12 23 h 34) : bulle caméra, barre d'enregistrement et dessin au-dessus de la fiche élève (z-index 115) */
+#bi-cam{z-index:130}.rec-barre{z-index:131}.an-fond{z-index:140}
+#bi-recok.rec363{outline:2px solid #EBE3D0;outline-offset:6px;border-radius:8px;transition:outline-color 1.5s}
+/* v363 (Leni, carte 17/12 23 h 34) : colonne de droite = pense-bête + note du bilan en cours ; notes par pilier et notes de prépa dans Infos et départ */
+.cpp-side .cpp-pil{display:none!important}
+/* v363 (Leni 17/12 23 h 36 « tout afficher ou vue compacte, c'est quoi ? ») : le bouton ne sert qu'aux exercices du programme ; affiché seulement dans Entraînement */
+.cpp:not([data-ong=entr]) [data-cpp-tout]{display:none!important}
+/* v363 (Leni 17/12 23 h 37 : photos en taille normale puis énormes juste en dessous) : une photo de comparaison seule ne prend plus toute la largeur */
+@media(min-width:700px){.phx-g{grid-template-columns:repeat(auto-fill,minmax(140px,240px))}}
+/* v363 (Leni 17/12 23 h 43 « je suis bloqué ») : photo agrandie au-dessus de tout, croix bien visible */
+.mg-zoom{z-index:150}.mg-zoom .zm-x{width:52px;height:52px;background:#EBE3D0;color:#192E33;font-size:30px;font-weight:700;box-shadow:0 4px 16px rgba(0,0,0,.5);z-index:2}
 #ex-env{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 84px);z-index:140;max-width:min(92vw,440px);padding:12px 16px;border-radius:14px;font-size:14px;font-weight:600;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.35)}
 #ex-env[hidden]{display:none}#ex-env.encours{background:var(--creme);color:var(--petrole,#192E33)}#ex-env.ok{background:#2f6b45;color:#fff}#ex-env.ko{background:#8a3b2e;color:#fff}
 .cs-film.envoi{opacity:.6;animation:exPulse 1s ease-in-out infinite alternate}@keyframes exPulse{to{opacity:1}}
@@ -6382,7 +6401,7 @@ function ecranRec(id){if(REC){recStop();return}
     mr.ondataavailable=function(e){if(!(e.data&&e.data.size))return;R.ch.push(e.data);rdbPut({id:id,part:part,i:n++,b:e.data,mime:mr.mimeType||'video/webm',ms:recMs(R)})};
     mr.onstop=function(){sc.getTracks().forEach(function(t){t.stop()});if(mic)mic.getTracks().forEach(function(t){t.stop()});
       (RECS[id]=RECS[id]||[]).push({part:part,u:URL.createObjectURL(new Blob(R.ch,{type:mr.mimeType||'video/webm'})),s:Math.round(recMs(R)/1000),mime:mr.mimeType});if(REC===R)REC=null;recBarre();
-      var ok=$('#bi-recok');if(ok)ok.outerHTML=recPret(id);var bt=$('[data-rec]');if(bt)bt.textContent='⏺ Enregistrer l\'écran';toast('Enregistrement prêt')};
+      var ok=$('#bi-recok');if(ok)ok.outerHTML=recPret(id);var bt=$('[data-rec]');if(bt)bt.textContent='Enregistrer l\'écran';rec363Montre()};
     sc.getVideoTracks()[0].addEventListener('ended',function(){if(mr.state!=='inactive')recStop()});
     mr.start(1000);recBarre();var bt=$('[data-rec]');if(bt)bt.textContent='⏹ Arrêter l\'enregistrement';toast('Enregistrement lancé')}).catch(function(){toast('Enregistrement annulé')})}
 document.addEventListener('click',function(e){var t=e.target;if(!t.closest)return;var ev=t.closest('[data-rec-env]');if(ev){var a=ev.getAttribute('data-rec-env').split('|');ev.disabled=true;recEnvoie(+a[0],+a[1]);return}
@@ -7532,7 +7551,7 @@ function cppNav(x){var O=[['bilan','Bilan'],['donnees','Suivi'],['entr','Entraî
   return '<nav class="cpp-nav" aria-label="Plan de '+esc(x.prenom)+'"><button type="button" class="cpp-back" data-cpp-ferme aria-label="Fermer et revenir à la liste"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Élèves</button>'+
     '<div class="cpp-who"><span class="cpp-av">'+esc(ini)+'</span><span><b>'+esc(x.prenom)+(x.nom?' '+esc(String(x.nom).slice(0,1))+'.':'')+'</b><small>'+esc(ob.titre||'Objectif à poser')+'</small></span></div>'+
     '<div class="cpp-o" role="tablist" aria-orientation="vertical">'+O.map(function(o){return '<button type="button" role="tab" data-cpp-o="'+o[0]+'" aria-selected="'+(o[0]===CPP.ong)+'"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+CPP_IC[o[0]]+'</svg>'+o[1]+(o[0] in ok&&!ok[o[0]]?'<i class="cpp-todo" title="Étape à faire"></i>':'')+'</button>'}).join('')+'</div>'+
-    '<div class="cpp-navb"><button type="button" class="cpp-x" data-cpp-tout aria-pressed="false">Tout afficher</button><p>Rien n\'est visible par '+esc(x.prenom||'l\'élève')+' tant que ce n\'est pas publié.</p></div></nav>'}
+    '<div class="cpp-navb"><button type="button" class="cpp-x" data-cpp-tout aria-pressed="false">Détailler les exercices</button><p>Rien n\'est visible par '+esc(x.prenom||'l\'élève')+' tant que ce n\'est pas publié.</p></div></nav>'}
 function cppSide(x){var J=['D','L','M','M','J','V','S'],h='',i,sl=x._sl||[],sj=x._sj||[],dj={};sl.forEach(function(r){if(r.jour)dj[r.jour]=r.seance||'Séance'});
   for(i=6;i>=0;i--){var d=jourLocal(-i),dt=new Date(d+'T12:00:00'),se=dj[d],j=sj.filter(function(y){return y.jour===d})[0];h+='<div class="cpp-d7 '+(se?'on':j?'vu':'')+'"><span>'+J[dt.getDay()]+'</span><b>'+(se?esc(String(se).slice(0,9)):j?'OFF':'·')+'</b></div>'}
   var me=(x._me||[]).filter(function(m){return m.poids&&m.jour>=jourLocal(-7)}),pm=me.length?me.reduce(function(a,m){return a+(+m.poids||0)},0)/me.length:0,
@@ -7621,7 +7640,7 @@ document.addEventListener('click',function(e){var t=e.target.closest&&e.target.c
   if(t.hasAttribute('data-cpp-ouvre')){cppOuvre(t.getAttribute('data-cpp-ouvre'));return}
   if(t.hasAttribute('data-cpp-ferme')){cppFerme();return}
   if(t.hasAttribute('data-cpp-o')){cppOnglet(t.getAttribute('data-cpp-o'));return}
-  if(t.hasAttribute('data-cpp-tout')){var on=!CPP.node.classList.contains('tout');CPP.node.classList.toggle('tout',on);t.setAttribute('aria-pressed',String(on));t.textContent=on?'Vue compacte':'Tout afficher';setTimeout(function(){pgTaille(CPP.node)},20);return}
+  if(t.hasAttribute('data-cpp-tout')){var on=!CPP.node.classList.contains('tout');CPP.node.classList.toggle('tout',on);t.setAttribute('aria-pressed',String(on));t.textContent=on?'Exercices en bref':'Détailler les exercices';setTimeout(function(){pgTaille(CPP.node)},20);return}
   if(t.hasAttribute('data-cpp-bi')){var id=+t.getAttribute('data-cpp-bi');CPP_RET={em:CPP.em,ong:CPP.ong};cppFerme();coAller('bilans');biOuvre(id);return}});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&CPP.node&&!e.target.closest('textarea,input'))cppFerme()});
 /* la liste se redessine après chaque enregistrement : on remet la page (même nœud, rien de perdu) */
@@ -8355,7 +8374,7 @@ cppNav=function(x){var O=[['bilan','Bilan'],['tableau','Suivi'],['entr','Entraî
   return '<nav class="cpp-nav" aria-label="Plan de '+esc(x.prenom)+'"><button type="button" class="cpp-back" data-cpp-ferme aria-label="Fermer et revenir à la liste"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Élèves</button>'+
     '<div class="cpp-o" role="tablist" aria-orientation="vertical"><button type="button" role="tab" class="cpp-who" data-cpp-o="fiche" aria-selected="'+(CPP.ong==='fiche')+'" title="Infos et départ : contrat, dates, paiements, questionnaire"><span class="cpp-av">'+esc(ini)+'</span><span><b>'+esc(x.prenom)+(x.nom?' '+esc(String(x.nom).slice(0,1))+'.':'')+todo('fiche')+'</b><small>'+esc(ob.titre||'Objectif à poser')+'</small><small class="cpp-inf">Infos et départ</small></span></button>'+
     O.map(function(o){return '<button type="button" role="tab" data-cpp-o="'+o[0]+'" aria-selected="'+(o[0]===CPP.ong)+'">'+ic(o[0])+o[1]+todo(o[0])+'</button>'}).join('')+'</div>'+
-    '<div class="cpp-navb"><button type="button" class="cpp-x" data-cpp-tout aria-pressed="false">Tout afficher</button><p>Rien n\'est visible par '+esc(x.prenom||'l\'élève')+' tant que ce n\'est pas publié.</p></div></nav>'};
+    '<div class="cpp-navb"><button type="button" class="cpp-x" data-cpp-tout aria-pressed="false">Détailler les exercices</button><p>Rien n\'est visible par '+esc(x.prenom||'l\'élève')+' tant que ce n\'est pas publié.</p></div></nav>'};
 /* Infos : la fiche garde contrat, démarrage, réglages ; le reste part dans son onglet */
 var _cppFicheHtml263=cppFicheHtml;cppFicheHtml=function(x){var S={m:coMissions,r:coRappels,p:coPrepa,c:coRecharge,rm:coRemp,su:coSuivi,co:coCourbes,ph:coPhotos,rp:coRepasPh,nu:coNutri};
   coMissions=coRappels=coPrepa=coRecharge=coRemp=coSuivi=coCourbes=coPhotos=coRepasPh=coNutri=function(){return ''};
@@ -10142,6 +10161,50 @@ var _cppOuvre358=cppOuvre;cppOuvre=function(){var r=_cppOuvre358.apply(this,argu
 var MP_OUV=false,_mpFrise359=mpFrise;mpFrise=function(){var h=_mpFrise359.apply(this,arguments),n=((MP&&MP.competitions)||[]).length+((MP&&MP.phases)||[]).length;
   return '<details class="mp-det"'+(MP_OUV?' open':'')+'><summary>Toutes les étapes <small>'+n+'</small></summary>'+h+'</details>'};
 document.addEventListener('toggle',function(e){var d=e.target;if(d&&d.classList&&d.classList.contains('mp-det'))MP_OUV=d.open},true);
+
+/* ===== v363 (Leni 17/12 22 h 19) : « Haut du corps, bas du corps, c'est non. Je choisis les groupes musculaires. Il manque les adducteurs, les portions du deltoïde, les chefs du grand pectoral. »
+   Focus du moment : groupes précis, plus de Bras / Dos / Épaules / Haut du corps / Bas du corps (une ancienne valeur reste lisible dans « Autre »). ===== */
+TL_FOC=['Pectoral (chef claviculaire)','Pectoral (chef sterno-costal)','Pectoral (chef abdominal)','Deltoïde antérieur','Deltoïde latéral','Deltoïde postérieur','Grand dorsal','Haut du dos','Trapèzes','Lombaires','Biceps','Triceps','Avant-bras','Abdos','Quadriceps','Ischios','Fessiers','Adducteurs','Mollets'];
+
+/* ===== v363 (Leni 17/12 22 h 25, photos de Maxime en Men's Physique : « quand il se trompe, est-ce qu'il y a moyen que je puisse réorganiser cette grille ») :
+   le bouton « … » de chaque photo proposait seulement les cases Lifestyle ; il propose maintenant les cases de la catégorie de la photo, puis les autres catégories. ===== */
+function phx363Cat(id){var c=null;CATS.forEach(function(k){(k[2]||[]).forEach(function(p){if(p[0]===id)c=k})});return c}
+var _phxPanneau363=phxPanneau;phxPanneau=function(fg,d){var r=_phxPanneau363.apply(this,arguments);try{var p=fg.closest('.phx-p').querySelector('.phx-mp'),s=p&&$('[data-phxto]',p),x=(d._ph||[]).filter(function(y){return y.id===+fg.getAttribute('data-phxid')})[0];if(!s||!x||p.hidden)return r;
+  var occ=function(id){return (d._ph||[]).some(function(y){return y.semaine_du===x.semaine_du&&y.pose===id&&y.id!==x.id})},c0=phx363Cat(x.pose),L=CATS.slice();if(c0)L=[c0].concat(L.filter(function(k){return k!==c0}));
+  var opt=function(q){return '<option value="'+esc(q[0])+'"'+(q[0]===x.pose?' selected':'')+'>'+esc(q[1])+(q[0]===x.pose?' (case actuelle)':occ(q[0])?' (déjà une photo)':'')+'</option>'},vu={};
+  s.innerHTML=L.map(function(k){var P=(k[2]||[]).filter(function(q){if(vu[q[0]])return false;vu[q[0]]=1;return true});return P.length?'<optgroup label="'+esc(k[1])+'">'+P.map(opt).join('')+'</optgroup>':''}).join('')+
+    (POSES.some(function(q){return !vu[q[0]]})?'<optgroup label="Autres">'+POSES.filter(function(q){return !vu[q[0]]}).map(opt).join('')+'</optgroup>':'')}catch(z){}return r};
+
+/* ===== v363 (Leni 17/12 22 h 25 : « Bas du dos (gêne) alors qu'il n'y a pas de représentation sur le graphique ») : depuis la v358, le fond des zones en coach clair
+   passait devant les couleurs des douleurs. Gêne et douleur reprennent leur couleur. ===== */
+/* ===== v363 (Leni 17/12 22 h 28 : « j'ai appuyé sur la petite croix pour supprimer un repère, il est parti de la timeline mais il est resté dans les lignes ») :
+   la croix gardait le focus et la liste ne se redessinait pas tant qu'un de ses éléments avait le focus. On retire le focus avant la suppression. ===== */
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-cppobj] [data-tl-rx],[data-cppobj] [data-tl-x],[data-cppobj] [data-tl-add]');if(b&&document.activeElement&&document.activeElement.blur)document.activeElement.blur()},true);
+
+/* v363 (Leni 17/12 23 h 34 : « quand j'ai appuyé sur arrêter, je sais pas où il est allé ») : la vidéo arrêtée est montrée tout de suite, sous le bouton d'enregistrement */
+function rec363Montre(){var ok=$('#bi-recok');if(ok){try{ok.scrollIntoView({behavior:'smooth',block:'center'})}catch(z){}ok.classList.add('rec363');setTimeout(function(){ok.classList.remove('rec363')},4000)}
+  toast('Vidéo prête, juste sous le bouton. « Envoyer le retour » en bas l\'envoie avec ton bilan.',7000)}
+
+/* v363 (Leni, carte 17/12 23 h 34 « 2 blocs à droite, le reste dans Infos ») : notes de prépa sorties du bloc Athlète, posées dans Infos et départ sous les notes par pilier */
+athBloc=(function(f){return function(x){var h=f(x);if(!h)return h;var i=h.indexOf('<details class="ath-notes');if(i<0)return h;var j=h.indexOf('</details>',i);return j<0?h:h.slice(0,i)+h.slice(j+10)}})(athBloc);
+cppDonnees=(function(f){return function(x){var h=f(x);if(!x||!athEst(x))return h;var k=h.lastIndexOf('</div></details>');if(k<0)return h;
+  return h.slice(0,k)+'<section class="cpp-np363" style="grid-column:1/-1"><h3>Notes de prépa</h3><p class="soft" style="font-size:13px;margin:2px 0 6px">Ce qu\'on retient d\'une prépa à l\'autre, daté. Les réponses de l\'élève à « Ta prépa » arrivent ici.</p>'+athNotesHtml(x,true)+'</section>'+h.slice(k)}})(cppDonnees);
+
+/* v363 : onglet courant posé sur la fiche (data-ong), pour n'afficher « Détailler les exercices » que dans Entraînement */
+cppOnglet=(function(f){return function(o){var r=f.apply(this,arguments);try{if(CPP.node)CPP.node.setAttribute('data-ong',CPP.ong||o)}catch(z){}return r}})(cppOnglet);
+
+/* v363 : dans la page de bilan, la comparaison est repliée sous les photos de la semaine (plus de doublon visible) */
+biCompare=(function(f){return function(x){return f(x).replace('<details class="co-et bi-cmp" open','<details class="co-et bi-cmp"')}})(biCompare);
+
+/* v363 (Leni 17/12 23 h 43 : « Ouvrir » du tableau de suivi l'envoyait sur l'ancienne page de bilan, sans sortie claire) :
+   « Ouvrir » reste dans la fiche et affiche ce bilan dans l'onglet Bilan ; Échap ferme une photo agrandie. */
+var BI7_ID=null;
+bi7Cible=(function(f){return function(x){if(BI7_ID!=null){var b=(x&&x._bi||[]).filter(function(z){return z.id===BI7_ID})[0];if(b)return b}return f(x)}})(bi7Cible);
+document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-cpp-bi]');if(!t||!CPP.node)return;e.stopPropagation();e.preventDefault();
+  BI7_ID=+t.getAttribute('data-cpp-bi');try{var x7=cppX();if(x7&&!(x7._bi||[]).some(function(z){return z.id===BI7_ID})){var d7=window.TDB&&TDB.D&&TDB.D[x7.email],b7=d7&&(d7.bi||[]).filter(function(z){return z.id===BI7_ID})[0];if(b7)x7._bi=(x7._bi||[]).concat([b7])}}catch(z){}try{bi7Rentre(true)}catch(z){}cppOnglet('bilan');var c=$('[data-bi7]',CPP.node);if(c)c.scrollIntoView({block:'start'})},true);
+cppOnglet=(function(f){return function(o){if(o!=='bilan')BI7_ID=null;return f.apply(this,arguments)}})(cppOnglet);
+cppFerme=(function(f){return function(){BI7_ID=null;return f.apply(this,arguments)}})(cppFerme);
+document.addEventListener('keydown',function(e){if(e.key!=='Escape')return;var z=$$('.mg-zoom');if(z.length){z[z.length-1].remove();e.stopPropagation()}},true);
 
 </script>
 <!--shell-->
