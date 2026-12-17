@@ -961,7 +961,7 @@ body[data-cosec=videos] #v-coach>[data-cs]:not([data-cs~=videos]){display:none!i
 body:not([data-cosec=videos]) #co-videos{display:none!important}
 /* v229 (Leni 08/12 22 h 20) : rubrique Contenu = tournages salle / maison, montages à faire, montages à valider */
 body[data-cosec=contenu] #v-coach>[data-cs]:not([data-cs~=contenu]){display:none!important}
-body:not([data-cosec=contenu]) #co-contenu{display:none!important}
+body:not([data-cosec=contenu]):not([data-cosec=taches]) #co-contenu{display:none!important}
 
 /* v232 cycle en rotation */
 .pjt-tabs small.pjt-nx{color:var(--orange,#E8B48A);font-weight:700}
@@ -1689,6 +1689,28 @@ body[data-role=coach]:not(.clair) .fg-ca{fill:#EBE3D0}body[data-role=coach]:not(
 
 /* v355 : raccourci Santé par élève */
 .rac-l{display:grid;gap:6px;margin-top:10px}.rac-r{display:flex;justify-content:space-between;gap:10px;font-size:14px;border-bottom:1px solid var(--filet);padding:6px 0}.rac-r span{text-align:right;color:var(--doux);font-size:13px}.rac-ko{color:#A4581C!important}
+/* v356 : tour de l'espace coach */
+body[data-role=coach] #co-prepa{display:none!important}
+body[data-role=coach]:not([data-tasub=contenu]) #co-contenu{display:none!important}
+.fg2-h{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+.fg2-k{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:12px 0}.fg2-k>div{border:1px solid var(--filet);border-radius:14px;padding:12px 14px;display:grid;gap:2px}
+.fg2-k small{font-size:12px;color:var(--doux)}.fg2-k b{font-size:22px;letter-spacing:-.01em}.fg2-k b.ko{color:#A4581C}.fg2-k span{font-size:12px;color:var(--doux)}
+.fg2-lg{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--doux);margin:0 0 8px}.fg2-lg span{display:inline-flex;align-items:center;gap:6px}.fg2-lg i{display:inline-block;width:14px;height:8px;border-radius:2px}
+.fg2{display:grid;gap:2px}
+.fg2-r{display:grid;grid-template-columns:54px minmax(0,1fr) minmax(0,1fr) 78px;align-items:center;gap:0;border:0;background:none;color:inherit;font:inherit;text-align:left;padding:5px 0;border-radius:8px;cursor:pointer}
+.fg2-r.per{grid-template-columns:54px minmax(0,1fr)}.fg2-r:hover,.fg2-r.on{background:rgba(25,46,51,.05)}
+.fg2-m{font-size:12px;color:var(--doux);text-transform:capitalize;padding-left:4px}.fg2-m sup{color:var(--orange,#C8642D);font-size:10px}
+.fg2-d,.fg2-c{display:flex;align-items:center;gap:6px;height:20px;min-width:0}.fg2-d{justify-content:flex-end;border-right:1.5px solid rgba(25,46,51,.35);padding-right:2px}.fg2-c{padding-left:2px}
+.fg2-r.per .fg2-d{justify-content:flex-start;border-right:0;border-left:1.5px solid rgba(25,46,51,.35);flex-direction:row-reverse;padding:0 0 0 2px}
+.fg2-v{font-size:11px;color:var(--doux);white-space:nowrap;font-variant-numeric:tabular-nums}
+i.fg2-bd,i.fg2-bc{display:flex;height:14px;border-radius:3px;min-width:2px;position:relative;overflow:hidden;flex:none}
+i.fg2-bd{background:#C8642D;justify-content:flex-start}i.fg2-bc{background:#192E33}
+i.fg2-av{display:block;height:100%;background:#E7B394}i.fg2-pe{display:block;height:100%;background:#8A5A3B}
+.fg2-lg i.fg2-bd,.fg2-lg i.fg2-bc{display:inline-block;height:8px}
+i.coupe{-webkit-mask:linear-gradient(90deg,#000 calc(100% - 14px),transparent calc(100% - 14px),transparent calc(100% - 10px),#000 calc(100% - 10px),#000 calc(100% - 7px),transparent calc(100% - 7px),transparent calc(100% - 3px),#000 calc(100% - 3px));mask:linear-gradient(90deg,#000 calc(100% - 14px),transparent calc(100% - 14px),transparent calc(100% - 10px),#000 calc(100% - 10px),#000 calc(100% - 7px),transparent calc(100% - 7px),transparent calc(100% - 3px),#000 calc(100% - 3px))}
+.fg2-in{position:absolute;left:8px;top:50%;transform:translateY(-50%);font-size:11px;font-weight:700;color:#fff;white-space:nowrap}i.fg2-bd .fg2-in{left:auto;right:auto;left:18px}body[data-role=coach]:not(.clair) i.fg2-bc .fg2-in{color:#192E33}.fg2-b{font-size:13px;font-weight:700;text-align:right;padding-right:6px;font-variant-numeric:tabular-nums}.fg2-b.ko{color:#A4581C}
+.fg2-lg i{height:8px!important;width:14px!important}.fg2-m{white-space:nowrap}@media(max-width:520px){.fg2-r{grid-template-columns:54px minmax(0,1fr) minmax(0,1fr) 62px}.fg2-v{display:none}.fg2-r.on .fg2-v{display:inline}.fg2-b{font-size:12px}}
+body[data-role=coach]:not(.clair) i.fg2-bc{background:#EBE3D0}body[data-role=coach]:not(.clair) .fg2-d{border-color:rgba(235,227,208,.4)}body[data-role=coach]:not(.clair) .fg2-r:hover,body[data-role=coach]:not(.clair) .fg2-r.on{background:rgba(235,227,208,.06)}
 #ex-env{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 84px);z-index:140;max-width:min(92vw,440px);padding:12px 16px;border-radius:14px;font-size:14px;font-weight:600;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.35)}
 #ex-env[hidden]{display:none}#ex-env.encours{background:var(--creme);color:var(--petrole,#192E33)}#ex-env.ok{background:#2f6b45;color:#fff}#ex-env.ko{background:#8a3b2e;color:#fff}
 .cs-film.envoi{opacity:.6;animation:exPulse 1s ease-in-out infinite alternate}@keyframes exPulse{to{opacity:1}}
@@ -2452,7 +2474,7 @@ lfTheme();try{matchMedia('(prefers-color-scheme: light)').addEventListener('chan
     <div data-cs="bilans" class="card" id="co-bilan" hidden></div>
     <div data-cs="eleves" class="card" id="co-revoir" hidden></div>
     <div data-cs="videos" class="card" id="co-videos"><p class="soft">Chargement…</p></div>
-    <div data-cs="contenu" class="card" id="co-contenu"><p class="soft">Chargement…</p></div>
+    <div data-cs="taches" class="card" id="co-contenu"><p class="soft">Chargement…</p></div>
     <div data-cs="paiements" class="card" id="co-fg" hidden></div>
     <div data-cs="paiements" class="card" id="co-paie" hidden></div>
     <div data-cs="paiements" class="card" id="co-fin" hidden></div>
@@ -2655,7 +2677,6 @@ lfTheme();try{matchMedia('(prefers-color-scheme: light)').addEventListener('chan
   <a href="#coach-taches" data-tab="coach-taches" class="tab-coach"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M3.5 6l1.5 1.5L7.5 5M3.5 12l1.5 1.5L7.5 11M3.5 18l1.5 1.5L7.5 17"/></svg></span>Tâches</a>
   <a href="#coach-discussion" data-tab="coach-discussion" class="tab-coach"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>Discussion</a>
   <a href="#coach-videos" data-tab="coach-videos" class="tab-coach"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="14" height="14" rx="2"/><path d="M16 10l6-4v12l-6-4z"/></svg></span>Vidéos</a>
-  <a href="#coach-contenu" data-tab="coach-contenu" class="tab-coach"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10l6-3v10l-6-3"/></svg></span><span class="l-ord">Contenu</span><span class="l-mob">Contenu</span></a>
   <a href="#coach-eleves" data-tab="coach-eleves" class="tab-coach"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg></span>Mes élèves</a>
   <a href="#coach-paiements" data-tab="coach-paiements" class="tab-coach tab-co-l"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></span>Finances</a>
   <a href="#coach-reglages" data-tab="coach-reglages" class="tab-coach"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg></span><span class="l-ord">Réglages</span><span class="l-mob">Plus</span></a>
@@ -9917,6 +9938,45 @@ function racRendu(){var box=$('#co-rac');if(!box)return;if(MOI.role!=='coach'){b
   var R=L.map(function(x){return {x:x,e:racEtat(x.email)}}).sort(function(a,b){return (b.e.k-a.e.k)||String(a.x.prenom||'').localeCompare(String(b.x.prenom||''))}),ok=R.filter(function(o){return o.e.k===0}).length;
   box.innerHTML='<summary class="eyebrow" style="cursor:pointer;margin:0">Raccourci Santé · '+ok+' sur '+L.length+' envoient</summary><div class="rac-l">'+R.map(function(o){return '<div class="rac-r"><b>'+esc(o.x.prenom||o.x.email)+'</b><span class="'+(o.e.k?'rac-ko':'')+'">'+esc(o.e.t)+'</span></div>'}).join('')+'</div><p class="soft" style="font-size:12px;margin:8px 0 0">Élèves qui ont l\'app. « Rien reçu » : le lien est créé mais l\'automatisation n\'a jamais envoyé.</p>';box.hidden=false}
 var _bjRendu355=bjRendu;bjRendu=function(){var r=_bjRendu355.apply(this,arguments);try{racRendu()}catch(z){console.error(z)}return r};
+/* v356 (Leni 17/12 0 h 46, tour de l'espace coach) :
+   - Aujourd'hui : plus de carte « Mon espace athlète » (déjà dans le menu du haut).
+   - « À traiter aujourd'hui » : les demandes d'appel répétées d'un même élève (même motif, pas traitées) = une seule ligne « n fois », « Traité » les ferme toutes.
+   - Élèves à surveiller : faux élèves exclus.
+   - « App pas ouverte depuis » : compte aussi les séances, le suivi du jour, les mesures, les bilans, les vidéos et les remarques (Gaëtan avait fait une séance la veille).
+   - Menu Contenu rangé dans Tâches › Contenu.
+   - Finances : graphique refait (une ligne par mois : dépenses à gauche, CA à droite, bénéfice au bout ; mois hors norme coupé et chiffré). */
+var _rgPrep356=rgPrep;rgPrep=function(x){var r=_rgPrep356.apply(this,arguments);try{var t=x._act||0,f=function(L){(L||[]).forEach(function(z){var d=Date.parse(z.cree_le||z.envoye_le||z.jour||'');if(d&&d>t&&d<=Date.now()+864e5)t=d})};f(x._sl);f(x._sj);f(x._me);f(x._bi);f(x._ex);f(x._rm);f(x._re);x._act=t}catch(z){}return r};
+var _alertesRendu356=alertesRendu;alertesRendu=function(l){return _alertesRendu356.call(this,(l||[]).filter(function(x){return !x.test}))};
+var _jourRendu356=jourRendu;jourRendu=function(l,pal,dem,nRev){var G={},D=[];(dem||[]).forEach(function(d){var k=d.email+'|'+d.motif;if(G[k]){G[k].ids.push(d.id);G[k].n++;if(String(d.cree_le)<String(G[k].d0))G[k].d0=d.cree_le;return}var c=Object.assign({},d);c.ids=[d.id];c.n=1;c.d0=d.cree_le;G[k]=c;D.push(c)});
+  var r=_jourRendu356.call(this,l,pal,D,nRev);D.forEach(function(d){var b=$('#co-jour [data-da="'+d.id+'"]');if(!b)return;b.setAttribute('data-das',d.ids.join(','));if(d.n>1){var w=b.parentNode.querySelector('div>b');if(w)w.insertAdjacentHTML('afterend',' <span class="pa-s">'+d.n+' fois</span>')}
+    var dv=b.parentNode.querySelector('div');if(dv&&d.motif==='point')dv.insertAdjacentHTML('beforeend','<small>A ouvert l\'agenda pour réserver un point de suivi'+(d.n>1?' ('+d.n+' fois, depuis le '+jourCourt(d.d0)+')':' le '+jourCourt(d.d0))+'. Vérifie s\'il a réservé, puis « Traité ».</small>')});return r};
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-das]');if(!b||MOI.role!=='coach')return;var ids=b.getAttribute('data-das').split(',').map(Number);if(ids.length<2)return;e.stopImmediatePropagation();e.preventDefault();
+  sb.from('demandes_appel').update({traite_le:new Date().toISOString()}).in('id',ids).then(function(r){toast(r&&r.error?'Erreur, réessaie':'Demandes traitées');if(!(r&&r.error))b.closest('.co-j').remove()})},true);
+/* Contenu dans Tâches */
+var _taRendu356=taRendu;taRendu=function(box){_taRendu356.apply(this,arguments);var c=TA.id?'fiche':TA.sub;document.body.dataset.tasub=c||'';
+  if(c==='contenu'){if(typeof ccCharge==='function')try{ccCharge()}catch(z){}var cc=$('#co-contenu');if(cc&&cc.previousElementSibling!==box){box.after(cc)}var n=$('.taf-ls',box);if(!n){var p=box.querySelector('p.soft:last-child');if(p&&/Rien à faire ici/.test(p.textContent))p.textContent='Aucune tâche de contenu en attente. Ton plan de contenu est juste en dessous.'}}};
+function ta356Hash(){if(location.hash==='#coach-contenu'){TA.sub='contenu';TA.id=null;history.replaceState(null,'','#coach-taches')}}
+window.addEventListener('hashchange',ta356Hash,true);ta356Hash();var _route356=route;route=function(){ta356Hash();return _route356.apply(this,arguments)};
+/* Finances : graphique propre */
+fgRendu=function(){var box=$('#co-fg');if(!box)return;if(MOI.role!=='coach'){box.hidden=true;return}box.hidden=false;
+  if(FG.l===null){fgCharge();box.innerHTML='<div class="eyebrow">Depuis le début</div><p class="soft">Chargement…</p>';return}
+  var L=FG.l;if(!L.length){box.innerHTML='<div class="eyebrow">Depuis le début</div><p class="soft">'+(FG.err?'Chiffres indisponibles, recharge l\'app.':'Aucun chiffre encore.')+'</p>';return}
+  var per=FG.mode==='perso',R=L.map(function(m){var d=fgDep(m),t=d.a+d.b+d.c,ca=per?0:+m.ca||0;return {m:m,d:d,t:t,ca:ca,ben:ca-t}});
+  var V=[];R.forEach(function(o){V.push(o.t);if(!per)V.push(o.ca)});V.sort(function(a,b){return b-a});var cap=V[0]>1.8*(V[1]||1)?V[1]*1.15:V[0];cap=Math.max(cap,1);
+  var e0=function(v){return Math.round(v).toLocaleString('fr-BE')+' €'},pc=function(v){return Math.min(100,v/cap*100)};
+  var tca=R.reduce(function(s,o){return s+o.ca},0),tt=R.reduce(function(s,o){return s+o.t},0),av=per?0:R.reduce(function(s,o){return s+o.d.b},0),cum=0;
+  var fr=L.filter(function(m){return m.mois>='2026-07'&&m.mois<='2026-12'}).reduce(function(s,m){return s+(+m.ca||0)},0),pct=Math.round(fr/FIN_TVA*1000)/10;window.AF_FIN=pct>90?1:0;
+  var rows=R.map(function(o,i){cum+=o.ben;var lab=new Date(o.m.mois+'-15T12:00:00').toLocaleDateString('fr-BE',{month:'short'}).replace('.','')+(i===0||o.m.mois.slice(5)==='01'?' '+o.m.mois.slice(2,4):''),coupe=function(v){return v>cap};
+    var dep='<div class="fg2-d">'+(o.t&&!coupe(o.t)?'<span class="fg2-v">'+e0(o.t)+'</span>':'')+'<i class="fg2-bd'+(coupe(o.t)?' coupe':'')+'" style="width:'+pc(o.t)+'%">'+(coupe(o.t)?'<span class="fg2-in">'+e0(o.t)+'</span>':'')+(o.d.b&&!per?'<i class="fg2-av" style="width:'+(o.d.b/o.t*100)+'%"></i>':'')+(o.d.c&&FG.mode==='tout'?'<i class="fg2-pe" style="width:'+(o.d.c/o.t*100)+'%"></i>':'')+'</i></div>';
+    var ca=per?'':'<div class="fg2-c"><i class="fg2-bc'+(coupe(o.ca)?' coupe':'')+'" style="width:'+pc(o.ca)+'%">'+(coupe(o.ca)?'<span class="fg2-in">'+e0(o.ca)+'</span>':'')+'</i>'+(o.ca&&!coupe(o.ca)?'<span class="fg2-v">'+e0(o.ca)+'</span>':'')+'</div>';
+    return '<button type="button" class="fg2-r'+(per?' per':'')+'" data-fgm="'+i+'" aria-label="'+esc(finMois(o.m.mois))+'"><span class="fg2-m">'+esc(lab)+(o.m.note?'<sup>•</sup>':'')+'</span>'+dep+ca+(per?'':'<span class="fg2-b'+(o.ben<0?' ko':'')+'">'+(o.ben>0?'+':'')+e0(o.ben)+'</span>')+'</button>'}).join('');
+  box.innerHTML='<div class="fg2-h"><div class="eyebrow">Depuis le début · '+esc(finMois(L[0].mois))+' à '+esc(finMois(L[L.length-1].mois))+'</div>'+
+    '<div class="fg-ch" role="radiogroup" aria-label="Dépenses comptées">'+Object.keys(FG_M).map(function(k){return '<button type="button" role="radio" aria-checked="'+(FG.mode===k)+'" data-fgmode="'+k+'">'+FG_M[k]+'</button>'}).join('')+'</div></div>'+
+    '<div class="fg2-k">'+(per?'':'<div><small>Chiffre d\'affaires</small><b>'+e0(tca)+'</b></div>')+'<div><small>Dépenses '+(per?'perso':FG.mode==='pro'?'pro':'pro + perso')+'</small><b>'+e0(tt)+'</b>'+(av?'<span>dont '+e0(av)+' à vérifier</span>':'')+'</div>'+(per?'':'<div><small>'+(FG.mode==='pro'?'Bénéfice':'Reste')+'</small><b'+(tca-tt<0?' class="ko"':'')+'>'+e0(tca-tt)+'</b></div>')+'</div>'+
+    '<div class="fg2-lg">'+(per?'':'<span><i class="fg2-bc"></i>CA</span>')+'<span><i class="fg2-bd"></i>Dépenses'+(per?' perso':' pro')+'</span>'+(per?'':'<span><i class="fg2-av"></i>à vérifier</span>')+(FG.mode==='tout'?'<span><i class="fg2-pe"></i>perso</span>':'')+(per?'':'<span><b>±</b> bénéfice du mois</span>')+'</div>'+
+    '<div class="fg2">'+rows+'</div><p class="soft fg-d" data-fgd>Touche un mois pour le détail.'+(V[0]>cap?' Une barre coupée (⫽) dépasse l\'échelle : son montant est écrit.':'')+'</p>'+
+    '<p class="soft" style="font-size:12px;margin:8px 0 0">Franchise TVA : '+e0(fr)+' encaissés depuis le 1er juillet sur '+e0(FIN_TVA)+' ('+pct+' %). Source : ton classeur « Finances 2026 ». Perso = dépenses notées « Non (privé) » dans le classeur, pas tout le compte Crelan.</p>';afPastilles()};
+document.addEventListener('click',function(e){var g=e.target.closest&&e.target.closest('#co-fg .fg2-r');if(!g)return;$$('#co-fg .fg2-r.on').forEach(function(x){x.classList.remove('on')});g.classList.add('on')});
 </script>
 <!--shell-->
 </body>
