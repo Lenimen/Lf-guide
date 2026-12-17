@@ -697,6 +697,8 @@ for(const W of [390,1280]){const p=await b.newPage({viewport:{width:W,height:900
      const cv=document.querySelector('.co-vue');if(cv&&getComputedStyle(cv).display!=='none')o.push('v354 : carte « Voir l\'app comme » encore dans les Réglages (doublon du menu du haut)')}
     /* v355 (Leni 17/12) : qui a installé le raccourci Santé */
     {if(!document.getElementById('co-rac')||typeof racEtat!=='function')o.push('v355 : carte « Raccourci Santé » absente de Mes élèves');else{const l0=RAC.l;RAC.l={'z@x':{cree_le:'2026-12-08T10:00:00Z',dernier_envoi:null}};if(racEtat('z@x').k!==2||racEtat('y@x').t!=='Pas installé')o.push('v355 : état du raccourci faux');RAC.l=l0}}
+    /* v360 (Leni 17/12) : étapes de Ma prépa repliées, partie haute visible */
+    {const S=window.MP;MP={competitions:[{nom:'A',date:'2027-06-26'}],phases:[{nom:'P',date:'2026-11-28'}]};const h=mpFrise();MP=S;if(!/^<details class="mp-det"/.test(h)||/<details class="mp-det" open/.test(h))o.push('v360 : étapes de Ma prépa pas repliées')}
     /* v358 (Leni 17/12) : plus d'onglet Aujourd'hui (tout dans Mes élèves), Suivi : point bas de la semaine en point, un seul bloc de courbes, plus de « Mesures et charges » */
     {if(document.querySelector('.tabs a[data-tab="coach"]'))o.push('v358 : l\'onglet Aujourd\'hui est revenu');
      ['co-bj','co-jour','co-alertes'].forEach(id=>{const e=document.getElementById(id);if(e&&!/\beleves\b/.test(e.getAttribute('data-cs')||''))o.push('v358 : '+id+' pas dans Mes élèves')});
