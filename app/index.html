@@ -1738,6 +1738,19 @@ body[data-role=coach]:not(.clair):not(.apercu) .cpp :is(.co-bars span,.rg-jr em,
 details.bex>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;flex-wrap:wrap}details.bex>summary::-webkit-details-marker{display:none}details.bex>summary:before{content:'›';display:inline-block;transition:transform .2s;font-size:18px}details.bex[open]>summary:before{transform:rotate(90deg)}.bex-st{font-family:var(--display);font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:14px}
 .bex-f{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}.bex-f label{display:flex;align-items:center;gap:8px;font-size:13px}.bex-f select{min-height:36px;border-radius:10px;padding:0 10px;font:inherit;font-size:13px}
 .bex-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}.bex-g .bex-it{margin:0;padding:10px;border:1px solid var(--filet);border-radius:14px;min-width:0}.bex-g .bex-it video{max-height:300px;width:100%;object-fit:contain;background:#000;border-radius:10px}.bex-g .bex-it .row{flex-wrap:wrap}.bex-g .bex-it input{min-width:0;flex:1 1 140px}
+/* v358 : point bas de la semaine, autres courbes sous le poids, plus d'onglet Aujourd'hui, schéma du volume visible en coach clair */
+.su8-lo{fill:#2E7D4F;stroke:#fff;stroke-width:1.6}.su8-il{width:10px;height:10px;border-radius:50%;background:#2E7D4F;display:inline-block;box-shadow:0 0 0 1.5px #fff}
+.su8-o{margin-top:14px;padding-top:12px;border-top:1px solid rgba(25,46,51,.1)}.su8-o .cpp-t{margin:0 0 6px}
+body[data-role=coach]:not(.clair) .su8-o{border-top-color:rgba(235,227,208,.12)}
+.tabs a[data-tab="coach"]{display:none!important}
+/* v358 (Hugo E. 16/12 : « 10 460 pas, ça écrit 1046 ») : le champ était trop étroit, le dernier chiffre était caché (la valeur enregistrée était juste) */
+.sj-st input{width:100px}
+body.clair[data-role=coach]:not(.apercu) .dz-svg .dz{fill:rgba(25,46,51,.06);stroke:#fff}
+body.clair[data-role=coach]:not(.apercu) .dz-svg .dz-t{fill:rgba(25,46,51,.05)}
+body.clair[data-role=coach]:not(.apercu) .dz-svg .dz.v1,body.clair[data-role=coach]:not(.apercu) .vc-l .v1{fill:#E8C9A6;background:#E8C9A6}
+body.clair[data-role=coach]:not(.apercu) .dz-svg .dz.v2,body.clair[data-role=coach]:not(.apercu) .vc-l .v2{fill:#D9955E;background:#D9955E}
+body.clair[data-role=coach]:not(.apercu) .dz-svg .dz.v3,body.clair[data-role=coach]:not(.apercu) .vc-l .v3{fill:#B8642B;background:#B8642B}
+body.clair[data-role=coach]:not(.apercu) .dz-svg .dz.v4,body.clair[data-role=coach]:not(.apercu) .vc-l .v4{fill:#192E33;background:#192E33}
 #ex-env{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 84px);z-index:140;max-width:min(92vw,440px);padding:12px 16px;border-radius:14px;font-size:14px;font-weight:600;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.35)}
 #ex-env[hidden]{display:none}#ex-env.encours{background:var(--creme);color:var(--petrole,#192E33)}#ex-env.ok{background:#2f6b45;color:#fff}#ex-env.ko{background:#8a3b2e;color:#fff}
 .cs-film.envoi{opacity:.6;animation:exPulse 1s ease-in-out infinite alternate}@keyframes exPulse{to{opacity:1}}
@@ -10077,6 +10090,44 @@ var _bexHtml357=bexHtml;bexHtml=function(x){var ex=(x._ex||[]).filter(function(e
   return out};
 document.addEventListener('toggle',function(e){var d=e.target;if(d&&d.classList&&d.classList.contains('bex')&&d.tagName==='DETAILS')BEX.open=d.open},true);
 document.addEventListener('change',function(e){var t=e.target;if(!t.closest)return;var f=t.closest('[data-bexf],[data-bext]');if(!f)return;if(f.hasAttribute('data-bexf'))BEX.ex=f.value;else BEX.tri=f.value;var o=f.closest('.bex');if(o)bexMaj(o.getAttribute('data-bexem'))});
+
+/* ===== v358 (Leni 17/12 1 h 49, carte « Fondre dans Mes élèves ») : plus d'onglet Aujourd'hui. Bilans du jour, élèves à surveiller, à traiter aujourd'hui (demandes d'appel, fins, paiements)
+   et chiffres passent en haut de Mes élèves ; l'espace coach s'ouvre sur Mes élèves ; les tâches restent dans Tâches. ===== */
+(function(){var v=document.getElementById('v-coach'),barre=v&&v.querySelector('.co-barre[data-cs]'),bas=document.getElementById('co-ajout');if(!v||!barre)return;
+  ['co-bj','co-alertes','co-jour','co-revoir','co-kpi','co-bt'].forEach(function(id){var e=document.getElementById(id);if(!e)return;e.setAttribute('data-cs','eleves');barre.parentNode.insertBefore(e,barre)});
+  ['co-prepa','co-ass','co-pil'].forEach(function(id){var e=document.getElementById(id);if(!e||!bas)return;e.setAttribute('data-cs','eleves');bas.parentNode.insertBefore(e,document.getElementById('co-form')||bas.nextSibling)});
+  $$('.tabs a[href="#coach"]').forEach(function(a){if(a.getAttribute('data-tab')==='coach')a.parentNode.removeChild(a);else a.setAttribute('href','#coach-eleves')})})();
+function h358(){if(document.body.dataset.role==='coach'&&(location.hash==='#coach'||location.hash===''||location.hash==='#'))history.replaceState(null,'','#coach-eleves')}
+window.addEventListener('hashchange',h358,true);var _route358=route;route=function(){h358();return _route358.apply(this,arguments)};
+var _coAller358=coAller;coAller=function(sec){return _coAller358(sec==='jour'?'eleves':sec)};
+
+/* ===== v358 (Leni 17/12 1 h 49) : onglet Suivi de la fiche élève.
+   « Le low de la semaine, c'est le point le plus bas de la semaine » : plus de ligne en pointillés, la pesée la plus basse de chaque semaine est un point vert plus gros.
+   « Est-ce qu'on combinerait pas tous les graphiques ? » : un seul bloc (poids en haut, les autres courbes à cocher dessous), l'ancien bloc Courbes du bas disparaît.
+   « Mesures et charges » vide : retiré (charges = sous-onglet Progression). Calories prévues qui sortaient du graphique : courbes coupées au cadre. ===== */
+var _suSem358=suSem;suSem=function(x,n){return _suSem358(x,n).map(function(s){var v=s.p.map(function(q){return q.v});s.low=v.length?Math.min.apply(null,v):null;return s})};
+function su358Chart(x){var W=suSem(x,8),all=[].concat.apply([],W.map(function(s){return s.p.map(function(q){return q.v})}));if(!all.length)return '';
+  var lo=Math.min.apply(null,all),hi=Math.max.apply(null,all),m=Math.max(0.3,(hi-lo)*0.15);lo-=m;hi+=m;var CW=640,CH=180,PL=4,PR=48,PT=10,PB=24,cw=(CW-PL-PR)/W.length,Y=function(v){return PT+(hi-v)/(hi-lo)*(CH-PT-PB)},g='',L=[],B='';
+  for(var t=0;t<=3;t++){var v=lo+(hi-lo)*t/3;g+='<line x1="'+PL+'" x2="'+(CW-PR)+'" y1="'+Y(v).toFixed(1)+'" y2="'+Y(v).toFixed(1)+'" class="gr-g"/><text x="'+(CW-PR+6)+'" y="'+(Y(v)+4).toFixed(1)+'" class="gr-v">'+nb(v,1)+'</text>'}
+  W.forEach(function(s,i){var x0=PL+i*cw;g+='<line x1="'+x0.toFixed(1)+'" x2="'+x0.toFixed(1)+'" y1="'+PT+'" y2="'+(CH-PB)+'" class="gr-g"/><text x="'+(x0+cw/2).toFixed(1)+'" y="'+(CH-6)+'" class="gr-v" text-anchor="middle">'+(i===W.length-1?'cette sem.':jourCourt(s.w+'T12:00:00'))+'</text>';
+    if(s.moy!=null)g+='<line x1="'+(x0+4).toFixed(1)+'" x2="'+(x0+cw-4).toFixed(1)+'" y1="'+Y(s.moy).toFixed(1)+'" y2="'+Y(s.moy).toFixed(1)+'" class="su7-moy"/>';
+    var bas=null;s.p.forEach(function(q){if(bas===null||q.v<bas.v)bas=q});
+    s.p.forEach(function(q){var dd=(new Date(q.j+'T12:00:00').getDay()+6)%7,cx=x0+cw*(dd+0.5)/7,lw=q===bas&&s.p.length>1;if(lw)B+='<circle cx="'+cx.toFixed(1)+'" cy="'+Y(q.v).toFixed(1)+'" r="5" class="su8-lo"/>';else g+='<circle cx="'+cx.toFixed(1)+'" cy="'+Y(q.v).toFixed(1)+'" r="2.8" class="su7-pt"/>';L.push([cx,Y(q.v),jourCourt(q.j+'T12:00:00')+' · '+nb(q.v,1)+' kg'+(lw?' · point bas de la semaine':'')])})});
+  return '<div class="su7-c su8-c"><div class="su7-lg"><span><i class="su7-ip"></i>pesée du jour</span><span><i class="su7-im"></i>moyenne de la semaine</span><span><i class="su8-il"></i>point bas de la semaine (pesée la plus basse)</span></div><svg class="gr-ms su7-svg" viewBox="0 0 '+CW+' '+CH+'" role="img" aria-label="Poids des 8 dernières semaines"'+scA(L)+'>'+g+B+'</svg></div>'}
+/* les autres courbes, sous le poids, sans redoubler le poids */
+function su358Autres(x){var S0=GR_SERIES;GR_SERIES=S0.filter(function(s){return s.k!=='poids'});var h='';try{h=graphe(x,'su:'+x.email)}catch(z){}GR_SERIES=S0;return h?'<div class="su8-o"><p class="cpp-t">Autres courbes</p>'+h+'</div>':''}
+var _graphe358=graphe;graphe=function(x,id){var h=_graphe358.apply(this,arguments);if(!h)return h;
+  /* courbes coupées au cadre : une diète plus ancienne que la période affichée ne sort plus à gauche */
+  return h.replace(/(<svg class="gr-svg"[^>]*>)([\s\S]*?)(<text x="14" y="148")/,function(a,o,c,t){return o+'<defs><clipPath id="grc358"><rect x="14" y="0" width="312" height="150"/></clipPath></defs><g clip-path="url(#grc358)">'+c+'</g>'+t})};
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-grk],[data-grj]'),w=b&&b.closest('[data-gr^="su:"]');if(!w)return;e.stopImmediatePropagation();
+  if(b.hasAttribute('data-grj'))store('lf-gr-j',+b.getAttribute('data-grj'));else{var sel=grSel().slice(),k=b.getAttribute('data-grk'),i=sel.indexOf(k);if(i>=0)sel.splice(i,1);else sel.push(k);store('lf-gr',sel)}
+  var em=w.getAttribute('data-gr').slice(3),x=CO.l.filter(function(y){return y.email===em})[0];if(x){var o=w.closest('.su8-o');if(o)o.outerHTML=su358Autres(x)}},true);
+var _suivi358=suivi267;suivi267=function(x){var h=_suivi358.apply(this,arguments),d=document.createElement('div');d.innerHTML=h;var c=d.querySelector('.su7-c'),n=su358Chart(x),a=su358Autres(x);
+  if(c)c.outerHTML=n+a;else{var s=d.querySelector('[data-su7],section');if(s)s.insertAdjacentHTML('beforeend',a)}
+  var th=d.querySelectorAll('.su7-t th');if(th[4])th[4].textContent='Écart sur le point bas';$$('.su7-r p',d).forEach(function(p){if(/ sur le low$/.test(p.textContent))p.lastChild.textContent=' sur le point bas'});return d.innerHTML};
+function su358Range(){var n=CPP.node;if(!n)return;var cb=$('.cpp-cb[data-cpp-p="tableau"]',n);if(!cb)return;$$('.cpp-g>section',cb).forEach(function(s){var t=s.querySelector('h3');if(t&&/^(Courbes|Mesures et charges)$/.test(t.textContent.trim()))s.parentNode.removeChild(s)})}
+var _cppOnglet358=cppOnglet;cppOnglet=function(o){var r=_cppOnglet358.apply(this,arguments);try{su358Range()}catch(z){}return r};
+var _cppOuvre358=cppOuvre;cppOuvre=function(){var r=_cppOuvre358.apply(this,arguments);try{su358Range()}catch(z){}return r};
 
 </script>
 <!--shell-->
