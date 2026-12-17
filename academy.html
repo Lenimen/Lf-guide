@@ -51,7 +51,7 @@
 #lfa .screen-body{padding:18px 16px;display:grid;gap:14px}
 #lfa .proof{justify-self:start;font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:bold;border:1px solid var(--ink-soft);color:var(--ink-soft);padding:2px 8px}
 #lfa .key{border-left:4px solid var(--ink);padding:10px 14px;background:var(--sheet);font-weight:bold}
-#lfa .tb{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}#lfa .tb th,#lfa .tb td{border-bottom:1px solid rgba(128,128,128,.3);padding:8px 6px;text-align:left}#lfa .tb th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;opacity:.7}
+#lfa .cv{color:#3f9b5f;font-weight:700}#lfa .co{color:#e0892f;font-weight:700}#lfa .cr{color:#d9534f;font-weight:700}#lfa .tb{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}#lfa .tb th,#lfa .tb td{border-bottom:1px solid rgba(128,128,128,.3);padding:8px 6px;text-align:left}#lfa .tb th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;opacity:.7}
 #lfa details.sci{border:1px solid var(--line);padding:8px 14px;margin:14px 0;background:var(--sheet)}
 #lfa details.sci summary{cursor:pointer;font-weight:bold}
 #lfa .vids{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(150px,1fr);gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
@@ -103,7 +103,7 @@
 #lfa .builder textarea{font:inherit;font-size:15px;text-transform:none;letter-spacing:0;font-weight:normal;background:var(--paper);color:var(--ink);border:1px solid var(--ink);padding:8px 10px;min-height:56px;resize:vertical;width:100%}
 #lfa .out{border:2px solid var(--ink);display:grid}
 #lfa .out-head{background:var(--ink);color:var(--paper);padding:6px 12px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:bold;display:flex;justify-content:space-between;align-items:center;gap:8px}
-#lfa .out-head button{background:var(--paper);color:var(--ink);border:0;padding:4px 10px;font-size:12px;font-weight:bold}
+#lfa textarea.inl{display:block;width:100%;margin:6px 0 10px;box-sizing:border-box;font:inherit;font-size:15px;background:var(--paper);color:var(--ink);border:1px solid var(--ink);padding:8px 10px;min-height:56px}#lfa .out-head button{background:var(--paper);color:var(--ink);border:0;padding:4px 10px;font-size:12px;font-weight:bold}
 #lfa .out pre{margin:0;padding:12px;white-space:pre-wrap;font:inherit;font-size:14px;min-height:60px}
 
 /* Navigation */
@@ -332,34 +332,32 @@
       ]},
     c06:{
       code:'C06',title:'Santé, signaux d\'alerte et limites du coaching',time:'10 min',draft:true,sante:1,
-      goal:"À la fin, tu sais ce que ton coach peut et ne peut pas faire, utiliser la grille vert, orange, rouge et signaler vite un problème.",
+      goal:"À la fin, tu sais ce que tu peux attendre de moi en santé et ce qui n'en fait pas partie, tu utilises les trois niveaux vert, orange, rouge et tu signales vite un problème.",
       lessons:[
-        {t:"Ce que ton coach fait, et ce qui sort du coaching",proof:'Stratégie LF',html:
-          "<p>Leni observe ta progression et adapte ton entraînement, ta nutrition et ton organisation.</p>"+
-          "<p>Leni <b>ne diagnostique pas</b> et <b>ne traite pas</b> une maladie ou une blessure. Quand un problème dépasse le coaching, Leni t'oriente vers un professionnel de santé et peut travailler avec ce professionnel.</p>"+
-          "<p class='key'>Ton coaching reste ton projet : tu es responsable de signaler ce que tu ressens.</p>"+
-          "<p><i>Pourquoi :</i> un diagnostic demande un examen que ton coach ne peut pas faire. Cette limite te protège : au-delà, la bonne personne est un professionnel de santé.</p>",
-          quiz:{q:"Tu as une douleur qui dure et qui dépasse le coaching. Que fait Leni ?",o:["Pose un diagnostic et te donne un traitement","T'oriente vers un professionnel de santé et peut travailler avec ce professionnel","Attend que ça passe tout seul"],a:1,
-            fb:"Leni ne diagnostique pas et ne traite pas. Quand un problème dépasse le coaching, Leni t'oriente vers un professionnel de santé."}},
+        {t:"Ce que tu peux attendre de moi, et ce qui sort du coaching",proof:'Stratégie LF',html:
+          "<p>J'observe ta progression et j'adapte ton entraînement, ta nutrition et ton organisation. C'est ça, l'accompagnement.</p>"+
+          "<p>Je <b>ne diagnostique pas</b> et je <b>ne traite pas</b> une maladie ou une blessure. Quand un problème dépasse le coaching, je t'oriente vers un professionnel de santé et je peux travailler avec lui. <i>Pourquoi :</i> un diagnostic demande un examen que je ne peux pas faire, et cette limite te protège.</p>"+
+          "<p><b>Les prises de sang</b> font partie de la santé que je suis, sans que je les interprète. Je les conseille surtout aux <b>compétiteurs et futurs compétiteurs</b>, et à ceux qui veulent optimiser leur suivi, qui en ont les moyens ou qui sont simplement curieux : avant, pendant et après une prépa, elles donnent un état de départ et montrent comment ton corps encaisse la restriction. Les résultats se lisent avec ton médecin, pas seul ni avec moi. Prends rendez-vous tôt, les délais peuvent être longs.</p>"+
+          "<p class='key'>Ton coaching reste ton projet : tu es responsable de signaler ce que tu ressens.</p>",
+          quiz:{q:"Tu as une douleur qui dure depuis trois semaines et qui dépasse ce que le coaching peut régler. Qu'est-ce que tu peux attendre de moi ?",o:["Un diagnostic précis et un traitement adapté","Que je t'oriente vers un professionnel de santé, que j'adapte ton plan en attendant et que je travaille avec lui si tu le souhaites","Que je te dise d'attendre que ça passe"],a:1,
+            fb:"Je ne diagnostique pas et je ne traite pas. Je t'oriente vers un professionnel de santé et j'adapte ton plan, parce que le coaching ne remplace pas un examen médical."}},
         {t:"Vert, orange, rouge",proof:'Stratégie LF',html:
-          "<p>Une grille simple pour savoir quoi faire. Ce n'est <b>pas un outil de diagnostic</b>. Dans le doute, choisis la couleur au-dessus.</p>"+
-          "<ul class='plain'><li><b>Vert : on adapte dans le coaching.</b> Courbatures, fatigue normale après une grosse semaine, petite gêne qui disparaît vite, faim plus forte en déficit. Tu le notes dans ton bilan ou tu écris à Leni.</li>"+
-          "<li><b>Orange : tu consultes un professionnel de santé.</b> Douleur qui persiste ou s'aggrave, vertiges qui se répètent, fatigue inhabituelle qui dure, troubles digestifs ou du sommeil qui durent, chute de performance inexpliquée sur plusieurs semaines. Tu préviens aussi Leni pour adapter le plan en attendant.</li>"+
-          "<li><b>Rouge : urgence.</b> Douleur dans la poitrine, malaise ou perte de connaissance, essoufflement anormal au repos, faiblesse soudaine d'un côté du corps, trouble soudain de la parole ou de la vue.</li></ul>"+
-          "<p class='key'>Rouge : tu arrêtes et tu appelles le 112. Tu n'attends pas de réponse de Leni et tu n'envoies pas de vidéo d'abord.</p>"+
-          "<p><i>Pourquoi :</i> en cas de doute ou de stress, tu n'as pas à raisonner : la couleur dit quoi faire. Dans le doute, tu prends celle du dessus, car un signal pris trop au sérieux coûte moins qu'un signal minimisé.</p>",
+          "<p>Une grille simple pour savoir quoi faire. Ce n'est <b>pas un outil de diagnostic</b>. Dans le doute, choisis la couleur au-dessus : <i>pourquoi :</i> un signal pris trop au sérieux coûte moins qu'un signal minimisé.</p>"+
+          "<ul class='plain'><li><b class='cv'>Vert : on adapte dans le coaching.</b> Courbatures, fatigue normale après une grosse semaine, petite gêne qui disparaît vite, faim plus forte en déficit. Tu le notes dans ton bilan ou tu m'écris.</li>"+
+          "<li><b class='co'>Orange : tu consultes un professionnel de santé.</b> Douleur qui persiste ou s'aggrave, vertiges qui se répètent, fatigue inhabituelle qui dure, troubles digestifs ou du sommeil qui durent, chute de performance inexpliquée sur plusieurs semaines, règles absentes. Tu me préviens aussi pour que j'adapte le plan en attendant.</li>"+
+          "<li><b class='cr'>Rouge : urgence.</b> Douleur dans la poitrine, malaise ou perte de connaissance, essoufflement anormal au repos, faiblesse soudaine d'un côté du corps, trouble soudain de la parole ou de la vue.</li></ul>"+
+          "<p class='key'><span class='cr'>Rouge</span> : tu arrêtes et tu appelles le 112. Tu n'attends pas ma réponse et tu n'envoies pas de vidéo d'abord.</p>",
           quiz:{q:"Tu hésites entre orange et rouge. Tu choisis…",o:["Orange, pour ne pas exagérer","Rouge : dans le doute, on prend la couleur au-dessus","Vert, et tu attends de voir"],a:1,
             fb:"La grille n'est pas un outil de diagnostic. Dans le doute, tu choisis toujours la couleur au-dessus."}},
         {t:"Comment signaler un problème",proof:'Stratégie LF',html:
-          "<p>Signaler tôt vaut mieux que signaler parfaitement. Un message utile contient :</p>"+
-          "<p><i>Pourquoi :</i> un message incomplet envoyé tôt vaut mieux qu'un message parfait trop tard : ton coach adapte ton plan avant que le problème s'installe.</p>",
+          "<p>Signaler tôt vaut mieux que signaler parfaitement : j'adapte ton plan avant que le problème s'installe. <i>Pourquoi :</i> un message incomplet envoyé tôt me permet de réagir ; un message parfait envoyé trop tard, non. Un message utile contient :</p>",
           check:["Ce que je ressens et où","Depuis quand, et si ça s'aggrave","Pendant quel mouvement ou quelle situation","Ce que j'ai déjà fait (repos, avis médical…)"],
           after:"<p class='key'>Ne cache pas un symptôme pour ne pas « casser » ta progression : une donnée cachée fausse toutes les décisions qui suivent.</p>"},
-        {t:"Action : trois situations",proof:'Stratégie LF',action:true,html:
-          "<p>Pour chaque situation, réponds à Leni : vert, orange ou rouge, et ce que tu fais.</p>"+
+        {t:"Action : trois situations",proof:'Stratégie LF',action:true,inline:true,html:
+          "<p>Pour chaque situation, choisis <span class='cv'>vert</span>, <span class='co'>orange</span> ou <span class='cr'>rouge</span> et écris ce que tu fais. Tu me le dis ensuite au bilan.</p>"+
           "<ul class='plain'><li><b>1.</b> Courbatures fortes aux jambes deux jours après une nouvelle séance.</li><li><b>2.</b> Douleur à l'épaule à chaque développé depuis trois semaines.</li><li><b>3.</b> Malaise avec vision trouble pendant une séance de cardio.</li></ul>",
           builder:[["Situation 1 : courbatures","Vert, orange ou rouge, et ce que tu fais"],["Situation 2 : douleur à l'épaule","Vert, orange ou rouge, et ce que tu fais"],["Situation 3 : malaise et vision trouble","Vert, orange ou rouge, et ce que tu fais"]],
-          after:"<p>Envoie tes trois réponses dans ton prochain retour. Leni te fait un retour au bilan.</p>"}
+          after:"<p>Envoie tes trois réponses dans ton prochain retour : je te fais un retour au bilan. Ce module n'envoie rien automatiquement, par respect de ta vie privée.</p>"}
       ]},
     a01:{
       code:'A01',title:'Progresser : ce qui compte vraiment',time:'14 min',pub:'2026-11-16',
@@ -1234,13 +1232,15 @@
     h+="<div class='steps' role='tablist'>";
     M.lessons.forEach(function(_,i){h+="<button role='tab' aria-label='Leçon "+(i+1)+"' class='"+(i===cur?'on':(st.seen[i]?'done':''))+"' data-go='"+i+"'>"+(i+1)+"</button>"});
     h+="</div><div class='screen'><div class='screen-head'><span class='n'>"+M.code+"."+(cur+1)+"</span><h2>"+esc(L.t)+"</h2></div><div class='screen-body'>";
-    h+="<span class='proof'>"+(L.action?'Action réelle · ':'')+esc(L.proof)+"</span>"+L.html;
+    var bodyHtml=L.html;
+    if(L.inline&&L.builder){var jj=0;bodyHtml=L.html.replace(/<\/li>/g,function(){if(jj>=L.builder.length)return '</li>';var kk=cur+'-'+jj,bb=L.builder[jj];jj++;return "<textarea class='inl' data-b='"+kk+"' aria-label='"+esc(bb[0])+"' placeholder='"+esc(bb[1])+"'>"+esc(st.b[kk]||'')+"</textarea></li>"})}
+    h+="<span class='proof'>"+(L.action?'Action réelle · ':'')+esc(L.proof)+"</span>"+bodyHtml;
     if(L.loom){var lu='https://www.loom.com/embed/'+L.loom.id+'?hideEmbedTopBar=true&hide_owner=true&hide_share=true&hide_title=true';h+="<div class='loom'><iframe id='lfa-loom' data-src='"+lu+"' src='"+lu+(L.loom.t?'&t='+L.loom.t:'')+"' allow='fullscreen' allowfullscreen loading='lazy' title='Vidéo'></iframe></div>";if(L.loom.ch){h+="<div class='chap'>";L.loom.ch.forEach(function(c){h+="<button type='button' data-t='"+c[0]+"'><b>"+Math.floor(c[0]/60)+":"+('0'+c[0]%60).slice(-2)+"</b>"+esc(c[1])+"</button>"});h+="</div>"}}
     if(L.vids){h+="<div class='vids'>";L.vids.forEach(function(v){var u='https://cdn.jsdelivr.net/gh/lenimen/lf-guide@main/media/'+v[0];h+="<div class='vid'><video controls playsinline preload='none' poster='"+u+".jpg' src='"+u+".mp4'></video><b>"+esc(v[1])+"</b><span>"+esc(v[2])+"</span></div>"});h+="</div>"}
     if(L.check){h+="<div class='check'>";L.check.forEach(function(c,j){var k=cur+'-'+j;h+="<label><input type='checkbox' data-ck='"+k+"'"+(st.check[k]?' checked':'')+"><span>"+esc(c)+"</span></label>"});h+="</div>"}
     if(L.builder){
-      h+="<div class='builder'>";L.builder.forEach(function(b,j){var k=cur+'-'+j;h+="<label>"+esc(b[0])+"<textarea data-b='"+k+"' placeholder='"+esc(b[1])+"'>"+esc(st.b[k]||'')+"</textarea></label>"});
-      h+="<div class='out'><div class='out-head'><span>Ton message</span><button type='button' id='lfa-copy'>Copier</button></div><pre id='lfa-out'></pre></div>"+(course&&!M.sante?"<button type='button' class='btn' id='lfa-send'>Envoyer à Leni</button>":"")+"</div>";
+      h+="<div class='builder'>";if(!L.inline)L.builder.forEach(function(b,j){var k=cur+'-'+j;h+="<label>"+esc(b[0])+"<textarea data-b='"+k+"' placeholder='"+esc(b[1])+"'>"+esc(st.b[k]||'')+"</textarea></label>"});
+      h+="<div class='out'><div class='out-head'><span>Ton message</span><button type='button' id='lfa-copy' title='Copier' aria-label='Copier'>⧉</button></div><pre id='lfa-out'></pre></div>"+(course&&!M.sante?"<button type='button' class='btn' id='lfa-send'>Envoyer à Leni</button>":"")+"</div>";
     }
     if(L.after)h+=L.after;
     if(course&&L.action&&!L.builder)h+="<button type='button' class='btn' id='lfa-send'>C'est fait, je l'ai envoyé à Leni</button>";
@@ -1284,7 +1284,7 @@
     if(cp)cp.onclick=function(){
       var txt=document.getElementById('lfa-out').textContent;
       once('message préparé');
-      var ok=function(){cp.textContent='Copié ✓';setTimeout(function(){cp.textContent='Copier'},1600)};
+      var ok=function(){cp.textContent='✓';setTimeout(function(){cp.textContent='⧉'},1600)};
       if(navigator.clipboard)navigator.clipboard.writeText(txt).then(ok,function(){fallback(txt);ok()});else{fallback(txt);ok()}
     };
     var L=M.lessons[cur];
@@ -1300,7 +1300,7 @@
     var d=document.getElementById('lfa-done');if(d)d.onclick=function(){
       st.done=1;st.v=M.v||1;save();track('module terminé');
       var nx=ORDER[ORDER.indexOf(id)+1];if(nx&&!live(nx))nx=null;
-      if(auto){var nk=nextMod();document.getElementById('lfa-end').innerHTML="<div class='end'><span class='label'>Module "+M.code+" terminé</span><h2>Bravo</h2><p>Si tu as cliqué « Envoyer à Leni » sur l'exercice, Leni l'a reçu et te fait un retour au bilan.</p>"+(nk?"<button class='btn' id='lfa-nx'>Module suivant : "+MODULES[nk].code+"</button>":"<p>Tu es à jour. Le prochain module arrive lundi.</p>")+"</div>";var b=document.getElementById('lfa-nx');if(b)b.onclick=function(){open(nk);top()};return}
+      if(auto){var nk=nextMod();document.getElementById('lfa-end').innerHTML="<div class='end'><span class='label'>Module "+M.code+" terminé</span><h2>Bravo</h2><p>"+(M.sante?"Ton exercice reste dans ta formation, sans envoi automatique : Leni le regarde avec toi au bilan.":(course&&M.lessons.some(function(l){return l.action}))?"Si tu as cliqué « Envoyer à Leni » sur l'exercice, Leni l'a reçu et te fait un retour au bilan.":"Module terminé.")+"</p>"+(nk?"<button class='btn' id='lfa-nx'>Module suivant : "+MODULES[nk].code+"</button>":"<p>Tu es à jour. Le prochain module arrive lundi.</p>")+"</div>";var b=document.getElementById('lfa-nx');if(b)b.onclick=function(){open(nk);top()};return}
       document.getElementById('lfa-end').innerHTML="<div class='end'><span class='label'>Module "+M.code+" terminé</span><h2>Il te reste l'action réelle</h2><p>Envoie ton action dans ton prochain retour : Leni te fait un retour au bilan.</p><p class='key'>Dernière étape : clique sur « Terminer la leçon » en haut de la page du cours (bouton "+TOOLS.cours+"). C'est ce qui fait avancer ta barre de progression.</p>"+(nx?"<p>Prochain module : <b>"+MODULES[nx].code+" · "+esc(MODULES[nx].title)+"</b>, dans la leçon suivante du cours.</p>":"")+"</div>";
     };
   }
