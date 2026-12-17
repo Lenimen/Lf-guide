@@ -1751,6 +1751,10 @@ body.clair[data-role=coach]:not(.apercu) .dz-svg .dz.v1,body.clair[data-role=coa
 body.clair[data-role=coach]:not(.apercu) .dz-svg .dz.v2,body.clair[data-role=coach]:not(.apercu) .vc-l .v2{fill:#D9955E;background:#D9955E}
 body.clair[data-role=coach]:not(.apercu) .dz-svg .dz.v3,body.clair[data-role=coach]:not(.apercu) .vc-l .v3{fill:#B8642B;background:#B8642B}
 body.clair[data-role=coach]:not(.apercu) .dz-svg .dz.v4,body.clair[data-role=coach]:not(.apercu) .vc-l .v4{fill:#192E33;background:#192E33}
+/* v360 : étapes de Ma prépa repliées */
+details.mp-det{margin:12px 0 4px}details.mp-det>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;padding:8px 0}details.mp-det>summary::-webkit-details-marker{display:none}
+details.mp-det>summary small{font-weight:500;opacity:.6}details.mp-det>summary::after{content:'';width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin-left:auto;margin-right:4px;transition:transform .2s}
+details.mp-det[open]>summary::after{transform:rotate(-135deg)}
 #ex-env{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 84px);z-index:140;max-width:min(92vw,440px);padding:12px 16px;border-radius:14px;font-size:14px;font-weight:600;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.35)}
 #ex-env[hidden]{display:none}#ex-env.encours{background:var(--creme);color:var(--petrole,#192E33)}#ex-env.ok{background:#2f6b45;color:#fff}#ex-env.ko{background:#8a3b2e;color:#fff}
 .cs-film.envoi{opacity:.6;animation:exPulse 1s ease-in-out infinite alternate}@keyframes exPulse{to{opacity:1}}
@@ -10130,6 +10134,12 @@ var _suivi358=suivi267;suivi267=function(x){var h=_suivi358.apply(this,arguments
 function su358Range(){var n=CPP.node;if(!n)return;var cb=$('.cpp-cb[data-cpp-p="tableau"]',n);if(!cb)return;$$('.cpp-g>section',cb).forEach(function(s){var t=s.querySelector('h3');if(t&&/^(Courbes|Mesures et charges)$/.test(t.textContent.trim()))s.parentNode.removeChild(s)})}
 var _cppOnglet358=cppOnglet;cppOnglet=function(o){var r=_cppOnglet358.apply(this,arguments);try{su358Range()}catch(z){}return r};
 var _cppOuvre358=cppOuvre;cppOuvre=function(){var r=_cppOuvre358.apply(this,arguments);try{su358Range()}catch(z){}return r};
+
+/* ===== v360 (Leni 17/12 21 h 33, capture de Ma prépa) : « l'objet en menu dépliant en laissant uniquement la partie haute visible (timeline horizontale) ».
+   Compte à rebours, compète, phase et frise horizontale restent visibles ; la liste des étapes (et + Compète / + Phase) se déplie. ===== */
+var MP_OUV=false,_mpFrise359=mpFrise;mpFrise=function(){var h=_mpFrise359.apply(this,arguments),n=((MP&&MP.competitions)||[]).length+((MP&&MP.phases)||[]).length;
+  return '<details class="mp-det"'+(MP_OUV?' open':'')+'><summary>Toutes les étapes <small>'+n+'</small></summary>'+h+'</details>'};
+document.addEventListener('toggle',function(e){var d=e.target;if(d&&d.classList&&d.classList.contains('mp-det'))MP_OUV=d.open},true);
 
 </script>
 <!--shell-->
