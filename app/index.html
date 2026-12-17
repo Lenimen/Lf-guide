@@ -2314,13 +2314,15 @@ lfTheme();try{matchMedia('(prefers-color-scheme: light)').addEventListener('chan
         <div class="ring" id="ring"><b id="ring-txt">0<small>sur 12</small></b></div>
       </div>
     </div>
-    <section id="form-res-box" class="form-res">
-      <div class="sec-head"><h2>Tes guides</h2></div>
-      <p class="soft">Chaque guide est un extrait de la formation : même contenu, en accès direct, sans suivre les modules dans l'ordre. Prends celui dont tu as besoin.</p>
-    </section>
     <div class="sec-head"><h2>Les modules</h2></div>
     <p class="soft">Un module sort chaque lundi. Commence par C01 à C03 pendant que je prépare ton plan. Tu arrives directement sur ton prochain module.</p>
+    <p style="margin:0 0 10px"><button type="button" class="btn block" id="form-reprendre">Reprendre ma formation</button></p>
     <div id="lf-root" class="academy-box" data-lf-module="academy"><p class="soft">Chargement de la formation…</p></div>
+    <details class="form-res" id="form-res-det" style="margin-top:18px">
+      <summary style="cursor:pointer;font-weight:800;font-size:18px;padding:8px 0">Tes guides</summary>
+      <p class="soft">Chaque guide est un extrait de la formation : même contenu, en accès direct, sans suivre les modules dans l'ordre. Prends celui dont tu as besoin.</p>
+      <section id="form-res-box"></section>
+    </details>
   </main>
 
   <main class="view" id="v-formation-info" hidden>
@@ -3070,7 +3072,7 @@ function renderRes(){$('#res-list').innerHTML=RESSOURCES.map(function(r,i){
 }).join('');}
 renderRes();
 /* v272 (Leni 12/12) : plus d'onglet Ressources pour l'élève, tout est dans la Formation. On déplace les blocs de la vue Ressources (guides, parrainage, calendrier, avis, offre scène) dans la Formation ; les identifiants restent les mêmes. */
-(function(){var src=$('#v-ressources'),dst=$('#form-res-box');if(!src||!dst)return;Array.prototype.slice.call(src.children).forEach(function(n){if(!n.classList.contains('page-head'))dst.appendChild(n)})})();
+(function(){var src=$('#v-ressources'),dst=$('#form-res-box');if(!src||!dst)return;var rb=document.getElementById('form-reprendre');if(rb)rb.addEventListener('click',function(){var r=document.getElementById('lf-root');if(r)r.scrollIntoView({behavior:'smooth',block:'start'})});Array.prototype.slice.call(src.children).forEach(function(n){if(!n.classList.contains('page-head'))dst.appendChild(n)})})();
 
 (function(){
   var today=jourLocal(),dispo=0;

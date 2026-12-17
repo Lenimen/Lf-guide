@@ -5,7 +5,7 @@ const src=fs.readFileSync(__dirname+'/../academy.html','utf8');
 const t0=src.indexOf('var TOOLS'), a=src.indexOf('var MODULES={'), b=src.indexOf('var ORDER=');
 const MODULES=new Function((t0>-1&&t0<a?src.slice(t0,a):'')+src.slice(a,b).replace('var MODULES=','return ')+';').call(null)||{};
 const arg=process.argv[2]||'all', bloquant=process.argv.includes('--bloquant');
-const MOTS_MIN=70; // texte hors quiz ; les leçons Action (action:true) sont exemptées
+const MOTS_MIN=70, MOTS_MIN_S=130; // S = science : vraies leçons qui enseignent (Leni 17/12) ; // texte hors quiz ; les leçons Action (action:true) sont exemptées
 const PQ=/pourquoi|parce que|car |puisque|afin de|ce qui permet|c'est pour|donc|sinon|ce qui explique|raison/i;
 const BAN=[/serrer plus fort/i,/prot[èe]ge ton muscle/i,/kiff/i,/broscience/i,/ligne du temps/i,/maillot/i,/short de bain/i,/craqu/i,/Belgique et France/i,/grille de C0/i];
 let problemes=0, avert=0;
@@ -15,7 +15,7 @@ for(const k in MODULES){
     const txt=(l.html||'').replace(/<[^>]+>/g,' ').replace(/&[a-z]+;/g,' ');
     const mots=txt.split(/\s+/).filter(Boolean).length+(l.check?l.check.join(' ').split(/\s+/).length:0)+(l.after?l.after.replace(/<[^>]+>/g,' ').split(/\s+/).length:0);
     const err=[], warn=[];
-    if(!l.action&&!l.vids&&!l.loom&&mots<MOTS_MIN) err.push('courte ('+mots+' mots)');
+    if(!l.action&&!l.vids&&!l.loom&&mots<(M.code[0]==='S'?MOTS_MIN_S:MOTS_MIN)) err.push('courte ('+mots+' mots)');
     if(!l.action&&!l.vids&&!l.loom&&!PQ.test(txt+' '+(l.after||''))) err.push('pas de « pourquoi »');
     if(!l.action&&!l.vids&&!l.loom&&!l.quiz&&!l.check&&!l.builder) err.push('ni quiz ni liste à cocher');
     BAN.forEach(r=>{if(r.test(txt+' '+JSON.stringify(l.quiz||''))) err.push('mot à éviter '+r)});
