@@ -307,7 +307,7 @@ if(typeof scA!=='function'||(courbe([{d:'2026-11-01',v:80},{d:'2026-11-08',v:79}
 for(const W of [1280,390]){const p=await b.newPage({viewport:{width:W,height:900}});const errs=[];p.on('pageerror',e=>errs.push(e.message));
   await p.goto('http://localhost:'+PORT+'/');await p.waitForTimeout(800);
   await p.evaluate(([contenus,eleves,fx])=>{window.LF_TOUT_COACH=0;window.sb=eval('('+fx+')')(contenus,eleves);sb=window.sb;MOI.role='coach';QE_ETAT='fini';MOI.email='x@exemple.com';document.body.dataset.role='coach';if(window.appliquerRole)appliquerRole()},[contenus,ELEVES,faux.toString()]);
-  for(const sec of ['jour','taches','discussion','videos','eleves','paiements','reglages']){const h=sec==='jour'?'coach':'coach-'+sec;
+  for(const sec of ['taches','discussion','videos','eleves','paiements','reglages']){const h=sec==='jour'?'coach':'coach-'+sec;
     await p.evaluate(h=>{location.hash='#'+h;route()},h);await p.waitForTimeout(700);
     const r=await p.evaluate(([sec,h])=>{const o=[];const t=document.querySelector('.tabs a[aria-current]');const tv=t&&getComputedStyle(t).display!=='none';if(innerWidth<1200&&['contenu','eleves','paiements','reglages'].indexOf(sec)>=0){if(!t||!t.classList.contains('co-menu-t')||!tv)o.push('rubrique du menu dépliant : bouton Menu non surligné')}else if(!t||t.getAttribute('data-tab')!==h||!tv)o.push('onglet non surligné');
       const vis=[...document.querySelectorAll('#v-coach>*')].filter(e=>e.offsetParent!==null||getComputedStyle(e).display!=='none'&&e.getClientRects().length);if(!vis.length)o.push('section vide sans message');
@@ -697,10 +697,25 @@ for(const W of [390,1280]){const p=await b.newPage({viewport:{width:W,height:900
      const cv=document.querySelector('.co-vue');if(cv&&getComputedStyle(cv).display!=='none')o.push('v354 : carte « Voir l\'app comme » encore dans les Réglages (doublon du menu du haut)')}
     /* v355 (Leni 17/12) : qui a installé le raccourci Santé */
     {if(!document.getElementById('co-rac')||typeof racEtat!=='function')o.push('v355 : carte « Raccourci Santé » absente de Mes élèves');else{const l0=RAC.l;RAC.l={'z@x':{cree_le:'2026-12-08T10:00:00Z',dernier_envoi:null}};if(racEtat('z@x').k!==2||racEtat('y@x').t!=='Pas installé')o.push('v355 : état du raccourci faux');RAC.l=l0}}
+    /* v358 (Leni 17/12) : plus d'onglet Aujourd'hui (tout dans Mes élèves), Suivi : point bas de la semaine en point, un seul bloc de courbes, plus de « Mesures et charges » */
+    {if(document.querySelector('.tabs a[data-tab="coach"]'))o.push('v358 : l\'onglet Aujourd\'hui est revenu');
+     ['co-bj','co-jour','co-alertes'].forEach(id=>{const e=document.getElementById(id);if(e&&!/\beleves\b/.test(e.getAttribute('data-cs')||''))o.push('v358 : '+id+' pas dans Mes élèves')});
+     const L0=lundi(0),j=k=>{const d=new Date(L0+'T12:00:00');d.setDate(d.getDate()+k);return d.toISOString().slice(0,10)};
+     const y={email:'q358@x',_me:[{jour:j(0),poids:80.4},{jour:j(1),poids:79.8},{jour:j(2),poids:80.1}],_sj:[],_sl:[],_pg:[],_bi:[]};
+     const h=su358Chart(y);if((h.match(/su8-lo/g)||[]).length!==1||/su7-low/.test(h))o.push('v358 : le point bas de la semaine n\'est pas un point unique');
+     {const t=document.createElement('div');t.className='sj-st';t.innerHTML='<div><input type="text" value="10460"></div>';document.body.appendChild(t);const i=t.querySelector('input'),cs=getComputedStyle(i),c=document.createElement('canvas').getContext('2d');c.font=cs.fontWeight+' '+cs.fontSize+' '+cs.fontFamily;if(c.measureText('10460').width>i.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight))o.push('v358 : champ des pas trop étroit (10 460 affiché 1046)');t.parentNode.removeChild(t)}
+     const s=suivi267(y);if(/Mesures et charges/.test(s)||/sur le low/.test(s))o.push('v358 : Suivi pas à jour (low ou Mesures et charges)');}
     /* v356 (Leni 17/12) : Contenu dans Tâches, demandes d'appel regroupées, activité réelle, faux élèves hors alertes */
     {if(document.querySelector('.tabs a[data-tab="coach-contenu"]'))o.push('v356 : le menu Contenu est revenu (il est dans Tâches › Contenu)');
      const y={email:'q@x',_act:Date.parse('2026-12-01'),_sl:[{cree_le:new Date(Date.now()-864e5).toISOString()}],reglages:{}};rgPrep(y);if(Date.now()-y._act>2*864e5)o.push('v356 : une séance d\'hier ne compte pas comme activité');
      const jb=document.getElementById('co-jour');if(jb){jourRendu([{email:'q@x',prenom:'Hugo'}],[],[1,2,3].map(i=>({id:900+i,email:'q@x',motif:'point',reponses:{},cree_le:'2026-12-0'+i+'T10:00:00Z'})),0);if(jb.querySelectorAll('[data-da]').length!==1||!/3 fois/.test(jb.textContent))o.push('v356 : demandes d\'appel répétées non regroupées')}}
+    /* v357 (Leni 17/12) : chronomètre de bilan visible, pause/reprise, total par élève */
+    {if(typeof btBloc!=='function'||!document.getElementById('co-bt'))o.push('v357 : chronomètre de bilan absent');else{const L0=localStorage.getItem('lf-bt');localStorage.setItem('lf-bt',JSON.stringify({['c@x|'+jourLocal()]:{s:600}}));BT.db={};BT.em='c@x';BT.t0=Date.now()-60e3;const h=btBloc('c@x');if(!/11:00/.test(h)||!/data-btc="pause"/.test(h))o.push('v357 : chrono faux ('+h.replace(/<[^>]+>/g,' ').slice(0,80)+')');BT.pause['c@x']=1;btArrete();const h2=btBloc('c@x');if(!/data-btc="reprise"/.test(h2)||!/11:00/.test(h2))o.push('v357 : la pause ne fige pas le chrono');delete BT.pause['c@x'];BT.em=null;BT.db=null;if(L0===null)localStorage.removeItem('lf-bt');else localStorage.setItem('lf-bt',L0)}}
+    /* v357 : correction vidéo (raccourcis de comparaison, pause d'un côté, graphique), vidéos du bilan repliées avec filtre */
+    {const d=n=>new Date(Date.now()-n*864e5).toISOString();const y={email:'v@x',prenom:'V',_ex:[{id:1,exercice:'A',video_url:'u',cree_le:d(1)},{id:2,exercice:'A',video_url:'u',cree_le:d(29)},{id:3,exercice:'B',video_url:'u',cree_le:d(2)}],_sl:[]};
+     const h=bexHtml(y);if(!/^<details class="card bex"/.test(h)||!/data-bexf/.test(h)||!/data-bext/.test(h))o.push('v357 : vidéos à corriger du bilan pas repliées ou sans filtre/tri');
+     RV={x:y,e:y._ex[0],L:[y._ex[1],y._ex[0]],b:null,v:1};const c=rv357Cmp();if(!/Semaine dernière/.test(c)||!/data-rvb357="2" data-rvk="28"/.test(c)||!/data-rvsel/.test(c))o.push('v357 : raccourcis « Comparer avec » absents ou faux');RV=null;
+     if(/Ses séances sur cet exercice/.test(rv11Perf({_sl:[{jour:'2026-12-01',exercice:'A',series:[{kg:10,reps:10}]}],_ex:[]},'A')))o.push('v357 : performances encore en liste au lieu du graphique')}
     /* v249 (Leni 10/12) : diète sans rééquilibrage, pastille « à filmer », carte urgente en tête, lien du contexte WhatsApp */
     {if(/jaGrpApplique|jaGrpPlan/.test(jaGrpReparti.toString())||/jaGrpPlan/.test(jaQte.toString()))o.push('la diète rééquilibre encore les aliments d\'une alternative');
      if(/from\('aliments'\)\.upsert/.test(document.documentElement.innerHTML))o.push('v250 : upsert sur aliments (index unique sur lower(nom), renvoie 400)');
