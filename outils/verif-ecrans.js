@@ -307,7 +307,7 @@ if(typeof scA!=='function'||(courbe([{d:'2026-11-01',v:80},{d:'2026-11-08',v:79}
 for(const W of [1280,390]){const p=await b.newPage({viewport:{width:W,height:900}});const errs=[];p.on('pageerror',e=>errs.push(e.message));
   await p.goto('http://localhost:'+PORT+'/');await p.waitForTimeout(800);
   await p.evaluate(([contenus,eleves,fx])=>{window.LF_TOUT_COACH=0;window.sb=eval('('+fx+')')(contenus,eleves);sb=window.sb;MOI.role='coach';QE_ETAT='fini';MOI.email='x@exemple.com';document.body.dataset.role='coach';if(window.appliquerRole)appliquerRole()},[contenus,ELEVES,faux.toString()]);
-  for(const sec of ['jour','taches','discussion','videos','eleves','paiements','reglages']){const h=sec==='jour'?'coach':'coach-'+sec;
+  for(const sec of ['taches','discussion','videos','eleves','paiements','reglages']){const h=sec==='jour'?'coach':'coach-'+sec;
     await p.evaluate(h=>{location.hash='#'+h;route()},h);await p.waitForTimeout(700);
     const r=await p.evaluate(([sec,h])=>{const o=[];const t=document.querySelector('.tabs a[aria-current]');const tv=t&&getComputedStyle(t).display!=='none';if(innerWidth<1200&&['contenu','eleves','paiements','reglages'].indexOf(sec)>=0){if(!t||!t.classList.contains('co-menu-t')||!tv)o.push('rubrique du menu dépliant : bouton Menu non surligné')}else if(!t||t.getAttribute('data-tab')!==h||!tv)o.push('onglet non surligné');
       const vis=[...document.querySelectorAll('#v-coach>*')].filter(e=>e.offsetParent!==null||getComputedStyle(e).display!=='none'&&e.getClientRects().length);if(!vis.length)o.push('section vide sans message');
@@ -697,6 +697,14 @@ for(const W of [390,1280]){const p=await b.newPage({viewport:{width:W,height:900
      const cv=document.querySelector('.co-vue');if(cv&&getComputedStyle(cv).display!=='none')o.push('v354 : carte « Voir l\'app comme » encore dans les Réglages (doublon du menu du haut)')}
     /* v355 (Leni 17/12) : qui a installé le raccourci Santé */
     {if(!document.getElementById('co-rac')||typeof racEtat!=='function')o.push('v355 : carte « Raccourci Santé » absente de Mes élèves');else{const l0=RAC.l;RAC.l={'z@x':{cree_le:'2026-12-08T10:00:00Z',dernier_envoi:null}};if(racEtat('z@x').k!==2||racEtat('y@x').t!=='Pas installé')o.push('v355 : état du raccourci faux');RAC.l=l0}}
+    /* v358 (Leni 17/12) : plus d'onglet Aujourd'hui (tout dans Mes élèves), Suivi : point bas de la semaine en point, un seul bloc de courbes, plus de « Mesures et charges » */
+    {if(document.querySelector('.tabs a[data-tab="coach"]'))o.push('v358 : l\'onglet Aujourd\'hui est revenu');
+     ['co-bj','co-jour','co-alertes'].forEach(id=>{const e=document.getElementById(id);if(e&&!/\beleves\b/.test(e.getAttribute('data-cs')||''))o.push('v358 : '+id+' pas dans Mes élèves')});
+     const L0=lundi(0),j=k=>{const d=new Date(L0+'T12:00:00');d.setDate(d.getDate()+k);return d.toISOString().slice(0,10)};
+     const y={email:'q358@x',_me:[{jour:j(0),poids:80.4},{jour:j(1),poids:79.8},{jour:j(2),poids:80.1}],_sj:[],_sl:[],_pg:[],_bi:[]};
+     const h=su358Chart(y);if((h.match(/su8-lo/g)||[]).length!==1||/su7-low/.test(h))o.push('v358 : le point bas de la semaine n\'est pas un point unique');
+     {const t=document.createElement('div');t.className='sj-st';t.innerHTML='<div><input type="text" value="10460"></div>';document.body.appendChild(t);const i=t.querySelector('input'),cs=getComputedStyle(i),c=document.createElement('canvas').getContext('2d');c.font=cs.fontWeight+' '+cs.fontSize+' '+cs.fontFamily;if(c.measureText('10460').width>i.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight))o.push('v358 : champ des pas trop étroit (10 460 affiché 1046)');t.parentNode.removeChild(t)}
+     const s=suivi267(y);if(/Mesures et charges/.test(s)||/sur le low/.test(s))o.push('v358 : Suivi pas à jour (low ou Mesures et charges)');}
     /* v356 (Leni 17/12) : Contenu dans Tâches, demandes d'appel regroupées, activité réelle, faux élèves hors alertes */
     {if(document.querySelector('.tabs a[data-tab="coach-contenu"]'))o.push('v356 : le menu Contenu est revenu (il est dans Tâches › Contenu)');
      const y={email:'q@x',_act:Date.parse('2026-12-01'),_sl:[{cree_le:new Date(Date.now()-864e5).toISOString()}],reglages:{}};rgPrep(y);if(Date.now()-y._act>2*864e5)o.push('v356 : une séance d\'hier ne compte pas comme activité');
