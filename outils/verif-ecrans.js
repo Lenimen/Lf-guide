@@ -712,6 +712,12 @@ for(const W of [390,1280]){const p=await b.newPage({viewport:{width:W,height:900
      if(typeof bkInterne!=='function'||!bkInterne({contrepartie:'Leni  Fauconnier'})||bkInterne({contrepartie:'Recloux Sandrine'}))o.push('v367 : les virements entre tes comptes comptent encore comme entrées');
      if(![...document.styleSheets].some(ss=>{try{return [...ss.cssRules].some(r=>/fg2-bd:not\(\.coupe\)/.test(r.selectorText||''))}catch(z){return false}}))o.push('v367 : la barre des dépenses perso peut dépasser sur le mois');
      if(typeof bk367Res!=='function')o.push('v367 : Mettre à jour sans chargement ni résultat');
+     /* v368 (Leni 18/12) : compléments ON/OFF, Ma journée qui garde sa place, étape notifs, bouton calendrier */
+     {const p0=JA.pn,T0=TJ;JA.pn={contenu:{jours:['off','off','off','off','off','off','off']}};TJ={};const d=jourLocal(),pre={nom:'Caféine',groupe:'Pré-workout',jours:'on'},cr={nom:'Créatine 2',groupe:'Pré-workout',groupe_off:'Soir'};
+      const offOk=!compDuJour(pre,d)&&compDuJour(cr,d)&&JSON.stringify(compGroupes([cr],[])).indexOf('Soir')>=0;JA.pn={contenu:{jours:['on','on','on','on','on','on','on']}};const onOk=compDuJour(pre,d)&&compDuJour(cr,d)&&JSON.stringify(compGroupes([cr],[])).indexOf('Pré-workout')>=0;JA.pn=p0;TJ=T0;delete cr._goff;
+      if(!offOk||!onOk)o.push('v368 : compléments ON/OFF faux (offOk '+offOk+', onOk '+onOk+')')}
+     if(typeof sj368Garde!=='function')o.push('v368 : Ma journée remonte encore en haut au changement de jour');
+     if(!ETAPES.some(e=>e.id==='notifs'&&e.opt)||DISQUES.length<ETAPES.length)o.push('v368 : étape « Active tes notifications » absente ou disques manquants');
      if(typeof cpl6Dot!=='function'||typeof cpl6Sale!=='function')o.push('v366 : pas de point ni de question claire quand le plan n\'est pas enregistré')}
     /* v364 (Leni 17-18/12) : semaines du tableau calées sur le jour de bilan, Conseiller une leçon, dessin au-dessus de la fiche */
     {const R=tdbCalc({_jb:3,prenom:'T'},{me:[{jour:'2026-12-16',poids:66}],bi:[],sj:[],ja:[],pn:[],sl:[]});const w=R.sem.filter(x=>x.moy!==null)[0];if(!w||w.k!=='2026-12-10')o.push('v364 : semaine du tableau pas calée sur le bilan du mercredi ('+(w&&w.k)+')');
