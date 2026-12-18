@@ -1468,6 +1468,7 @@ body.cpp-ouvert .view,body.cpp-ouvert .view>*,body.cpp-ouvert #v-coach,body.cpp-
 .cc-i button.cc-ok{flex:none;width:26px;height:26px;border-radius:8px;border:2px solid var(--creme);background:none;cursor:pointer;margin-top:1px}
 .cc371-pl{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.cc371-p{display:inline-flex;align-items:center;gap:6px;padding:5px 9px;border-radius:999px;border:1px solid var(--filet);background:none;color:inherit;font:inherit;font-size:13px;cursor:pointer;text-decoration:none}.cc371-c{width:14px;height:14px;border-radius:4px;border:2px solid var(--creme);flex:none}.cc371-p.ok .cc371-c{background:var(--creme)}.cc371-p.ok{opacity:.7}.cc371-n{display:block;font-size:12px;color:var(--doux);margin-top:4px}.cc-i.fait .cc371-pl,.cc-i.fait .cc371-n{text-decoration:none}.cc371-tete{padding:8px 10px;border-radius:10px;background:rgba(235,227,208,.08);margin-bottom:6px;font-size:14px}.cc371-tete .cc-q{display:block}.cc371-g{margin:12px 0 2px;font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--doux)}
 /* v372 (Leni 18/12 17 h 22) : les cartes de contenu gardent leur hauteur, alignées en haut (la longue liste salle étirait les autres) */.cc-g{align-items:start}.cc-l{align-content:start}
+.mg-zr:has([data-voc373]) [data-mg-t]{display:none}.voc373-w{display:flex;align-items:center;gap:2px;height:30px;flex:1 1 0;min-width:0;position:relative;padding:0 6px}.voc373-w i{flex:1;height:100%;border-radius:2px;background:currentColor;opacity:.8;transform:scaleY(.08);transition:transform .06s linear}.voc373-w em{display:none;position:absolute;left:0;top:100%;font-size:11px;font-style:normal;color:#E0A060;white-space:nowrap}.voc373-w.muet em{display:block}.voc373-w.muet i{background:#E0A060}
 .cc-i.fait button.cc-ok{background:var(--creme)}.cc-i.fait .cc-t{text-decoration:line-through;opacity:.6}
 .cc-t{font-size:15px;line-height:1.35}.cc-q{display:block;font-size:13px;opacity:.75;margin-top:2px}
 .cc-n{font-size:13px;opacity:.75;margin:0 0 6px}
@@ -10635,6 +10636,29 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
 /* v371 (Leni 18/12 14 h 51, capture : « l'onglet Ma semaine donne sur la nutrition aussi ») : un changement d'onglet ne doit jamais attendre la fin d'une saisie (v348). Si une case de quantité de la Nutrition gardait le focus (iPhone), le rendu de Ma semaine était remis à plus tard et la page restait sur la Nutrition sous le titre « Ma semaine ». Nouvel onglet = on quitte la case et on redessine tout de suite. */
 var SU_ONG371='?';
 suiviRendu=(function(f){return function(){if(SU_ONG!==SU_ONG371){SU_ONG371=SU_ONG;try{var a=document.activeElement;if(a&&a.blur&&a!==document.body)a.blur()}catch(e){}SU_DIFF348=0;return _suiviRendu348.apply(this,arguments)}return f.apply(this,arguments)}})(suiviRendu);
+/* v373 (Leni 18/12 19 h 52 : « les vocaux dans la discussion, ça bug ») : les 3 vocaux envoyés à Maxime ce soir pesaient ~1 Ko par seconde (contre ~16 Ko/s d'habitude) : enregistrés sans son (micro absent ou mauvaise entrée, ex. Mac mini sans micro). On mesure le son pendant l'enregistrement : jauge visible, et si rien n'a été capté, le vocal n'est pas gardé et l'app le dit (avec le nom du micro utilisé). */
+var VOC373={max:0,nom:'',ctx:null,raf:0,h:[],t:0},MSG_ENV373=null;
+function voc373Muet(m){return !(m>0.02)}
+msgRec=(function(f){return function(k){if(MSG_REC)return f.apply(this,arguments);
+  var gum=navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);
+  if(!gum)return f.apply(this,arguments);
+  /* on intercepte le flux du micro pour le mesurer, sans changer l'enregistrement */
+  navigator.mediaDevices.getUserMedia=function(c){navigator.mediaDevices.getUserMedia=gum;return gum(c).then(function(st){try{VOC373.max=0;VOC373.h=[];VOC373.t=Date.now();var tr=st.getAudioTracks()[0];VOC373.nom=tr&&tr.label||'';var AC=window.AudioContext||window.webkitAudioContext;if(!AC)VOC373.max=1;else{var cx=new AC(),an=cx.createAnalyser();an.fftSize=512;cx.createMediaStreamSource(st).connect(an);VOC373.ctx=cx;var buf=new Uint8Array(an.fftSize);
+      var tick=function(){if(!VOC373.ctx)return;an.getByteTimeDomainData(buf);var m=0;for(var i=0;i<buf.length;i++){var v=Math.abs(buf[i]-128)/128;if(v>m)m=v}if(m>VOC373.max)VOC373.max=m;VOC373.h.push(Math.min(1,m*3));if(VOC373.h.length>24)VOC373.h.shift();var w=document.querySelector('[data-voc373]');if(w){var bs=w.children;for(var q=0;q<bs.length;q++){var x=VOC373.h[VOC373.h.length-bs.length+q]||0;bs[q].style.transform='scaleY('+Math.max(.08,x).toFixed(2)+')'}w.classList.toggle('muet',VOC373.max<=0.02&&Date.now()-VOC373.t>1500)}VOC373.raf=requestAnimationFrame(tick)};tick()}}catch(e){VOC373.max=1}
+    st.getTracks().forEach(function(t){t.addEventListener('ended',voc373Fin)});return st})};
+  return f.apply(this,arguments)}})(msgRec);
+function voc373Fin(){if(VOC373.raf)cancelAnimationFrame(VOC373.raf);if(VOC373.ctx){try{VOC373.ctx.close()}catch(e){}VOC373.ctx=null}}
+/* à l'arrêt : si le micro n'a rien capté, on jette le vocal et on le dit */
+msgRe=(function(f){return function(k){var a=MSG_AU[k];if(!MSG_REC&&a&&!a.v373){voc373Fin();a.v373=1;if(voc373Muet(VOC373.max)){try{URL.revokeObjectURL(a.u)}catch(e){}delete MSG_AU[k];toast('Aucun son capté'+(VOC373.nom?' par « '+VOC373.nom+' »':'')+'. Vérifie le micro (sur Mac : Réglages Système, Son, Entrée), puis réessaie.')}}return f.apply(this,arguments)}})(msgRe);
+/* jauge du micro dans le bouton pendant l'enregistrement */
+msgZone=(function(f){return function(k){var h=f.apply(this,arguments);if(MSG_REC&&MSG_REC.k===k)h=h.replace(/(<button[^>]*data-mg-rec[\s\S]*?<\/button>)/,'$1<span class="voc373-w" data-voc373 aria-hidden="true">'+new Array(25).join('<i></i>')+'<em>Pas de son ? Vérifie le micro</em></span>');return h}})(msgZone);
+
+/* v373 (Leni 18/12 : « quand je clique sur une notification d'un message envoyé par un élève, ça m'envoie pas sur la discussion ») : la notification portait #coach (devenu Mes élèves en v358). Elle porte maintenant #msg-<email> : la Discussion s'ouvre sur la conversation de l'élève. */
+function msg373Hash(){var h=location.hash||'',m=h.match(/^#msg-(.+)$/);if(!m)return;var em=decodeURIComponent(m[1]).toLowerCase();if(MOI.role==='coach'){MSG_CO=em;history.replaceState(null,'','#coach-discussion')}else history.replaceState(null,'','#messages')}
+window.addEventListener('hashchange',msg373Hash,true);msg373Hash();var _route373=route;route=function(){msg373Hash();return _route373.apply(this,arguments)};
+/* v373 (Leni 18/12 19 h 54 : « pas devoir arrêter le vocal pour l'envoyer, que le bouton envoyer l'envoie aussi ») : « Envoyer » pendant l'enregistrement arrête le vocal puis l'envoie, comme WhatsApp. */
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-mg-env]');if(!b||!MSG_REC)return;var z=b.closest('[data-mg-z]');if(!z)return;e.stopImmediatePropagation();e.preventDefault();var k=z.getAttribute('data-mg-z');if(MSG_REC.k!==k)return;MSG_ENV373=k;if(MSG_REC.r.state!=='inactive')MSG_REC.r.stop()},true);
+msgRe=(function(f){return function(k){var r=f.apply(this,arguments);if(MSG_ENV373===k&&!MSG_REC){MSG_ENV373=null;if(!MSG_AU[k])return r;var n=0,go=function(){var b=document.querySelector('[data-mg-z="'+(window.CSS&&CSS.escape?CSS.escape(k):k)+'"] [data-mg-env]');if(b&&MSG_AU[k]){b.click();return}if(++n<30)setTimeout(go,100)};setTimeout(go,50)}return r}})(msgRe);
 </script>
 <!--shell-->
 </body>
