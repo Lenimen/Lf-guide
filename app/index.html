@@ -10449,6 +10449,10 @@ cppFerme=(function(f){return function(){var sale=cpl6Sale(),x=cppX();if(!sale||!
     if(k==='ign'){try{localStorage.removeItem('lf-cpl-br-'+em)}catch(z){}try{delete CPL[em]}catch(z){}ferme();toast('Changements ignorés : le plan enregistré reste');return}
     if(k==='save'){o.remove();try{cppOnglet('nutri')}catch(z){}var sv=CPP.node&&CPP.node.querySelector('[data-cpl="'+em+'"] [data-cpla="save"]')||CPP.node&&CPP.node.querySelector('[data-cpla="save"]');if(sv){sv.scrollIntoView({block:'center'});sv.click()}}})}})(cppFerme);
 
+/* v366 (Leni 18/12 : « il ne s'est pas arrêté automatiquement quand je l'ai envoyé ») : envoyer le retour arrête le chrono de cet élève (Reprendre le relance) */
+biVersDiscussion=(function(f){return function(id){try{var E=biEleve(id),em=E&&E.x&&E.x.email;if(em){BT.pause[em]=1;BT.env=BT.env||{};BT.env[em]=1;if(BT.em===em)btArrete();if(CPP.node&&CPP.em===em&&CPP.node.querySelector('.bt'))btPose()}}catch(z){}return f.apply(this,arguments)}})(biVersDiscussion);
+btBloc=(function(f){return function(em){var h=f.apply(this,arguments);if(BT.env&&BT.env[em]&&BT.pause[em])h=h.replace('>En pause ·','>Arrêté : retour envoyé ·');return h}})(btBloc);
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-btc="reprise"]');if(!b)return;var w=b.closest('[data-bt-em]');if(w&&BT.env)delete BT.env[w.getAttribute('data-bt-em')]},true);
 </script>
 <!--shell-->
 </body>
