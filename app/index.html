@@ -1784,6 +1784,36 @@ body[data-role=coach] .dz-svg .dz.n1{fill:#E8B48A!important}body[data-role=coach
 .cpp .ath-bil{display:none!important}
 .ent-kf button{font:inherit;font-size:12px;text-align:left;cursor:pointer;color:var(--doux);background:transparent;border:1px solid var(--filet);border-radius:12px;padding:8px 10px;display:grid;gap:2px}.ent-kf button[aria-pressed=true]{border-color:currentColor;box-shadow:inset 0 0 0 1px currentColor}.ent-pfh{display:none!important}
 .cpl-ord{display:inline-flex;flex-direction:column;gap:2px;margin-right:4px}.cpl-ord button{width:26px;height:20px;line-height:1;font-size:13px;border:1px solid var(--filet);border-radius:6px;background:transparent;color:inherit;cursor:pointer;padding:0}.cpl-ord button:disabled{opacity:.25;cursor:default}
+.lb-nav{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}.lb-nav button{font:inherit;font-size:13px;font-weight:600;border:1px solid var(--filet);border-radius:999px;padding:6px 12px;background:transparent;color:inherit;cursor:pointer}.lb-nav button small{margin-left:6px;opacity:.6;font-weight:400}.lb-nav button[aria-selected=true]{background:var(--creme);color:var(--petrole)}
+.lb-wrap{overflow-x:auto;border:1px solid var(--filet);border-radius:12px;background:var(--carte)}.lb{border-collapse:collapse;font-size:12px;min-width:100%}.lb th,.lb td{border-bottom:1px solid var(--filet);padding:6px 8px;vertical-align:top;text-align:left}.lb thead th{position:sticky;top:0;background:var(--carte);font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--doux);white-space:nowrap}.lb thead th small{display:block;text-transform:none;color:#C98E5E}
+.lb .lb-ex{position:sticky;left:0;background:var(--carte);min-width:190px;max-width:240px;z-index:1}.lb .lb-ex b{display:block;font-size:13px}.lb .lb-ex small,.lb-ci small{display:block;color:var(--doux);font-size:11px}.lb-ci{white-space:nowrap;font-weight:600}
+.lb-c{min-width:92px}.lb-s{display:block;white-space:nowrap;border-radius:6px;padding:1px 6px;margin:0 0 2px}.lb-s i{font-style:normal;margin-left:3px;color:#C98E5E}.lb-top{background:rgba(127,191,127,.28)}.lb-ar{font-style:normal;font-weight:700;margin-left:4px}.lb-vide{color:var(--doux);opacity:.5}.lb-hors .lb-ex b{font-style:italic}
+.lb-ton th,.lb-ton td{border-bottom:0;background:var(--sheet,transparent)}.lb-ton small{display:block}.lb-pup{color:#4E8F4E}.lb-pko{color:#C0392B}.lb-note{display:block;color:var(--doux);font-size:10px;text-decoration:underline dotted;cursor:help}.lb-leg{font-size:12px;margin:0 0 8px}.lb-leg .lb-s{display:inline-block}
+/* v365 : onglet Bilan et onglet Physique et posing séparés */
+.cpp[data-bv=ph] [data-cpp-p=bilan] .bt,.cpp[data-bv=ph] [data-cpp-p=bilan] .bi7,.cpp[data-bv=ph] [data-cpp-p=bilan] .cpp-slot{display:none!important}
+.cpp[data-bv=bi] [data-cpp-p=bilan] .bex,.cpp[data-bv=bi] [data-cpp-p=bilan] .cpp-g{display:none!important}
+/* v365 (carte « Onglet Bilan à part ») : Suivi sans doublons : plus de cases répétées du bilan, plus du 2e tableau par semaine ni des Journées (le grand tableau les contient) */
+.cpp .cpp-cb .su7-ks,.cpp .cpp-cb .su7-t,.cpp .cpp-cb .jr7,.cpp .cpp-cb .su7>h3{display:none!important}
+/* v365 (Leni 18/12 00 h 26) : lisibilité en sombre dans Suivi */
+body[data-role=coach]:not(.clair) .cpp .su7-c,body[data-role=coach]:not(.clair) .cpp .su8-o,body[data-role=coach]:not(.clair) .cpp .gr-w{background:#132529!important;color:#EBE3D0!important}
+body[data-role=coach]:not(.clair) .cpp .su8-o *,body[data-role=coach]:not(.clair) .cpp .su7-lg,body[data-role=coach]:not(.clair) .cpp .su7-lg *{color:#EBE3D0!important}
+body[data-role=coach]:not(.clair) .cpp .su8-o button[aria-pressed=true],body[data-role=coach]:not(.clair) .cpp .su8-o .on{background:#EBE3D0!important;color:#192E33!important}
+.th365{margin-top:auto;font:inherit;font-size:12px;background:transparent;border:1px solid rgba(235,227,208,.25);color:#EBE3D0;border-radius:999px;padding:6px 10px;cursor:pointer;align-self:flex-start}
+.phx-g{direction:rtl}.phx-g>*{direction:ltr}
+.rec6-l{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:2px 0}.rec6-l span{flex:1;min-width:140px}
+.cpp .rg-retour-c{display:none}
+.mg-res6{margin-top:6px}
+.cpl6-d{background:#E8B48A}
+.cons-res{max-height:46vh;overflow:auto;display:flex;flex-direction:column;gap:6px;margin:0 0 10px}
+.cons-r{display:block;text-align:left;width:100%;border:1px solid var(--filet);border-radius:10px;padding:8px 10px;background:transparent;color:inherit;font:inherit;cursor:pointer}
+.cons-r b{display:block;font-size:14px}.cons-r small{display:block;font-size:11px;opacity:.7;margin-top:2px}.cons-r span{display:block;font-size:12px;opacity:.85;margin-top:4px}
+.cons-r.on{border-color:currentColor;box-shadow:inset 0 0 0 1px currentColor}.cons-r.brou{opacity:.55;cursor:not-allowed}
+.rv6-o{width:100%;margin:0 0 10px;justify-content:center}.rv6-o.on{background:#E07A6A;border-color:#E07A6A;color:#fff}
+.rv6{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:140;display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:center;max-width:calc(100vw - 20px);padding:8px 10px;border-radius:14px;background:#192E33;color:#EBE3D0;box-shadow:0 8px 28px rgba(0,0,0,.35)}
+.rv6 .btn{color:#EBE3D0!important;background:transparent!important;border:1px solid rgba(235,227,208,.4)!important}.rv6 .btn:not(.ghost){background:#EBE3D0!important;color:#192E33!important}.rv6 .rv-x{color:#EBE3D0;background:none;border:0;cursor:pointer}.rv6 .rv-x[disabled]{opacity:.35}
+.rv6 b{font-size:13px;margin-right:4px}.rv6 .rec-pt{width:10px;height:10px;border-radius:50%;background:#E07A6A;display:inline-block}.rv6 .rec-pt.pa{background:#E8B48A}
+body.rv6-on #rec-barre{display:none}
+.cpp .bi-barre{display:none!important}
 .cons-m{position:fixed;inset:0;z-index:160;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:16px}.cons-b{max-width:520px;width:100%;max-height:85vh;overflow:auto}.cons-btn{margin-top:6px;font-size:13px}.cons-c{position:relative}.cons-ferme{position:absolute;top:6px;right:8px;background:none;border:0;color:inherit;font-size:22px;cursor:pointer;opacity:.7}
 #ex-env{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 84px);z-index:140;max-width:min(92vw,440px);padding:12px 16px;border-radius:14px;font-size:14px;font-weight:600;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.35)}
 #ex-env[hidden]{display:none}#ex-env.encours{background:var(--creme);color:var(--petrole,#192E33)}#ex-env.ok{background:#2f6b45;color:#fff}#ex-env.ko{background:#8a3b2e;color:#fff}
@@ -4026,7 +4056,7 @@ function msgAudioSrc(box){var l=$$('audio[data-mg-au]',box).filter(function(a){r
   sb.storage.from('bilan-photos').createSignedUrls(manque,3600).then(function(r){((r&&r.data)||[]).forEach(function(x){if(x.signedUrl)MSG_URL[x.path]={u:x.signedUrl,t:Date.now()}});faire()},function(){})}
 function msgHeure(d){var t=new Date(d);return t.toLocaleTimeString('fr-BE',{hour:'2-digit',minute:'2-digit'})}
 function msgJour(d){var t=new Date(d),a=new Date();a.setHours(0,0,0,0);var j=Math.round((a-new Date(t.getFullYear(),t.getMonth(),t.getDate()))/864e5);return j===0?'Aujourd\'hui':(j===1?'Hier':t.toLocaleDateString('fr-BE',{weekday:'long',day:'numeric',month:'long'}))}
-function msgLiens(h){return h.replace(/\(#([a-z][\w-]{1,30})\)/gi,' <a class="mg-lk" href="#$1">Ouvrir</a>').replace(/(https:\/\/[^\s<]+)/g,'<a class="mg-lk" href="$1" target="_blank" rel="noopener">Ouvrir le lien</a>')}
+function msgLiens(h){return h.replace(/\(#([a-z][\w.-]{1,30})\)/gi,' <a class="mg-lk" href="#$1">Ouvrir</a>').replace(/(https:\/\/[^\s<]+)/g,'<a class="mg-lk" href="$1" target="_blank" rel="noopener">Ouvrir le lien</a>')}
 function msgFil(l,moi){if(!l.length)return '<p class="soft mg-vide">'+(moi==='eleve'?'Pas encore de message. Écris-moi ce que tu veux, je te réponds ici.':'Pas encore de message dans cette conversation.')+'</p>';
   var o='',jr='';l.forEach(function(m){var j=msgJour(m.cree_le);if(j!==jr){o+='<p class="mg-j">'+esc(j)+'</p>';jr=j}
     o+='<div class="mg-b'+(m.de===moi?' mg-moi':'')+'">'+(m.photo?'<img src="'+esc(m.photo)+'" alt="Photo" data-mg-zoom loading="lazy">':'')+(m.audio&&/\/retour\//.test(m.audio)?'<div class="mg-vi"><button type="button" class="btn small" data-mg-vi="'+esc(m.audio)+'">▶ Voir la vidéo'+(m.audio_s?' ('+msgDur(m.audio_s)+')':'')+'</button></div>':(m.audio?'<audio class="mg-au" controls preload="none" data-mg-au="'+esc(m.audio)+'"></audio>':''))+(m.texte?'<p>'+msgLiens(esc(m.texte)).replace(/\n/g,'<br>')+'</p>':'')+'<small>'+(m.audio?'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg>'+msgDur(m.audio_s)+' · ':'')+msgHeure(m.cree_le)+(m.de===moi&&m.lu_le?' · lu':'')+'</small></div>'});return o}
@@ -4035,7 +4065,7 @@ function msgZone(k){var ph=MSG_PH[k],au=MSG_AU[k],rec=MSG_REC&&MSG_REC.k===k;ret
   '<button type="button" class="mg-ph mg-mic'+(rec?' on':'')+'" data-mg-rec aria-label="'+(rec?'Arrêter le vocal':'Enregistrer un vocal')+'">'+(rec?'<span>'+msgDur(Math.round((Date.now()-MSG_REC.t0)/1000))+'</span>':'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>')+'</button>'+
   '<textarea rows="1" data-mg-t placeholder="Ton message" aria-label="Message"></textarea><button type="button" class="btn" data-mg-env>Envoyer</button></div>'+(k!=='eleve'?msgResSel():'')+'</div>'}
 /* v222 (Leni 07/12) : envoyer un module ou une ressource dans la conversation. Le texte inséré porte un lien que l'élève ouvre d'un geste. */
-function msgResSel(){return '<select class="mg-res" data-mg-res aria-label="Envoyer un module ou une ressource"><option value="">+ Module ou ressource…</option><optgroup label="Modules">'+MODULES.map(function(m,i){return '<option value="m'+i+'">'+esc(m.c+' · '+m.t)+'</option>'}).join('')+'</optgroup><optgroup label="Ressources">'+RESSOURCES.map(function(r,i){return '<option value="r'+i+'">'+esc(r.t)+'</option>'}).join('')+'</optgroup></select>'}
+function msgResSel0(){return '<select class="mg-res" data-mg-res aria-label="Envoyer un module ou une ressource"><option value="">+ Module ou ressource…</option><optgroup label="Modules">'+MODULES.map(function(m,i){return '<option value="m'+i+'">'+esc(m.c+' · '+m.t)+'</option>'}).join('')+'</optgroup><optgroup label="Ressources">'+RESSOURCES.map(function(r,i){return '<option value="r'+i+'">'+esc(r.t)+'</option>'}).join('')+'</optgroup></select>'}
 document.addEventListener('change',function(e){var s=e.target.closest&&e.target.closest('[data-mg-res]');if(!s||!s.value)return;var v=s.value,i=+v.slice(1),t='';
   if(v[0]==='m'){var m=MODULES[i];t='Module '+m.c+' : '+m.t+' (#formation)'}else{var r=RESSOURCES[i];t='Ressource : '+r.t+' '+(r.v?'(#'+r.v+')':(r.l?lien(r.l):'(#ressources)'))}
   var z=s.closest('.mg-z'),ta=z&&$('[data-mg-t]',z);if(ta){ta.value=(ta.value?ta.value.replace(/\s+$/,'')+'\n':'')+t;ta.focus()}s.value=''});
@@ -4731,7 +4761,7 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
     if(!pl.repas.length){toast('Ajoute au moins un aliment');return}b.disabled=true;
     /* v290 (Leni 12/12 10 h 40) : « Mise à jour » = nouvelle version, l'ancienne reste dans les versions ; « Corriger » = la version en cours est modifiée sans nouvelle version */
     var corr=act==='corr'&&E.pl&&E.pl.id;if(corr){try{localStorage.removeItem('lf-cpl-br-'+em)}catch(z){}}
-    (corr?sb.from('programmes').update({contenu:pl,nom:(E.plan.titre||'').trim()||'Plan alimentaire'}).eq('id',E.pl.id):sb.from('programmes').insert({email:em,type:'plan',nom:(E.plan.titre||'').trim()||'Plan alimentaire',version:(E.v||0)+1,debut:(E.pl&&E.pl.actif===false&&E.pl.debut)||jourLocal(),actif:!(E.pl&&E.pl.actif===false)&&!CPP.node,contenu:pl})).then(function(r){b.disabled=false;if(r&&r.error){toast('Erreur, réessaie');return}toast(corr?(E.pl.actif===false?'Version '+E.v+' corrigée (brouillon)':'Version '+E.v+' corrigée : l\'élève voit la correction'):(E.pl&&E.pl.actif===false)||CPP.node?'Mise à jour enregistrée en brouillon : touche « Publier »':'Plan enregistré : l\'élève le voit dans Nutrition');delete CPL[em];coachRendu()},function(){b.disabled=false;toast('Erreur, réessaie')});return}});
+    (corr?sb.from('programmes').update({contenu:pl,nom:(E.plan.titre||'').trim()||'Plan alimentaire'}).eq('id',E.pl.id):sb.from('programmes').insert({email:em,type:'plan',nom:(E.plan.titre||'').trim()||'Plan alimentaire',version:(E.v||0)+1,debut:(E.pl&&E.pl.actif===false&&E.pl.debut)||jourLocal(),actif:!(E.pl&&E.pl.actif===false)&&!CPP.node,contenu:pl})).then(function(r){b.disabled=false;if(r&&r.error){toast('Erreur, réessaie');return}toast(corr?(E.pl.actif===false?'Version '+E.v+' corrigée (brouillon)':'Version '+E.v+' corrigée : l\'élève voit la correction'):(E.pl&&E.pl.actif===false)||CPP.node?'Mise à jour enregistrée en brouillon : touche « Publier »':'Plan enregistré : l\'élève le voit dans Nutrition');delete CPL[em];try{localStorage.removeItem('lf-cpl-br-'+em)}catch(z){}$$('[data-cplsale]').forEach(function(z){z.hidden=true});coachRendu()},function(){b.disabled=false;toast('Erreur, réessaie')});return}});
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-co=pg-act]');if(!b||!sb)return;e.stopPropagation();if(!confirmeDoux(b,'L\'élève le verra.'))return;b.disabled=true;var id=+b.getAttribute('data-pgid');
   sb.from('programmes').update({actif:true}).eq('id',id).then(function(r){b.disabled=false;if(r&&r.error){toast('Erreur, réessaie');return}toast('Publié : l\'élève le voit maintenant');/* v290 : publier une version désactive les anciennes du même type (Leni 12/12, Hugo avait v4, v5 et v6 actives) */var pq=null;(CO.l||[]).forEach(function(y){(y._pg||[]).forEach(function(q){if(q.id===id)pq=q})});if(pq&&pq.email&&pq.type)sb.from('programmes').update({actif:false}).eq('email',pq.email).eq('type',pq.type).neq('id',id).then(function(){},function(){});Object.keys(CPL).forEach(function(k){delete CPL[k]});coachRendu()},function(){b.disabled=false;toast('Erreur, réessaie')})},true);
 function confirmeDoux(b,t){if(b.dataset.ok==='1')return true;b.dataset.ok='1';var t0=b.textContent;b.textContent=t+' Touche encore';setTimeout(function(){b.dataset.ok='';b.textContent=t0},3000);return false}
@@ -10079,7 +10109,7 @@ function btBloc(em){var on=BT.em===em&&!!BT.t0,p=!!BT.pause[em];
     '<button type="button" class="btn '+(on?'ghost':'')+'" data-btc="'+(on?'pause':'reprise')+'">'+(on?'Pause':'Reprendre')+'</button></div>'}
 function btMaj(){var n=CPP.node&&CPP.node.querySelector('.bt');if(!n)return;var em=n.getAttribute('data-bt-em'),on=BT.em===em&&!!BT.t0;if(n.classList.contains('on')!==on){n.outerHTML=btBloc(em);return}var c=n.querySelector('.bt-c');if(c)c.textContent=btFmt(btDuJour(em));if(on&&Math.round(btCours())%20===0){n.querySelector('.bt-7').textContent=btFmtL(btTotal(em,7));n.querySelector('.bt-30').textContent=btFmtL(btTotal(em,30))}}
 function btPose(){if(!CPP.node||!CPP.em)return;var pb=CPP.node.querySelector('[data-cpp-p="bilan"]');if(!pb)return;var o=pb.querySelector('.bt');if(o)o.remove();pb.insertAdjacentHTML('afterbegin',btBloc(CPP.em))}
-function btSuit(){var dans=document.body.dataset.role==='coach'&&CPP.node&&CPP.em&&CPP.ong==='bilan';if(dans)btDemarre(CPP.em);else btArrete();if(dans)btPose();clearInterval(BT.tick);BT.tick=dans?setInterval(btMaj,1000):null}
+function btSuit(){var dans=document.body.dataset.role==='coach'&&CPP.node&&CPP.em&&CPP.ong==='bilan'&&CPP.node.dataset.bv!=='ph';if(dans)btDemarre(CPP.em);else btArrete();if(dans)btPose();clearInterval(BT.tick);BT.tick=dans?setInterval(btMaj,1000):null}
 var _cppOnglet357=cppOnglet;cppOnglet=function(o){var r=_cppOnglet357.apply(this,arguments);btSuit();return r};
 var _cppFerme357=cppFerme;cppFerme=function(){var r=_cppFerme357.apply(this,arguments);if(!CPP.node)btSuit();return r};
 document.addEventListener('visibilitychange',function(){if(document.hidden)btArrete();else if(CPP.node&&CPP.ong==='bilan')btSuit()});
@@ -10260,6 +10290,164 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
   $$('[data-ent-pf]',k).forEach(function(z){z.setAttribute('aria-pressed',String(z===b))});
   $$('.ent-pr[data-ent-st]',box).forEach(function(r){r.classList.toggle('ent-pfh',!!f&&r.getAttribute('data-ent-st')!==f)});
   $$('h4.ent-wh[data-ent-pn]',box).forEach(function(h){var n=h.nextElementSibling,vis=false;while(n&&!n.matches('h4.ent-wh')){if(n.matches('.ent-pr')&&!n.classList.contains('ent-pfh')&&!n.hidden)vis=true;n=n.nextElementSibling}h.classList.toggle('ent-pfh',!vis)})});
+
+/* v365 (Leni 18/12 00 h 11 : « il est pas beau et il sert pas à grand chose ce menu Séance, le visuel du Google Sheet était mieux, avec la progression ») :
+   onglet Séances = carnet comme le Sheet : une séance du programme à la fois, une ligne par exercice (cible, séries), une colonne par séance faite
+   (les plus récentes à droite), charge × reps par série, vert = haut de la fourchette atteint (monter la charge), tonnage et écart avec la fois d'avant. */
+var LB={};
+function lbHaut(r){var m=String(r||'').match(/(\d+)\s*[-–à]\s*(\d+)/);if(m)return +m[2];var n=String(r||'').match(/(\d+)/);return n?+n[1]:null}
+function lbHtml(x,D){var em=x.email,J=((function(){var A=(x._pg||[]).filter(function(p){return p.type==='entrainement'&&p.actif!==false});return A.length?A[0].contenu&&A[0].contenu.jours||[]:entJours(x)})()).filter(function(j,i,A){return A.findIndex(function(z){return exN(z.nom)===exN(j.nom)})===i}),S=entSeances(x,D).slice().reverse();
+  if(!J.length&&!S.length)return '<p class="soft">Pas encore de programme ni de séance enregistrée.</p>';
+  var cle=function(j){return exN(j.nom)},jSel=LB[em]&&J.filter(function(j){return cle(j)===LB[em]})[0];
+  var parJ=function(j){return S.filter(function(s){var q=entJourProg(x,s.seance);return q&&cle(q)===cle(j)})};
+  var libres=S.filter(function(s){return !entJourProg(x,s.seance)}),lib=LB[em]==='__libre';
+  if(!jSel){var der=S.filter(function(s){return entJourProg(x,s.seance)}).pop();jSel=der?entJourProg(x,der.seance):J[0];if(!der&&!LB[em]&&libres.length)lib=true}
+  var nav='<div class="lb-nav" role="tablist" aria-label="Séance du programme">'+J.map(function(j){var n=parJ(j).length;return '<button type="button" role="tab" data-lb-j="'+esc(cle(j))+'" aria-selected="'+(!lib&&jSel&&cle(j)===cle(jSel))+'">'+esc(j.nom)+'<small>'+n+'</small></button>'}).join('')+(libres.length?'<button type="button" role="tab" data-lb-j="__libre" aria-selected="'+lib+'">Séances libres<small>'+libres.length+'</small></button>':'')+'</div>';
+  if(lib)return nav+'<div class="lb-libres">'+libres.slice().reverse().slice(0,12).map(function(s){return entSeanceDet(s,false)}).join('')+'</div>';
+  if(!jSel)return nav;
+  var SS=parJ(jSel).slice(-8),JS=['dim.','lun.','mar.','mer.','jeu.','ven.','sam.'];
+  var exos=(jSel.exos||[]).map(function(e){return {n:e.n,k:exN(e.n),m:e.m,r:e.r,s:e.s,int:e.int,rep:e.rep,reg:e.reg}});
+  SS.forEach(function(s){s.ex.forEach(function(r){var k=exN(r.exercice);if(!exos.some(function(e){return e.k===k}))exos.push({n:r.exercice,k:k,hors:1})})});
+  var th='<th class="lb-ex" scope="col">Exercice</th><th scope="col">Cible</th>'+SS.map(function(s){var d=new Date(s.jour+'T12:00:00');return '<th scope="col" class="lb-c">'+JS[d.getDay()]+' '+jourCourt(d)+(s.statut==='moitie'?'<small>à moitié</small>':'')+'</th>'}).join('');
+  var rows=exos.map(function(e){var hx=lbHaut(e.r);
+    var cells=SS.map(function(s,si){var r=s.ex.filter(function(z){return exN(z.exercice)===e.k})[0];if(!r)return '<td class="lb-c lb-vide">–</td>';var q=entSer(r);
+      var pr=null;for(var i=si-1;i>=0&&!pr;i--){pr=SS[i].ex.filter(function(z){return exN(z.exercice)===e.k})[0]||null}var pq=pr?entSer(pr):[];
+      return '<td class="lb-c">'+q.map(function(z,zi){var top=hx&&+z.reps>=hx,p=pq[zi],ev='';if(p){var a=(+z.kg||0)*(+z.reps||0),b=(+p.kg||0)*(+p.reps||0);ev=a>b?' lb-up':a<b?' lb-ko':''}
+        return '<span class="lb-s'+(top?' lb-top':'')+'" title="'+(top?'Haut de la fourchette atteint : monter la charge':'')+(z.c?' « '+esc(z.c)+' »':'')+'">'+esc(entSerieTxt(z))+(ev===' lb-up'?'<em class="lb-ar lb-pup">↑</em>':ev===' lb-ko'?'<em class="lb-ar lb-pko">↓</em>':'')+(z.c?'<i aria-hidden="true">•</i>':'')+'</span>'}).join('')+(r.note?'<small class="lb-note" title="'+esc(r.note)+'">note</small>':'')+'</td>'}).join('');
+    return '<tr'+(e.hors?' class="lb-hors"':'')+'><th scope="row" class="lb-ex"><b>'+esc(e.n)+'</b>'+(e.m?'<small>'+esc(e.m)+'</small>':'')+(e.hors?'<small>hors programme</small>':'')+'</th><td class="lb-ci">'+(e.r?esc(String(e.s||''))+(e.s?' × ':'')+esc(e.r):'')+(e.int?'<small>'+esc(e.int)+'</small>':'')+(e.rep?'<small>repos '+esc(e.rep)+'</small>':'')+'</td>'+cells+'</tr>'}).join('');
+  var ton='<tr class="lb-ton"><th scope="row" class="lb-ex">Tonnage</th><td></td>'+SS.map(function(s,i){var p=SS[i-1],pc=p&&p.ton?Math.round((s.ton/p.ton-1)*100):null;return '<td class="lb-c"><b>'+nb(s.ton,0)+' kg</b>'+(pc!==null?'<small class="'+(pc>0?'lb-pup':pc<0?'lb-pko':'')+'">'+(pc>0?'+':'')+pc+' %</small>':'')+'</td>'}).join('')+'</tr>';
+  return nav+(SS.length?'<p class="soft lb-leg"><span class="lb-s lb-top">en vert</span> haut de la fourchette atteint : monter la charge · <b class="lb-pup">↑</b> mieux que la fois d\'avant · <b class="lb-pko">↓</b> moins bien · plus récente à droite</p><div class="lb-wrap"><table class="lb"><thead><tr>'+th+'</tr></thead><tbody>'+rows+ton+'</tbody></table></div>':'<p class="soft">Aucune séance « '+esc(jSel.nom)+' » enregistrée pour l\'instant.</p>')}
+entRendu=(function(f){return function(pan,x,k){if(k!=='seances')return f.apply(this,arguments);if(!pan.innerHTML)pan.innerHTML='<p class="soft">Chargement des séances…</p>';return entCharge(x).then(function(D){pan.innerHTML=lbHtml(x,D);var w=$('.lb-wrap',pan);if(w)w.scrollLeft=w.scrollWidth})}})(entRendu);
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-lb-j]');if(!b)return;var x=entX(b)||cppX();if(!x)return;LB[x.email]=b.getAttribute('data-lb-j');var pan=b.closest('[data-ent-p]');if(pan)entRendu(pan,x,'seances')});
+
+/* v365 (Leni, carte 18/12 00 h 26 « Onglet Bilan à part ») : la fiche a un onglet Bilan (page du bilan, chrono, retour vidéo) et un onglet Physique et posing (photos, vidéos d'exécution, À revoir).
+   Les deux montrent le même panneau ; data-bv sur la fiche choisit ce qui s'affiche. Tout ce qui ouvre le bilan (Faire le bilan, Ouvrir, Dernier bilan) arrive sur Bilan. */
+var BV365=null;
+cppNav=(function(f){return function(x){var h=f.apply(this,arguments),m=h.match(/<button type="button" role="tab" data-cpp-o="bilan"[\s\S]*?<\/button>/);if(!m)return h;
+  var ph=m[0].replace('data-cpp-o="bilan"','data-cpp-o="bilan" data-v365="ph"'),bi=m[0].replace('data-cpp-o="bilan"','data-cpp-o="bilan" data-v365="bi"').replace(/Physique et posing/,'Bilan').replace(/<svg[\s\S]*?<\/svg>/,'<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>');
+  return h.replace(m[0],bi+ph)}})(cppNav);
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-v365]');if(b)BV365=b.getAttribute('data-v365')},true);
+function bv365Maj(){var n=CPP.node;if(!n)return;var v=CPP.ong==='bilan'?(n.dataset.bv||'bi'):'';$$('[data-v365]',n).forEach(function(b){b.setAttribute('aria-selected',String(CPP.ong==='bilan'&&b.getAttribute('data-v365')===v))})}
+cppOnglet=(function(f){return function(o){var n0=CPP.node;if(o==='bilan'&&n0){n0.dataset.bv=BV365||'bi'}BV365=null;var r=f.apply(this,arguments);try{if(CPP.node&&o==='bilan'&&!CPP.node.dataset.bv)CPP.node.dataset.bv='bi';bv365Maj();if(typeof btSuit==='function')btSuit()}catch(z){}return r}})(cppOnglet);
+cppOuvre=(function(f){return function(em,ong){var r=f.apply(this,arguments);try{if(CPP.node&&CPP.ong==='bilan'){CPP.node.dataset.bv=CPP.node.dataset.bv||'bi';bv365Maj()}}catch(z){}return r}})(cppOuvre);
+/* v365 (Leni 18/12 00 h 26 : « je ne peux pas contrôler le mode sombre dans l'interface de bilan ») : bouton clair / sombre en bas du menu de la fiche */
+function th365Pose(){var n=CPP.node;if(!n||$('.th365',n))return;var nav=$('.cpp-o',n);if(!nav)return;var b=document.createElement('button');b.type='button';b.className='th365';b.setAttribute('aria-label','Mode clair ou sombre');
+  var maj=function(){var sombre=!document.body.classList.contains('clair');b.innerHTML=sombre?'☀︎ Mode clair':'☾ Mode sombre'};maj();
+  b.addEventListener('click',function(){var sombre=!document.body.classList.contains('clair');if(typeof window.lfThemeForce==='function')window.lfThemeForce(sombre?'clair':'sombre');setTimeout(maj,50)});nav.appendChild(b)}
+cppOuvre=(function(f){return function(){var r=f.apply(this,arguments);try{th365Pose()}catch(z){}return r}})(cppOuvre);
+/* v365 (même carte) : photos de la comparaison de la plus ancienne (à gauche) à la plus récente (à droite) */
+/* ordre des photos : la plus ancienne à gauche, la plus récente à droite, par le CSS (.phx-g en rtl) pour garder l'ordre des données */
+
+/* v366 (Leni 18/12 00 h 29 : « savoir où se trouve le module qui parle des maux de bas du dos, complicado ») :
+   « Conseiller une leçon » = recherche par mot-clé dans les titres ET le contenu des leçons, préremplie avec les douleurs du bilan.
+   Les leçons encore en brouillon (relecture de Leni) sont trouvées mais pas envoyables : l'élève ne peut pas encore les ouvrir. */
+var CONS_I=null;
+function consNorm(t){return String(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’']/g,' ')}
+function consIndex(t){var re=/code:'([A-Z]\d\d)'((?:,[a-z]+:[^,]+?)*?),title:(?:'((?:[^'\\]|\\.)*)'|"((?:[^"\\]|\\.)*)")/g,m,P=[],L=[];
+  while((m=re.exec(t)))P.push({code:m[1],opt:m[2]||'',titre:(m[3]||m[4]||'').replace(/\\'/g,"'"),i:m.index,j:re.lastIndex});
+  P.forEach(function(p,k){var seg=t.slice(p.j,k+1<P.length?P[k+1].i:t.length),r2=/\{t:(?:"((?:[^"\\]|\\.)*)"|'((?:[^'\\]|\\.)*)')/g,q,D=[],f=(p.opt.match(/f:(\d)/)||[])[1];
+    while((q=r2.exec(seg)))D.push({t:(q[1]||q[2]||'').replace(/\\'/g,"'").replace(/\\"/g,'"'),i:q.index});
+    D.forEach(function(d,n){var c=seg.slice(d.i,n+1<D.length?D[n+1].i:seg.length).replace(/"\s*\+\s*"/g,'').replace(/\\'/g,"'").replace(/\\"/g,'"').replace(/<[^>]+>/g,' ').replace(/\s*\b(proof|html|quiz|q|o|a|fb):\s*/g,' ').replace(/[{}\[\]"]/g,' ').replace(/\s+/g,' ');
+      L.push({code:p.code,mt:p.titre,f:f?+f:1,d:/draft:true/.test(p.opt),n:n+1,t:d.t,x:c,nx:consNorm(d.t),nm:consNorm(p.titre),nc:consNorm(c)})})});
+  return L}
+function consIdx(){if(CONS_I)return Promise.resolve(CONS_I);var urls=['https://raw.githubusercontent.com/Lenimen/Lf-guide/main/academy.html','https://cdn.jsdelivr.net/gh/Lenimen/Lf-guide@main/academy.html'];
+  var get=function(i){return fetch(urls[i],{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.text()}).catch(function(e){if(i+1<urls.length)return get(i+1);throw e})};
+  return get(0).then(function(t){CONS_I=consIndex(t);return CONS_I})}
+var CONS_SYN={'lombaire':'bas du dos','lombaires':'bas du dos','lumbago':'bas du dos','sciatique':'bas du dos','dorsaux':'dos','cervicales':'nuque','trapeze':'nuque','trapezes':'nuque'};
+function consCherche(L,q){var nq=consNorm(q).trim();Object.keys(CONS_SYN).forEach(function(k){nq=nq.replace(new RegExp('\\b'+k+'\\b','g'),CONS_SYN[k])});
+  var ph=nq.replace(/\s*\([^)]*\)/g,'').split(/\s*,\s*/).filter(Boolean),tok=nq.replace(/[(),.;:!?]/g,' ').split(/\s+/).filter(function(w){return w.length>2&&!/^(les|des|une|pour|avec|dans|sur|mal|gene|douleur|droit|droite|gauche|arriere|avant)$/.test(w)});
+  if(!tok.length&&!ph.length)return [];
+  var R=L.map(function(l){var s=0,all=true;ph.forEach(function(p){if(p.length>3){if(l.nx.indexOf(p)>=0)s+=12;else if(l.nc.indexOf(p)>=0)s+=6}});
+    tok.forEach(function(w){var h=0;if(l.nx.indexOf(w)>=0){s+=5;h=1}if(l.nm.indexOf(w)>=0){s+=3;h=1}var c=l.nc.split(w).length-1;if(c){s+=Math.min(c,3);h=1}if(!h)all=false});
+    return {l:l,s:s+(all?4:0)}}).filter(function(r){return r.s>0}).sort(function(a,b){return b.s-a.s||(a.l.d-b.l.d)});
+  return R.slice(0,12).map(function(r){var l=r.l,w=ph.concat(tok).filter(function(z){return l.nc.indexOf(z)>=0})[0],i=w?l.nc.indexOf(w):-1;
+    return {l:l,ex:i<0?'':(i>60?'…':'')+l.x.slice(Math.max(0,i-60),i+110).trim()+'…'}})}
+function consDouleurs(em){var x=(CO.l||[]).filter(function(y){return y.email===em})[0];if(!x)return '';var B=(x._bi||[]).filter(function(b){return b.id===BO})[0];
+  if(!(B&&B.douleurs&&B.douleurs.length))B=(x._bi||[]).slice().sort(function(a,b){return String(b.semaine_du).localeCompare(String(a.semaine_du))}).filter(function(b){return b.douleurs&&b.douleurs.length})[0];
+  if(!B)return '';var v={};B.douleurs.forEach(function(d){v[dzNom(d.z).replace(/\s+(droite?|gauche)(\s*\(.*\))?$/i,'').replace(/\s*\((avant|arrière)\)/,'')]=1});return Object.keys(v).join(', ')}
+function consLigne(r,on){var l=r.l,v=l.code+'.'+l.n;return '<button type="button" class="cons-r'+(on?' on':'')+(l.d?' brou':'')+'" data-cons-v="'+v+'"'+(l.d?' aria-disabled="true"':'')+'><b>'+esc(v+' '+l.t)+'</b><small>'+esc(l.code+' · '+l.mt)+(l.f>1?' · formation '+l.f:'')+(l.d?' · pas encore ouverte aux élèves (en attente de ta relecture)':'')+'</small>'+(r.ex?'<span>'+esc(r.ex)+'</span>':'')+'</button>'}
+consOuvre=function(em,prenom,ins){var o=document.createElement('div');o.className='cons-m';o.innerHTML='<div class="cons-b card"><h3>Conseiller une leçon à '+esc(prenom||'l\'élève')+'</h3><p class="soft">Chargement des leçons…</p></div>';document.body.appendChild(o);
+  o.addEventListener('click',function(e){if(e.target===o||e.target.closest('[data-cons-x]'))o.remove()});
+  consIdx().then(function(L){var b=$('.cons-b',o),sel=null,dz=consDouleurs(em);
+    if(ins)L=L.concat((typeof RESSOURCES!=='undefined'?RESSOURCES:[]).filter(function(r){return r.v||r.l}).map(function(r,i){return {code:'Outil',mt:'Outils et tests',f:1,d:false,n:i+1,t:r.t,x:r.d||'',nx:consNorm(r.t),nm:'outils',nc:consNorm(r.d||''),res:r}}));
+    b.innerHTML=(ins?'<h3>Ajouter une leçon au message</h3><p class="soft" style="font-size:13px;margin:0 0 8px">Cherche un mot (titre ou contenu des leçons). Le lien s\'ajoute à ton message, tu l\'envoies quand tu veux.</p>':'<h3>Conseiller une leçon à '+esc(prenom||'l\'élève')+'</h3><p class="soft" style="font-size:13px;margin:0 0 8px">Cherche un mot (titre ou contenu des leçons). Il reçoit une notification et une carte « Leni te conseille » en haut de son accueil, qui ouvre la leçon.</p>')+
+      '<input type="search" data-cons-q placeholder="Ex. : bas du dos, échauffement, sommeil, RIR" style="width:100%;margin:0 0 8px" value="'+esc(dz)+'">'+(dz?'<p class="soft" style="font-size:12px;margin:-4px 0 6px">Prérempli avec les douleurs de son bilan.</p>':'')+
+      '<div class="cons-res" data-cons-res></div>'+
+      (ins?'':'<label class="soft" style="font-size:13px">Un mot pour lui (facultatif)<textarea data-cons-t rows="2" style="width:100%;margin:4px 0 10px" placeholder="Ex. : pour ta gêne au bas du dos"></textarea></label>')+
+      '<div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn ghost" data-cons-x>Annuler</button><button class="btn" data-cons-ok disabled>'+(ins?'Ajouter au message':'Envoyer le conseil')+'</button></div>';
+    var res=$('[data-cons-res]',b),qi=$('[data-cons-q]',b),ok=$('[data-cons-ok]',b);
+    var maj=function(){var q=qi.value,R=consCherche(L,q);
+      if(!q.trim())R=L.filter(function(l){return !l.d}).map(function(l){return {l:l,ex:''}});
+      res.innerHTML=R.length?R.map(function(r){return consLigne(r,sel===r.l.code+'.'+r.l.n)}).join(''):'<p class="soft" style="font-size:13px">Aucune leçon ne parle de « '+esc(q)+' ». Essaie un autre mot.</p>'};
+    qi.addEventListener('input',maj);maj();
+    res.addEventListener('click',function(e){var r=e.target.closest('[data-cons-v]');if(!r)return;if(r.classList.contains('brou')){toast('Cette leçon est encore en brouillon : l\'élève ne peut pas l\'ouvrir. Relis-la et je l\'ouvre.',6000);return}
+      sel=r.getAttribute('data-cons-v');$$('.cons-r',res).forEach(function(z){z.classList.toggle('on',z===r)});ok.disabled=false});
+    ok.addEventListener('click',function(){if(!sel)return;var l=L.filter(function(z){return z.code+'.'+z.n===sel})[0],lt=l?l.t:sel;
+      if(ins){var r=l&&l.res;ins(r?'Outil : '+r.t+' '+(r.v?'(#'+r.v+')':lien(r.l)):'Leçon '+sel+' : '+lt+' (#lecon-'+sel+')');o.remove();return}
+      var mot=$('[data-cons-t]',b).value.trim();
+      if(!sb||APERCU){toast('Aperçu : rien envoyé');o.remove();return}
+      sb.from('notifs').insert({email:em,type:'leni',titre:'Leni te conseille : '+(lt.length>60?lt.slice(0,57)+'…':lt),texte:mot||null,lien:'#lecon-'+sel,cle:'conseil-'+sel+'-'+Date.now().toString(36)}).then(function(r){toast(r&&r.error?'Erreur, réessaie':'Conseil envoyé à '+(prenom||'l\'élève'));if(!(r&&r.error))o.remove()},function(){toast('Erreur, réessaie')})});
+    if(dz)setTimeout(function(){qi.focus()},50)
+  },function(){$('.cons-b',o).innerHTML='<p>Les leçons ne se sont pas chargées. Vérifie ta connexion.</p><button class="btn ghost" data-cons-x>Fermer</button>'})};
+
+/* v366 (Leni 18/12 00 h 30-00 h 32) : UN seul bouton « Retour vidéo », en haut de la colonne de droite de la fiche (visible sur tous les onglets).
+   Il ouvre la bulle caméra et une barre flottante qui reste affichée partout : enregistrer, pause, arrêter, dessiner, masquer la bulle, voir son app. */
+var RV6=false;
+function rv6Bouton(){var n=CPP.node,x=cppX();if(!n||!x)return;var sd=$('.cpp-side',n);if(!sd)return;var b=$('[data-rv6o]',sd);
+  if(!b){sd.insertAdjacentHTML('afterbegin','<button type="button" class="btn rv6-o" data-rv6o><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>Retour vidéo</button>');b=$('[data-rv6o]',sd)}
+  b.textContent=RV6?'Retour vidéo en cours':'Retour vidéo';b.classList.toggle('on',RV6)}
+cppPb=(function(f){return function(){var r=f.apply(this,arguments);try{rv6Bouton()}catch(e){}return r}})(cppPb);
+function rv6Dm(){return !BI_IOS&&!!(navigator.mediaDevices&&navigator.mediaDevices.getDisplayMedia&&window.MediaRecorder)}
+function rv6Barre(){var b=$('#rv6');if(!RV6){if(b)b.remove();document.body.classList.remove('rv6-on');return}
+  if(!b){b=document.createElement('div');b.id='rv6';b.className='rv6';b.setAttribute('role','toolbar');b.setAttribute('aria-label','Retour vidéo');document.body.appendChild(b)}
+  document.body.classList.add('rv6-on');var pa=REC&&REC.mr.state==='paused',sec=REC?Math.floor(recMs(REC)/1000):0,dm=rv6Dm();
+  b.innerHTML=(REC?'<span class="rec-pt'+(pa?' pa':'')+'"></span><b>'+(pa?'En pause':'Enregistrement')+' · '+Math.floor(sec/60)+':'+('0'+sec%60).slice(-2)+'</b>':'')+
+    (dm?(REC?'<button type="button" class="btn ghost small" data-rv6="pause">'+(pa?'▶ Reprendre':'⏸ Pause')+'</button><button type="button" class="btn small" data-rv6="rec">⏹ Arrêter</button>':'<button type="button" class="btn small" data-rv6="rec">⏺ Enregistrer l\'écran</button>'):'<span class="soft" style="font-size:12px">iPad / iPhone : lance l\'enregistrement depuis le Centre de contrôle</span>')+
+    '<button type="button" class="btn ghost small" data-rv6="draw">'+(BI_DR?'Arrêter le dessin':'Dessiner')+'</button>'+
+    '<button type="button" class="btn ghost small" data-rv6="cam">'+(CAM?'Masquer la bulle':'Afficher la bulle')+'</button>'+
+    '<button type="button" class="btn ghost small" data-rv6="voir">Voir son app</button>'+
+    '<button type="button" class="rv-x" data-rv6="x" aria-label="Fermer la barre"'+(REC?' disabled title="Arrête d\'abord l\'enregistrement"':'')+'>'+IC.x+'</button>'}
+setInterval(function(){if(RV6&&REC)rv6Barre()},1000);
+function rv6Ouvre(){var x=cppX();if(!x)return;if(BO==null||!(x._bi||[]).some(function(b){return b.id===BO})){try{cppOnglet('bilan')}catch(e){}}
+  RV6=true;if(!CAM)camBulle();rv6Barre();rv6Bouton()}
+function rv6Ferme(){if(REC){toast('Arrête d\'abord l\'enregistrement');return}RV6=false;if(CAM)camBulle();if(BI_DR)biDessin(false);rv6Barre();rv6Bouton()}
+document.addEventListener('click',function(e){var o=e.target.closest&&e.target.closest('[data-rv6o],[data-rv6]');if(!o)return;e.preventDefault();
+  if(o.hasAttribute('data-rv6o')){if(RV6)rv6Ferme();else rv6Ouvre();return}
+  var a=o.getAttribute('data-rv6'),x=cppX();
+  if(a==='rec'){if(!REC&&BO==null){toast('Ouvre d\'abord son bilan (onglet Bilan)');return}ecranRec(BO);setTimeout(rv6Barre,300)}
+  else if(a==='pause')recPause();
+  else if(a==='draw')biDessin(!BI_DR);
+  else if(a==='cam')camBulle();
+  else if(a==='voir'&&x){var v=document.createElement('button');v.setAttribute('data-voir',x.email);v.hidden=true;document.body.appendChild(v);v.click();v.remove()}
+  else if(a==='x')rv6Ferme();
+  setTimeout(rv6Barre,50)});
+cppFerme=(function(f){return function(){if(RV6&&!REC){RV6=false;if(CAM)camBulle();rv6Barre()}return f.apply(this,arguments)}})(cppFerme);
+
+/* v366 (Leni 18/12 00 h 50 : « pour conseiller une ressource, je peux le faire dans la discussion ; à voir si c'est à jour ») :
+   un seul sélecteur, à jour (toutes les leçons de la Formation, avec la recherche), dans la Discussion ET « Conseiller une leçon ». */
+function msgResSel(){return '<button type="button" class="btn ghost small mg-res6" data-mg-res6>+ Leçon de la Formation</button>'}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-mg-res6]');if(!b)return;e.preventDefault();var z=b.closest('.mg-z')||b.parentNode,ta=z&&$('[data-mg-t]',z);
+  consOuvre(MSG_CO||'',null,function(t){if(!ta)return;ta.value=(ta.value?ta.value.replace(/\s+$/,'')+'\n':'')+t;ta.dispatchEvent(new Event('input',{bubbles:true}));ta.focus()})});
+
+/* v366 (Leni 18/12 00 h 46 : « je vois pas la différence entre Envoyer à l'élève et Envoyer le retour à Maxime ») :
+   un seul bouton envoie le texte ET la vidéo (« Envoyer le retour à … ») ; sous la vidéo, Télécharger et Supprimer en vrais boutons ; plus de champ Loom. */
+recPret=function(id){var l=RECS[id]||[],E=biEleve(id),ok=E&&recOk(E.x),pr=E&&E.x&&E.x.prenom||'l\'élève';return '<div id="bi-recok" class="soft rec6" style="font-size:12px;margin:0">'+l.map(function(r,i){var ext=/mp4/.test(r.mime||'')?'mp4':'webm';return '<div class="rec6-l"><span>'+(r.ret?'Retrouvée après fermeture · ':'')+'Vidéo '+(l.length>1?'partie '+(i+1)+' ':'')+'('+Math.floor(r.s/60)+' min '+('0'+r.s%60).slice(-2)+')'+(r.env?' · <b>déjà envoyée</b>':'')+'</span><a class="btn ghost small" href="'+r.u+'" download="bilan-'+id+'-'+(i+1)+'.'+ext+'">Télécharger</a><button type="button" class="btn ghost small" data-rec-suppr="'+id+'|'+r.part+'">Supprimer</button></div>'}).join('')+(l.length?'<p style="margin:4px 0 0">'+(ok?'« Envoyer le retour à '+esc(pr)+' » envoie ton texte et la vidéo ensemble.':'L\'envoi de la vidéo à l\'élève s\'active à la bascule.')+' Pour ajouter une partie, relance l\'enregistrement.</p>':'')+'</div>'};
+
+/* v366 (Leni 18/12 00 h 52 : « il n'y a pas le petit bouton à côté de la nutrition, je sais pas qui croire ») :
+   un point sur « Nutrition » dès que le plan a des changements pas enregistrés ; en quittant la fiche, une vraie question : Enregistrer, Garder en brouillon ou Ignorer. */
+function cpl6Sale(){return CPP.node&&CPP.node.querySelector('[data-cplsale]:not([hidden])')}
+function cpl6Dot(){var n=CPP.node;if(!n)return;var b=n.querySelector('.cpp-o [data-cpp-o="nutri"]');if(!b)return;var d=b.querySelector('.cpl6-d'),on=!!cpl6Sale();
+  if(on&&!d){b.insertAdjacentHTML('beforeend','<i class="cpp-todo cpl6-d" title="Plan alimentaire : changements pas enregistrés"></i>')}else if(!on&&d)d.remove()}
+setInterval(cpl6Dot,1500);
+cppFerme=(function(f){return function(){var sale=cpl6Sale(),x=cppX();if(!sale||!x)return f.apply(this,arguments);var self=this,args=arguments,em=x.email;
+  if($('.cpl6-m'))return;var o=document.createElement('div');o.className='cons-m cpl6-m';o.innerHTML='<div class="cons-b card"><h3>Plan alimentaire de '+esc(x.prenom||'l\'élève')+' pas enregistré</h3><p class="soft" style="font-size:13px">Tu as des changements dans Nutrition qui ne sont pas encore enregistrés. '+esc(x.prenom||'L\'élève')+' voit toujours la version enregistrée.</p>'+
+    '<div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;margin-top:10px"><button class="btn ghost" data-cpl6="ign">Ignorer les changements</button><button class="btn ghost" data-cpl6="garde">Garder en brouillon</button><button class="btn" data-cpl6="save">Enregistrer le plan</button></div></div>';
+  document.body.appendChild(o);
+  var ferme=function(){$$('[data-cplsale]',CPP.node).forEach(function(z){z.hidden=true});o.remove();f.apply(self,args)};
+  o.addEventListener('click',function(e){if(e.target===o){o.remove();return}var a=e.target.closest('[data-cpl6]');if(!a)return;var k=a.getAttribute('data-cpl6');
+    if(k==='garde'){ferme();return}
+    if(k==='ign'){try{localStorage.removeItem('lf-cpl-br-'+em)}catch(z){}try{delete CPL[em]}catch(z){}ferme();toast('Changements ignorés : le plan enregistré reste');return}
+    if(k==='save'){o.remove();try{cppOnglet('nutri')}catch(z){}var sv=CPP.node&&CPP.node.querySelector('[data-cpl="'+em+'"] [data-cpla="save"]')||CPP.node&&CPP.node.querySelector('[data-cpla="save"]');if(sv){sv.scrollIntoView({block:'center'});sv.click()}}})}})(cppFerme);
 
 </script>
 <!--shell-->
