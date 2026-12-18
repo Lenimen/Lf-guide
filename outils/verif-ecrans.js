@@ -733,6 +733,10 @@ for(const W of [390,1280]){const p=await b.newPage({viewport:{width:W,height:900
      if(typeof vu370Coach!=='function'||vu370Coach({corrige_le:'2026-12-18',correction_vu_le:'2026-12-18T10:00:00Z'}).indexOf('Vu par')<0||typeof mi370Pose!=='function'||typeof b370Fixe!=='function')o.push('v370 : « Vu par » ou missions du bilan absents');
      if(typeof bi370Vide!=='function')o.push('v370 : onglet Bilan vide sans message quand aucun bilan reçu');
      if(String(missionsCarte).indexOf('miFilmHtml(F)+')>=0)o.push('v370 : exercices à filmer encore sur l\'Accueil');
+     /* v371 (Leni 18/12) : tournages à la salle, plans à cocher */
+     {const a=[{id:'s-ex-00',t:'Consignes',quand:'2 h'},{id:'s-ex-01',t:'Face pull',quand:'A. Poulies',ok:false,plans:[{t:'Réglage',ok:true},{t:'Face',ok:false}]},{id:'s-ex-02',t:'Curl',quand:'Déjà filmé (Reel ou rushs)',ok:true,plans:[]}],r=cc371Salle(a);
+      if(r.n!==1||r.h.indexOf('data-cc-pl="salle|s-ex-01|1"')<0||r.h.indexOf('data-cc-ok="salle|s-ex-00"')>=0||r.h.indexOf('data-cc-df')<0||r.h.indexOf('1/2 plans')<0)o.push('v371 : tournages à la salle sans plans à cocher, consignes cochables ou « Déjà filmé » pas replié')}
+     if(typeof SU_ONG371==='undefined'||String(suiviRendu).indexOf('SU_ONG371')<0)o.push('v371 : changer d\'onglet pendant une saisie laisse l\'ancien onglet affiché (Ma semaine montrait la Nutrition)');
      if(typeof cpl6Dot!=='function'||typeof cpl6Sale!=='function')o.push('v366 : pas de point ni de question claire quand le plan n\'est pas enregistré')}
     /* v364 (Leni 17-18/12) : semaines du tableau calées sur le jour de bilan, Conseiller une leçon, dessin au-dessus de la fiche */
     {const R=tdbCalc({_jb:3,prenom:'T'},{me:[{jour:'2026-12-16',poids:66}],bi:[],sj:[],ja:[],pn:[],sl:[]});const w=R.sem.filter(x=>x.moy!==null)[0];if(!w||w.k!=='2026-12-10')o.push('v364 : semaine du tableau pas calée sur le bilan du mercredi ('+(w&&w.k)+')');

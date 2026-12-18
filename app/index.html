@@ -1466,6 +1466,7 @@ body.cpp-ouvert .view,body.cpp-ouvert .view>*,body.cpp-ouvert #v-coach,body.cpp-
 .cc-l{border:1px solid var(--filet);border-radius:14px;padding:12px}.cc-l h3{margin:0 0 8px;font-size:16px}
 .cc-i{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--filet)}.cc-i:first-of-type{border-top:0}
 .cc-i button.cc-ok{flex:none;width:26px;height:26px;border-radius:8px;border:2px solid var(--creme);background:none;cursor:pointer;margin-top:1px}
+.cc371-pl{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.cc371-p{display:inline-flex;align-items:center;gap:6px;padding:5px 9px;border-radius:999px;border:1px solid var(--filet);background:none;color:inherit;font:inherit;font-size:13px;cursor:pointer;text-decoration:none}.cc371-c{width:14px;height:14px;border-radius:4px;border:2px solid var(--creme);flex:none}.cc371-p.ok .cc371-c{background:var(--creme)}.cc371-p.ok{opacity:.7}.cc371-n{display:block;font-size:12px;color:var(--doux);margin-top:4px}.cc-i.fait .cc371-pl,.cc-i.fait .cc371-n{text-decoration:none}.cc371-tete{padding:8px 10px;border-radius:10px;background:rgba(235,227,208,.08);margin-bottom:6px;font-size:14px}.cc371-tete .cc-q{display:block}.cc371-g{margin:12px 0 2px;font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--doux)}
 .cc-i.fait button.cc-ok{background:var(--creme)}.cc-i.fait .cc-t{text-decoration:line-through;opacity:.6}
 .cc-t{font-size:15px;line-height:1.35}.cc-q{display:block;font-size:13px;opacity:.75;margin-top:2px}
 .cc-n{font-size:13px;opacity:.75;margin:0 0 6px}
@@ -10605,6 +10606,34 @@ function bi370Vide(){var n=CPP.node,x=cppX();if(!n||!x||MOI.role!=='coach')retur
   cb.insertAdjacentHTML('afterbegin','<div class="card bi370v"><h3 style="margin:0 0 6px">'+(x.moi?'Tu n\u2019as pas encore envoyé de bilan':'Pas encore de bilan reçu')+'</h3><p class="soft" style="margin:0 0 10px">'+(x.moi?'Remplis-le dans ton espace athlète, onglet Ma semaine. Il arrive ici dès qu\u2019il est envoyé.':esc(x.prenom||'L\u2019élève')+' n\u2019a encore envoyé aucun bilan depuis l\u2019app.')+'</p>'+(x.moi?'<button type="button" class="btn small" data-athlete>Remplir mon bilan</button>':'')+'</div>')}
 bi7Pose=(function(f){return function(){var r=f.apply(this,arguments);try{bi370Vide()}catch(z){console.error(z)}return r}})(bi7Pose);
 cppOnglet=(function(f){return function(o){var r=f.apply(this,arguments);try{if(o==='bilan')bi370Vide()}catch(z){}return r}})(cppOnglet);
+/* v371 (Leni 18/12) : Tournages à la salle = un exercice par ligne, ses plans en sous-cases ; l'exercice se coche tout seul quand tous ses plans sont faits ; « Déjà filmé » replié ; s-ex-00 = consignes sans case. */
+var CC371_DF='Déjà filmé (Reel ou rushs)';
+function cc371Plans(i){return Array.isArray(i&&i.plans)?i.plans:[]}
+function cc371Item(i,n){var pl=cc371Plans(i),f=pl.filter(function(x){return x&&x.ok}).length;
+  var h=ccItem('salle',i,n);
+  if(!pl.length)return h;
+  var sub='<div class="cc371-pl">'+pl.map(function(x,k){return '<button type="button" class="cc371-p'+(x.ok?' ok':'')+'" data-cc-pl="salle|'+ccEsc(i.id)+'|'+k+'" aria-pressed="'+(x.ok?'true':'false')+'"><span class="cc371-c"></span>'+ccEsc(x.t||('Plan '+(k+1)))+'</button>'}).join('')+'</div><span class="cc371-n">'+f+'/'+pl.length+' plans</span>';
+  return h.replace(/<\/div><\/div>$/,sub+'</div></div>')}
+function cc371Salle(a){var h='',tete=a.filter(function(i){return i.id==='s-ex-00'})[0],r=a.filter(function(i){return i.id!=='s-ex-00'});
+  var df=r.filter(function(i){return i.ok&&i.quand===CC371_DF}),fa=r.filter(function(i){return i.ok&&i.quand!==CC371_DF}),af=r.filter(function(i){return !i.ok});
+  if(tete)h+='<div class="cc371-tete" data-cc-tete><b>'+ccEsc(tete.t)+'</b>'+(tete.quand?'<span class="cc-q">'+ccEsc(tete.quand)+'</span>':'')+'</div>';
+  if(!af.length)h+='<p class="cc-n">Rien pour l\'instant.</p>';
+  var g=null;af.forEach(function(i,k){if(i.quand!==g){g=i.quand;if(g)h+='<h4 class="cc371-g">'+ccEsc(g)+'</h4>'}h+=cc371Item(i,k+1)});
+  if(fa.length){h+='<details><summary class="cc-n" style="cursor:pointer">Fait ('+fa.length+')</summary>';fa.forEach(function(i){h+=cc371Item(i,0)});h+='</details>'}
+  if(df.length){h+='<details data-cc-df><summary class="cc-n" style="cursor:pointer">Déjà filmé ('+df.length+')</summary>';df.forEach(function(i){h+=cc371Item(i,0)});h+='</details>'}
+  return {h:h,n:af.length}}
+ccRendu=(function(f){return function(){f.apply(this,arguments);var box=$('#co-contenu');if(!box||!CC.d)return;var a=CC.d.salle||[];
+  var aj=box.querySelector('form[data-cc-aj="salle"]'),sec=aj&&aj.closest('section.cc-l');if(!sec)return;
+  var r=cc371Salle(a),h3=sec.querySelector('h3');
+  sec.innerHTML=(h3?'<h3>'+h3.innerHTML.replace(/\(\d+\)/,'('+r.n+')')+'</h3>':'')+r.h+aj.outerHTML}})(ccRendu);
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#co-contenu [data-cc-pl]');if(!b||!CC.d)return;e.stopPropagation();
+  var p=b.getAttribute('data-cc-pl').split('|'),a=CC.d[p[0]]||[],k=+p[2];
+  a.forEach(function(i){if(String(i.id)!==p[1])return;var pl=cc371Plans(i);if(!pl[k])return;pl[k].ok=!pl[k].ok;var tous=pl.every(function(x){return x&&x.ok});
+    if(tous&&!i.ok){i.ok=true;i.fait_le=new Date().toISOString()}else if(!tous&&i.ok){i.ok=false;i.fait_le=null}});
+  ccRendu();ccSauve()},true);
+/* v371 (Leni 18/12 14 h 51, capture : « l'onglet Ma semaine donne sur la nutrition aussi ») : un changement d'onglet ne doit jamais attendre la fin d'une saisie (v348). Si une case de quantité de la Nutrition gardait le focus (iPhone), le rendu de Ma semaine était remis à plus tard et la page restait sur la Nutrition sous le titre « Ma semaine ». Nouvel onglet = on quitte la case et on redessine tout de suite. */
+var SU_ONG371='?';
+suiviRendu=(function(f){return function(){if(SU_ONG!==SU_ONG371){SU_ONG371=SU_ONG;try{var a=document.activeElement;if(a&&a.blur&&a!==document.body)a.blur()}catch(e){}SU_DIFF348=0;return _suiviRendu348.apply(this,arguments)}return f.apply(this,arguments)}})(suiviRendu);
 </script>
 <!--shell-->
 </body>
