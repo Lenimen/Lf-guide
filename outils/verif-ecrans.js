@@ -741,6 +741,8 @@ for(const W of [390,1280]){const p=await b.newPage({viewport:{width:W,height:900
      /* v373 (Leni 18/12) : vocaux sans son détectés, notification de message → la conversation */
      if(typeof voc373Muet!=='function'||!voc373Muet(0)||voc373Muet(0.4)||typeof msg373Hash!=='function'||String(route).indexOf('msg373Hash')<0)o.push('v373 : vocal muet non détecté ou lien #msg-<email> des notifications non géré');
      {const g=window.MSG_REC;MSG_REC={k:'t@x',t0:Date.now(),r:{state:'inactive'}};const h=msgZone('t@x');MSG_REC=g||null;if(h.indexOf('data-voc373')<0||typeof MSG_ENV373==='undefined')o.push('v373 : pas de barres de son ou « Envoyer » ne coupe pas le vocal')}
+     /* v374 (Leni 18/12) : scripts repliés */
+     if(typeof scr374!=='function'||scr374('HOOK : Accroche\nsuite').indexOf('<details class="scr374">')<0||ccItem('maison',{id:'m',t:'X',script:'Texte $1'},1).indexOf('Voir le script')<0||ccItem('maison',{id:'m',t:'X',script:'Texte $1'},1).indexOf('Texte $1')<0)o.push('v374 : script affiché en entier au lieu d\'être replié');
      if(typeof cpl6Dot!=='function'||typeof cpl6Sale!=='function')o.push('v366 : pas de point ni de question claire quand le plan n\'est pas enregistré')}
     /* v364 (Leni 17-18/12) : semaines du tableau calées sur le jour de bilan, Conseiller une leçon, dessin au-dessus de la fiche */
     {const R=tdbCalc({_jb:3,prenom:'T'},{me:[{jour:'2026-12-16',poids:66}],bi:[],sj:[],ja:[],pn:[],sl:[]});const w=R.sem.filter(x=>x.moy!==null)[0];if(!w||w.k!=='2026-12-10')o.push('v364 : semaine du tableau pas calée sur le bilan du mercredi ('+(w&&w.k)+')');
