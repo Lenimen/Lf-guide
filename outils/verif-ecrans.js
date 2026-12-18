@@ -697,6 +697,14 @@ for(const W of [390,1280]){const p=await b.newPage({viewport:{width:W,height:900
      const cv=document.querySelector('.co-vue');if(cv&&getComputedStyle(cv).display!=='none')o.push('v354 : carte « Voir l\'app comme » encore dans les Réglages (doublon du menu du haut)')}
     /* v355 (Leni 17/12) : qui a installé le raccourci Santé */
     {if(!document.getElementById('co-rac')||typeof racEtat!=='function')o.push('v355 : carte « Raccourci Santé » absente de Mes élèves');else{const l0=RAC.l;RAC.l={'z@x':{cree_le:'2026-12-08T10:00:00Z',dernier_envoi:null}};if(racEtat('z@x').k!==2||racEtat('y@x').t!=='Pas installé')o.push('v355 : état du raccourci faux');RAC.l=l0}}
+    /* v364 (Leni 17-18/12) : semaines du tableau calées sur le jour de bilan, Conseiller une leçon, dessin au-dessus de la fiche */
+    {const R=tdbCalc({_jb:3,prenom:'T'},{me:[{jour:'2026-12-16',poids:66}],bi:[],sj:[],ja:[],pn:[],sl:[]});const w=R.sem.filter(x=>x.moy!==null)[0];if(!w||w.k!=='2026-12-10')o.push('v364 : semaine du tableau pas calée sur le bilan du mercredi ('+(w&&w.k)+')');
+     const lab=tdbLignes(R,{}).filter(l=>l.jour).map(l=>l.lab).join(',');if(lab!=='Jeu,Ven,Sam,Dim,Lun,Mar,Mer')o.push('v364 : jours du tableau '+lab);
+     if(typeof consParse!=='function'||typeof consCarte!=='function'||typeof consHash!=='function')o.push('v364 : Conseiller une leçon absent');
+     else{const L=consParse("code:'C05',title:'N',lessons:[{t:\"A\"},{t:'B'}]},x:{code:'P01',f:3,draft:true,title:'D',lessons:[{t:'Z'}]}");if(L.length!==1||L[0].l.length!==2)o.push('v364 : liste des leçons mal lue')}
+     {const h=String(typeof entProgr==='function'?entProgr:'');if(h.indexOf('data-ent-pf')<0||h.indexOf('data-ent-st')<0)o.push('v364 : cases de Progression pas cliquables en filtre')}
+     {const h=String(typeof cplRendu==='function'?cplRendu:'')+String(document.body.innerHTML.length);if(!/data-cpla="rup"|rup/.test(document.documentElement.innerHTML))o.push('v364 : pas de bouton pour monter ou descendre un repas')}
+     const c=document.createElement('canvas');c.id='bi-draw';document.body.appendChild(c);const zd=+getComputedStyle(c).zIndex;c.remove();if(!(zd>115))o.push('v364 : dessin sous la fiche élève')}
     /* v363 (Leni 17/12 23 h 43) : photo agrandie au-dessus de la fiche ; « Ouvrir » un bilan reste dans la fiche */
     {const e=document.createElement('div');e.className='mg-zoom';document.body.appendChild(e);const zz=+getComputedStyle(e).zIndex;e.parentNode.removeChild(e);if(!(zz>115))o.push('v363 : photo agrandie sous la fiche élève');
      if(typeof BI7_ID==='undefined')o.push('v363 : « Ouvrir » du tableau mène encore hors de la fiche')}
