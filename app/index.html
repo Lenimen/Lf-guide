@@ -1704,6 +1704,7 @@ body[data-role=coach]:not([data-tasub=contenu]) #co-contenu{display:none!importa
 .fg2-d,.fg2-c{display:flex;align-items:center;gap:6px;height:20px;min-width:0}.fg2-d{justify-content:flex-end;border-right:1.5px solid rgba(25,46,51,.35);padding-right:2px}.fg2-c{padding-left:2px}
 .fg2-r.per .fg2-d{justify-content:flex-start;border-right:0;border-left:1.5px solid rgba(25,46,51,.35);flex-direction:row-reverse;padding:0 0 0 2px}
 .fg2-v{font-size:11px;color:var(--doux);white-space:nowrap;font-variant-numeric:tabular-nums}
+.cpl369{display:inline-flex;gap:4px;flex:none;order:5}.cpl369 .cpl-ib{width:30px;height:30px}
 .bk-res{font-size:13px;align-self:center}.bk-res.ok{color:#2E7D4F}.bk-res.ko{color:#A4581C}.bk-sp{display:inline-block;width:12px;height:12px;margin-right:6px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;vertical-align:-2px;animation:bksp .7s linear infinite}@keyframes bksp{to{transform:rotate(360deg)}}
 /* v367 (Leni 18/12 : la barre de juillet dépassait sur le mois) : la barre laisse la place du montant, Perso part du trait à gauche */
 i.fg2-bd:not(.coupe),i.fg2-bc:not(.coupe){max-width:calc(100% - 64px)}.fg2-r.per .fg2-d{justify-content:flex-end!important;overflow:hidden}
@@ -8865,7 +8866,7 @@ function cpl9Pose(box){var em=box.getAttribute('data-cpl');if(!em)return;var E=c
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-cpl9eq]');if(!b)return;var box=b.closest('[data-cpl]'),em=box&&box.getAttribute('data-cpl');if(!em)return;var E=cplEtat(em),p=b.getAttribute('data-cpl9eq'),a=p.split('.'),R=E.plan.repas[+a[0]];if(!R)return;
   var k=a[0]+'.'+a[1],it=R.items[+a[1]];if(!it)return;if(!it.choix){R.items[+a[1]]={alt:'Au choix',choix:[it]}}E.ouv=E.ouv||{};E.ouv['q'+k]=true;cplSale(box);cplRendu(box);var ad=$('.cpl-eqs [data-cpla="add"][data-p="'+k+'"]',box);if(ad)ad.click()});
 /* un seul menu ⋯ ouvert à la fois, fermé au clic ailleurs */
-document.addEventListener('click',function(e){$$('details.cpl-dm[open]').forEach(function(d){if(!d.contains(e.target)||(e.target.closest('.cpl-mi')&&!e.target.closest('select')))d.open=false})});
+document.addEventListener('click',function(e){$$('details.cpl-dm[open]').forEach(function(d){var mi=e.target.closest&&e.target.closest('.cpl-mi');/* v369 (Leni 18/12 : « Retirer ce repas ne fonctionne pas ») : le menu reste ouvert pour le 2e toucher de confirmation */if(mi&&mi.dataset.ok==='1'&&d.contains(mi))return;if(!d.contains(e.target)||(mi&&!e.target.closest('select')))d.open=false})});
 /* macros de l'aliment à jour quand la quantité change */
 function cpl9MacMaj(box){var E=cplEtat(box.getAttribute('data-cpl'));$$('[data-cplmac]',box).forEach(function(m){var al=m.closest('[data-cplp]'),o=al&&cplCible(E,al.getAttribute('data-cplp')),a=o&&(o.a||(o.it&&!o.it.choix?o.it:null));if(a)m.innerHTML=cpl9Mac(a)})}
 document.addEventListener('input',function(e){var t=e.target.closest&&e.target.closest('[data-cpl] [data-cf]');if(t){var box=t.closest('[data-cpl]');setTimeout(function(){cpl9MacMaj(box)},0)}});
@@ -10491,6 +10492,33 @@ function sj368Garde(){if(!SJ368)return;var c=document.getElementById('su-jour');
 function cp368On(d){var pn=(typeof JA!=='undefined'&&JA.pn)||(typeof MI!=='undefined'&&MI.pn)||null,c=pn&&pn.contenu;if(!c||typeof jourOn!=='function')return null;try{return jourOn(c,typeof d==='string'?d:jourLocal())}catch(z){return null}}
 compDuJour=(function(f){return function(o,d){if(!f.apply(this,arguments))return false;var on=(o.jours==='on'||o.jours==='off'||o.groupe_off)?cp368On(d):null;if(on===null){o._goff=null;return true}if(o.jours==='on'&&!on)return false;if(o.jours==='off'&&on)return false;o._goff=(!on&&o.groupe_off)?o.groupe_off:null;return true}})(compDuJour);
 compGroupes=(function(f){return function(CL,pris){var L=(CL||[]).map(function(o){return o&&o._goff?Object.assign({},o,{groupe:o._goff}):o});return f.call(this,L,pris)}})(compGroupes);
+/* v369 (Leni 18/12 : « sortir l'alternative des alternatives et la mettre en aliment de la diète », « faire passer une alternative en principale et inversement ») :
+   sur chaque équivalence d'un aliment, deux boutons : ⇅ = devient l'aliment principal (l'ancien principal passe en équivalence), ↗ = sort du groupe et devient un aliment du repas. */
+var IC369={up:'<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16M7 4l-3 3M7 4l3 3M17 20V4M17 20l-3-3M17 20l3-3"/></svg>',out:'<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>'};
+cplRendu=(function(f){return function(box){var r=f.apply(this,arguments);try{$$('.cpl-eq',box).forEach(function(al){if(al._v369)return;al._v369=1;var p=al.getAttribute('data-cplp');if(!p||p.split('.').length<3)return;
+  var w=document.createElement('span');w.className='cpl369';w.innerHTML='<button type="button" class="cpl-ib" data-cpl369="up" data-p="'+esc(p)+'" aria-label="Mettre en aliment principal" title="Mettre en aliment principal">'+IC369.up+'</button><button type="button" class="cpl-ib" data-cpl369="out" data-p="'+esc(p)+'" aria-label="Sortir en aliment du repas" title="Sortir en aliment du repas">'+IC369.out+'</button>';
+  var x=$('[data-cpla="del"]',al);if(x)al.insertBefore(w,x);else al.appendChild(w)})}catch(z){console.error(z)}return r}})(cplRendu);
+function cpl369Fait(E,p,act){var o=cplCible(E,p);if(!o||!o.it||!o.it.choix||!o.a)return false;var ch=o.it.choix,c=o.c;
+  if(act==='up'){if(c<1)return false;var t=ch[0];ch[0]=ch[c];ch[c]=t;return true}
+  if(act==='out'){var a=ch.splice(c,1)[0];o.R.items.splice(o.i+1,0,a);if(ch.length===1)o.R.items[o.i]=ch[0];return true}return false}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-cpl369]');if(!b)return;var box=b.closest('[data-cpl]'),em=box&&box.getAttribute('data-cpl');if(!em)return;var E=cplEtat(em);
+  if(!cpl369Fait(E,b.getAttribute('data-p'),b.getAttribute('data-cpl369')))return;E.sale=true;try{cplSale(box)}catch(z){}cplRendu(box);toast(b.getAttribute('data-cpl369')==='up'?'Aliment principal changé':'Sorti en aliment du repas')});
+/* v369 (Leni 18/12, proposition 1 de l'audit : « pour démarrer ta proposition numéro 1, je suis d'accord ») :
+   élève passé dans l'app (eleves.bascule) : plus d'étape Fitbrothers, le questionnaire de départ s'ouvre dans l'app
+   et l'étape se coche toute seule quand il est fini (questionnaires.fini_le). L'étape Fitbrothers est cochée en base
+   pour que la jauge de l'espace coach reste juste. */
+var DEM369=false;
+function dem369Adapte(){if(DEM369||MOI.role!=='eleve'||!MOI.eleve||!MOI.eleve.bascule)return;DEM369=true;
+  for(var i=ETAPES.length-1;i>=0;i--){if(ETAPES[i].id==='appli')ETAPES.splice(i,1)}
+  ETAPES.forEach(function(e){if(e.id==='depart'){e.d="Une soixantaine de questions ici, dans l'app, 30 minutes au calme. Tu peux t'arrêter et reprendre plus tard. Plus tu es précis, plus ton plan sera adapté. L'étape se coche toute seule à la fin.";e.l='qeDepart';e.b='Ouvrir le questionnaire'}});
+  LIENS.qeDepart='#qe-depart';
+  if(!done.appli&&!APERCU){done.appli=1;store('lf-onboarding',done);syncEtape('appli',true,'auto')}}
+function dem369Verif(){if(!DEM369||!sb||!MOI.email||done.depart||APERCU)return;
+  sb.from('questionnaires').select('fini_le').eq('email',MOI.email).maybeSingle().then(function(r){if(r&&r.data&&r.data.fini_le)dem369Coche()},function(){})}
+function dem369Coche(){if(done.depart||MOI.role!=='eleve'||APERCU)return;done.depart=1;store('lf-onboarding',done);syncEtape('depart',true,'auto');try{renderSteps(false)}catch(z){}}
+chargerEtapes=(function(f){return function(){try{dem369Adapte()}catch(z){}var p=f.apply(this,arguments);try{(p&&p.then?p:Promise.resolve()).then(function(){setTimeout(dem369Verif,400)})}catch(z){}return p}})(chargerEtapes);
+qeFin=(function(f){return function(){var p=f.apply(this,arguments);try{(p&&p.then?p:Promise.resolve()).then(function(){if(DEM369)dem369Coche()},function(){})}catch(z){}return p}})(qeFin);
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href="#qe-depart"]');if(!a)return;e.preventDefault();qeRevoir()},true);
 </script>
 <!--shell-->
 </body>

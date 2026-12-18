@@ -718,6 +718,13 @@ for(const W of [390,1280]){const p=await b.newPage({viewport:{width:W,height:900
       if(!offOk||!onOk)o.push('v368 : compléments ON/OFF faux (offOk '+offOk+', onOk '+onOk+')')}
      if(typeof sj368Garde!=='function')o.push('v368 : Ma journée remonte encore en haut au changement de jour');
      if(!ETAPES.some(e=>e.id==='notifs'&&e.opt)||DISQUES.length<ETAPES.length)o.push('v368 : étape « Active tes notifications » absente ou disques manquants');
+     /* v369 (Leni 18/12) : alternative -> principale / sortie en aliment, Retirer ce repas, Démarrer des élèves passés dans l'app */
+     {const mk=()=>({plan:{repas:[{items:[{alt:1,choix:[{n:'Riz'},{n:'Pâtes'},{n:'Patate'}]},{n:'Poulet'}]}]}});
+      let E=mk();const up=cpl369Fait(E,'0.0.2','up')&&E.plan.repas[0].items[0].choix[0].n==='Patate'&&E.plan.repas[0].items[0].choix[2].n==='Riz';
+      E=mk();const out=cpl369Fait(E,'0.0.1','out')&&E.plan.repas[0].items.length===3&&E.plan.repas[0].items[1].n==='Pâtes'&&E.plan.repas[0].items[0].choix.length===2;
+      E={plan:{repas:[{items:[{alt:1,choix:[{n:'Riz'},{n:'Pâtes'}]}]}]}};const out1=cpl369Fait(E,'0.0.0','out')&&E.plan.repas[0].items.length===2&&E.plan.repas[0].items[0].n==='Pâtes'&&!E.plan.repas[0].items[0].choix;
+      if(!up||!out||!out1)o.push('v369 : alternatives mal déplacées (up '+up+', out '+out+', out1 '+out1+')')}
+     if(typeof dem369Adapte!=='function'||typeof dem369Coche!=='function'||String(chargerEtapes).indexOf('dem369Adapte')<0)o.push('v369 : Démarrer pas adapté aux élèves passés dans l\'app');
      if(typeof cpl6Dot!=='function'||typeof cpl6Sale!=='function')o.push('v366 : pas de point ni de question claire quand le plan n\'est pas enregistré')}
     /* v364 (Leni 17-18/12) : semaines du tableau calées sur le jour de bilan, Conseiller une leçon, dessin au-dessus de la fiche */
     {const R=tdbCalc({_jb:3,prenom:'T'},{me:[{jour:'2026-12-16',poids:66}],bi:[],sj:[],ja:[],pn:[],sl:[]});const w=R.sem.filter(x=>x.moy!==null)[0];if(!w||w.k!=='2026-12-10')o.push('v364 : semaine du tableau pas calée sur le bilan du mercredi ('+(w&&w.k)+')');
