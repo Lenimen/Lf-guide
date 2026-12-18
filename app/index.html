@@ -1704,6 +1704,31 @@ body[data-role=coach]:not([data-tasub=contenu]) #co-contenu{display:none!importa
 .fg2-d,.fg2-c{display:flex;align-items:center;gap:6px;height:20px;min-width:0}.fg2-d{justify-content:flex-end;border-right:1.5px solid rgba(25,46,51,.35);padding-right:2px}.fg2-c{padding-left:2px}
 .fg2-r.per .fg2-d{justify-content:flex-start;border-right:0;border-left:1.5px solid rgba(25,46,51,.35);flex-direction:row-reverse;padding:0 0 0 2px}
 .fg2-v{font-size:11px;color:var(--doux);white-space:nowrap;font-variant-numeric:tabular-nums}
+.mi370{margin:16px 0 0;padding:16px;border-radius:16px;background:var(--carte,rgba(0,0,0,.03));border:1px solid var(--filet)}.mi370 h3{margin:0 0 10px;font-size:15px}.mi370-g{display:grid;grid-template-columns:1fr;gap:14px}@media(min-width:1000px){.mi370-g{grid-template-columns:1fr 1fr}}.cpp[data-bv=ph] .mi370{display:none}
+/* v370 (audit n° 15, go Leni 18/12) : restes retirés de l'espace coach (cachés, rien d'effacé) */
+button.maj370{display:none}body[data-role=coach]:not(.apercu) button.maj370{display:grid}
+body[data-role=coach] .tabs a.tab-co[data-maj]{display:none!important}
+#v-coach #co-contenus,#v-coach #co-pil,#co-pil{display:none!important}
+body:has(.cpp) #theme-b{display:none!important}
+.al button.lien[data-av]{float:none!important;margin:4px 0 0 6px;vertical-align:middle;padding:3px 10px;min-height:28px;font-size:12px}
+.cpp[data-bv=ph] .bi370v{display:none}
+.cpp .cpp-voir370{display:flex;align-items:center;gap:8px;width:100%;margin:0 0 10px;padding:9px 12px;border-radius:12px;border:1px solid rgba(235,227,208,.35);background:transparent;color:inherit;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+/* v370 (audit n° 8, règle de Leni du 18/12 : jamais un lien texte, toujours un bouton) */
+button.lien[data-cs-del],button.lien[data-cy],button.lien[data-av],button.lien[data-rmv],button.lien[data-bq-a],.cpp-who small.cpp-inf{display:inline-flex;align-items:center;gap:6px;text-decoration:none!important;border:1px solid var(--filet,rgba(0,0,0,.15));border-radius:999px;padding:5px 12px;font-size:13px;font-weight:600;line-height:1.2;background:transparent;color:inherit;cursor:pointer;min-height:32px}
+.cpp-who small.cpp-inf{margin-top:6px;padding:3px 10px;min-height:26px;font-size:12px;border-color:rgba(235,227,208,.35);width:max-content}
+button.lien[data-cs-del]::before,button.lien[data-cy]::before,button.lien[data-av]::before,button.lien[data-rmv]::before,.cpp-who small.cpp-inf::before{content:'';width:14px;height:14px;flex:none;background:currentColor;-webkit-mask:var(--ic370) center/contain no-repeat;mask:var(--ic370) center/contain no-repeat}
+button.lien[data-cs-del],button.lien[data-cy=tout]{--ic370:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14'/%3E%3C/svg%3E")}
+button.lien[data-cy=x]{--ic370:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E")}
+button.lien[data-av],button.lien[data-rmv]{--ic370:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E")}
+.cpp-who small.cpp-inf{--ic370:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 11v6M12 7.5v.5'/%3E%3C/svg%3E")}
+#v-parametres h2.pa370{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--doux);margin:22px 0 8px}
+#v-parametres h2.pa370:first-of-type{margin-top:6px}
+#v-parametres h2.pa370:has(+ .card[hidden]){display:none}
+.cpp-who small.nt370{display:block;color:#E0A060;font-weight:600}
+/* v370 (audit n° 5 et 18, go Leni 18/12) : dans le bilan, chaque chiffre une seule fois (le bandeau du haut garde poids, pas, séances, calories, sommeil) ; une seule case de notes */
+.cpp .bi-n[data-k=sommeil],.cpp .bi-n[data-k=pas],.cpp .bi-n[data-k=kcal],.cpp .bi-n[data-k=seances]{display:none}
+.cpp[data-ong370=bilan] .cpp-side .cpp-k{display:none}
+.cpp [data-cpp-pbc].v370-vide{display:none}
 .cpl369{display:inline-flex;gap:4px;flex:none;order:5}.cpl369 .cpl-ib{width:30px;height:30px}
 .bk-res{font-size:13px;align-self:center}.bk-res.ok{color:#2E7D4F}.bk-res.ko{color:#A4581C}.bk-sp{display:inline-block;width:12px;height:12px;margin-right:6px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;vertical-align:-2px;animation:bksp .7s linear infinite}@keyframes bksp{to{transform:rotate(360deg)}}
 /* v367 (Leni 18/12 : la barre de juillet dépassait sur le mois) : la barre laisse la place du montant, Perso part du trait à gauche */
@@ -2165,6 +2190,7 @@ lfTheme();try{matchMedia('(prefers-color-scheme: light)').addEventListener('chan
     <button type="button" class="cloche aide-b" id="aide-b" hidden aria-label="Explication de cette page">?</button>
     <a class="cloche" href="#parametres" id="reglage-b" hidden aria-label="Paramètres"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></a>
     <a class="cloche" href="#notifs" id="cloche" hidden aria-label="Notifications"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><b id="cloche-n" hidden></b></a>
+    <button type="button" class="cloche maj370" data-maj aria-label="Recharger l'app" title="Recharger l'app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></button>
     <button type="button" class="cloche" id="theme-b" hidden aria-label="Changer le mode clair ou sombre"><svg class="th-lune" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="th-soleil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
     <a class="pill" href="#demarrer" id="who-link">Espace élève</a>
   </header>
@@ -2347,9 +2373,9 @@ lfTheme();try{matchMedia('(prefers-color-scheme: light)').addEventListener('chan
   <!-- ============ DÉMARRER (onboarding élève) ============ -->
   <main class="view" id="v-demarrer" hidden>
     <div class="page-head">
-      <div class="eyebrow">Espace élève · Démarrage</div>
+      <div class="eyebrow">Espace élève · Démarrage  <p class="lede"></p>
+    </div>
       <h1>Charge ta barre</h1>
-      <p class="lede">Chaque étape faite ajoute une paire de disques. Barre pleine, tu es prêt à démarrer.</p>
     </div>
     <a class="card cream" id="mon-suivi" hidden target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit">
       <div class="eyebrow">Ton suivi</div>
@@ -2460,21 +2486,13 @@ lfTheme();try{matchMedia('(prefers-color-scheme: light)').addEventListener('chan
     <p class="soft" style="font-size:12px;margin:10px 0 0">Plus tard : tu gardes la formation, les guides et ton programme. Seuls les écrans qui enregistrent ta santé restent fermés.</p>
   </div></div>
   <main class="view" id="v-parametres" hidden>
+    <!-- v370 (audit n° 7, go Leni 18/12) : une page « Paramètres » en 4 sections ; la cloche n'ouvre que la liste des notifications -->
     <div class="page-head">
-      <div class="eyebrow">Espace élève</div>
-      <h1>Notifications</h1>
-      <p class="lede">Tu choisis ce qui te prévient sur ton téléphone (affichage, explications et tes données plus bas). Dans l'app, tout reste visible dans les notifications.</p>
+      <div class="eyebrow">Espace élève  <p class="lede"></p>
     </div>
-    <div class="card"><div class="eyebrow">Explications</div><p class="soft" style="font-size:14px">Revoir l'explication de chaque écran la prochaine fois que tu l'ouvres.</p><div class="row"><button type="button" class="btn ghost small" data-astrz>Revoir les explications</button> <a class="btn ghost small" href="#visite">Revoir l'intro</a></div></div>
-    <div class="card" id="pa-sante" hidden></div>
-    <div class="card" id="pa-theme">
-      <div class="eyebrow">Affichage</div>
-      <div class="chips">
-        <label><input type="radio" name="pa-theme" value="auto"><span>Comme mon téléphone</span></label>
-        <label><input type="radio" name="pa-theme" value="clair"><span>Clair</span></label>
-        <label><input type="radio" name="pa-theme" value="sombre"><span>Sombre</span></label>
-      </div>
+      <h1>Paramètres</h1>
     </div>
+    <h2 class="pa370">Notifications</h2>
     <div class="card" id="pa-push">
       <div class="eyebrow">Sur ce téléphone</div>
       <h3 id="pa-push-t">Notifications</h3>
@@ -2497,6 +2515,19 @@ lfTheme();try{matchMedia('(prefers-color-scheme: light)').addEventListener('chan
       </div>
       <p class="soft" style="font-size:13px">Quand il y a plusieurs nouveautés, elles arrivent ensemble dans une seule notification, vers 18 h.</p>
     </div>
+    <h2 class="pa370">Affichage</h2>
+    <div class="card" id="pa-theme">
+      <div class="eyebrow">Affichage</div>
+      <div class="chips">
+        <label><input type="radio" name="pa-theme" value="auto"><span>Comme mon téléphone</span></label>
+        <label><input type="radio" name="pa-theme" value="clair"><span>Clair</span></label>
+        <label><input type="radio" name="pa-theme" value="sombre"><span>Sombre</span></label>
+      </div>
+    </div>
+    <div class="card"><div class="eyebrow">Explications</div><p class="soft" style="font-size:14px">Revoir l'explication de chaque écran la prochaine fois que tu l'ouvres.</p><div class="row"><button type="button" class="btn ghost small" data-astrz>Revoir les explications</button> <a class="btn ghost small" href="#visite">Revoir l'intro</a></div></div>
+    <h2 class="pa370" id="pa370-sante">Apple Santé</h2>
+    <div class="card" id="pa-sante" hidden></div>
+    <h2 class="pa370" id="pa370-rg">Mes données</h2>
     <div class="card" id="pa-rg" hidden>
       <div class="eyebrow">Mes données</div>
       <p class="soft" id="pa-rg-d" style="font-size:14px;margin:4px 0 10px"></p>
@@ -2569,9 +2600,9 @@ lfTheme();try{matchMedia('(prefers-color-scheme: light)').addEventListener('chan
   <!-- ============ ESPACE COACH ============ -->
   <main class="view" id="v-coach" hidden>
     <div class="page-head" data-cs="eleves">
-      <div class="eyebrow">Espace coach</div>
+      <div class="eyebrow">Espace coach  <p class="lede"></p>
+    </div>
       <h1>Tes élèves</h1>
-      <p class="lede">Connexion en coach. Ajoute ici chaque élève qui démarre : il pourra se connecter avec son e-mail. Désactive-le à la fin de son suivi.</p>
     </div>
     <div data-cs="taches" class="card" id="co-afaire" hidden></div>
     <div data-cs="taches" class="card" id="co-questions" hidden></div>
@@ -3009,7 +3040,7 @@ function miFilmDonnees(){if(!sb||MOI.role!=='eleve'||!MOI.email||typeof suiviOk!
 /* v249 (Leni 10/12) : les exercices demandés « à filmer pour le prochain bilan » portent une pastille dans la séance, à côté du nom. */
 var FILM_P=null;function filmPrioCharge(){if(FILM_P!==null||MOI.role!=='eleve')return;FILM_P={};miFilmDonnees().then(function(F){var o={};if(F)F.L.forEach(function(x){if(x.pr&&!x.ok)o[x.k]=1});FILM_P=o;if(Object.keys(o).length&&$('#cs')&&typeof csRendu==='function')csRendu()})}
 function filmPrio(e){return !!(FILM_P&&FILM_P[exN(e.n)]&&!(e.series||[]).some(function(q){return q.vid}))}
-function miFilmHtml(F){if(!F)return '';return '<details class="mi-film"><summary><span>Filmer une série de chaque exercice'+(F.np?'<em class="mi-fp">'+F.np+' en priorité pour ton prochain bilan</em>':'')+'</span><b>'+F.f+'/'+F.N+'</b></summary><p class="soft mi-fx">Pendant ta séance, touche la caméra sur une série. La ligne se coche seule. Une vidéo par exercice suffit.</p>'+
+function miFilmHtml(F){if(!F)return '';return '<details class="mi-film"><summary><span>Exercices à filmer'+(F.np?'<em class="mi-fp">'+F.np+' en priorité pour ton prochain bilan</em>':'')+'</span><b>'+F.f+'/'+F.N+'</b></summary><p class="soft mi-fx">Pendant ta séance, touche la caméra sur une série. La ligne se coche seule. Une vidéo par exercice suffit.</p>'+
   F.L.map(function(o){return '<label class="mi-l mi-fl"><input type="checkbox" disabled'+(o.ok?' checked':'')+' aria-label="'+esc(o.n)+(o.ok?' filmé':' pas encore filmé')+'"><span>'+esc(o.n)+(o.pr&&!o.ok?'<em class="mi-fp">Priorité pour ton prochain bilan'+(o.ang&&RV_ANG[o.ang]?', filme '+RV_ANG[o.ang]:'')+'</em>':'')+'</span></label>'}).join('')+'</details>'}
 function coFilm(x,ouvert){if(!x||x.moi)return '';var pg=x._pg||[],pe=pg.filter(function(p){return p.type==='entrainement'&&p.actif})[0]||pg.filter(function(p){return p.type==='entrainement'})[0],F=filmCalc(pe,x._ex,(x._re||[]).filter(function(r){return r.type==='film_prio'}));if(!F)return '';
   return '<details class="co-et co-film" data-cof="'+esc(x.email)+'"'+(ouvert?' open':'')+'><summary>Vidéos d\'exécution : '+F.f+'/'+F.N+' exercices filmés'+(F.np?' · '+F.np+' en priorité':'')+'</summary><p class="soft" style="font-size:12px;margin:8px 0 2px">Mets en priorité ce qu\'il doit filmer pour le prochain bilan : ces exercices passent en tête de sa mission et ne se cochent qu\'avec une nouvelle vidéo.</p>'+
@@ -3020,9 +3051,9 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
   if(p)sb.from('reperes').update({actif:false}).eq('id',p.id).then(function(r){if(r&&r.error){toast('Erreur, réessaie');b.disabled=false;return}x._re=x._re.filter(function(z){return z!==p});toast('Priorité retirée');fin()});
   else sb.from('reperes').insert({email:em,type:'film_prio',texte:n,jour:jourLocal(),actif:true}).select().single().then(function(r){if(r&&r.error){toast('Erreur, réessaie');b.disabled=false;return}x._re=(x._re||[]).concat(r.data);toast('À filmer en priorité pour le prochain bilan');fin()})});
 function missionsCarte(){var c=$('#acc-missions');if(!c)return;c.hidden=true;if(!sb||MOI.role!=='eleve'||!MOI.email)return;
-  Promise.all([sb.from('missions').select('id,texte,fait_le').eq('email',MOI.email).eq('semaine_du',lundi(0)).order('id'),miFilmDonnees()]).then(function(rr){var r=rr[0],F=rr[1],l=(r&&r.data)||[];if(!l.length&&!F)return;c.hidden=false;
-    var n=l.filter(function(m){return m.fait_le}).length+(F&&F.f===F.N?1:0);$('#acc-missions-t').textContent='Tes missions de la semaine · '+n+'/'+(l.length+(F?1:0));
-    $('#acc-missions-l').innerHTML=miFilmHtml(F)+l.map(function(m){return '<label class="mi-l"><input type="checkbox" data-mi-fait="'+m.id+'"'+(m.fait_le?' checked':'')+'><span>'+esc(m.texte)+'</span></label>'}).join('')})}
+  Promise.all([sb.from('missions').select('id,texte,fait_le').eq('email',MOI.email).eq('semaine_du',lundi(0)).order('id'),miFilmDonnees()]).then(function(rr){var r=rr[0],F=rr[1],l=(r&&r.data)||[];if(!l.length)return;c.hidden=false;
+    var n=l.filter(function(m){return m.fait_le}).length;$('#acc-missions-t').textContent='Tes missions de la semaine · '+n+'/'+l.length;
+    $('#acc-missions-l').innerHTML=/* v370 (audit n° 10) : la ligne « Exercices à filmer » vit sur Missions seulement */l.map(function(m){return '<label class="mi-l"><input type="checkbox" data-mi-fait="'+m.id+'"'+(m.fait_le?' checked':'')+'><span>'+esc(m.texte)+'</span></label>'}).join('')})}
 document.addEventListener('change',function(e){var c=e.target.closest&&e.target.closest('[data-mi-fait]');if(!c||MOI.role!=='eleve')return;
   sb.from('missions').update({fait_le:c.checked?new Date().toISOString():null}).eq('id',+c.getAttribute('data-mi-fait')).then(function(r){toast(r&&r.error?'Erreur, réessaie':(c.checked?'Mission faite':'Mission à refaire'));if(!(r&&r.error)){missionsCarte();MI.t=0;if(document.body.dataset.vue==='demarrer')miRendu()}})});
 function prepaCarte(){var c=$('#acc-prepa');if(!c)return;c.hidden=true;if(!sb||MOI.role!=='eleve'||!MOI.email)return;
@@ -4234,7 +4265,7 @@ function viRendu(){var box=$('#co-videos');if(!box)return;var L=[];(CO.l||[]).fo
     '<div class="chips vi-c"><span class="soft" style="font-size:12px;align-self:center;margin-right:4px">Ranger par</span>'+chip('par','tous','Tout',VI.par)+chip('par','eleve','Élève',VI.par)+chip('par','exercice','Exercice',VI.par)+'</div>'+
     '<div class="chips vi-c">'+chip('tri','anciennes','Anciennes d\'abord',VI.tri)+chip('tri','recentes','Récentes d\'abord',VI.tri)+'</div>'+
     (F.length&&VI.par!=='tous'?viGroupes(F0,VI.par):F.length?'<div class="vi-l">'+F.map(function(o){var e=o.e;return '<div class="vi-it"><div><b>'+esc(o.x.prenom)+'</b> · '+esc(e.exercice||'Sans nom')+'<br><small class="soft">'+jourCourt(e.cree_le)+(e.note?' · « '+esc(e.note)+' »':'')+'</small>'+
-      (e.corrige_le?'<br><small>✓ '+esc((e.correction||'Corrigée').slice(0,120))+'</small>':'')+'</div>'+
+      (e.corrige_le?'<br><small>✓ '+esc((e.correction||'Corrigée').slice(0,120))+'</small>'+vu370Coach(e):'')+'</div>'+
       '<button type="button" class="btn small'+(e.corrige_le?' ghost':'')+'" data-rv="'+e.id+'" data-rve="'+esc(o.x.email)+'">'+(e.corrige_le?'Revoir':'Corriger')+'</button></div>'}).join('')+'</div>'
      :'<p class="soft" style="margin:12px 0 0">'+(VI.st==='acorriger'?'Aucune vidéo à corriger avec ces filtres.':'Aucune vidéo avec ces filtres.')+'</p>')}
 document.addEventListener('input',function(e){var t=e.target;if(t&&t.getAttribute&&t.getAttribute('data-vi')==='q'&&t.closest('#co-videos')){VI.q=t.value;var pos=t.selectionStart;viRendu();var n=$('#co-videos [data-vi=q]');if(n){n.focus();try{n.setSelectionRange(pos,pos)}catch(x){}}}});
@@ -4281,7 +4312,7 @@ function coCarte(x){
         '<div class="grid2"><label class="q"><span>Début</span><input type="date" data-k="date_debut" value="'+esc(x.date_debut||'')+'"></label>'+
         '<label class="q"><span>Durée</span><select data-k="duree_sem">'+[16,20,24,26].map(function(n){return '<option value="'+n+'"'+(n==x.duree_sem?' selected':'')+'>'+(n==26?'6 mois':n+' sem.')+'</option>'}).join('')+'</select></label></div>'+
         '<label class="q"><span>Lien de signature de son contrat (DocuSeal, tant qu\'il n\'a pas signé)</span><textarea data-k="lien_contrat" rows="1" class="url-ta" inputmode="url" spellcheck="false" placeholder="https://docuseal.com/s/…">'+esc(x.lien_contrat||'')+'</textarea></label>'+
-        '<label class="q"><span>Lien de son fichier de suivi (optionnel)</span><textarea data-k="lien_suivi" rows="1" class="url-ta" inputmode="url" spellcheck="false" placeholder="https://docs.google.com/…">'+esc(x.lien_suivi||'')+'</textarea></label>'+
+        (x.bascule?''/* v370 (audit n° 15) : pas de lien du Sheet pour un élève passé dans l'app */:'<label class="q"><span>Lien de son fichier de suivi (optionnel)</span><textarea data-k="lien_suivi" rows="1" class="url-ta" inputmode="url" spellcheck="false" placeholder="https://docs.google.com/…">'+esc(x.lien_suivi||'')+'</textarea></label>')+
         '<details class="co-et"><summary>Étapes « Démarrer » faites : '+Object.keys(x._f).length+'/'+ETAPES.length+'</summary><div class="chips">'+ETAPES.map(function(t){var m=x._m[t.id],qui=m?({eleve:'par l\'élève',auto:'par l\'app',coach:'par toi',verif:'vérification'}[m.par]||'')+' le '+new Date(m.quand).toLocaleDateString('fr-BE',{day:'numeric',month:'numeric'}):'';return '<label><input type="checkbox" data-et="'+esc(t.id)+'"'+(x._f[t.id]?' checked':'')+'><span>'+esc(t.t)+(qui?'<small class="co-qui">'+(m.coche?'Cochée ':'Décochée ')+esc(qui)+'</small>':'')+'</span></label>'}).join('')+'</div></details>'+
         coMissions(x)+coFilm(x)+coReperes(x)+coRemp(x)+coCats(x)+coForm(x)+coRgl(x)+coRappels(x)+coQe(x)+cppBouton(x)+coRecharge(x)+coNutri(x)+coPhotos(x)+coRepasPh(x)+coSuivi(x)+coCourbes(x)+coPaieEleve(x)+coPrepa(x)+
         '<details class="co-msg"><summary class="co-et-s">Écrire un message dans son app</summary><div class="stack" style="margin-top:10px"><textarea data-k="msg" maxlength="500" placeholder="Il le verra dans ses notifications."></textarea><button class="btn ghost small" type="button" data-co="msg">Envoyer dans l\'app</button></div></details>'+
@@ -4459,7 +4490,7 @@ function mvHtml(ex){var L=(ex||[]).filter(function(e){return e.video_url||e.corr
     ord.map(function(k){var l=G[k].slice().sort(function(a,b){return String(a.cree_le).localeCompare(String(b.cree_le))}),n=l.filter(function(e){return e.corrige_le&&Date.parse(e.corrige_le)>v}).length;
       return '<details class="mv-g"><summary><b>'+esc(k)+'</b><small class="soft">'+l.length+' vidéo'+(l.length>1?'s':'')+(n?' · <span class="mv-n">'+n+' nouvelle'+(n>1?'s':'')+'</span>':'')+'</small></summary>'+
         l.map(function(e){var nouv=e.corrige_le&&Date.parse(e.corrige_le)>v;return '<div class="mv-it"><small class="soft">'+jourCourt(e.cree_le)+(e.note?' · '+esc(e.note):'')+'</small>'+exVid(e)+
-          (e.corrige_le?'<p class="mv-c">'+(nouv?'<b class="mv-n">Nouveau</b> ':'')+'<b>Leni :</b> '+esc(e.correction||'Correction ci-dessous')+'</p>':'<p class="soft mv-c">En attente de correction</p>')+anBloc(e,0)+(e.synthese?'<p class="soft mv-c">Résumé : '+esc(e.synthese)+'</p>':'')+corRep(e)+'</div>'}).join('')+'</details>'}).join('')+'</details>'}
+          (e.corrige_le?'<p class="mv-c">'+(nouv?'<b class="mv-n">Nouveau</b> ':'')+'<b>Leni :</b> '+esc(e.correction||'Correction ci-dessous')+'</p>':(e.vu_coach_le?'<p class="soft mv-c vu370">Vu par Leni · correction à venir</p>':'<p class="soft mv-c">En attente de correction</p>'))+anBloc(e,0)+(e.synthese?'<p class="soft mv-c">Résumé : '+esc(e.synthese)+'</p>':'')+corRep(e)+'</div>'}).join('')+'</details>'}).join('')+'</details>'}
 function mbHtml(bl){var L=(bl||[]).filter(function(b){return b.semaine_du<lundi(0)||b.reponse||b.retour_url});if(!L.length)return '';
   return '<details class="card mv"><summary class="eyebrow">Mes bilans passés · '+L.length+'</summary>'+L.map(function(b){return '<div class="mv-it"><small class="soft">Semaine du '+jourCourt(b.semaine_du)+(b.poids?' · '+nb(b.poids)+' kg':'')+(b.seances!=null?' · '+b.seances+' séance'+(b.seances>1?'s':''):'')+'</small>'+(b.reponse?'<p class="mv-c"><b>Leni :</b> '+esc(b.reponse)+'</p>':'<p class="soft mv-c">'+(b.traite_le?'Réponse donnée en vidéo':'En attente de réponse')+'</p>')+rgRetourLien(b)+'</div>'}).join('')+'</details>'}
 document.addEventListener('toggle',function(e){var d=e.target;if(!d||d.id!=='su-mv'||!d.open)return;store('lf-cor-vu:'+(MOI.email||''),String(Date.now()));if(typeof badgesMaj==='function')badgesMaj()},true);
@@ -5083,7 +5114,7 @@ var JB_C=0;function suiviRendu(){sbEcoute();assEleve();if(!JB_C&&MOI.role==='ele
     var sec=SU_ONG,TS={entrainement:['Entraînement',''],nutrition:['Ma nutrition',''],bilan:['Ma semaine','']};
     if(sec&&ph){$('h1',ph).textContent=TS[sec][0];/* v310 (Leni 12/12) : le titre du haut suit l'onglet ouvert (Séance affichait « Ma semaine ») */var st2=$('[data-brand="sousTitre"]'),ta2=$('.tabs a[data-tab="suivi-'+sec+'"]');if(st2&&ta2&&MOI.role==='eleve'){var l2=Array.prototype.filter.call(ta2.childNodes,function(n){return n.nodeType===3}).map(function(n){return n.textContent}).join('').trim();if(l2){st2.textContent=l2;st2.classList.add('ong')}}$('.lede',ph).textContent=TS[sec][1]}
     CS.EX=ex;var carnet=csCarte(pe,SLx);
-    var corps=sec==='entrainement'?carnet+(csCours()&&!CS.mini?prog.replace('<div class="card" id="su-prog">','<div class="card" id="su-prog" hidden>'):prog):sec==='nutrition'?(pn?'':nut)+nutJour+'<div id="ja" class="card"><p class="soft">Chargement…</p></div>':sec==='bilan'?poids+jour+bil+mvHtml(ex)+mbHtml(bl)+pgrHtml(me,SLx,nPrev):poids+jour+carnet+bil+pgrHtml(me,SLx,nPrev)+prog+nut+nutJour;
+    var corps=sec==='entrainement'?(csCours()&&!CS.mini?prog.replace('<div class="card" id="su-prog">','<div class="card" id="su-prog" hidden>'):prog)+carnet/* v370 (audit n° 4, go Leni 18/12) : le programme du jour et « Commencer » d'abord, le carnet replié dessous */:sec==='nutrition'?(pn?'':nut)+nutJour+'<div id="ja" class="card"><p class="soft">Chargement…</p></div>':sec==='bilan'?poids+jour+bil+mvHtml(ex)+mbHtml(bl)+pgrHtml(me,SLx,nPrev):poids+jour+carnet+bil+pgrHtml(me,SLx,nPrev)+prog+nut+nutJour;
     corps=rgFiltre(corps);
     box.innerHTML=corps;
     if(sec==='nutrition'){JA.pn=pn||null;jaRendu()}
@@ -6229,7 +6260,7 @@ function rgFort(t){return /^(Bilan non rendu|App pas ouverte|Poids |Énergie|Som
 function alertesRendu(l){var box=$('#co-alertes');if(!box)return;
   var r=l.filter(function(x){return x.actif}).map(function(x){var s=signaux(x);return {x:x,s:s,k:s.join('|').slice(0,300)}}).filter(function(o){return o.s.length>=2}).sort(function(a,b){return b.s.length-a.s.length});
   var nv=r.filter(function(o){return AVU[o.x.email+'|'+o.k]}).length;r=r.filter(function(o){return !AVU[o.x.email+'|'+o.k]});
-  box.hidden=false;box.innerHTML='<div class="eyebrow">Élèves à surveiller · '+(r.length||'aucun')+'</div><p class="soft" style="font-size:12px;margin:4px 0 0">Une alerte seulement quand au moins 2 signaux se croisent (app, formation, missions, bilans, poids, diète). WhatsApp s\'ajoutera aux signaux à la bascule.</p>'+
+  box.hidden=false;box.innerHTML='<div class="eyebrow">Élèves à surveiller · '+(r.length||'aucun')+'</div>'+
     r.map(function(o){return '<div class="al"><b>'+esc(o.x.prenom)+'</b>'+(o.x.test?' <span class="pa-s">faux élève</span>':'')+' · '+o.s.length+' signaux <button class="lien" type="button" data-av="'+esc(o.x.email)+'" data-avk="'+esc(o.k)+'" style="float:right">Marquer comme vu</button><div class="chips">'+o.s.slice(0,4).map(function(t){return '<span'+(rgFort(t)?' class="fort"':'')+'>'+esc(t)+'</span>'}).join('')+'</div>'+
       (o.s.length>4?'<details class="al-plus"><summary>+ '+(o.s.length-4)+' autre'+(o.s.length>5?'s':'')+'</summary><div class="chips">'+o.s.slice(4).map(function(t){return '<span>'+esc(t)+'</span>'}).join('')+'</div></details>':'')+
       (o.s.det&&o.s.det.length>1?'<details class="al-plus"><summary>Voir les '+o.s.det.length+' exercices</summary><p class="soft" style="font-size:13px;margin:4px 0 0">'+o.s.det.map(esc).join(' · ')+'</p></details>':'')+'</div>'}).join('')+(nv?'<p class="soft" style="font-size:12px;margin:8px 0 0">'+nv+' alerte'+(nv>1?'s':'')+' déjà vue'+(nv>1?'s':'')+'. Elle'+(nv>1?'s':'')+' revien'+(nv>1?'nent':'t')+' si un signal change.</p>':'')}
@@ -6282,7 +6313,7 @@ function biTextes(b){var R=biParse(b.ressenti);if(!R.bl.length)return '<p class=
 /* Cases « note moyenne + jours renseignés » (comme Fitbrothers) : saisies du jour sur les 7 jours du bilan, puis notes du bilan, puis notes reprises du Sheet */
 function biCouleur(v,sur,inv){var r=v/sur;if(inv)r=1-r;return r>=.7?'ok':r>=.5?'moy':'bas'}
 function biNotes(x,b){var f=biFen(b),J=(x._sj||[]).filter(function(j){return j.jour>=f.deb&&j.jour<=f.fin}),pr=(x._bi||[]).filter(function(y){return y.semaine_du<b.semaine_du})[0]||{},C=[],vu={};
-  var add=function(k,lab,val,sous,cl,av){vu[k]=1;C.push('<span class="bi-n '+(cl||'')+'"><small>'+lab+'</small><b>'+val+'</b><em>'+sous+'</em>'+(av?'<small class="bi-av">sem. dern. '+av+'</small>':'')+'</span>')};
+  var add=function(k,lab,val,sous,cl,av){vu[k]=1;C.push('<span class="bi-n '+(cl||'')+'" data-k="'+esc(k)+'"><small>'+lab+'</small><b>'+val+'</b><em>'+sous+'</em>'+(av?'<small class="bi-av">sem. dern. '+av+'</small>':'')+'</span>')};
   var D=[['sommeil_h','Sommeil','h',1,null],['energie','Énergie','/5',1,5],['moral','Moral','/5',1,5],['stress','Stress','/5',1,5,1],['satiete','Satiété','/5',1,5],['eau_l','Eau','L',1,null],['pas','Pas','',0,null],['cardio_min','Cardio','min',0,null,0,1],['kcal','Calories','kcal',0,null]];
   var W={energie:'Énergie',sommeil:'Sommeil',digestion:'Digestion',faim:'Faim',appreciation:'Appréciation',libido:'Libido',rapport_alim:'Alimentation'},f5=function(v){return v?v+'/5':''};
   D.forEach(function(d){var v=J.map(function(j){return j[d[0]]}).filter(function(v){return v!==null&&v!==undefined&&v!==''&&!isNaN(+v)}).map(Number);if(!v.length)return;
@@ -6650,9 +6681,10 @@ function jourRendu(l,pal,dem,nRev){var box=$('#co-jour');if(!box)return;var T={}
     it.push('<div class="co-j" data-go="eleves" role="link" tabindex="0" style="cursor:pointer"><span class="pa-s ko">Appel</span><div><b>'+esc(P[d.email]||d.email)+'</b> · '+esc(MOTIF_NOM[d.motif]||d.motif)+(det?'<small>'+esc(det)+'</small>':'')+'</div><button class="lien" type="button" data-da="'+d.id+'">Traité</button></div>')});
   l.filter(function(x){return x.actif&&!x.test}).forEach(function(x){var f=finSuivi(x);if(!f)return;var j=joursAvant(f);
     if(j<=30)it.push('<div class="co-j" data-go="eleves" role="link" tabindex="0" style="cursor:pointer"><span class="pa-s ko">Fin</span><div><b>'+esc(x.prenom)+'</b> · '+(j<0?'suivi terminé le '+dateFr(f):'fin le '+dateFr(f)+', dans '+j+' j')+'<small>Renouvellement : 50 €/mois autonomie ou 200 €/mois complet</small></div><span></span></div>')});
+  /* v370 (audit n° 13, go Leni 18/12) : les paiements vivent dans Finances seulement (pastille sur l'onglet) ; compté ici pour la pastille, plus affiché */
   (pal||[]).filter(function(x){return !x.paye_le&&x.echeance<auj&&!T[x.email]}).forEach(function(x){it.push('<div class="co-j" data-go="paiements" role="link" tabindex="0" style="cursor:pointer"><span class="pa-s ko">Paiement</span><div><b>'+esc(P[x.email]||x.email)+'</b> · '+euros(x.montant)+' du '+esc(jourFr(x.echeance))+'</div><span></span></div>')});
   if(nRev)it.push('<div class="co-j" data-go="bilans" role="link" tabindex="0" style="cursor:pointer"><span class="pa-s">Formation</span><div>'+nRev+' exercice'+(nRev>1?'s':'')+' à revoir au bilan</div><span></span></div>');
-  window.AF_RET=it.filter(function(h){return h.indexOf('>Paiement<')>0}).length;afPastilles();
+  window.AF_RET=it.filter(function(h){return h.indexOf('>Paiement<')>0}).length;afPastilles();it=it.filter(function(h){return h.indexOf('>Paiement<')<0});
   box.hidden=false;box.innerHTML='<div class="eyebrow">À traiter aujourd\'hui · '+(it.length||'rien')+'</div>'+(it.length?it.join(''):'<p class="soft" style="margin:6px 0 0">Rien d\'urgent. Bonne journée.</p>')}
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-da]');if(!b||MOI.role!=='coach')return;
   sb.from('demandes_appel').update({traite_le:new Date().toISOString()}).eq('id',+b.getAttribute('data-da')).then(function(r){toast(r&&r.error?'Erreur, réessaie':'Demande traitée');if(!(r&&r.error))b.closest('.co-j').remove()})});
@@ -10519,6 +10551,60 @@ function dem369Coche(){if(done.depart||MOI.role!=='eleve'||APERCU)return;done.de
 chargerEtapes=(function(f){return function(){try{dem369Adapte()}catch(z){}var p=f.apply(this,arguments);try{(p&&p.then?p:Promise.resolve()).then(function(){setTimeout(dem369Verif,400)})}catch(z){}return p}})(chargerEtapes);
 qeFin=(function(f){return function(){var p=f.apply(this,arguments);try{(p&&p.then?p:Promise.resolve()).then(function(){if(DEM369)dem369Coche()},function(){})}catch(z){}return p}})(qeFin);
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href="#qe-depart"]');if(!a)return;e.preventDefault();qeRevoir()},true);
+/* v370 (Leni 18/12, audit n° 2 : « la saisie du jour, je suis d'accord de la diminuer ») : Ma journée légère par défaut.
+   Sans réglage posé par Leni pour l'élève : moral, stress (passe dans le bilan de la semaine) et « plan respecté » (l'app calcule l'adhésion) retirés ;
+   digestion et selles seulement pour un athlète en prépa (reglages.statut='prepa'). Un réglage coché par Leni dans la fiche passe toujours avant. */
+var J370_OFF={moral:1,stress:1,plan:1},J370_PREPA={digestion:1,transit:1};
+rgJOn=(function(f){return function(k,e){if(!e&&!rgOn())return f.apply(this,arguments);var j=rgDe(e||MOI.eleve).journal;if(j&&typeof j[k]==='boolean')return j[k];
+  if(J370_OFF[k])return false;if(J370_PREPA[k])return rgDe(e||MOI.eleve).statut==='prepa';return f.apply(this,arguments)}})(rgJOn);
+/* v370 : l'onglet ouvert est noté sur la fiche (pour masquer les chiffres en double dans le bilan) ;
+   n° 18 : la case « Pour le bilan du … » n'apparaît plus que si elle contient déjà des notes, le Pense-bête est la case unique */
+cppOnglet=(function(f){return function(o){var r=f.apply(this,arguments);try{if(CPP.node)CPP.node.setAttribute('data-ong370',CPP.ong||o||'')}catch(z){}return r}})(cppOnglet);
+cppOuvre=(function(f){return function(em,ong){var r=f.apply(this,arguments);try{if(CPP.node)CPP.node.setAttribute('data-ong370',CPP.ong||'')}catch(z){}return r}})(cppOuvre);
+cppPb=(function(f){return function(){var r=f.apply(this,arguments);try{var c=CPP.node&&$('[data-cpp-pbc]',CPP.node),t=c&&$('textarea',c);if(c)c.classList.toggle('v370-vide',!t||!String(t.value||'').trim())}catch(z){}return r}})(cppPb);
+/* v370 (audit n° 6, go Leni 18/12) : sur la fiche d'un élève passé dans l'app, « Notifications non activées » quand il ne les a pas activées */
+function nt370H(x,h){if(x&&!x.moi&&(x.bascule||x.test)&&!x._push)h=h.replace(/(<div class="cpp-who">[\s\S]*?<\/small>)/,'$1<small class="nt370">Notifications non activées</small>');return h}
+cppNav=(function(f){return function(x){var h=f.apply(this,arguments);try{h=nt370H(x,h)}catch(z){}return h}})(cppNav);
+/* v370 (audit n° 12, go Leni 18/12) : un seul écran de bilan. L'onglet Bilan montre toujours le dernier bilan reçu
+   (même déjà traité, même sans bilan en attente : c'était l'ancien « Faire le bilan » de Physique et posing, qui mène maintenant ici).
+   + bouton « Voir comme l'élève » dans le menu de gauche de la fiche (Leni : « facilement atteignable »). */
+function b370Fixe(em){if(em&&typeof B12F==='object')B12F[em]=1}
+cppOnglet=(function(f){return function(o){try{if(o==='bilan')b370Fixe(CPP.em)}catch(z){}return f.apply(this,arguments)}})(cppOnglet);
+cppOuvre=(function(f){return function(em,ong){try{b370Fixe(em)}catch(z){}return f.apply(this,arguments)}})(cppOuvre);
+document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('.cpp [data-b12f]');if(!t)return;e.stopImmediatePropagation();e.preventDefault();b370Fixe(t.getAttribute('data-b12f'));try{BV365='bi'}catch(z){}cppOnglet('bilan')},true);
+function voir370H(x,h){if(x&&!x.moi&&(x.bascule||x.test))h=h.replace('<div class="cpp-navb">','<div class="cpp-navb"><button type="button" class="cpp-voir370" data-voir="'+esc(x.email)+'"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Voir comme l\u2019élève</button>');return h}
+cppNav=(function(f){return function(x){var h=f.apply(this,arguments);try{h=voir370H(x,h)}catch(z){}return h}})(cppNav);
+/* v370 (audit n° 3, go Leni 18/12) : « Vu par Leni » côté élève, « Vu par l'élève » côté coach.
+   - Vidéo d'exécution : executions.vu_coach_le posé quand Leni ouvre la vidéo ; l'élève voit « Vu par Leni · correction à venir ».
+   - Correction : executions.correction_vu_le posé par la fonction lf_vu('exec', id) quand l'élève a la correction sous les yeux ; Leni voit « Vu par l'élève le … ».
+   - Retour de bilan : il part dans la Discussion, où « lu » existe déjà ; l'onglet Bilan du coach montre « Vu par l'élève le … » d'après ce message. */
+function vu370Date(d){return new Date(d).toLocaleDateString('fr-BE',{day:'numeric',month:'short'})}
+function vu370Coach(e){return e&&e.corrige_le?(e.correction_vu_le?'<br><small class="vu370">Vu par l\u2019élève le '+vu370Date(e.correction_vu_le)+'</small>':'<br><small class="soft vu370">Pas encore vu par l\u2019élève</small>'):''}
+var VU370={};
+function vu370Marque(id){if(!id||VU370[id]||APERCU||!sb||MOI.role!=='eleve')return;VU370[id]=1;(typeof sb.rpc==='function'?sb.rpc('lf_vu',{t:'exec',i:id}):Promise.resolve()).then(function(){},function(){})}
+corRep=(function(f){return function(e){var h=f.apply(this,arguments);try{if(e&&e.id&&e.corrige_le&&!e.correction_vu_le)setTimeout(function(){vu370Marque(e.id)},1500)}catch(z){}return h}})(corRep);
+rvOuvre=(function(f){return function(id,em){var r=f.apply(this,arguments);try{if(!APERCU&&sb&&MOI.role==='coach'){var x=(CO.l||[]).filter(function(y){return y.email===em})[0],e=x&&(x._ex||[]).filter(function(z){return z.id===id})[0];
+  if(e&&!e.vu_coach_le){e.vu_coach_le=new Date().toISOString();sb.from('executions').update({vu_coach_le:e.vu_coach_le}).eq('id',id).is('vu_coach_le',null).then(function(){},function(){})}}}catch(z){}return r}})(rvOuvre);
+function vu370Bilan(){var n=CPP.node,x=cppX();if(!n||!x||MOI.role!=='coach'||!sb)return;var t=$('[data-bi7t]',n);if(!t||$('.vu370b',t))return;var b=(x._bi||[]).filter(function(z){return z.id===BO})[0];if(!b||!b.traite_le)return;
+  var deb='Ton bilan de la semaine du '+jourCourt(b.semaine_du);t.insertAdjacentHTML('beforeend','<p class="soft vu370b" style="font-size:12px;margin:4px 0 0"></p>');var p=$('.vu370b',t);
+  sb.from('messages').select('lu_le,cree_le').eq('email',x.email).eq('de','coach').like('texte',deb+'%').order('cree_le',{ascending:false}).limit(1).then(function(r){var m=r&&r.data&&r.data[0];if(!p.isConnected)return;
+    p.textContent=!m?'Retour pas encore envoyé dans la Discussion':m.lu_le?'Retour vu par l\u2019élève le '+vu370Date(m.lu_le):'Retour envoyé, pas encore vu par l\u2019élève'},function(){})}
+bi7Pose=(function(f){return function(){var r=f.apply(this,arguments);try{vu370Bilan()}catch(z){}return r}})(bi7Pose);
+/* v370 (audit n° 11, Leni 18/12 : « l'émission que je crée et que je coche moi, évidemment, oui » + « la liste des exercices que je pourrais cocher aussi, juste à côté ») :
+   dans l'onglet Bilan, sous le bilan : « Missions de la semaine » ouvert (ajout manuel) et, à côté, les exercices à filmer (priorités cochables).
+   Les missions proposées d'après le retour vidéo viendront avec le résumé de transcription (À FAIRE, voir le cahier des charges). */
+function mi370Pose(){var n=CPP.node,x=cppX();if(!n||!x||x.moi||MOI.role!=='coach')return;var cb=$('.cpp-cb[data-cpp-p="bilan"]',n)||$('[data-cpp-p="bilan"]',n);if(!cb)return;
+  var o=$('.mi370',cb);if(o&&o.getAttribute('data-em')===x.email&&o.getAttribute('data-n')===String((x._mi||[]).length))return;if(o)o.remove();
+  var fi='';try{fi=coFilm(x,true)||''}catch(z){}
+  cb.insertAdjacentHTML('beforeend','<section class="mi370" data-em="'+esc(x.email)+'" data-n="'+(x._mi||[]).length+'"><h3>Pour la semaine prochaine</h3><div class="mi370-g"><div>'+coMissions(x).replace('<details class="co-et"','<details class="co-et" open')+'</div><div>'+(fi||'<p class="soft">Pas de programme d\u2019entraînement actif.</p>')+'</div></div></section>')}
+bi7Pose=(function(f){return function(){var r=f.apply(this,arguments);try{mi370Pose()}catch(z){console.error(z)}return r}})(bi7Pose);
+/* v370 (Leni 18/12, capture : « l'onglet Bilan n'est pas dispo » sur sa propre fiche) : il n'avait encore envoyé aucun bilan, l'onglet restait vide sous le chrono.
+   Sans bilan reçu, l'onglet le dit ; sur sa propre fiche, un bouton ouvre son espace athlète (Ma semaine) pour remplir son bilan. */
+function bi370Vide(){var n=CPP.node,x=cppX();if(!n||!x||MOI.role!=='coach')return;var cb=$('.cpp-cb[data-cpp-p="bilan"]',n)||$('[data-cpp-p="bilan"]',n);if(!cb)return;var o=$('.bi370v',cb),vide=!(x._bi||[]).length;
+  if(!vide){if(o)o.remove();return}if(o)return;
+  cb.insertAdjacentHTML('afterbegin','<div class="card bi370v"><h3 style="margin:0 0 6px">'+(x.moi?'Tu n\u2019as pas encore envoyé de bilan':'Pas encore de bilan reçu')+'</h3><p class="soft" style="margin:0 0 10px">'+(x.moi?'Remplis-le dans ton espace athlète, onglet Ma semaine. Il arrive ici dès qu\u2019il est envoyé.':esc(x.prenom||'L\u2019élève')+' n\u2019a encore envoyé aucun bilan depuis l\u2019app.')+'</p>'+(x.moi?'<button type="button" class="btn small" data-athlete>Remplir mon bilan</button>':'')+'</div>')}
+bi7Pose=(function(f){return function(){var r=f.apply(this,arguments);try{bi370Vide()}catch(z){console.error(z)}return r}})(bi7Pose);
+cppOnglet=(function(f){return function(o){var r=f.apply(this,arguments);try{if(o==='bilan')bi370Vide()}catch(z){}return r}})(cppOnglet);
 </script>
 <!--shell-->
 </body>
