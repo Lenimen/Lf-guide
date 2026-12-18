@@ -458,16 +458,14 @@ for(const W of [1280,390]){const p=await b.newPage({viewport:{width:W,height:900
     const P=entProgEx({sl:[{jour:'2026-11-02',exercice:'Curl',series:[{kg:5,reps:12}]},{jour:'2026-11-30',exercice:'Curl',series:[{kg:7.5,reps:9},{kg:5,reps:12}]}]},'2026-10-01')[0];if(!P||Math.round(P.pc)!==39||P.z.kg!==7.5)q.push('progression : 5 × 12 → 7,5 × 9 ne donne pas +39 %');
     return q}));
   {const ok=await p.evaluate(()=>{cppOuvre('b@exemple.com','entr');ENT.w['b@exemple.com']='2026-11-23';ENT.pp['b@exemple.com']=26;const n=document.querySelectorAll('.cpp [data-cpp-p=entr] .ent-nav [data-ent-o]').length;return n});if(ok!==2)o.push('entraînement : '+ok+' sous-onglets au lieu de 2 (Programme + Banque dans le menu ; séances et progression dans Suivi)');
-    for(const k of ['semaine','hist','progr','vol','ress','banque']){await p.evaluate(k=>{if(k==='banque'){BQ_NEUF=false;BQ=[{id:'a',n:'Leg curl assis',m:'Ischios',mat:'Machine',mq:'Gym80'},{id:'b',n:'Hip thrust',m:'Fessiers',mat:'Barre'}]}const M={semaine:'seances',hist:'seances',ress:'seances',progr:'progr',vol:'progr',banque:'banque'};if(k==='banque'){cppOnglet('entr');document.querySelector('.cpp [data-cpp-p=entr] [data-ent-o="banque"]').click()}else{cppOnglet('tableau');svPose();document.querySelector('.cpp [data-sv-o="'+M[k]+'"]').click()}},k);await p.waitForTimeout(900);
+    for(const k of ['semaine','progr','vol','banque']){await p.evaluate(k=>{if(k==='banque'){BQ_NEUF=false;BQ=[{id:'a',n:'Leg curl assis',m:'Ischios',mat:'Machine',mq:'Gym80'},{id:'b',n:'Hip thrust',m:'Fessiers',mat:'Barre'}]}const M={semaine:'seances',hist:'seances',ress:'seances',progr:'progr',vol:'progr',banque:'banque'};if(k==='banque'){cppOnglet('entr');document.querySelector('.cpp [data-cpp-p=entr] [data-ent-o="banque"]').click()}else{cppOnglet('tableau');svPose();document.querySelector('.cpp [data-sv-o="'+M[k]+'"]').click()}},k);await p.waitForTimeout(900);
       const r=await p.evaluate(([k,W])=>{const q=[],M={semaine:'seances',hist:'seances',ress:'seances',progr:'progr',vol:'progr',banque:'banque'},pan=document.querySelector('.cpp [data-ent-p="'+M[k]+'"]');if(!pan||pan.hidden||!pan.offsetHeight)return ['vide'];if(document.querySelector('.cpp [data-ent-p="prog"]').offsetHeight)q.push('le programme reste affiché');
         if(document.documentElement.scrollWidth>innerWidth+1)q.push('la page déborde en largeur');
         [...pan.querySelectorAll('*')].forEach(e=>{if(e.closest('.ent-tw,.vt-2,table'))return;const b=e.getBoundingClientRect();if(b.width&&b.right>innerWidth+2)q.push('déborde : '+(e.className||e.tagName))});
         const t=pan.textContent;
-        if(k==='semaine'&&(pan.querySelectorAll('.ent-d').length!==7||!pan.querySelector('.ent-s')))q.push('semaine : jours ou séances absents');
-        if(k==='hist'&&(!pan.querySelector('.ent-s')||!pan.querySelector('[data-ent-hf]')))q.push('historique : séances ou filtre absents');
+        if(k==='semaine'&&(!pan.querySelector('.lb-nav')||!(pan.querySelector('.lb-wrap table .lb-ex')||(pan.querySelector('.lb-libres')&&pan.querySelector('.lb-libres').children.length))))q.push('séances : carnet façon Sheet absent (séances du programme ou séances libres)');
         if(k==='progr'&&!/100 × 8\s*→\s*109 × 8/.test(t))q.push('progression : Squat hack 100 × 8 → 109 × 8 absent');
         if(k==='vol'&&(!/Quadriceps/.test(t)||!pan.querySelector('.ent-bars')))q.push('volume : groupe Quadriceps ou historique 6 semaines absent');
-        if(k==='ress'&&(!/Sommeil/.test(t)||pan.querySelectorAll('.ent-rt tr').length<8))q.push('ressenti : tableau absent');
         if(k==='banque'&&pan.querySelectorAll('.bq-i').length!==2)q.push('banque : liste absente');
         return [...new Set(q)].slice(0,5)},[k,W]);
       await p.screenshot({path:path.join(OUT,'cpp-'+W+'-ent-'+k+'.png')});r.forEach(x=>o.push('entraînement '+k+' : '+x))}
@@ -697,6 +695,19 @@ for(const W of [390,1280]){const p=await b.newPage({viewport:{width:W,height:900
      const cv=document.querySelector('.co-vue');if(cv&&getComputedStyle(cv).display!=='none')o.push('v354 : carte « Voir l\'app comme » encore dans les Réglages (doublon du menu du haut)')}
     /* v355 (Leni 17/12) : qui a installé le raccourci Santé */
     {if(!document.getElementById('co-rac')||typeof racEtat!=='function')o.push('v355 : carte « Raccourci Santé » absente de Mes élèves');else{const l0=RAC.l;RAC.l={'z@x':{cree_le:'2026-12-08T10:00:00Z',dernier_envoi:null}};if(racEtat('z@x').k!==2||racEtat('y@x').t!=='Pas installé')o.push('v355 : état du raccourci faux');RAC.l=l0}}
+    /* v365 (Leni 18/12) : Séances en carnet, onglet Bilan à part, photos de l'ancienne à la récente, bouton clair/sombre dans la fiche */
+    {if(typeof lbHtml!=='function'||typeof lbHaut!=='function'||lbHaut('8-12')!==12)o.push('v365 : carnet des séances absent');
+     if(typeof bv365Maj!=='function'||String(cppNav).indexOf('data-v365')<0)o.push('v365 : pas d\'onglet Bilan séparé de Physique et posing');
+     if(typeof th365Pose!=='function')o.push('v365 : pas de bouton clair/sombre dans la fiche');
+     {const g=document.createElement('div');g.className='phx-g';document.body.appendChild(g);if(getComputedStyle(g).direction!=='rtl')o.push('v365 : photos encore de la plus récente (gauche) à la plus ancienne');g.remove()}}
+    /* v366 (Leni 18/12) : recherche de leçon par mot-clé, préremplie avec les douleurs ; un seul bouton Retour vidéo + barre flottante */
+    {const T="code:'C03',title:'Exécuter',time:'1',lessons:[{t:\"Ton échauffement\",html:\"<p>Prépare la tâche.</p>\"}]},{code:'S11',f:2,draft:true,title:'Bien-être',lessons:[{t:\"La mobilité\",html:\"<p>Étirements du bas du dos : un mouvement</p>\"}]}";
+     if(typeof consIndex!=='function'||typeof consCherche!=='function')o.push('v366 : recherche de leçon absente');else{const L=consIndex(T),R=consCherche(L,'Bas du dos (gêne)'),E=consCherche(L,'echauffement');
+      if(L.length!==2||!R.length||R[0].l.code!=='S11'||!R[0].l.d)o.push('v366 : « bas du dos » ne trouve pas la leçon par son contenu');if(!E.length||E[0].l.code!=='C03')o.push('v366 : recherche sans accent ratée');if(consCherche(L,'lombaires')[0]?.l.code!=='S11')o.push('v366 : synonyme lombaires → bas du dos absent')}
+     if(typeof rv6Ouvre!=='function'||typeof rv6Barre!=='function')o.push('v366 : bouton Retour vidéo unique absent');
+     if(!/data-mg-res6/.test(msgResSel()))o.push('v366 : la Discussion garde l\'ancien menu Module ou ressource');
+     {const r0=RECS[999];RECS[999]=[{part:1,s:65,u:'blob:x',mime:'video/webm'}];const h=recPret(999);RECS[999]=r0;if(/data-rec-env/.test(h)||!/class="btn ghost small"[^>]*download|download[^>]*class="btn/.test(h.replace(/href="[^"]*"/,'')))o.push('v366 : la vidéo du bilan garde « Envoyer à l\'élève » ou des liens au lieu de boutons')}
+     if(typeof cpl6Dot!=='function'||typeof cpl6Sale!=='function')o.push('v366 : pas de point ni de question claire quand le plan n\'est pas enregistré')}
     /* v364 (Leni 17-18/12) : semaines du tableau calées sur le jour de bilan, Conseiller une leçon, dessin au-dessus de la fiche */
     {const R=tdbCalc({_jb:3,prenom:'T'},{me:[{jour:'2026-12-16',poids:66}],bi:[],sj:[],ja:[],pn:[],sl:[]});const w=R.sem.filter(x=>x.moy!==null)[0];if(!w||w.k!=='2026-12-10')o.push('v364 : semaine du tableau pas calée sur le bilan du mercredi ('+(w&&w.k)+')');
      const lab=tdbLignes(R,{}).filter(l=>l.jour).map(l=>l.lab).join(',');if(lab!=='Jeu,Ven,Sam,Dim,Lun,Mar,Mer')o.push('v364 : jours du tableau '+lab);
@@ -956,7 +967,7 @@ for(const W of [390,1280]){const p=await b.newPage({viewport:{width:W,height:900
     if(f.scrollHeight>2.2*innerHeight)o.push('fiche encore trop longue ('+f.scrollHeight+' px)');
     cppOnglet('entr');const rp=document.querySelector('.cpp .pg-rpl');if(!rp||!rp.querySelector('svg')||/Replier/.test(rp.textContent))o.push('pas de petite flèche pour déplier / replier un exercice (Leni 11/12)');cppOnglet('fiche');
     /* v263 (Leni 11/12 23 h 52) : plus d'onglet Fiche, nom = Infos, Messages dans le menu, missions dans Bilan, rappels dans Entraînement, toast visible */
-    {const n=document.querySelector('.cpp'),T=[...n.querySelectorAll('.cpp-o [data-cpp-o]')].map(b=>b.getAttribute('data-cpp-o'));if(T.join()!=='fiche,bilan,tableau,entr,nutri,obj,msg')o.push('menu de l\'élève pas réparti ('+T.join()+')');
+    {const n=document.querySelector('.cpp'),T=[...n.querySelectorAll('.cpp-o [data-cpp-o]')].map(b=>b.getAttribute('data-cpp-o'));if([...new Set(T)].join()!=='fiche,bilan,tableau,entr,nutri,obj,msg'||T.filter(k=>k==='bilan').length!==2)o.push('menu de l\'élève pas réparti ('+T.join()+')');
       if([...n.querySelectorAll('.cpp-o button')].some(b=>/^\s*Fiche\s*$/.test(b.textContent)))o.push('onglet Fiche encore là');
       if(!n.querySelector('[data-cpp-p=bilan] [data-cpp-slot=bilan]')||!/Missions de la semaine/.test(n.querySelector('[data-cpp-p=bilan]').textContent))o.push('missions pas dans Bilan');
       if(!/Prochain point de contrôle : semaine \d+/.test(n.querySelector('[data-cpp-p=entr]').textContent)||n.querySelector('[data-cpp-p=entr] [data-rvs],[data-cpp-p=entr] [data-co=rc-ajout]'))o.push('point de contrôle pas automatique dans Entraînement (Leni 12/12 : toutes les 8 semaines, sans champ)');
