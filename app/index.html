@@ -1704,6 +1704,9 @@ body[data-role=coach]:not([data-tasub=contenu]) #co-contenu{display:none!importa
 .fg2-d,.fg2-c{display:flex;align-items:center;gap:6px;height:20px;min-width:0}.fg2-d{justify-content:flex-end;border-right:1.5px solid rgba(25,46,51,.35);padding-right:2px}.fg2-c{padding-left:2px}
 .fg2-r.per .fg2-d{justify-content:flex-start;border-right:0;border-left:1.5px solid rgba(25,46,51,.35);flex-direction:row-reverse;padding:0 0 0 2px}
 .fg2-v{font-size:11px;color:var(--doux);white-space:nowrap;font-variant-numeric:tabular-nums}
+.bk-res{font-size:13px;align-self:center}.bk-res.ok{color:#2E7D4F}.bk-res.ko{color:#A4581C}.bk-sp{display:inline-block;width:12px;height:12px;margin-right:6px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;vertical-align:-2px;animation:bksp .7s linear infinite}@keyframes bksp{to{transform:rotate(360deg)}}
+/* v367 (Leni 18/12 : la barre de juillet dépassait sur le mois) : la barre laisse la place du montant, Perso part du trait à gauche */
+i.fg2-bd:not(.coupe),i.fg2-bc:not(.coupe){max-width:calc(100% - 64px)}.fg2-r.per .fg2-d{justify-content:flex-end!important;overflow:hidden}
 i.fg2-bd,i.fg2-bc{display:flex;height:14px;border-radius:3px;min-width:2px;position:relative;overflow:hidden;flex:none}
 i.fg2-bd{background:#C8642D;justify-content:flex-start}i.fg2-bc{background:#192E33}
 i.fg2-av{display:block;height:100%;background:#E7B394}i.fg2-pe{display:block;height:100%;background:#8A5A3B}
@@ -10453,6 +10456,21 @@ cppFerme=(function(f){return function(){var sale=cpl6Sale(),x=cppX();if(!sale||!
 biVersDiscussion=(function(f){return function(id){try{var E=biEleve(id),em=E&&E.x&&E.x.email;if(em){BT.pause[em]=1;BT.env=BT.env||{};BT.env[em]=1;if(BT.em===em)btArrete();if(CPP.node&&CPP.em===em&&CPP.node.querySelector('.bt'))btPose()}}catch(z){}return f.apply(this,arguments)}})(biVersDiscussion);
 btBloc=(function(f){return function(em){var h=f.apply(this,arguments);if(BT.env&&BT.env[em]&&BT.pause[em])h=h.replace('>En pause ·','>Arrêté : retour envoyé ·');return h}})(btBloc);
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-btc="reprise"]');if(!b)return;var w=b.closest('[data-bt-em]');if(w&&BT.env)delete BT.env[w.getAttribute('data-bt-em')]},true);
+/* v367 (Leni 18/12 : « pas de confirmation ni de logo de chargement, j'ai peut-être appuyé plusieurs fois ») : Mettre à jour maintenant = chargement visible, un seul appui, résultat écrit sous le bouton */
+var BK367={en:false,res:null};
+function bk367Res(){var b=document.querySelector('#co-crelan [data-bk-sync]');if(!b)return;var a=b.parentNode,p=a.querySelector('.bk-res');if(!p){a.insertAdjacentHTML('beforeend','<span class="bk-res" role="status" aria-live="polite"></span>');p=a.querySelector('.bk-res')}
+  if(BK367.en){b.disabled=true;b.innerHTML='<span class="bk-sp" aria-hidden="true"></span>Mise à jour…';p.textContent='';p.className='bk-res'}else if(BK367.res){p.textContent=BK367.res.t;p.className='bk-res'+(BK367.res.ok?' ok':' ko')}}
+bkRendu=(function(f){return function(){var r=f.apply(this,arguments);try{bk367Res()}catch(z){}return r}})(bkRendu);
+document.addEventListener('click',function(e){var y=e.target.closest&&e.target.closest('[data-bk-sync]');if(!y||MOI.role!=='coach')return;e.stopImmediatePropagation();e.preventDefault();if(BK367.en)return;BK367.en=true;BK367.res=null;bk367Res();
+  var fin=function(ok,t){BK367.en=false;BK367.res={ok:ok,t:t};BK.ch=false;bkCharge();setTimeout(bk367Res,50)};
+  sb.functions.invoke('banque',{body:{action:'synchro'}}).then(function(r){var d=r&&r.data,h=new Date().toLocaleTimeString('fr-BE',{hour:'2-digit',minute:'2-digit'});if(d&&d.ok)fin(true,'✓ À jour à '+h+' : '+(d.operations||0)+' opérations lues, sans doublon.');else fin(false,'Pas abouti à '+h+(d&&d.raison?' : '+d.raison:'')+'. Réessaie dans un moment (souvent un souci passager côté Crelan).')},function(){fin(false,'Pas abouti : connexion coupée. Réessaie dans un moment.')})},true);
+/* v367 (Leni 18/12 : « virement depuis mon compte épargne à mon propre compte, faut pas compter ça comme des entrées ») : les virements entre ses comptes ne sont ni entrées ni dépenses */
+function bkNom(t){return String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\s+/g,' ').trim()}
+function bkInterne(o){return bkNom(o.contrepartie)==='leni fauconnier'}
+bkRendu=(function(f){return function(){var all=BK.op||[],int=all.filter(bkInterne);BK.op=all.filter(function(o){return !bkInterne(o)});var r;try{r=f.apply(this,arguments)}finally{BK.op=all}
+  try{var box=$('#co-crelan'),aa=box?box.querySelectorAll('.bk-a'):[],a=aa[aa.length-1];if(a&&int.length){var mc=bkMoisCle(jourLocal()),im=int.filter(function(o){return bkMoisCle(o.jour)===mc});
+    a.insertAdjacentHTML('beforebegin','<details class="pa-plus bk-int" style="margin-top:8px"><summary><b>Virements entre tes comptes</b> · '+int.length+' (hors entrées et dépenses)</summary><div>'+int.map(function(o){var m=+o.montant;return '<div class="pa-l"><b>'+esc(String(o.libelle||'').split(' · ').slice(1).join(' · ')||'Virement')+'</b><b>'+(m>0?'+':'')+euros(m)+'</b><small>'+esc(jourFr(o.jour))+'</small></div>'}).join('')+'</div></details>');
+    var t=box.querySelector('.bk-t');if(t&&im.length)t.insertAdjacentHTML('afterend','<p class="soft" style="font-size:12px;margin:-2px 0 6px">Sans les virements entre tes comptes ('+im.length+' ce mois).</p>')}}catch(z){}return r}})(bkRendu);
 </script>
 <!--shell-->
 </body>
