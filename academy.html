@@ -51,7 +51,7 @@
 #lfa .screen-body{padding:18px 16px;display:grid;gap:14px}
 #lfa .proof{justify-self:start;font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:bold;border:1px solid var(--ink-soft);color:var(--ink-soft);padding:2px 8px}
 #lfa .key{border-left:4px solid var(--ink);padding:10px 14px;background:var(--sheet);font-weight:bold}
-#lfa .cv{color:#3f9b5f;font-weight:700}#lfa .co{color:#e0892f;font-weight:700}#lfa .cr{color:#d9534f;font-weight:700}#lfa .tb{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}#lfa .tb th,#lfa .tb td{border-bottom:1px solid rgba(128,128,128,.3);padding:8px 6px;text-align:left}#lfa .tb th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;opacity:.7}
+#lfa .feux{display:flex;gap:8px;margin:8px 0 2px}#lfa .feux button{flex:1;min-height:44px;font:inherit;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:transparent;border:2px solid currentColor;cursor:pointer;padding:8px 4px}#lfa .feux .fx-vert{color:#3f9b5f}#lfa .feux .fx-orange{color:#e0892f}#lfa .feux .fx-rouge{color:#d9534f}#lfa .feux .fx-vert.on{background:#3f9b5f;border-color:#3f9b5f;color:#fff}#lfa .feux .fx-orange.on{background:#e0892f;border-color:#e0892f;color:#192E33}#lfa .feux .fx-rouge.on{background:#d9534f;border-color:#d9534f;color:#fff}#lfa .cv{color:#3f9b5f;font-weight:700}#lfa .co{color:#e0892f;font-weight:700}#lfa .cr{color:#d9534f;font-weight:700}#lfa .tb{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}#lfa .tb th,#lfa .tb td{border-bottom:1px solid rgba(128,128,128,.3);padding:8px 6px;text-align:left}#lfa .tb th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;opacity:.7}
 #lfa .fig{margin:10px 0}#lfa .fig img{width:100%;height:auto;display:block}#lfa .fig figcaption{font-size:12px;opacity:.7;margin-top:4px}#lfa .pgal{display:flex;gap:8px;flex-wrap:wrap}#lfa .pgal .fig{flex:1;min-width:140px}
 #lfa details.sci h4{margin:16px 0 4px;font-family:var(--display);text-transform:uppercase;letter-spacing:.04em;font-size:15px}#lfa h3.sub{margin:22px 0 4px;font-family:var(--display);text-transform:uppercase;letter-spacing:.04em;font-size:17px}#lfa .fig.v img,#lfa .fig.v video{max-width:280px;width:100%;height:auto;display:block}#lfa .pgal .fig.v{min-width:110px;max-width:200px}#lfa details.sci details.sci{background:transparent;margin:10px 0}
 #lfa details.sci>p,#lfa details.sci>ul,#lfa details.sci>ol,#lfa details.sci>table{margin:10px 0 0}#lfa details.sci[open]>summary{margin-bottom:6px}
@@ -335,7 +335,7 @@
           after:"<p>Envoie ce message dans l'onglet Messages de "+TOOLS.app+" ou à ton prochain bilan. Je te fais un retour au bilan.</p>"}
       ]},
     c06:{
-      code:'C06',title:'Santé, signaux d\'alerte et limites du coaching',time:'10 min',draft:true,sante:1,
+      code:'C06',title:'Santé, signaux d\'alerte et limites du coaching',time:'10 min',sante:1,
       goal:"À la fin, tu sais ce que tu peux attendre de moi en santé et ce qui n'en fait pas partie, tu utilises les trois niveaux vert, orange, rouge et tu signales vite un problème.",
       lessons:[
         {t:"Ce que tu peux attendre de moi, et ce qui sort du coaching",proof:'Stratégie LF',html:
@@ -358,10 +358,10 @@
           "<p>Signaler tôt vaut mieux que signaler parfaitement : j'adapte ton plan avant que le problème s'installe. <i>Pourquoi :</i> un message incomplet envoyé tôt me permet de réagir ; un message parfait envoyé trop tard, non. Un message utile contient :</p>",
           check:["Ce que je ressens et où","Depuis quand, et si ça s'aggrave","Pendant quel mouvement ou quelle situation","Ce que j'ai déjà fait (repos, avis médical…)"],
           after:"<p class='key'>Ne cache pas un symptôme pour ne pas « casser » ta progression : une donnée cachée fausse toutes les décisions qui suivent.</p>"},
-        {t:"Action : trois situations",proof:'Stratégie LF',action:true,inline:true,html:
-          "<p>Pour chaque situation, choisis <span class='cv'>vert</span>, <span class='co'>orange</span> ou <span class='cr'>rouge</span> et écris ce que tu fais. Tu me le dis ensuite au bilan.</p>"+
+        {t:"Action : trois situations",proof:'Stratégie LF',action:true,inline:true,feux:true,html:
+          "<p>Pour chaque situation, touche <span class='cv'>vert</span>, <span class='co'>orange</span> ou <span class='cr'>rouge</span>, puis écris ce que tu fais. Tu me le dis ensuite au bilan.</p>"+
           "<ul class='plain'><li><b>1.</b> Courbatures fortes aux jambes deux jours après une nouvelle séance.</li><li><b>2.</b> Douleur à l'épaule à chaque développé depuis trois semaines.</li><li><b>3.</b> Malaise avec vision trouble pendant une séance de cardio.</li></ul>",
-          builder:[["Situation 1 : courbatures","Vert, orange ou rouge, et ce que tu fais"],["Situation 2 : douleur à l'épaule","Vert, orange ou rouge, et ce que tu fais"],["Situation 3 : malaise et vision trouble","Vert, orange ou rouge, et ce que tu fais"]],
+          builder:[["Situation 1 : courbatures","Ce que tu fais"],["Situation 2 : douleur à l'épaule","Ce que tu fais"],["Situation 3 : malaise et vision trouble","Ce que tu fais"]],
           after:"<p>Envoie tes trois réponses dans ton prochain retour : je te fais un retour au bilan. Ce module n'envoie rien automatiquement, par respect de ta vie privée.</p>"}
       ]},
     a01:{
@@ -1690,7 +1690,7 @@
     M.lessons.forEach(function(_,i){h+="<button role='tab' aria-label='Leçon "+(i+1)+"' class='"+(i===cur?'on':(st.seen[i]?'done':''))+"' data-lec='"+i+"'>"+(i+1)+"</button>"});
     h+="</div><div class='screen'><div class='screen-head'><span class='n'>"+M.code+"."+(cur+1)+"</span><h2>"+esc(L.t)+"</h2></div><div class='screen-body'>";
     var bodyHtml=L.html;
-    if(L.inline&&L.builder){var jj=0;bodyHtml=L.html.replace(/<\/li>/g,function(){if(jj>=L.builder.length)return '</li>';var kk=cur+'-'+jj,bb=L.builder[jj];jj++;return "<textarea class='inl' data-b='"+kk+"' aria-label='"+esc(bb[0])+"' placeholder='"+esc(bb[1])+"'>"+esc(st.b[kk]||'')+"</textarea></li>"})}
+    if(L.inline&&L.builder){var jj=0;bodyHtml=L.html.replace(/<\/li>/g,function(){if(jj>=L.builder.length)return '</li>';var kk=cur+'-'+jj,bb=L.builder[jj];jj++;var fx='';if(L.feux){fx="<div class='feux' role='group' aria-label='"+esc(bb[0])+"'>";[['vert','Vert'],['orange','Orange'],['rouge','Rouge']].forEach(function(c){fx+="<button type='button' class='fx-"+c[0]+(st.b['f'+kk]===c[0]?' on':'')+"' data-fx='"+kk+"' data-v='"+c[0]+"' aria-pressed='"+(st.b['f'+kk]===c[0])+"'>"+c[1]+"</button>"});fx+="</div>"}return fx+"<textarea class='inl' data-b='"+kk+"' aria-label='"+esc(bb[0])+"' placeholder='"+esc(bb[1])+"'>"+esc(st.b[kk]||'')+"</textarea></li>"})}
     var pf=/^Science (établie|débattue|observationnelle)$/.test(L.proof||'')?esc(L.proof):'';var pb=(L.action?'Action réelle':'')+(L.action&&pf?' · ':'')+pf;h+=(pb?"<span class='proof'>"+pb+"</span>":"")+bodyHtml;
     if(L.loom){var lu='https://www.loom.com/embed/'+L.loom.id+'?hideEmbedTopBar=true&hide_owner=true&hide_share=true&hide_title=true';h+="<div class='loom'><iframe id='lfa-loom' data-src='"+lu+"' src='"+lu+(L.loom.t?'&t='+L.loom.t:'')+"' allow='fullscreen' allowfullscreen loading='lazy' title='Vidéo'></iframe></div>";if(L.loom.ch){h+="<div class='chap'>";L.loom.ch.forEach(function(c){h+="<button type='button' data-t='"+c[0]+"'><b>"+Math.floor(c[0]/60)+":"+('0'+c[0]%60).slice(-2)+"</b>"+esc(c[1])+"</button>"});h+="</div>"}}
     if(L.vids){h+="<div class='vids'>";L.vids.forEach(function(v){var u='https://cdn.jsdelivr.net/gh/lenimen/lf-guide@main/media/'+v[0];h+="<div class='vid'><video controls playsinline preload='none' poster='"+u+".jpg' src='"+u+".mp4'></video><b>"+esc(v[1])+"</b><span>"+esc(v[2])+"</span></div>"});h+="</div>"}
@@ -1719,7 +1719,7 @@
 
   function buildMsg(){
     var L=M.lessons[cur];if(!L.builder)return;
-    var lines=[];L.builder.forEach(function(b,j){var v=(st.b[cur+'-'+j]||'').trim();if(v)lines.push(b[0]+' : '+v)});
+    var lines=[];L.builder.forEach(function(b,j){var v=(st.b[cur+'-'+j]||'').trim(),f=L.feux?(st.b['f'+cur+'-'+j]||''):'';if(v||f)lines.push(b[0]+' : '+(f?f+(v?'. ':''):'')+v)});
     document.getElementById('lfa-out').textContent=lines.length?lines.join('\n'):'Remplis les cases ci-dessus.';
   }
 
@@ -1727,6 +1727,7 @@
     app.querySelectorAll('[data-lec]').forEach(function(b){b.onclick=function(){cur=+b.getAttribute('data-lec');render();top()}});
     app.querySelectorAll('[data-t]').forEach(function(b){b.onclick=function(){var f=document.getElementById('lfa-loom');if(f)f.src=f.getAttribute('data-src')+'&t='+b.getAttribute('data-t')+'&autoplay=1'}});
     app.querySelectorAll('[data-ck]').forEach(function(c){c.onchange=function(){st.check[c.getAttribute('data-ck')]=c.checked?1:0;save()}});
+    app.querySelectorAll('[data-fx]').forEach(function(b){b.onclick=function(){var k='f'+b.getAttribute('data-fx'),v=b.getAttribute('data-v');st.b[k]=st.b[k]===v?'':v;save();app.querySelectorAll('[data-fx="'+b.getAttribute('data-fx')+'"]').forEach(function(x){var on=st.b[k]===x.getAttribute('data-v');x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});buildMsg()}});
     app.querySelectorAll('[data-b]').forEach(function(t){t.oninput=function(){st.b[t.getAttribute('data-b')]=t.value;save();buildMsg()}});
     var bk=document.getElementById('lfa-back');
     if(bk)bk.onclick=function(){var o=origin;origin=null;open(o.k);cur=o.i;render();top()};
