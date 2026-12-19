@@ -1471,6 +1471,8 @@ body.cpp-ouvert .view,body.cpp-ouvert .view>*,body.cpp-ouvert #v-coach,body.cpp-
 .mg-zr:has([data-voc373]) [data-mg-t]{display:none}.voc373-w{display:flex;align-items:center;gap:2px;height:30px;flex:1 1 0;min-width:0;position:relative;padding:0 6px}.voc373-w i{flex:1;height:100%;border-radius:2px;background:currentColor;opacity:.8;transform:scaleY(.08);transition:transform .06s linear}.voc373-w em{display:none;position:absolute;left:0;top:100%;font-size:11px;font-style:normal;color:#E0A060;white-space:nowrap}.voc373-w.muet em{display:block}.voc373-w.muet i{background:#E0A060}
 .scr374-a{margin:0 0 6px;font-weight:600}details.scr374{margin:4px 0 8px}details.scr374>summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--doux);list-style:revert}details.scr374 .taf-c{margin-top:6px}.scr374-p{margin:6px 0 0;font-size:14px;line-height:1.45;white-space:pre-wrap}
 /* v375 (Leni 18/12) : Nutrition coach en sombre, cartes d'équivalence lisibles et boutons − / + visibles */body[data-role=coach]:not(.clair) .cpp .cpl-eqs .cpl-al{background:rgba(235,227,208,.06);border:1px solid var(--filet)}body[data-role=coach]:not(.clair) .cpp .cpl-pm,body[data-role=coach]:not(.clair) .cpp .cpl-x{color:#EBE3D0!important;border-color:rgba(235,227,208,.3)!important;opacity:1}
+details.cc376-g{border-top:1px solid var(--filet);padding:2px 0}details.cc376-g>summary{display:flex;justify-content:space-between;align-items:center;gap:10px;cursor:pointer;padding:10px 0;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--doux)}details.cc376-g>summary b{flex:none;min-width:24px;text-align:center;padding:2px 8px;border-radius:999px;border:1px solid var(--filet);font-size:12px}details.cc376-g[open]>summary{color:inherit}
+.cc376-u .cc-q{display:none}
 .cc-i.fait button.cc-ok{background:var(--creme)}.cc-i.fait .cc-t{text-decoration:line-through;opacity:.6}
 .cc-t{font-size:15px;line-height:1.35}.cc-q{display:block;font-size:13px;opacity:.75;margin-top:2px}
 .cc-n{font-size:13px;opacity:.75;margin:0 0 6px}
@@ -10622,7 +10624,7 @@ function cc371Salle(a){var h='',tete=a.filter(function(i){return i.id==='s-ex-00
   var df=r.filter(function(i){return i.ok&&i.quand===CC371_DF}),fa=r.filter(function(i){return i.ok&&i.quand!==CC371_DF}),af=r.filter(function(i){return !i.ok});
   if(tete)h+='<div class="cc371-tete" data-cc-tete><b>'+ccEsc(tete.t)+'</b>'+(tete.quand?'<span class="cc-q">'+ccEsc(tete.quand)+'</span>':'')+'</div>';
   if(!af.length)h+='<p class="cc-n">Rien pour l\'instant.</p>';
-  var g=null;af.forEach(function(i,k){if(i.quand!==g){g=i.quand;if(g)h+='<h4 class="cc371-g">'+ccEsc(g)+'</h4>'}h+=cc371Item(i,k+1)});
+  h+=cc376Groupes('salle',af,function(i){return i.groupe||i.quand||'Autres'},cc371Item);
   if(fa.length){h+='<details><summary class="cc-n" style="cursor:pointer">Fait ('+fa.length+')</summary>';fa.forEach(function(i){h+=cc371Item(i,0)});h+='</details>'}
   if(df.length){h+='<details data-cc-df><summary class="cc-n" style="cursor:pointer">Déjà filmé ('+df.length+')</summary>';df.forEach(function(i){h+=cc371Item(i,0)});h+='</details>'}
   return {h:h,n:af.length}}
@@ -10671,6 +10673,29 @@ var _cc371Salle374=cc371Salle;cc371Salle=function(a){var r=_cc371Salle374.apply(
 /* v375 (Leni 18/12 21 h 45 : « le Publier en bas de Nutrition et le bouton rouge Publier font doublon ») : dans la fiche, le bouton du plan publie directement la nouvelle version (un seul geste). « Enregistrer en brouillon, sans publier » reste dans le menu ⋯ ; le petit bouton rouge ne sert plus qu'aux brouillons. */
 var CPL375P=false;
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.cpp [data-cpla="save"]');if(!b)return;CPL375P=!b.hasAttribute('data-br375')},true);
+/* v376 (Leni 19/12 01 h 06 : « regrouper les vidéos à filmer par format, ça commence à faire des longues listes ; groupes par setup ») :
+   Tournages à la maison et à la salle en groupes repliables avec leur nombre, dans l'ordre du stratège contenu. Groupe = champ « groupe » s'il est posé,
+   sinon les voix off ensemble, sinon le « quand » (setup : Facecam ce soir · HORIZONTAL, fond noir…). Seul le premier groupe est ouvert ; l'app retient ce que Leni ouvre ou ferme.
+   Un élément « À lire avant » (ou id …-00) s'affiche en consignes repliées, sans case. */
+var CC376_O={};
+function cc376Cle(l,g){return l+'|'+g}
+function cc376Groupes(l,af,gf,itemF,fus){var G=[],M={};af.forEach(function(i){var g=String(gf(i)).replace(/^\d+\.\s*/,'');if(!M[g]){M[g]=[];G.push(g)}M[g].push(i)});
+  if(fus){var S=G.filter(function(g){return M[g].length===1&&g!=='Voix off'});if(S.length>1){var A=[];S.forEach(function(g){A=A.concat(M[g]);delete M[g]});G=G.filter(function(g){return M[g]});if(M[fus])M[fus]=M[fus].concat(A);else{M[fus]=A;G.push(fus)}}}
+  var n=0,h='';
+  G.forEach(function(g,gi){var k=cc376Cle(l,g),ouv=k in CC376_O?CC376_O[k]:gi===0;var Q=M[g].map(function(i){return i.quand||''}),u=Q.every(function(q){return q===Q[0]});h+='<details class="cc376-g'+(u?' cc376-u':'')+'" data-cc376="'+ccEsc(k)+'"'+(ouv?' open':'')+'><summary><span>'+ccEsc(g)+'</span><b>'+M[g].length+'</b></summary>';M[g].forEach(function(i){h+=itemF(i,++n)});h+='</details>'});return h}
+document.addEventListener('toggle',function(e){var d=e.target;if(!d||!d.matches||!d.matches('#co-contenu details.cc376-g'))return;CC376_O[d.getAttribute('data-cc376')]=d.open},true);
+function cc376Tete(i){return i&&(/(^|-)m?00$/.test(String(i.id))||i.quand==='À lire avant')}
+function cc376Gm(i){return i.groupe||(/voix off/i.test((i.t||'')+' '+(i.quand||''))?'Voix off':(i.quand||'Autres'))}
+function cc376Maison(a){var h='',T=a.filter(function(i){return cc376Tete(i)&&!i.ok}),r=a.filter(function(i){return !cc376Tete(i)}),af=r.filter(function(i){return !i.ok}),fa=r.filter(function(i){return i.ok});
+  T.forEach(function(t){h+='<div class="cc371-tete" data-cc-tete><details class="scr374"><summary><b>'+ccEsc(t.quand&&t.quand!=='À lire avant'?t.quand:'À lire avant')+'</b></summary><p class="scr374-p">'+ccEsc(t.t)+'</p></details></div>'});
+  if(!af.length)h+='<p class="cc-n">Rien pour l\'instant.</p>';
+  h+=cc376Groupes('maison',af,cc376Gm,function(i,n){return ccItem('maison',i,n)},'Autres tournages');
+  if(fa.length){h+='<details><summary class="cc-n" style="cursor:pointer">Fait ('+fa.length+')</summary>';fa.forEach(function(i){h+=ccItem('maison',i,0)});h+='</details>'}
+  return {h:h,n:af.length}}
+ccRendu=(function(f){return function(){f.apply(this,arguments);var box=$('#co-contenu');if(!box||!CC.d)return;var a=CC.d.maison||[];
+  var aj=box.querySelector('form[data-cc-aj="maison"]'),sec=aj&&aj.closest('section.cc-l');if(!sec)return;
+  var r=cc376Maison(a),h3=sec.querySelector('h3');
+  sec.innerHTML=(h3?'<h3>'+h3.innerHTML.replace(/\(\d+\)/,'('+r.n+')')+'</h3>':'')+r.h+aj.outerHTML}})(ccRendu);
 </script>
 <!--shell-->
 </body>
