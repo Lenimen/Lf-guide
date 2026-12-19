@@ -738,7 +738,7 @@ body{background:#192E33;margin:0}
       var item=function(s){var e=document.createElement('li');
         e.innerHTML='<span class="d"></span><span></span><span class="t"></span>';
         e.children[0].textContent=s[1];e.children[1].textContent=s[2]+' · '+s[5]+' · '+s[3]+(PAYS[s[4]]&&s[3].indexOf('Monaco')<0?', '+PAYS[s[4]]:'');
-        e.children[2].textContent=s[6]+(s[7]?' · '+s[7]:'');if(s[8])e.className='nc';return e};
+        e.children[2].textContent=s[6]+(s[7]?' · '+s[7]:'')+((s[5].indexOf('WNBF')>-1&&a.pays&&a.pays!=='XX'&&s[4]!==a.pays)?' · Hors de ton pays : la WNBF demande en général la licence de ta fédération nationale et l\'accord de son président, et certaines exigent un top 5 chez toi avant de concourir à l\'étranger. Demande à la tienne avant de t\'inscrire.':'');if(s[8])e.className='nc';return e};
       top.forEach(function(s){ul.appendChild(item(s))});
       if(rest.length){var more=document.createElement('li');more.className='more';var dt=document.createElement('details'),sm=document.createElement('summary');
         sm.textContent='Voir les '+rest.length+' autres shows';dt.appendChild(sm);var u2=document.createElement('ul');u2.className='shows';rest.forEach(function(s){u2.appendChild(item(s))});dt.appendChild(u2);more.appendChild(dt);ul.appendChild(more)}
