@@ -1474,7 +1474,7 @@ body.cpp-ouvert .view,body.cpp-ouvert .view>*,body.cpp-ouvert #v-coach,body.cpp-
 details.cc376-g{border-top:1px solid var(--filet);padding:2px 0}details.cc376-g>summary{display:flex;justify-content:space-between;align-items:center;gap:10px;cursor:pointer;padding:10px 0;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--doux)}details.cc376-g>summary b{flex:none;min-width:24px;text-align:center;padding:2px 8px;border-radius:999px;border:1px solid var(--filet);font-size:12px}details.cc376-g[open]>summary{color:inherit}
 .cc376-u .cc-q{display:none}
 /* v382 */
-.ph384{display:grid;gap:4px;justify-items:start;margin:4px 0 10px}.ph384 video{width:min(220px,60vw);aspect-ratio:9/16;border-radius:14px;background:#000;display:block}.ph384 small{font-size:12px;opacity:.75}
+.ph384{display:grid;gap:4px;justify-items:center;text-align:center;margin:4px 0 10px}.ph384 video{width:min(220px,60vw);aspect-ratio:9/16;border-radius:14px;background:#000;display:block}.ph384 small{font-size:12px;opacity:.75}
 /* v383 */
 .cpf [data-co="save"]{display:none}
 .cpp .cpl-sv>[data-cpla="save"]:not([data-br375]){display:none}
@@ -10841,6 +10841,23 @@ if(typeof phBloc==='function'){var _phBloc384=phBloc;phBloc=function(){var h=_ph
 var _r382n=0;(function attend(){if(MOI&&MOI.role==='coach'){ret382Reprend();return}if(++_r382n<60)setTimeout(attend,250)})();
 document.addEventListener('click',function(e){var bf=e.target.closest&&e.target.closest('[data-bof]');if(!bf||MOI.role!=='coach')return;var id=+bf.getAttribute('data-bof'),x=(CO.l||[]).filter(function(y){return (y._bi||[]).some(function(b){return b.id===id})})[0];if(!x)return;e.preventDefault();e.stopImmediatePropagation();CPP_RET=null;coAller('eleves');setTimeout(function(){cppOuvre(x.email,'bilan')},120)},true);
 
+</script>
+<script>
+/* v385 (Leni 19/12 22 h 59 : « pour chaque notification envoyée, que ce soit à moi ou à eux, ça devra renvoyer au bon endroit ») :
+   les notifications coach (fin de séance, contrat signé, questionnaire, fin de suivi) portent #eleve-<email>:<onglet> → la fiche de l'élève s'ouvre sur le bon onglet. */
+var EL385=null;
+function el385Hash(){var h=location.hash||'',m=h.match(/^#eleve-([^:]+)(?::([a-z]+))?$/);if(!m)return;var em=decodeURIComponent(m[1]).toLowerCase(),og=m[2]||'fiche';
+  if(MOI.role==='coach'){EL385={em:em,og:og,n:0};history.replaceState(null,'','#coach-eleves');el385Essai()}
+  else if(MOI.vrai==='coach'){if(window.parent!==window)return;try{sessionStorage.removeItem('lf-apercu');sessionStorage.removeItem('lf-athlete');localStorage.removeItem('lf-athlete')}catch(er){}location.reload()}
+  else history.replaceState(null,'','#accueil')}
+function el385Essai(){if(!EL385)return;var e=EL385;if((CO.l||[]).some(function(y){return y.email===e.em})){EL385=null;try{cppOuvre(e.em,e.og)}catch(z){console.error(z)}return}
+  if(++e.n<50)setTimeout(el385Essai,300);else EL385=null}
+window.addEventListener('hashchange',el385Hash,true);el385Hash();var _route385=route;route=function(){el385Hash();return _route385.apply(this,arguments)};
+/* v385 (Leni 19/12, fil formation : « ça enregistre bien la page et la hauteur à laquelle il est ? ») : en revenant dans la Formation, on retrouve la hauteur où on était. */
+var FO385Y=0;
+window.addEventListener('scroll',function(){if(location.hash==='#formation')FO385Y=window.scrollY},{passive:true});
+window.addEventListener('hashchange',function(){if(location.hash!=='#formation'||FO385Y<=0)return;var y=FO385Y;
+  [0,120,400].forEach(function(t){setTimeout(function(){if(location.hash==='#formation'&&window.scrollY<y-4)window.scrollTo(0,y)},t)})});
 </script>
 <!--shell-->
 </body>
