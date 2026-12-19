@@ -37,13 +37,13 @@ for(const k in CFG.bones){const spec=CFG.bones[k];const op=CFG.ghostBones&&CFG.g
 const MAIN=[];
 CFG.muscles.forEach(mu=>{const m=M[mu.key],g=geo(m),[z0,z1]=zr(mu.key),main=mu.main!==false;
  const belly=new T.Color(main?(mu.color||'#C2473A'):'#9a6a60'),tend=new T.Color(0xEFE6D2),lo=mu.tendLo??0.14,hi=mu.tendHi??0.94,col=[];
- m.v.forEach(v=>{const u=(v[2]-z0)/(z1-z0);let t=0;if(u<lo)t=1-u/lo;if(u>hi)t=(u-hi)/(1-hi);t=Math.min(1,Math.max(0,t));t=t*t*(3-2*t);const c=belly.clone().lerp(tend,t*0.92);col.push(c.r,c.g,c.b)});
+ m.v.forEach(v=>{const u=(v[2]-z0)/(z1-z0);let t=0;if(u<lo)t=1-u/lo;if(u>hi)t=(u-hi)/(1-hi);t=Math.min(1,Math.max(0,t));t=t*t*(3-2*t);const c=mu.plain?belly.clone():belly.clone().lerp(tend,t*0.92);col.push(c.r,c.g,c.b)});
  g.setAttribute('color',new T.Float32BufferAttribute(col,3));g.setAttribute('rest',new T.Float32BufferAttribute(m.v.flat(),3));
  const mat=new T.MeshStandardMaterial({vertexColors:true,roughness:.55,transparent:!main,opacity:main?1:(mu.opacity||0.3),depthWrite:main});
  mat.onBeforeCompile=s=>{s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nattribute vec3 rest;varying vec3 vRest;').replace('#include <begin_vertex>','#include <begin_vertex>\nvRest=rest;');
   s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vRest;').replace('#include <color_fragment>','#include <color_fragment>\nfloat st=sin((vRest.x*0.83+vRest.y*0.56)*2.6)*0.5+0.5;float st2=sin((vRest.x*0.4-vRest.y*0.9)*1.7)*0.5+0.5;diffuseColor.rgb*=0.86+0.14*st*st2+0.06*st;')};
  const me=new T.Mesh(g,mat);me.userData={rest:Float32Array.from(m.v.flat()),w:mkW(mu.w,true),k:mu.key,z:[z0,z1],muscle:1};me.castShadow=main;me.receiveShadow=main;sc.add(me);objs[mu.key]=me;
- if(main){MAIN.push(me);const xr=new T.Mesh(g,new T.MeshBasicMaterial({color:new T.Color(mu.color||'#D9584A'),transparent:true,opacity:CFG.xray??0.3,depthTest:false,depthWrite:false}));xr.renderOrder=5;sc.add(xr)}});
+ if(main&&mu.xray!==false){MAIN.push(me);const xr=new T.Mesh(g,new T.MeshBasicMaterial({color:new T.Color(mu.color||'#D9584A'),transparent:true,opacity:CFG.xray??0.3,depthTest:false,depthWrite:false}));xr.renderOrder=5;sc.add(xr)}});
 const q=new T.Quaternion(),v=new T.Vector3();
 function rot(p,c,ax,a){v.copy(p).sub(c).applyQuaternion(q.setFromAxisAngle(ax,a)).add(c);return p.copy(v)}
 const ORDER=(CFG.order||['ankle','knee','hip','elbow','shoulder']).filter(j=>J[j]);
