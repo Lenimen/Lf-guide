@@ -1737,7 +1737,11 @@
     var sd=document.getElementById('lfa-send');
     if(sd)sd.onclick=function(){
       var o=document.getElementById('lfa-out');var txt=o?o.textContent:'';
-      if(o&&(!txt||txt==='Remplis les cases ci-dessus.'))return;
+      /* Leni 19/12 : on n'envoie qu'un exercice complet ; on dit ce qui manque au lieu de ne rien faire. */
+      var LL=M.lessons[cur],mq=[];if(o&&LL.builder)LL.builder.forEach(function(b,j){var k=cur+'-'+j;if(!(st.b[k]||'').trim()||(LL.feux&&!st.b['f'+k]))mq.push(b[0])});
+      var av=document.getElementById('lfa-manque');if(av)av.remove();
+      if(mq.length){sd.insertAdjacentHTML('afterend',"<p id='lfa-manque' class='lede' role='alert'>Il te reste à compléter : "+mq.map(esc).join(' ; ')+".</p>");return}
+      (st.env||(st.env={}))[cur]=1;save();
       if(o&&typeof LFF().envoyer==='function'){var nx=ORDER[ORDER.indexOf(id)+1];sd.disabled=true;
         Promise.resolve(LFF().envoyer({module:M.code,lecon:cur+1,titre:M.lessons[cur].t,texte:txt,sante:!!M.sante,suivant:nx?MODULES[nx].code:null,suivantLibre:!!(nx&&live(nx))})).then(function(r){if(r===false){sd.disabled=false;sd.textContent='Erreur, réessaie';return}sd.textContent='Envoyé ✓'},function(){sd.disabled=false;sd.textContent='Erreur, réessaie'});return}
       if(!store._mail){var w=app.querySelector('.who input');if(w){w.focus();w.scrollIntoView({block:'center'})}return}
@@ -1764,9 +1768,11 @@
     var n=document.getElementById('lfa-next');if(n)n.onclick=function(){cur++;render();top()};
     var hm=document.getElementById('lfa-home');if(hm)hm.onclick=function(){home();top()};
     var d=document.getElementById('lfa-done');if(d)d.onclick=function(){
+      /* Terminer reste libre, mais on prévient une fois si l'exercice n'a pas été envoyé. */
+      var sb0=document.getElementById('lfa-send');if(sb0&&M.lessons[cur].builder&&!(st.env&&st.env[cur])&&!d.getAttribute('data-ok')){d.setAttribute('data-ok','1');var a0=document.getElementById('lfa-manque');if(a0)a0.remove();d.parentNode.insertAdjacentHTML('beforebegin',"<p id='lfa-manque' class='lede' role='alert'>Tu n'as pas envoyé ton exercice. Tu peux le compléter et toucher « Envoyer à Leni », ou toucher encore « Terminer le module » pour finir sans l'envoyer.</p>");return}
       st.done=1;st.v=M.v||1;save();track('module terminé');
       var nx=ORDER[ORDER.indexOf(id)+1];if(nx&&!live(nx))nx=null;
-      if(auto){var nk=nextMod();document.getElementById('lfa-end').innerHTML="<div class='end'><span class='label'>Module "+M.code+" terminé</span><h2>Bravo</h2><p>"+(M.sante?"Ton exercice reste dans ta formation, sans envoi automatique : Je le regarde avec toi au bilan.":(course&&M.lessons.some(function(l){return l.action}))?"Si tu as cliqué « Envoyer à Leni » sur l'exercice, je l'ai reçu et te fais un retour au bilan.":"Module terminé.")+"</p>"+(nk?"<button class='btn' id='lfa-nx'>Module suivant : "+MODULES[nk].code+"</button>":"<p>Tu es à jour. Le prochain module arrive lundi.</p>")+"</div>";var b=document.getElementById('lfa-nx');if(b)b.onclick=function(){open(nk);top()};return}
+      if(auto){var nk=nextMod();document.getElementById('lfa-end').innerHTML="<div class='end'><span class='label'>Module "+M.code+" terminé</span><h2>Bravo</h2><p>"+(M.sante?"Ton exercice reste dans ta formation, sans envoi automatique : je le regarde avec toi au bilan.":(course&&M.lessons.some(function(l){return l.action}))?"Si tu as cliqué « Envoyer à Leni » sur l'exercice, je l'ai reçu et te fais un retour au bilan.":"Module terminé.")+"</p>"+(nk?"<button class='btn' id='lfa-nx'>Module suivant : "+MODULES[nk].code+"</button>":"<p>Tu es à jour. Le prochain module arrive lundi.</p>")+"</div>";var b=document.getElementById('lfa-nx');if(b)b.onclick=function(){open(nk);top()};return}
       document.getElementById('lfa-end').innerHTML="<div class='end'><span class='label'>Module "+M.code+" terminé</span><h2>Il te reste l'action réelle</h2><p>Envoie ton action dans ton prochain retour : Je te fais un retour au bilan.</p><p class='key'>Dernière étape : clique sur « Terminer la leçon » en haut de la page du cours (bouton "+TOOLS.cours+"). C'est ce qui fait avancer ta barre de progression.</p>"+(nx?"<p>Prochain module : <b>"+MODULES[nx].code+" · "+esc(MODULES[nx].title)+"</b>, dans la leçon suivante du cours.</p>":"")+"</div>";
     };
   }
