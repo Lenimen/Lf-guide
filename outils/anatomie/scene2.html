@@ -1,0 +1,69 @@
+<!doctype html><meta charset=utf-8><body style="margin:0;background:#192E33">
+<canvas id=gl></canvas><canvas id=out></canvas>
+<script type=module>
+import * as T from './node_modules/three/build/three.module.js';
+const P=new URLSearchParams(location.search);
+const CFG=await (await fetch('cfg/'+P.get('cfg')+'.json')).json();
+const W=+P.get('w')||720,H=+P.get('h')||720;
+const M=await (await fetch(CFG.mesh)).json();
+const V3=a=>new T.Vector3(a[0],a[1],a[2]);
+const cen=pts=>{const c=new T.Vector3();pts.forEach(v=>c.add(V3(v)));return c.multiplyScalar(1/pts.length)};
+function sphereFit(pts){let c=cen(pts).toArray(),r=20;for(let it=0;it<500;it++){let g=[0,0,0],gr=0;pts.forEach(p=>{const d=Math.hypot(p[0]-c[0],p[1]-c[1],p[2]-c[2])||1e-6,e=d-r;g[0]+=e*(c[0]-p[0])/d;g[1]+=e*(c[1]-p[1])/d;g[2]+=e*(c[2]-p[2])/d;gr+=-e});c=c.map((x,i)=>x-0.5*g[i]/pts.length);r-=0.5*gr/pts.length}return V3(c)}
+function mlAxis(pts,c){let sxx=0,sxy=0,syy=0;pts.forEach(v=>{const dx=v[0]-c.x,dy=v[1]-c.y;sxx+=dx*dx;sxy+=dx*dy;syy+=dy*dy});const a=0.5*Math.atan2(2*sxy,sxx-syy);const ax=new T.Vector3(Math.cos(a),Math.sin(a),0);if(ax.x>0)ax.negate();return ax}
+const zr=k=>{const zs=M[k].v.map(v=>v[2]);return[Math.min(...zs),Math.max(...zs)]};
+// --- articulations (centre, axe, signe de la flexion)
+const J={};
+if(M.humerus){const h=M.humerus.v,[z0,z1]=zr('humerus');const top=h.filter(v=>v[2]>z1-42),mx=top.reduce((s,v)=>s+v[0],0)/top.length;
+ J.shoulder={c:sphereFit(top.filter(v=>v[0]>mx-4)),ax:new T.Vector3(-1,0,0),s:1};const bot=h.filter(v=>v[2]<z0+16),c=cen(bot);J.elbow={c,ax:mlAxis(bot,c),s:1}}
+if(M.femur){const f=M.femur.v,[z0,z1]=zr('femur');const xm=Math.max(...f.map(v=>v[0]));const head=f.filter(v=>v[2]>z1-48&&v[0]>xm-44);
+ J.hip={c:sphereFit(head),ax:new T.Vector3(-1,0,0),s:1};const bot=f.filter(v=>v[2]<z0+34),c=cen(bot);J.knee={c,ax:mlAxis(bot,c),s:-1};
+ const tc=cen(M.talus.v);tc.z+=6;J.ankle={c:tc,ax:new T.Vector3(-1,0,0),s:1}}
+window.INFO=Object.fromEntries(Object.entries(J).map(([k,j])=>[k,j.c.toArray().map(x=>+x.toFixed(1))]));
+// --- omoplate (bras seulement)
+let SC,SN,CL,SOFF;const SCAP=!!CFG.scap;
+if(SCAP){const scv=M.scapula.v;SC=cen(scv);const C=[[0,0,0],[0,0,0],[0,0,0]];scv.forEach(v=>{const d=[v[0]-SC.x,v[1]-SC.y,v[2]-SC.z];for(let i=0;i<3;i++)for(let j=0;j<3;j++)C[i][j]+=d[i]*d[j]});const tr=C[0][0]+C[1][1]+C[2][2];const B=C.map((r,i)=>r.map((x,j)=>(i===j?tr:0)-x));let x=[0.3,1,0.2];for(let k=0;k<300;k++){const y=B.map(r=>r[0]*x[0]+r[1]*x[1]+r[2]*x[2]);const n=Math.hypot(...y);x=y.map(q=>q/n)}SN=new T.Vector3(x[0],x[1],x[2]);if(SN.y<0)SN.negate();CL=V3(M.clavicle.v.reduce((b,a)=>a[0]>b[0]?a:b));SOFF=SN.clone().multiplyScalar(0.8).add(new T.Vector3(-0.6,0,0)).normalize()}
+const phiOf=sh=>SCAP?T.MathUtils.degToRad(Math.max(0,Math.min(45,(sh-30)/3))):0;
+// --- scène
+const r=new T.WebGLRenderer({canvas:document.getElementById('gl'),antialias:true,alpha:true,preserveDrawingBuffer:true});
+r.setSize(W,H,false);r.setPixelRatio(1);r.outputColorSpace=T.SRGBColorSpace;r.shadowMap.enabled=true;
+const sc=new T.Scene();sc.add(new T.HemisphereLight(0xfff4e0,0x20363b,1.15));
+const kl=new T.DirectionalLight(0xffffff,2.1);sc.add(kl);sc.add(kl.target);const fl=new T.DirectionalLight(0xbfe0e6,0.7);sc.add(fl);sc.add(fl.target);
+function geo(m){const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(m.v.flat(),3));g.setIndex(m.f.flat());g.computeVertexNormals();return g}
+const objs={};const sm=(a,b,x)=>{const t=Math.min(1,Math.max(0,(x-a)/(b-a)));return t*t*(3-2*t)};
+// poids par articulation : os = liste d'articulations qui le déplacent (ou {art:poids}) ; muscle = rampes en z autour du centre
+function mkW(spec,isMuscle){return (x,y,z)=>{const w={};for(const j in J)w[j]=0;if(Array.isArray(spec))spec.forEach(j=>w[j]=1);else for(const j in spec){const s=spec[j];w[j]=typeof s==='number'?s:sm(J[j].c.z+s[0],J[j].c.z+s[1],z)}return w}}
+for(const k in CFG.bones){const spec=CFG.bones[k];const op=CFG.ghostBones&&CFG.ghostBones[k];const mat=new T.MeshStandardMaterial({color:0xE9DFC8,roughness:.78});if(op){mat.transparent=true;mat.opacity=op;mat.depthWrite=false}
+ const me=new T.Mesh(geo(M[k]),mat);me.userData={rest:Float32Array.from(M[k].v.flat()),w:mkW(spec),k};me.castShadow=!op&&!(CFG.noShadow||[]).includes(k);me.receiveShadow=true;sc.add(me);objs[k]=me}
+const MAIN=[];
+CFG.muscles.forEach(mu=>{const m=M[mu.key],g=geo(m),[z0,z1]=zr(mu.key),main=mu.main!==false;
+ const belly=new T.Color(main?(mu.color||'#C2473A'):'#9a6a60'),tend=new T.Color(0xEFE6D2),lo=mu.tendLo??0.14,hi=mu.tendHi??0.94,col=[];
+ m.v.forEach(v=>{const u=(v[2]-z0)/(z1-z0);let t=0;if(u<lo)t=1-u/lo;if(u>hi)t=(u-hi)/(1-hi);t=Math.min(1,Math.max(0,t));t=t*t*(3-2*t);const c=mu.plain?belly.clone():belly.clone().lerp(tend,t*0.92);col.push(c.r,c.g,c.b)});
+ g.setAttribute('color',new T.Float32BufferAttribute(col,3));g.setAttribute('rest',new T.Float32BufferAttribute(m.v.flat(),3));
+ const mat=new T.MeshStandardMaterial({vertexColors:true,roughness:.55,transparent:!main,opacity:main?1:(mu.opacity||0.3),depthWrite:main});
+ mat.onBeforeCompile=s=>{s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nattribute vec3 rest;varying vec3 vRest;').replace('#include <begin_vertex>','#include <begin_vertex>\nvRest=rest;');
+  s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vRest;').replace('#include <color_fragment>','#include <color_fragment>\nfloat st=sin((vRest.x*0.83+vRest.y*0.56)*2.6)*0.5+0.5;float st2=sin((vRest.x*0.4-vRest.y*0.9)*1.7)*0.5+0.5;diffuseColor.rgb*=0.86+0.14*st*st2+0.06*st;')};
+ const me=new T.Mesh(g,mat);me.userData={rest:Float32Array.from(m.v.flat()),w:mkW(mu.w,true),k:mu.key,z:[z0,z1],muscle:1};me.castShadow=main;me.receiveShadow=main;sc.add(me);objs[mu.key]=me;
+ if(main&&mu.xray!==false){MAIN.push(me);const xr=new T.Mesh(g,new T.MeshBasicMaterial({color:new T.Color(mu.color||'#D9584A'),transparent:true,opacity:CFG.xray??0.3,depthTest:false,depthWrite:false}));xr.renderOrder=5;sc.add(xr)}});
+const q=new T.Quaternion(),v=new T.Vector3();
+function rot(p,c,ax,a){v.copy(p).sub(c).applyQuaternion(q.setFromAxisAngle(ax,a)).add(c);return p.copy(v)}
+const ORDER=(CFG.order||['ankle','knee','hip','elbow','shoulder']).filter(j=>J[j]);
+function xf(p,wf,ang,k){const w=wf(p.x,p.y,p.z);for(const j of ORDER){if(w[j]&&ang[j])rot(p,J[j].c,J[j].ax,T.MathUtils.degToRad(ang[j])*J[j].s*w[j])}
+ if(SCAP){const ph=phiOf(ang.shoulder||0);if(ph){if(k==='clavicle')rot(p,CL,SN,ph*0.55);else if(k!=='thorax'){const ws=w.shoulder;const d=rot(J.shoulder.c.clone(),SC,SN,ph).sub(J.shoulder.c);if(ws<1)rot(p,SC,SN,ph*(1-ws));if(ws)p.addScaledVector(d,ws);p.addScaledVector(SOFF,ph/0.785*6)}}}
+ return p}
+const p=new T.Vector3();
+function pose(ang){for(const k in objs){const me=objs[k],R=me.userData.rest,pos=me.geometry.attributes.position;for(let i=0;i<R.length;i+=3){p.set(R[i],R[i+1],R[i+2]);xf(p,me.userData.w,ang,k);pos.setXYZ(i/3,p.x,p.y,p.z)}pos.needsUpdate=true;me.geometry.computeVertexNormals();me.geometry.computeBoundingSphere()}}
+// repères : centre du haut / du bas d'un muscle (ou point donné), suivis avec les poids du muscle
+const MK=(CFG.markers||[]).map(m=>{const me=objs[m.muscle],[z0,z1]=me.userData.z,vv=M[m.muscle].v;const d=m.depth||7;const pts=vv.filter(a=>m.end==='top'?a[2]>z1-d:a[2]<z0+d);const c=cen(pts);if(m.shift)c.add(V3(m.shift));return{rest:c,w:me.userData.w,k:m.muscle,col:m.type==='o'?'#F2B84B':'#6FD0C4'}});
+const cam=new T.OrthographicCamera(),C=CFG.cam;const az=T.MathUtils.degToRad(C.az),elv=T.MathUtils.degToRad(C.elv||6),ctr=V3(C.c),span=C.span;
+const dir=new T.Vector3(-Math.cos(az)*Math.cos(elv),Math.sin(az)*Math.cos(elv),Math.sin(elv));
+cam.position.copy(ctr).addScaledVector(dir,2500);cam.up.set(0,0,1);cam.lookAt(ctr);cam.left=-span*W/H/2;cam.right=span*W/H/2;cam.top=span/2;cam.bottom=-span/2;cam.near=1;cam.far=6000;cam.updateProjectionMatrix();
+kl.position.copy(ctr).add(new T.Vector3(-600,500,700).applyAxisAngle(new T.Vector3(0,0,1),-az+0.6));kl.target.position.copy(ctr);kl.castShadow=true;kl.shadow.mapSize.set(2048,2048);Object.assign(kl.shadow.camera,{left:-700,right:700,top:700,bottom:-700,near:10,far:4000});kl.shadow.bias=-0.004;kl.shadow.normalBias=9;
+fl.position.copy(ctr).add(new T.Vector3(-300,-700,100).applyAxisAngle(new T.Vector3(0,0,1),-az+0.6));fl.target.position.copy(ctr);
+const out=document.getElementById('out');out.width=W;out.height=H;const c2=out.getContext('2d');
+window.NFRAMES=CFG.n||17;
+window.angles=i=>{const t=i/((CFG.n||17)-1),a={};for(const j in CFG.from){const e=(CFG.ease&&CFG.ease[j])||1;a[j]=CFG.from[j]+(CFG.to[j]-CFG.from[j])*Math.pow(t,e)}return a};
+window.frame=(ang,opts={})=>{pose(ang);r.render(sc,cam);const g=c2.createRadialGradient(W*.5,H*.45,50,W*.5,H*.5,H*.75);g.addColorStop(0,'#24424A');g.addColorStop(1,'#192E33');c2.fillStyle=g;c2.fillRect(0,0,W,H);c2.drawImage(r.domElement,0,0);
+ MK.forEach(m=>{const a=xf(m.rest.clone(),m.w,ang,m.k).project(cam),x=(a.x+1)/2*W,y=(1-a.y)/2*H;c2.beginPath();c2.arc(x,y,W/56,0,7);c2.fillStyle=m.col;c2.fill();c2.lineWidth=W/240;c2.strokeStyle='#192E33';c2.stroke();c2.beginPath();c2.arc(x,y,W/32,0,7);c2.strokeStyle=m.col;c2.lineWidth=W/360;c2.stroke()});
+ return out.toDataURL(opts.fmt||'image/png',opts.q||0.82)};
+window.READY=1;
+</script>

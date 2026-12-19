@@ -51,6 +51,7 @@
 #lfa .screen-body{padding:18px 16px;display:grid;gap:14px}
 #lfa .proof{justify-self:start;font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:bold;border:1px solid var(--ink-soft);color:var(--ink-soft);padding:2px 8px}
 #lfa .key{border-left:4px solid var(--ink);padding:10px 14px;background:var(--sheet);font-weight:bold}
+#lfa .musc{margin:14px 0;border:1px solid rgba(128,128,128,.3);border-radius:16px;overflow:hidden;background:#192E33;color:#EBE3D0}#lfa .musc-t{display:block;padding:12px 14px 0;font-size:15px}#lfa .musc img{display:block;width:100%;height:auto;aspect-ratio:1/1;border-radius:0}#lfa .musc-r{display:flex;align-items:center;gap:10px;padding:4px 14px 0;font-size:13px;font-weight:700}#lfa .musc-r input{flex:1;min-height:44px;accent-color:#C2473A}#lfa .musc p{margin:6px 14px;font-size:14px;line-height:1.45;color:inherit}#lfa .musc-p{min-height:3em}#lfa .musc-l i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}#lfa .musc-l .mo{background:#F2B84B}#lfa .musc-l .mi{background:#6FD0C4}#lfa .musc p.musc-c{font-size:11px;opacity:.6;margin-bottom:12px}
 #lfa .feux{display:flex;gap:8px;margin:8px 0 2px}#lfa .feux button{flex:1;min-height:44px;font:inherit;font-size:14px;font-weight:700;background:transparent;border:1px solid currentColor;border-radius:999px;cursor:pointer;padding:8px 4px}#lfa .feux .fx-vert{color:#3f9b5f}#lfa .feux .fx-orange{color:#e0892f}#lfa .feux .fx-rouge{color:#d9534f}#lfa .feux .fx-vert.on{background:#3f9b5f;border-color:#3f9b5f;color:#fff}#lfa .feux .fx-orange.on{background:#e0892f;border-color:#e0892f;color:#192E33}#lfa .feux .fx-rouge.on{background:#d9534f;border-color:#d9534f;color:#fff}#lfa .cv{color:#3f9b5f;font-weight:700;display:inline}#lfa .co{color:#e0892f;font-weight:700;display:inline}#lfa .cr{color:#d9534f;font-weight:700;display:inline}#lfa .tb{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}#lfa .tb th,#lfa .tb td{border-bottom:1px solid rgba(128,128,128,.3);padding:8px 6px;text-align:left}#lfa .tb th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;opacity:.7}
 #lfa .fig{margin:10px 0}#lfa .fig img{width:100%;height:auto;display:block}#lfa .fig figcaption{font-size:12px;opacity:.7;margin-top:4px}#lfa .pgal{display:flex;gap:8px;flex-wrap:wrap}#lfa .pgal .fig{flex:1;min-width:140px}
 #lfa details.sci h4{margin:16px 0 4px;font-family:var(--display);text-transform:uppercase;letter-spacing:.04em;font-size:15px}#lfa h3.sub{margin:22px 0 4px;font-family:var(--display);text-transform:uppercase;letter-spacing:.04em;font-size:17px}#lfa .fig.v img,#lfa .fig.v video{max-width:280px;width:100%;height:auto;display:block;margin-inline:auto}#lfa .fig.v figcaption{text-align:center}#lfa .pgal .fig.v{min-width:110px;max-width:200px}#lfa details.sci details.sci{background:transparent;margin:10px 0}
@@ -171,7 +172,7 @@
           quiz:{q:"Tu as remplacé un exercice cette semaine parce que la salle était bondée. Que fais-tu ?",o:["Rien, c'est un détail","Je le signale dans mon retour","J'attends le bilan dans un mois pour en parler"],a:1,
             fb:"Un changement non signalé fausse les données. Tu le signales simplement, même s'il te semble petit."}},
         {t:"Action : ton premier retour utile",proof:'Stratégie LF',action:true,html:
-          "<p>Avant ton prochain bilan, envoie au moins un retour construit en 4 parties, sur n'importe quel petit imprévu de ta semaine. Remplis les cases : ton message se prépare tout seul, tu n'as plus qu'à le copier.</p>"+
+          "<p>Avant ton prochain bilan, envoie au moins un retour construit en 4 parties, sur n'importe quel petit imprévu de ta semaine. Remplis les cases : ton message se prépare tout seul, tu n'as plus qu'à l'envoyer.</p>"+
           "<div class='good'><span class='label'>Exemple</span><ul class='plain'><li><b>Contexte :</b> mardi, séance Legs, presse à cuisses.</li><li><b>Observation :</b> la presse était prise, j'ai fait le hack squat à la place.</li><li><b>Ce qui a changé :</b> l'exercice, donc la charge n'est pas comparable. Je sentais plus les quadriceps, moins les fessiers.</li><li><b>Question ou action proposée :</b> si ça se reproduit, je garde le hack squat ou j'attends la presse ?</li></ul></div>",
           builder:[['Contexte','Quel jour, quelle séance, quel exercice ou quel repas ?'],['Observation','Ce qui s\'est passé, tel quel. Pas encore ta solution.'],['Ce qui a changé','Ce qui était différent de d\'habitude, et ce que ça a donné (ressenti, reps, charge).'],['Question ou action proposée','Ce que tu me demandes, ou ce que tu proposes de faire.']],
           after:"<p>Je te fais un retour au bilan.</p>"}
@@ -249,7 +250,7 @@
           "<p>Sur un exercice choisi avec moi :</p>",
           check:["Je filme une série","J'applique une correction ciblée","Je refilme la série","J'explique en une phrase ce qui a changé"],
           builder:[["Exercice","Lequel ?"],["Ce qui a changé (une phrase)","Ex. : siège un cran plus bas, la barre descend plus bas sur la poitrine."]],
-          after:"<p>Envoie les deux vidéos avec ta phrase dans ton prochain retour. Je te fais un retour au bilan.</p>"}
+          after:"<p>Touche « Envoyer à Leni » pour ta phrase, et envoie les deux vidéos dans l'app. Je te fais un retour au bilan.</p>"}
       ]},
     c04:{
       code:'C04',title:"L'effort : proximité de l'échec et RIR",time:'12 min',
@@ -279,7 +280,7 @@
           "<p>Pendant une semaine, sur un exercice choisi avec moi :</p>",
           check:["Je note mon RIR estimé à chaque série","Je filme la dernière série","J'indique comment ma dernière série s'est terminée : RIR, échec, arrêt technique ou symptôme"],
           builder:[["Exercice","Lequel ?"],["RIR estimé par série","Ex. : S1 RIR 3, S2 RIR 2, S3 RIR 1"],["Comment s'est terminée la dernière série","RIR, échec, arrêt technique ou symptôme"]],
-          after:"<p>Envoie ce message avec la vidéo dans ton prochain retour. Je compare ton estimation avec la vidéo au bilan.</p>"}
+          after:"<p>Touche « Envoyer à Leni », et envoie la vidéo dans l'app. Je compare ton estimation avec la vidéo au bilan.</p>"}
       ]},
     c05:{
       code:'C05',title:'Nutrition pratique : énergie, macros, hydratation',time:'16 min',pub:'2026-11-09',
@@ -334,7 +335,7 @@
         {t:"Action : une substitution bien faite",proof:'Stratégie LF',action:true,html:
           "<p>Cette semaine, fais une substitution d'aliment en suivant la hiérarchie de la leçon 3, puis signale-la.</p>",
           builder:[["Aliment prévu","Ex. : 150 g de poulet"],["Aliment choisi","Ex. : 150 g de dinde"],["Quantité","Ex. : même quantité"],["Raison","Ex. : plus de poulet à la maison"]],
-          after:"<p>Envoie ce message dans l'onglet Messages de "+TOOLS.app+" ou à ton prochain bilan. Je te fais un retour au bilan.</p>"}
+          after:"<p>Touche « Envoyer à Leni ». Je te fais un retour au bilan.</p>"}
       ]},
     c06:{
       code:'C06',title:'Santé, signaux d\'alerte et limites du coaching',time:'10 min',sante:1,
@@ -404,7 +405,7 @@
         {t:"Action : un exercice qui progresse, un qui stagne",proof:'Stratégie LF',action:true,html:
           "<p>Dans ton carnet de séances (onglet Entraînement de "+TOOLS.app+", « Mes dernières séances »), choisis un exercice qui progresse vraiment et un qui stagne. Pour chacun, propose une hypothèse en une phrase en utilisant la checklist de la leçon 3.</p>",
           builder:[["Exercice qui progresse","Lequel ?"],["Hypothèse (une phrase)","Pourquoi il progresse vraiment, à tâche constante ?"],["Exercice qui stagne","Lequel ?"],["Hypothèse (une phrase)","Tâche, effort, contexte ou durée ?"]],
-          after:"<p>Envoie ce message dans ton prochain retour. Je te fais un retour au bilan.</p>"}
+          after:"<p>Touche « Envoyer à Leni ». Je te fais un retour au bilan.</p>"}
       ]},
     a02:{
       code:'A02',title:'Hypertrophie',time:'10 min',pub:'2026-11-23',
@@ -441,7 +442,7 @@
         {t:"Action : défendre un exercice de ton plan",proof:'Stratégie LF',action:true,html:
           "<p>Choisis un exercice de ton plan et explique-moi, en 3 phrases, pourquoi il y est.</p>",
           builder:[["Exercice","Lequel ?"],["Quel muscle","Le muscle visé."],["Quelle fonction","Ce que fait l'articulation pendant le mouvement."],["Comment tu sais qu'il progresse","Ce que montrent tes données comparables."]],
-          after:"<p>Envoie ces 3 phrases dans ton prochain retour. Je te fais un retour au bilan.</p>"}
+          after:"<p>Touche « Envoyer à Leni ». Je te fais un retour au bilan.</p>"}
       ]},
     a03:{
       code:'A03',title:'Analyser un exercice (biomécanique)',time:'13 min',pub:'2026-11-30',
@@ -471,7 +472,7 @@
           vids:[['incline-press-shoulder-press','Incliné sur shoulder press',"Quand il n'y a pas de bonne machine inclinée libre."],['alternative-tirage-sagittal','Tirage dans le plan sagittal','Une alternative à la poulie de tirage, poignée simple.']],
           check:["Même fonction articulaire","Réglable et stable","Un profil de résistance proche","Je le signale et je crée une nouvelle référence de charges"],
           builder:[["Machine de ton plan","Laquelle ?"],["Remplacement proposé","Quel exercice ou quelle machine ?"],["Fonction","La fonction articulaire est-elle la même ?"],["Réglages et stabilité","Comment tu le règles et comment tu te cales."],["Profil de résistance","Où c'est le plus dur, comparé à l'original."]],
-          after:"<p>Propose-moi ce remplacement dans ton prochain retour, comme si la machine était prise ou que tu t'entraînais dans une autre salle ce jour-là. Je te fais un retour au bilan.</p>"}
+          after:"<p>Imagine que la machine est prise, ou que tu t'entraînes dans une autre salle ce jour-là, puis touche « Envoyer à Leni ». Je te fais un retour au bilan.</p>"}
       ]},
     a04:{
       code:'A04',title:'Comprendre ta programmation',time:'15 min',pub:'2026-12-07',
@@ -491,7 +492,7 @@
         {t:"Action : résume ta semaine d'entraînement",proof:'Stratégie LF',action:true,html:
           "<p>Écris en 5 lignes la logique de ta semaine d'entraînement : priorités, répartition, ordre.</p>",
           builder:[["Ligne 1 : priorités","Muscles en retard, objectif, phase."],["Ligne 2 : répartition","Comment le travail est réparti sur la semaine."],["Ligne 3 : ordre","Pourquoi cet ordre dans les séances."],["Ligne 4 : ce qui est fixe","Ce qui ne bouge pas."],["Ligne 5 : ce qui peut s'ajuster","Ce qui peut changer selon ta réponse."]],
-          after:"<p>Envoie ces 5 lignes dans ton prochain retour. Je compare avec mon intention et te fais un retour au bilan.</p>"}
+          after:"<p>Touche « Envoyer à Leni ». Je compare avec mon intention et te fais un retour au bilan.</p>"}
       ]},
     e01:{
       code:'E01',title:'Le cas Gaëtan, 65 semaines de suivi',time:'25 min',pub:'2026-12-14',
@@ -520,7 +521,7 @@
         {t:"Action : applique-le à ton plan",proof:'Cas réel',action:true,html:
           "<p>Reprends ton propre plan et réponds en quelques mots. Je compare avec mon intention.</p>",
           builder:[["Mes priorités","Les 2 muscles ou objectifs qui passent en premier."],["Où ils sont dans mes séances","En début, au milieu ou en fin ?"],["Ce que je fais déjà bien","Ce qui est en avance ou bien maîtrisé."],["L'exécution à envoyer","L'exercice que tu vas filmer pour moi cette semaine."]],
-          after:"<p>Envoie ce message dans ton prochain retour, avec la vidéo de l'exécution choisie. Je te fais un retour au bilan.</p>"}
+          after:"<p>Touche « Envoyer à Leni », et envoie la vidéo de l'exécution choisie dans l'app. Je te fais un retour au bilan.</p>"}
       ]},
     a05:{
       code:'A05',title:"Nutrition d'athlète et suppléments",time:'14 min',pub:'2026-12-21',
@@ -552,7 +553,7 @@
           "<p>Liste tout ce que tu prends, puis classe chaque produit avec moi : socle, contextuel ou exploratoire.</p>",
           check:["J'ai listé mes suppléments","J'ai listé mes boissons énergisantes","J'ai listé les médicaments à signaler"],
           builder:[["Suppléments","Produit et dose."],["Boissons énergisantes","Lesquelles et à quelle fréquence ?"],["Médicaments à signaler","Lesquels ?"]],
-          after:"<p>Envoie ta liste dans ton prochain retour. Je la classe avec toi au bilan.</p>"}
+          after:"<p>Touche « Envoyer à Leni ». Je classe ta liste avec toi au bilan.</p>"}
       ]},
     a06:{
       code:'A06',title:"Ton rôle d'athlète : communication et esprit critique",time:'17 min',pub:'2026-12-28',
@@ -578,7 +579,7 @@
         {t:"Action : analyse un contenu fitness",proof:'Stratégie LF',action:true,html:
           "<p>Choisis un contenu fitness vu en ligne et analyse-le en 3 lignes.</p>",
           builder:[["Le contenu","Lien ou description courte."],["Ce qui est solide","Preuve, stratégie, préférence ou hypothèse ?"],["Ce qui ne l'est pas","Mécanisme présenté comme un résultat, intérêt commercial…"],["Est-ce que ça te concerne","Oui, non, et pourquoi."]],
-          after:"<p>Envoie le contenu avec ton analyse dans ton prochain retour. Je te fais un retour au bilan.</p>"}
+          after:"<p>Touche « Envoyer à Leni », avec le lien du contenu dans ta réponse. Je te fais un retour au bilan.</p>"}
       ]},
     p01:{
       code:'P01',f:3,draft:true,title:'Décider de monter sur scène',time:'12 min',
@@ -635,7 +636,7 @@
         {t:"Action : ta fiche de décision",proof:'Stratégie LF',action:true,html:
           "<p>Remplis ta fiche. Je la relis avec toi au bilan.</p>",
           builder:[["Ma fédération","Naturelle testée ou non, laquelle."],["Ma catégorie","Et pourquoi."],["Ma date","Et combien de semaines de sèche ça me laisse."],["Mon budget","Les grosses dépenses prévues."],["Go ou pas encore","Et ce qui me fait dire ça."]],
-          after:"<p>Envoie ta fiche dans ton prochain retour. Je te dis si la date tient.</p>"}
+          after:"<p>Touche « Envoyer à Leni ». Je te dis si la date tient.</p>"}
       ]},
     p02:{
       code:'P02',f:3,draft:true,title:"Les règles d'une prépa",time:'15 min',
@@ -681,7 +682,7 @@
             fb:"Même si c'est fréquent en fin de prépa, des règles absentes ne se gardent pas pour soi : c'est un signal orange (me prévenir et consulter un professionnel de santé). J'adapte la prépa et je t'oriente vers un professionnel de santé si nécessaire."}},
         {t:"Action : tes règles et tes signaux",proof:'Stratégie LF',action:true,html:"<p>Écris ce que tu retiens pour ta prépa.</p>",
           builder:[["Mes 3 règles personnelles","Ce que je m'engage à tenir."],["Mes 3 signaux d'alerte","Ce qui me fait prévenir mon coach tout de suite."]],
-          after:"<p>Envoie-les dans ton prochain retour.</p>"}
+          after:"<p>Touche « Envoyer à Leni » : je te fais un retour au bilan.</p>"}
       ]},
     p03:{
       code:'P03',f:3,draft:true,title:"Le déroulé d'une prépa, semaine par semaine",time:'15 min',
@@ -743,7 +744,7 @@
             fb:"Entre 12 et 4 semaines du show, seuls des écarts comptés et annoncés avant sont possibles. Sauter le repas ou compenser en se privant décide à la place du coach et fausse la tendance de ta semaine."}},
         {t:"Action : ta timeline",proof:'Stratégie LF',action:true,html:"<p>Trace ta prépa, de la date du show jusqu'à aujourd'hui.</p>",
           builder:[["Date du show",""],["Début de la sèche","Combien de semaines."],["Fenêtres de test","À quelles semaines."],["Événements à prévoir","Vacances, fêtes, travail."]],
-          after:"<p>Envoie-la dans ton prochain retour.</p>"}
+          after:"<p>Touche « Envoyer à Leni » : je te fais un retour au bilan.</p>"}
       ]},
     p04:{
       code:'P04',f:3,draft:true,title:'Poses, transitions et présentation',time:'15 min',
@@ -888,7 +889,7 @@
             fb:"1 kg cru donne environ 3 kg cuit : 300 g cuit correspondent à 100 g cru. Le riz cuit contient de l'eau, que l'on compte aussi dans tes boissons."}},
         {t:"Action : ton planning de peak week",proof:'Stratégie LF',action:true,html:"<p>Ton planning se construit avec moi, à partir de tes tests. Note ce que tu as retenu de tes tests.</p>",
           builder:[["Ce qui a marché","Repas, timing, look du lendemain."],["Ce qui n'a pas marché","Digestion, look plat ou mou."]],
-          after:"<p>Envoie-le dans ton prochain retour.</p>"}
+          after:"<p>Touche « Envoyer à Leni » : je te fais un retour au bilan.</p>"}
       ]},
     p06:{
       code:'P06',f:3,draft:true,title:'Le jour J, heure par heure',time:'12 min',
@@ -927,7 +928,7 @@
             fb:"Je connais tes tests : je fais le diagnostic et je décide. Une nouveauté de dernière minute, ou un gros repas improvisé, peut aggraver la situation."}},
         {t:"Action : ton sac et ton planning",proof:'Stratégie LF',action:true,html:"<p>Prépare ta liste et ton planning de la journée.</p>",
           builder:[["Ma liste de sac","Ce que je dois encore acheter."],["Mon planning","Heures clés de la journée."]],
-          after:"<p>Envoie-les-moi la semaine du show.</p>"}
+          after:"<p>Touche « Envoyer à Leni » la semaine du show.</p>"}
       ]},
     p07:{
       code:'P07',f:3,draft:true,title:'Après la scène',time:'15 min',
@@ -957,7 +958,7 @@
             fb:"Le volume de fin de prépa n'est pas un objectif de reprise. Ton plan est reconstruit pour la saison de construction, avec un peu de cardio conservé."}},
         {t:"Le débrief après la compétition",proof:'Méthode LF',action:true,html:"<p>Quelques jours après, vous faites le point ensemble : constats, pistes d'amélioration, timeline pour la suite.</p>",
           builder:[["Ce qui a marché",""],["Ce que je changerais",""],["Ma prochaine saison","Objectif et date."]],
-          after:"<p>Envoie ton débrief avant votre appel.</p>"}
+          after:"<p>Touche « Envoyer à Leni » avant notre appel.</p>"}
       ]},
     s01:{
       code:'S01',f:2,draft:true,title:"Anatomie fonctionnelle : ce que fait chaque muscle",time:'20 min',
@@ -965,8 +966,11 @@
       lessons:[
         {t:"Lire un muscle : origine, insertion, fonction, étirement",proof:'Science établie',html:
           "<p>Un muscle part d'un os (son origine), s'attache sur un autre (son insertion) et croise une ou plusieurs articulations. <b>Sa fonction est le mouvement qu'il produit en se raccourcissant.</b> Connaître l'origine et l'insertion permet de déduire ce qu'il fait, et dans quelle position il est étiré ou raccourci.</p>"+
-          "<p><b>Ça ne suffit pas pour juger un exercice.</b> Il faut aussi la trajectoire de la résistance : dans quelle direction la charge tire, et à quelle distance de l'articulation. Un haltère tire toujours vers le bas. Une poulie tire dans l'axe du câble, donc vers l'endroit où elle est réglée. Le même geste du bras ne charge pas le même muscle, ni au même moment du mouvement, selon que la poulie est en haut, en bas ou sur le côté. L'anatomie dit ce que le muscle peut faire ; la trajectoire de la résistance dit si l'exercice le lui demande.</p><p class='lbtns'><a class='btn lbtn' href='#' onclick='lfaOpen(&quot;A03&quot;,1);return false'>Analyser un exercice (A03)</a></p>"+
+          "<p><b>L'origine et l'insertion ne disent pas tout.</b> Elles donnent les deux bouts du muscle, pas le chemin qu'il suit entre les deux. Un os peut lui servir de poulie et changer sa direction. Exemple : le sartorius part de l'avant du bassin et s'attache sur la face interne du tibia, sous le genou. Avec ces deux points seuls, tu ne sais pas de quel côté il contourne le fémur. Il croise la cuisse en diagonale et passe derrière l'axe du genou : c'est pour ça qu'il fléchit le genou alors qu'il est sur l'avant de la cuisse. Tu n'as pas à retenir le trajet de chaque muscle. Retiens que le trajet compte autant que les deux attaches.</p>"+
+          "<div class='musc' data-musc='sartorius' data-n='17'><b class='musc-t'>Sartorius</b><img alt='Sartorius : dessin du muscle et de son trajet en diagonale sur la cuisse' src='https://cdn.jsdelivr.net/gh/lenimen/lf-guide@main/media/anatomie/sartorius/12.webp' loading='lazy'><div class='musc-r'><span>Raccourci</span><input type='range' min='0' max='16' value='12' aria-label='Faire bouger le membre, du muscle raccourci au muscle étiré'><span>Étiré</span></div><p class='musc-p' aria-live='polite'></p><p class='musc-l'><i class='mo'></i><b>Origine</b> : l'avant du bassin, côté extérieur (épine iliaque antéro-supérieure).<br><i class='mi'></i><b>Insertion</b> : la face interne du tibia, sous le genou.</p><p class='musc-c'>Modèle 3D : BodyParts3D, © DBCLS, CC BY-SA 2.1 Japon, modifié.</p></div>"+
+          "<p><b>Pour juger un exercice, il faut encore autre chose : la direction de la résistance.</b> C'est un autre sujet que le trajet du muscle. Il s'agit de savoir dans quelle direction la charge tire, et à quelle distance de l'articulation. Un haltère tire toujours vers le bas. Une poulie tire dans l'axe du câble, donc vers l'endroit où elle est réglée. Le même geste du bras ne charge pas le même muscle, ni au même moment du mouvement, selon que la poulie est en haut, en bas ou sur le côté. L'anatomie dit ce que le muscle peut faire ; la direction de la résistance dit si l'exercice le lui demande.</p><p class='lbtns'><a class='btn lbtn' href='#' onclick='lfaOpen(&quot;A03&quot;,1);return false'>Analyser un exercice (A03)</a></p>"+
           "<p><b>Monoarticulaire ou polyarticulaire.</b> Un muscle monoarticulaire croise une seule articulation (les vastes du quadriceps croisent le genou). Un muscle polyarticulaire en croise plusieurs : le droit fémoral croise la hanche et le genou, les ischio-jambiers aussi, le chef long du triceps croise l'épaule et le coude. Son étirement dépend alors de deux articulations à la fois.</p>"+
+          "<div class='musc' data-musc='triceps-chef-long' data-n='17' data-i='3'><b class='musc-t'>Chef long du triceps</b><img alt='Chef long du triceps : dessin du muscle, de son origine et de son insertion' src='https://cdn.jsdelivr.net/gh/lenimen/lf-guide@main/media/anatomie/triceps-chef-long/03.webp' loading='lazy'><div class='musc-r'><span>Raccourci</span><input type='range' min='0' max='16' value='3' aria-label='Faire bouger le bras, du muscle raccourci au muscle étiré'><span>Étiré</span></div><p class='musc-p' aria-live='polite'></p><p class='musc-l'><i class='mo'></i><b>Origine</b> : sous l'articulation de l'épaule, sur la scapula (tubercule infraglénoïdien).<br><i class='mi'></i><b>Insertion</b> : la pointe du coude, sur l'ulna (olécrane).</p><p class='musc-c'>Modèle 3D : BodyParts3D, © DBCLS, CC BY-SA 2.1 Japon, modifié.</p></div>"+
           "<p><b>Pourquoi c'est utile pour choisir un exercice.</b> Deux études d'une même équipe, mesurées par IRM sur 12 semaines :</p>"+
           "<ul><li><b>Leg curl assis ou couché</b> (Maeo et al., 2021, <i>Medicine & Science in Sports & Exercise</i>, 20 adultes non entraînés, une jambe par exercice) : le volume des ischio-jambiers a augmenté de 14,1 % en assis contre 9,3 % en couché. Oui, c'est l'explication des auteurs : assis, la hanche est fléchie, donc les trois ischio-jambiers qui croisent la hanche travaillent plus étirés. Deux indices vont dans ce sens. Le chef court du biceps fémoral, qui ne croise pas la hanche, a progressé pareil dans les deux cas. Et le sartorius, plus étiré en couché, a fait l'inverse (leçon 3).</li>"+
           "<li><b>Extension triceps bras au-dessus de la tête ou le long du corps</b> (Maeo et al., 2023, <i>European Journal of Sport Science</i>, 21 adultes) : le chef long a augmenté de 28,5 % bras au-dessus de la tête contre 19,6 % bras le long du corps, avec des charges plus légères.</li></ul>"+
@@ -983,7 +987,7 @@
           "<li><b>Trapèzes (supérieur, moyen, inférieur) et rhomboïdes.</b> Ils mobilisent l'omoplate : l'épaisseur du haut du dos. Un tirage coudes ouverts les charge davantage, avec le deltoïde postérieur.</li>"+
           "<li><b>Infra-épineux et petit rond.</b> Rotation externe de l'épaule. Ils comptent dans le rendu du dos en double biceps de dos.</li>"+
           "<li><b>Dentelé antérieur.</b> Il part des côtes et s'attache sur le bord de l'omoplate, côté colonne. Il tire l'omoplate vers l'avant autour de la cage thoracique (antépulsion) et l'aide à tourner quand tu lèves le bras. Sec, il dessine des digitations sous le pectoral, sur le côté des côtes. C'est une des raisons pour lesquelles, sur un pec fly, je te fais accompagner le mouvement avec les épaules : elles avancent à la fermeture (antépulsion) et reculent à l'ouverture (rétropulsion). Le dentelé reçoit ainsi du volume sans exercice qui le cible.</li>"+
-          "<li><b>Biceps brachial, brachial, brachio-radial.</b> Les trois fléchissent le coude. Le biceps est aussi supinateur et croise l'épaule. En prise marteau, le brachio-radial est mieux placé ; en pronation, le brachial fait l'essentiel du travail.</li>"+
+          "<li><b>Biceps brachial, brachial, brachio-radial.</b> Les trois fléchissent le coude. Le biceps est aussi supinateur et croise l'épaule. En prise marteau, le brachio-radial est mieux placé ; en pronation, le brachial fait l'essentiel du travail.<details class='sci'><summary>Voir le muscle : biceps brachial</summary><div class='musc' data-musc='biceps-brachial' data-n='17'><b class='musc-t'>Biceps brachial</b><img alt='Biceps brachial : dessin des deux chefs, de leurs origines et de leur insertion' src='https://cdn.jsdelivr.net/gh/lenimen/lf-guide@main/media/anatomie/biceps-brachial/08.webp' loading='lazy'><div class='musc-r'><span>Raccourci</span><input type='range' min='0' max='16' value='8' aria-label='Faire bouger le membre, du muscle raccourci au muscle étiré'><span>Étiré</span></div><p class='musc-p' aria-live='polite'></p><p class='musc-l'><i class='mo'></i><b>Origine</b> : la scapula, en deux points : au-dessus de l'articulation de l'épaule (chef long) et sur le processus coracoïde (chef court).<br><i class='mi'></i><b>Insertion</b> : le radius, juste sous le coude.<br>En transparence : le brachial, qui ne croise que le coude.</p><p class='musc-c'>Modèle 3D : BodyParts3D, © DBCLS, CC BY-SA 2.1 Japon, modifié.</p></div></details></li>"+
           "<li><b>Triceps.</b> Trois chefs qui étendent le coude ; seul le chef long croise l'épaule. Sur un pushdown, les trois chefs travaillent : le chef long est simplement en position raccourcie.</li>"+
           "<li><b>Érecteurs du rachis.</b> Extension de la colonne. Ils se développent sur une flexion puis une extension de la colonne (extension lestée au banc 45°), pas sur un maintien du dos immobile.</li>"+
           "<li><b>Grand droit et obliques.</b> Flexion et rotation du tronc. Le crunch à la poulie charge la flexion avec une résistance que tu peux faire progresser.</li></ul>"+
@@ -991,12 +995,12 @@
           quiz:{q:"Ton deltoïde antérieur est déjà un point fort et ton plan contient trois développés par semaine. Quel travail direct d'épaule a le plus de sens ?",o:["Un développé militaire en plus, pour équilibrer","Des élévations frontales en fin de séance","Des élévations latérales et un oiseau"],a:2,
             fb:"Le deltoïde antérieur reçoit déjà du travail sur chaque développé. Les chefs latéral et postérieur, eux, ne sont presque pas chargés par les développés : ce sont eux qui demandent un exercice direct."}},
         {t:"Les muscles du bas du corps, chef par chef",proof:'Science établie',html:
-          "<ul><li><b>Quadriceps.</b> Trois vastes, monoarticulaires, qui étendent le genou, et le droit fémoral, polyarticulaire, qui étend le genou et fléchit la hanche.</li>"+
-          "<li><b>Ischio-jambiers.</b> Semi-tendineux, semi-membraneux et chef long du biceps fémoral croisent la hanche et le genou ; le chef court du biceps fémoral ne croise que le genou. D'où deux exercices : une extension de hanche et une flexion de genou.</li>"+
+          "<ul><li><b>Quadriceps.</b> Trois vastes, monoarticulaires, qui étendent le genou, et le droit fémoral, polyarticulaire, qui étend le genou et fléchit la hanche.<details class='sci'><summary>Voir le muscle : droit fémoral</summary><div class='musc' data-musc='droit-femoral' data-n='17'><b class='musc-t'>Droit fémoral</b><img alt='Droit fémoral : dessin du muscle, de son origine et de son insertion' src='https://cdn.jsdelivr.net/gh/lenimen/lf-guide@main/media/anatomie/droit-femoral/08.webp' loading='lazy'><div class='musc-r'><span>Raccourci</span><input type='range' min='0' max='16' value='8' aria-label='Faire bouger le membre, du muscle raccourci au muscle étiré'><span>Étiré</span></div><p class='musc-p' aria-live='polite'></p><p class='musc-l'><i class='mo'></i><b>Origine</b> : l'avant du bassin (épine iliaque antéro-inférieure).<br><i class='mi'></i><b>Insertion</b> : la rotule, puis le tibia par le tendon rotulien.<br>En transparence : les vastes, qui ne croisent que le genou.</p><p class='musc-c'>Modèle 3D : BodyParts3D, © DBCLS, CC BY-SA 2.1 Japon, modifié.</p></div></details></li>"+
+          "<li><b>Ischio-jambiers.</b> Semi-tendineux, semi-membraneux et chef long du biceps fémoral croisent la hanche et le genou ; le chef court du biceps fémoral ne croise que le genou. D'où deux exercices : une extension de hanche et une flexion de genou.<details class='sci'><summary>Voir le muscle : ischio-jambiers</summary><div class='musc' data-musc='ischio-jambiers' data-n='17'><b class='musc-t'>Ischio-jambiers</b><img alt='Ischio-jambiers : dessin des muscles, de leur origine et de leurs insertions' src='https://cdn.jsdelivr.net/gh/lenimen/lf-guide@main/media/anatomie/ischio-jambiers/08.webp' loading='lazy'><div class='musc-r'><span>Raccourci</span><input type='range' min='0' max='16' value='8' aria-label='Faire bouger le membre, du muscle raccourci au muscle étiré'><span>Étiré</span></div><p class='musc-p' aria-live='polite'></p><p class='musc-l'><i class='mo'></i><b>Origine</b> : la tubérosité ischiatique, l'os du bassin sur lequel tu t'assois.<br><i class='mi'></i><b>Insertion</b> : sous le genou, sur le tibia et sur la tête de la fibula.<br>En transparence : le chef court du biceps fémoral, qui ne croise que le genou.</p><p class='musc-c'>Modèle 3D : BodyParts3D, © DBCLS, CC BY-SA 2.1 Japon, modifié.</p></div></details></li>"+
           "<li><b>Fessiers.</b> Le grand fessier étend la hanche et la tourne vers l'extérieur ; ses fibres hautes et le moyen fessier font l'abduction. D'où une extension de hanche et une abduction.</li>"+
           "<li><b>Adducteurs.</b> Ils ramènent la cuisse vers l'axe ; le grand adducteur aide aussi à l'extension de hanche, surtout hanche très fléchie.</li>"+
           "<li><b>Fléchisseurs de hanche.</b> Psoas-iliaque, droit fémoral, sartorius, tenseur du fascia lata.</li>"+
-          "<li><b>Mollets.</b> Les gastrocnémiens croisent le genou et la cheville, le soléaire seulement la cheville. Jambe tendue, les gastrocnémiens sont en position étirée : c'est la version que je programme.</li>"+
+          "<li><b>Mollets.</b> Les gastrocnémiens croisent le genou et la cheville, le soléaire seulement la cheville. Jambe tendue, les gastrocnémiens sont en position étirée : c'est la version que je programme.<details class='sci'><summary>Voir le muscle : gastrocnémiens et soléaire</summary><div class='musc' data-musc='gastrocnemiens-soleaire' data-n='17'><b class='musc-t'>Gastrocnémiens et soléaire</b><img alt='Gastrocnémiens et soléaire : dessin des muscles, de leurs origines et de leur insertion' src='https://cdn.jsdelivr.net/gh/lenimen/lf-guide@main/media/anatomie/gastrocnemiens-soleaire/10.webp' loading='lazy'><div class='musc-r'><span>Raccourci</span><input type='range' min='0' max='16' value='10' aria-label='Faire bouger le membre, du muscle raccourci au muscle étiré'><span>Étiré</span></div><p class='musc-p' aria-live='polite'></p><p class='musc-l'><i class='mo'></i><b>Origine</b> : au-dessus du genou, sur le fémur, pour les gastrocnémiens (en rouge) ; sous le genou, sur le tibia et la fibula, pour le soléaire (en orange).<br><i class='mi'></i><b>Insertion</b> : le calcanéum, l'os du talon, par le tendon d'Achille.</p><p class='musc-c'>Modèle 3D : BodyParts3D, © DBCLS, CC BY-SA 2.1 Japon, modifié.</p></div></details></li>"+
           "<li><b>Tibial antérieur.</b> Il relève le pied. Développé, il se voit de face.</li></ul>"+
           "<p><b>Pourquoi un squat ne suffit pas.</b> Dans une étude de 10 semaines sur 17 hommes (Kubo et al., 2019, <i>European Journal of Applied Physiology</i>), le squat a fait progresser les extenseurs du genou, les fessiers et les adducteurs, mais ni le droit fémoral ni les ischio-jambiers. Sur un squat, le droit fémoral s'étire au genou pendant qu'il se raccourcit à la hanche : au total, il n'est ni vraiment étiré ni vraiment raccourci.</p>"+
           "<p class='key'>Quadriceps : un mouvement de triple extension (squat, hack squat, presse) et un leg extension. Ischio-jambiers : une extension de hanche et un leg curl.</p>"+
@@ -1025,7 +1029,7 @@
         {t:"Action : explique 2 exercices de ton plan",proof:'Méthode LF',action:true,html:
           "<p>Ouvre ton programme dans l'onglet Entraînement, puis reviens ici : ta leçon et tes réponses restent en place.</p><p class='lbtns'><a class='btn lbtn' href='#suivi-entrainement'>Ouvrir mon programme</a></p><p>Choisis 2 exercices de ton plan. Pour chacun, écris le muscle visé, la fonction chargée, et la position dans laquelle ce muscle est le plus étiré pendant le mouvement.</p>",
           builder:[["Exercice 1","Lequel ?"],["Muscle et fonction","Ex. : chef long du triceps, extension du coude."],["Position étirée","À quel moment du mouvement le muscle est-il le plus étiré ?"],["Exercice 2","Lequel ?"],["Muscle et fonction","Le muscle visé et le mouvement qu'il produit."],["Position étirée","À quel moment du mouvement le muscle est-il le plus étiré ?"]],
-          after:"<p class='lede'>Envoie-les dans ton prochain retour : je corrige au bilan.</p>"}
+          after:"<p class='lede'>Touche « Envoyer à Leni » : je corrige au bilan.</p>"}
       ]},
     s02:{
       code:'S02',f:2,draft:true,title:"Physiologie de l'effort et de la fatigue",time:'20 min',
@@ -1088,7 +1092,7 @@
         {t:"Action : observe ta fatigue sur une semaine",proof:'Méthode LF',action:true,html:
           "<p>Sur une semaine, observe un exercice lourd et un exercice d'isolation de ton plan.</p>",
           builder:[["Exercice lourd","Lequel, et combien de répétitions perdues entre la série 1 et la dernière ?"],["Exercice d'isolation","Lequel, et combien de répétitions perdues entre la série 1 et la dernière ?"],["Tes repos réels","Combien de temps entre les séries, à peu près ?"],["Ce que tu en déduis","Une phrase."]],
-          after:"<p class='lede'>Envoie tes réponses dans ton prochain retour : je corrige au bilan.</p>"}
+          after:"<p class='lede'>Touche « Envoyer à Leni » : je corrige au bilan.</p>"}
       ]},
     s06:{
       code:'S06',f:2,draft:true,title:"Récupération et sommeil",time:'20 min',
@@ -1150,7 +1154,7 @@
         {t:"Action : ta nuit type",proof:'Méthode LF',action:true,html:
           "<p>Décris une nuit habituelle de ta semaine.</p>",
           builder:[["Heures de coucher et de lever","En semaine et le week-end."],["Durée réelle de sommeil","En moyenne."],["Ta dernière caféine","À quelle heure, et combien ?"],["Ce qui gêne ton sommeil","Écrans, travail tardif, réveils, faim…"],["Un changement que tu peux tenir","Un seul, concret."]],
-          after:"<p class='lede'>Envoie tes réponses dans ton prochain retour : on en parle au bilan.</p>"}
+          after:"<p class='lede'>Touche « Envoyer à Leni » : on en parle au bilan.</p>"}
       ]},
     s07:{
       code:'S07',f:2,draft:true,sante:1,title:"Hormones : comprendre sans s'auto-diagnostiquer",time:'15 min',
@@ -1236,7 +1240,7 @@
         {t:"Action : ton maintien et tes pas",proof:'Méthode LF',action:true,html:
           "<p>Reprends tes données des 3 dernières semaines.</p>",
           builder:[["Ta moyenne de calories","Sur les 3 dernières semaines."],["Ta tendance de poids","Stable, en hausse, en baisse : de combien ?"],["Ta moyenne de pas","Et est-elle stable d'une semaine à l'autre ?"],["Ce que tu en déduis sur ton maintien","Une phrase."]],
-          after:"<p class='lede'>Envoie tes réponses dans ton prochain retour : je compare avec mon estimation au bilan.</p>"}
+          after:"<p class='lede'>Touche « Envoyer à Leni » : je compare avec mon estimation au bilan.</p>"}
       ]},
     s05:{
       code:'S05',f:2,draft:true,title:"Digestion, micronutriments et timing des repas",time:'20 min',
@@ -1295,7 +1299,7 @@
         {t:"Action : ton repas d'avant séance",proof:'Méthode LF',action:true,html:
           "<p>Décris le repas que tu prends avant ta séance, et ce que tu ressens pendant l'effort.</p>",
           builder:[["Ton repas d'avant séance","Aliments et quantités."],["Le délai avant la séance","Combien de temps entre la fin du repas et le début de la séance ?"],["Ta digestion pendant la séance","Lourdeur, reflux, faim, rien de particulier ?"],["Tes compléments","Lesquels, et avec quel repas ?"]],
-          after:"<p class='lede'>Envoie tes réponses dans ton prochain retour : j'ajuste au bilan si besoin.</p>"}
+          after:"<p class='lede'>Touche « Envoyer à Leni » : j'ajuste au bilan si besoin.</p>"}
       ]},
     s09:{
       code:'S09',f:2,draft:true,title:"Douleur, blessures et adaptation de l'entraînement",time:'20 min',
@@ -1356,7 +1360,7 @@
         {t:"Action : une gêne actuelle ou passée",proof:'Méthode LF',action:true,html:
           "<p>Prends une gêne actuelle, ou la dernière que tu as eue, et analyse-la avec la leçon 2.</p>",
           builder:[["Où et sur quel mouvement","Zone, exercice, moment du mouvement."],["Ce qui avait changé dans les 3 semaines précédentes","Charge, volume, machine, amplitude, sommeil, déficit…"],["Le levier que tu proposerais","Ordre, tempo, courbe de résistance, amplitude, exercice ou volume."],["Faut-il consulter ?","Oui ou non, et pourquoi."]],
-          after:"<p class='lede'>Envoie tes réponses dans ton prochain retour : je corrige au bilan. Une douleur en cours se signale tout de suite, sans attendre le bilan.</p>"}
+          after:"<p class='lede'>Touche « Envoyer à Leni » : je corrige au bilan. Une douleur en cours se signale tout de suite, sans attendre le bilan.</p>"}
       ]},
     s10:{
       code:'S10',f:2,draft:true,title:"Psychologie : alimentation, image du corps, motivation",time:'20 min',
@@ -1408,7 +1412,7 @@
         {t:"Action : tes situations à risque",proof:'Méthode LF',action:true,html:
           "<p>Choisis 2 situations où tu sors régulièrement de ton plan, et prépare ta réponse à l'avance.</p>",
           builder:[["Situation 1","Ex. : soirée entre amis le samedi."],["Si… alors…","Ex. : si je sors samedi, alors je préviens jeudi et je garde mes protéines."],["Situation 2","Ex. : journée de travail sans pause."],["Si… alors…","Ta réponse préparée."]],
-          after:"<p class='lede'>Envoie tes réponses dans ton prochain retour : on les ajuste au bilan.</p>"}
+          after:"<p class='lede'>Touche « Envoyer à Leni » : on les ajuste au bilan.</p>"}
       ]},
     s11:{
       code:'S11',f:2,draft:true,title:'Bien-être au quotidien',time:'12 min',
@@ -1464,7 +1468,7 @@
             fb:"Les protéines limitent la baisse sans l'annuler (−24 % au lieu de −37 % chez Parr 2014). Le sommeil sera de moins bonne qualité : la séance du lendemain en pâtit. S'entraîner à jeun pour compenser n'efface rien et ajoute de la fatigue."}},
         {t:"Action : ta semaine hors salle",proof:'Stratégie LF',action:true,html:"<p>Fais le point sur ta semaine.</p>",
           builder:[["Mes pas moyens","Sur les 7 derniers jours."],["Mon stress de 1 à 5","Et ce qui le fait monter."],["Une chose à changer","Une seule, réaliste cette semaine."]],
-          after:"<p>Envoie-la dans ton prochain retour.</p>"}
+          after:"<p>Touche « Envoyer à Leni » : je te fais un retour au bilan.</p>"}
       ]},
     s03:{
       code:'S03',f:2,draft:true,title:"Chimie de l'effort : l'énergie du muscle",time:'20 min',
@@ -1530,7 +1534,7 @@
         {t:"Action : explique-le avec tes mots",proof:'Méthode LF',action:true,html:
           "<p>Réponds en une ou deux phrases chacune.</p>",
           builder:[["Pourquoi des repos de plusieurs minutes sur un exercice lourd ?","Ta réponse."],["Pourquoi ton poids monte après une journée riche en glucides ?","Ta réponse."],["Pourquoi on ne descend pas les lipides trop bas ?","Ta réponse."],["Pourquoi ton maintien calculé n'est qu'un point de départ ?","Ta réponse."]],
-          after:"<p class='lede'>Envoie tes réponses dans ton prochain retour : je corrige au bilan.</p>"}
+          after:"<p class='lede'>Touche « Envoyer à Leni » : je corrige au bilan.</p>"}
       ]},
     s08:{
       code:'S08',f:2,draft:true,sante:1,title:"Physiologie féminine : cycle, entraînement et prépa",time:'20 min',
@@ -1709,7 +1713,7 @@
       h+="<div class='out'><div class='out-head'><span>Ton message</span>"+(envoi||estCoach()?"":"<button type='button' id='lfa-copy' title='Copier' aria-label='Copier'>⧉</button>")+"</div><pre id='lfa-out'></pre></div>"+(envoi?"<button type='button' class='btn' id='lfa-send'>Envoyer à Leni</button>":(estCoach()?"<p class='lede'>Vue coach : l'élève voit ici le bouton « Envoyer à Leni ».</p>":""))+"</div>";
     }
     if(L.after)h+=(L.builder&&M.sante&&!estCoach()&&(typeof LFF().envoyer==='function'||(course&&host&&host.classList&&host.classList.contains('academy-box'))))?"<p>Rien ne part tout seul : ta réponse m'arrive seulement si tu touches « Envoyer à Leni ». Je la lis à ton prochain bilan.</p>":L.after;
-    if(course&&L.action&&!L.builder)h+="<button type='button' class='btn' id='lfa-send'>C'est fait, je l'ai envoyé à Leni</button>";
+    /* Leni 20/12 : pas de bouton d'envoi sur une action sans cadre à remplir (liste à cocher, vidéo à envoyer ailleurs) : il n'y a rien à lire. */
     if(L.quiz){
       var q=L.quiz;h+="<div class='case'><div class='case-q'><span class='label'>À toi</span><p>"+esc(q.q)+"</p></div><div class='opts'>";
       q.o.forEach(function(o,j){h+="<button type='button' data-q='"+j+"'>"+esc(o)+"</button>"});
@@ -1732,9 +1736,16 @@
     document.getElementById('lfa-out').textContent=lines.length?lines.join('\n'):'Remplis les cases ci-dessus.';
   }
 
+  var MUSC_TXT={'ischio-jambiers':[[0.15, "Hanche en extension, genou fléchi : les ischio-jambiers sont au plus raccourci. C'est le haut d'un leg curl allongé."], [0.6, "La hanche se fléchit et le genou se tend : les deux attaches s'éloignent, les ischio-jambiers s'allongent."], [1, "Hanche fléchie, genou tendu : les ischio-jambiers sont étirés aux deux articulations. C'est le bas d'un soulevé de terre jambes tendues."]],'droit-femoral':[[0.15, "Hanche fléchie, genou tendu : le droit fémoral est au plus raccourci. C'est le haut d'un leg extension assis."], [0.6, "La hanche s'ouvre et le genou se plie : les deux attaches s'éloignent, le droit fémoral s'allonge."], [1, "Hanche en extension, genou fléchi : le droit fémoral est étiré aux deux articulations. C'est le bas d'un sissy squat."]],'biceps-brachial':[[0.15, "Bras devant toi, coude fléchi : le biceps est au plus raccourci. C'est le haut d'un curl au pupitre."], [0.6, "Le bras redescend et le coude se tend : les deux attaches s'éloignent, le biceps s'allonge."], [1, "Bras en arrière du buste, coude tendu : le biceps est étiré aux deux articulations. C'est le bas d'un curl incliné."]],'gastrocnemiens-soleaire':[[0.15, "Genou fléchi, pointe de pied tendue : les gastrocnémiens sont au plus raccourci. Genou fléchi, ils sont détendus : sur une extension de mollets assis, c'est surtout le soléaire qui travaille."], [0.6, "Le genou se tend et la cheville se fléchit : les gastrocnémiens s'allongent. Le soléaire, lui, ne dépend que de la cheville."], [1, "Genou tendu, cheville fléchie : les gastrocnémiens sont étirés aux deux articulations. C'est le bas d'une extension de mollets debout."]],'sartorius':[[0.15, "Hanche et genou fléchis : le sartorius est raccourci."], [0.6, "La hanche et le genou se tendent : le sartorius s'allonge."], [1, "Hanche en extension, genou tendu : le sartorius est étiré. Regarde son trajet : il croise la cuisse en diagonale, de l'extérieur du bassin vers l'intérieur du genou, et passe derrière l'axe du genou."]],'triceps-chef-long':[[0.12,"Bras en arrière du buste, coude tendu : le chef long est au plus raccourci. C'est la fin d'un kickback."],[0.34,"Bras le long du corps : le chef long est encore plutôt raccourci. C'est la position d'un pushdown."],[0.7,"Le bras monte vers l'avant et le coude se plie : les deux attaches s'éloignent, le chef long s'allonge."],[1,"Bras au-dessus de la tête, coude fléchi : le chef long est étiré aux deux articulations. C'est le bas d'une extension au-dessus de la tête."]]};
   function bind(){
     app.querySelectorAll('[data-lec]').forEach(function(b){b.onclick=function(){cur=+b.getAttribute('data-lec');render();top()}});
     app.querySelectorAll('[data-t]').forEach(function(b){b.onclick=function(){var f=document.getElementById('lfa-loom');if(f)f.src=f.getAttribute('data-src')+'&t='+b.getAttribute('data-t')+'&autoplay=1'}});
+    /* Fiche d'un muscle : dessin + curseur raccourci / étiré (essai Leni 19/12, chef long du triceps). */
+    app.querySelectorAll('.musc').forEach(function(m){var im=m.querySelector('img'),r=m.querySelector('input'),p=m.querySelector('.musc-p'),n=+m.getAttribute('data-n'),base='https://cdn.jsdelivr.net/gh/lenimen/lf-guide@main/media/anatomie/'+m.getAttribute('data-musc')+'/',pre=0;
+      var T=MUSC_TXT[m.getAttribute('data-musc')]||[];
+      function u(i){return base+(i<10?'0':'')+i+'.webp'}
+      function maj(){var i=+r.value,x=i/(n-1);im.src=u(i);for(var j=0;j<T.length;j++)if(x<=T[j][0]){p.textContent=T[j][1];break}}
+      r.oninput=function(){if(!pre){pre=1;for(var i=0;i<n;i++){(new Image()).src=u(i)}}maj()};maj()});
     app.querySelectorAll('[data-ck]').forEach(function(c){c.onchange=function(){st.check[c.getAttribute('data-ck')]=c.checked?1:0;save()}});
     app.querySelectorAll('[data-fx]').forEach(function(b){b.onclick=function(){var k='f'+b.getAttribute('data-fx'),v=b.getAttribute('data-v');st.b[k]=st.b[k]===v?'':v;save();app.querySelectorAll('[data-fx="'+b.getAttribute('data-fx')+'"]').forEach(function(x){var on=st.b[k]===x.getAttribute('data-v');x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});buildMsg()}});
     app.querySelectorAll('[data-b]').forEach(function(t){t.oninput=function(){st.b[t.getAttribute('data-b')]=t.value;save();buildMsg()}});
@@ -1778,7 +1789,7 @@
       var sb0=document.getElementById('lfa-send');if(sb0&&M.lessons[cur].builder&&!(st.env&&st.env[cur])&&!d.getAttribute('data-ok')){d.setAttribute('data-ok','1');var a0=document.getElementById('lfa-manque');if(a0)a0.remove();d.parentNode.insertAdjacentHTML('beforebegin',"<p id='lfa-manque' class='lede' role='alert'>Tu n'as pas envoyé ton exercice. Tu peux le compléter et toucher « Envoyer à Leni », ou toucher encore « Terminer le module » pour finir sans l'envoyer.</p>");return}
       st.done=1;st.v=M.v||1;save();track('module terminé');
       var nx=ORDER[ORDER.indexOf(id)+1];if(nx&&!live(nx))nx=null;
-      if(auto){var nk=nextMod();document.getElementById('lfa-end').innerHTML="<div class='end'><span class='label'>Module "+M.code+" terminé</span><h2>Bravo</h2><p>"+(M.sante?"Ton exercice reste dans ta formation, sans envoi automatique : je le regarde avec toi au bilan.":(course&&M.lessons.some(function(l){return l.action}))?"Si tu as cliqué « Envoyer à Leni » sur l'exercice, je l'ai reçu et te fais un retour au bilan.":"Module terminé.")+"</p>"+(nk?"<button class='btn' id='lfa-nx'>Module suivant : "+MODULES[nk].code+"</button>":"<p>Tu es à jour. Le prochain module arrive lundi.</p>")+"</div>";var b=document.getElementById('lfa-nx');if(b)b.onclick=function(){open(nk);top()};return}
+      if(auto){var nk=nextMod(),aEnv=M.lessons.some(function(l){return l.builder}),recu=false;if(st.env)for(var ke in st.env)if(st.env[ke])recu=true;d.remove();var am=document.getElementById('lfa-manque');if(am)am.remove();document.getElementById('lfa-end').innerHTML="<div class='end'><span class='label'>Module "+M.code+" terminé</span><h2>Bravo</h2>"+(recu?"<p>J'ai bien reçu ton exercice : je te fais un retour au bilan.</p>":(aEnv&&!estCoach())?"<p>Tu n'as pas envoyé l'exercice de ce module. Tu peux y revenir quand tu veux avec « Précédent ».</p>":"")+(nk?"<button class='btn' id='lfa-nx'>Module suivant : "+MODULES[nk].code+"</button>":"<p>Tu es à jour. Le prochain module arrive lundi.</p>")+"</div>";var b=document.getElementById('lfa-nx');if(b)b.onclick=function(){open(nk);top()};return}
       document.getElementById('lfa-end').innerHTML="<div class='end'><span class='label'>Module "+M.code+" terminé</span><h2>Il te reste l'action réelle</h2><p>Envoie ton action dans ton prochain retour : Je te fais un retour au bilan.</p><p class='key'>Dernière étape : clique sur « Terminer la leçon » en haut de la page du cours (bouton "+TOOLS.cours+"). C'est ce qui fait avancer ta barre de progression.</p>"+(nx?"<p>Prochain module : <b>"+MODULES[nx].code+" · "+esc(MODULES[nx].title)+"</b>, dans la leçon suivante du cours.</p>":"")+"</div>";
     };
   }
