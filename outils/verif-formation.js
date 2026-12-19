@@ -22,6 +22,7 @@ for(const k in MODULES){
     if(l.quiz){ if(l.quiz.o.length<3) err.push('quiz < 3 réponses'); if(l.quiz.a<0||l.quiz.a>=l.quiz.o.length) err.push('quiz : bonne réponse invalide');
       const L=l.quiz.o.map(x=>x.length); if(L[l.quiz.a]>=Math.max(...L)*1.0 && L[l.quiz.a]>1.6*Math.min(...L)) warn.push('quiz : la bonne réponse est la plus longue'); }
     if(warn.length){avert+=warn.length; console.log('  (avertissement) '+M.code+'.'+(i+1)+' : '+warn.join(' ; '));}
+    if(l.inline&&l.builder&&((l.html||'').match(/<\/li>/g)||[]).length<l.builder.length) err.push('exercice : moins de lignes <li> que de cadres à remplir (cadres invisibles)');
     if(err.length){problemes+=err.length; console.log(M.code+'.'+(i+1)+' « '+l.t+' » : '+err.join(' ; '));}
   });
 }

@@ -1473,6 +1473,20 @@ body.cpp-ouvert .view,body.cpp-ouvert .view>*,body.cpp-ouvert #v-coach,body.cpp-
 /* v375 (Leni 18/12) : Nutrition coach en sombre, cartes d'équivalence lisibles et boutons − / + visibles */body[data-role=coach]:not(.clair) .cpp .cpl-eqs .cpl-al{background:rgba(235,227,208,.06);border:1px solid var(--filet)}body[data-role=coach]:not(.clair) .cpp .cpl-pm,body[data-role=coach]:not(.clair) .cpp .cpl-x{color:#EBE3D0!important;border-color:rgba(235,227,208,.3)!important;opacity:1}
 details.cc376-g{border-top:1px solid var(--filet);padding:2px 0}details.cc376-g>summary{display:flex;justify-content:space-between;align-items:center;gap:10px;cursor:pointer;padding:10px 0;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--doux)}details.cc376-g>summary b{flex:none;min-width:24px;text-align:center;padding:2px 8px;border-radius:999px;border:1px solid var(--filet);font-size:12px}details.cc376-g[open]>summary{color:inherit}
 .cc376-u .cc-q{display:none}
+/* v382 */
+.cpp-no382{max-width:1240px;margin:0 auto 14px;border:1px solid var(--filet);border-radius:12px;padding:12px 14px}
+.cpp-no382>h3{margin:0 0 4px}.cpp-no382 .cpl-n{border:0;padding:0}.cpp-no382 .cpl-n>h3{display:none}
+.cpp-no382 .cpp-np363{margin-top:12px}.cpp-no382 .cpp-np363>h3{font-size:15px;margin:0 0 2px}
+.th365{font-size:16px;line-height:1;padding:6px 9px}
+.cpf .co-fb{display:none}
+.fin382{border:1px solid #c0392b;border-radius:12px;padding:12px 14px;margin:0 0 12px;background:rgba(192,57,43,.08)}
+.fin382 b{display:block;margin-bottom:4px}
+.cof382-m{display:flex;gap:6px;margin:8px 0 4px;flex-wrap:wrap}
+.cof382-m button{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--filet,rgba(0,0,0,.2));background:transparent;color:inherit;font:inherit;font-size:13px;cursor:pointer}
+.cof382-m button[aria-pressed=true]{background:var(--creme,#EBE3D0);color:#192E33;border-color:transparent}
+.cof382-g{margin:6px 0;border-top:1px solid var(--filet,rgba(0,0,0,.12))}
+.cof382-g>summary{cursor:pointer;padding:8px 0;font-weight:600;font-size:14px}
+.cof382-g>summary small{font-weight:400;opacity:.7;margin-left:6px}
 .vp381{display:flex;align-items:center;gap:10px;min-width:200px;max-width:260px;padding:2px 0}.vp381-p{flex:none;width:36px;height:36px;border-radius:50%;border:0;display:grid;place-items:center;background:var(--creme);color:var(--petrole);cursor:pointer}.mg-moi .vp381-p{background:rgba(255,255,255,.16);color:inherit}.vp381.charge .vp381-p{opacity:.6}.vp381-b{flex:1;height:6px;border-radius:3px;background:rgba(127,127,127,.35);position:relative;cursor:pointer;touch-action:none}.vp381-b::before{content:'';position:absolute;inset:-10px 0}.vp381-b i{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:3px;background:currentColor}.vp381-t{flex:none;font-size:12px;font-variant-numeric:tabular-nums;opacity:.8}.vp381 audio{display:none}
 .voc381-e{font-size:13px;opacity:.85}.voc381-pv{padding:8px 4px}.mg-b.mg-ret p{opacity:.6}.mg-b.mr381-s{outline:2px solid rgba(192,57,43,.5)}.mr381{position:fixed;z-index:9999;display:flex;flex-direction:column;min-width:190px;padding:6px;border-radius:12px;background:#192E33;border:1px solid rgba(235,227,208,.25);box-shadow:0 8px 28px rgba(0,0,0,.35)}.mr381 button{background:none;border:0;color:#EBE3D0;font:inherit;font-size:15px;text-align:left;padding:11px 12px;border-radius:8px;cursor:pointer}.mr381 [data-mr381]{color:#e06a5a}.mg-b.mg-moi{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .cs-foot.cs379{grid-template-columns:1fr 1fr}.cs379-g{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 6px;padding:6px 4px;min-width:0}.cs379-g+.cs379-g{border-left:1px solid var(--filet)}.cs379-g span{flex-basis:100%;text-align:center;font-size:12px;color:var(--doux)}.cs-foot.cs379 .cs379-g button{flex:none;width:40px;height:36px;padding:0;border:1px solid var(--filet)!important;border-radius:10px;font-size:20px;line-height:1;color:var(--creme)}
@@ -7122,8 +7136,8 @@ document.addEventListener('click',function(e){if(MOI.role!=='coach')return;var c
   if(v==='Plus tard'){st='attente';up={statut:'attente',extra:Object.assign({},(x0&&x0.extra)||{},{reporte_le:jourLocal(),premiere:(x0&&afPrem(x0))||jourLocal()}),maj_le:new Date().toISOString()}}else if(v==='Non'){st='non';up.statut='non'}else if(v==='__attente'){st='attente';up={statut:'attente',reponse:null,maj_le:new Date().toISOString()}}
   sb.from('a_faire').update(up).eq('id',id).then(function(r){if(r&&r.error){toast('Erreur, réessaie');return}
     AF.l.forEach(function(x){if(x.id===id){x.statut=up.statut;if(up.extra)x.extra=up.extra}});AF.l=AF.l.filter(function(x){return x.statut==='attente'||x.statut==='plus_tard'});toast(v==='Plus tard'?'Revient demain en tête de liste':st==='fait'?'Noté, merci':st==='non'?'Noté : non':'Remis dans la liste');afaireAffiche()})});
-document.addEventListener('click',function(e){var g=e.target.closest&&e.target.closest('[data-go]');if(!g||e.target.closest('button:not([data-go]),a,input'))return;coAller(g.getAttribute('data-go'))});
-document.addEventListener('keydown',function(e){var g=e.key==='Enter'&&e.target.closest&&e.target.closest('[data-go]');if(g&&e.target===g)coAller(g.getAttribute('data-go'))});
+document.addEventListener('click',function(e){var g=e.target.closest&&e.target.closest('[data-go]');if(!g||g.closest('#lf-root,#lfa')||e.target.closest('button:not([data-go]),a,input'))return;coAller(g.getAttribute('data-go'))});
+document.addEventListener('keydown',function(e){var g=e.key==='Enter'&&e.target.closest&&e.target.closest('[data-go]');if(g&&e.target===g&&!g.closest('#lf-root,#lfa'))coAller(g.getAttribute('data-go'))});
 /* v199 (Leni 04/12 : « Comment je passe de coach aux autres vues ? Le bouton en haut à droite le ferait bien ») : le bouton « Coach » ouvre le choix de vue. */
 /* v218 (Leni 06/12 : « un menu profil en haut à droite, à côté des paramètres et des notifications : paiements, questionnaire de départ, parrainage ») */
 function qeRevoir(){if(APERCU){toast('Aperçu : lecture seule');return}if(!sb||!MOI.email||!(MOI.eleve&&(MOI.eleve.test||MOI.eleve.bascule))){toast('Le questionnaire arrive avec ton suivi dans l\'app');return}
@@ -9580,11 +9594,11 @@ var ATH_MP=[
   {t:'Lister ton budget : licence, inscription, tan, tenue, posing, déplacement, hôtel',s:null},
   {t:'Commencer le posing',s:null},
   {t:'Apprendre les noms anglais des poses et les commandes des juges (quarter turn right, front double biceps…)',s:null},
-  {t:'Prendre rendez-vous pour ta prise de sang d\'avant la sèche (les délais sont longs)',s:23},
-  {t:'Prise de sang d\'avant la sèche',s:20},
+  {t:'Prendre rendez-vous pour ta prise de sang d\'avant la prépa (les délais sont longs)',s:23},
+  {t:'Prise de sang d\'avant la prépa',s:20},
   {t:'Prendre ta licence',s:16},
-  {t:'Prendre rendez-vous pour ta prise de sang de mi-prépa',s:13},
-  {t:'Prise de sang de mi-prépa',s:10},
+  {t:'Prendre rendez-vous pour ta prise de sang de fin de prépa',s:7},
+  {t:'Prise de sang de fin de prépa, 4 semaines avant la compète (résultats avant la peak week, base de l\'après-compète)',s:4},
   {t:'T\'inscrire au show',s:12},
   {t:'Commander ta tenue de scène et l\'essayer',s:10},
   {t:'Réserver le déplacement et l\'hôtel',s:8},
@@ -9599,8 +9613,8 @@ var ATH_MP=[
   {t:'Exfolier toute la peau (gommage), la veille du tan',j:2},
   {t:'Jour du tan : ni crème, ni déodorant, ni parfum ; vêtements larges et foncés',j:1},
   {t:'Vérifier que tu connais par cœur les noms des poses et les commandes des juges, avant la peak week',s:2},
-  {t:'Prendre rendez-vous pour ta prise de sang d\'après la compète',j:-3},
-  {t:'Prise de sang d\'après la compète',j:-21}];
+  {t:'Prendre rendez-vous pour ta prise de sang d\'après la compète',j:-75},
+  {t:'Prise de sang d\'après la compète, 3 à 4 mois après, une fois les corrections faites',j:-100}];
 var ATH_MPD='Mission prépa';
 function athRg(x){return (x&&x.reglages&&typeof x.reglages==='object')?x.reglages:{}}
 function athEst(x){return !!(x&&!x.moi&&athRg(x).statut==='prepa')}
@@ -10567,7 +10581,8 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 /* v370 (Leni 18/12, audit n° 2 : « la saisie du jour, je suis d'accord de la diminuer ») : Ma journée légère par défaut.
    Sans réglage posé par Leni pour l'élève : moral, stress (passe dans le bilan de la semaine) et « plan respecté » (l'app calcule l'adhésion) retirés ;
    digestion et selles seulement pour un athlète en prépa (reglages.statut='prepa'). Un réglage coché par Leni dans la fiche passe toujours avant. */
-var J370_OFF={moral:1,stress:1,plan:1},J370_PREPA={digestion:1,transit:1};
+/* v382 (Leni 19/12 22 h 18, « on n'activerait pas tout par défaut ? ») : tout le journal du jour est activé par défaut, Leni coupe lui-même dans la fiche */
+var J370_OFF={},J370_PREPA={};
 rgJOn=(function(f){return function(k,e){if(!e&&!rgOn())return f.apply(this,arguments);var j=rgDe(e||MOI.eleve).journal;if(j&&typeof j[k]==='boolean')return j[k];
   if(J370_OFF[k])return false;if(J370_PREPA[k])return rgDe(e||MOI.eleve).statut==='prepa';return f.apply(this,arguments)}})(rgJOn);
 /* v370 : l'onglet ouvert est noté sur la fiche (pour masquer les chiffres en double dans le bilan) ;
@@ -10749,6 +10764,48 @@ document.addEventListener('contextmenu',function(e){var b=mr381Bulle(e.target);i
 document.addEventListener('click',function(e){var cp=e.target.closest&&e.target.closest('[data-mr381c]');if(cp){var sb0=document.querySelector('.mr381-s p'),t0=sb0?sb0.innerText:'';mr381Ferme();try{navigator.clipboard.writeText(t0).then(function(){toast('Texte copié')},function(){toast('Copie impossible')})}catch(er){toast('Copie impossible')}return}var x=e.target.closest&&e.target.closest('[data-mr381],[data-mr381x]');if(!x){if(!(e.target.closest&&e.target.closest('#mr381')))mr381Ferme();return}
   var id=x.getAttribute('data-mr381');mr381Ferme();if(!id)return;if(APERCU){toast('Aperçu : rien n\'est modifié');return}
   sb.rpc('lf_retire_message',{p_id:+id}).then(function(r){if(r&&r.error||!(r&&r.data)){toast('Pas retiré, réessaie');return}toast('Message retiré');var bx=document.querySelector('[data-mg-z]');var k=bx&&bx.getAttribute('data-mg-z');if(k){var c=bx.parentNode;if(c&&c.dataset)delete c.dataset.sig;msgRe(k)}},function(){toast('Pas retiré, réessaie')})});
+
+/* v382 (Leni 19/12 21 h 58 et 22 h 01) :
+   1. Badge Finances : il venait de la franchise TVA passée au-dessus de 90 % (seule une petite ligne en bas en parlait) : la raison s'affiche en haut de Finances.
+   2. Exercices à filmer (onglet Bilan) : rangés en menus dépliants, par séance ou par groupe musculaire (bouton au-dessus).
+   3. Bouton thème de la fiche : l'icône seule.
+   4. « Voir son app » depuis la fiche : la croix de l'aperçu (ou le retour arrière) ramène dans la fiche, sur l'onglet quitté.
+   5. Plus de « Voir son app » / « Faire son bilan » dans Infos et départ ; « Faire son bilan » ailleurs ouvre l'onglet Bilan de la fiche (l'ancienne interface bloquait). */
+var _fg382=fgRendu;fgRendu=function(){var r=_fg382.apply(this,arguments);try{var box=$('#co-fg');if(box&&!box.hidden&&window.AF_FIN&&!$('.fin382',box)){var L=FG.l||[],fr=L.filter(function(m){return m.mois>='2026-07'&&m.mois<='2026-12'}).reduce(function(s,m){return s+(+m.ca||0)},0),pct=Math.round(fr/FIN_TVA*1000)/10;
+  box.insertAdjacentHTML('afterbegin','<div class="fin382" role="note"><b>Franchise TVA à '+String(pct).replace('.',',')+' %</b>'+Math.round(fr).toLocaleString('fr-BE')+' € encaissés depuis le 1er juillet sur '+FIN_TVA.toLocaleString('fr-BE')+' €. C\'est la pastille de l\'onglet : les nouveaux paiements partent en janvier.</div>')}}catch(z){}return r};
+var COF382=(function(){try{return localStorage.getItem('lf-cof382')||'seance'}catch(e){return 'seance'}})();
+function cof382Info(x){var pg=x._pg||[],pe=pg.filter(function(p){return p.type==='entrainement'&&p.actif})[0]||pg.filter(function(p){return p.type==='entrainement'})[0],I={};
+  ((pe&&pe.contenu&&pe.contenu.jours)||[]).forEach(function(j,ji){(j.exos||[]).forEach(function(e){var k=exN(e.n);if(!k||I[k])return;I[k]={s:j.nom||('Séance '+(ji+1)),si:ji,m:(muscles(e.m)[0]||'Autre')}})});return I}
+function cof382Range(det,x){if(!det||$('.cof382-m',det))return;var I=cof382Info(x),ls=[].filter.call(det.children,function(c){return c.classList.contains('cof-l')});if(ls.length<2)return;var mode=COF382,G={},ordre=[];
+  ls.forEach(function(l){var n=$('.cof-n',l),i=I[exN(n?n.textContent:'')]||{s:'Autres',si:99,m:'Autre'},g=mode==='muscle'?i.m:i.s;if(!G[g]){G[g]={l:[],o:mode==='muscle'?g.toLowerCase():('000'+i.si).slice(-3)};ordre.push(g)}G[g].l.push(l)});
+  ordre.sort(function(a,b){return G[a].o<G[b].o?-1:G[a].o>G[b].o?1:0});
+  var bar=document.createElement('div');bar.className='cof382-m';bar.innerHTML='<button type="button" data-cof382="seance" aria-pressed="'+(mode!=='muscle')+'">Par séance</button><button type="button" data-cof382="muscle" aria-pressed="'+(mode==='muscle')+'">Par groupe musculaire</button>';
+  ls[0].parentNode.insertBefore(bar,ls[0]);var apres=bar;
+  ordre.forEach(function(g){var d=document.createElement('details');d.className='cof382-g';var nf=G[g].l.filter(function(l){return /Filmé le/.test(($('.cof-s',l)||{}).textContent||'')}).length,np=G[g].l.filter(function(l){return $('.btn.on',l)}).length;
+    d.innerHTML='<summary>'+esc(g)+'<small>'+nf+'/'+G[g].l.length+' filmés'+(np?' · '+np+' en priorité':'')+'</small></summary>';if(np)d.open=true;G[g].l.forEach(function(l){d.appendChild(l)});apres.parentNode.insertBefore(d,apres.nextSibling);apres=d})}
+var _coFilm382=coFilm;coFilm=function(x,ouvert){var h=_coFilm382.apply(this,arguments);if(!h)return h;try{var d=document.createElement('div');d.innerHTML=h;cof382Range(d.firstElementChild,x);return d.innerHTML}catch(z){return h}};
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-cof382]');if(!b)return;COF382=b.getAttribute('data-cof382');try{localStorage.setItem('lf-cof382',COF382)}catch(z){}
+  $$('[data-cof]').forEach(function(z){var em=z.getAttribute('data-cof'),x=(CO.l||[]).filter(function(y){return y.email===em})[0];if(x)z.outerHTML=coFilm(x,z.open)})});
+th365Pose=(function(f){return function(){f.apply(this,arguments);var n=CPP.node,b=n&&$('.th365',n);if(!b||b.dataset.v382)return;b.dataset.v382='1';var maj=function(){var sombre=!document.body.classList.contains('clair');b.textContent=sombre?'☀︎':'☾';b.title=sombre?'Mode clair':'Mode sombre'};maj();b.addEventListener('click',function(){setTimeout(maj,60)})}})(th365Pose);
+document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-voir]');if(!t||MOI.role!=='coach'||!CPP.node||!CPP.em)return;try{sessionStorage.setItem('lf-ret382',JSON.stringify({em:CPP.em,ong:CPP.ong||'bilan'}))}catch(z){}},true);
+function ret382Sortie(){try{sessionStorage.removeItem('lf-apercu');sessionStorage.removeItem('lf-athlete');localStorage.removeItem('lf-athlete')}catch(er){}location.hash='#coach-eleves';location.reload()}
+document.addEventListener('click',function(e){if(!e.target.closest||!e.target.closest('#apercu-x,[data-sortie]'))return;var r=null;try{r=sessionStorage.getItem('lf-ret382')}catch(z){}if(!r||(window.parent!==window&&APF_DANS))return;e.preventDefault();e.stopImmediatePropagation();ret382Sortie()},true);
+window.addEventListener('hashchange',function(){if(!APERCU||MOI.vrai!=='coach'||window.parent!==window)return;var r=null;try{r=sessionStorage.getItem('lf-ret382')}catch(z){}if(r&&/^#coach/.test(location.hash))ret382Sortie()});
+function ret382Reprend(){if(MOI.role!=='coach')return;var r=null;try{r=JSON.parse(sessionStorage.getItem('lf-ret382')||'null')}catch(z){}if(!r||!r.em)return;try{sessionStorage.removeItem('lf-ret382')}catch(z){}var n=0;
+  (function essai(){if((CO.l||[]).some(function(y){return y.email===r.em})){if(location.hash!=='#coach-eleves')coAller('eleves');cppOuvre(r.em,r.ong);return}if(++n<60)setTimeout(essai,200)})()}
+/* v382 (Leni, carte 19/12 22 h 07) : « Payer par carte » n'apparaît qu'à partir du jour de l'échéance (un lien Stripe sans essai débite tout de suite : pas avant la date, franchise TVA) */
+var _paInstr382=paInstr;paInstr=function(x){if(x&&x.moyen==='stripe'&&x.lien&&!x.paye_le&&x.echeance&&x.echeance>jourLocal())return '<p class="soft" style="margin:8px 0 0">Le bouton de paiement apparaît le '+esc(jourFr(x.echeance))+'.</p>';return _paInstr382.apply(this,arguments)};
+/* v382 (Leni, carte 19/12 22 h 23 « Fusionner, en haut de la fiche ») : notes par pilier et notes de prépa = un seul bloc « Notes », ouvert, en haut d'Infos et départ */
+function no382Pose(){var n=CPP.node;if(!n)return;var fi=$('[data-cpp-p="fiche"]',n),dn=$('[data-cpp-p="donnees"]',n);if(!fi)return;
+  var w=$('.cpp-no382',n);if(!w){w=document.createElement('section');w.className='cpp-no382';w.innerHTML='<h3>Notes</h3>';fi.parentNode.insertBefore(w,fi)}
+  w.setAttribute('data-cpln',CPP.em||'');
+  var pil=dn&&$('section.cpl-n',dn),np=dn&&$('.cpp-np363',dn);
+  if(pil){var o=$('section.cpl-n',w);if(o)o.remove();w.appendChild(pil)}
+  if(np){var o2=$('.cpp-np363',w);if(o2)o2.remove();var h=$('h3',np);if(h)h.textContent='Prépa';w.appendChild(np)}
+  w.hidden=CPP.ong!=='fiche'||!$('section.cpl-n,.cpp-np363',w)}
+cppOnglet=(function(f){return function(o){var r=f.apply(this,arguments);try{no382Pose()}catch(z){}return r}})(cppOnglet);
+var _r382n=0;(function attend(){if(MOI&&MOI.role==='coach'){ret382Reprend();return}if(++_r382n<60)setTimeout(attend,250)})();
+document.addEventListener('click',function(e){var bf=e.target.closest&&e.target.closest('[data-bof]');if(!bf||MOI.role!=='coach')return;var id=+bf.getAttribute('data-bof'),x=(CO.l||[]).filter(function(y){return (y._bi||[]).some(function(b){return b.id===id})})[0];if(!x)return;e.preventDefault();e.stopImmediatePropagation();CPP_RET=null;coAller('eleves');setTimeout(function(){cppOuvre(x.email,'bilan')},120)},true);
 
 </script>
 <!--shell-->
