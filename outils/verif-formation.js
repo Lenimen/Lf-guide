@@ -26,5 +26,7 @@ for(const k in MODULES){
     if(err.length){problemes+=err.length; console.log(M.code+'.'+(i+1)+' « '+l.t+' » : '+err.join(' ; '));}
   });
 }
+/* 20/12 : le code de la page doit se lire sans erreur de syntaxe (un commit cassé était passé : lfaOpen n'existait plus). */
+(src.match(/<script[^>]*>([\s\S]*?)<\/script>/g)||[]).forEach(function(b,i){var c=b.replace(/^<script[^>]*>/,'').replace(/<\/script>$/,'');if(/^<script[^>]*type=['"]?(application\/ld\+json|module)/.test(b))return;try{new Function(c)}catch(e){console.log('  (erreur) script '+(i+1)+' : syntaxe : '+e.message);problemes++}});
 console.log((avert?avert+' avertissement(s) de quiz. ':'')+(problemes?('PROBLÈMES '+problemes):'FORMATION OK'));
 if(bloquant&&problemes) process.exit(1);
