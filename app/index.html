@@ -1473,6 +1473,7 @@ body.cpp-ouvert .view,body.cpp-ouvert .view>*,body.cpp-ouvert #v-coach,body.cpp-
 /* v375 (Leni 18/12) : Nutrition coach en sombre, cartes d'équivalence lisibles et boutons − / + visibles */body[data-role=coach]:not(.clair) .cpp .cpl-eqs .cpl-al{background:rgba(235,227,208,.06);border:1px solid var(--filet)}body[data-role=coach]:not(.clair) .cpp .cpl-pm,body[data-role=coach]:not(.clair) .cpp .cpl-x{color:#EBE3D0!important;border-color:rgba(235,227,208,.3)!important;opacity:1}
 details.cc376-g{border-top:1px solid var(--filet);padding:2px 0}details.cc376-g>summary{display:flex;justify-content:space-between;align-items:center;gap:10px;cursor:pointer;padding:10px 0;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--doux)}details.cc376-g>summary b{flex:none;min-width:24px;text-align:center;padding:2px 8px;border-radius:999px;border:1px solid var(--filet);font-size:12px}details.cc376-g[open]>summary{color:inherit}
 .cc376-u .cc-q{display:none}
+.cs-lieu.cs378-req{border-color:#c0392b;box-shadow:0 0 0 2px rgba(192,57,43,.2)}.cs378-n{margin:6px 2px 0;font-size:12px;color:#e06a5a}body.clair .cs378-n{color:#c0392b}
 /* v377 (Leni 19/12 10 h 35) : vidéo et Alternatives dans le menu ⚙ de l'exercice */.cs377{margin:0 0 10px;align-items:center}
 .cc-i.fait button.cc-ok{background:var(--creme)}.cc-i.fait .cc-t{text-decoration:line-through;opacity:.6}
 .cc-t{font-size:15px;line-height:1.35}.cc-q{display:block;font-size:13px;opacity:.75;margin-top:2px}
@@ -10697,6 +10698,16 @@ ccRendu=(function(f){return function(){f.apply(this,arguments);var box=$('#co-co
   var aj=box.querySelector('form[data-cc-aj="maison"]'),sec=aj&&aj.closest('section.cc-l');if(!sec)return;
   var r=cc376Maison(a),h3=sec.querySelector('h3');
   sec.innerHTML=(h3?'<h3>'+h3.innerHTML.replace(/\(\d+\)/,'('+r.n+')')+'</h3>':'')+r.h+aj.outerHTML}})(ccRendu);
+/* v378 (Leni 19/12 11 h 36 : « faut obliger à renseigner un lieu de séance la première fois ») : pas de série validée ni de séance terminée sans salle.
+   Le champ Lieu est pré-rempli avec la salle habituelle (csLieuHab) ; s'il est vide, il est signalé et ✓ / Terminer demandent d'abord la salle. Les séries ne partent donc plus jamais sans lieu. */
+function cs378Vide(){var c=csCours();return !!(c&&c.exos&&!String(c.lieu||'').trim())}
+function cs378Marque(){var lb=document.querySelector('#cs .cs-lieu');if(!lb)return;var v=cs378Vide();lb.classList.toggle('cs378-req',v);var n=document.getElementById('cs378-n');if(v&&!n){n=document.createElement('p');n.id='cs378-n';n.className='cs378-n';n.textContent='Indique ta salle avant ta première série : tes charges sont suivies par salle.';lb.insertAdjacentElement('afterend',n)}else if(!v&&n)n.remove()}
+csRendu=(function(f){return function(){var r=f.apply(this,arguments);try{cs378Marque()}catch(x){}return r}})(csRendu);
+window.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#cs [data-cs-ok],#cs [data-cs-fin]');if(!b||!cs378Vide())return;var c=csCours(),ij=b.hasAttribute('data-cs-ok')?b.getAttribute('data-cs-ok').split('.'):null;if(ij){var q=c.exos[+ij[0]]&&c.exos[+ij[0]].series[+ij[1]];if(q&&q.ok)return}
+  e.preventDefault();e.stopImmediatePropagation();cs378Marque();var i=document.querySelector('#cs [data-cs-lieu]');if(i){i.scrollIntoView({block:'center'});i.focus()}toast('Indique d\'abord ta salle')},true);
+document.addEventListener('input',function(e){if(e.target&&e.target.hasAttribute&&e.target.hasAttribute('data-cs-lieu'))setTimeout(cs378Marque,0)});
+document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('[data-cs-lx]'))setTimeout(cs378Marque,50)});
+
 </script>
 <!--shell-->
 </body>
