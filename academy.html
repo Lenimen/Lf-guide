@@ -63,6 +63,7 @@
 #lfa .vid b{font-size:13px}
 #lfa .vid span{font-size:12px;opacity:.75}
 @media (max-width:560px){#lfa .vids{grid-auto-columns:46%}}
+#lfa .vids.v1{grid-auto-columns:minmax(150px,340px)}
 #lfa .loom{position:relative;aspect-ratio:16/9;background:#000;border:1px solid var(--line);margin:14px 0 8px}
 #lfa .loom iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 #lfa .chap{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
@@ -186,10 +187,11 @@
           "<p><i>Pourquoi :</i> chaque donnée en plus est une chance d'erreur et un effort pour toi. Exemple : ton sommeil de la nuit change la lecture d'une séance ratée ; ton humeur à l'instant de la pesée, non. Une donnée qui ne peut pas changer une décision ne sert pas.</p>",
           quiz:{q:"Le meilleur check-in, c'est…",o:["Celui qui contient le plus de données possible","Le minimum fiable qui permet de décider","Celui qui montre que tu as été parfait"],a:1,
             fb:"On veut des données fiables et utiles pour décider, pas un maximum de chiffres."}},
-        {t:"Comparable ne veut pas dire parfait",proof:'Connaissance enseignable',html:
+        {t:"Comparable ne veut pas dire parfait",proof:'Connaissance enseignable',
+          vids:[['tuto-photos-bilan','Tes photos de bilan',"Regarde-la avant tes premières photos : lumière, poses, distance."]],html:
           "<p>Pour que tes données se comparent d'une semaine à l'autre :</p>"+
           "<p><i>Pourquoi :</i> une variation n'a de sens que si les conditions sont les mêmes. Une pesée imparfaite mais toujours identique se lit ; une pesée parfaite une seule fois ne se compare à rien.</p>",
-          check:["Pesée : même balance, posée au même endroit (sol dur, pas de tapis), le matin à jeun","Photos standardisées (même lieu, même lumière, mêmes poses)","En séance : même machine et mêmes réglages pour comparer tes charges","Je note les différences importantes"],
+          check:["Pesée : même balance, posée au même endroit (sol dur, pas de tapis), le matin à jeun","Photos : même lumière, même endroit, même moment de la journée","Photos : trois vues (face, profil, dos), même tenue, mêmes poses, même hauteur et distance d'appareil","Photos : une fois par semaine, le même jour","En séance : même machine et mêmes réglages pour comparer tes charges","Je note les différences importantes"],
           after:"<p class='key'>Une moyenne de poids réduit le bruit, mais elle ne mesure pas directement la graisse perdue ou gagnée.</p>"},
         {t:"Observation ≠ conclusion",proof:'Connaissance enseignable',html:
           "<div class='vs'><div class='good'><span class='label'>Observation</span><p>« +0,8 kg ce matin. »</p></div><div><span class='label'>Conclusion non justifiée</span><p>« J'ai pris 0,8 kg de gras. »</p></div></div>"+
@@ -1691,9 +1693,11 @@
     h+="</div><div class='screen'><div class='screen-head'><span class='n'>"+M.code+"."+(cur+1)+"</span><h2>"+esc(L.t)+"</h2></div><div class='screen-body'>";
     var bodyHtml=L.html;
     if(L.inline&&L.builder){var jj=0;bodyHtml=L.html.replace(/<\/li>/g,function(){if(jj>=L.builder.length)return '</li>';var kk=cur+'-'+jj,bb=L.builder[jj];jj++;var fx='';if(L.feux){fx="<div class='feux' role='group' aria-label='"+esc(bb[0])+"'>";[['vert','Vert'],['orange','Orange'],['rouge','Rouge']].forEach(function(c){fx+="<button type='button' class='fx-"+c[0]+(st.b['f'+kk]===c[0]?' on':'')+"' data-fx='"+kk+"' data-v='"+c[0]+"' aria-pressed='"+(st.b['f'+kk]===c[0])+"'>"+c[1]+"</button>"});fx+="</div>"}return fx+"<textarea class='inl' data-b='"+kk+"' aria-label='"+esc(bb[0])+"' placeholder='"+esc(bb[1])+"'>"+esc(st.b[kk]||'')+"</textarea></li>"})}
-    var pf=/^Science (établie|débattue|observationnelle)$/.test(L.proof||'')?esc(L.proof):'';var pb=(L.action?'Action réelle':'')+(L.action&&pf?' · ':'')+pf;h+=(pb?"<span class='proof'>"+pb+"</span>":"")+bodyHtml;
+    var pf=/^Science (établie|débattue|observationnelle)$/.test(L.proof||'')?esc(L.proof):'';var pb=(L.action?'Action réelle':'')+(L.action&&pf?' · ':'')+pf;h+=(pb?"<span class='proof'>"+pb+"</span>":"");
+    /* Leni 19/12 : une vidéo de lui se voit en lecteur, au-dessus du texte de la leçon, jamais derrière un bouton. */
     if(L.loom){var lu='https://www.loom.com/embed/'+L.loom.id+'?hideEmbedTopBar=true&hide_owner=true&hide_share=true&hide_title=true';h+="<div class='loom'><iframe id='lfa-loom' data-src='"+lu+"' src='"+lu+(L.loom.t?'&t='+L.loom.t:'')+"' allow='fullscreen' allowfullscreen loading='lazy' title='Vidéo'></iframe></div>";if(L.loom.ch){h+="<div class='chap'>";L.loom.ch.forEach(function(c){h+="<button type='button' data-t='"+c[0]+"'><b>"+Math.floor(c[0]/60)+":"+('0'+c[0]%60).slice(-2)+"</b>"+esc(c[1])+"</button>"});h+="</div>"}}
-    if(L.vids){h+="<div class='vids'>";L.vids.forEach(function(v){var u='https://cdn.jsdelivr.net/gh/lenimen/lf-guide@main/media/'+v[0];h+="<div class='vid'><video controls playsinline preload='none' poster='"+u+".jpg' src='"+u+".mp4'></video><b>"+esc(v[1])+"</b><span>"+esc(v[2])+"</span></div>"});h+="</div>"}
+    if(L.vids){h+="<div class='vids"+(L.vids.length==1?" v1":"")+"'>";L.vids.forEach(function(v){var u='https://cdn.jsdelivr.net/gh/lenimen/lf-guide@main/media/'+v[0];h+="<div class='vid'><video controls playsinline preload='none' poster='"+u+".jpg' src='"+u+".mp4'></video><b>"+esc(v[1])+"</b><span>"+esc(v[2])+"</span></div>"});h+="</div>"}
+    h+=bodyHtml;
     if(L.check){h+="<div class='check'>";L.check.forEach(function(c,j){var k=cur+'-'+j;h+="<label><input type='checkbox' data-ck='"+k+"'"+(st.check[k]?' checked':'')+"><span>"+esc(c)+"</span></label>"});h+="</div>"}
     if(L.builder){
       h+="<div class='builder'>";if(!L.inline)L.builder.forEach(function(b,j){var k=cur+'-'+j;h+="<label>"+esc(b[0])+"<textarea data-b='"+k+"' placeholder='"+esc(b[1])+"'>"+esc(st.b[k]||'')+"</textarea></label>"});
@@ -1737,7 +1741,11 @@
     var sd=document.getElementById('lfa-send');
     if(sd)sd.onclick=function(){
       var o=document.getElementById('lfa-out');var txt=o?o.textContent:'';
-      if(o&&(!txt||txt==='Remplis les cases ci-dessus.'))return;
+      /* Leni 19/12 : on n'envoie qu'un exercice complet ; on dit ce qui manque au lieu de ne rien faire. */
+      var LL=M.lessons[cur],mq=[];if(o&&LL.builder)LL.builder.forEach(function(b,j){var k=cur+'-'+j;if(!(st.b[k]||'').trim()||(LL.feux&&!st.b['f'+k]))mq.push(b[0])});
+      var av=document.getElementById('lfa-manque');if(av)av.remove();
+      if(mq.length){sd.insertAdjacentHTML('afterend',"<p id='lfa-manque' class='lede' role='alert'>Il te reste à compléter : "+mq.map(esc).join(' ; ')+".</p>");return}
+      (st.env||(st.env={}))[cur]=1;save();
       if(o&&typeof LFF().envoyer==='function'){var nx=ORDER[ORDER.indexOf(id)+1];sd.disabled=true;
         Promise.resolve(LFF().envoyer({module:M.code,lecon:cur+1,titre:M.lessons[cur].t,texte:txt,sante:!!M.sante,suivant:nx?MODULES[nx].code:null,suivantLibre:!!(nx&&live(nx))})).then(function(r){if(r===false){sd.disabled=false;sd.textContent='Erreur, réessaie';return}sd.textContent='Envoyé ✓'},function(){sd.disabled=false;sd.textContent='Erreur, réessaie'});return}
       if(!store._mail){var w=app.querySelector('.who input');if(w){w.focus();w.scrollIntoView({block:'center'})}return}
@@ -1764,9 +1772,11 @@
     var n=document.getElementById('lfa-next');if(n)n.onclick=function(){cur++;render();top()};
     var hm=document.getElementById('lfa-home');if(hm)hm.onclick=function(){home();top()};
     var d=document.getElementById('lfa-done');if(d)d.onclick=function(){
+      /* Terminer reste libre, mais on prévient une fois si l'exercice n'a pas été envoyé. */
+      var sb0=document.getElementById('lfa-send');if(sb0&&M.lessons[cur].builder&&!(st.env&&st.env[cur])&&!d.getAttribute('data-ok')){d.setAttribute('data-ok','1');var a0=document.getElementById('lfa-manque');if(a0)a0.remove();d.parentNode.insertAdjacentHTML('beforebegin',"<p id='lfa-manque' class='lede' role='alert'>Tu n'as pas envoyé ton exercice. Tu peux le compléter et toucher « Envoyer à Leni », ou toucher encore « Terminer le module » pour finir sans l'envoyer.</p>");return}
       st.done=1;st.v=M.v||1;save();track('module terminé');
       var nx=ORDER[ORDER.indexOf(id)+1];if(nx&&!live(nx))nx=null;
-      if(auto){var nk=nextMod();document.getElementById('lfa-end').innerHTML="<div class='end'><span class='label'>Module "+M.code+" terminé</span><h2>Bravo</h2><p>"+(M.sante?"Ton exercice reste dans ta formation, sans envoi automatique : Je le regarde avec toi au bilan.":(course&&M.lessons.some(function(l){return l.action}))?"Si tu as cliqué « Envoyer à Leni » sur l'exercice, je l'ai reçu et te fais un retour au bilan.":"Module terminé.")+"</p>"+(nk?"<button class='btn' id='lfa-nx'>Module suivant : "+MODULES[nk].code+"</button>":"<p>Tu es à jour. Le prochain module arrive lundi.</p>")+"</div>";var b=document.getElementById('lfa-nx');if(b)b.onclick=function(){open(nk);top()};return}
+      if(auto){var nk=nextMod();document.getElementById('lfa-end').innerHTML="<div class='end'><span class='label'>Module "+M.code+" terminé</span><h2>Bravo</h2><p>"+(M.sante?"Ton exercice reste dans ta formation, sans envoi automatique : je le regarde avec toi au bilan.":(course&&M.lessons.some(function(l){return l.action}))?"Si tu as cliqué « Envoyer à Leni » sur l'exercice, je l'ai reçu et te fais un retour au bilan.":"Module terminé.")+"</p>"+(nk?"<button class='btn' id='lfa-nx'>Module suivant : "+MODULES[nk].code+"</button>":"<p>Tu es à jour. Le prochain module arrive lundi.</p>")+"</div>";var b=document.getElementById('lfa-nx');if(b)b.onclick=function(){open(nk);top()};return}
       document.getElementById('lfa-end').innerHTML="<div class='end'><span class='label'>Module "+M.code+" terminé</span><h2>Il te reste l'action réelle</h2><p>Envoie ton action dans ton prochain retour : Je te fais un retour au bilan.</p><p class='key'>Dernière étape : clique sur « Terminer la leçon » en haut de la page du cours (bouton "+TOOLS.cours+"). C'est ce qui fait avancer ta barre de progression.</p>"+(nx?"<p>Prochain module : <b>"+MODULES[nx].code+" · "+esc(MODULES[nx].title)+"</b>, dans la leçon suivante du cours.</p>":"")+"</div>";
     };
   }
