@@ -1697,9 +1697,11 @@
     if(L.check){h+="<div class='check'>";L.check.forEach(function(c,j){var k=cur+'-'+j;h+="<label><input type='checkbox' data-ck='"+k+"'"+(st.check[k]?' checked':'')+"><span>"+esc(c)+"</span></label>"});h+="</div>"}
     if(L.builder){
       h+="<div class='builder'>";if(!L.inline)L.builder.forEach(function(b,j){var k=cur+'-'+j;h+="<label>"+esc(b[0])+"<textarea data-b='"+k+"' placeholder='"+esc(b[1])+"'>"+esc(st.b[k]||'')+"</textarea></label>"});
-      h+="<div class='out'><div class='out-head'><span>Ton message</span><button type='button' id='lfa-copy' title='Copier' aria-label='Copier'>⧉</button></div><pre id='lfa-out'></pre></div>"+(course&&!M.sante?"<button type='button' class='btn' id='lfa-send'>Envoyer à Leni</button>":"")+"</div>";
+      /* Envoi : par l'app si elle fournit LF_FORMATION.envoyer (tous les modules, santé comprise, tout reste dans l'app) ; sinon ancien envoi hors modules santé. Le bouton Copier ne reste que s'il n'y a aucun envoi possible. */
+      var parApp=typeof LFF().envoyer==='function',envoi=!estCoach()&&(parApp||(course&&!M.sante));
+      h+="<div class='out'><div class='out-head'><span>Ton message</span>"+(envoi||estCoach()?"":"<button type='button' id='lfa-copy' title='Copier' aria-label='Copier'>⧉</button>")+"</div><pre id='lfa-out'></pre></div>"+(envoi?"<button type='button' class='btn' id='lfa-send'>Envoyer à Leni</button>":(estCoach()?"<p class='lede'>Vue coach : l'élève voit ici le bouton « Envoyer à Leni ».</p>":""))+"</div>";
     }
-    if(L.after)h+=L.after;
+    if(L.after)h+=(L.builder&&M.sante&&typeof LFF().envoyer==='function'&&!estCoach())?"<p>Rien ne part tout seul : ta réponse m'arrive seulement si tu touches « Envoyer à Leni ». Je la lis à ton prochain bilan.</p>":L.after;
     if(course&&L.action&&!L.builder)h+="<button type='button' class='btn' id='lfa-send'>C'est fait, je l'ai envoyé à Leni</button>";
     if(L.quiz){
       var q=L.quiz;h+="<div class='case'><div class='case-q'><span class='label'>À toi</span><p>"+esc(q.q)+"</p></div><div class='opts'>";
@@ -1733,9 +1735,11 @@
     if(bk)bk.onclick=function(){var o=origin;origin=null;open(o.k);cur=o.i;render();top()};
     var sd=document.getElementById('lfa-send');
     if(sd)sd.onclick=function(){
-      if(!store._mail){var w=app.querySelector('.who input');if(w){w.focus();w.scrollIntoView({block:'center'})}return}
       var o=document.getElementById('lfa-out');var txt=o?o.textContent:'';
       if(o&&(!txt||txt==='Remplis les cases ci-dessus.'))return;
+      if(o&&typeof LFF().envoyer==='function'){var nx=ORDER[ORDER.indexOf(id)+1];sd.disabled=true;
+        Promise.resolve(LFF().envoyer({module:M.code,lecon:cur+1,titre:M.lessons[cur].t,texte:txt,sante:!!M.sante,suivant:nx?MODULES[nx].code:null,suivantLibre:!!(nx&&live(nx))})).then(function(r){if(r===false){sd.disabled=false;sd.textContent='Erreur, réessaie';return}sd.textContent='Envoyé ✓'},function(){sd.disabled=false;sd.textContent='Erreur, réessaie'});return}
+      if(!store._mail){var w=app.querySelector('.who input');if(w){w.focus();w.scrollIntoView({block:'center'})}return}
       trackTxt(o?'action envoyée':'action déclarée',txt);sd.textContent='Envoyé ✓';sd.disabled=true;
     };
     var mo=document.getElementById('lfa-mail-ok');
