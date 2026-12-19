@@ -60,10 +60,13 @@ cam.position.copy(ctr).addScaledVector(dir,2500);cam.up.set(0,0,1);cam.lookAt(ct
 kl.position.copy(ctr).add(new T.Vector3(-600,500,700).applyAxisAngle(new T.Vector3(0,0,1),-az+0.6));kl.target.position.copy(ctr);kl.castShadow=true;kl.shadow.mapSize.set(2048,2048);Object.assign(kl.shadow.camera,{left:-700,right:700,top:700,bottom:-700,near:10,far:4000});kl.shadow.bias=-0.004;kl.shadow.normalBias=9;
 fl.position.copy(ctr).add(new T.Vector3(-300,-700,100).applyAxisAngle(new T.Vector3(0,0,1),-az+0.6));fl.target.position.copy(ctr);
 const out=document.getElementById('out');out.width=W;out.height=H;const c2=out.getContext('2d');
+let INSET=null;if(CFG.inset){INSET=new Image();INSET.src=CFG.inset.img;await INSET.decode()}
 window.NFRAMES=CFG.n||17;
 window.angles=i=>{const t=i/((CFG.n||17)-1),a={};for(const j in CFG.from){const e=(CFG.ease&&CFG.ease[j])||1;a[j]=CFG.from[j]+(CFG.to[j]-CFG.from[j])*Math.pow(t,e)}return a};
 window.frame=(ang,opts={})=>{pose(ang);r.render(sc,cam);const g=c2.createRadialGradient(W*.5,H*.45,50,W*.5,H*.5,H*.75);g.addColorStop(0,'#24424A');g.addColorStop(1,'#192E33');c2.fillStyle=g;c2.fillRect(0,0,W,H);c2.drawImage(r.domElement,0,0);
  MK.forEach(m=>{const a=xf(m.rest.clone(),m.w,ang,m.k).project(cam),x=(a.x+1)/2*W,y=(1-a.y)/2*H;c2.beginPath();c2.arc(x,y,W/56,0,7);c2.fillStyle=m.col;c2.fill();c2.lineWidth=W/240;c2.strokeStyle='#192E33';c2.stroke();c2.beginPath();c2.arc(x,y,W/32,0,7);c2.strokeStyle=m.col;c2.lineWidth=W/360;c2.stroke()});
+ if(INSET){const ih=H*0.3,iw=ih*INSET.width/INSET.height,m=W*0.035,left=CFG.inset.pos&&CFG.inset.pos[1]==='l',topp=CFG.inset.pos&&CFG.inset.pos[0]==='t';const x=left?m:W-m-iw,y=topp?m:H-m-ih-H*0.035;
+  c2.drawImage(INSET,x,y,iw,ih);c2.font='600 '+Math.round(H*0.024)+'px Outfit, Arial, sans-serif';c2.fillStyle='rgba(235,227,208,.75)';c2.textAlign='center';c2.fillText(CFG.inset.label||'',x+iw/2,y+ih+H*0.03)}
  return out.toDataURL(opts.fmt||'image/png',opts.q||0.82)};
 window.READY=1;
 </script>
