@@ -1474,6 +1474,10 @@ body.cpp-ouvert .view,body.cpp-ouvert .view>*,body.cpp-ouvert #v-coach,body.cpp-
 details.cc376-g{border-top:1px solid var(--filet);padding:2px 0}details.cc376-g>summary{display:flex;justify-content:space-between;align-items:center;gap:10px;cursor:pointer;padding:10px 0;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--doux)}details.cc376-g>summary b{flex:none;min-width:24px;text-align:center;padding:2px 8px;border-radius:999px;border:1px solid var(--filet);font-size:12px}details.cc376-g[open]>summary{color:inherit}
 .cc376-u .cc-q{display:none}
 /* v382 */
+/* v383 */
+.cpf [data-co="save"]{display:none}
+.cpp .cpl-sv>[data-cpla="save"]:not([data-br375]){display:none}
+.cojb383{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 0}
 .cpp-no382{max-width:1240px;margin:0 auto 14px;border:1px solid var(--filet);border-radius:12px;padding:12px 14px}
 .cpp-no382>h3{margin:0 0 4px}.cpp-no382 .cpl-n{border:0;padding:0}.cpp-no382 .cpl-n>h3{display:none}
 .cpp-no382 .cpp-np363{margin-top:12px}.cpp-no382 .cpp-np363>h3{font-size:15px;margin:0 0 2px}
@@ -4229,7 +4233,7 @@ function coachRendu(){afaireCharge();msgCoach();prepaCharge();
       var fd=x._fo.filter(function(f){return f.fait_le}).sort(function(a,b){return Date.parse(b.fait_le)-Date.parse(a.fait_le)});x._foDer=fd[0]||null;
       var ref=x._foDer?Date.parse(x._foDer.fait_le):(x.date_debut?Date.parse(x.date_debut):0);
       x._foBloque=x.actif&&x._fo.length<MODULES.length&&ref>0&&Date.now()-ref>14*864e5;
-      x._jb=RG[x.email]&&RG[x.email].jour_bilan!=null?+RG[x.email].jour_bilan:0;x._sem=x.date_debut?Math.floor((Date.now()-Date.parse(x.date_debut))/6048e5)+1:null});
+      x._jb=(x.reglages&&x.reglages.jour_bilan!=null)?+x.reglages.jour_bilan:RG[x.email]&&RG[x.email].jour_bilan!=null?+RG[x.email].jour_bilan:0;x._sem=x.date_debut?Math.floor((Date.now()-Date.parse(x.date_debut))/6048e5)+1:null});
     l.forEach(function(y){try{rgPrep(y)}catch(z){}});CO.l=l;coachAffiche();
     var lS=l.filter(function(x){return !x.moi});kpiRendu(lS,pal);assEnsemble(lS);
     jourRendu(l,pal,(rr[7]&&rr[7].data)||[],((rr[4]&&rr[4].data)||[]).length);
@@ -10804,6 +10808,22 @@ function no382Pose(){var n=CPP.node;if(!n)return;var fi=$('[data-cpp-p="fiche"]'
   if(np){var o2=$('.cpp-np363',w);if(o2)o2.remove();var h=$('h3',np);if(h)h.textContent='Prépa';w.appendChild(np)}
   w.hidden=CPP.ong!=='fiche'||!$('section.cpl-n,.cpp-np363',w)}
 cppOnglet=(function(f){return function(o){var r=f.apply(this,arguments);try{no382Pose()}catch(z){}return r}})(cppOnglet);
+/* v383 (Leni 19/12 22 h 27 et 22 h 42) :
+   1. Infos et départ s'enregistre à chaque changement : plus de bouton Enregistrer.
+   2. Plan alimentaire dans la fiche : plus de bouton « Publier la version » ; une modification du plan allume le Publier rouge du menu Nutrition, qui publie le plan.
+   3. Jour de bilan : réglé par Leni seul, dans Contrat et dates (eleves.reglages.jour_bilan) ; l'élève le voit sans pouvoir le changer. */
+document.addEventListener('change',function(e){var t=e.target;if(!t||!t.closest||MOI.role!=='coach')return;if(!t.matches('[data-k=date_debut],[data-k=duree_sem],[data-k=lien_suivi],[data-k=lien_contrat],[data-et]'))return;var c=t.closest('.cpf');if(!c)return;var b=$('[data-co="save"]',c);if(b)b.click()});
+pubDiff=(function(f){return function(x){var R=f.apply(this,arguments);try{var E=x&&CPL[x.email];if(E&&E.sale&&!R.nutri.some(function(z){return z.ty==='plan'}))R.nutri.push({ty:'plan',loc:1})}catch(z){}return R}})(pubDiff);
+cplSale=(function(f){return function(){var r=f.apply(this,arguments);try{pubGlobal()}catch(z){}return r}})(cplSale);
+document.addEventListener('click',function(e){var m=e.target.closest&&e.target.closest('[data-cpp-pub="nutri"]');if(!m||!m.disabled||!CPP.node)return;var x=cppX(),E=x&&CPL[x.email];if(!E||!E.sale)return;
+  var b=CPP.node.querySelector('[data-cpl="'+x.email+'"] .cpl-sv>[data-cpla="save"]:not([data-br375])');if(b)b.click()},true);
+function cojb383(x){var j=x._jb===3?3:0;return '<div class="cojb383" data-cojb="'+esc(x.email)+'"><span>Jour de bilan</span><div class="seg" role="group" aria-label="Jour de bilan">'+[[0,'Dimanche'],[3,'Mercredi']].map(function(o){return '<button type="button" data-cojbv="'+o[0]+'" class="'+(j===o[0]?'on':'')+'" aria-pressed="'+(j===o[0])+'">'+o[1]+'</button>'}).join('')+'</div></div>'}
+cppFicheHtml=(function(f){return function(x){var h=f.apply(this,arguments);if(!x||x.moi)return h;var k=h.indexOf('<div class="cpf-b">',h.indexOf('data-cpf="admin"'));if(k<0)return h;k+=19;return h.slice(0,k)+cojb383(x)+h.slice(k)}})(cppFicheHtml);
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-cojbv]');if(!b||MOI.role!=='coach'||!sb)return;var w=b.closest('[data-cojb]'),em=w&&w.getAttribute('data-cojb'),x=(CO.l||[]).filter(function(y){return y.email===em})[0];if(!x)return;var v=+b.getAttribute('data-cojbv');
+  var rg=Object.assign({},(x.reglages&&typeof x.reglages==='object')?x.reglages:{});rg.jour_bilan=v;if(rg._brouillon&&typeof rg._brouillon==='object'){rg._brouillon=Object.assign({},rg._brouillon,{jour_bilan:v})}
+  sb.from('eleves').update({reglages:rg}).eq('email',em).then(function(r){if(r&&r.error){toast('Erreur, réessaie');return}x.reglages=rg;x._jb=v;$$('[data-cojbv]',w).forEach(function(z){var on=+z.getAttribute('data-cojbv')===v;z.classList.toggle('on',on);z.setAttribute('aria-pressed',String(on))});toast('Bilan le '+JB_N[v]+' pour '+(x.prenom||'l\'élève'))},function(){toast('Erreur, réessaie')})});
+jbJour=(function(f){return function(){var r=MOI.eleve&&MOI.eleve.reglages;if(MOI.role==='eleve'&&r&&typeof r==='object'&&r.jour_bilan!=null)return +r.jour_bilan===3?3:0;return f.apply(this,arguments)}})(jbJour);
+jbChoix=function(j){return '<div class="su-jb"><span class="soft">Ton jour de bilan : <b>'+esc(JB_N[j===3?3:0])+'</b></span></div>'};
 var _r382n=0;(function attend(){if(MOI&&MOI.role==='coach'){ret382Reprend();return}if(++_r382n<60)setTimeout(attend,250)})();
 document.addEventListener('click',function(e){var bf=e.target.closest&&e.target.closest('[data-bof]');if(!bf||MOI.role!=='coach')return;var id=+bf.getAttribute('data-bof'),x=(CO.l||[]).filter(function(y){return (y._bi||[]).some(function(b){return b.id===id})})[0];if(!x)return;e.preventDefault();e.stopImmediatePropagation();CPP_RET=null;coAller('eleves');setTimeout(function(){cppOuvre(x.email,'bilan')},120)},true);
 
