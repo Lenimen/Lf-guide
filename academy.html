@@ -105,6 +105,8 @@
 
 /* Constructeur de message */
 #lfa .builder{display:grid;gap:12px}
+#lfa .builder select.exo-sel{font:inherit;font-size:15px;text-transform:none;letter-spacing:0;font-weight:normal;background:var(--paper);color:var(--ink);border:1px solid var(--ink);padding:8px 10px;width:100%;max-width:100%}
+#lfa .vser{display:grid;gap:8px}#lfa .vser p{margin:0}#lfa .vser-l{display:flex;align-items:center;gap:10px;flex-wrap:wrap}#lfa .vser-l span{min-width:64px;font-weight:bold}#lfa .vser-l small{color:var(--ink-soft)}
 #lfa .builder label{display:grid;gap:4px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:bold;color:var(--ink-soft)}
 #lfa .builder textarea{font:inherit;font-size:15px;text-transform:none;letter-spacing:0;font-weight:normal;background:var(--paper);color:var(--ink);border:1px solid var(--ink);padding:8px 10px;min-height:56px;resize:vertical;width:100%}
 #lfa .out{border:2px solid var(--ink);display:grid}
@@ -283,8 +285,8 @@
         {t:"Action : une semaine de RIR noté",proof:'Stratégie LF',action:true,html:
           "<p>Pendant une semaine, sur le premier exercice de ta séance (ou celui que je t'ai indiqué au bilan). Avant de commencer, revois la vidéo de la première leçon de ce module : c'est la vitesse de tes dernières répétitions qui justifie ton RIR.</p>",
           check:["Je note mon RIR estimé à chaque série","Je filme la dernière série","J'indique comment ma dernière série s'est terminée : RIR, échec, arrêt technique ou symptôme"],
-          builder:[["Exercice","Lequel ?"],["RIR estimé par série","Ex. : S1 RIR 3, S2 RIR 2, S3 RIR 1"],["Comment s'est terminée la dernière série","RIR, échec, arrêt technique ou symptôme"]],
-          after:"<p>Touche « Envoyer à Leni », et envoie la vidéo dans l'app. Je compare ton estimation avec la vidéo au bilan.</p>"}
+          builder:[["Exercice","Lequel ?"],["RIR estimé par série","Ex. : S1 RIR 3, S2 RIR 2, S3 RIR 1"],["Comment s'est terminée la dernière série","RIR, échec, arrêt technique ou symptôme"]],vseries:3,
+          after:"<p>Touche « Envoyer à Leni ». Tes vidéos partent à part : dans l'app, avec les boutons « Ajouter ma vidéo » sous tes réponses, une par série si tu veux. Je compare ton estimation avec la vidéo au bilan.</p>"}
       ]},
     c05:{
       code:'C05',resume:["L'énergie totale, les calories, oriente la tendance de ton poids sur plusieurs semaines, et la répartition en macros vient ensuite pour la performance, la récupération et la satiété.", "Par défaut tu pèses cru, et si tu dois peser cuit, pèse la totalité et fais le rapport : 1 kg de riz cru donne 3 kg cuit.", "Toutes les protéines alimentaires comptent dans ton total du jour, y compris végétales, et il n'y a pas de fenêtre obligatoire de 30 minutes après la séance.", "Les lipides ont un repère pratique entre 0,8 et 1 g par kg de poids de corps, pas un seuil médical, et les glucides varient surtout selon la phase et le volume d'entraînement.", "Pour remplacer un aliment, préserve d'abord le rôle du repas, puis retrouve une énergie proche, puis affine les macros, et signale toujours la substitution.", "Au début tu n'improvises pas : tu prends l'alternative prévue dans ton plan en quantité équivalente, ou tu me demandes.", "Un repas ne fait ni gagner ni perdre : prévois plutôt que rattraper, par exemple -300 kcal sur 3 jours plutôt que -1 000 le jour même.", "Si le repas n'était pas prévu, tu reprends ton plan au repas suivant, tu m'en parles et tu ne sautes pas de repas pour rattraper."],
@@ -1747,6 +1749,7 @@
     if(L.check){h+="<div class='check'>";L.check.forEach(function(c,j){var k=cur+'-'+j;h+="<label><input type='checkbox' data-ck='"+k+"'"+(st.check[k]?' checked':'')+"><span>"+esc(c)+"</span></label>"});h+="</div>"}
     if(L.builder){
       h+="<div class='builder'>";if(!L.inline)L.builder.forEach(function(b,j){var k=cur+'-'+j;h+="<label>"+esc(b[0])+"<textarea data-b='"+k+"' placeholder='"+esc(b[1])+"'>"+esc(st.b[k]||'')+"</textarea></label>"});
+      if(L.vseries&&!estCoach()&&typeof window.lfEnvoiVideo==='function'){h+="<div class='vser'><p><b>Tes vidéos, une par série.</b> Facultatif : la vidéo part tout de suite, rangée avec l'exercice écrit au-dessus.</p>";for(var vs=1;vs<=L.vseries;vs++){var vk='v'+cur+'-'+vs;h+="<div class='vser-l'><span>Série "+vs+"</span><button type='button' class='btn small' data-vbtn='"+vs+"'>"+(st.b[vk]?"Remplacer ma vidéo":"Ajouter ma vidéo")+"</button><input type='file' accept='video/*' data-vser='"+vs+"' hidden><small data-vst='"+vs+"'>"+(st.b[vk]?"Envoyée ✓":"")+"</small></div>"}h+="</div>"}
       /* Envoi : par l'app si elle fournit LF_FORMATION.envoyer (tous les modules, santé comprise, tout reste dans l'app) ; sinon ancien envoi hors modules santé. Le bouton Copier ne reste que s'il n'y a aucun envoi possible. */
       /* Dans l'app (bloc .academy-box), le clic sur « Envoyer à Leni » est rangé par l'app elle-même (lf_envoi_exercice) : les modules santé peuvent donc l'avoir, rien ne part vers un service extérieur (trackTxt les saute). */
       var parApp=typeof LFF().envoyer==='function',dansApp=!!(host&&host.classList&&host.classList.contains('academy-box')),envoi=!estCoach()&&(parApp||(course&&(!M.sante||dansApp)));
@@ -1804,6 +1807,15 @@
     app.querySelectorAll('[data-ck]').forEach(function(c){c.onchange=function(){st.check[c.getAttribute('data-ck')]=c.checked?1:0;save()}});
     app.querySelectorAll('[data-fx]').forEach(function(b){b.onclick=function(){var k='f'+b.getAttribute('data-fx'),v=b.getAttribute('data-v');st.b[k]=st.b[k]===v?'':v;save();app.querySelectorAll('[data-fx="'+b.getAttribute('data-fx')+'"]').forEach(function(x){var on=st.b[k]===x.getAttribute('data-v');x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});buildMsg()}});
     app.querySelectorAll('[data-b]').forEach(function(t){t.oninput=function(){st.b[t.getAttribute('data-b')]=t.value;save();buildMsg()}});
+    /* Champ « Exercice » : liste des exercices du programme de l'élève, fournie par l'app (lfExosProgramme) ; le champ libre reste. */
+    (function(){var LB=M.lessons[cur];if(!LB.builder||LB.inline||estCoach()||typeof window.lfExosProgramme!=='function')return;var ix=[];LB.builder.forEach(function(b,j){if(/^Exercice$/.test(b[0]))ix.push(j)});if(!ix.length)return;var moi=cur;
+      var pose=function(l){if(!l||!l.length||cur!==moi)return;ix.forEach(function(j){var ta=app.querySelector("[data-b='"+moi+"-"+j+"']");if(!ta||ta.parentNode.querySelector('.exo-sel'))return;var se=document.createElement('select');se.className='exo-sel';se.setAttribute('aria-label','Choisir un exercice de mon programme');var o0=document.createElement('option');o0.value='';o0.textContent='Choisir dans mon programme…';se.appendChild(o0);var gr={},ord=[];l.forEach(function(x){var sn=x.seance||'Programme';if(!gr[sn]){gr[sn]=[];ord.push(sn)}gr[sn].push(x.exercice)});ord.forEach(function(sn){var og=document.createElement('optgroup');og.label=sn;gr[sn].forEach(function(e){var o=document.createElement('option');o.value=e;o.textContent=e;og.appendChild(o)});se.appendChild(og)});se.onchange=function(){if(!se.value)return;ta.value=se.value;ta.oninput()};ta.parentNode.insertBefore(se,ta)})};
+      if(window.LFA_EXOS)pose(window.LFA_EXOS);else{try{Promise.resolve(window.lfExosProgramme()).then(function(l){window.LFA_EXOS=l||[];pose(window.LFA_EXOS)}).catch(function(){})}catch(e){}}})();
+    /* Une vidéo par série (lfEnvoiVideo de l'app) */
+    app.querySelectorAll('[data-vbtn]').forEach(function(bt){bt.onclick=function(){var i2=app.querySelector("[data-vser='"+bt.getAttribute('data-vbtn')+"']");if(i2)i2.click()}});
+    app.querySelectorAll('[data-vser]').forEach(function(inp){inp.onchange=function(){var f=inp.files&&inp.files[0];if(!f)return;var n=inp.getAttribute('data-vser'),stt=app.querySelector("[data-vst='"+n+"']"),exo=(st.b[cur+'-0']||'').trim(),moi=cur;if(!exo){stt.textContent="Écris d'abord l'exercice au-dessus.";inp.value='';return}var rir=(st.b[cur+'-1']||'').trim();stt.textContent='Envoi en cours…';
+      var fin=function(t,ok){if(ok){st.b['v'+moi+'-'+n]=1;save()}var s2=app.querySelector("[data-vst='"+n+"']");if(s2&&cur===moi)s2.textContent=t};
+      try{Promise.resolve(window.lfEnvoiVideo(f,exo,'Formation '+M.code+'.'+(moi+1)+' · série '+n+(rir?' · '+rir.slice(0,80):''))).then(function(){fin('Envoyée ✓',true)}).catch(function(e){fin(e&&e.message==='video'?"Ce fichier n'est pas une vidéo lisible.":"La vidéo n'est pas partie. Réessaie.",false)})}catch(e){fin("La vidéo n'est pas partie. Réessaie.",false)}inp.value=''}});
     var bk=document.getElementById('lfa-back');
     if(bk)bk.onclick=function(){var o=origin;origin=null;open(o.k);cur=o.i;render();top()};
     var sd=document.getElementById('lfa-send');
