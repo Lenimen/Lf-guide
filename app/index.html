@@ -10890,7 +10890,13 @@ var _phCharge387=phCharge;phCharge=function(){var r=_phCharge387.apply(this,argu
     L.forEach(function(x){if(!vus[x.pose]){vus[x.pose]=1;D.push(x)}});if(!D.length)return;
     sb.storage.from('bilan-photos').createSignedUrls(D.map(function(x){return x.chemin}),3600).then(function(u){var U=(u&&u.data)||[];D.forEach(function(x,i){PH387.prev[x.pose]={url:U[i]&&U[i].signedUrl,sem:x.semaine_du}});phRendu()},function(){})},function(){})}catch(z){}return r};
 var _suQsFiltre388=suQsFiltre;suQsFiltre=function(Q){var L=_suQsFiltre388.apply(this,arguments);if(!L.some(function(q){return /^séances/i.test(q)})||L.some(function(q){return /pas par|nombre de pas|^pas\b/i.test(q)}))return L;
-  var i=-1;L.forEach(function(q,k){if(/^séances/i.test(q))i=k});L=L.slice();L.splice(i>=0?i+1:Math.min(1,L.length),0,'Pas par jour en moyenne');return L};
+  var i=-1;L.forEach(function(q,k){if(/^séances/i.test(q))i=k});L=L.slice();L.splice(i>=0?i+1:Math.min(1,L.length),0,'Pas par jour en moyenne');
+  /* v389 (Leni 20/12, après la comparaison avec le Sheet de Flow) : faim, congestion et repas non traqués actives d'office pour tous, juste après les pas */
+  var j=L.indexOf('Pas par jour en moyenne')+1,aj=[];
+  if(!L.some(function(q){return /faim|satiété/i.test(q)}))aj.push('Faim (1-5)');
+  if(!L.some(function(q){return /congestion/i.test(q)}))aj.push('Congestion à l\'entraînement (1-5)');
+  if(!L.some(function(q){return /non traqu/i.test(q)}))aj.push('Repas non traqués cette semaine');
+  L.splice.apply(L,[j,0].concat(aj));return L};
 function su388Remplit(){var f=document.getElementById('su-form');if(!f)return;
   $$('[data-sq][data-t="mens"]',f).forEach(function(l){if(l.dataset.mes388)return;l.dataset.mes388=1;var sm=$$('small.soft',l).filter(function(x){return /où mesurer/.test(x.textContent)})[0];
     if(sm)sm.innerHTML='Facultatif. Au mètre ruban, le matin à jeun.<br><a class="ph387-mes" href="#formation" data-lecon="A01.2">Où mesurer ?</a>'});
@@ -10898,6 +10904,23 @@ function su388Remplit(){var f=document.getElementById('su-form');if(!f)return;
     sb.from('suivi_jour').select('jour,pas').eq('email',MOI.email).gte('jour',jourLocal(-6)).then(function(r){var P=((r&&r.data)||[]).map(function(x){return +x.pas}).filter(function(v){return v>0});if(!P.length||inp.value)return;
       inp.value=String(Math.round(P.reduce(function(a,v){return a+v},0)/P.length));l.insertAdjacentHTML('beforeend','<small class="soft" style="display:block;font-size:12px;margin-top:4px">Moyenne de tes '+P.length+' jour'+(P.length>1?'s':'')+' de pas notés sur les 7 derniers jours, calculée toute seule.</small>')},function(){})})}
 var SU388_T=0;new MutationObserver(function(){if(SU388_T)return;SU388_T=requestAnimationFrame(function(){SU388_T=0;try{su388Remplit()}catch(z){}})}).observe(document.body,{childList:true,subtree:true});
+
+/* v389 (Leni 20/12, fil formation) : deux fonctions pour les exercices à rendre d'academy.html (chargée dans la même page).
+   window.lfExosProgramme() -> Promise de [{seance:'Push A', exercice:'Développé couché'}] du programme d'entraînement actif de l'élève ([] hors élève).
+   window.lfEnvoiVideo(fichier, exercice, note) -> Promise ; la vidéo passe par la même file que la séance (gardée dans l'app, envoi qui reprend),
+   ligne executions(exercice, note) visible par Leni comme une vidéo de séance. note = texte libre, ex. « Formation C04.4 · série 1 · RIR 2 ». */
+window.lfExosProgramme=function(){
+  if(!sb||!MOI||!MOI.email||MOI.role!=='eleve')return Promise.resolve([]);
+  return Promise.resolve(sb.from('programmes').select('contenu').eq('email',MOI.email).eq('type','entrainement').eq('actif',true).limit(1)).then(function(r){
+    var c=r&&r.data&&r.data[0]&&r.data[0].contenu,L=[],vu={};
+    ((c&&c.jours)||[]).forEach(function(j){(j.exos||[]).forEach(function(e){var n=String(e.n||'').trim();if(n&&!vu[n.toLowerCase()]){vu[n.toLowerCase()]=1;L.push({seance:String(j.nom||''),exercice:n})}})});
+    return L},function(){return []})};
+window.lfEnvoiVideo=function(fi,ex,note){
+  if(!sb||APERCU||!MOI||!MOI.email||MOI.role!=='eleve')return Promise.reject(new Error('eleve'));
+  if(!fi||!/^video\//.test(fi.type||'video/'))return Promise.reject(new Error('video'));
+  var j={id:String(Date.now())+Math.random().toString(36).slice(2,6),email:MOI.email,ch:exChemin(MOI.email,fi),ex:String(ex||'Exercice de la formation').slice(0,120),fk:'f',type:fi.type||'video/mp4',taille:fi.size,blob:fi,url:null,cree:Date.now(),note:String(note||'Vidéo envoyée depuis la formation').slice(0,300)};
+  exBandeau('encours','Vidéo gardée dans l\'app, envoi en cours…');
+  return exqMet(j).catch(function(){}).then(function(){return exqPompe()})};
 </script>
 <!--shell-->
 </body>
