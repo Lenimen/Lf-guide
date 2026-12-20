@@ -40,7 +40,7 @@
 /* Progression */
 #lfa .steps{display:flex;gap:6px;margin-block:4px 22px}
 #lfa .steps button{flex:1;height:30px;border:1px solid var(--line);background:transparent;color:var(--ink-soft);font-family:var(--display);font-weight:700;font-size:13px;padding:0}
-#lfa .steps button.done{background:var(--sheet);color:var(--ink)}#lfa .steps button.maj{position:relative}#lfa .steps button.maj:after{content:'';position:absolute;top:-3px;right:-3px;width:10px;height:10px;border-radius:50%;background:#c9772b;border:2px solid var(--paper,#fff)}#lfa .majl{margin:0 0 14px;padding:10px 12px;border-left:3px solid #c9772b;background:var(--sheet);font-size:14px}
+#lfa .steps button.done{background:var(--sheet);color:var(--ink)}#lfa .steps button.maj{position:relative}#lfa .steps button.maj:after{content:'';position:absolute;top:-3px;right:-3px;width:10px;height:10px;border-radius:50%;background:#c9772b;border:2px solid var(--paper,#fff)}#lfa .resu{margin:6px 0 12px;padding-left:20px}#lfa .resu li{margin:0 0 8px;line-height:1.45}#lfa .majl{margin:0 0 14px;padding:10px 12px;border-left:3px solid #c9772b;background:var(--sheet);font-size:14px}
 #lfa .steps button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 
 /* Écran de leçon */
@@ -148,7 +148,8 @@
   var TOOLS={app:"l'app LF",cours:'Systeme.io'};
   var MODULES={
     c01:{
-      code:'C01',title:'Comment fonctionne ton coaching LF',time:'10 min',
+      code:'C01',resume:["Ton plan n'est pas un PDF figé : tu appliques, tu envoies tes données et retours, je les interprète, puis le plan évolue et tu réappliques.", "Une semaine sans changement visible du plan ne veut pas dire qu'il ne se passe rien, car garder ce qui fonctionne peut être une vraie décision.", "Pour un retour utile, donne le contexte : l'exercice prévu, le problème précis, le matériel disponible, ce que tu as essayé, et une question claire.", "Si ta machine est prise, tu peux substituer seul si tu connais la fonction et les alternatives convenues, sinon tu demandes avant d'improviser.", "Au début, tu demandes avant tout changement qui modifie le plan, puis tu gères seul des ajustements simples à mesure que tu comprends les critères.", "Signale toujours un changement, même petit, car une modification non signalée fausse tes données et leur interprétation.", "Une urgence ou un problème de santé sort du délai normal du coaching et suit le module sur la santé et les signaux d'alerte."],
+      title:'Comment fonctionne ton coaching LF',time:'10 min',
       goal:"À la fin, tu sais comment ton plan évolue, comment écrire un retour utile et ce que tu peux modifier seul ou non.",
       lessons:[
         {t:"Ton coaching n'est pas un PDF",proof:'Stratégie LF',html:
@@ -179,7 +180,8 @@
           after:"<p>Je te fais un retour au bilan.</p>"}
       ]},
     c02:{
-      code:'C02',title:'Tes données et ton check-in',time:'11 min',
+      code:'C02',resume:["Une donnée n'est utile que si elle peut changer une décision : je cherche le minimum fiable pour décider, pas le maximum de tracking possible.", "Le meilleur check-in est le minimum fiable qui permet de décider, car chaque donnée en plus est une chance d'erreur et un effort pour toi.", "Pour être comparables, pèse-toi avec la même balance, au même endroit, le matin à jeun, et prends tes photos avec la même lumière.", "Une pesée imparfaite mais toujours identique se lit, alors qu'une pesée parfaite faite une seule fois ne se compare à rien.", "Fais tes photos en trois vues (face, profil, dos), une fois par semaine le même jour, avec la même tenue, la même hauteur et la même distance d'appareil.", "Un chiffre isolé comme +0,8 kg ce matin est une observation, pas une conclusion : le poids varie avec l'eau, le sel, la digestion et le sommeil.", "Si tu changes de salle et que la charge est plus basse, tu documentes le changement et tu recrées une référence sur la nouvelle machine.", "Dans ton check-in, remplis toutes les données, note les différences de conditions et marque « manquante » toute donnée absente au lieu de la reconstruire de mémoire."],
+      title:'Tes données et ton check-in',time:'11 min',
       goal:"À la fin, tu sais fournir des données comparables, donner le contexte de ce qui change et séparer une observation d'une conclusion.",
       lessons:[
         {t:"Une donnée n'est utile que si elle peut changer une décision",proof:'Stratégie LF',html:
@@ -207,7 +209,8 @@
           after:"<p>Je te fais un retour au bilan.</p>"}
       ]},
     c03:{
-      code:'C03',title:'Savoir exécuter ton programme',time:'16 min',
+      code:'C03',resume:["Ordre, séries, répétitions, repos, tempo prescrit, réglages, amplitude et intention forment une seule tâche : si l'un change beaucoup, ta comparaison avec la semaine d'avant perd sa valeur.", "Passer de 8 à 10 répétitions en réduisant ton repos de 2 minutes à 1 minute change la tâche : tu ne peux pas conclure que tu progresses.", "Note tes réglages, repère ton amplitude de travail et garde la même trajectoire d'une série à l'autre, pour que ton exercice soit reproductible.", "Contrôle ne veut pas forcément dire tempo lent : le but est une exécution précise, que tu peux vraiment juger.", "Ton échauffement dure 5 à 10 minutes sans te fatiguer : un peu de cardio si besoin, les articulations de ta séance, puis des séries d'approche.", "Le cardio d'échauffement est facultatif : si tu viens à pied tu peux passer à l'étape suivante, si tu sors d'une position assise, quelques minutes valent le coup.", "Sur ton premier exercice lourd, monte avec 50 % × 8, puis 75 % × 3 à 5, puis 90 % × 1 ou 2 si très lourd.", "Après une correction, tu dois pouvoir dire quel paramètre a changé, et si elle t'oblige à baisser la charge, ce n'est pas une régression automatique."],
+      title:'Savoir exécuter ton programme',time:'16 min',
       goal:"À la fin, tu sais lire une ligne de programme, préparer un exercice, reproduire tes repères et appliquer une correction sans changer la tâche.",
       lessons:[
         {t:"Lis la prescription avant de chercher à progresser",proof:'Stratégie LF',html:
@@ -251,7 +254,8 @@
           after:"<p>Touche « Envoyer à Leni » pour ta phrase, et envoie la vidéo dans l'app. Je te donne la correction au bilan. Tu l'appliques à la séance suivante et tu refilmes la même série pour voir la différence.</p>"}
       ]},
     c04:{
-      code:'C04',title:"L'effort : proximité de l'échec et RIR",time:'12 min',
+      code:'C04',resume:["Le RIR se voit : à RIR 3 la vitesse de montée reste proche du début, et à 0 RIR la dernière répétition est bien plus lente.", "Ne mélange pas RIR 2 ou 3, 0 RIR, échec, arrêt technique et arrêt pour symptôme, et dis-moi lequel des cinq tu as vécu.", "Tenter une répétition qui ne passe pas est un échec, alors que 0 RIR veut dire que tu t'arrêtes en sachant qu'une répétition propre de plus était impossible.", "Une douleur inhabituelle, un vertige ou un malaise n'est pas un effort raté mais un signal à ne pas garder pour toi, selon vert, orange, rouge.", "Il n'existe pas de RIR magique : la cible dépend de l'exercice, du risque, de ton niveau, de la fatigue de la semaine et de la phase.", "Ce qui compte pour toi est de produire un effort réel et de l'estimer honnêtement : un RIR estimé se trompe souvent au début.", "La progression se compte à exécution constante : une répétition obtenue avec élan ou amplitude réduite n'est pas comparable et fausse ton historique.", "Si tu fais 13 répétitions dont 2 en demi-amplitude, note 11 répétitions comparables et précise les 2 autres, sans arrondir à ton avantage."],
+      title:"L'effort : proximité de l'échec et RIR",time:'12 min',
       goal:"À la fin, tu sais distinguer RIR, 0 RIR, échec, arrêt technique et arrêt pour symptôme, estimer ton effort honnêtement et comprendre pourquoi il dépend du contexte.",
       lessons:[
         {t:"À quoi ressemble un vrai effort",proof:'Connaissance enseignable',maj:['2026-12-20',"Nouvelle vidéo : une série de hack squat de RIR 3 à 0, pour voir à quoi ressemble chaque niveau."],
@@ -268,7 +272,7 @@
           "<p>Chez LF, la proximité de l'échec se <b>contextualise</b> : exercice, risque, niveau, fatigue de la semaine, phase. C'est pour ça que ton plan peut demander des cibles différentes selon les exercices.</p>"+
           "<p class='key'>Ce qui compte pour toi : produire un effort réel et l'estimer honnêtement.</p>"+
           "<p>Un RIR estimé se trompe souvent au début. Il s'affine avec la pratique et la vidéo.</p>",
-          quiz:{q:"Ton plan demande RIR 2 au squat et RIR 0 à l'extension de jambes. Pourquoi ?",o:["C'est une erreur, il faudrait le même partout","La cible dépend de l'exercice, du risque et de la fatigue","Parce que le squat compte moins"],a:1,
+          quiz:{q:"Ton plan demande RIR 2 au squat et RIR 0 au leg extension. Pourquoi ?",o:["C'est une erreur, il faudrait le même partout","La cible dépend de l'exercice, du risque et de la fatigue","Parce que le squat compte moins"],a:1,
             fb:"Il n'y a pas de RIR magique. La cible s'adapte à l'exercice, au risque, à ton niveau, à la fatigue de la semaine et à la phase."}},
         {t:"Ne pas acheter une répétition avec ton exécution",proof:'Stratégie LF',html:
           "<p>Pousser plus fort ne doit pas changer l'exercice. Si les dernières répétitions se font avec une amplitude réduite, un élan ou une position différente, elles ne sont plus comparables à ta référence.</p>"+
@@ -283,7 +287,8 @@
           after:"<p>Touche « Envoyer à Leni », et envoie la vidéo dans l'app. Je compare ton estimation avec la vidéo au bilan.</p>"}
       ]},
     c05:{
-      code:'C05',title:'Nutrition pratique : énergie, macros, hydratation',time:'16 min',pub:'2026-11-09',
+      code:'C05',resume:["L'énergie totale, les calories, oriente la tendance de ton poids sur plusieurs semaines, et la répartition en macros vient ensuite pour la performance, la récupération et la satiété.", "Par défaut tu pèses cru, et si tu dois peser cuit, pèse la totalité et fais le rapport : 1 kg de riz cru donne 3 kg cuit.", "Toutes les protéines alimentaires comptent dans ton total du jour, y compris végétales, et il n'y a pas de fenêtre obligatoire de 30 minutes après la séance.", "Les lipides ont un repère pratique autour de 0,8 g par kg, pas un seuil médical, et les glucides varient surtout selon la phase et le volume.", "Pour remplacer un aliment, préserve d'abord le rôle du repas, puis retrouve une énergie proche, puis affine les macros, et signale toujours la substitution.", "Au début tu n'improvises pas : tu prends l'alternative prévue dans ton plan en quantité équivalente, ou tu me demandes.", "Un repas ne fait ni gagner ni perdre : prévois plutôt que rattraper, par exemple -300 kcal sur 3 jours plutôt que -1 000 le jour même.", "Si le repas n'était pas prévu, tu reprends ton plan au repas suivant, tu m'en parles et tu ne sautes pas de repas pour rattraper."],
+      title:'Nutrition pratique : énergie, macros, hydratation',time:'16 min',pub:'2026-11-09',
       goal:"À la fin, tu sais ce qui compte le plus dans ton alimentation, à quoi sert chaque macro, comment remplacer un aliment sans casser ton plan et comment gérer un repas hors de chez toi.",
       lessons:[
         {t:"L'énergie d'abord, puis les macros",proof:'Connaissance enseignable',html:
@@ -338,7 +343,8 @@
           after:"<p>Touche « Envoyer à Leni ». Je te fais un retour au bilan.</p>"}
       ]},
     c06:{
-      code:'C06',title:'Santé, signaux d\'alerte et limites du coaching',time:'10 min',sante:1,
+      code:'C06',resume:["J'observe ta progression et j'adapte ton entraînement, ta nutrition et ton organisation, mais je ne diagnostique pas et je ne traite pas une maladie ou une blessure.", "Quand un problème dépasse le coaching, je t'oriente vers un professionnel de santé et je peux travailler avec lui, car je ne peux pas faire d'examen.", "Tu es responsable de signaler ce que tu ressens : ne cache jamais un symptôme pour ne pas casser ta progression, car une donnée cachée fausse les décisions.", "Vert veut dire qu'on adapte dans le coaching : courbatures, fatigue normale après une grosse semaine, petite gêne qui disparaît vite. Tu me l'écris.", "Orange veut dire que tu consultes un professionnel de santé, par exemple pour une douleur qui persiste ou des vertiges répétés, et tu me préviens aussi.", "Rouge est une urgence, par exemple douleur dans la poitrine ou malaise : tu arrêtes et tu appelles le 112, sans attendre ma réponse ni envoyer de vidéo.", "Dans le doute entre deux couleurs, choisis celle du dessus, car un signal pris trop au sérieux coûte moins qu'un signal minimisé.", "Signale tôt plutôt que parfaitement : dis ce que tu ressens et où, depuis quand, pendant quel mouvement et ce que tu as déjà fait."],
+      title:'Santé, signaux d\'alerte et limites du coaching',time:'10 min',sante:1,
       goal:"À la fin, tu sais ce que tu peux attendre de moi en santé et ce qui n'en fait pas partie, tu utilises les trois niveaux vert, orange, rouge et tu signales vite un problème.",
       lessons:[
         {t:"Ce que tu peux attendre de moi, et ce qui sort du coaching",proof:'Stratégie LF',html:
@@ -368,7 +374,8 @@
           after:"<p>Envoie tes trois réponses dans ton prochain retour : je te fais un retour au bilan. Ce module n'envoie rien automatiquement, par respect de ta vie privée.</p>"}
       ]},
     a01:{
-      code:'A01',title:'Progresser : ce qui compte vraiment',time:'14 min',pub:'2026-11-16',
+      code:'A01',resume:["Une charge plus lourde n'est une progression que si la tâche est restée la même : même exercice, réglages, amplitude, proximité de l'échec et place dans la séance.", "Si un exercice passe du troisième au premier rang de la séance, la hausse vient en partie de la fatigue en moins : note-la, ne la célèbre pas.", "Sur un exercice nouveau, tes premières hausses de charge viennent surtout du système nerveux, et la vraie hypertrophie ne se mesure qu'après environ 18 séances.", "Ton poids moyen montre si tu manges plus ou moins de calories que tu n'en dépenses, mais il ne mesure ni le gras ni le muscle.", "Aucun indicateur ne décide seul : photos, performances comparables, poids moyen, mensurations et sensations se croisent, et le physique reste central.", "Pour tes mensurations, mesure le matin à jeun, avec le même mètre ruban souple, muscles relâchés, et refais la mesure une troisième fois si l'écart dépasse 0,5 cm.", "Avant de conclure à un plateau, vérifie dans l'ordre la tâche, l'effort réellement produit, le contexte comme le sommeil et le déficit, puis la durée.", "En déficit, maintenir tes performances peut déjà être un bon résultat, et « c'est dans ta tête » n'est jamais l'explication par défaut."],
+      title:'Progresser : ce qui compte vraiment',time:'14 min',pub:'2026-11-16',
       goal:"À la fin, tu sais distinguer une progression réelle d'une simple hausse de charge, lire tes indicateurs et réagir à un plateau sans paniquer.",
       lessons:[
         {t:"Progression réelle ou simple hausse de charge ?",proof:'Stratégie LF',html:
@@ -408,7 +415,8 @@
           after:"<p>Touche « Envoyer à Leni ». Je te fais un retour au bilan.</p>"}
       ]},
     a02:{
-      code:'A02',title:'Hypertrophie',time:'10 min',pub:'2026-11-23',
+      code:'A02',resume:["Un muscle grossit avec des séries proches de l'échec, un volume suffisant et répété, une progression standardisée, assez d'énergie, de protéines et de récupération, et surtout du temps.", "Le temps se compte en mois, pas en semaines, pour juger si ton muscle grossit.", "Finis tes séries près de l'échec, car les plus grandes unités motrices ne sont recrutées que lorsque l'effort devient difficile.", "Chaque série hebdomadaire en plus est associée à un gain un peu plus grand, environ 0,37 % par série, un effet petit qui n'est pas établi comme infini.", "Il n'existe pas de nombre de séries ni de fréquence idéal pour tout le monde : ton plan part d'une dose gérable puis s'ajuste selon ta réponse.", "Le surplus calorique exact à viser n'a jamais été validé chez des pratiquants de musculation, d'où un surplus léger ajusté sur ta vitesse de prise de poids.", "Les dommages musculaires ne sont pas le moteur de la croissance, et les courbatures signalent un effort inhabituel, pas une croissance.", "Pump, courbatures, EMG et sensation de bien sentir le muscle ne prouvent pas seuls qu'un exercice fait mieux grossir : juge sur le physique et les performances comparables."],
+      title:'Hypertrophie',time:'10 min',pub:'2026-11-23',
       goal:"À la fin, tu sais expliquer avec un modèle simple et défendable comment un muscle grossit, et ce qui ne le prouve pas.",
       lessons:[
         {t:"Ce qui fait grossir un muscle",proof:'Connaissance enseignable',html:
@@ -445,7 +453,8 @@
           after:"<p>Touche « Envoyer à Leni ». Je te fais un retour au bilan.</p>"}
       ]},
     a03:{
-      code:'A03',title:'Analyser un exercice (biomécanique)',time:'13 min',pub:'2026-11-30',
+      code:'A03',resume:["Pars de la fonction articulaire visée plutôt que du nom de l'exercice : elle t'explique pourquoi l'exercice est là et te permet de reconnaître une alternative cohérente.", "La fonction ne suffit pas toujours : sur 12 semaines, le leg curl assis a fait grossir les ischio-jambiers davantage que le leg curl couché.", "Pour analyser un exercice, décris ce qui bouge, formule une hypothèse, teste-la sur quelques séances à exécution standardisée, puis observe tolérance, reproductibilité et progression.", "Une sensation, l'EMG ou un profil de résistance ne prouvent pas seuls qu'un exercice est supérieur : un réglage qui se sent mieux reste une hypothèse.", "Sur une machine, vérifie que le pivot est aligné avec ton articulation, que ton réglage de siège est noté et que tu es assez calé.", "Demande-toi aussi à quel moment du mouvement c'est le plus dur et si ce profil de résistance est cohérent avec ce que tu veux travailler.", "Pour remplacer une machine prise, choisis un exercice de même fonction articulaire, réglable, stable et au profil de résistance proche.", "Quand tu remplaces un exercice, signale-le et crée une nouvelle référence de charges."],
+      title:'Analyser un exercice (biomécanique)',time:'13 min',pub:'2026-11-30',
       goal:"À la fin, tu sais décrire la fonction articulaire visée, formuler une hypothèse, la tester, observer et remplacer une machine de façon cohérente.",
       lessons:[
         {t:"Partir de la fonction, pas du nom de l'exercice",proof:'Connaissance enseignable',html:
@@ -475,7 +484,8 @@
           after:"<p>Imagine que la machine est prise, ou que tu t'entraînes dans une autre salle ce jour-là, puis touche « Envoyer à Leni ». Je te fais un retour au bilan.</p>"}
       ]},
     a04:{
-      code:'A04',title:'Comprendre ta programmation',time:'15 min',pub:'2026-12-07',
+      code:'A04',resume:["Ton plan répond à quatre questions : tes priorités, la répartition du travail sur la semaine, l'ordre dans la séance, et ce qui est fixe ou ajustable.", "Les priorités ouvrent la séance et les bras arrivent en fin de séance, comme dans le plan de Gaëtan en 4 séances haut et bas du corps.", "Il n'y a pas de split parfait : la méthode part d'une dose gérable, cohérente avec tes priorités, puis l'ajuste selon ta réponse réelle.", "Ma fréquence de référence est de deux fois par semaine par muscle, car le volume se répartit et chaque série est faite plus fraîche avec une meilleure exécution.", "À volume égal, la fréquence ne change pas nettement l'hypertrophie, donc une fois par semaine reste possible si ton emploi du temps l'impose.", "Il n'y a pas de nombre de séries ni de deload universel pour tout le monde.", "Un bon plan est celui que tu peux suivre assez longtemps pour produire des données interprétables : un split simple tenu des mois vaut mieux qu'un parfait abandonné."],
+      title:'Comprendre ta programmation',time:'15 min',pub:'2026-12-07',
       goal:"À la fin, tu sais lire la logique de ton plan : priorités, répartition, ordre, dose gérable puis ajustement.",
       lessons:[
         {t:"Lire la logique de ton plan",proof:'Stratégie LF',html:
@@ -495,7 +505,8 @@
           after:"<p>Touche « Envoyer à Leni ». Je compare avec mon intention et te fais un retour au bilan.</p>"}
       ]},
     e01:{
-      code:'E01',title:'Le cas Gaëtan, 65 semaines de suivi',time:'25 min',pub:'2026-12-14',
+      code:'E01',resume:["Gaëtan s'entraînait depuis 4 à 5 ans sans plan, et après 65 semaines de suivi son physique a changé alors qu'il pèse environ 2 kg de moins.", "Son suivi a alterné recomposition, déficit d'environ 4,5 à 5 kg perdus, long surplus d'environ 27 semaines, court déficit avant les vacances, puis surplus modéré fait pour durer.", "Ses charges ont d'abord baissé parce que j'ai corrigé ses exécutions, et une exécution propre est plus dure à charge égale.", "Ses charges sont ensuite remontées, jusqu'à +20 kg au belt squat, et quand la charge monte on sait que c'est du muscle, pas de la triche.", "Avec plus de muscle et de meilleures habitudes, son maintien est passé d'environ 2 800 à environ 3 800 kcal.", "Ses priorités, épaules et grand dorsal, ouvrent la séance quand l'énergie est au plus haut, et les bras et trapèzes, déjà en avance, passent en fin.", "Pour le dos, on varie les fonctions plutôt que de multiplier les exercices, avec un tirage oblique et un tirage vertical répétés de séance en séance.", "Ce qui a fait la différence, ce sont des exécutions maîtrisées et corrigées en vidéo, et un plan dont il connaissait la raison."],
+      title:'Le cas Gaëtan, 65 semaines de suivi',time:'25 min',pub:'2026-12-14',
       goal:"À la fin, tu vois comment je raisonne sur un vrai suivi : les phases, les exécutions, le programme et ce qui a fait la différence.",
       lessons:[
         {t:"La vidéo",proof:'Cas réel',html:
@@ -524,7 +535,8 @@
           after:"<p>Touche « Envoyer à Leni », et envoie la vidéo de l'exécution choisie dans l'app. Je te fais un retour au bilan.</p>"}
       ]},
     a05:{
-      code:'A05',title:"Nutrition d'athlète et suppléments",time:'14 min',pub:'2026-12-21',
+      code:'A05',resume:["Ton alimentation change avec la phase : léger surplus en prise de masse, stabilisation au maintien, protéines élevées et aliments rassasiants en sèche.", "En surplus, un surplus trop large ajoute surtout de la masse grasse, d'où un surplus léger ajusté sur ta prise de poids.", "En déficit, le corps puise plus facilement dans ses protéines, d'où des protéines plus hautes et un entraînement maintenu pour conserver ta masse musculaire.", "Plus la marge diminue en fin de sèche, plus une erreur coûte cher, donc la précision et la standardisation prennent de la valeur.", "La créatine, 0,1 g par kg de poids de corps chaque jour, est le complément le mieux étayé pour la haute intensité, mais pas obligatoire.", "La caféine est un outil contextuel à effet modéré, à éviter si tu t'entraînes le soir, et la citrulline reste exploratoire avec un petit effet d'environ 6 %.", "Il n'y a pas de stack universel : mon stack n'est pas ton stack par défaut, et tout produit pris doit être signalé.", "Un plan que tu ne tiens pas ne fonctionne pas : prévois tes repas sociaux et des alternatives, ce qui protège ton adhésion jusqu'en fin de préparation."],
+      title:"Nutrition d'athlète et suppléments",time:'14 min',pub:'2026-12-21',
       goal:"À la fin, tu sais adapter ton alimentation à la phase, situer un supplément dans la hiérarchie LF et garder de la flexibilité.",
       lessons:[
         {t:"Ton alimentation change avec la phase",proof:'Connaissance enseignable',html:
@@ -556,7 +568,8 @@
           after:"<p>Touche « Envoyer à Leni ». Je classe ta liste avec toi au bilan.</p>"}
       ]},
     a06:{
-      code:'A06',title:"Ton rôle d'athlète : communication et esprit critique",time:'17 min',pub:'2026-12-28',
+      code:'A06',resume:["Le projet t'appartient : j'optimise ton objectif à toi, pas mon idéal personnel, et ton rôle est de le faire vivre.", "Ton rôle est d'appliquer, observer, signaler, poser des questions et comprendre les décisions, sans devenir ton propre coach.", "Sans ton regard je décide à l'aveugle : toi seul sais comment tu te sens et ce que tu as appliqué, moi je vois le tableau d'ensemble.", "Devant un contenu fitness, demande si c'est une preuve, une stratégie, une préférence ou une hypothèse, et si un mécanisme plausible est présenté comme un résultat démontré.", "Vérifie aussi si la personne vend quelque chose lié à ce qu'elle affirme et si le contenu s'applique à ta situation.", "Quand ton plan devient trop dur à suivre ou que ta motivation baisse, dis-le tôt, car je ne réponds pas à un souci d'application en durcissant le plan.", "Un problème d'application se règle en simplifiant et un problème de stratégie en changeant le plan, et revoir un objectif n'est pas un échec."],
+      title:"Ton rôle d'athlète : communication et esprit critique",time:'17 min',pub:'2026-12-28',
       goal:"À la fin, tu sais être acteur de ton coaching, trier l'information fitness et signaler vite ce qui ne va pas.",
       lessons:[
         {t:"Ton rôle dans le coaching",proof:'Stratégie LF',html:
@@ -582,7 +595,8 @@
           after:"<p>Touche « Envoyer à Leni », avec le lien du contenu dans ta réponse. Je te fais un retour au bilan.</p>"}
       ]},
     p01:{
-      code:'P01',f:3,draft:true,title:'Décider de monter sur scène',time:'12 min',
+      code:'P01',resume:["Ton niveau de masse ne décide pas si tu as le droit de monter, il décide du résultat que tu peux viser : classement ou expérience.", "Avant de choisir une date, regarde ta masse grasse à perdre, ton rapport à la nourriture, ta vie pro et perso et ton sommeil.", "Choisis ta fédération en premier et lis son règlement en entier avant de fixer ta date : tests, polygraphe, catégories et tenue en dépendent.", "Choisis ta catégorie selon ce que tu aimes, ta ligne et ton niveau de masse : si ton bas du corps n'est pas développé, vise le men's physique.", "Compte ta date à l'envers depuis le show : 16 à 24 semaines de sèche à environ 0,75 % par semaine, plus une marge.", "Au-delà de 10 % du poids à perdre, ajoute à ton calendrier un ou deux diet breaks de 1 à 2 semaines au maintien.", "Chiffre ton budget avec de vrais devis : le total fixe officiel n'est qu'une partie, ajoute le tan, la tenue, le posing, le déplacement, l'hôtel et la nourriture.", "Ne lance la prépa que si toute la check-list est cochée : objectif, durée réaliste, rapport à la nourriture et vie stables, date, budget et posing commencé."],
+      f:3,draft:true,title:'Décider de monter sur scène',time:'12 min',
       goal:"À la fin, tu sais si c'est le bon moment, pour quelle fédération, quelle catégorie, quelle date, et avec quel budget.",
       lessons:[
         {t:"Critères d'entrée en préparation",proof:'Stratégie LF',html:
@@ -639,7 +653,8 @@
           after:"<p>Touche « Envoyer à Leni ». Je te dis si la date tient.</p>"}
       ]},
     p02:{
-      code:'P02',f:3,draft:true,title:"Les règles d'une prépa",time:'15 min',
+      code:'P02',resume:["Ton déficit est plus grand au début, quand ta masse grasse est élevée, puis il diminue au fil de la prépa pour protéger ton muscle.", "Une perte plus lente conserve mieux la masse maigre : dans l'essai cité, le groupe à 0,7 % par semaine en a gagné, pas celui à 1,4 %.", "Mon repère en protéines est de 2,5 à 3 g par kg de poids de corps, calculé sur le poids total, pour conserver ton muscle en déficit.", "Répartis tes calories pour tenir le plan : si tu as plus faim les jours OFF, tu peux avoir autant de calories, voire plus, ces jours-là.", "Un diet break (1 à 2 semaines au maintien) ne fait pas perdre plus de gras : il fait baisser la faim et t'aide à tenir plus longtemps.", "Monte d'abord tes pas (12 000 à 15 000 par jour en déficit), puis ajoute du cardio en zone 2 si la dépense doit encore augmenter.", "Garde l'intensité à l'entraînement, sans deload à date fixe : on allège sur signaux, selon ta fatigue réelle, et le posing compte dans cette fatigue.", "Signale faim, sommeil, libido, énergie, cycle et moral : orange (règles absentes, fatigue qui dure), tu me préviens et tu consultes ; rouge, tu appelles le 112."],
+      f:3,draft:true,title:"Les règles d'une prépa",time:'15 min',
       goal:"À la fin, tu connais les règles qui permettent de conserver ta masse musculaire et de préserver ta santé pendant la sèche, et pourquoi elles existent.",
       lessons:[
         {t:"Un déficit dégressif",proof:'Méthode LF',html:
@@ -685,7 +700,8 @@
           after:"<p>Touche « Envoyer à Leni » : je te fais un retour au bilan.</p>"}
       ]},
     p03:{
-      code:'P03',f:3,draft:true,title:"Le déroulé d'une prépa, semaine par semaine",time:'15 min',
+      code:'P03',resume:["Vois ta prépa comme une trame en phases, du départ à la peak week, et ne décide jamais sur une seule pesée : on décide sur la tendance.", "Tu passes à la phase suivante quand ses critères sont remplis : au départ, quand la tendance de poids suit la vitesse prévue sur 2 à 3 semaines.", "À moins de 12 semaines du show, les bilans se resserrent et on ajuste par petites touches, sans grosse modification en une fois.", "Fais tes tests de recharge quand tu es assez sec pour lire la réponse, avec toujours les mêmes 1 ou 2 repas types.", "Pendant un test, tu envoies tes photos avant le repas et un seul check-in environ 2 h après, au même délai à chaque test.", "Si ton look est plat après un test, on cherche d'abord la cause : fatigue encore présente ou glycogène pas assez rempli, avant de toucher à l'assiette.", "Face à une stagnation, vérifie d'abord les calories non comptées et tes pas réels, puis le sommeil, le stress et le cycle, avant de baisser.", "Si la moyenne reste plate 2 à 3 semaines, mensurations et photos comprises, ajuste les pas d'abord, puis les calories, car baisser l'assiette pèse sur ton adhésion."],
+      f:3,draft:true,title:"Le déroulé d'une prépa, semaine par semaine",time:'15 min',
       goal:"À la fin, tu vois ta prépa sur une timeline, avec ce qu'on décide à chaque étape.",
       lessons:[
         {t:"La timeline type d'une prépa",proof:'Méthode LF',html:
@@ -747,7 +763,8 @@
           after:"<p>Touche « Envoyer à Leni » : je te fais un retour au bilan.</p>"}
       ]},
     p04:{
-      code:'P04',f:3,draft:true,title:'Poses, transitions et présentation',time:'15 min',
+      code:'P04',resume:["Apprends par cœur les noms anglais de tes poses et les commandes de scène : le head judge enchaîne vite et l'hésitation se voit.", "Les juges notent une pose conforme au règlement de ta fédération : une pose de bodybuilding en Men's Physique ou en Classic te fait perdre des points.", "Pose depuis les pieds, garde un visage détendu et ne te relâche jamais sur scène : le jugement commence dès les quarts de tour et les transitions.", "En bikini WNBF, tu choisis une option de dos et tu la gardes, et les cheveux dans le dos sont pénalisés : ne copie pas l'Olympia.", "Travaille ton vacuum tôt et à part, un peu tous les jours : vide tout l'air avant de bloquer, car poumons pleins, le ventre ne peut pas rentrer.", "Entre deux poses, tourne toujours vers la droite, même pour revenir de dos à face, y compris au deuxième round quand les poses sont demandées dans le désordre.", "Pose 10 à 15 minutes par jour, tiens chaque pose 20 à 30 secondes et enchaîne ton passage complet : plus la compétition approche, plus tu poses longtemps.", "En WNBF, la présentation compte pour la moitié de la note : à physique égal, tenue, tan, attitude et entrée sur scène font la différence."],
+      f:3,draft:true,title:'Poses, transitions et présentation',time:'15 min',
       goal:"À la fin, tu connais l'ordre officiel de ta catégorie et les commandes de scène en anglais, tu travailles tes transitions et tu sais te filmer pour ton bilan.",
       lessons:[
         {t:"L'ordre des poses, avec leurs noms anglais",proof:'Méthode LF',html:
@@ -843,7 +860,8 @@
         {t:"Action : ta vidéo d'enchaînement",proof:'Stratégie LF',action:true,html:"<p>Filme l'enchaînement complet, en une prise, de face, et envoie-le-moi.</p>"}
       ]},
     p05:{
-      code:'P05',f:3,draft:true,title:'La peak week',time:'15 min',
+      code:'P05',resume:["Le but premier de la peak week est d'évacuer la fatigue, avant de recharger quoi que ce soit : un corps fatigué rend ton look difficile à lire.", "La peak week amène ton physique à son meilleur jour, mais elle ne rattrape pas une sèche pas finie : une semaine ne remplace pas des mois.", "Ne te déshydrate pas volontairement, ne mange pas d'aliments inconnus et ne change rien à la dernière minute : tout ce qu'on utilise a déjà été testé.", "Place ton unique séance jambes en début de semaine, pour laisser la fatigue partir, puis fais des séances légères en RIR à partir du mercredi.", "Sans tests, on suit le protocole par défaut : les calories montent sur 2 à 3 jours, avec un pic au 3e jour, puis un jour libre.", "Chaque matin, envoie ta photo et ton poids : poids en hausse et look mou veut dire trop rempli, poids en baisse et look plat veut dire vide.", "Compte toute ton eau, riz et lait compris, mais pas le café ; pèse cru : 100 g de riz cru font 300 g cuit.", "Le jour du show, tu restes au maintien et ton look du matin reste la référence : le premier repas, souvent tôt, est le dernier gros repas."],
+      f:3,draft:true,title:'La peak week',time:'15 min',
       goal:"À la fin, tu sais ce que la peak week peut faire, ce qu'elle ne peut pas rattraper, et comment ton protocole est construit à partir de tes tests.",
       lessons:[
         {t:"Objectif de la peak week : dissiper la fatigue",proof:'Méthode LF',html:
@@ -892,7 +910,8 @@
           after:"<p>Touche « Envoyer à Leni » : je te fais un retour au bilan.</p>"}
       ]},
     p06:{
-      code:'P06',f:3,draft:true,title:'Le jour J, heure par heure',time:'12 min',
+      code:'P06',resume:["Construis avec moi une chronologie écrite à partir du briefing de ta fédération : le jour J, tu ne dois rien décider, tu suis le planning.", "Le matin, ton look est ta référence et ton premier repas, souvent tôt, est le dernier gros repas, sauf si le show a lieu le soir.", "Fais un essai complet de tan avant la peak week : ce que tu appliques sur scène doit avoir été testé, comme ton alimentation.", "Porte des vêtements noirs toute la journée et des gants pour étaler le tan et le shine, car le tan tache ; les femmes vernissent leurs ongles.", "Backstage, tu ne manges que des aliments simples que tu connais : ton repas basique, puis galette de riz, crème de riz, whey, confiture.", "Repose-toi allongé et couvert, garde un peu de pas autour des repas et fais ton pump environ 30 minutes avant de monter sur scène.", "Prépare ton sac plusieurs jours avant : nourriture, balance, tenue, tan, shine, matériel de pump et de repos, et papiers et numéro si check-in la veille.", "En cas d'imprévu, dis-le-moi tout de suite et reste sur des aliments connus ; un signal de santé comme un malaise ou des vertiges se dit toujours immédiatement."],
+      f:3,draft:true,title:'Le jour J, heure par heure',time:'12 min',
       goal:"À la fin, tu arrives le jour J avec un planning, un sac prêt et un plan pour chaque imprévu.",
       lessons:[
         {t:"La chronologie",proof:'Méthode LF',html:
@@ -931,7 +950,8 @@
           after:"<p>Touche « Envoyer à Leni » la semaine du show.</p>"}
       ]},
     p07:{
-      code:'P07',f:3,draft:true,title:'Après la scène',time:'15 min',
+      code:'P07',resume:["Après le show, ton poids monte vite parce que c'est surtout de l'eau et du glycogène, pas du gras : ne te juge pas sur la balance.", "Après la compétition, pas de reverse diet, qui prolonge le déficit : chez LF, on passe en surplus, de +300 kcal par défaut.", "Si la faim persiste, on peut monter au-delà, de façon gérée ; si tu crains une reprise de gras, surplus plus léger, jusqu'au maintien estimé.", "Si tu as une autre compétition la semaine suivante, il n'y a pas de recovery : tu ne fais aucun écart.", "Fais une prise de sang 3 à 4 mois après la compétition et prends rendez-vous tôt, car les délais peuvent être longs.", "Le retour du cycle et des hormones prend souvent 3 à 6 mois ; s'il tarde, tu le signales et tu consultes un professionnel de santé.", "Un contrecoup moral est fréquent après des mois d'objectif : dis-le-moi, car je prends de tes nouvelles et je suis ton rapport à la nourriture toute l'année.", "Ton plan est reconstruit pour la saison de construction : garde 40 minutes à 1 heure de cardio par semaine et tes pesées et photos standardisées."],
+      f:3,draft:true,title:'Après la scène',time:'15 min',
       goal:"À la fin, ta reprise est planifiée avant la compète, pour remonter vite, sans dérive alimentaire ni psychologique.",
       lessons:[
         {t:"Les premiers jours après le show",proof:'Méthode LF',html:
@@ -961,7 +981,8 @@
           after:"<p>Touche « Envoyer à Leni » avant notre appel.</p>"}
       ]},
     s01:{
-      code:'S01',f:2,draft:true,title:"Anatomie fonctionnelle : ce que fait chaque muscle",time:'20 min',
+      code:'S01',resume:["Pour juger un exercice, regarde la fonction du muscle et la direction de la résistance : l'une dit ce que le muscle peut faire, l'autre si l'exercice le demande.", "Un muscle qui croise deux articulations, comme le chef long du triceps ou les ischio-jambiers, est étiré selon la position des deux articulations à la fois.", "Chez des adultes peu entraînés, le chef long du triceps a plus progressé bras au-dessus de la tête ; l'ampleur chez un pratiquant avancé n'est pas connue.", "Dans une étude de 10 semaines, le squat n'a fait progresser ni le droit fémoral ni les ischio-jambiers : ajoute un leg extension et un leg curl.", "Au hack squat, pieds bas chargent les quadriceps et pieds hauts les fessiers ; les genoux qui s'écartent chargent les adducteurs, pas la largeur des pieds.", "Ton deltoïde antérieur travaille déjà sur tous les développés : le travail direct d'épaule doit viser le deltoïde latéral et le deltoïde postérieur.", "Une série indirecte compte moins qu'une série directe, et aucune étude ne fixe le coefficient : mon comptage de 1, 0,5 ou 0 est un choix de méthode.", "Un muscle en retard demande du travail direct, car l'indirect ne charge pas tous ses chefs ; un muscle en avance peut vivre en partie sur l'indirect."],
+      f:2,draft:true,title:"Anatomie fonctionnelle : ce que fait chaque muscle",time:'20 min',
       goal:"À la fin, tu sais ce que fait chaque muscle que tu entraînes, pourquoi il est étiré ou raccourci selon la position de tes articulations, et pourquoi ton plan associe tel exercice à tel muscle.",
       lessons:[
         {t:"Lire un muscle : origine, insertion, fonction, étirement",proof:'Science établie',html:
@@ -1032,7 +1053,8 @@
           after:"<p class='lede'>Touche « Envoyer à Leni » : je corrige au bilan.</p>"}
       ]},
     s02:{
-      code:'S02',f:2,draft:true,title:"Physiologie de l'effort et de la fatigue",time:'20 min',
+      code:'S02',resume:["Les grandes unités motrices, celles qui grandissent le plus, sont recrutées par une charge lourde dès la première répétition, ou par une charge plus légère proche de l'échec.", "Séries menées à l'échec : l'hypertrophie est comparable entre charges légères et lourdes ; ce qui compte est la proximité de l'échec, pas le nombre de répétitions.", "Se concentrer sur le muscle a mieux fait grossir les fléchisseurs du coude de débutants dans une seule étude ; serrer la poignée ou fermer les yeux, aucune étude.", "Si tes avant-bras lâchent avant ton dos au tirage, utilise des sangles : le but est que le muscle visé soit le facteur limitant.", "Des répétitions de 0,5 à 8 secondes donnent une hypertrophie comparable si la série va à l'échec ; le tempo sert à rendre tes répétitions comparables.", "Aller à l'échec n'apporte peu ou pas de muscle en plus mais ralentit la récupération de 24 à 48 heures au squat et au développé couché.", "Mon choix de cibles : échec sur isolation, RIR 0 sur développés et tirages, RIR 1 puis 0 au squat, RIR 2 à 3 au soulevé de terre roumain.", "Repars quand tu peux refaire une série de même qualité : 3 minutes de repos ont donné plus de force au squat et au développé que 1 minute."],
+      f:2,draft:true,title:"Physiologie de l'effort et de la fatigue",time:'20 min',
       goal:"À la fin, tu sais comment un muscle est recruté, pourquoi la proximité de l'échec compte, ce que coûte l'échec en fatigue, et pourquoi tes repos sont longs.",
       lessons:[
         {t:"Unités motrices et recrutement",proof:'Science établie',html:
@@ -1095,7 +1117,8 @@
           after:"<p class='lede'>Touche « Envoyer à Leni » : je corrige au bilan.</p>"}
       ]},
     s06:{
-      code:'S06',f:2,draft:true,title:"Récupération et sommeil",time:'20 min',
+      code:'S06',resume:["Le sommeil est le premier outil de récupération : le consensus recommande 7 heures ou plus par nuit chez l'adulte, davantage si tu t'entraînes dur.", "Une seule nuit blanche a fait baisser la synthèse des protéines musculaires de 18 % chez 13 jeunes adultes, avec plus de cortisol et moins de testostérone.", "En déficit, passer de 8,5 à 5,5 heures au lit a augmenté la perte de masse maigre ; étude courte sur non-sportifs : le sens, pas un chiffre pour toi.", "Pour mieux dormir, évite une dose importante de caféine dans les 6 heures avant le coucher et garde des heures de coucher et de lever régulières.", "Les courbatures suivent un travail inhabituel et ne prouvent ni une bonne séance ni une progression ; leur mécanisme n'est pas tranché, donc je garde les mêmes exercices.", "Allège quand plusieurs signaux concordent : performances qui stagnent, sommeil dégradé, douleurs articulaires, envie qui disparaît ; je ne programme aucune semaine allégée à date fixe.", "Un allègement décidé reste court et précis : mêmes charges, moitié des séries, RIR 2 à 3, pendant une semaine.", "Le bain froid après la séance a réduit les gains de muscle et de force ; le massage n'agit pas sur la force, un peu sur les courbatures."],
+      f:2,draft:true,title:"Récupération et sommeil",time:'20 min',
       goal:"À la fin, tu sais ce que le manque de sommeil coûte à ton muscle, ce que signifient les courbatures, quand alléger ton entraînement, et ce que valent le froid et les massages.",
       lessons:[
         {t:"Le sommeil : ce qu'il change pour le muscle",proof:'Science établie',html:
@@ -1157,7 +1180,8 @@
           after:"<p class='lede'>Touche « Envoyer à Leni » : on en parle au bilan.</p>"}
       ]},
     s07:{
-      code:'S07',f:2,draft:true,sante:1,title:"Hormones : comprendre sans s'auto-diagnostiquer",time:'15 min',
+      code:'S07',resume:["La leptine, sécrétée par ton tissu gras, dit à ton cerveau où en sont tes réserves : en fin de sèche, ta faim monte et ta dépense baisse.", "Le cortisol n'est pas un ennemi : il monte normalement avec l'effort et le matin, et ce qu'on surveille, c'est un excès de stress qui dure.", "Chez 27 femmes en préparation fitness, la leptine, la T3, la testostérone et l'estradiol ont baissé en 4 mois, avec plus d'irrégularités du cycle.", "Chez un bodybuilder naturel suivi 12 mois, la testostérone est passée de 9,22 à 2,27 ng/mL en prépa, puis est revenue à 9,91 ng/mL après la compétition.", "Ces données sont un cas unique chez l'homme et un seul groupe de femmes : elles montrent ce qui arrive, pas que ce sera pareil pour toi.", "Une prise de sang se lit contre ton propre point de départ : une valeur dans la norme du laboratoire peut être basse pour toi.", "Fais-la avant la prépa, à 4 semaines de la compétition si tu fais de la compétition, puis 3 à 4 mois après ; ton médecin prescrit les dosages.", "Ne t'auto-diagnostique pas et n'achète pas de booster : signale tôt sommeil, libido, cycle et humeur, et si un signal dure, vois un professionnel de santé."],
+      f:2,draft:true,sante:1,title:"Hormones : comprendre sans s'auto-diagnostiquer",time:'15 min',
       goal:"À la fin, tu sais ce que fait chaque hormone qui compte pour toi, ce que la sèche lui fait, comment lire une prise de sang avec ton médecin, et quand me prévenir.",
       lessons:[
         {t:"Les hormones qui comptent, et ce qu'elles font",proof:'Science établie',html:
@@ -1192,7 +1216,8 @@
           after:"<p>Ce module n'envoie rien automatiquement, par respect de ta vie privée. Apporte tes réponses à ton médecin et parle-m'en au bilan.</p>"}
       ]},
     s04:{
-      code:'S04',f:2,draft:true,title:"Métabolisme et dépense énergétique",time:'20 min',
+      code:'S04',resume:["Ta dépense est la somme du métabolisme de repos, de la digestion, de l'exercice et de l'activité spontanée (NEAT) ; ton maintien est l'apport qui équilibre ce total.", "L'activité spontanée varie le plus, jusqu'à 2 000 kcal par jour entre deux personnes de gabarit proche : je fixe un objectif de pas avant d'ajouter du cardio.", "Ton maintien bouge avec ton poids, ta masse maigre et tes habitudes ; je le mesure : apport connu, poids stable sur 2 à 3 semaines, activité constante.", "Chez certaines personnes, manger plus fait bouger plus sans le décider, ce qui absorbe une partie du surplus ; on stabilise les pas, puis on ajuste l'apport.", "En déficit prolongé, ta dépense baisse plus que la seule perte de poids : corps plus léger, moins d'activité spontanée, hormones modifiées, et la faim augmente.", "Cette adaptation est réelle, prévisible et réversible : chez 15 athlètes, le métabolisme de repos est passé de 1 612 à 1 881 kcal par jour après le show.", "Mes règles : déficit dégressif, plateau vérifié d'abord sur les pas et les calories non comptées, remontée en surplus après la scène plutôt que restriction prolongée.", "Cardio à jeun et jeûne intermittent fonctionnent quand ils créent un déficit, sans faire mieux qu'un déficit égal réparti autrement ; je ne les impose ni ne les interdis."],
+      f:2,draft:true,title:"Métabolisme et dépense énergétique",time:'20 min',
       goal:"À la fin, tu sais de quoi se compose ta dépense, pourquoi ton maintien bouge, ce qu'est l'adaptation métabolique en sèche, et ce que valent le cardio à jeun et le jeûne intermittent.",
       lessons:[
         {t:"Les quatre composantes de la dépense",proof:'Science établie',html:
@@ -1243,7 +1268,8 @@
           after:"<p class='lede'>Touche « Envoyer à Leni » : je compare avec mon estimation au bilan.</p>"}
       ]},
     s05:{
-      code:'S05',f:2,draft:true,title:"Digestion, micronutriments et timing des repas",time:'20 min',
+      code:'S05',resume:["Plus le repas est proche de la séance, plus il est simple : glucides faciles à digérer, peu de lipides et de fibres ; les légumes sont déplacés, pas supprimés.", "Les vitamines A, D, E et K se prennent avec un repas qui contient des lipides ; les vitamines B et C n'ont aucune contrainte de repas.", "Le calcium réduit l'absorption du fer de 50 à 60 % au repas : un complément de fer se prend loin du calcium et du zinc, sur avis médical.", "Un repas nettement plus salé fait retenir de l'eau un à deux jours : reprends tes apports habituels et lis la tendance, sans supprimer sel ni eau.", "Je standardise ton sel plutôt que de le réduire : un apport constant rend ton poids lisible, et ton total inclut le sodium déjà présent dans tes aliments.", "Mon repère d'eau est en général 2,5 L les jours de repos et 3,5 L les jours d'entraînement, plus s'il fait chaud ou si tu transpires beaucoup.", "Ce qui compte, dans l'ordre : ton total du jour en énergie et en protéines, leur répartition, puis les repas autour de la séance. Aucune fenêtre de 30 minutes.", "Soigne les repas autour de la séance pour la séance elle-même : des glucides avant soutiennent le volume de travail, et ne pas avoir faim aide à pousser."],
+      f:2,draft:true,title:"Digestion, micronutriments et timing des repas",time:'20 min',
       goal:"À la fin, tu sais pourquoi ton repas d'avant séance est construit ainsi, quels micronutriments se gênent, comment ton eau et ton sodium sont fixés, et ce que le timing change réellement.",
       lessons:[
         {t:"La digestion et le repas d'avant séance",proof:'Science établie',html:
@@ -1302,7 +1328,8 @@
           after:"<p class='lede'>Touche « Envoyer à Leni » : j'ajuste au bilan si besoin.</p>"}
       ]},
     s09:{
-      code:'S09',f:2,draft:true,title:"Douleur, blessures et adaptation de l'entraînement",time:'20 min',
+      code:'S09',resume:["La douleur est un signal de protection produit par le système nerveux, pas une mesure directe de l'état d'un tissu : prends-la au sérieux sans paniquer.", "Des personnes sans douleur ont souvent des anomalies à l'imagerie, comme 37 % de dégénérescence discale à 20 ans : une image seule n'explique pas une douleur.", "Ton tissu a une capacité qui monte avec une charge progressive ; la douleur apparaît quand la charge la dépasse, trop vite ou trop longtemps.", "La charge additionne poids, amplitude, séries, proximité de l'échec, sommeil, déficit et stress : pour une douleur, cherche ce qui a changé ces 2 à 3 dernières semaines.", "Le repos complet fait aussi baisser la capacité du tissu : on adapte la charge de ce qui proteste et on entraîne normalement tout le reste.", "Pour adapter un exercice, j'agis sur l'ordre, le tempo, la machine, l'amplitude, l'exercice ou le volume ; tu me préviens avant de changer quoi que ce soit.", "Une gêne légère, stable, qui disparaît dans l'heure peut continuer ; si la douleur monte ou est plus forte le lendemain, on descend d'un cran.", "Consulte un médecin ou un kiné si la douleur dure plus de 2 à 3 semaines malgré les adaptations ou te réveille la nuit ; urgence : 112."],
+      f:2,draft:true,title:"Douleur, blessures et adaptation de l'entraînement",time:'20 min',
       goal:"À la fin, tu sais ce qu'est une douleur, pourquoi elle apparaît, comment on adapte un exercice sans arrêter de s'entraîner, et quand consulter.",
       lessons:[
         {t:"Douleur et lésion : deux choses distinctes",proof:'Science établie',html:
@@ -1363,7 +1390,8 @@
           after:"<p class='lede'>Touche « Envoyer à Leni » : je corrige au bilan. Une douleur en cours se signale tout de suite, sans attendre le bilan.</p>"}
       ]},
     s10:{
-      code:'S10',f:2,draft:true,title:"Psychologie : alimentation, image du corps, motivation",time:'20 min',
+      code:'S10',resume:["Un contrôle rigide, tout ou rien, est associé à plus de pertes de contrôle alimentaire ; un contrôle flexible, avec des repères gradués, à moins.", "Dans un essai de 10 semaines de déficit chez 23 pratiquants, la perte de poids était la même en diète flexible et rigide.", "Un déficit prolongé augmente la faim et la place de la nourriture dans tes pensées : c'est normal, pas un défaut de volonté.", "Je ne donne jamais un écart en récompense : un repas libre se prévoit pour une raison de vie, comme un restaurant que tu aimes.", "Ton physique de scène est un pic préparé pour un jour : chez 15 compétiteurs naturels, le poids avait repris près de 4 kg après le show.", "Quand ton regard et tes photos standardisées ne disent pas la même chose, on se fie aux photos : même lieu, même lumière, mêmes poses.", "Si des pertes de contrôle, des compensations ou des pensées envahissantes durent, c'est orange : tu me préviens et tu vois un professionnel de santé.", "Ne compte pas sur la motivation : fixe une action précise à un moment précis, comme « après le déjeuner, je marche 20 minutes », et répète-la."],
+      f:2,draft:true,title:"Psychologie : alimentation, image du corps, motivation",time:'20 min',
       goal:"À la fin, tu sais pourquoi un contrôle rigide de l'alimentation se retourne contre toi, ce que la sèche fait à ta perception de ton corps, quels signaux ne pas garder pour toi, et sur quoi faire reposer ta régularité.",
       lessons:[
         {t:"Contrôle rigide et contrôle flexible de l'alimentation",proof:'Science établie',html:
@@ -1415,7 +1443,8 @@
           after:"<p class='lede'>Touche « Envoyer à Leni » : on les ajuste au bilan.</p>"}
       ]},
     s11:{
-      code:'S11',f:2,draft:true,title:'Bien-être au quotidien',time:'12 min',
+      code:'S11',resume:["Le stress chronique puise dans la même récupération que tes séances : note-le dans ton bilan, et j'adapte le volume ou le déficit si besoin.", "Garde un objectif de pas stable d'une semaine à l'autre, sinon un plateau devient illisible : je ne sais plus s'il vient de l'alimentation ou de l'activité.", "Une heure de musculation ne compense pas dix heures assis : à 1 350 pas par jour contre 10 500, la sensibilité à l'insuline baisse.", "Pour la santé, vise 150 à 300 minutes d'effort modéré par semaine, ou 75 à 150 d'effort intense, en cardio sans chocs, loin des jambes.", "L'interférence de la course avec tes gains est débattue ; je choisis vélo et marche surtout pour le coût de récupération et le risque de blessure.", "Travaille en amplitude complète par défaut : c'est mon choix pour durer, sans étude à long terme, et les étirements servent seulement de correctif.", "Évite un étirement statique de 60 secondes ou plus juste avant l'effort, qui fait baisser la performance d'environ 4,6 % ; fais plutôt un échauffement dynamique.", "L'alcool perturbe la seconde moitié de ta nuit à toutes les doses étudiées ; à forte dose après la séance, la synthèse musculaire baisse."],
+      f:2,draft:true,title:'Bien-être au quotidien',time:'12 min',
       goal:"À la fin, tu sais ce qui compte pour ta santé et ta progression en dehors de la salle, et comment l'ajuster sans tout bouleverser.",
       lessons:[
         {t:"Le stress : ce qui se passe dans ton corps",proof:'Science établie',html:
@@ -1471,7 +1500,8 @@
           after:"<p>Touche « Envoyer à Leni » : je te fais un retour au bilan.</p>"}
       ]},
     s03:{
-      code:'S03',f:2,draft:true,title:"Chimie de l'effort : l'énergie du muscle",time:'20 min',
+      code:'S03',resume:["Le muscle se contracte grâce à l'ATP, reconstituée par trois filières simultanées : phosphocréatine, glycolyse et filière oxydative ; seule leur part change selon l'intensité et la durée.", "Une série lourde vide surtout la phosphocréatine, qui met plusieurs minutes à se reconstituer, d'où tes repos longs ; la créatine améliore la performance à haute intensité.", "La brûlure en fin de série ne mesure ni la qualité ni la croissance ; le lactate n'est pas un déchet et revient à la normale en une heure.", "Les glucides restent prioritaires : le glycogène alimente tes séries, et quand les glucides baissent, c'est d'abord le volume de travail que tu peux soutenir qui baisse.", "Le glycogène se stocke avec de l'eau : une variation de poids d'un jour à l'autre reflète surtout eau, glycogène et contenu digestif, pas la masse grasse.", "Les lipides servent aux membranes, aux hormones stéroïdes et aux vitamines A, D, E et K ; mon repère est environ 0,8 g par kg, pas un seuil démontré.", "L'effet d'un supplément de protéines sur la masse maigre plafonne vers 1,6 g par kg par jour ; mon repère hors prépa est 1,8 à 2,5 g par kg.", "Une calorie mesure une quantité d'énergie, pas la qualité d'un aliment ; ton maintien calculé n'est qu'une estimation, donc j'ajuste sur ta tendance de poids."],
+      f:2,draft:true,title:"Chimie de l'effort : l'énergie du muscle",time:'20 min',
       goal:"À la fin, tu sais d'où vient l'énergie d'une série, ce que deviennent les glucides, les lipides et les protéines que tu manges, et ce qu'une calorie mesure.",
       lessons:[
         {t:"L'ATP et les trois filières d'énergie",proof:'Science établie',html:
@@ -1537,7 +1567,8 @@
           after:"<p class='lede'>Touche « Envoyer à Leni » : je corrige au bilan.</p>"}
       ]},
     s08:{
-      code:'S08',f:2,draft:true,sante:1,title:"Physiologie féminine : cycle, entraînement et prépa",time:'20 min',
+      code:'S08',resume:["Tant que tu as tes règles, compare ton poids à celui d'il y a 28 jours, à la même phase du cycle, pas à la semaine précédente.", "La rétention d'eau culmine le premier jour des règles : je ne baisse jamais ton apport à cause d'une hausse de poids de cette période.", "Les synthèses ne montrent pas de preuve convaincante d'un effet du cycle ou de la pilule sur la performance, sans prouver qu'aucune femme n'est concernée.", "Ton plan ne suit pas les phases du cycle : un jour de symptômes marqués, tu peux garder la séance avec un RIR plus haut, sans échec.", "L'énergie disponible, ce sont tes calories mangées moins celles de la séance, par kg de masse maigre : plus elle est basse, moins il reste pour ton cycle.", "Dans une expérience de 5 jours, la LH gardait son rythme normal à 30 kcal par kg de masse maigre, mais pas à 20 ni 10.", "L'arrêt des règles en prépa est fréquent mais pas sans conséquence : dis-le-moi tout de suite, j'ajuste le déficit et tu vois un professionnel de santé.", "Je garde tes lipides autour de 1 g par kg quand c'est possible, repère idéal et non seuil démontré ; en déficit, je retire d'abord des glucides."],
+      f:2,draft:true,sante:1,title:"Physiologie féminine : cycle, entraînement et prépa",time:'20 min',
       goal:"À la fin, tu sais ce que le cycle change sur la balance, ce qui est prouvé ou non sur l'entraînement selon les phases, ce que signifie l'arrêt des règles en prépa, et pourquoi je garde tes lipides autour de 1 g par kg quand c'est possible.",
       lessons:[
         {t:"Le cycle menstruel et la lecture du poids",proof:'Science établie',html:
@@ -1657,6 +1688,8 @@
   var MAJS={},majOuv=null;
   function majL(k,i){var x=store[k],l=MODULES[k].lessons[i],v=x&&x.seen&&x.seen[i],c=k+'-'+i;if(!MAJS[c]&&l&&l.maj&&v&&(v===1||String(v)<l.maj[0]))MAJS[c]=1;return MAJS[c]||0}
   function majMod(k){if(!live(k))return -1;for(var i=0;i<MODULES[k].lessons.length;i++)if(majL(k,i)===1)return i;return -1}
+  /* L'essentiel à retenir (go de Leni 20/12) : 5 à 8 points par module (champ resume), corrigés en même temps que les leçons. Montré en fin de module et en dépliant sur la dernière leçon. */
+  function resumeH(m){return m.resume&&m.resume.length?"<ul class='resu'>"+m.resume.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>':''}
   function nextMod(ex){for(var i=0;i<ORDER.length;i++){var k=ORDER[i];if(k!==ex&&live(k)&&(!fait(k)||majMod(k)>=0))return k}return null}
   function fr(d){return d.slice(8,10)+'/'+d.slice(5,7)}
   var M,st,cur;
@@ -1728,6 +1761,7 @@
       h+="</div><div class='fb' id='lfa-fb'>"+esc(q.fb)+"</div></div>";
     }
     h+="</div></div><div class='nav'><button class='btn ghost' id='lfa-prev'"+(cur===0?' disabled':'')+">Précédent</button>";
+    if(cur===M.lessons.length-1&&M.resume&&M.resume.length)h+="<details class='sci'><summary>L'essentiel du module en "+M.resume.length+" points</summary>"+resumeH(M)+"</details>";
     h+=cur<M.lessons.length-1?"<button class='btn' id='lfa-next'>Leçon suivante</button>":"<button class='btn' id='lfa-done'>Terminer le module</button>";
     h+="</div><div id='lfa-end'></div>";
     if(!fixed)h+="<div class='nav'><button class='btn ghost' id='lfa-home'>Tous les modules</button></div>";
@@ -1811,7 +1845,7 @@
       var sb0=document.getElementById('lfa-send');if(sb0&&M.lessons[cur].builder&&!(st.env&&st.env[cur])&&!d.getAttribute('data-ok')){d.setAttribute('data-ok','1');var a0=document.getElementById('lfa-manque');if(a0)a0.remove();d.parentNode.insertAdjacentHTML('beforebegin',"<p id='lfa-manque' class='lede' role='alert'>Tu n'as pas envoyé ton exercice. Tu peux le compléter et toucher « Envoyer à Leni », ou toucher encore « Terminer le module » pour finir sans l'envoyer.</p>");return}
       st.done=1;st.v=M.v||1;save();track('module terminé');
       var nx=ORDER[ORDER.indexOf(id)+1];if(nx&&!live(nx))nx=null;
-      if(auto){var nk=nextMod(id),aEnv=M.lessons.some(function(l){return l.builder}),recu=false;if(st.env)for(var ke in st.env)if(st.env[ke])recu=true;d.remove();var am=document.getElementById('lfa-manque');if(am)am.remove();document.getElementById('lfa-end').innerHTML="<div class='end'><span class='label'>Module "+M.code+" terminé</span><h2>Bravo</h2>"+(recu?"<p>J'ai bien reçu ton exercice : je te fais un retour au bilan.</p>":(aEnv&&!estCoach())?"<p>Tu n'as pas envoyé l'exercice de ce module. Tu peux y revenir quand tu veux avec « Précédent ».</p>":"")+(nk?"<button class='btn' id='lfa-nx'>Module suivant : "+MODULES[nk].code+"</button>":"<p>Tu es à jour. Le prochain module arrive lundi.</p>")+"</div>";var b=document.getElementById('lfa-nx');if(b)b.onclick=function(){open(nk);top()};return}
+      if(auto){var nk=nextMod(id),aEnv=M.lessons.some(function(l){return l.builder}),recu=false;if(st.env)for(var ke in st.env)if(st.env[ke])recu=true;d.remove();var am=document.getElementById('lfa-manque');if(am)am.remove();document.getElementById('lfa-end').innerHTML="<div class='end'><span class='label'>Module "+M.code+" terminé</span><h2>Bravo</h2>"+(M.resume&&M.resume.length?"<p><b>L'essentiel à retenir</b></p>"+resumeH(M):"")+(recu?"<p>J'ai bien reçu ton exercice : je te fais un retour au bilan.</p>":(aEnv&&!estCoach())?"<p>Tu n'as pas envoyé l'exercice de ce module. Tu peux y revenir quand tu veux avec « Précédent ».</p>":"")+(nk?"<button class='btn' id='lfa-nx'>Module suivant : "+MODULES[nk].code+"</button>":"<p>Tu es à jour. Le prochain module arrive lundi.</p>")+"</div>";var b=document.getElementById('lfa-nx');if(b)b.onclick=function(){open(nk);top()};return}
       document.getElementById('lfa-end').innerHTML="<div class='end'><span class='label'>Module "+M.code+" terminé</span><h2>Il te reste l'action réelle</h2><p>Envoie ton action dans ton prochain retour : Je te fais un retour au bilan.</p><p class='key'>Dernière étape : clique sur « Terminer la leçon » en haut de la page du cours (bouton "+TOOLS.cours+"). C'est ce qui fait avancer ta barre de progression.</p>"+(nx?"<p>Prochain module : <b>"+MODULES[nx].code+" · "+esc(MODULES[nx].title)+"</b>, dans la leçon suivante du cours.</p>":"")+"</div>";
     };
   }
