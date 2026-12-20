@@ -766,6 +766,11 @@ for(const W of [390,1280]){const p=await b.newPage({viewport:{width:W,height:900
      {const P0=PH,X0=PH387.prev,O0=PH_ONG;PH={};PH387.prev={'ls-x1':{url:'data:image/gif;base64,R0lGODlhAQABAAAAACw='}};PH_ONG='ls';const h=phBloc();PH=P0;PH387.prev=X0;PH_ONG=O0;
       const Q=suQsFiltre(['Poids moyen de la semaine (kg)','Séances faites / prévues','Énergie (1-5)']);
       if(h.indexOf('data-phong="plus"')>=0||h.indexOf('data-ph387="ls"')<0||h.indexOf('data-phv="ls-x1"')<0||poseNom('bb-x2')!=='Bodybuilding · Pose en plus 2'||Q[2]!=='Pas par jour en moyenne'||suQsFiltre(['Pas par jour en moyenne','Séances']).length!==2||typeof su388Remplit!=='function')o.push('v388 : photos en plus par catégorie, pas moyens du bilan ou bouton Où mesurer absents')}
+     /* v390 : pastille par groupe musculaire (méthode stagnation de Leni 20/12) */
+     {let ok=typeof mg390==='function'&&typeof mg390Html==='function';if(ok){const sl=[];for(let k=5;k>=0;k--){const j=jourLocal(-7*k);sl.push({jour:j,exercice:'Développé',groupe:'Pecs',lieu:'A',series:[{kg:80+(5-k)*2.5,reps:8},{kg:80,reps:8}]});sl.push({jour:j,exercice:'Tirage',groupe:'Dos',lieu:'A',series:[{kg:60,reps:10},{kg:60,reps:10}]})}
+       const m=mg390({email:'t390@x',reglages:{niveau:'debutant'},_sl:sl,_re:[],_me:[],_bi:[],_sj:[]}),P=m&&m.R.filter(r=>r.g==='Pecs')[0],D=m&&m.R.filter(r=>r.g==='Dos')[0];
+       ok=!!(P&&D&&P.etat==='progresse'&&D.etat==='plateau'&&m.S===3&&String(biPage).indexOf('_biPage390')>=0)}
+      if(!ok)o.push('v390 : pastilles progresse / plateau par groupe musculaire fausses ou absentes')}
      /* v389 : passerelle formation -> app (liste des exercices du programme, envoi d'une vidéo d'exécution) */
      if(typeof window.lfExosProgramme!=='function'||typeof window.lfEnvoiVideo!=='function'||String(window.lfEnvoiVideo).indexOf('exqMet')<0)o.push('v389 : lfExosProgramme / lfEnvoiVideo absentes pour la formation');
      {const Q9=suQsFiltre(['Poids moyen (kg)','Séances faites / prévues','Énergie (1-5)']);if(Q9[3]!=='Faim (1-5)'||!/^Congestion/.test(Q9[4]||'')||Q9[5]!=='Repas non traqués cette semaine'||suQsFiltre(['Séances','Faim (1-5)']).filter(function(q){return /faim/i.test(q)}).length!==1)o.push('v389 : faim, congestion, repas non traqués pas actives d\'office dans le bilan')}
