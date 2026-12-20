@@ -1474,6 +1474,7 @@ body.cpp-ouvert .view,body.cpp-ouvert .view>*,body.cpp-ouvert #v-coach,body.cpp-
 details.cc376-g{border-top:1px solid var(--filet);padding:2px 0}details.cc376-g>summary{display:flex;justify-content:space-between;align-items:center;gap:10px;cursor:pointer;padding:10px 0;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--doux)}details.cc376-g>summary b{flex:none;min-width:24px;text-align:center;padding:2px 8px;border-radius:999px;border:1px solid var(--filet);font-size:12px}details.cc376-g[open]>summary{color:inherit}
 .cc376-u .cc-q{display:none}
 /* v382 */
+.mg390{margin:10px 0 4px}.mg390{min-width:0;max-width:100%}.mg390-niv{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;margin:4px 0 8px;font-size:13px;max-width:100%}.mg390-niv select{width:auto;max-width:100%;min-width:0}.mg390-l{display:grid;grid-template-columns:auto minmax(0,1fr);min-width:0;gap:2px 8px;align-items:baseline;padding:5px 0;border-top:1px solid var(--filet)}.mg390-l small{grid-column:2;font-size:12px;overflow-wrap:anywhere;min-width:0}.mg390-p{font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;border:1px solid var(--filet);white-space:nowrap}.mg390-p.ok{background:rgba(111,194,176,.18)}.mg390-p.moy{background:rgba(232,180,138,.18)}.mg390-p.bas{background:rgba(224,122,106,.22)}.mg390-ctx{font-size:12px;margin:6px 0 0}
 .ph387-av{position:absolute;left:4px;bottom:4px;font-style:normal;font-size:10px;background:rgba(0,0,0,.6);color:#fff;padding:1px 6px;border-radius:6px}.ph-i:has(.ph387-av),.ph-ov-i:has(.ph387-av){position:relative}.ph387-aj .ph-i{display:grid;place-items:center}.ph388-tuto{margin:2px 0 10px}.ph388-tuto>summary{cursor:pointer;font-weight:600;font-size:14px;padding:6px 0}.ph387-mes{display:inline-block;margin-top:8px;padding:7px 14px;border-radius:999px;border:1px solid currentColor;font-size:13px;font-weight:600;text-decoration:none;color:inherit}
 .ph384{display:grid;gap:4px;justify-items:center;text-align:center;margin:4px 0 10px}.ph384 video{width:min(220px,60vw);aspect-ratio:9/16;border-radius:14px;background:#000;display:block}.ph384 small{font-size:12px;opacity:.75}
 /* v383 */
@@ -10921,6 +10922,55 @@ window.lfEnvoiVideo=function(fi,ex,note){
   var j={id:String(Date.now())+Math.random().toString(36).slice(2,6),email:MOI.email,ch:exChemin(MOI.email,fi),ex:String(ex||'Exercice de la formation').slice(0,120),fk:'f',type:fi.type||'video/mp4',taille:fi.size,blob:fi,url:null,cree:Date.now(),note:String(note||'Vidéo envoyée depuis la formation').slice(0,300)};
   exBandeau('encours','Vidéo gardée dans l\'app, envoi en cours…');
   return exqMet(j).catch(function(){}).then(function(){return exqPompe()})};
+
+/* v390 (Leni 20/12, méthode stagnation validée 13 h 39, METHODE-COACHING-LENI.md « Stagnation ») : pastille par groupe musculaire dans l'onglet Bilan.
+   Exercice : chaque semaine, la meilleure séance (1re série, charge × reps) ; progrès = la 1re série monte ET le total des séries ne baisse pas (+1 puis −1 = maintien).
+   Plateau du groupe = TOUS ses exercices sans progrès depuis le seuil du niveau (un exercice qui progresse pendant qu'un autre stagne = pas un plateau).
+   Régression = deux séances de suite en baisse sur un même exercice. En déficit (sèche, prépa), un maintien est positif.
+   Seuils par niveau (semaines) : débutant 3, intermédiaire 4, avancé 5, sans niveau 4. TROIS niveaux validés par Leni le 20/12 12 h 56 (2-3, 3-4, 4-6 ; pas de « pro », le statut Athlète existe) ; chiffre retenu par Claude dans chaque fourchette, réglable ici. */
+var MG390_NIV=[['debutant','Débutant',3],['inter','Intermédiaire',4],['avance','Avancé',5]];
+function mg390Seuil(x){var n=rgDe(x).niveau,t=MG390_NIV.filter(function(z){return z[0]===n})[0];return t?t[2]:4}
+function mg390Score(q){q=q||{};return (+q.kg||0)*(1+(+q.reps||0)/30)}
+function mg390Tot(se){return (se||[]).reduce(function(a,q){return a+(+q.kg||0)*(+q.reps||0)},0)}
+function mg390(x){var D=(typeof ENT!=='undefined'&&ENT.D&&ENT.D[x.email]&&ENT.D[x.email].sl)||x._sl||[],dd=lundi(-63),S=mg390Seuil(x),def=enDeficit(x),auj=semDe(jourLocal());
+  var sl=D.filter(function(r){return r.jour>=dd&&r.series&&r.series.length}).slice().sort(function(a,b){return a.jour<b.jour?-1:a.jour>b.jour?1:0});
+  if(!sl.length)return null;
+  /* même lieu : pour chaque exercice, on garde le lieu de sa dernière séance */
+  var LI={};sl.forEach(function(r){LI[r.exercice]=r.lieu||''});
+  var E={};sl.forEach(function(r){if((r.lieu||'')!==LI[r.exercice])return;var e=E[r.exercice]=E[r.exercice]||{n:r.exercice,g:'',L:[]};if(r.groupe)e.g=csMuscle(r.groupe);e.L.push({j:String(r.jour).slice(0,10),w:semDe(String(r.jour).slice(0,10)),s1:mg390Score(r.series[0]),t:mg390Tot(r.series),ns:r.series.length})});
+  var ex=Object.keys(E).map(function(k){var e=E[k],W={};
+    e.L.forEach(function(o){if(!W[o.w]||o.s1>W[o.w].s1)W[o.w]=o});
+    var ws=Object.keys(W).sort(),best=null,last=null,der=null;
+    ws.forEach(function(w){var o=W[w];if(!best){best=o;last=w;return}if(o.s1>best.s1*1.005&&o.t>=best.t*0.98){best=o;last=w}});
+    /* régression : les deux dernières séances en baisse, chacune sous la précédente */
+    var L=e.L,n=L.length,reg=n>=3&&L[n-1].s1<L[n-2].s1*0.98&&L[n-2].s1<L[n-3].s1*0.98;
+    var sem=last?Math.round((Date.parse(auj)-Date.parse(last))/(7*864e5)):0;
+    var ns=0;e.L.forEach(function(o){if(o.w===ws[ws.length-1])ns+=o.ns});
+    return {n:e.n,g:e.g||'Autre',sem:sem,reg:reg,prog:last&&last!==ws[0]&&sem<=1,ws:ws.length,ns:ns}});
+  var G={};ex.forEach(function(e){(G[e.g]=G[e.g]||[]).push(e)});
+  var R=Object.keys(G).sort().map(function(g){var l=G[g],etat,det;
+    var pr=l.filter(function(e){return e.prog}),rg=l.filter(function(e){return e.reg}),assez=l.filter(function(e){return e.ws>=2});
+    if(!assez.length){etat='attente';det='pas encore 2 semaines de séances'}
+    else if(rg.length&&!pr.length){etat='regression';det=rg.map(function(e){return e.n}).join(', ')+' : deux séances de suite en baisse. Vérifier le contexte ; si ça dure deux semaines, retirer du volume.'}
+    else if(assez.every(function(e){return e.sem>=S})){etat=def?'maintien':'plateau';det=def?'rien ne monte depuis '+S+' semaines ou plus, mais en déficit un maintien est positif':'aucun exercice du groupe ne progresse depuis '+S+' semaines ou plus (seuil du niveau). Leviers : exécution (filmer), volume, fréquence, ordre, puis sélection.'}
+    else if(pr.length){etat='progresse';det=pr.map(function(e){return e.n}).join(', ')+' monte'+(pr.length>1?'nt':'')}
+    else{etat='maintien';det='au moins un exercice a progressé il y a moins de '+S+' semaines'}
+    var se=l.reduce(function(a,e){return a+e.ns},0);
+    return {g:g,etat:etat,det:det,se:se,l:l}});
+  return {R:R,S:S,def:def}}
+var MG390_T={progresse:['Progresse','ok'],maintien:['Maintien','moy'],plateau:['Plateau','bas'],regression:['Régression','bas'],attente:['À suivre','']};
+function mg390Html(x){var m=mg390(x),n=rgDe(x).niveau||'';
+  var sel='<label class="mg390-niv"><span>Niveau</span><select data-niv390="'+esc(x.email)+'" aria-label="Niveau de l\'élève"><option value="">Non renseigné · 4 sem.</option>'+MG390_NIV.map(function(z){return '<option value="'+z[0]+'"'+(n===z[0]?' selected':'')+'>'+z[1]+' · '+z[2]+' sem.</option>'}).join('')+'</select></label>';
+  if(!m)return '<div class="mg390"><p class="bi-st">Par groupe musculaire</p>'+sel+'<p class="soft bi-vide">Pas encore de séances notées dans l\'app.</p></div>';
+  var bad=m.R.some(function(r){return r.etat==='plateau'||r.etat==='regression'});
+  return '<div class="mg390"><p class="bi-st">Par groupe musculaire</p>'+sel+
+    m.R.map(function(r){var t=MG390_T[r.etat];return '<div class="mg390-l"><span class="mg390-p '+t[1]+'">'+t[0]+'</span><b>'+esc(r.g)+'</b><small class="soft">'+esc(r.det)+' · '+r.se+' série'+(r.se>1?'s':'')+' la dernière semaine'+(r.se>16?' (au-dessus de 16)':r.se&&r.se<12?' (sous 12)':'')+'</small></div>'}).join('')+
+    (bad?'<p class="soft mg390-ctx">Contexte des mêmes semaines : '+esc(pistes(x).join(' ; '))+'</p>':'')+
+    '<p class="soft" style="font-size:11px;margin:6px 0 0">Meilleure séance de chaque semaine, même lieu, 1re série et total. 8 séries par séance au plus, 12 à 16 par semaine.</p></div>'}
+var _biPage390=biPage;biPage=function(x,b){var h=_biPage390.apply(this,arguments),k='5 · Entraînement</p>',i=h.indexOf(k);
+  if(i<0)return h;try{return h.slice(0,i+k.length)+mg390Html(x)+h.slice(i+k.length)}catch(e){return h}};
+document.addEventListener('change',function(e){var s=e.target.closest&&e.target.closest('[data-niv390]');if(!s)return;var em=s.getAttribute('data-niv390'),x=(CO.l||[]).filter(function(y){return y.email===em})[0];if(!x)return;
+  x.reglages=Object.assign({},rgDe(x),{niveau:s.value||null});rgSauve(x);var bx=s.closest('.mg390');if(bx){var d=document.createElement('div');d.innerHTML=mg390Html(x);bx.replaceWith(d.firstChild)}toast('Niveau enregistré')});
 </script>
 <!--shell-->
 </body>
