@@ -40,7 +40,7 @@
 /* Progression */
 #lfa .steps{display:flex;gap:6px;margin-block:4px 22px}
 #lfa .steps button{flex:1;height:30px;border:1px solid var(--line);background:transparent;color:var(--ink-soft);font-family:var(--display);font-weight:700;font-size:13px;padding:0}
-#lfa .steps button.done{background:var(--sheet);color:var(--ink)}
+#lfa .steps button.done{background:var(--sheet);color:var(--ink)}#lfa .steps button.maj{position:relative}#lfa .steps button.maj:after{content:'';position:absolute;top:-3px;right:-3px;width:10px;height:10px;border-radius:50%;background:#c9772b;border:2px solid var(--paper,#fff)}#lfa .majl{margin:0 0 14px;padding:10px 12px;border-left:3px solid #c9772b;background:var(--sheet);font-size:14px}
 #lfa .steps button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 
 /* Écran de leçon */
@@ -222,7 +222,7 @@
           vids:[['leg-extension-amplitude','Leg extension',"Récupérer l'amplitude que la machine te vole."],['rowing-reglages','Rowing buste supporté','Régler la machine avant de charger.'],['elevation-poulie-standardiser','Élévations à la poulie','Refaire le même mouvement à chaque série.']],
           check:["Je note mes réglages (siège, dossier, poulie, prise…)","Je sais où se trouve mon amplitude de travail","Je garde la même trajectoire d'une série à l'autre","J'ai mes repères personnels pour me replacer vite"],
           after:"<p class='key'>Contrôle ne veut pas forcément dire tempo lent. Le but est une exécution précise, que je peux vraiment juger.</p>"},
-        {t:"Ton échauffement : préparer la tâche avant de charger",proof:'Stratégie LF',html:
+        {t:"Ton échauffement : préparer la tâche avant de charger",proof:'Stratégie LF',maj:['2026-12-20',"Le cardio avant la séance devient facultatif, et ton guide d'échauffement est maintenant dans la leçon : coche tes muscles du jour."],html:
           "<p>L'échauffement sert à une chose : arriver prêt à ta première série de travail. Trois choses changent pendant ces quelques minutes. Tes muscles montent un peu en température : un muscle plus chaud est moins raide et se contracte plus vite. Tes articulations sont moins raides elles aussi, parce que tu les as fait bouger dans toute leur amplitude sans charge : le liquide qui les lubrifie devient plus fluide quand il bouge et qu'il se réchauffe. Et tu as retrouvé tes réglages et ton geste sur ton premier exercice. Il dure <b>5 à 10 minutes</b>, pas plus, et il ne doit pas te fatiguer.</p>"+
           "<p><b>Les 3 étapes</b></p><ol>"+
           "<li><b>Un peu de cardio, seulement si tu en as besoin (3 à 5 min).</b> Ce n'est pas obligatoire. Tu viens à la salle à pied ? Tu arrives déjà en mouvement, tu peux passer à l'étape 2. Tu viens en voiture ou en bus ? Tu sors d'une position assise : quelques minutes de marche, de tapis incliné ou de vélo valent le coup. Tu dois avoir un peu chaud, sans être essoufflé.</li>"+
@@ -244,7 +244,7 @@
           "<p><i>Pourquoi :</i> si tu changes plusieurs paramètres à la fois, tu ne sais pas lequel a produit l'effet. Exemple : siège un cran plus bas et prise plus large en même temps ; tu ne saurais pas lequel t'a aidé.</p>",
           quiz:{q:"Cas rapide : semaine 1, 80 kg × 11, propre et comparable. Semaine 2, 85 kg × 10 avec une amplitude réduite. Quelle performance te dit vraiment si tu progresses ?",o:["85 kg × 10, c'est plus lourd","80 kg × 11, la tâche était respectée","Les deux se valent"],a:1,
             fb:"Avec une amplitude réduite, ce n'est plus la même tâche. LF ne considère pas automatiquement 85 × 10 comme une meilleure performance."}},
-        {t:"Action : filmer une série et la juger",proof:'Stratégie LF',action:true,html:
+        {t:"Action : filmer une série et la juger",proof:'Stratégie LF',action:true,maj:['2026-12-20',"L'exercice est plus simple : une seule vidéo et une phrase. Si tu avais déjà envoyé l'ancien, tu n'as rien à refaire."],html:
           "<p>Prends un exercice de ton programme sur lequel tu doutes de ton exécution. Si tu n'en as pas, prends le premier exercice de ta prochaine séance.</p>",
           check:["Je filme une série de travail, de profil, corps entier dans l'image","Je regarde la vidéo : réglages, amplitude, contrôle (les leçons de ce module)","Je note le point que je corrigerais en premier"],
           builder:[["Exercice","Lequel ?"],["Ce que je vois sur la vidéo (une phrase)","Ex. : je perds l'amplitude en bas sur les trois dernières répétitions."]],
@@ -254,7 +254,7 @@
       code:'C04',title:"L'effort : proximité de l'échec et RIR",time:'12 min',
       goal:"À la fin, tu sais distinguer RIR, 0 RIR, échec, arrêt technique et arrêt pour symptôme, estimer ton effort honnêtement et comprendre pourquoi il dépend du contexte.",
       lessons:[
-        {t:"À quoi ressemble un vrai effort",proof:'Connaissance enseignable',
+        {t:"À quoi ressemble un vrai effort",proof:'Connaissance enseignable',maj:['2026-12-20',"Nouvelle vidéo : une série de hack squat de RIR 3 à 0, pour voir à quoi ressemble chaque niveau."],
           vids:[['rir-hack-squat','Une série de hack squat, de RIR 3 à 0',"Regarde la vitesse de montée : c'est elle qui te dit combien il t'en reste."]],html:
           "<p>Le <b>RIR</b> (répétitions en réserve) est ton estimation du nombre de répétitions propres que tu aurais encore pu faire à la fin d'une série.</p>"+
           "<p><b>Un RIR se voit, il ne se devine pas.</b> Dans la vidéo, regarde la vitesse de montée de chaque répétition. À RIR 3, elle est encore proche de celle du début. À RIR 1, elle ralentit nettement. À 0 RIR, la dernière répétition propre est bien plus lente que la première. Si tes dernières répétitions montent aussi vite que les premières, tu es loin de 0 RIR, même si la série te paraît dure.</p>"+
@@ -1652,11 +1652,16 @@
   /* Module revu (Leni 08/12) : on monte son numéro v. Un élève qui l'avait terminé dans une version plus ancienne le voit « mis à jour » et il lui est reproposé ; son ancienne progression n'est pas effacée. */
   function fait(k){var x=store[k];return !!(x&&x.done&&(x.v||1)>=(MODULES[k].v||1))}
   function aRevoir(k){var x=store[k];return !!(x&&x.done&&!fait(k))}
-  function nextMod(){for(var i=0;i<ORDER.length;i++){var k=ORDER[i];if(live(k)&&!fait(k))return k}return null}
+  /* Leçon mise à jour (Leni 20/12) : une leçon porte maj:['AAAA-MM-JJ',"ce qui a changé"] seulement quand le changement modifie ce que l'élève fait (nouvel exercice, nouvelle règle, nouvelle vidéo). Le « terminé » reste ; l'élève qui l'avait vue avant cette date voit une pastille « mis à jour » et la ligne, une seule fois. Petite correction de texte : pas de maj. */
+  /* MAJS garde l'état pendant la visite : 1 = à montrer, 2 = déjà affichée (la ligne reste lisible si la leçon est redessinée). */
+  var MAJS={},majOuv=null;
+  function majL(k,i){var x=store[k],l=MODULES[k].lessons[i],v=x&&x.seen&&x.seen[i],c=k+'-'+i;if(!MAJS[c]&&l&&l.maj&&v&&(v===1||String(v)<l.maj[0]))MAJS[c]=1;return MAJS[c]||0}
+  function majMod(k){if(!live(k))return -1;for(var i=0;i<MODULES[k].lessons.length;i++)if(majL(k,i)===1)return i;return -1}
+  function nextMod(ex){for(var i=0;i<ORDER.length;i++){var k=ORDER[i];if(k!==ex&&live(k)&&(!fait(k)||majMod(k)>=0))return k}return null}
   function fr(d){return d.slice(8,10)+'/'+d.slice(5,7)}
   var M,st,cur;
   function home(){
-    origin=null;var vf0=document.getElementById('v-formation');if(vf0)vf0.classList.remove('mod-ouvert');
+    origin=null;majOuv=null;var vf0=document.getElementById('v-formation');if(vf0)vf0.classList.remove('mod-ouvert');
     document.getElementById('lfa-code').textContent='';
     var co=estCoach();
     var t="<div class='hero'><span class='label'>"+(co?"Vue coach : les brouillons ne sont visibles que par toi":"Formation incluse dans ton coaching")+"</span><h1>Ta formation</h1><p class='lede'>Trois formations. La première est ouverte ; les deux autres s'ouvrent à ta demande ou avec moi pendant un bilan.</p></div>";
@@ -1665,7 +1670,7 @@
       var ouv=co||f===1||mods.some(function(k){return ouverte(k)&&DEJA_OUVERTS.indexOf(k)<0})||(LFF().acces||[]).map(String).indexOf(String(f))>=0;
       t+="<div class='toc'><p class='lede' style='margin:0;padding:14px 16px 4px'><b>"+f+". "+esc(FORMATIONS[f].t)+(ouv?"":" 🔒")+"</b><br><span style='font-size:14px;font-weight:400'>"+esc(FORMATIONS[f].d)+"</span></p>";
       mods.forEach(function(k){var m=MODULES[k],ok=ouverte(k);
-        var tag=m.draft?(co?'brouillon, visible par toi':'à relire'):(!ok?'🔒':(!visible(k)?'sort le '+fr(m.pub):(fait(k)?'terminé ✓':(aRevoir(k)?'mis à jour':''))));
+        var tag=m.draft?(co?'brouillon, visible par toi':'à relire'):(!ok?'🔒':(!visible(k)?'sort le '+fr(m.pub):(fait(k)?(majMod(k)>=0?'terminé ✓ · mis à jour':'terminé ✓'):(aRevoir(k)?'mis à jour':''))));
         t+=(ok&&(visible(k)||co)?"<a href='#"+k+"' data-mod='"+k+"'>":"<a aria-disabled='true' style='opacity:.55'>")+"<span>"+m.code+"</span>"+esc(m.title)+(tag?" <em class='draft'>"+tag+"</em>":"")+"</a>"});
       if(!mods.length)t+="<a aria-disabled='true' style='opacity:.55'><span>…</span>Les modules arrivent bientôt</a>";
       if(!ouv)t+="<div style='padding:10px 16px 16px'><button type='button' class='btn ghost' data-dem='"+f+"'>Demander l'accès</button></div>";
@@ -1684,6 +1689,8 @@
     document.getElementById('lfa-code').textContent=M.code;
     st=store[k]||(store[k]={i:0,seen:{},check:{},b:{}});
     cur=Math.min(st.i||0,M.lessons.length-1);
+    if(st.done&&majOuv!==k&&majMod(k)>=0)cur=majMod(k);
+    majOuv=k;
     render();
   }
 
@@ -1695,8 +1702,9 @@
     var h=(origin&&(origin.k!==id||origin.i!==cur)?"<button type='button' class='btn ghost' id='lfa-back' style='margin-bottom:10px'>← Retour à "+esc(origin.label)+"</button>":"")+"<div class='hero'><span class='label'>Module "+M.code+" · "+M.time+"</span><h1>"+esc(M.title)+"</h1><p class='lede'>"+esc(M.goal)+"</p></div>";
     if(course&&!store._mail)h+="<div class='who'><span>Pour que je voie où tu en es dans la formation, entre l'e-mail de ton coaching (une seule fois).</span><div><input type='email' id='lfa-mail' placeholder='ton@email.com' autocomplete='email'><button type='button' class='btn' id='lfa-mail-ok'>OK</button></div></div>";
     h+="<div class='steps' role='tablist'>";
-    M.lessons.forEach(function(_,i){h+="<button role='tab' aria-label='Leçon "+(i+1)+"' class='"+(i===cur?'on':(st.seen[i]?'done':''))+"' data-lec='"+i+"'>"+(i+1)+"</button>"});
+    M.lessons.forEach(function(_,i){h+="<button role='tab' aria-label='Leçon "+(i+1)+"' class='"+(i===cur?'on':(st.seen[i]?'done':''))+(i!==cur&&majL(id,i)===1?' maj':'')+"' data-lec='"+i+"'>"+(i+1)+"</button>"});
     h+="</div><div class='screen'><div class='screen-head'><span class='n'>"+M.code+"."+(cur+1)+"</span><h2>"+esc(L.t)+"</h2></div><div class='screen-body'>";
+    if(majL(id,cur)){MAJS[id+'-'+cur]=2;h+="<p class='majl'><b>Mis à jour le "+fr(L.maj[0])+".</b> "+esc(L.maj[1])+"</p>"}
     var bodyHtml=L.html;
     if(L.inline&&L.builder){var jj=0;bodyHtml=L.html.replace(/<\/li>/g,function(){if(jj>=L.builder.length)return '</li>';var kk=cur+'-'+jj,bb=L.builder[jj];jj++;var fx='';if(L.feux){fx="<div class='feux' role='group' aria-label='"+esc(bb[0])+"'>";[['vert','Vert'],['orange','Orange'],['rouge','Rouge']].forEach(function(c){fx+="<button type='button' class='fx-"+c[0]+(st.b['f'+kk]===c[0]?' on':'')+"' data-fx='"+kk+"' data-v='"+c[0]+"' aria-pressed='"+(st.b['f'+kk]===c[0])+"'>"+c[1]+"</button>"});fx+="</div>"}return fx+"<textarea class='inl' data-b='"+kk+"' aria-label='"+esc(bb[0])+"' placeholder='"+esc(bb[1])+"'>"+esc(st.b[kk]||'')+"</textarea></li>"})}
     var pf=/^Science (établie|débattue|observationnelle)$/.test(L.proof||'')?esc(L.proof):'';var pb=(L.action?'Action réelle':'')+(L.action&&pf?' · ':'')+pf;h+=(pb?"<span class='proof'>"+pb+"</span>":"");
@@ -1725,7 +1733,9 @@
     if(!fixed)h+="<div class='nav'><button class='btn ghost' id='lfa-home'>Tous les modules</button></div>";
     app.innerHTML=h;
     var sx=LFF().sexe;if(sx)app.querySelectorAll("details[data-sexe='"+sx+"']").forEach(function(d){d.open=true});
-    st.seen[cur]=1;st.i=cur;save();
+    /* Une leçon « mise à jour » n'est notée comme revue qu'après 4 s à l'écran : un passage éclair ne consomme pas la pastille. */
+    if(MAJS[id+'-'+cur]){(function(k,i,x){setTimeout(function(){if(id===k&&cur===i&&document.body.contains(app)){x.seen[i]=TODAY;save()}},4000)})(id,cur,st)}else st.seen[cur]=TODAY;
+    st.i=cur;save();
     bind();
     once('leçon ouverte');
   }
@@ -1801,7 +1811,7 @@
       var sb0=document.getElementById('lfa-send');if(sb0&&M.lessons[cur].builder&&!(st.env&&st.env[cur])&&!d.getAttribute('data-ok')){d.setAttribute('data-ok','1');var a0=document.getElementById('lfa-manque');if(a0)a0.remove();d.parentNode.insertAdjacentHTML('beforebegin',"<p id='lfa-manque' class='lede' role='alert'>Tu n'as pas envoyé ton exercice. Tu peux le compléter et toucher « Envoyer à Leni », ou toucher encore « Terminer le module » pour finir sans l'envoyer.</p>");return}
       st.done=1;st.v=M.v||1;save();track('module terminé');
       var nx=ORDER[ORDER.indexOf(id)+1];if(nx&&!live(nx))nx=null;
-      if(auto){var nk=nextMod(),aEnv=M.lessons.some(function(l){return l.builder}),recu=false;if(st.env)for(var ke in st.env)if(st.env[ke])recu=true;d.remove();var am=document.getElementById('lfa-manque');if(am)am.remove();document.getElementById('lfa-end').innerHTML="<div class='end'><span class='label'>Module "+M.code+" terminé</span><h2>Bravo</h2>"+(recu?"<p>J'ai bien reçu ton exercice : je te fais un retour au bilan.</p>":(aEnv&&!estCoach())?"<p>Tu n'as pas envoyé l'exercice de ce module. Tu peux y revenir quand tu veux avec « Précédent ».</p>":"")+(nk?"<button class='btn' id='lfa-nx'>Module suivant : "+MODULES[nk].code+"</button>":"<p>Tu es à jour. Le prochain module arrive lundi.</p>")+"</div>";var b=document.getElementById('lfa-nx');if(b)b.onclick=function(){open(nk);top()};return}
+      if(auto){var nk=nextMod(id),aEnv=M.lessons.some(function(l){return l.builder}),recu=false;if(st.env)for(var ke in st.env)if(st.env[ke])recu=true;d.remove();var am=document.getElementById('lfa-manque');if(am)am.remove();document.getElementById('lfa-end').innerHTML="<div class='end'><span class='label'>Module "+M.code+" terminé</span><h2>Bravo</h2>"+(recu?"<p>J'ai bien reçu ton exercice : je te fais un retour au bilan.</p>":(aEnv&&!estCoach())?"<p>Tu n'as pas envoyé l'exercice de ce module. Tu peux y revenir quand tu veux avec « Précédent ».</p>":"")+(nk?"<button class='btn' id='lfa-nx'>Module suivant : "+MODULES[nk].code+"</button>":"<p>Tu es à jour. Le prochain module arrive lundi.</p>")+"</div>";var b=document.getElementById('lfa-nx');if(b)b.onclick=function(){open(nk);top()};return}
       document.getElementById('lfa-end').innerHTML="<div class='end'><span class='label'>Module "+M.code+" terminé</span><h2>Il te reste l'action réelle</h2><p>Envoie ton action dans ton prochain retour : Je te fais un retour au bilan.</p><p class='key'>Dernière étape : clique sur « Terminer la leçon » en haut de la page du cours (bouton "+TOOLS.cours+"). C'est ce qui fait avancer ta barre de progression.</p>"+(nx?"<p>Prochain module : <b>"+MODULES[nx].code+" · "+esc(MODULES[nx].title)+"</b>, dans la leçon suivante du cours.</p>":"")+"</div>";
     };
   }
