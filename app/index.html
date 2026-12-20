@@ -9634,6 +9634,7 @@ function athBadge(x){return athEst(x)?' <span class="ath-b">'+esc(athLib(x))+'</
 function athSerre(x){var j=athEst(x)?athJ(x):null;return j!=null&&j>=0&&j<=84}
 function athParEmail(em){return (CO.l||[]).filter(function(y){return y.email===em})[0]}
 /* missions prépa : posées dans prepa_etapes (detail = « Mission prépa »), datées depuis la date de la compète ; sans date, seulement celles « dès la bascule » */
+/* v391 (20/12) : le 13/12, deux écrans ouverts ensemble ont posé deux fois les missions des 6 athlètes. Index unique prepa_etapes (email, titre, detail) en base + upsert sans doublon ici. */
 var ATH_SYNC={};
 function athSync(x){if(!sb||MOI.role!=='coach'||APERCU||!athEst(x)||ATH_SYNC[x.email])return Promise.resolve();ATH_SYNC[x.email]=1;
   var d=athDate(x),t=jourLocal(),ex={};(x._pr||[]).forEach(function(e){ex[e.titre]=e});var tp=athRg(x).test_pret,ins=[],maj=[];
@@ -9641,7 +9642,7 @@ function athSync(x){if(!sb||MOI.role!=='coach'||APERCU||!athEst(x)||ATH_SYNC[x.e
     if(!e){if(j)ins.push({email:x.email,jour:j,titre:m.t,detail:ATH_MPD,scene:false,fait:m.k==='test'&&!!tp})}
     else if(rel!=null&&j&&!e.fait&&e.detail===ATH_MPD&&String(e.jour).slice(0,10)!==j)maj.push({id:e.id,jour:j})});
   var o=athRg(x).objectif;if(d&&!(x._pr||[]).some(function(e){return e.scene}))ins.push({email:x.email,jour:d,titre:(o&&o.titre)||'Compétition',detail:null,scene:true,fait:false});
-  return Promise.all([ins.length?sb.from('prepa_etapes').insert(ins).select('id,email,jour,titre,detail,scene,fait'):Promise.resolve(null)].concat(maj.map(function(u){return sb.from('prepa_etapes').update({jour:u.jour}).eq('id',u.id)}))).then(function(r){
+  return Promise.all([ins.length?sb.from('prepa_etapes').upsert(ins,{onConflict:'email,titre,detail',ignoreDuplicates:true}).select('id,email,jour,titre,detail,scene,fait'):Promise.resolve(null)].concat(maj.map(function(u){return sb.from('prepa_etapes').update({jour:u.jour}).eq('id',u.id)}))).then(function(r){
     var a=r[0]&&r[0].data;if(a&&a.length){x._pr=(x._pr||[]).concat(a).sort(function(p,q){return p.jour<q.jour?-1:1})}maj.forEach(function(u){(x._pr||[]).forEach(function(e){if(e.id===u.id)e.jour=u.jour})})},function(){ATH_SYNC[x.email]=0})}
 function athPose(em,on){var x=athParEmail(em);if(!x||!sb)return Promise.resolve();var rg=Object.assign({},athRg(x));if(on){rg.statut='prepa';rg.statut_le=jourLocal()}else{delete rg.statut;rg.statut_fin=jourLocal()}
   var fo=(x.formations||[]).map(Number);if(on&&fo.indexOf(3)<0)fo.push(3);fo.sort();
