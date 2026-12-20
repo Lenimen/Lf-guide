@@ -766,6 +766,9 @@ for(const W of [390,1280]){const p=await b.newPage({viewport:{width:W,height:900
      {const P0=PH,X0=PH387.prev,O0=PH_ONG;PH={};PH387.prev={'ls-x1':{url:'data:image/gif;base64,R0lGODlhAQABAAAAACw='}};PH_ONG='ls';const h=phBloc();PH=P0;PH387.prev=X0;PH_ONG=O0;
       const Q=suQsFiltre(['Poids moyen de la semaine (kg)','Séances faites / prévues','Énergie (1-5)']);
       if(h.indexOf('data-phong="plus"')>=0||h.indexOf('data-ph387="ls"')<0||h.indexOf('data-phv="ls-x1"')<0||poseNom('bb-x2')!=='Bodybuilding · Pose en plus 2'||Q[2]!=='Pas par jour en moyenne'||suQsFiltre(['Pas par jour en moyenne','Séances']).length!==2||typeof su388Remplit!=='function')o.push('v388 : photos en plus par catégorie, pas moyens du bilan ou bouton Où mesurer absents')}
+     /* v389 : passerelle formation -> app (liste des exercices du programme, envoi d'une vidéo d'exécution) */
+     if(typeof window.lfExosProgramme!=='function'||typeof window.lfEnvoiVideo!=='function'||String(window.lfEnvoiVideo).indexOf('exqMet')<0)o.push('v389 : lfExosProgramme / lfEnvoiVideo absentes pour la formation');
+     {const Q9=suQsFiltre(['Poids moyen (kg)','Séances faites / prévues','Énergie (1-5)']);if(Q9[3]!=='Faim (1-5)'||!/^Congestion/.test(Q9[4]||'')||Q9[5]!=='Repas non traqués cette semaine'||suQsFiltre(['Séances','Faim (1-5)']).filter(function(q){return /faim/i.test(q)}).length!==1)o.push('v389 : faim, congestion, repas non traqués pas actives d\'office dans le bilan')}
      /* v385 : lien #eleve-<email>:<onglet> des notifications coach, hauteur gardée dans la Formation */
      if(typeof el385Hash!=='function'||typeof el385Essai!=='function'||String(route).indexOf('el385Hash')<0||typeof FO385Y!=='number')o.push('v385 : lien #eleve- des notifications ou hauteur de la Formation non gérés');
      /* v384 (Leni 19/12) : exercice de formation notifié seulement si la suite attend le feu vert ; tuto photos visible au-dessus des photos du bilan */
