@@ -11,6 +11,8 @@ const BAN=[/serrer plus fort/i,/prot[èe]ge ton muscle/i,/kiff/i,/broscience/i,/
 let problemes=0, avert=0;
 for(const k in MODULES){
   const M=MODULES[k]; if(arg!=='all'&&M.code[0]!==arg.toUpperCase()&&k!==arg) continue;
+  /* 20/12 : chaque module porte son résumé de fin, 5 à 8 points (go de Leni). */
+  if(!Array.isArray(M.resume)||M.resume.length<5||M.resume.length>8){console.log('  (erreur) '+M.code+' : résumé de fin de module absent ou hors 5 à 8 points');problemes++}
   (M.lessons||[]).forEach((l,i)=>{
     const txt=(l.html||'').replace(/<[^>]+>/g,' ').replace(/&[a-z]+;/g,' ');
     const mots=txt.split(/\s+/).filter(Boolean).length+(l.check?l.check.join(' ').split(/\s+/).length:0)+(l.after?l.after.replace(/<[^>]+>/g,' ').split(/\s+/).length:0);
