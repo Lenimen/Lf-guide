@@ -33,29 +33,32 @@ const kl=new T.DirectionalLight(0xffffff,2.1);sc.add(kl);sc.add(kl.target);const
 function geo(m){const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(m.v.flat(),3));g.setIndex(m.f.flat());g.computeVertexNormals();return g}
 const objs={};const sm=(a,b,x)=>{const t=Math.min(1,Math.max(0,(x-a)/(b-a)));return t*t*(3-2*t)};
 // poids par articulation : os = liste d'articulations qui le déplacent (ou {art:poids}) ; muscle = rampes en z autour du centre
-function mkW(spec,isMuscle){return (x,y,z)=>{const w={};for(const j in J)w[j]=0;if(Array.isArray(spec))spec.forEach(j=>w[j]=1);else for(const j in spec){const s=spec[j];w[j]=typeof s==='number'?s:sm(J[j].c.z+s[0],J[j].c.z+s[1],z)}return w}}
+function mkW(spec,isMuscle){return (x,y,z)=>{const w={};for(const j in J)w[j]=0;if(Array.isArray(spec))spec.forEach(j=>w[j]=1);else for(const j in spec){const s=spec[j];w[j]=typeof s==='number'?s:Array.isArray(s)?sm(J[j].c.z+s[0],J[j].c.z+s[1],z):sm(s.r[0],s.r[1],(x-J[j].c.x)*s.ax[0]+(y-J[j].c.y)*s.ax[1]+(z-J[j].c.z)*s.ax[2])}return w}}
+// part du mouvement de l'omoplate suivie par un muscle (1 = suit l'omoplate, 0 = reste sur le thorax) : nombre ou rampe {ax,r} autour du centre de l'omoplate
+function mkS(s){if(s==null)return()=>1;if(typeof s==='number')return()=>s;return(x,y,z)=>sm(s.r[0],s.r[1],(x-SC.x)*s.ax[0]+(y-SC.y)*s.ax[1]+(z-SC.z)*s.ax[2])}
 for(const k in CFG.bones){const spec=CFG.bones[k];const op=CFG.ghostBones&&CFG.ghostBones[k];const mat=new T.MeshStandardMaterial({color:0xE9DFC8,roughness:.78});if(op){mat.transparent=true;mat.opacity=op;mat.depthWrite=false}
  const me=new T.Mesh(geo(M[k]),mat);me.userData={rest:Float32Array.from(M[k].v.flat()),w:mkW(spec),k};me.castShadow=!op&&!(CFG.noShadow||[]).includes(k);me.receiveShadow=true;sc.add(me);objs[k]=me}
 const MAIN=[];
 CFG.muscles.forEach(mu=>{const m=M[mu.key],g=geo(m),[z0,z1]=zr(mu.key),main=mu.main!==false;
  const belly=new T.Color(main?(mu.color||'#C2473A'):'#9a6a60'),tend=new T.Color(0xEFE6D2),lo=mu.tendLo??0.14,hi=mu.tendHi??0.94,col=[];
- m.v.forEach(v=>{const u=(v[2]-z0)/(z1-z0);let t=0;if(u<lo)t=1-u/lo;if(u>hi)t=(u-hi)/(1-hi);t=Math.min(1,Math.max(0,t));t=t*t*(3-2*t);const c=mu.plain?belly.clone():belly.clone().lerp(tend,t*0.92);col.push(c.r,c.g,c.b)});
+ const tx=mu.tax,tp=tx?m.v.map(v=>v[0]*tx[0]+v[1]*tx[1]+v[2]*tx[2]):null,t0=tx?Math.min(...tp):0,t1=tx?Math.max(...tp):1;
+ m.v.forEach((v,vi)=>{const u=tx?(tp[vi]-t0)/(t1-t0):(v[2]-z0)/(z1-z0);let t=0;if(u<lo)t=1-u/lo;if(u>hi)t=(u-hi)/(1-hi);t=Math.min(1,Math.max(0,t));t=t*t*(3-2*t);const c=mu.plain?belly.clone():belly.clone().lerp(tend,t*0.92);col.push(c.r,c.g,c.b)});
  g.setAttribute('color',new T.Float32BufferAttribute(col,3));g.setAttribute('rest',new T.Float32BufferAttribute(m.v.flat(),3));
  const mat=new T.MeshStandardMaterial({vertexColors:true,roughness:.55,transparent:!main,opacity:main?1:(mu.opacity||0.3),depthWrite:main});
  mat.onBeforeCompile=s=>{s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nattribute vec3 rest;varying vec3 vRest;').replace('#include <begin_vertex>','#include <begin_vertex>\nvRest=rest;');
   s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vRest;').replace('#include <color_fragment>','#include <color_fragment>\nfloat st=sin((vRest.x*0.83+vRest.y*0.56)*2.6)*0.5+0.5;float st2=sin((vRest.x*0.4-vRest.y*0.9)*1.7)*0.5+0.5;diffuseColor.rgb*=0.86+0.14*st*st2+0.06*st;')};
- const me=new T.Mesh(g,mat);me.userData={rest:Float32Array.from(m.v.flat()),w:mkW(mu.w,true),k:mu.key,z:[z0,z1],muscle:1};me.castShadow=main;me.receiveShadow=main;sc.add(me);objs[mu.key]=me;
+ const me=new T.Mesh(g,mat);me.userData={rest:Float32Array.from(m.v.flat()),w:mkW(mu.w,true),sf:mkS(mu.scap),lin:mu.lin?{b:mu.lin.bulge,w:mkW(mu.lin.j),t:(x,y,z)=>sm(mu.lin.r[0],mu.lin.r[1],(x-J.shoulder.c.x)*mu.lin.ax[0]+(y-J.shoulder.c.y)*mu.lin.ax[1]+(z-J.shoulder.c.z)*mu.lin.ax[2])}:null,k:mu.key,z:[z0,z1],muscle:1};me.castShadow=main;me.receiveShadow=main;sc.add(me);objs[mu.key]=me;
  if(main&&mu.xray!==false){MAIN.push(me);const xr=new T.Mesh(g,new T.MeshBasicMaterial({color:new T.Color(mu.color||'#D9584A'),transparent:true,opacity:CFG.xray??0.3,depthTest:false,depthWrite:false}));xr.renderOrder=5;sc.add(xr)}});
 const q=new T.Quaternion(),v=new T.Vector3();
 function rot(p,c,ax,a){v.copy(p).sub(c).applyQuaternion(q.setFromAxisAngle(ax,a)).add(c);return p.copy(v)}
 const ORDER=(CFG.order||['ankle','knee','hip','elbow','shoulder']).filter(j=>J[j]);
-function xf(p,wf,ang,k){const w=wf(p.x,p.y,p.z);for(const j of ORDER){if(w[j]&&ang[j])rot(p,J[j].c,J[j].ax,T.MathUtils.degToRad(ang[j])*J[j].s*w[j])}
- if(SCAP){const ph=phiOf(ang.shoulder||0);if(ph){if(k==='clavicle')rot(p,CL,SN,ph*0.55);else if(k!=='thorax'){const ws=w.shoulder;const d=rot(J.shoulder.c.clone(),SC,SN,ph).sub(J.shoulder.c);if(ws<1)rot(p,SC,SN,ph*(1-ws));if(ws)p.addScaledVector(d,ws);p.addScaledVector(SOFF,ph/0.785*6)}}}
+function xf(p,wf,ang,k,sf,lin){if(lin){const t=lin.t(p.x,p.y,p.z),o=p.clone();xf(p,lin.w,ang,k,null);p.lerpVectors(o,p.clone(),t);const B=lin.b;if(B){const g=sm(B.from,B.to,ang[B.j]||0)*4*t*(1-t)*B.mm;p.x+=B.dir[0]*g;p.y+=B.dir[1]*g;p.z+=B.dir[2]*g}return p}const w=wf(p.x,p.y,p.z);const f=sf?sf(p.x,p.y,p.z):1;for(const j of ORDER){if(w[j]&&ang[j])rot(p,J[j].c,J[j].ax,T.MathUtils.degToRad(ang[j])*J[j].s*w[j])}
+ if(SCAP){const ph=phiOf(Math.max(ang.shoulder||0,ang.shabd||0));if(ph){if(k==='clavicle')rot(p,CL,SN,ph*0.55);else if(k!=='thorax'&&f>0){const ws=w.shoulder;const d=rot(J.shoulder.c.clone(),SC,SN,ph).sub(J.shoulder.c);if(ws<1)rot(p,SC,SN,ph*(1-ws)*f);if(ws)p.addScaledVector(d,ws*f);p.addScaledVector(SOFF,ph/0.785*6*f)}}}
  return p}
 const p=new T.Vector3();
-function pose(ang){for(const k in objs){const me=objs[k],R=me.userData.rest,pos=me.geometry.attributes.position;for(let i=0;i<R.length;i+=3){p.set(R[i],R[i+1],R[i+2]);xf(p,me.userData.w,ang,k);pos.setXYZ(i/3,p.x,p.y,p.z)}pos.needsUpdate=true;me.geometry.computeVertexNormals();me.geometry.computeBoundingSphere()}}
+function pose(ang){for(const k in objs){const me=objs[k],R=me.userData.rest,pos=me.geometry.attributes.position;for(let i=0;i<R.length;i+=3){p.set(R[i],R[i+1],R[i+2]);xf(p,me.userData.w,ang,k,me.userData.sf,me.userData.lin);pos.setXYZ(i/3,p.x,p.y,p.z)}pos.needsUpdate=true;me.geometry.computeVertexNormals();me.geometry.computeBoundingSphere()}}
 // repères : centre du haut / du bas d'un muscle (ou point donné), suivis avec les poids du muscle
-const MK=(CFG.markers||[]).map(m=>{const me=objs[m.muscle],[z0,z1]=me.userData.z,vv=M[m.muscle].v;const d=m.depth||7;const pts=vv.filter(a=>m.end==='top'?a[2]>z1-d:a[2]<z0+d);const c=cen(pts);if(m.shift)c.add(V3(m.shift));return{rest:c,w:me.userData.w,k:m.muscle,col:m.type==='o'?'#F2B84B':'#6FD0C4'}});
+const MK=(CFG.markers||[]).map(m=>{const me=objs[m.muscle],[z0,z1]=me.userData.z,vv=M[m.muscle].v;const d=m.depth||7;const ma=m.ax,mp=ma?vv.map(a=>a[0]*ma[0]+a[1]*ma[1]+a[2]*ma[2]):null,mm=ma?Math.max(...mp):0;const pts=ma?vv.filter((a,i)=>mp[i]>mm-d):vv.filter(a=>m.end==='top'?a[2]>z1-d:a[2]<z0+d);const c=cen(pts);if(m.shift)c.add(V3(m.shift));return{rest:c,w:me.userData.w,sf:me.userData.sf,lin:me.userData.lin,k:m.muscle,col:m.type==='o'?'#F2B84B':'#6FD0C4'}});
 const cam=new T.OrthographicCamera(),C=CFG.cam;const az=T.MathUtils.degToRad(C.az),elv=T.MathUtils.degToRad(C.elv||6),ctr=V3(C.c),span=C.span;
 const dir=new T.Vector3(-Math.cos(az)*Math.cos(elv),Math.sin(az)*Math.cos(elv),Math.sin(elv));
 cam.position.copy(ctr).addScaledVector(dir,2500);cam.up.set(0,0,1);cam.lookAt(ctr);cam.left=-span*W/H/2;cam.right=span*W/H/2;cam.top=span/2;cam.bottom=-span/2;cam.near=1;cam.far=6000;cam.updateProjectionMatrix();
@@ -66,7 +69,7 @@ let INSET=null;if(CFG.inset){INSET=new Image();INSET.src=CFG.inset.img;await INS
 window.NFRAMES=CFG.n||17;
 window.angles=i=>{const t=i/((CFG.n||17)-1),a={};for(const j in CFG.from){const e=(CFG.ease&&CFG.ease[j])||1;a[j]=CFG.from[j]+(CFG.to[j]-CFG.from[j])*Math.pow(t,e)}return a};
 window.frame=(ang,opts={})=>{pose(ang);r.render(sc,cam);const g=c2.createRadialGradient(W*.5,H*.45,50,W*.5,H*.5,H*.75);g.addColorStop(0,'#24424A');g.addColorStop(1,'#192E33');c2.fillStyle=g;c2.fillRect(0,0,W,H);c2.drawImage(r.domElement,0,0);
- MK.forEach(m=>{const a=xf(m.rest.clone(),m.w,ang,m.k).project(cam),x=(a.x+1)/2*W,y=(1-a.y)/2*H;c2.beginPath();c2.arc(x,y,W/56,0,7);c2.fillStyle=m.col;c2.fill();c2.lineWidth=W/240;c2.strokeStyle='#192E33';c2.stroke();c2.beginPath();c2.arc(x,y,W/32,0,7);c2.strokeStyle=m.col;c2.lineWidth=W/360;c2.stroke()});
+ MK.forEach(m=>{const a=xf(m.rest.clone(),m.w,ang,m.k,m.sf,m.lin).project(cam),x=(a.x+1)/2*W,y=(1-a.y)/2*H;c2.beginPath();c2.arc(x,y,W/56,0,7);c2.fillStyle=m.col;c2.fill();c2.lineWidth=W/240;c2.strokeStyle='#192E33';c2.stroke();c2.beginPath();c2.arc(x,y,W/32,0,7);c2.strokeStyle=m.col;c2.lineWidth=W/360;c2.stroke()});
  if(INSET){const ih=H*0.3,iw=ih*INSET.width/INSET.height,m=W*0.035,left=CFG.inset.pos&&CFG.inset.pos[1]==='l',topp=CFG.inset.pos&&CFG.inset.pos[0]==='t';const x=left?m:W-m-iw,y=topp?m:H-m-ih-H*0.035;
   c2.drawImage(INSET,x,y,iw,ih);c2.font='600 '+Math.round(H*0.024)+'px Outfit, Arial, sans-serif';c2.fillStyle='rgba(235,227,208,.75)';c2.textAlign='center';c2.fillText(CFG.inset.label||'',x+iw/2,y+ih+H*0.03)}
  return out.toDataURL(opts.fmt||'image/png',opts.q||0.82)};
