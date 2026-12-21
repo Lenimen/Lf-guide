@@ -18,6 +18,8 @@ if(M.humerus){const h=M.humerus.v,[z0,z1]=zr('humerus');const top=h.filter(v=>v[
 if(M.femur){const f=M.femur.v,[z0,z1]=zr('femur');const xm=Math.max(...f.map(v=>v[0]));const head=f.filter(v=>v[2]>z1-48&&v[0]>xm-44);
  J.hip={c:sphereFit(head),ax:new T.Vector3(-1,0,0),s:1};const bot=f.filter(v=>v[2]<z0+34),c=cen(bot);J.knee={c,ax:mlAxis(bot,c),s:-1};
  const tc=cen(M.talus.v);tc.z+=6;J.ankle={c:tc,ax:new T.Vector3(-1,0,0),s:1}}
+// articulations supplémentaires de la config : même centre qu'une articulation existante, autre axe (rotation, abduction)
+for(const k in CFG.joints||{}){const d=CFG.joints[k];J[k]={c:J[d.at].c,ax:V3(d.ax).normalize(),s:d.s||1}}
 window.INFO=Object.fromEntries(Object.entries(J).map(([k,j])=>[k,j.c.toArray().map(x=>+x.toFixed(1))]));
 // --- omoplate (bras seulement)
 let SC,SN,CL,SOFF;const SCAP=!!CFG.scap;
