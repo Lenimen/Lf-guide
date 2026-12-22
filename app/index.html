@@ -2578,6 +2578,12 @@ body[data-role=coach]:not(.clair):not(.apercu) .cpp .btn[data-co=actif]{color:#C
 body[data-role=coach]:not(.clair):not(.apercu) .cpp .ph-ong button.on{background:#EBE3D0!important;color:#192E33!important;border-color:#EBE3D0!important}body[data-role=coach]:not(.clair):not(.apercu) .cpp .ph-ong button.on i{color:#192E33!important}
 .th365 .th3-t{margin-left:10px;font-size:13px}@media(max-width:1199px){.th365 .th3-t{display:none}}
 @media(min-width:900px){.phx-g:has(>:nth-child(4):last-child){grid-template-columns:repeat(4,minmax(0,1fr))}.phx-g:has(>:nth-child(5):last-child){grid-template-columns:repeat(5,minmax(0,1fr))}}
+.en13-plus>summary{display:flex!important;align-items:center;gap:8px;min-height:40px;list-style:none!important}.en13-plus>summary::-webkit-details-marker{display:none}.en13-plus>summary::after{content:"";width:7px;height:7px;border-right:2px solid;border-bottom:2px solid;transform:rotate(45deg);margin-top:-4px}.en13-plus[open]>summary::after{transform:rotate(-135deg);margin-top:4px}
+.cc-n:empty{display:none}body[data-role=coach]:not(.apercu) :is(.tabs,.co-tiroir) a:has(.tab-n){position:relative}body[data-role=coach]:not(.apercu) :is(.tabs,.co-tiroir) a:has(.tab-n) .ti{position:static}body[data-role=coach]:not(.apercu) :is(.tabs,.co-tiroir) .tab-n{left:auto;right:16px;top:calc(50% - 9px);box-shadow:none}
+.cc-l:not(:has(.cc-i,.cc371-tete,details)){display:grid;gap:8px}
+body[data-role=coach]:not(.apercu) :is(.tabs,.co-tiroir) a:has(.tab-a) .tab-n{right:42px}
+body[data-role=coach]:not(.apercu) .co-tiroir a{position:relative;align-items:center}body[data-role=coach]:not(.apercu) .co-tiroir a .ti{position:static;display:flex;align-items:center}body[data-role=coach]:not(.apercu) .co-tiroir a :is(.tab-n,.tab-a){position:absolute;margin:0;right:16px;top:calc(50% - 9px)}
+#co-reglages textarea{margin-bottom:10px}[data-cs=reglages]>[data-deco].lien{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--filet);border-radius:999px;font-size:14px}
 /* FIN INTERFACE 3 */
 
 </style>
@@ -3050,9 +3056,9 @@ lfTheme();try{matchMedia('(prefers-color-scheme: light)').addEventListener('chan
     </div>
     <div data-cs="eleves" class="stack" id="co-list"><p class="soft">Chargement…</p></div>
     <details data-cs="eleves" class="card" id="co-act" hidden><summary class="eyebrow" style="cursor:pointer;margin:0">Activité récente</summary><div id="co-act-l" style="margin-top:8px"></div></details>
-    <details class="card" data-cs="reglages" id="co-sources"><summary class="eyebrow">Visiteurs : d'où ils viennent (30 jours)</summary><p class="soft" style="font-size:13px;margin:8px 0 0">Test SCÈNE contre GUIDE : mets ?source=scene sur le lien des pubs SCÈNE. Compteurs anonymes, une visite par personne et par jour.</p><div id="co-sources-b"></div></details>
-    <details data-cs="reglages" class="card" id="co-auto"><summary class="eyebrow" style="cursor:pointer;margin:0">Automatisations par semaine de suivi</summary><p class="soft" style="font-size:13px;margin:8px 0">Un message part tout seul dans l'app de chaque élève, la semaine choisie de son suivi. Rien ne part tant qu'une règle n'est pas activée.</p><div id="co-auto-l"></div><div class="pa-form" style="margin-top:10px"><input type="number" data-au="semaine" min="0" max="60" placeholder="Semaine" inputmode="numeric" aria-label="Semaine du suivi"><input type="text" data-au="lien" placeholder="Lien" aria-label="Lien"><input class="large" type="text" data-au="titre" maxlength="120" placeholder="Titre du message" aria-label="Titre"><input class="large" type="text" data-au="texte" maxlength="500" placeholder="Texte (optionnel)" aria-label="Texte"><button class="btn ghost small large" type="button" id="au-ajout">Ajouter la règle</button></div></details>
-    <details data-cs="reglages" class="card" id="co-reglages"><summary class="eyebrow" style="cursor:pointer;margin:0">Réglages : message d'accueil et modèles de bilan</summary>
+    <details class="card" data-cs="reglages" id="co-sources"><summary class="eyebrow">Visiteurs, 30 jours</summary><p class="soft" style="font-size:13px;margin:8px 0 0">Test SCÈNE contre GUIDE : mets ?source=scene sur le lien des pubs SCÈNE. Compteurs anonymes, une visite par personne et par jour.</p><div id="co-sources-b"></div></details>
+    <details data-cs="reglages" class="card" id="co-auto"><summary class="eyebrow" style="cursor:pointer;margin:0">Automatisations par semaine</summary><p class="soft" style="font-size:13px;margin:8px 0">Un message part tout seul dans l'app de chaque élève, la semaine choisie de son suivi. Rien ne part tant qu'une règle n'est pas activée.</p><div id="co-auto-l"></div><div class="pa-form" style="margin-top:10px"><input type="number" data-au="semaine" min="0" max="60" placeholder="Semaine" inputmode="numeric" aria-label="Semaine du suivi"><input type="text" data-au="lien" placeholder="Lien" aria-label="Lien"><input class="large" type="text" data-au="titre" maxlength="120" placeholder="Titre du message" aria-label="Titre"><input class="large" type="text" data-au="texte" maxlength="500" placeholder="Texte (optionnel)" aria-label="Texte"><button class="btn ghost small large" type="button" id="au-ajout">Ajouter la règle</button></div></details>
+    <details data-cs="reglages" class="card" id="co-reglages"><summary class="eyebrow" style="cursor:pointer;margin:0">Accueil et modèles de bilan</summary>
       <label class="q" style="margin-top:10px"><span>Ton message d'accueil (en haut de l'accueil de chaque élève)</span><textarea id="rg-accueil" maxlength="600" placeholder="Ex. Bienvenue dans ton espace. Ici tu retrouves ta formation, tes missions et mes guides."></textarea></label>
       <button class="btn ghost small" type="button" id="rg-accueil-ok">Enregistrer le message</button>
       <p class="soft" style="font-size:12px;margin:14px 0 4px">Modèles de bilan (utilisés à la bascule) : une question par ligne. « (1-5) » = note, « (photo) » ou « (vidéo) » = envoi de fichier.</p>
@@ -3085,7 +3091,7 @@ lfTheme();try{matchMedia('(prefers-color-scheme: light)').addEventListener('chan
       <label class="q"><span>Ajouter ou remplacer une fiche PDF ou une image</span><input type="file" id="co-ct-fichier" accept="application/pdf,image/jpeg,image/png,image/webp" multiple></label>
     </div>
     <p class="soft co-vide" id="co-vide" hidden></p>
-    <p class="soft" data-cs="reglages" style="font-size:12px;text-align:center">Tu vois aussi tout l'espace élève (onglets Démarrer, Formation, Ressources). <button class="lien" type="button" data-deco>Se déconnecter</button></p>
+    <p class="soft" data-cs="reglages" style="font-size:12px;text-align:center"><button class="lien" type="button" data-deco>Se déconnecter</button></p>
   </main>
 
   <!-- ============ GUIDE ÉCHAUFFEMENT (espace élève, contenu en base) ============ -->
@@ -3601,7 +3607,7 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp
 var APERCU=null,APERCU_MEM={};try{APERCU=JSON.parse(sessionStorage.getItem('lf-apercu')||'null')}catch(e){}
 function store(k,v){if(APERCU){if(v===undefined)return APERCU_MEM.hasOwnProperty(k)?APERCU_MEM[k]:null;APERCU_MEM[k]=v;return}
   try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||'null');localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}
-function toast(t,ms){var el=$('#toast'),dl=$$('dialog[open]').pop()||document.body;/* une fenêtre ouverte cachait le message */if(el.parentNode!==dl)dl.appendChild(el);el.textContent=t;el.classList.add('on');clearTimeout(toast._t);toast._t=setTimeout(function(){el.classList.remove('on')},ms||1900)}
+function toast(t,ms){var el=toast._e=$('#toast')||toast._e/* fenêtre redessinée avec le message dedans */,dl=$$('dialog[open]').pop()||document.body;/* une fenêtre ouverte cachait le message */if(el.parentNode!==dl)dl.appendChild(el);el.textContent=t;el.classList.add('on');clearTimeout(toast._t);toast._t=setTimeout(function(){el.classList.remove('on')},ms||1900)}
 var ONSITE=location.protocol==='https:'&&!/claude|anthropic|githack|localhost/.test(location.hostname);
 
 /* v169 (Leni 03/12 18 h 03) : petits plus pour aider les gens, tout rassemblé dans l'app. Une ligne n'apparaît que si son lien est rempli.
@@ -7340,7 +7346,7 @@ $('#co-list').addEventListener('click',function(e){
   var tr=e.target.closest('tr[data-sel]');
   if(tr){CO.sel=tr.getAttribute('data-sel');$$('#co-list [data-sel]').forEach(function(r){r.classList.toggle('sel',r===tr)});$$('#co-list .co-el').forEach(function(c){c.classList.toggle('sel',c.getAttribute('data-email')===CO.sel)});if(window.matchMedia&&matchMedia('(min-width:1000px)').matches)cppOuvre(CO.sel,'fiche');return}
   var b=e.target.closest('[data-co]');if(!b)return;var c=b.closest('[data-email]'),em=c.getAttribute('data-email'),maj={},seNv=null;
-  if(b.getAttribute('data-co')==='save'){maj.date_debut=$('[data-k=date_debut]',c).value||null;var dv=$('[data-k=duree_sem]',c).value,xe=(CO.l||[]).filter(function(y){return y.email===em})[0];if(dv!=='se')maj.duree_sem=+dv;if((dv==='se')!==sansEng(xe))seNv=dv==='se';var l=$('[data-k=lien_suivi]',c).value.trim();if(l&&!/^https:\/\//.test(l)){toast('Le lien doit commencer par https://');return}maj.lien_suivi=l||null;var lc=$('[data-k=lien_contrat]',c).value.trim();if(lc&&!/^https:\/\/[^/]*docuseal[^/]*\//.test(lc)){toast('Colle le lien DocuSeal (https://docuseal…)');return}maj.lien_contrat=lc||null;maj.etapes_faites=$$('[data-et]',c).filter(function(i){return i.checked}).map(function(i){return i.getAttribute('data-et')});
+  if(b.getAttribute('data-co')==='save'){maj.date_debut=$('[data-k=date_debut]',c).value||null;var dv=$('[data-k=duree_sem]',c).value,xe=(CO.l||[]).filter(function(y){return y.email===em})[0];if(dv!=='se')maj.duree_sem=+dv;if((dv==='se')!==sansEng(xe))seNv=dv==='se';/* v431 : ce champ n'existe plus pour un élève passé dans l'app (v370) ; sans ce test, dates, durée et étapes n'étaient plus enregistrées */var ls=$('[data-k=lien_suivi]',c);if(ls){var l=ls.value.trim();if(l&&!/^https:\/\//.test(l)){toast('Le lien doit commencer par https://');return}maj.lien_suivi=l||null}var lc=$('[data-k=lien_contrat]',c).value.trim();if(lc&&!/^https:\/\/[^/]*docuseal[^/]*\//.test(lc)){toast('Colle le lien DocuSeal (https://docuseal…)');return}maj.lien_contrat=lc||null;maj.etapes_faites=$$('[data-et]',c).filter(function(i){return i.checked}).map(function(i){return i.getAttribute('data-et')});
     /* les coches changées par Leni sont aussi notées dans etapes_eleve (elles priment sur celles de l'élève) */
     var now=new Date().toISOString(),ch=$$('[data-et]',c).filter(function(i){return i.checked!==i.defaultChecked}).map(function(i){return {email:em,etape:i.getAttribute('data-et'),coche:i.checked,par:'coach',quand:now,message:null,lien:null}});
     if(ch.length)sb.from('etapes_eleve').upsert(ch).then(function(){},function(){})}
@@ -8066,11 +8072,11 @@ function ccEsc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){retu
 function ccCharge(){if(CC.ch)return;CC.ch=true;sb.from('contenus').select('donnees,maj_le').eq('cle','contenu-coach').maybeSingle().then(function(r){var d=null;try{d=r&&r.data?JSON.parse(r.data.donnees):null}catch(x){}CC.d=d||{};ccRendu()},function(){CC.ch=false})}
 function ccSauve(){CC.d.maj=new Date().toISOString();return sb.from('contenus').upsert({cle:'contenu-coach',mime:'application/json',donnees:JSON.stringify(CC.d),base64:false,maj_le:CC.d.maj}).then(function(r){if(r&&r.error)toast('Erreur, réessaie')})}
 function ccRendu(){var box=$('#co-contenu');if(!box)return;if(!CC.d){box.innerHTML='<p class="soft">Chargement…</p>';return}var d=CC.d;
-  var h='<div class="eyebrow">Création de contenu</div><h2 style="margin:4px 0 6px">Ce qui est à faire</h2><p class="cc-n">Ordre de priorité tenu par ton stratège contenu'+(d.maj?', mis à jour le '+new Date(d.maj).toLocaleDateString('fr-BE',{day:'numeric',month:'long'}):'')+'. Coche ce qui est fait.</p><div class="cc-g">';
+  var h='<div class="eyebrow">Création de contenu</div><h2 style="margin:4px 0 6px">Ce qui est à faire</h2><p class="cc-n">'+(d.maj?'Mis à jour le '+new Date(d.maj).toLocaleDateString('fr-BE',{day:'numeric',month:'long'})+'.':'')+'</p><div class="cc-g">';
   CC_L.forEach(function(L){var a=d[L[0]]||[],af=a.filter(function(i){return !i.ok}),fa=a.filter(function(i){return i.ok}),va=L[0]==='a_valider';
     if(va&&!af.length)return;/* v420 : les validations passent par « Contenu à valider » ; ne reste ici que ce qui y était encore */
     h+='<section class="cc-l"><h3>'+L[1]+' <span class="soft" style="font-weight:400">('+af.length+')</span></h3>';
-    if(!af.length)h+='<p class="cc-n">Rien pour l\'instant.</p>';
+    if(!af.length)h+='';
     af.forEach(function(i,k){h+=ccItem(L[0],i,k+1)});
     if(fa.length){h+='<details><summary class="cc-n" style="cursor:pointer">Fait ('+fa.length+')</summary>';fa.forEach(function(i){h+=ccItem(L[0],i,0)});h+='</details>'}
     h+=va?'</section>':'<form class="cc-aj" data-cc-aj="'+L[0]+'"><input type="text" data-cc-t placeholder="Ajouter…" aria-label="Ajouter à '+L[1]+'"><button class="btn ghost" type="submit">Ajouter</button></form></section>'});
@@ -10580,7 +10586,7 @@ function taRendu(box){var x=TA.id&&AF.l.filter(function(z){return z.id===TA.id})
   var c=TA.sub,d=taListe(c),R=c==='aujourdhui'?AF.l.filter(afDu).filter(afRap):[],pt=c==='questions'?[]:AF.l.filter(function(x){return x.statut==='plus_tard'&&taCat(x)===c});AF.ordre=c==='questions'?[]:d.map(function(x){return x.id});
   box.innerHTML='<div class="taf-s" role="tablist">'+TA_SUB.map(function(s){return '<button type="button" role="tab" aria-selected="'+(s[0]===c)+'" data-taf-s="'+s[0]+'">'+s[1]+(N[s[0]]?' <b>'+N[s[0]]+'</b>':'')+'</button>'}).join('')+'</div>'+
     (c==='questions'?'<p class="soft taf-i">Méthode, setting, contenu… Réponds quand tu as un moment ; la réponse repart au fil qui l\'a posée.</p>':'')+afRapBloc(R)+
-    (d.length?(c!=='questions'&&d.length>1?'<p class="soft taf-i">Par priorité. Les flèches ↑ ↓ changent l\'ordre ; il reste tel que tu le laisses.</p>':'')+'<div class="taf-ls">'+d.map(function(x){return taLigne(x,c!=='questions')}).join('')+'</div>':'<p class="soft" style="margin:10px 0 0">'+(c==='questions'?'Aucune question en attente.':'Rien à faire ici.')+'</p>')+
+    (d.length?(c!=='questions'&&d.length>1?'':'')+'<div class="taf-ls">'+d.map(function(x){return taLigne(x,c!=='questions')}).join('')+'</div>':'<p class="soft" style="margin:10px 0 0">'+(c==='questions'?'Aucune question en attente.':'Rien à faire ici.')+'</p>')+
     (pt.length?'<details style="margin-top:12px"><summary class="eyebrow" style="cursor:pointer">Plus tard · '+pt.length+'</summary><div class="taf-ls">'+pt.map(function(x){return taLigne(x,false)}).join('')+'</div></details>':'');
   box.hidden=false}
 afaireAffiche=function(){afPastilles();var box=$('#co-afaire');if(!box)return;if(MOI.role!=='coach'||!AF.ok||(CO_SEC!=='taches'&&!window.LF_TOUT_COACH)){box.hidden=true;afQuestions();return}taRendu(box);afQuestions()};
@@ -10678,7 +10684,7 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
   sb.from('demandes_appel').update({traite_le:new Date().toISOString()}).in('id',ids).then(function(r){toast(r&&r.error?'Erreur, réessaie':'Demandes traitées');if(!(r&&r.error))b.closest('.co-j').remove()})},true);
 /* Contenu dans Tâches */
 var _taRendu356=taRendu;taRendu=function(box){_taRendu356.apply(this,arguments);var c=TA.id?'fiche':TA.sub;document.body.dataset.tasub=c||'';
-  if(c==='contenu'){if(typeof ccCharge==='function')try{ccCharge()}catch(z){}var cc=$('#co-contenu');if(cc&&cc.previousElementSibling!==box){box.after(cc)}var n=$('.taf-ls',box);if(!n){var p=box.querySelector('p.soft:last-child');if(p&&/Rien à faire ici/.test(p.textContent))p.textContent='Aucune tâche de contenu en attente. Ton plan de contenu est juste en dessous.'}}};
+  if(c==='contenu'){if(typeof ccCharge==='function')try{ccCharge()}catch(z){}var cc=$('#co-contenu');if(cc&&cc.previousElementSibling!==box){box.after(cc)}var n=$('.taf-ls',box);if(!n){var p=box.querySelector('p.soft:last-child');if(p&&/Rien à faire ici/.test(p.textContent))p.textContent='Aucune tâche de contenu en attente.'}}};
 function ta356Hash(){if(location.hash==='#coach-contenu'){TA.sub='contenu';TA.id=null;history.replaceState(null,'','#coach-taches')}}
 window.addEventListener('hashchange',ta356Hash,true);ta356Hash();var _route356=route;route=function(){ta356Hash();return _route356.apply(this,arguments)};
 /* Finances : graphique propre */
@@ -11161,7 +11167,7 @@ function cc371Item(i,n){var pl=cc371Plans(i),f=pl.filter(function(x){return x&&x
 function cc371Salle(a){var h='',tete=a.filter(function(i){return i.id==='s-ex-00'})[0],r=a.filter(function(i){return i.id!=='s-ex-00'});
   var df=r.filter(function(i){return i.ok&&i.quand===CC371_DF}),fa=r.filter(function(i){return i.ok&&i.quand!==CC371_DF}),af=r.filter(function(i){return !i.ok});
   if(tete)h+='<div class="cc371-tete" data-cc-tete><b>'+ccEsc(tete.t)+'</b>'+(tete.quand?'<span class="cc-q">'+ccEsc(tete.quand)+'</span>':'')+'</div>';
-  if(!af.length)h+='<p class="cc-n">Rien pour l\'instant.</p>';
+  if(!af.length)h+='';
   h+=cc376Groupes('salle',af,function(i){return i.groupe||i.quand||'Autres'},cc371Item);
   if(fa.length){h+='<details><summary class="cc-n" style="cursor:pointer">Fait ('+fa.length+')</summary>';fa.forEach(function(i){h+=cc371Item(i,0)});h+='</details>'}
   if(df.length){h+='<details data-cc-df><summary class="cc-n" style="cursor:pointer">Déjà filmé ('+df.length+')</summary>';df.forEach(function(i){h+=cc371Item(i,0)});h+='</details>'}
@@ -11226,7 +11232,7 @@ function cc376Tete(i){return i&&(/(^|-)m?00$/.test(String(i.id))||i.quand==='À 
 function cc376Gm(i){return i.groupe||(/voix off/i.test((i.t||'')+' '+(i.quand||''))?'Voix off':(i.quand||'Autres'))}
 function cc376Maison(a){var h='',T=a.filter(function(i){return cc376Tete(i)&&!i.ok}),r=a.filter(function(i){return !cc376Tete(i)}),af=r.filter(function(i){return !i.ok}),fa=r.filter(function(i){return i.ok});
   T.forEach(function(t){h+='<div class="cc371-tete" data-cc-tete><details class="scr374"><summary><b>'+ccEsc(t.quand&&t.quand!=='À lire avant'?t.quand:'À lire avant')+'</b></summary><p class="scr374-p">'+ccEsc(t.t)+'</p></details></div>'});
-  if(!af.length)h+='<p class="cc-n">Rien pour l\'instant.</p>';
+  if(!af.length)h+='';
   h+=cc376Groupes('maison',af,cc376Gm,function(i,n){return ccItem('maison',i,n)},'Autres tournages');
   if(fa.length){h+='<details><summary class="cc-n" style="cursor:pointer">Fait ('+fa.length+')</summary>';fa.forEach(function(i){h+=ccItem('maison',i,0)});h+='</details>'}
   return {h:h,n:af.length}}
