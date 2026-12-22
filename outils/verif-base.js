@@ -28,7 +28,7 @@ const COLONNES={
   formation_eleve:'email,module,fait_le,envoye_le,vu_le',
   formation_envois:'id,email,lecon,texte,envoye_le,vu_le',
   ia_log:'id,email,quoi,cree_le',
-  journal_alim:'id,email,jour,repas,nom,code,qte,kcal,p,g,l,cree_le,coche,nut,grp,photo',
+  journal_alim:'id,email,jour,repas,nom,code,qte,kcal,p,g,l,cree_le,coche,nut,grp,photo,raison',
   ma_prepa:'email,competitions,phases,maj_le',
   messages:'id,email,de,texte,photo,cree_le,lu_le,audio,audio_s,retire_le',
   mesures:'id,email,jour,poids,taille,hanches,bras,cuisse,cree_le,heure,selles,poitrine,epaules',
