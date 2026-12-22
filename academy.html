@@ -1696,6 +1696,7 @@
   ORDER.forEach(function(k){var m=MODULES[k];if(!m.f)m.f=(/^c/.test(k)||k==='a06')?1:2});
   /* Modules déjà promis aux élèves avant le 08/12 : restent ouverts même sans accès à la formation 2 (choisi par Leni le 08/12 : « Ils restent ouverts »). */
   var DEJA_OUVERTS=['a01','a02','a03','a04','e01','a05'];
+  var VERROU='<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px"><path d="M6 11h12v9H6zM9 11V8a3 3 0 0 1 6 0v3"/></svg>';
   function LFF(){return window.LF_FORMATION||{}}
   function estCoach(){return !!LFF().coach}
   function ouverte(k){var m=MODULES[k];if(estCoach()||m.f===1||DEJA_OUVERTS.indexOf(k)>=0)return true;var a=LFF().acces||[];return a.indexOf(m.f)>=0||a.indexOf(String(m.f))>=0}
@@ -1761,9 +1762,9 @@
     [1,2,3].forEach(function(f){
       var mods=ORDER.filter(function(k){return MODULES[k].f===f&&(co||!MODULES[k].draft)});
       var ouv=co||f===1||mods.some(function(k){return ouverte(k)&&DEJA_OUVERTS.indexOf(k)<0})||(LFF().acces||[]).map(String).indexOf(String(f))>=0;
-      t+="<div class='toc'><p class='lede' style='margin:0;padding:14px 16px 4px'><b>"+f+". "+esc(FORMATIONS[f].t)+(ouv?"":" 🔒")+"</b><br><span style='font-size:14px;font-weight:400'>"+esc(FORMATIONS[f].d)+"</span></p>";
+      t+="<div class='toc'><p class='lede' style='margin:0;padding:14px 16px 4px'><b>"+f+". "+esc(FORMATIONS[f].t)+(ouv?"":" "+VERROU)+"</b><br><span style='font-size:14px;font-weight:400'>"+esc(FORMATIONS[f].d)+"</span></p>";
       mods.forEach(function(k){var m=MODULES[k],ok=ouverte(k);
-        var tag=m.draft?(co?'brouillon, visible par toi':'à relire'):(!ok?'🔒':(!visible(k)?'sort le '+fr(m.pub):(fait(k)?(majMod(k)>=0?'terminé ✓ · mis à jour':'terminé ✓'):(aRevoir(k)?'mis à jour':''))));
+        var tag=m.draft?(co?'brouillon, visible par toi':'à relire'):(!ok?VERROU:(!visible(k)?'sort le '+fr(m.pub):(fait(k)?(majMod(k)>=0?'terminé ✓ · mis à jour':'terminé ✓'):(aRevoir(k)?'mis à jour':''))));
         t+=(ok&&(visible(k)||co)?"<a href='#"+k+"' data-mod='"+k+"'>":"<a aria-disabled='true' style='opacity:.55'>")+"<span>"+m.code+"</span>"+esc(m.title)+(tag?" <em class='draft'>"+tag+"</em>":"")+"</a>"});
       if(!mods.length)t+="<a aria-disabled='true' style='opacity:.55'><span>…</span>Les modules arrivent bientôt</a>";
       if(!ouv)t+="<div style='padding:10px 16px 16px'><button type='button' class='btn ghost' data-dem='"+f+"'>Demander l'accès</button></div>";
