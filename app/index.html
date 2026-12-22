@@ -11083,7 +11083,7 @@ rgJOn=(function(f){return function(k,e){if(!e&&!rgOn())return f.apply(this,argum
    n° 18 : la case « Pour le bilan du … » n'apparaît plus que si elle contient déjà des notes, le Pense-bête est la case unique */
 cppPb=(function(f){return function(){var r=f.apply(this,arguments);try{var c=CPP.node&&$('[data-cpp-pbc]',CPP.node),t=c&&$('textarea',c);if(c)c.classList.toggle('v370-vide',!t||!String(t.value||'').trim())}catch(z){}return r}})(cppPb);
 /* v370 (audit n° 6, go Leni 18/12) : sur la fiche d'un élève passé dans l'app, « Notifications non activées » quand il ne les a pas activées */
-function nt370H(x,h){if(x&&!x.moi&&(x.bascule||x.test)&&!x._push)h=h.replace(/(<div class="cpp-who">[\s\S]*?<\/small>)/,'$1<small class="nt370">Notifications non activées</small>');return h}
+function nt370H(x,h){if(x&&!x.moi&&(x.bascule||x.test)&&!x._push)h=h.replace(/(<button[^>]*class="cpp-who"[\s\S]*?<\/small>)/,'$1<small class="nt370">Notifications non activées</small>');return h}
 /* v370 (audit n° 12, go Leni 18/12) : un seul écran de bilan. L'onglet Bilan montre toujours le dernier bilan reçu
    (même déjà traité, même sans bilan en attente : c'était l'ancien « Faire le bilan » de Physique et posing, qui mène maintenant ici).
    + bouton « Voir comme l'élève » dans le menu de gauche de la fiche (Leni : « facilement atteignable »). */
