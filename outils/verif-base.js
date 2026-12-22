@@ -19,11 +19,13 @@ const COLONNES={
   banque_operations:'id,compte,jour,montant,devise,libelle,contrepartie,categorie_proposee,statut,brut,cree_le',
   bilan_temps:'email,jour,secondes,maj_le',
   bilans:'id,email,semaine_du,poids,seances,seances_obj,sommeil,energie,faim,diete,ressenti,video_url,synthese,traite_le,cree_le,reponse,digestion,appreciation,contexte_wa,pense_bete,douleurs,retour_url,retour_vu_le',
+  bilans_coach:'bilan_id,pense_bete,contexte_wa,maj_le',
   coachs:'email',
   consentements:'id,email,objet,version,accepte,cree_le,agent',
   contenus:'cle,mime,donnees,base64,maj_le',
   demandes_appel:'id,email,motif,reponses,cree_le,traite_le',
   eleves:'email,prenom,date_debut,duree_sem,actif,cree_le,lien_suivi,etapes_faites,lien_contrat,test,bascule,revision_sem,qe_ancien,categories,formations,reglages',
+  erreurs_app:'id,cree_le,version,ecran,message,source,appareil,role',
   etapes_eleve:'email,etape,coche,par,quand,message,lien',
   executions:'id,email,exercice,video_url,note,correction,synthese,corrige_le,cree_le,annotations,vu_coach_le,correction_vu_le',
   finances_historique:'mois,ca,dep_pro,dep_a_verifier,dep_perso,note,source,maj_le',
@@ -64,7 +66,8 @@ for(const m of h.matchAll(/\.from\('([a-z_]+)'\)\.(?:select\('([^']*)'|(?:insert
   const t=m[1];n++;if(EN_ATTENTE[t]===null)continue;
   if(!COLONNES[t]){pb.push('ligne '+ligne(m.index)+' : la table '+t+' n\'existe pas dans la base');continue}
   const C=COLONNES[t].split(',').concat(EN_ATTENTE[t]||[]);
-  if(m[2]&&m[2]!=='*')m[2].split(',').map(c=>c.trim()).filter(c=>c&&C.indexOf(c)<0).forEach(c=>pb.push('ligne '+ligne(m.index)+' : la colonne '+t+'.'+c+' n\'existe pas dans la base'))}
+  /* « table_liee(*) » : lecture d'une table reliée, pas une colonne */
+  if(m[2]&&m[2]!=='*')m[2].replace(/,?\w+\([^)]*\)/g,'').split(',').filter(c=>c.trim()!=='*').map(c=>c.trim()).filter(c=>c&&C.indexOf(c)<0).forEach(c=>pb.push('ligne '+ligne(m.index)+' : la colonne '+t+'.'+c+' n\'existe pas dans la base'))}
 if(n<100)pb.push('seulement '+n+' accès à la base trouvés : le contrôle ne lit plus le code correctement');
 let scripts=0;for(const m of h.matchAll(/<script>([\s\S]*?)<\/script>/g)){scripts++;try{new vm.Script(m[1],{filename:'index.html',lineOffset:ligne(m.index)-1})}catch(e){pb.push('erreur de syntaxe : '+String(e.stack).split('\n')[0]+' '+e.message)}}
 if(!scripts)pb.push('aucun script trouvé dans la page');
