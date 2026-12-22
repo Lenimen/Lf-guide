@@ -1560,6 +1560,13 @@ html{touch-action:manipulation}
 /* v400 : pause dans l'accompagnement */
 .pz-w:empty{display:none}.pz-w{margin-top:10px}#pa-suivi h3{margin:0 0 4px}#pa-suivi .card>p{font-size:14px;margin:0}.pz-e{margin:0 0 8px;font-size:15px}.pz-e small{display:block;font-size:13.5px;color:var(--doux);margin-top:2px}.pz-u{margin:8px 0 0;font-size:13px;color:var(--doux)}.pz-d>summary{cursor:pointer;font-size:14px;padding:8px 0;text-decoration:underline;text-underline-offset:3px;list-style:none}.pz-d>summary::-webkit-details-marker{display:none}.pz-d p{font-size:14px;margin:0 0 10px}.pz-f{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin:8px 0}.pz-f>*{min-width:0}.pz-d .btn{margin-top:10px}.pz-b{display:flex;gap:14px;flex:none}
 /* v400 fin */
+/* v401 : quota de vidéos */
+.vq-l{display:flex;gap:8px;align-items:center;margin:10px 0 0;font-size:13px;line-height:1.35;opacity:.85}
+.vq-l svg{width:16px;height:16px;flex:none}
+.cs-film.vq-off:not(.att):not(.fait){opacity:.3}
+/* messages courts en bas : illisibles en mode clair (crème sur crème), et bulle trop ronde quand le texte est long */
+body #toast{color:#192E33;width:max-content;max-width:min(calc(100vw - 32px),460px);box-sizing:border-box;border-radius:22px;text-align:center}
+/* v401 fin */
 /* v393 : onglet Vidéos de la fiche, vert lisible sur le crème, photo à recharger */
 .vf393-n{font-style:normal;font-size:11px;font-weight:700;min-width:18px;height:18px;line-height:18px;border-radius:9px;padding:0 5px;box-sizing:border-box;text-align:center;background:#E8853A;color:#192E33;margin-left:auto}
 .vf393-n[hidden]{display:none}
@@ -11686,6 +11693,50 @@ bjListe=(function(f){return function(){return f.apply(this,arguments).filter(fun
 signaux=(function(f){return function(x){return pzEn(x)?[]:f.apply(this,arguments)}})(signaux);
 el396Bilan=(function(f){return function(x,bj){var p=pzEn(x);return p&&!(bj&&bj.k===0)?['','En pause','reprise le '+pzJ(pzFin(p))]:f.apply(this,arguments)}})(el396Bilan);
 assSemaines=(function(f){return function(x){var A=f.apply(this,arguments),P=pzListe(x);return P.length?A.filter(function(s){var a=jPlus(String(x.date_debut).slice(0,10),7*(s.k-1)),b=jPlus(a,7);return !P.some(function(p){return p.du<b&&pzFin(p)>a})}):A}})(assSemaines);
+/* ===== v401 (Leni 22/12 1 h 46) : quota de vidéos d'exécution.
+   4 semaines libres au début du suivi, puis une seule séance filmée par semaine de bilan, plus les exercices que Leni demande (reperes film_prio).
+   Toujours une seule vidéo par exercice et par semaine. Seul le bouton caméra se ferme : une vidéo déjà choisie part et arrive toujours.
+   Les vidéos des exercices de la Formation ne comptent pas. */
+var VQ_LIB=4,VQ={ex:null,pr:[],q:[],em:null,t:0};
+function vqDate(d){d=new Date(+d-4*36e5);return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+function vqJour(v){var m=/séance du (\d{1,2})\/(\d{1,2})/.exec(v.note||''),d=new Date(v.cree_le);if(!m)return vqDate(d);var a=d.getFullYear();if(+m[2]>d.getMonth()+1)a--;return a+'-'+('0'+m[2]).slice(-2)+'-'+('0'+m[1]).slice(-2)}
+function vqEcart(a,b){return Math.round((Date.parse(b+'T12:00:00')-Date.parse(a+'T12:00:00'))/864e5)}
+/* rang de la semaine de suivi, semaines de pause déjà passées retirées ; 0 si le suivi n'a pas commencé */
+function vqRang(x,j){if(!x||!x.date_debut)return 0;var d=String(x.date_debut).slice(0,10);if(j<d)return 0;var p=typeof pzListe!=='function'?0:pzListe(x).reduce(function(a,q){return a+(q.du>=d&&q.du<=j?Math.min(+q.sem,Math.floor(vqEcart(q.du,j)/7)+1):0)},0);return Math.max(1,Math.floor(vqEcart(d,j)/7)+1-p)}
+function vqForm(v){return /formation/i.test(v.note||'')}
+/* L : vidéos {exercice,cree_le,note}, P : demandes de Leni {texte,cree_le,actif}, jb : jour de bilan. Rend {ok, m : raison, s : jour de la séance déjà filmée, p : demandé par Leni} */
+function vqRegle(x,L,P,ex,jour,jb){var S=bsSem({_jb:jb},jour),F=jPlus(S,7),k=exN(ex),T=function(v){return Date.parse(v.cree_le)||0};L=L.filter(function(v){return !vqForm(v)});
+  var V=L.filter(function(v){var j=vqJour(v);return j>=S&&j<F}),der=L.reduce(function(a,v){return exN(v.exercice)===k?Math.max(a,T(v)):a},0);
+  if(P.some(function(p){return p.actif!==false&&exN(p.texte)===k&&T(p)>der}))return {ok:1,p:1};
+  if(V.some(function(v){return exN(v.exercice)===k}))return {ok:0,m:'Tu as déjà envoyé une vidéo de cet exercice cette semaine. Une seule suffit.'};
+  if(vqRang(x,jour)<=VQ_LIB)return {ok:1};
+  var J=V.filter(function(v){return !P.some(function(p){return exN(p.texte)===exN(v.exercice)&&T(p)<=T(v)})}).map(vqJour).sort();
+  if(!J.length||J.indexOf(jour)>=0)return {ok:1};
+  return {ok:0,s:J[0],m:'Tu as déjà filmé ta séance de '+vqNom(J[0])+' cette semaine. Tu en filmes une par semaine, plus les exercices que Leni te demande.'}}
+function vqNom(j){return JB_N[new Date(j+'T12:00:00').getDay()]}
+function vqActif(){return !!(sb&&MOI.role==='eleve'&&MOI.eleve&&MOI.email&&VQ.ex&&VQ.em===MOI.email)}
+function vqCharge(){if(!sb||MOI.role!=='eleve'||!MOI.email)return;if(VQ.em===MOI.email&&Date.now()-VQ.t<60000)return;var em=MOI.email;VQ.t=Date.now();if(VQ.em!==em)VQ.ex=null;VQ.em=em;
+  Promise.all([sb.from('executions').select('exercice,video_url,cree_le,note').eq('email',em).gte('cree_le',new Date(Date.now()-60*864e5).toISOString()).order('cree_le',{ascending:false}).limit(900),
+    schPrudent(sb.from('reperes').select('texte,cree_le,actif').eq('email',em).eq('type','film_prio')),APERCU?[]:exqTous()]).then(function(r){
+    if(!r[0]||r[0].error||VQ.em!==em)return;VQ.ex=(r[0].data||[]).filter(function(v){return v.video_url});VQ.pr=(r[1]&&r[1].data)||[];VQ.q=vqFile(r[2]);vqPose()}).catch(function(){})}
+function vqFile(Q){return (Q||[]).filter(function(j){return !j.trop&&!j.illisible}).map(function(j){return {exercice:j.ex,video_url:j.ch,cree_le:new Date(j.cree).toISOString(),note:j.note}})}
+function vqTout(){var u={};return VQ.ex.concat(VQ.q).filter(function(v){if(u[v.video_url])return false;u[v.video_url]=1;return true})}
+/* ferme ou ouvre chaque caméra, et une ligne sous le titre de la séance */
+function vqPose(){var c=csCours(),B=$('#cs');if(!B||!c||c.etape==='fin'||!vqActif())return;var I=$$('[data-film]',B);if(!I.length)return;var jour=c.jour||jourLocal(),L=vqTout(),jb=jbJour(),M={};
+  I.forEach(function(i){var n=i.getAttribute('data-film'),e=M[n]||(M[n]=vqRegle(MOI.eleve,L,VQ.pr,n,jour,jb)),l=i.closest('.cs-film'),off=!e.ok&&!l.classList.contains('ko');if(i.disabled!==off)i.disabled=off;l.classList.toggle('vq-off',off);if(off)l.setAttribute('data-vq',e.m);else l.removeAttribute('data-vq')});
+  var k=vqRang(MOI.eleve,jour),N=Object.keys(M),s=vqRegle(MOI.eleve,L,VQ.pr,'\u0000',jour,jb).s,pr=N.filter(function(n){return M[n].p}).length,
+    ici=L.some(function(v){return !vqForm(v)&&vqJour(v)===jour}),
+    t=k<=VQ_LIB?'Vidéos libres'+(k?' (semaine '+k+' sur '+VQ_LIB+')':'')+' : filme ce que tu veux, une vidéo par exercice.':
+      s?'Séance de '+vqNom(s)+' déjà filmée cette semaine.'+(pr?' Il reste '+(pr>1?'les '+pr+' exercices demandés':'l\'exercice demandé')+' par Leni.':''):
+      ici?'C\'est ta séance filmée de la semaine, une vidéo par exercice.':'Une séance filmée par semaine, celle que tu veux. Une vidéo par exercice.';
+  var p=$('.vq-l',B);if(!p){var a=$('.cs-top',B);if(!a)return;p=document.createElement('p');p.className='vq-l';a.parentNode.insertBefore(p,a.nextSibling)}if(p.getAttribute('data-t')!==t){p.setAttribute('data-t',t);p.innerHTML=IC.video+'<span>'+t+'</span>'}}
+csRendu=(function(f){return function(){var r=f.apply(this,arguments);try{vqPose()}catch(z){console.error(z)}return r}})(csRendu);
+exSerie=(function(f){return function(j,v){var r=f.apply(this,arguments);if(MOI.role==='eleve'&&VQ.ex)exqTous().then(function(Q){if(v===1&&j.ch&&!VQ.ex.some(function(z){return z.video_url===j.ch}))VQ.ex.unshift({exercice:j.ex,video_url:j.ch,cree_le:new Date(j.cree||Date.now()).toISOString(),note:j.note});VQ.q=vqFile(Q);vqPose()});return r}})(exSerie);
+(function(){var b=$('#su-body'),t=0;if(!b||!window.MutationObserver)return;new MutationObserver(function(){if(t||!$('#cs [data-film]'))return;t=requestAnimationFrame(function(){t=0;vqCharge();try{vqPose()}catch(z){console.error(z)}})}).observe(b,{childList:true,subtree:true})})();
+document.addEventListener('click',function(e){var l=e.target.closest&&e.target.closest('.cs-film.vq-off');if(l&&!l.classList.contains('att')){e.preventDefault();toast(l.getAttribute('data-vq'),4500)}});
+/* mission de l'élève et liste du coach : la règle est écrite au même endroit que la liste */
+miFilmHtml=(function(f){return function(F){var h=f.apply(this,arguments),k=vqRang(MOI.eleve,jourLocal());return h.replace('Une vidéo par exercice suffit.',k<=VQ_LIB?'Tes '+VQ_LIB+' premières semaines sont libres : filme ce que tu veux, une vidéo par exercice.':'Tu filmes une séance par semaine, celle que tu veux, plus les exercices demandés par Leni. Une vidéo par exercice.')}})(miFilmHtml);
+coFilm=(function(f){return function(x){var h=f.apply(this,arguments);if(!h)return h;var k=vqRang(x,jourLocal());return h.replace('Mets en priorité ce qu',(k<=VQ_LIB?'Vidéos libres'+(k?', semaine '+k+' sur '+VQ_LIB:' les '+VQ_LIB+' premières semaines')+', puis une séance par semaine. ':'Il filme une séance par semaine, plus tes demandes. ')+'Mets en priorité ce qu')}})(coFilm);
 </script>
 <!--shell-->
 </body>
