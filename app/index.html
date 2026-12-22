@@ -4649,7 +4649,9 @@ var QE=[
   /* v421 (Leni 07/12) : Lifestyle ou Compétiteur, puis la catégorie ; une case par pose avec l'exemple, pour un « avant » sur chaque pose */
   ['photosType','Tes photos de départ','choix',['Lifestyle','Compétiteur'],{aide:'Compétiteur : tu ajoutes les poses de ta catégorie, posing compris.'}],
   ['photosCat','Ta catégorie','multi',['Men\'s Physique','Classic Physique','Bodybuilding','Bikini'],{si:function(){return QE_R.photosType==='Compétiteur'},aide:'Tu hésites ? Choisis-en deux.'}],
-  ['photos','Tes photos','photos',{si:function(){return !!QE_R.photosType},aide:'En tenue de sport, debout, avec une bonne lumière. Touche une case pour ajouter la photo.'}]]}
+  ['photos','Tes photos','photos',{si:function(){return !!QE_R.photosType},aide:'En tenue de sport, debout, avec une bonne lumière. Touche une case pour ajouter la photo.'}],
+  /* les 4 photos se prennent le matin à jeun : un élève inscrit le soir peut finir et les ajouter le lendemain dans son bilan */
+  ['photosApres','Pas possible maintenant ?','multi',['Je les ajoute demain matin, à jeun'],{opt:1,si:function(){return !!QE_R.photosType}}]]}
 ];
 function qeConcerne(){var e=MOI.eleve;return !MOI.reserve&&!!(sb&&MOI.role==='eleve'&&MOI.email&&e&&!MOI.athlete&&!(APERCU&&MOI.vrai==='coach')&&(e.test||(QE_OUVERT&&e.bascule&&!e.qe_ancien))&&suiviOk())}
 /* catégorie choisie dans le questionnaire : elle sert tant que Leni n'en a pas mis une autre dans la fiche */
@@ -4682,7 +4684,7 @@ function qeRendu(){var o=$('#qe');if(!o)return;var sec=QE[QE_I],n=QE.length,der=
     qeQs(sec).map(qeChamp).join('')+'<p class="qe-err" id="qe-err" hidden></p><div class="qe-b">'+(QE_I?'<button type="button" class="btn ghost" data-qe="prec">Retour</button>':'<span></span>')+'<button type="button" class="btn" data-qe="suiv">'+(der?'Envoyer à Leni':'Suivant')+'</button></div></div>';
   o.scrollTop=0;var b=$('.qe-boite',o);if(b)b.scrollTop=0}
 function qeManque(sec){var m=[];qeQs(sec).forEach(function(q){var k=q[0],ty=q[2],o=qeOpt(q),v=QE_R[k];if(o.opt)return;
-  if(ty==='photos'){var P=QE_R.photos||{};if(['face','dos','profil-d','profil-g'].some(function(x){return !P[x]}))m.push(k);return}
+  if(ty==='photos'){if((QE_R.photosApres||[]).length)return;var P=QE_R.photos||{};if(['face','dos','profil-d','profil-g'].some(function(x){return !P[x]}))m.push(k);return}
   if(ty==='oui'){if(!v||(v==='Oui'&&!String(QE_R[k+'_d']||'').trim()))m.push(k);return}
   if(Array.isArray(v)?!v.length:!String(v==null?'':v).trim())m.push(k);else if(ty==='num'&&!(parseFloat(String(v).replace(',','.'))>=(o.zero?0:1e-9))||o.verif&&o.verif(String(v)))m.push(k)});return m}
 function qeLocal(){try{localStorage.setItem('lf-qe-'+MOI.email,JSON.stringify({r:qePropre(),i:QE_I}))}catch(x){}}
@@ -5187,7 +5189,7 @@ function s1Ok(){var e=MOI.eleve,d=e&&e.date_debut&&String(e.date_debut).slice(0,
 function s1Pose(b){var l=$('.s1-l',b);if(typeof iuLigne!=='function')return;if(!s1Ok()){if(l)l.remove();return}if(l)return;var t=$('.mis-t',b),h=iuLigne('data-s1','Ta première semaine','Ce que tu reçois, ce que tu fais, quand je te réponds').replace('card iu-k','card iu-k s1-l');if(t)t.insertAdjacentHTML('afterend',h);else b.insertAdjacentHTML('afterbegin',h)}
 function s1Ouvre(){var j=jbJour(),li=function(L){return '<dl>'+L.map(function(q){return '<div><dt>'+q[0]+'</dt><dd>'+q[1]+'</dd></div>'}).join('')+'</dl>'},n=document.createElement('div'),z=document.createElement('div');n.className='s1';
   n.innerHTML='<section><h3>Ce que tu reçois</h3>'+li([['Ton message d\'accueil','Sur WhatsApp, dès que tu écris « LF START ».'],['Ta vidéo perso','Le mardi ou le samedi, une fois ton questionnaire rempli. Je t\'explique ton programme, ta diète et l\'objectif de tes 4 premières semaines.'],['Ton programme et ta diète','Dans Séance et Nutrition. Tu démarres le lendemain de la vidéo.']])+'</section>'+
-    '<section><h3>Ce que tu fais</h3>'+li([['Avant de démarrer','Tes étapes, dans l\'ordre, dans Mes missions.'],['Le premier jour','Ta première séance. Tes photos de départ sont déjà dans ton questionnaire.'],['Chaque jour','Ta pesée à jeun, tes repas et ta journée. À la salle, note chaque série.'],['Tes vidéos','Filme une série de chaque exercice, une fois par semaine. Je corrige ton exécution.'],['Ton jour de bilan','Le '+JB_N[j].toLowerCase()+'. Tu peux le remplir avant, il reste gardé jusqu\'à l\'envoi.']])+'</section>'+
+    '<section><h3>Ce que tu fais</h3>'+li([['Avant de démarrer','Tes étapes, dans l\'ordre, dans Mes missions.'],['Le premier jour','Tes photos de départ le matin à jeun, dans ton bilan, si tu ne les as pas mises dans le questionnaire. Puis ta première séance.'],['Chaque jour','Ta pesée à jeun, tes repas et ta journée. À la salle, note chaque série.'],['Tes vidéos','Filme une série de chaque exercice, une fois par semaine. Je corrige ton exécution.'],['Ton jour de bilan','Le '+JB_N[j].toLowerCase()+'. Tu peux le remplir avant, il reste gardé jusqu\'à l\'envoi.']])+'</section>'+
     '<section><h3>Quand je te réponds</h3>'+li([['Après ta vidéo perso','Réponds à mes 3 questions sur WhatsApp. J\'ajuste ton plan sous 48 h.'],['Après ton bilan','Je te réponds en vidéo le '+(j===3?'jeudi':'lundi')+'.'],['Sur WhatsApp','Sous 24 h en semaine.'],['Sans nouvelles de toi','Après 3 jours sans échange, c\'est moi qui t\'écris.']])+'</section>';
   z.hidden=true;$('#v-suivi').appendChild(z);iuFerme();z.hidden=false;z.appendChild(n);iuOuvre('Ta première semaine',[n],null,function(){z.remove()})}
 document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('[data-s1]'))s1Ouvre()});
@@ -7813,19 +7815,14 @@ function vsVisible(el){if(!el||el.hidden)return false;var r=el.getBoundingClient
 function vsEtapes(){
   /* v110 (Leni 01/12, retour Alex « faut beaucoup lire ») : intro très courte ; chaque écran s'explique la première fois qu'on l'ouvre (ASTUCES) */
   var standalone=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone,ios=/iphone|ipad|ipod/i.test(navigator.userAgent),su=MOI.role==='eleve'&&typeof suiviOk==='function'&&suiviOk();
-  /* élève suivi : une étape par onglet, sur l'écran concerné (l'ancien écran Accueil n'existe plus pour lui, la visite s'ouvrait à la dernière étape) */
-  var tab=function(k){return ['.tabs a[data-tab="'+k+'"]']},e=su?[
-    {v:'suivi-bilan',sel:tab('suivi-bilan'),t:'Ma semaine',d:"Tout part d'ici : tes missions, ta séance du jour, ta pesée, et ton bilan dans « Semaine »."},
-    {v:'suivi-entrainement',sel:tab('suivi-entrainement'),t:'Séance',d:"Ton programme. Tu notes chaque série et tu filmes tes exercices ici."},
-    {v:'suivi-nutrition',sel:tab('suivi-nutrition'),t:'Nutrition',d:"Ton plan du jour : tu coches ce que tu manges."},
-    {v:'messages',sel:tab('messages'),t:'Messages',d:"Tu écris à Leni ici : texte, photo ou vocal."},
-    {v:'formation',sel:tab('formation'),t:'Formation',d:"Les cours, à ton rythme. Commence par C01 à C03."}]
-   :[{v:'accueil',sel:tab('accueil'),t:'Bienvenue',d:"Tout part d'ici : ce que tu as à faire et les messages de Leni."}],d0=e[e.length-1].v;
-  if(!standalone)e.push({v:d0,sel:[],t:"Installe l'app",d:installTxt(ios)});
+  /* élève suivi : l'ancien écran Accueil n'existe plus pour lui, la visite s'ouvrait à la dernière étape. Trois étapes au plus (Leni 01/12). */
+  var v0=su?'suivi-bilan':'accueil',e=[su?{v:v0,sel:['.tabs a[data-tab="suivi-bilan"]'],t:'Ma semaine',d:"Tout part d'ici : tes missions, ta séance du jour, ta pesée, et ton bilan dans « Semaine »."}
+    :{v:v0,sel:['.tabs a[data-tab="accueil"]'],t:'Bienvenue',d:"Tout part d'ici : ce que tu as à faire et les messages de Leni."}];
+  if(!standalone)e.push({v:v0,sel:[],t:"Installe l'app",d:installTxt(ios)});
   /* Leni 03/12 : le parrainage est présenté dans le tutoriel, le jour où l'annonce s'allume (ouverture de l'app aux élèves) */
-  if(typeof ANNONCE!=='undefined'&&ANNONCE.actif&&ANNONCE.id.indexOf('parrainage')===0&&MOI.role==='eleve')e.push({v:su?'suivi-bilan':'accueil',sel:['#ann'],t:'Le parrainage',d:"Un pote signe grâce à toi : tu gagnes un mois. Touche le bandeau pour voir ton code."});
-  e.push(su?{v:d0,sel:['#aide-b'],t:'Besoin d\'aide',d:"Sur chaque écran, touche ? pour revoir comment il marche. Pas besoin de tout retenir maintenant."}
-   :{v:'accueil',sel:['.tabs nav','.tabs'],t:'Le menu',d:"Chaque écran t'explique en deux lignes comment il marche, la première fois que tu l'ouvres. Pas besoin de tout lire maintenant."});
+  if(typeof ANNONCE!=='undefined'&&ANNONCE.actif&&ANNONCE.id.indexOf('parrainage')===0&&MOI.role==='eleve')e.push({v:v0,sel:['#ann'],t:'Le parrainage',d:"Un pote signe grâce à toi : tu gagnes un mois. Touche le bandeau pour voir ton code."});
+  e.push({v:v0,sel:['.tabs nav','.tabs'],t:'Le menu',d:su?"Ton programme est dans Séance, ton plan dans Nutrition, les cours dans Formation. Tu écris à Leni dans Messages. Chaque écran s'explique la première fois ; touche ? en haut pour revoir."
+    :"Chaque écran t'explique en deux lignes comment il marche, la première fois que tu l'ouvres. Pas besoin de tout lire maintenant."});
   return e}
 /* Explication propre à chaque écran, montrée une seule fois (lf-astuces) */
 /* v117 (Leni 01/12, Alex : « un bouton explication, en pop-up, pas du texte qui reste ») :
@@ -11328,7 +11325,7 @@ function dem369Adapte(){if(DEM369||MOI.role!=='eleve'||!MOI.eleve||!MOI.eleve.ba
   ETAPES.forEach(function(e){if(e.id==='depart'){e.d="Une soixantaine de questions ici, dans l'app, 30 minutes au calme. Tu peux t'arrêter et reprendre plus tard. Plus tu es précis, plus ton plan sera adapté. L'étape se coche toute seule à la fin.";e.l='qeDepart';e.b='Ouvrir le questionnaire'}
     if(e.id==='academy')e.t='Commencer la Formation : C01 à C03';
     /* les photos de départ sont demandées à la fin du questionnaire : ne pas les redemander */
-    if(e.id==='go'&&!MOI.eleve.qe_ancien){e.t='Jour 1 : ta première séance';e.d='Tes photos de départ sont déjà dans ton questionnaire. Ouvre Séance, choisis ta séance et lance-la.';e.l='seanceUn';e.b='Ouvrir Séance'}});
+    if(e.id==='go'&&!MOI.eleve.qe_ancien){e.t='Jour 1 : ta première séance';e.d='Pas encore envoyé tes photos de départ ? Ajoute-les le matin à jeun dans Ma semaine, Semaine, Bilan. Puis ouvre Séance et lance ta première séance.';e.l='seanceUn';e.b='Ouvrir Séance'}});
   LIENS.qeDepart='#qe-depart';LIENS.seanceUn='#suivi-entrainement';
   if(!done.appli&&!APERCU){done.appli=1;store('lf-onboarding',done);syncEtape('appli',true,'auto')}
   /* le texte de Leni repasse devant */
