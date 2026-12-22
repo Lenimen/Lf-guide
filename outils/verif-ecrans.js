@@ -757,7 +757,7 @@ for(const W of [390,1280]){const p=await b.newPage({viewport:{width:W,height:900
      {const x={email:'t382@x',_pg:[{type:'entrainement',actif:true,contenu:{jours:[{nom:'Push',exos:[{n:'Développé couché',m:'Pectoraux'},{n:'Élévations latérales',m:'Épaules'}]},{nom:'Pull',exos:[{n:'Tirage vertical',m:'Dos'}]}]}}],_ex:[],_re:[]};const m0=COF382;COF382='seance';const h=coFilm(x,true);COF382='muscle';const h2=coFilm(x,true);COF382=m0;
       if(h.indexOf('cof382-m')<0||(h.match(/class="cof382-g"/g)||[]).length!==2||(h2.match(/class="cof382-g"/g)||[]).length!==3||h.indexOf('Tirage vertical')<0)o.push('v382 : exercices à filmer pas rangés par séance / groupe musculaire');
       if(paInstr({moyen:'stripe',lien:'https://buy.stripe.com/x',echeance:'2099-01-04'}).indexOf('buy.stripe')>=0||paInstr({moyen:'stripe',lien:'https://buy.stripe.com/x',echeance:'2020-01-04'}).indexOf('buy.stripe')<0)o.push('v382 : bouton Payer par carte visible avant l\'échéance');
-      if(typeof no382Pose!=='function'||String(cppOnglet).indexOf('no382Pose')<0)o.push('v382 : notes pas regroupées en haut d\'Infos et départ');
+      if(typeof no382Pose!=='function'||![...document.scripts].some(q=>/cppOnglet=\(function\(f\)\{return function\(o\)\{var r=f\.apply\(this,arguments\);try\{no382Pose\(\)/.test(q.textContent)))o.push('v382 : notes pas regroupées en haut d\'Infos et départ');
       if(typeof ret382Reprend!=='function'||typeof _fg382!=='function'||!/franchise|Franchise/.test(String(fgRendu)))o.push('v382 : raison du badge Finances ou retour vers la fiche absents')}
      /* v383 (Leni 19/12) : jour de bilan réservé au coach, plan publié par le bouton rouge, Infos et départ sans Enregistrer */
      {const x0={email:'t383@x',_pg:[]};const k=CPL[x0.email];CPL[x0.email]={sale:true};const D=pubDiff(x0);if(k)CPL[x0.email]=k;else delete CPL[x0.email];
@@ -892,6 +892,27 @@ for(const W of [390,1280]){const p=await b.newPage({viewport:{width:W,height:900
     return (off!==5?'jours OFF : '+off+' au lieu de 5 ; ':'')+(!j0||JSON.stringify(j0.jours)!=='[1,4]'?'jours de la séance non enregistrés ('+JSON.stringify(j0&&j0.jours)+')':'')});if(r5)o.push(r5);
   /* côté élève : la séance du jour vient des jours choisis */
   const r6=await p.evaluate(()=>{const dj=new Date().getDay(),h=progOnglets([{nom:'Haut',jours:[dj],exos:[]},{nom:'Bas',jours:[(dj+3)%7],exos:[]}],()=>'',{});return /aujourd'hui/.test(h)&&/aria-selected="true"><b>Haut/.test(h)?'':'élève : la séance du jour n\'est pas mise en avant'});if(r6)o.push(r6);
+  /* v393 : onglet Vidéos de la fiche, doublons du profil, tableau sur la semaine en cours, liens de photos gardés */
+  const r393=await p.evaluate(async()=>{const w=ms=>new Promise(r=>setTimeout(r,ms)),L=[];const x=CO.l.filter(y=>y.email==='b@exemple.com')[0],s0=x._ex,vi0=JSON.stringify(VI);
+    x._ex=[{id:9301,exercice:'Squat hack',video_url:'b/execution/1.mp4',cree_le:'2026-12-01T10:00:00Z',note:'Vidéo envoyée depuis la séance'},{id:9302,exercice:'Tirage',video_url:'b/execution/2.mp4',cree_le:'2026-12-02T10:00:00Z',corrige_le:'2026-12-03T10:00:00Z',correction:'Coudes bas'}];
+    cppOuvre('b@exemple.com','videos');await w(300);const n=CPP.node,h=n&&n.querySelector('#vf393');if(!h||!h.offsetParent)return 'v393 : onglet Vidéos absent ou caché';
+    if(h.querySelectorAll('.vi-it').length!==1||!/Squat hack/.test(h.textContent))L.push('à corriger : '+h.querySelectorAll('.vi-it').length+' vidéo(s) au lieu de 1');
+    if(h.querySelector('[data-vi]')||/Tous les élèves/.test(h.textContent))L.push('le choix de l\'élève est encore là');
+    if(!h.querySelector('[data-rv="9301"][data-rve="b@exemple.com"]'))L.push('bouton Corriger absent');
+    const b=n.querySelector('[data-cpp-o=videos] .vf393-n');if(!b||b.textContent!=='1')L.push('pastille du menu fausse');
+    const t=h.querySelector('input[name="vf393-st"][value=toutes]');t.checked=true;t.dispatchEvent(new Event('change',{bubbles:true}));await w(50);if(h.querySelectorAll('.vi-it').length!==2)L.push('filtre Toutes');
+    const tr=h.querySelector('[data-vf393t=recentes]');tr.click();await w(50);if(!/Tirage/.test(h.querySelector('.vi-it').textContent))L.push('ordre Récentes d\'abord');
+    if(JSON.stringify(VI)!==vi0)L.push('les filtres de la page Vidéos générale ont bougé');if(n.querySelector('[data-cpp-p=bilan] .bex'))L.push('vidéos encore dans Physique et posing');
+    x._ex=s0;viRendu();cppOnglet('fiche');await w(150);if([...n.querySelectorAll('.cpf-h [data-voir],.cpf-h [data-bof]')].length)L.push('« Voir son app » ou « Faire son bilan » en double');
+    const d=document.createElement('div');d.style.cssText='width:300px;overflow:auto;position:absolute;left:0;top:0';const l0=lundi(0),k=i=>{const q=new Date(l0+'T12:00:00');q.setDate(q.getDate()+7*i);return iso392(q)};
+    d.innerHTML='<table style="width:2400px;table-layout:fixed"><thead><tr><th style="width:100px">S</th>'+[-6,-5,-4,-3,-2,-1,0,1,2,3,4].map(i=>'<th data-k393="'+k(i)+'">'+i+'</th>').join('')+'</tr></thead></table>';document.body.appendChild(d);d.scrollLeft=tdb393(d);const c=d.querySelector('[data-k393="'+l0+'"]').getBoundingClientRect(),r=d.getBoundingClientRect();d.remove();
+    if(c.right>r.right+2||c.right<r.left+50)L.push('le tableau ne s\'ouvre pas sur la semaine en cours');
+    let nb=0;const fc={get storage(){return {from:()=>({createSignedUrls:P=>{nb++;return Promise.resolve({data:P.map(p=>({path:p,signedUrl:p==='ko'?null:'u'+nb+p})),error:null})}})}}};st393(fc);
+    const f=P=>fc.storage.from('bilan-photos').createSignedUrls(P,3600),a=await f(['a','b']),a2=await f(['b','ko','a']);
+    if(nb!==2||a2.data[0].signedUrl!==a.data[1].signedUrl||a2.data[1].signedUrl||a2.data[2].signedUrl!==a.data[0].signedUrl)L.push('liens de photos pas gardés ou mal rangés');
+    return L.length?'v393 : '+L.join(' ; '):''});if(r393)o.push(r393);
+  await p.evaluate(()=>{const x=CO.l.filter(y=>y.email==='b@exemple.com')[0];window._x393=x._ex;x._ex=[{id:9301,exercice:'Squat hack',video_url:'b/execution/1.mp4',cree_le:'2026-12-01T10:00:00Z',note:'série 2 (80 × 7)'},{id:9302,exercice:'Tirage vertical',video_url:'b/execution/2.mp4',cree_le:'2026-12-02T10:00:00Z',corrige_le:'2026-12-03T10:00:00Z',correction:'Coudes bas'}];VF393={em:'b@exemple.com',st:'toutes',ex:'',tri:'anciennes'};cppOuvre('b@exemple.com','videos')});await p.waitForTimeout(300);
+  await p.screenshot({path:path.join(OUT,'v393-videos-1440.png')});await p.evaluate(()=>{CO.l.filter(y=>y.email==='b@exemple.com')[0]._ex=window._x393});
   /* Remplacer depuis la banque */
   await p.evaluate(()=>cppOuvre('b@exemple.com','entr'));await p.waitForTimeout(600);
   const r7=await p.evaluate(async()=>{BQ=[{id:'bx1',n:'Leg curl allongé - Machine',m:'Ischios',mat:'Machine'},{id:'bx2',n:'Tirage vertical - Poulie',m:'Grand dorsal',mat:'Poulie'}];const d=document.querySelector('.cpp'),pe=d.querySelector('.pg-e');const s0=pe.querySelector('[data-pe=s]').value;
@@ -1057,7 +1078,7 @@ for(const W of [390,1280]){const p=await b.newPage({viewport:{width:W,height:900
     if(f.scrollHeight>2.2*innerHeight)o.push('fiche encore trop longue ('+f.scrollHeight+' px)');
     cppOnglet('entr');const rp=document.querySelector('.cpp .pg-rpl');if(!rp||!rp.querySelector('svg')||/Replier/.test(rp.textContent))o.push('pas de petite flèche pour déplier / replier un exercice (Leni 11/12)');cppOnglet('fiche');
     /* v263 (Leni 11/12 23 h 52) : plus d'onglet Fiche, nom = Infos, Messages dans le menu, missions dans Bilan, rappels dans Entraînement, toast visible */
-    {const n=document.querySelector('.cpp'),T=[...n.querySelectorAll('.cpp-o [data-cpp-o]')].map(b=>b.getAttribute('data-cpp-o'));if([...new Set(T)].join()!=='fiche,bilan,tableau,entr,nutri,obj,msg'||T.filter(k=>k==='bilan').length!==2)o.push('menu de l\'élève pas réparti ('+T.join()+')');
+    {const n=document.querySelector('.cpp'),T=[...n.querySelectorAll('.cpp-o [data-cpp-o]')].map(b=>b.getAttribute('data-cpp-o'));if([...new Set(T)].join()!=='fiche,bilan,videos,tableau,entr,nutri,obj,msg'||T.filter(k=>k==='bilan').length!==2)o.push('menu de l\'élève pas réparti ('+T.join()+')');
       if([...n.querySelectorAll('.cpp-o button')].some(b=>/^\s*Fiche\s*$/.test(b.textContent)))o.push('onglet Fiche encore là');
       if(!n.querySelector('[data-cpp-p=bilan] [data-cpp-slot=bilan]')||!/Missions de la semaine/.test(n.querySelector('[data-cpp-p=bilan]').textContent))o.push('missions pas dans Bilan');
       if(!/Prochain point de contrôle : semaine \d+/.test(n.querySelector('[data-cpp-p=entr]').textContent)||n.querySelector('[data-cpp-p=entr] [data-rvs],[data-cpp-p=entr] [data-co=rc-ajout]'))o.push('point de contrôle pas automatique dans Entraînement (Leni 12/12 : toutes les 8 semaines, sans champ)');
