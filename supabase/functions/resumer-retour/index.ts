@@ -21,13 +21,15 @@ const PLAFOND_JOUR = 30;
 const VERSION_ACCORD_MIN = 5; // accord santé version 5 = celui qui cite OpenAI et Anthropic pour les retours vidéo
 
 const consigne = (prenom: string) => `Tu résumes le retour vidéo qu'un coach de musculation (Leni) vient d'enregistrer pour son élève${prenom ? ` ${prenom.slice(0, 40)}` : ""}. Tu as la transcription brute.
-Écris le résumé À LA PLACE de Leni, en le tutoyant : « tu », phrases courtes, naturel, sans emojis, sans titre, sans formule de salutation. Garde les consignes précises (exercices, charges, séries, rythme, repas), rien d'inventé, aucun chiffre qui ne soit pas dans la transcription.
+Écris le résumé À LA PLACE de Leni, en le tutoyant : « tu », phrases courtes, naturel, sans emojis, sans titre, sans formule de salutation. Le résumé fait 1 200 caractères au plus. Garde les consignes précises (exercices, charges, séries, rythme, repas), rien d'inventé, aucun chiffre qui ne soit pas dans la transcription.
 Réponds UNIQUEMENT par un objet JSON, sans texte autour :
 {"resume": "le texte du résumé", "missions": ["une action concrète que Leni demande à l'élève, à la forme impérative"], "a_verifier": ["passage douteux ou chiffre à relire avant l'envoi"]}
 missions : seulement ce que Leni demande clairement de faire (ex. « Filme ton tirage vertical la semaine prochaine »), 6 au plus, liste vide sinon. a_verifier : noms d'exercices, chiffres ou passages santé mal entendus, liste vide sinon.`;
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return rep({});
+  // Sonde : l'app demande seulement « actif ou non » pour montrer ou cacher le bouton. Ne lit rien, n'envoie rien.
+  if (req.headers.get("x-sonde")) return rep({ actif: Deno.env.get("RESUME_RETOUR_ACTIF") === "oui" });
   if (Deno.env.get("RESUME_RETOUR_ACTIF") !== "oui") return rep({ erreur: "desactive" }, 503);
   const cleO = Deno.env.get("OPENAI_API_KEY"), cleA = Deno.env.get("ANTHROPIC_API_KEY");
   if (!cleO || !cleA) return rep({ erreur: "cle_absente" }, 503);
@@ -77,7 +79,7 @@ Deno.serve(async (req) => {
   try {
     const o = JSON.parse(m[0]);
     const liste = (a: unknown, n: number, l: number) => Array.isArray(a) ? a.slice(0, n).map((x) => String(x).slice(0, l)).filter(Boolean) : [];
-    const resume = String(o.resume || "").trim().slice(0, 4000);
+    const resume = String(o.resume || "").trim().slice(0, 1450);
     if (!resume) return rep({ erreur: "illisible" });
     return rep({ ok: true, resume, missions: liste(o.missions, 6, 160), a_verifier: liste(o.a_verifier, 10, 200) });
   } catch { return rep({ erreur: "illisible" }); }
