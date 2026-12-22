@@ -1,5 +1,5 @@
 /* Hors ligne : garde l'app et les fiches en cache. Changer VERSION à chaque mise en ligne. */
-var VERSION='lf-app-v453';
+var VERSION='lf-app-v454';
 /* Bibliothèques à adresse versionnée : cache à part, gardé d'une version de l'app à l'autre (sinon la première ouverture hors ligne après une mise à jour n'a plus Supabase) */
 var LIBS='lf-libs';
 var FICHIERS=['./','index.html','manifest.webmanifest','fonts/outfit-400.woff2','fonts/outfit-600.woff2','fonts/outfit-700.woff2','fonts/outfit-800.woff2','icons/logo-creme.png','icons/icon-192.png'];

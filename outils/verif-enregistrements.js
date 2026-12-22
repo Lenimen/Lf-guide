@@ -2,8 +2,9 @@
    Chaque scénario (outils/enregistrements/scenarios.js) est rejoué trois fois :
    - réseau coupé, puis base qui refuse : l'app doit le dire, et ne jamais finir par « Enregistré » ;
    - en vrai, avec un double clic : la valeur est en base, une seule fois, elle se relit après rechargement et s'affiche de l'autre côté.
-   Usage : node outils/verif-enregistrements.js            (environ deux minutes, 4 parties en parallèle ; dernière ligne « FIN 0 » = tout est bon)
+   Usage : node outils/verif-enregistrements.js            (quelques minutes, 4 parties en parallèle ; dernière ligne « FIN 0 » = tout est bon)
            SEUL="pas|bilan" node outils/verif-enregistrements.js     (seulement les scénarios dont le nom correspond)
+           DEPUIS=50 : seulement les scénarios à partir du 51e
    À chaque nouveau champ ou bouton qui garde une donnée : ajouter une ligne dans scenarios.js.
    La structure de la base vient du dossier partagé (outils/app-lf/enregistrements), jamais du dépôt : après une migration, ajouter le même SQL à la fin de suite.sql dans ce dossier. */
 const KIT=process.env.LF_KIT||'/mnt/project-files/outils/app-lf/enregistrements/',W=process.env.LF_ENR||'/tmp/lf-enr';
@@ -16,12 +17,13 @@ function lance(){
   if(process.getuid()===0)sh('chown postgres '+PG+' '+W+'/sock');
   sh(su(PB+'/initdb -D '+PG+' -A trust -U postgres'));sh(su(PB+'/pg_ctl -D '+PG+' -w -o "-p '+PP+' -k '+W+'/sock -c fsync=off" -l '+PG+'/journal start')+' >/dev/null 2>&1');
   const fin=n=>{try{sh(su(PB+'/pg_ctl -D '+PG+' -m immediate stop'))}catch(e){}try{fs.rmSync(PG,{recursive:true,force:true})}catch(e){}console.log('FIN '+n);process.exit(n?1:0)};
+  const enf=[];['SIGTERM','SIGINT'].forEach(g=>process.on(g,()=>{enf.forEach(c=>c.kill());console.log('arrêté avant la fin');fin(1)}));
   try{const q='psql -h '+W+'/sock -p '+PP+' -U postgres -q ',ici=path.join(__dirname,'enregistrements/');
     const suite=fs.existsSync(KIT+'suite.sql')?fs.readFileSync(KIT+'suite.sql','utf8'):'';
     fs.writeFileSync(W+'/tout.sql',fs.readFileSync(ici+'base.sql')+'\nset check_function_bodies=off;\n'+fs.readFileSync(KIT+'schema.sql','utf8').replace(/,MAINTAIN|MAINTAIN,/g,'')+'\n'+suite+'\ngrant usage on all sequences in schema public to anon,authenticated,service_role;\n'+fs.readFileSync(ici+'graine.sql'));
     const e=cp.spawnSync('bash',['-c',q+'-f '+W+'/tout.sql']).stderr.toString().split('\n').filter(l=>/ERROR/.test(l));if(e.length)console.log('base locale :',e.length,'erreurs,',e[0]);
     for(let i=0;i<NB;i++)sh(q+'-c "create database t'+i+' template postgres"');
-    const nb=SEUL?1:NB,R=[];let reste=nb;for(let i=0;i<nb;i++){const c=cp.spawn(process.execPath,[__filename],{env:Object.assign({},process.env,{LF_PART:i,LF_PARTS:nb,BASE:'t'+i,PORT:String(8850+i),PGPORT:PP})});R[i]='';c.stdout.on('data',d=>R[i]+=d);c.stderr.on('data',d=>R[i]+=d);
+    const nb=Math.max(1,Math.min(NB,require('./enregistrements/scenarios').slice(+process.env.DEPUIS||0).filter(x=>!SEUL||SEUL.test(x.n)).length)),R=[];let reste=nb;for(let i=0;i<nb;i++){const c=cp.spawn(process.execPath,[__filename],{env:Object.assign({},process.env,{LF_PART:i,LF_PARTS:nb,BASE:'t'+i,PORT:String(8850+i),PGPORT:PP})});enf.push(c);R[i]='';c.stdout.on('data',d=>R[i]+=d);c.stderr.on('data',d=>R[i]+=d);
       const t=setTimeout(()=>{R[i]+='\npart '+i+' trop longue, arrêtée';c.kill()},420000);c.on('exit',(k,s)=>{clearTimeout(t);if(--reste)return;const T=R.join('\n');console.log(T.trim());const x=(T.match(/^✗/gm)||[]).length,o=(T.match(/^✓/gm)||[]).length,parts=(T.match(/^part \d+ : \d+ ok/gm)||[]).length;console.log(o+' enregistrements bons, '+x+' à revoir');fin(x+(nb-parts))})}
   }catch(e){console.log(String(e.stderr||e.message).slice(0,600));fin(1)}
 }
@@ -37,7 +39,7 @@ const DIT=/erreur|réessa|réseau|pas (été )?(enregistr|envoy|publi|ajout)|non
  const va=async(p,v)=>{await p.evaluate(v=>{if(v.startsWith('js:'))(0,eval)(v.slice(3));else location.hash='#'+v},v);await p.waitForTimeout(v.startsWith('js:')?1100:900)};
  const prep=async(p,s)=>{if(s.prep)await p.evaluate(j=>(0,eval)('(async()=>{const w=t=>new Promise(r=>setTimeout(r,t));'+j+'})()'),s.prep);await p.waitForTimeout(150)};
  const un=async q=>{const r=await S.db.query(q);return r.rows[0]?String(Object.values(r.rows[0])[0]):null};
- const J=SC.filter((s,i)=>i%+process.env.LF_PARTS===K&&(!SEUL||SEUL.test(s.n)));
+ const J=SC.slice(+process.env.DEPUIS||0).filter(s=>!SEUL||SEUL.test(s.n)).filter((s,i)=>i%+process.env.LF_PARTS===K);
  for(const s of J){const E=[];const bon=x=>x!=null&&(s.re?s.re.test(x):x===s.v);try{
   if(s.avant)await S.db.query(s.avant);
   for(const m of s.seulOk?[]:['coupe','refus']){if(m==='coupe'&&s.sansCoupe||m==='refus'&&s.repare/* la coupure s'est déjà réparée seule */)continue;const p=await ouvre(s.em);await va(p,s.vue);await prep(p,s);const av=await un(s.sql);await p.evaluate(()=>{window.__toasts=[]});const t0=await p.evaluate(()=>document.body.innerText);S.etat.mode=m;
@@ -48,7 +50,7 @@ const DIT=/erreur|réessa|réseau|pas (été )?(enregistr|envoy|publi|ajout)|non
   await p.evaluate(([j,d])=>{const f=()=>(0,eval)('(()=>{'+j+'})()');f();if(d)try{f()}catch(e){}},[s.js,!!s.un]);await p.waitForTimeout(1900);S.etat.mode='ok';
   const x=await un(s.sql);if(!bon(x))E.push('base : '+JSON.stringify(String(x).slice(0,160))+' ; '+(await p.evaluate(()=>window.__toasts.join(' | '))));
   if(s.un){const n=await un(s.un);if(n!==(s.nb||'1'))E.push('double clic : '+n+' lignes')}
-  if(!s.dernier&&!s.sansReste){p=await ouvre(s.em);await va(p,s.vue);if(s.prepRelit)await prep(p,s);await p.waitForTimeout(300);if(s.relit||s.lu||s.v){const r=await p.evaluate(([a,l])=>a?!!(0,eval)(a):LU(l,1),[s.relit,s.lu||s.v]).catch(e=>String(e).slice(0,120));if(r!==true)E.push('pas réaffiché après rechargement '+(r||''))}}
+  if(!s.dernier&&!s.sansReste){p=await ouvre(s.em);await va(p,s.vue);if(s.prepRelit)await prep(p,typeof s.prepRelit==='string'?{prep:s.prepRelit}:s);await p.waitForTimeout(300);if(s.relit||s.lu||s.v){const r=await p.evaluate(([a,l])=>a?!!(0,eval)(a):LU(l,1),[s.relit,s.lu||s.v]).catch(e=>String(e).slice(0,120));if(r!==true)E.push('pas réaffiché après rechargement '+(r||''))}}
   if(s.autre){const q=await ouvre(s.autre.em);await va(q,s.autre.vue);if(s.autre.prep)await prep(q,s.autre);await q.waitForTimeout(400);const r=await q.evaluate(([a,l,t])=>a?!!(0,eval)(a):LU(l,t),[s.autre.relit,s.autre.lu,s.autre.tout]);if(r!==true)E.push('pas visible de l\'autre côté ('+s.autre.em.split('@')[0]+')')}
  }catch(e){E.push('scénario : '+String(e.message).split('\n')[0].slice(0,160))}S.etat.mode='ok';
  for(const q in P){const er=P[q]._err.splice(0).filter(x=>!/40\d|Failed|réglages non relus|42501|missions prépa/.test(x));if(er.length)E.push('JS '+er[0].slice(0,140))}
