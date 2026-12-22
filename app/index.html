@@ -2428,6 +2428,8 @@ body.clair[data-role=coach] .chips input:not(:checked)+span{border-color:rgba(25
 .iu-b{display:block;height:6px;border-radius:9px;background:var(--filet);margin-top:12px;overflow:hidden}.iu-b i{display:block;height:100%;border-radius:9px;background:var(--creme)}
 .iu-kg{flex:none;display:flex;align-items:center;gap:5px;border:1px solid var(--filet);border-radius:12px;padding:0 12px;height:44px;box-sizing:border-box;background:var(--champ,transparent)}.iu-kg #su-poids{all:unset;width:52px;min-width:0;font-size:16px;font-weight:600;text-align:right;color:var(--creme)}.iu-kg input::placeholder{color:var(--doux);opacity:.6;font-weight:400}.iu-kg i{font-style:normal;font-size:14px;color:var(--doux)}.iu-kg:focus-within{border-color:var(--creme)}
 .iu-ok{flex:none;display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:50%;background:var(--creme);color:var(--carte);cursor:pointer}body.clair .iu-ok{background:#192E33;color:#EBE3D0}.iu-ok{transition:transform .1s;touch-action:manipulation}.iu-ok:active{transform:scale(.9)}.iu-ok.en{pointer-events:none}.iu-ok.en svg{display:none}.iu-ok.en::after{content:'';width:18px;height:18px;box-sizing:border-box;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:pjt .7s linear infinite}@keyframes pjt{to{transform:rotate(1turn)}}
+.oo{display:grid;gap:12px}.oo-p{display:grid;gap:14px}.oo-p[hidden]{display:none}.oo-p>p{margin:0;font-size:13px}.oo .seg button small{font-size:12px;font-weight:600;opacity:.75;margin-left:6px}.bi-n .bi-oo{font-size:12px;font-weight:600;color:var(--creme)}.bi-n .bi-oo.al{color:#E8B48A}body.clair .bi-n .bi-oo.al,.cpp .bi-n .bi-oo.al{color:#A4581C}
+.s1{display:grid;gap:24px;margin-top:10px}.iu-pop .s1-l.card{border:1px solid var(--filet)!important}.s1 section{display:block}.s1 h3{margin:0 0 6px!important;font-size:18px}.s1 dl{margin:0}.s1 dl>div{padding:10px 0;border-top:1px solid var(--filet)}.s1 dl>div:first-child{border-top:0;padding-top:0}.s1 dt{font-weight:600}.s1 dd{margin:2px 0 0;font-size:14px;color:var(--doux)}
 .iu-lien{justify-self:start;background:none;border:0;padding:6px 0;margin:4px 0 -8px;font:inherit;font-size:13px;color:var(--doux);text-decoration:none;text-underline-offset:3px;cursor:pointer;position:relative}.iu-lien::after{content:'';position:absolute;inset:-6px -10px}.iu-lien{display:inline-flex;align-items:center}.iu-lien::before{content:"";order:2;width:6px;height:6px;margin-left:7px;border-right:2px solid;border-bottom:2px solid;transform:translateY(-1px) rotate(-45deg)}
 #su-pj{padding:16px 18px;gap:4px}.iu-v .iu-plus{display:none}dialog.iu-pop .iu-lien{display:none}dialog.iu-pop .iu-plus{display:grid;gap:12px;margin-top:14px}.iu-moy{font-size:13px;margin:4px 0 8px}
 /* fenêtre unique : posée autour d'un bloc de la page */
@@ -2578,6 +2580,13 @@ body[data-role=coach]:not(.apercu) .co-tiroir a{position:relative;align-items:ce
 /* FIN INTERFACE 3 */
 
 /* v443 */
+/* étirements et vacuum : photo à côté du texte, plus en pleine largeur (page deux fois moins longue) */
+#fiche-body .card:has(>.et-g){display:flow-root}#fiche-body .et-g{grid-template-columns:repeat(3,minmax(0,200px))}#fiche-body .et-g:has(>:only-child){float:left;grid-template-columns:minmax(0,1fr);width:38%;max-width:200px;margin:4px 16px 4px 0}#fiche-body .et-g:has(>:only-child)~:is(ul,p){overflow:hidden}#fiche-body .card>.et-g~ul{padding-left:18px;margin-top:0}#fiche-body .et-f:only-child figcaption{display:none}
+@media(min-width:760px){#fiche-body .vc-f{max-width:340px;margin-inline:auto}}
+#co-contenu>h2{margin:0 0 12px}.cc-s{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:14px}.cc-s button{display:flex;align-items:center;gap:10px;min-height:56px;padding:8px 12px;border:1px solid var(--filet);border-radius:14px;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}.cc-s b{font-size:22px;line-height:1}.cc-s span{font-size:14px;font-weight:600;line-height:1.25}.cc-s small{display:block;font-size:12px;font-weight:400}.cc-s button[aria-selected=true]{background:#192E33;color:#EBE3D0;border-color:#192E33}body[data-role=coach]:not(.clair) .cc-s button[aria-selected=true]{background:#EBE3D0;color:#192E33}
+#co-contenu .cc-l{border:0;padding:0}#co-contenu .cc-2{display:grid;gap:0 28px;align-items:start}@media(min-width:900px){#co-contenu .cc-2{grid-template-columns:repeat(2,minmax(0,1fr))}}#co-contenu .cc-2>div>.cc-i{border-top:1px solid var(--filet)}.cc-l>[data-cc-tout]{margin-top:12px}
+.cc-o{display:block;font-size:12px;color:var(--doux);margin-bottom:2px}.cc-qd{margin-top:2px;font-size:13px}.cc-qd summary{cursor:pointer;color:var(--doux)}.cc-qd p{margin:6px 0 0;line-height:1.45}.cc376-g>summary small{display:block;font-size:12px;font-weight:400;text-transform:none;letter-spacing:0}
+@media(min-width:900px){.va-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;align-items:start}.va-2>:has(>details[open]){grid-column:1/-1}}#co-valider .va{padding:0;border-top:1px solid var(--filet)}#co-valider .va>details>summary{padding:12px 0}#co-valider .va h4{display:inline;margin:0}#co-valider .va>details[open]{padding-bottom:16px}
 /* étirements : photos recadrées sur le mouvement, sans le grand vide noir du haut */
 #fiche-body .et-f img{aspect-ratio:3/4;object-position:50% 100%}#fiche-body .et-f img:is([src*='4b-'],[src*='5a-'],[src*='5c-']){object-position:50% 25%}
 .hl-n{margin:0 0 12px;font-size:13px}#su-form .sq-s{margin-top:-6px}
@@ -3624,6 +3633,8 @@ function paComm(x){var p=(MOI.eleve&&MOI.eleve.prenom)||'';var d=new Date(x.eche
 function paLigneCopie(lab,val){return '<div class="pa-c"><span class="soft">'+lab+'</span><b>'+esc(val)+'</b><button class="pa-cp" type="button" data-pa-copy="'+esc(val)+'" aria-label="Copier : '+esc(lab)+'" title="Copier"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15H4.5A1.5 1.5 0 0 1 3 13.5v-9A1.5 1.5 0 0 1 4.5 3h9A1.5 1.5 0 0 1 15 4.5V5"/></svg></button></div>'}
 function paBlocVirement(x){return paLigneCopie('IBAN',PA_IBAN)+paLigneCopie('Bénéficiaire',PA_BENEF)+paLigneCopie('Montant',String(+x.montant).replace('.',','))+paLigneCopie('Communication',paComm(x))}
 function paInstr(x){var m=x.moyen;
+  /* le lien Stripe débite tout de suite : pas de bouton avant l'échéance */
+  if(m==='stripe'&&x.lien&&!x.paye_le&&x.echeance&&x.echeance>jourLocal())return '<p class="soft" style="margin:8px 0 0">Le bouton de paiement apparaît le '+esc(jourFr(x.echeance))+'.</p>';
   if(m==='stripe'&&x.lien)return '<a class="btn dark block" href="'+esc(x.lien)+'" target="_blank" rel="noopener">Payer par carte</a>';
   if(m==='stripe')return '<p class="soft" style="margin:8px 0 0">Prélevée automatiquement sur ta carte, tu n\'as rien à faire.</p>';
   if(m==='virement')return '<p class="soft" style="margin:8px 0 4px">Par virement depuis ton app bancaire :</p>'+paBlocVirement(x);
@@ -3732,7 +3743,7 @@ var MOTIFS=[
     {k:'detail', l:'En deux phrases', type:'area'}
   ]},
   {id:'fin', t:'La fin de mon accompagnement', d:'Bilan et suite · 30 min', agenda:'agendaFin', eleve:true, qs:[
-    {k:'suite', l:'Pour la suite, tu penses à quoi ?', type:'chips', o:['Continuer le suivi','Le suivi autonomie','Je ne sais pas encore','Arrêter pour l\'instant']},
+    {k:'suite', l:'Pour la suite, tu penses à quoi ?', type:'chips', o:['Continuer le suivi','Je ne sais pas encore','Arrêter pour l\'instant']},
     {k:'bilan', l:'Ce qui a le mieux marché, ce que tu veux revoir', type:'area'}
   ]}
 ];
@@ -3860,8 +3871,12 @@ function miRow(m){return '<a class="mi-r'+(m.ok?' ok':'')+'" href="'+m.l+'"><spa
 function miBloc(tit,L){var n=L.filter(function(m){return m.ok}).length;return '<div class="card"><div class="eyebrow">'+tit+' · '+n+'/'+L.length+'</div><div class="mi-g" role="img" aria-label="'+n+' sur '+L.length+'"><i style="width:'+(L.length?Math.round(n/L.length*100):0)+'%"></i></div><div class="mi-j">'+L.map(miRow).join('')+'</div></div>'}
 function miAffiche(){var box=$('#mi');if(!box)return;var R=miListe(MI);MI.reste=R.J.filter(function(m){return !m.ok}).length;
   var cm=MI.cm||[],cn=cm.filter(function(m){return m.fait_le}).length;
-  box.innerHTML=miBloc('Aujourd\'hui',R.J)+miBloc('Cette semaine',R.W)+(cm.length?'<div class="card"><div class="eyebrow">Missions de Leni · '+cn+'/'+cm.length+'</div><div class="mi-j">'+cm.map(function(m){return '<label class="mi-l"><input type="checkbox" data-mi-fait="'+m.id+'"'+(m.fait_le?' checked':'')+'><span>'+esc(m.texte)+'</span></label>'}).join('')+'</div></div>':'')+'<div class="card" id="mi-film-c" hidden><div class="eyebrow">Mission vidéo</div><div class="mi-j"></div></div><p class="soft" style="font-size:12px;text-align:center;margin:0">Tout se coche seul quand tu saisis tes données dans l\'app.</p>';box.hidden=false;miFilmDonnees().then(function(F){var fc=$('#mi-film-c');if(!fc||!F)return;$('.mi-j',fc).innerHTML=miFilmHtml(F);fc.hidden=false});if(typeof badgesMaj==='function')badgesMaj()}
-function miRendu(){var box=$('#mi');if(!box)return;var dem=ETAPES.every(function(e){return done[e.id]||e.qui==='Leni'||e.opt})||(MOI.athlete&&MOI.vrai==='coach'),act=(typeof suiviOk==='function'&&suiviOk())||APERCU||MOI.athlete;
+  box.innerHTML=miBloc('Aujourd\'hui',R.J)+miBloc('Cette semaine',R.W)+(cm.length?'<div class="card"><div class="eyebrow">Missions de Leni · '+cn+'/'+cm.length+'</div><div class="mi-j">'+cm.map(function(m){return '<label class="mi-l"><input type="checkbox" data-mi-fait="'+m.id+'"'+(m.fait_le?' checked':'')+'><span>'+esc(m.texte)+'</span></label>'}).join('')+'</div></div>':'')+'<div class="card" id="mi-film-c" hidden><div class="eyebrow">Mission vidéo</div><div class="mi-j"></div></div><p class="soft" style="font-size:12px;text-align:center;margin:0">Tout se coche seul quand tu saisis tes données dans l\'app.</p>';box.hidden=false;miFilmDonnees().then(function(F){var fc=$('#mi-film-c');if(!fc||!F)return;$('.mi-j',fc).innerHTML=miFilmHtml(F);fc.hidden=false});if(typeof badgesMaj==='function')badgesMaj();
+  /* le démarrage replié et les étapes de prépa se posent autour */
+  essaieMuet(dem8Range);essaie(athElPose)}
+/* Mes missions : contenu, puis démarrage replié et rappel des notifications */
+function miRendu(){miCharge();essaieMuet(dem8Range);essaieMuet(nt368Mi)}
+function miCharge(){var box=$('#mi');if(!box)return;var dem=ETAPES.every(function(e){return done[e.id]||e.qui==='Leni'||e.opt})||(MOI.athlete&&MOI.vrai==='coach'),act=(typeof suiviOk==='function'&&suiviOk())||APERCU||MOI.athlete;
   document.body.classList.toggle('mi-ok',!!(dem&&act));var ph=$('#v-demarrer .page-head');if(ph&&dem&&act){$('h1',ph).textContent='Tes missions';$('.lede',ph).textContent='Ce que tu as à faire aujourd\'hui et cette semaine.';$('.eyebrow',ph).textContent='Espace élève · Missions'}
   if(!act){box.hidden=true;return}if(!MI.t)miAffiche();if(!sb||!MOI.email||Date.now()-(MI.t||0)<20000)return;MI.t=Date.now();var e=MOI.email,t=jourLocal(),lu=lundi(0);
   Promise.all([sb.from('programmes').select('type,contenu').eq('email',e).eq('actif',true),sb.from('suivi_jour').select('pas,cardio_min,complements').eq('email',e).eq('jour',t).maybeSingle(),sb.from('mesures').select('jour,poids').eq('email',e).gte('jour',lu),sb.from('seances_log').select('jour,seance').eq('email',e).gte('jour',lu),sb.from('journal_alim').select('kcal,coche').eq('email',e).eq('jour',t),sb.from('bilans').select('semaine_du,seances_obj,cree_le').eq('email',e).order('semaine_du',{ascending:false}).limit(4),sb.from('missions').select('id,texte,fait_le').eq('email',e).eq('semaine_du',lu).order('id')]).then(function(r){MI.cm=(r[6]&&r[6].data)||[];
@@ -4516,7 +4531,8 @@ function accGros(){annRendu();var g=$('#acc-gros');if(!g)return;var ok=MOI.role=
 /* v218 : plus d'onglet Accueil pour l'élève suivi et l'athlète ; ce qui y vivait (annonce, ta prépa, le mot de Leni) s'affiche en tête de Missions */
 function accDeplace(on){var dm=$('#v-demarrer'),ac=$('#v-accueil');if(!dm||!ac)return;var ph=$('.page-head',dm);
   ['#acc-mot','#acc-moi-prepa','#ann'].forEach(function(q){var n=$(q);if(!n)return;if(on){if(n.parentNode!==dm)ph.after(n)}else if(n.parentNode!==ac){var r=q==='#ann'?$('.page-head',ac):q==='#acc-moi-prepa'?$('#acc-gros'):$('#acc-suivi-app');if(r)r.after(n)}});
-  if(on&&['','#','#accueil'].indexOf(location.hash)>=0)location.replace('#demarrer')}
+  if(on&&['','#','#accueil'].indexOf(location.hash)>=0)location.replace('#demarrer');
+  if(on&&document.body.dataset.vue==='suivi')essaie(function(){misTete('suivi')})}
 /* le suivi est ouvert : règlement accepté, faux élève, ou aperçu du coach sur un élève passé dans l'app */
 function suiviOk(){var e=MOI.eleve;return !!(e&&(e.test||(e.bascule&&((APERCU&&MOI.vrai==='coach')||(RG&&RG.accepte&&RG.version>=RG_V)))))}
 function baskRafraichit(){if(!(MOI.eleve&&MOI.eleve.bascule))return;var sa=$('#acc-suivi-app');if(sa)sa.hidden=true;accGros();msgCarte();progCarte();if(/^#suivi/.test(location.hash)&&typeof suiviRendu==='function')suiviRendu()}
@@ -5033,11 +5049,13 @@ var CATS=[['ls','Lifestyle',[['face','Face','De face, bras le long du corps, pie
  ['bb','Bodybuilding',[['bb-face','Quart de tour : face','De face, relâché contrôlé.','bb-face'],['bb-profil-d','Quart de tour : profil droit','Côté droit vers l\'appareil.','bb-profil-1'],['bb-dos','Quart de tour : dos','De dos, relâché contrôlé.','bb-dos'],['bb-profil-g','Quart de tour : profil gauche','Côté gauche vers l\'appareil.','bb-profil-2'],
    ['bb-fdb','Double biceps de face','Bras pliés à hauteur des épaules, biceps contractés.','bb-double-biceps-face'],['bb-front-lat','Front lat spread','Mains sur la taille, dorsaux écartés.','bb-front-lat-spread'],['bb-side-chest','Side chest','De profil, pectoraux et bras contractés.','bb-side-chest'],['bb-side-tri','Side triceps','De profil, bras tendu, triceps contracté.','bb-side-triceps'],['bb-bdb','Double biceps de dos','De dos, bras pliés, dos ouvert.','bb-double-biceps-dos'],['bb-back-lat','Back lat spread','De dos, mains sur la taille, dorsaux écartés.','bb-back-lat-spread'],['bb-abs','Abdos et cuisses','Mains derrière la tête, abdos et cuisses contractés.','bb-abdos-cuisses'],['bb-most-musc','Most muscular','Au choix parmi les 3 versions du guide.','bb-most-muscular']]],
  ['bk','Bikini',[['bk-face','Pose de face','Pose bikini de face.',''],['bk-profil-d','Quart de tour droit','Côté droit vers l\'appareil.',''],['bk-dos','Pose de dos','Pose bikini de dos.',''],['bk-profil-g','Quart de tour gauche','Côté gauche vers l\'appareil.','']]]];
-/* v343 (Leni 16/12 : « Le client peut rajouter + de photos que ceux de sa caté ? ») : onglet « Photos en plus », 3 cases libres pour tout élève */ CATS.push(['plus','Photos en plus',[['plus-1','Photo en plus 1','Une pose libre, un détail, ce que tu veux montrer à Leni.'],['plus-2','Photo en plus 2','Une pose libre, un détail, ce que tu veux montrer à Leni.'],['plus-3','Photo en plus 3','Une pose libre, un détail, ce que tu veux montrer à Leni.']]]);var _poseSvg343=poseSvg;poseSvg=function(id){return _poseSvg343(/^plus-/.test(String(id))?'face':id)};
+/* v343 (Leni 16/12 : « Le client peut rajouter + de photos que ceux de sa caté ? ») : onglet « Photos en plus », 3 cases libres pour tout élève */ CATS.push(['plus','Photos en plus',[['plus-1','Photo en plus 1','Une pose libre, un détail, ce que tu veux montrer à Leni.'],['plus-2','Photo en plus 2','Une pose libre, un détail, ce que tu veux montrer à Leni.'],['plus-3','Photo en plus 3','Une pose libre, un détail, ce que tu veux montrer à Leni.']]]);
 CATS.forEach(function(c){c[2].forEach(function(p){if(!POSES.some(function(x){return x[0]===p[0]}))POSES.push([p[0],c[1]+' · '+p[1],p[2]])})});
 function phInfo(id){for(var i=0;i<CATS.length;i++)for(var j=0;j<CATS[i][2].length;j++)if(CATS[i][2][j][0]===id)return {c:CATS[i],p:CATS[i][2][j]};return null}
 function phCats(){var c=(MOI.eleve&&MOI.eleve.categories)||[];return c.length?c:['ls']}
-function poseEx(id){var f=phInfo(id);if(f&&f.p[3])return '<img class="ph-exi" src="'+PH_CDN+f.p[3]+'.jpg" alt="Pose de Leni" loading="lazy">';var b=id.replace(/^(mp|cp|bb|bk|ls)-/,'').replace(/^p([dg])-bras$/,'profil-$1');return poseSvg(/^(face|dos|profil-d|profil-g)$/.test(b)?b:'face')}
+function poseEx(id){var v=ph387Num(id)&&(PH387.prev[id]||{});
+  if(v)return v.url?'<img class="ph-exi" src="'+esc(v.url)+'" alt="Ta photo de la fois d\'avant" loading="lazy"><i class="ph387-av">La fois d\'avant</i>':poseSvg('face');
+  var f=phInfo(id);if(f&&f.p[3])return '<img class="ph-exi" src="'+PH_CDN+f.p[3]+'.jpg" alt="Pose de Leni" loading="lazy">';var b=id.replace(/^(mp|cp|bb|bk|ls)-/,'').replace(/^p([dg])-bras$/,'profil-$1');return poseSvg(/^(face|dos|profil-d|profil-g)$/.test(b)?b:'face')}
 var BADGE={t:0,bil:null,cor:[]};
 /* v209 (Leni 05/12, modèle Fitbrothers) : le bilan hebdo ne s'ouvre que le jour du bilan (et le lendemain pour rattraper), replié les autres jours avec « À remplir le … ».
    Jour choisi par l'élève : dimanche ou mercredi (reglages.jour_bilan, 0 ou 3), dimanche par défaut. */
@@ -5050,12 +5068,18 @@ function sjNav(){var j=suJ(),d=new Date(jourLocal(j)+'T12:00:00'),lab=j===0?'Auj
   return '<div class="sj-nav"><button type="button" class="sj-nb" data-sjnav="-1" aria-label="Jour précédent"'+(j<=-60?' disabled':'')+'>'+IC_G+'</button><div class="sj-nl"><b>'+esc(t)+'</b><small>'+(lab?esc(lab):'')+(jb?(lab?' · ':'')+'<span class="su-bil-jt">Jour de bilan</span>':'')+(j!==0?(lab||jb?' · ':'')+'<button type="button" class="btn ghost small sj-auj" data-sjnav="0">Revenir à aujourd\'hui</button>':'')+'</small></div><button type="button" class="sj-nb" data-sjnav="1" aria-label="Jour suivant"'+(j>=7?' disabled':'')+'>'+IC_D+'</button></div>'+(j>0?'<p class="soft" style="font-size:12px;margin:4px 0 0">Jour à venir : tu peux préparer ta note ou ton cardio prévu.</p>':j<0?'<p class="soft" style="font-size:12px;margin:4px 0 0">Jour passé : tes changements sont enregistrés pour ce jour-là.</p>':'')}
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-sjnav]');if(!b)return;e.preventDefault();var v=+b.getAttribute('data-sjnav');SU_J=v===0?0:Math.max(-60,Math.min(7,SU_J+v));SU_C=null;suiviRendu()});
 var JB_N=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'];
-function jbJour(){var v=store('lf-jb:'+(MOI.email||''));return v==='3'?3:0}
-function jbOuvert(){var d=new Date().getDay(),j=jbJour();return d===j||d===(j+1)%7}
+/* jour de bilan : mercredi ou dimanche (les deux pour un athlète suivi de près), réglé par Leni */
+function jbJour(){if(b2Moi())return b2Jour(new Date().getDay());var r=MOI.eleve&&MOI.eleve.reglages;
+  if(MOI.role==='eleve'&&r&&typeof r==='object'&&r.jour_bilan!=null)return +r.jour_bilan===3?3:0;
+  return store('lf-jb:'+(MOI.email||''))==='3'?3:0}
+function jbOuvert(){var d=new Date().getDay(),j=jbJour();return (d===j||d===(j+1)%7)&&bmAttendu()}
 /* v253 (Leni 11/12 : « il n'est pas obligé de s'ouvrir uniquement le jour du bilan ») : le formulaire est remplissable tous les jours (pré-remplir, la veille d'un départ, le lendemain).
    Le jour de bilan garde le bloc ouvert et mis en avant. Semaine visée : celle en cours, sauf le lundi pour un bilan du dimanche pas encore envoyé (rattrapage de la semaine passée).
    Brouillon gardé sur le téléphone (lf-bil-br:<email>:<semaine>) jusqu'à l'envoi. */
-function bilSem(bl){var d=new Date().getDay();if(jbJour()===0&&d===1&&!(bl||[]).some(function(b){return b.semaine_du===lundi(-7)}))return lundi(-7);return lundi(0)}
+function bilSem(bl){var lun=new Date().getDay()===1;
+  if(b2Moi())return lun&&!b2Fait(bl)?lundi(-7):lundi(0);
+  if(bmMoi()){bmNote(bl);if(!bmDu(BM412.der,lundi(-7)))return lundi(0)}
+  return lun&&jbJour()===0&&!(bl||[]).some(function(b){return b.semaine_du===lundi(-7)})?lundi(-7):lundi(0)}
 var BIL_SEM=null;function bilBrCle(){return 'lf-bil-br:'+(MOI.email||'')+':'+(BIL_SEM||lundi(0))}
 function bilBrSauve(){var f=$('#su-form');if(!f)return;var o={};$$('[data-sq]',f).forEach(function(l){var i=l.getAttribute('data-sq'),t=l.getAttribute('data-t');if(t==='f')return;if(t==='n5'){var b=$('.on',l);if(b)o[i]=b.textContent;return}if(t==='mens'){var m={};$$('[data-mm]',l).forEach(function(x){if(x.value.trim())m[x.getAttribute('data-mm')]=x.value});if(Object.keys(m).length)o[i]=m;return}var x=$('input,textarea',l);if(x&&x.value.trim())o[i]=x.value});
   try{if(Object.keys(o).length)localStorage.setItem(bilBrCle(),JSON.stringify(o));else localStorage.removeItem(bilBrCle())}catch(x){}}
@@ -5063,12 +5087,13 @@ function bilBrRemet(){var f=$('#su-form');if(!f)return 0;var o=null;try{o=JSON.p
   if(t==='n5'){$$('[data-n5]',l).forEach(function(b){b.classList.toggle('on',b.textContent===v)});return}if(t==='mens'){$$('[data-mm]',l).forEach(function(x){var k=x.getAttribute('data-mm');if(v[k]!=null&&!x.value)x.value=v[k]});return}var x=$('input,textarea',l);if(x&&!x.value)x.value=v});return n}
 function bilBrEfface(){try{localStorage.removeItem(bilBrCle())}catch(x){}}
 document.addEventListener('input',function(e){if(e.target.closest&&e.target.closest('#su-form'))bilBrSauve()});
-function jbProchain(){var d=new Date(),j=jbJour(),k=(j-d.getDay()+7)%7;d.setDate(d.getDate()+k);return JB_N[j]+' '+jourCourt(d)}
-function jbChoix(j){return '<div class="su-jb"><span class="soft">Mon jour de bilan</span><div class="seg" role="group" aria-label="Jour de bilan">'+[[0,'Dimanche'],[3,'Mercredi']].map(function(o){return '<button type="button" data-jb="'+o[0]+'" class="'+(j===o[0]?'on':'')+'">'+o[1]+'</button>'}).join('')+'</div></div>'}
+function jbProchain(){var d=new Date().getDay(),j,l;
+  if(b2Moi()){j=d>=1&&d<=3?3:0;return JB_N[j]+' '+jourCourt(jPlus(jourLocal(),(j-d+7)%7)+'T12:00:00')}
+  j=jbJour();l=bmMoi()?bmLast():null;
+  if(l&&!bmDu(l,lundi(0)))return JB_N[j]+' '+jourCourt(jPlus(l,28+(j===3?2:6))+'T12:00:00');
+  l=new Date();l.setDate(l.getDate()+(j-d+7)%7);return JB_N[j]+' '+jourCourt(l)}
+function jbChoix(j){return '<div class="su-jb"><span class="soft">'+(b2Moi()?'Tes jours de bilan : <b>mercredi et dimanche</b>':'Ton jour de bilan : <b>'+esc(JB_N[j===3?3:0])+'</b>')+'</span></div>'}
 function jbCharge(){if(!sb||!MOI.email||MOI.role!=='eleve')return;bm412Charge();sb.from('reglages').select('jour_bilan').eq('email',MOI.email).maybeSingle().then(function(r){var v=r&&r.data&&r.data.jour_bilan!=null?String(r.data.jour_bilan):null;if(v!==null&&v!==String(jbJour())){store('lf-jb:'+MOI.email,v);if(typeof badgesMaj==='function')badgesMaj(1);if(SU_ONG==='bilan'&&$('#su-bil'))suiviRendu()}},function(){})}
-document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-jb]');if(!b)return;var v=b.getAttribute('data-jb');store('lf-jb:'+(MOI.email||''),v);
-  if(sb&&MOI.email&&!APERCU)sb.from('reglages').upsert({email:MOI.email,jour_bilan:+v,maj_le:new Date().toISOString()}).then(function(r){if(r&&r.error)toast('Jour non enregistré, réessaie');else toast('Jour de bilan : '+JB_N[+v])},function(){toast('Jour non enregistré, réessaie')});
-  if(typeof badgesMaj==='function')badgesMaj(1);suiviRendu()});
 /* v208 (Leni 05/12 : « un endroit où répertorier comme moi les vidéos d'exécution par exo et ordre chrono avec leurs corrections » ; « juste un (1) sur son app mais pas de notifs ») :
    onglet Bilan de l'élève, carte « Mes vidéos et corrections » (groupées par exercice, de la plus ancienne à la plus récente) et « Mes bilans passés ».
    Nouvelle correction = pastille sur l'onglet Bilan, effacée quand l'élève ouvre la carte. Aucune notification push. */
@@ -5095,7 +5120,17 @@ document.addEventListener('click',function(e){var t=e.target.closest&&e.target.c
 function misPlace(v){var suivi=MOI.role==='eleve'&&(document.body.classList.contains('suivi')||MOI.athlete),b=misBox();if(!b)return;
   if(v==='suivi'&&suivi&&SU_ONG==='bilan'){var vs=$('#v-suivi'),h0=$('.page-head',vs);/* v431 : les 14 premiers jours, les missions passent en premier */var d0=MOI.eleve&&Date.parse(MOI.eleve.date_debut),t0=!MOI.athlete&&d0&&Date.now()-d0<14*864e5;if(t0){if(h0&&h0.nextElementSibling!==b)h0.after(b)}else if(b.parentNode!==vs||b.previousElementSibling===h0)vs.appendChild(b);b.classList.toggle('mis-t0',!!t0);if(!$('.mis-t',b))b.insertAdjacentHTML('afterbegin','<button type="button" class="mis-t" aria-haspopup="dialog"><b>Mes missions</b><small class="mis-n soft"></small><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>');b.classList.add('mis-pli');autoEtapes();miRendu();misCompte(b);if(window.badgesMaj)badgesMaj()}
   else if(v==='suivi'){b.hidden=true}
-  else if(v==='demarrer'){b.classList.remove('mis-pli');var d=$('#v-demarrer'),h=$('.page-head',d);if(b.parentNode!==d){if(h)h.after(b);else d.appendChild(b)}var t=$('.mis-t',b);if(t)t.remove();b.hidden=false}}
+  else if(v==='demarrer'){b.classList.remove('mis-pli');var d=$('#v-demarrer'),h=$('.page-head',d);if(b.parentNode!==d){if(h)h.after(b);else d.appendChild(b)}var t=$('.mis-t',b);if(t)t.remove();b.hidden=false}
+  s1Pose(b)}
+/* v440 (oui de Leni, 22/12) : « Ta première semaine », en première ligne de Mes missions, jusqu'à 14 jours après le début du suivi. Les étapes à cocher restent dans les missions, elles ne sont pas répétées ici. */
+function s1Ok(){var e=MOI.eleve,d=e&&e.date_debut&&String(e.date_debut).slice(0,10);if(MOI.role!=='eleve'||!e||e.qe_ancien||MOI.reserve)return false;return d?jourLocal()<jPlus(d,14):ETAPES.some(function(z){return !done[z.id]})}
+function s1Pose(b){var l=$('.s1-l',b);if(typeof iuLigne!=='function')return;if(!s1Ok()){if(l)l.remove();return}if(l)return;var t=$('.mis-t',b),h=iuLigne('data-s1','Ta première semaine','Ce que tu reçois, ce que tu fais, quand je te réponds').replace('card iu-k','card iu-k s1-l');if(t)t.insertAdjacentHTML('afterend',h);else b.insertAdjacentHTML('afterbegin',h)}
+function s1Ouvre(){var j=jbJour(),li=function(L){return '<dl>'+L.map(function(q){return '<div><dt>'+q[0]+'</dt><dd>'+q[1]+'</dd></div>'}).join('')+'</dl>'},n=document.createElement('div'),z=document.createElement('div');n.className='s1';
+  n.innerHTML='<section><h3>Ce que tu reçois</h3>'+li([['Ton message d\'accueil','Sur WhatsApp, dès que tu écris « LF START ».'],['Ta vidéo perso','Le mardi ou le samedi, une fois ton questionnaire rempli. Je t\'explique ton programme, ta diète et l\'objectif de tes 4 premières semaines.'],['Ton programme et ta diète','Dans Séance et Nutrition. Tu démarres le lendemain de la vidéo.']])+'</section>'+
+    '<section><h3>Ce que tu fais</h3>'+li([['Avant de démarrer','Tes étapes, dans l\'ordre, dans Mes missions.'],['Le premier jour','Tes photos de départ le matin à jeun, puis ta première séance.'],['Chaque jour','Ta pesée à jeun, tes repas et ta journée. À la salle, note chaque série.'],['Tes vidéos','Filme une série de chaque exercice, une fois par semaine. Je corrige ton exécution.'],['Ton jour de bilan','Le '+JB_N[j].toLowerCase()+'. Tu peux le remplir avant, il reste gardé jusqu\'à l\'envoi.']])+'</section>'+
+    '<section><h3>Quand je te réponds</h3>'+li([['Après ta vidéo perso','Réponds à mes 3 questions sur WhatsApp. J\'ajuste ton plan sous 48 h.'],['Après ton bilan','Je te réponds en vidéo le '+(j===3?'jeudi':'lundi')+'.'],['Sur WhatsApp','Sous 24 h en semaine.'],['Sans nouvelles de toi','Après 3 jours sans échange, c\'est moi qui t\'écris.']])+'</section>';
+  z.hidden=true;$('#v-suivi').appendChild(z);iuFerme();z.hidden=false;z.appendChild(n);iuOuvre('Ta première semaine',[n],null,function(){z.remove()})}
+document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('[data-s1]'))s1Ouvre()});
 function badgesMaj(force){var el=MOI.role==='eleve'&&MOI.email;var rest=el?ETAPES.filter(function(e){return !done[e.id]&&e.qui!=='Leni'}).length:0;
   pastille($('.tabs a[data-tab="demarrer"] .ti'),rest||(document.body.classList.contains('mi-ok')?MI.reste||0:0));pastille($('#v-accueil .grid2.acces a[href="#demarrer"] .ico'),rest);
   var we=typeof jbOuvert==='function'?jbOuvert():[0,6].indexOf(new Date().getDay())>=0,ok=el&&((typeof suiviOk==='function'&&suiviOk())||!!(APERCU&&MOI.vrai==='coach'));
@@ -5115,9 +5150,18 @@ document.addEventListener('click',function(e){if(e.target.closest&&e.target.clos
   document.addEventListener('pointercancel',function(){if(G){G.g.classList.remove('glisse');G=null}},true)})();
 new MutationObserver(function(){if(document.querySelector('.seg:not([style])'))segMaj();$$('.su-n5[data-haut]:not([data-h])').forEach(function(g){g.setAttribute('data-h','1');var i=document.createElement('i');i.className='n5-h';i.textContent=g.getAttribute('data-haut');g.appendChild(i)})}).observe(document.body,{childList:true,subtree:true});
 /* Les questions « (photo) » du modèle sont remplacées par la grille des poses (un champ fichier générique n'était jamais envoyé) */
-function suQsFiltre(Q,av){return (Q||[]).filter(function(q){return !/\(photo\)/.test(q)&&(av||!/digestion|faim|satiété|fc repos/i.test(q))})}
+function suQsFiltre(Q,av){var L=(Q||[]).filter(function(q){return !/\(photo\)/.test(q)&&(av||!/digestion|faim|satiété|fc repos/i.test(q))});
+  /* pas, faim, congestion et repas non traqués : ajoutés d'office après les séances (Leni peut retirer les pas élève par élève) */
+  if(!L.some(function(q){return /^séances/i.test(q)})||L.some(function(q){return /pas par|nombre de pas|^pas\b/i.test(q)}))return L;
+  var i=-1;L.forEach(function(q,k){if(/^séances/i.test(q))i=k});L.splice(i>=0?i+1:Math.min(1,L.length),0,'Pas par jour en moyenne');
+  /* v389 (Leni 20/12, après la comparaison avec le Sheet de Flow) : faim, congestion et repas non traqués actives d'office pour tous, juste après les pas */
+  var j=L.indexOf('Pas par jour en moyenne')+1,aj=[];
+  if(!L.some(function(q){return /faim|satiété/i.test(q)}))aj.push('Faim (1-5)');
+  if(!L.some(function(q){return /congestion/i.test(q)}))aj.push('Congestion à l\'entraînement (1-5)');
+  if(!L.some(function(q){return /non traqu/i.test(q)}))aj.push('Repas non traqués cette semaine');
+  L.splice.apply(L,[j,0].concat(aj));return L}
 /* Aperçu de chaque pose : silhouette dessinée (pas de photo d'un tiers), de face, de dos ou de profil */
-function poseSvg(id){id=({'abs':'abs-thighs','vacuum':'face','libre':'face','side-chest':'side-chest'})[String(id).replace(/^(mp|cp|bb|bk|ls)-/,'').replace(/^p([dg])-bras$/,'profil-$1')]||String(id).replace(/^(mp|cp|bb|bk|ls)-/,'').replace(/^p([dg])-bras$/,'profil-$1');var dos=/^(dos|bdb|back-lat)$/.test(id),pro=/^(profil-d|profil-g|side-chest|side-tri)$/.test(id),A={face:[[28,55,27,77]],dos:[[28,55,27,77]],fdb:[[13,33,15,14]],bdb:[[13,33,15,14]],'front-lat':[[17,47,40,66]],'back-lat':[[17,47,40,66]],hoh:[[21,51,41,70]],'most-musc':[[27,57,46,63]],crab:[[24,55,44,62]],'abs-thighs':[[19,17,43,11]]}[id],
+function poseSvg(id){if(/^plus-/.test(String(id)))id='face';id=({'abs':'abs-thighs','vacuum':'face','libre':'face','side-chest':'side-chest'})[String(id).replace(/^(mp|cp|bb|bk|ls)-/,'').replace(/^p([dg])-bras$/,'profil-$1')]||String(id).replace(/^(mp|cp|bb|bk|ls)-/,'').replace(/^p([dg])-bras$/,'profil-$1');var dos=/^(dos|bdb|back-lat)$/.test(id),pro=/^(profil-d|profil-g|side-chest|side-tri)$/.test(id),A={face:[[28,55,27,77]],dos:[[28,55,27,77]],fdb:[[13,33,15,14]],bdb:[[13,33,15,14]],'front-lat':[[17,47,40,66]],'back-lat':[[17,47,40,66]],hoh:[[21,51,41,70]],'most-musc':[[27,57,46,63]],crab:[[24,55,44,62]],'abs-thighs':[[19,17,43,11]]}[id],
   st='fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"',h='<circle cx="50" cy="15" r="9" fill="currentColor"/>',jb='',br='';
   if(pro){var bp={'profil-d':[[52,55,53,77]],'profil-g':[[52,55,53,77]],'side-chest':[[60,52,67,43],[57,53,63,45]],'side-tri':[[45,55,42,75],[60,51,47,60]]}[id];
     h+='<path d="M57 13l5 3-5 2z" fill="currentColor"/><path d="M44 29h14l-2 41H46z" fill="currentColor" opacity=".35"/>';
@@ -5132,15 +5176,34 @@ function phVoir(id){var p=POSES.filter(function(x){return x[0]===id})[0];if(!p)r
   o.innerHTML='<div class="ph-ov-c"><b>'+esc(p[1])+'</b><div class="ph-ov-i">'+(x&&x.url?'<img src="'+esc(x.url)+'" alt="Ta photo"><span class="ph-ov-ex">'+poseEx(id)+'</span>':poseEx(id))+'</div><p>'+esc(p[2])+'</p><label class="btn block">'+(x&&x.url?'Remplacer la photo':'Ajouter la photo')+'<input type="file" accept="image/*" data-php="'+id+'" class="ph-in"></label><button type="button" class="lien" data-phx style="margin-top:10px">Fermer</button></div>';document.body.appendChild(o)}
 document.addEventListener('click',function(e){var v=e.target.closest&&e.target.closest('[data-phv]');if(v){phVoir(v.getAttribute('data-phv'));return}var o=e.target.closest&&e.target.closest('.ph-ov');if(o&&(e.target===o||e.target.closest('[data-phx]')))o.remove()});
 document.addEventListener('change',function(e){var o=e.target.closest&&e.target.closest('.ph-ov');if(o&&e.target.hasAttribute('data-php'))setTimeout(function(){o.remove()},0)});
-function poseNom(id){var p=POSES.filter(function(x){return x[0]===id})[0];return p?p[1]:id}
+/* cases « Photo en plus » de l'élève (<cat>-x<n>) ; prev : la même case la fois d'avant */
+var PH387={prev:{},n:{}};
+function ph387Num(id){var m=String(id||'').match(/^([a-z]+)-x(\d+)$/);return m?{c:m[1],i:+m[2]}:null}
+function ph387Poses(c){var s={};Object.keys(PH387.prev).concat(Object.keys(PH)).forEach(function(k){var m=ph387Num(k);if(m&&m.c===c)s[m.i]=1});
+  var nums=Object.keys(s).map(Number),n=Math.max(nums.length?Math.max.apply(null,nums):0,PH387.n[c]||0),L=[];for(var i=1;i<=n;i++)L.push(i);return L}
+function ph387Nom(c,i){var C=CATS.filter(function(k){return k[0]===c})[0];return (C?C[1]+' · ':'')+'Pose en plus '+i}
+function ph387Reg(c,i){var id=c+'-x'+i;if(!POSES.some(function(x){return x[0]===id}))POSES.push([id,ph387Nom(c,i),'La pose en plus de ton choix. Refais-la pareil chaque semaine : même angle, même distance.']);return id}
+function poseNom(id){var m=ph387Num(id),p=!m&&POSES.filter(function(x){return x[0]===id})[0];return m?ph387Nom(m.c,m.i):p?p[1]:id}
 function phTuile(p){var x=PH[p[0]];return '<button type="button" class="ph-t'+(x?' ok':'')+'" data-phv="'+p[0]+'"><span class="ph-i">'+(x&&x.url?'<img src="'+esc(x.url)+'" alt="">':(x&&x.envoi?'Envoi…':poseEx(p[0])+'<em>+</em>'))+'</span><b>'+(x&&x.url?'✓ ':'')+esc(p[1])+'</b><small>'+esc(p[2])+'</small></button>'}
-function phBloc(){var mes=phCats(),o=PH_ONG&&CATS.some(function(c){return c[0]===PH_ONG})?PH_ONG:mes[0],C=CATS.filter(function(c){return c[0]===o})[0],a=mes.indexOf(o)>=0,nb0=function(c){return c[2].filter(function(p){return PH[p[0]]}).length};
-  return '<div class="q" style="margin-top:12px"><span>Photos de la semaine</span><p class="soft" style="font-size:12px;margin:2px 0 6px">Une photo par case. Touche une case pour voir la pose, puis ajoute ta photo. Même lumière, même endroit et même distance chaque semaine.</p>'+
-  '<div class="ph-ong" role="tablist">'+CATS.map(function(c){var m=mes.indexOf(c[0])>=0,n=nb0(c);return '<button type="button" role="tab" data-phong="'+c[0]+'" aria-selected="'+(c[0]===o)+'" class="'+(c[0]===o?'on':'')+(m?' mien':'')+'">'+esc(c[1])+(n?' <i>'+n+'</i>':'')+'</button>'}).join('')+'</div>'+
-  '<p class="soft ph-oblig">'+(a?(PH_DEM?'Ta catégorie : ces photos sont demandées cette semaine.':'Ta catégorie.'):'Facultatif : ajoute ces poses si tu veux.')+'</p><div class="ph-g">'+C[2].map(phTuile).join('')+'</div></div>'}
+/* le tuto de Leni, ouvert tant que l'élève ne l'a pas lancé */
+var PH384_U='https://cdn.jsdelivr.net/gh/lenimen/lf-guide@main/media/tuto-photos-bilan';
+function phTuto(){var vu=false;essaieMuet(function(){vu=localStorage.getItem('lf-ph388-vu')==='1'});
+  return '<details class="ph388-tuto"'+(vu?'':' open')+'><summary>Comment prendre tes photos</summary><div class="ph384"><video controls playsinline preload="none" poster="'+PH384_U+'.jpg" src="'+PH384_U+'.mp4"></video><small>Le tuto de Leni : comment prendre tes photos</small></div></details>'}
+/* photos de la semaine : tuto, catégories, une case par pose, puis les poses en plus */
+function phBloc(){var mes=phCats(),K=CATS.filter(function(c){return c[0]!=='plus'}),o=K.some(function(c){return c[0]===PH_ONG})?PH_ONG:mes[0],C=CATS.filter(function(c){return c[0]===o})[0],a=mes.indexOf(o)>=0,nb0=function(c){return c[2].filter(function(p){return PH[p[0]]}).length};
+  return '<div class="q" style="margin-top:12px"><span>Photos de la semaine</span><p class="soft" style="font-size:12px;margin:2px 0 6px">Une photo par case. Touche une case pour voir la pose, puis ajoute ta photo. Même lumière, même endroit et même distance chaque semaine.</p>'+(MOI.role==='eleve'?phTuto():'')+
+  '<div class="ph-ong" role="tablist">'+K.map(function(c){var m=mes.indexOf(c[0])>=0,n=nb0(c);return '<button type="button" role="tab" data-phong="'+c[0]+'" aria-selected="'+(c[0]===o)+'" class="'+(c[0]===o?'on':'')+(m?' mien':'')+'">'+esc(c[1])+(n?' <i>'+n+'</i>':'')+'</button>'}).join('')+'</div>'+
+  '<p class="soft ph-oblig">'+(a?(PH_DEM?'Ta catégorie : ces photos sont demandées cette semaine.':'Ta catégorie.'):'Facultatif : ajoute ces poses si tu veux.')+'</p><div class="ph-g">'+C[2].map(phTuile).join('')+
+  ph387Poses(o).map(function(i){var id=ph387Reg(o,i);return phTuile(POSES.filter(function(x){return x[0]===id})[0])}).join('')+
+  '<button type="button" class="ph-t ph387-aj" data-ph387="'+esc(o)+'"><span class="ph-i"><em>+</em></span><b>Photo en plus</b><small>Une pose en plus dans ta catégorie (ex. une pose que tu travailles).</small></button></div></div>'}
 function phRendu(){var b=$('#su-phb');if(b)b.innerHTML=phBloc()}
 document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-phong]');if(!t)return;PH_ONG=t.getAttribute('data-phong');phRendu()});
-function phCharge(){if(!sb||!sb.storage||!MOI.email||!$('#su-phb'))return;sb.from('photos_bilan').select('pose,chemin').eq('email',MOI.email).eq('semaine_du',lundi(0)).then(function(r){var L=(r&&r.data)||[];if(!L.length)return;sb.storage.from('bilan-photos').createSignedUrls(L.map(function(x){return x.chemin}),3600).then(function(u){var U=(u&&u.data)||[];L.forEach(function(x,i){PH[x.pose]={chemin:x.chemin,url:U[i]&&U[i].signedUrl}});phRendu()})},function(){})}
+/* mes photos de la semaine ; puis les poses en plus des semaines d'avant, montrées en repère */
+function phCharge(){if(!sb||!sb.storage||!MOI.email)return;
+  var liens=function(L,range){if(L.length)sb.storage.from('bilan-photos').createSignedUrls(L.map(function(x){return x.chemin}),3600).then(function(u){var U=(u&&u.data)||[];L.forEach(function(x,i){range(x,U[i]&&U[i].signedUrl)});phRendu()},function(){})};
+  if($('#su-phb'))sb.from('photos_bilan').select('pose,chemin').eq('email',MOI.email).eq('semaine_du',lundi(0)).then(function(r){liens((r&&r.data)||[],function(x,u){PH[x.pose]={chemin:x.chemin,url:u}})},function(){});
+  essaieMuet(function(){sb.from('photos_bilan').select('pose,chemin,semaine_du').eq('email',MOI.email).lt('semaine_du',lundi(0)).like('pose','%-x%').order('semaine_du',{ascending:false}).limit(60).then(function(q){var vus={};
+    liens(((q&&q.data)||[]).filter(function(x){return ph387Num(x.pose)&&!vus[x.pose]&&(vus[x.pose]=1)}),function(x,u){PH387.prev[x.pose]={url:u,sem:x.semaine_du}})},function(){})})}
 document.addEventListener('change',function(e){var i=e.target.closest&&e.target.closest('[data-php]');if(!i||!i.files||!i.files[0])return;var pose=i.getAttribute('data-php'),fi=i.files[0];if(!sb||!sb.storage){toast('Envoi indisponible');return}
   PH[pose]={envoi:1};phRendu();reduit392(fi).then(function(fr){var ch;fi=fr;
   var ext=((fi.name||'').split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'')||'jpg';ch=MOI.email+'/'+lundi(0)+'/'+pose+'-'+Date.now()+'.'+ext;
@@ -5695,7 +5758,7 @@ var JB_C=0;function suiviRendu(){sbEcoute();assEleve();if(!JB_C&&MOI.role==='ele
     if(!(MOI.role==='eleve'&&MOI.email&&sb)){box.innerHTML=hab;return}
     sb.from('programmes').select('nom,version,contenu,type').eq('email',MOI.email).eq('type','entrainement').eq('actif',true).order('version',{ascending:false}).limit(1).then(function(r){var pe=r&&r.data&&r.data[0];box.innerHTML=(pe?progLecture(pe):'')+hab},function(){box.innerHTML=hab});return}
   var em=MOI.email,suC=SU_C&&SU_C.em===em&&SU_C.j===suJ()&&Date.now()-SU_C.t<90000;if(!suC&&!SU_DOUX)box.innerHTML='<p class="soft">Chargement…</p>';SU_DOUX=0;
-  (suC?Promise.resolve(SU_C.r):Promise.all([sb.from('modeles_bilan').select('*').order('id'),sb.from('programmes').select('*').eq('email',em).order('version',{ascending:false}),sb.from('executions').select('*').eq('email',em).order('cree_le',{ascending:false}),sb.from('mesures').select('*').eq('email',em).order('jour'),sb.from('seances_log').select('id,jour,seance,exercice,series,cree_le,reglage,note,lieu').eq('email',em).order('jour',{ascending:false}).order('cree_le',{ascending:false}).limit(1000),sb.from('suivi_jour').select('*').eq('email',em).eq('jour',jourLocal(suJ())).maybeSingle(),sb.from('bilans').select('id,semaine_du,reponse,traite_le,poids,seances').eq('email',em).order('semaine_du',{ascending:false}).limit(60),schPrudent(sb.from('profil_nutri').select('sexe').eq('email',em).maybeSingle()),schPrudent(sb.from('cycle_regles').select('id,debut,fin').eq('email',em).order('debut',{ascending:false}).limit(24)),schPrudent(sb.from('suivi_jour').select('moral').eq('email',em).limit(1)),schPrudent(sb.from('recharge_modes').select('id,debut,fin').eq('email',em).lte('debut',jourLocal()).gte('fin',jourLocal()).limit(1)),schPrudent(sb.from('recharge_reponses').select('id,type,cree_le').eq('email',em).eq('jour',jourLocal()).order('cree_le',{ascending:false})),schPrudent(sb.from('journal_alim').select('cree_le').eq('email',em).eq('jour',jourLocal()).eq('coche',true).order('cree_le',{ascending:false}).limit(1))]).then(function(r){if(!r.some(function(x){return x&&x.error}))SU_C={em:em,t:Date.now(),r:r,j:suJ()};return r})).then(function(r){
+  (suC?Promise.resolve(SU_C.r):Promise.all([sb.from('modeles_bilan').select('*').order('id'),sb.from('programmes').select('*').eq('email',em).order('version',{ascending:false}),sb.from('executions').select('*').eq('email',em).order('cree_le',{ascending:false}),sb.from('mesures').select('*').eq('email',em).order('jour'),sb.from('seances_log').select('id,jour,seance,exercice,series,cree_le,reglage,note,lieu').eq('email',em).order('jour',{ascending:false}).order('cree_le',{ascending:false}).limit(1000),sb.from('suivi_jour').select('*').eq('email',em).eq('jour',jourLocal(suJ())).maybeSingle(),sb.from('bilans').select('id,semaine_du,reponse,traite_le,poids,seances').eq('email',em).order('semaine_du',{ascending:false}).limit(60),schPrudent(sb.from('profil_nutri').select('sexe').eq('email',em).maybeSingle()),schPrudent(sb.from('cycle_regles').select('id,debut,fin').eq('email',em).order('debut',{ascending:false}).limit(24)),schPrudent(sb.from('suivi_jour').select('moral').eq('email',em).limit(1)),schPrudent(sb.from('recharge_modes').select('id,debut,fin').eq('email',em).lte('debut',jourLocal()).gte('fin',jourLocal()).limit(1)),schPrudent(sb.from('recharge_reponses').select('id,type,cree_le').eq('email',em).eq('jour',jourLocal()).order('cree_le',{ascending:false})),schPrudent(sb.from('journal_alim').select('cree_le').eq('email',em).eq('jour',jourLocal()).eq('coche',true).order('cree_le',{ascending:false}).limit(1)),schPrudent(sb.from('suivi_jour').select('*').eq('email',em).gte('jour',jourLocal(-6)))]).then(function(r){if(!r.some(function(x){return x&&x.error}))SU_C={em:em,t:Date.now(),r:r,j:suJ()};return r})).then(function(r){
     SCH.moral=!(r[9]&&r[9].absent);SCH.recharge=!(r[10]&&r[10].absent);var RCM=(r[10]&&r[10].data&&r[10].data[0])||null;SCH.cycle=!(r[8]&&r[8].absent);var SEXF=!!(r[7]&&r[7].data&&r[7].data.sexe==='f'),CY=(r[8]&&r[8].data)||[];
     var mo=((r[0].data||[])[0])||{questions:[]},pg=r[1].error?hlLit('pg',em)||[]:r[1].data||[],ex=r[2].data||[],me=pqMele(r[3].data||[]),bl=rgBl(r[6].data||[]),sjj=r[5].data||{},SLx=r[4].data||[],fait=b2Moi()?(BIL_SEM=bilSem(bl),b2Fait(bl)):bl.some(function(b){return b.semaine_du>=(BIL_SEM=bilSem(bl))}),rep=bl.filter(function(b){return b.reponse||b.retour_url})[0];
     if(!r[1].error){if(MOI.role!=='coach')exaPose(pg);hlGarde('pg',pg.filter(function(p){return p.actif!==false}))}var pes=progActifs(pg,'entrainement'),pns=progActifs(pg,'nutrition'),pe=progChoisi(pes,'lf-prog-choisi'),pn=progChoisi(pns,'lf-diete-choisie');RG_SL=SLx;RG_PE=pe||null;
@@ -5706,9 +5769,10 @@ var JB_C=0;function suiviRendu(){sbEcoute();assEleve();if(!JB_C&&MOI.role==='ele
     var champ=function(q,i){var t=/^mensurations/i.test(q)?'mens':/\(1-5\)/.test(q)?'n5':(/\((photo|vidéo)\)/.test(q)?'f':(/\((kg|%)\)|séances|pas par|minutes/i.test(q)?'nb':'tx'));
       return '<label class="q" data-sq="'+i+'" data-t="'+t+'"'+(/^libido|nourriture|\(facultatif\)/i.test(q)?' data-opt="1"':'')+'><span>'+esc(q.replace(/\s*\((1-5|photo|vidéo)\)/,''))+'</span>'+
         (t==='mens'?'<div class="su-mens">'+MENS_C.map(function(c){return '<label><small>'+c[1]+'</small><input type="text" inputmode="decimal" data-mm="'+c[0]+'" data-ml="'+c[1]+'" placeholder="'+c[2]+'" aria-label="'+c[1]+' en cm"></label>'}).join('')+'</div><small class="soft" style="display:block;font-size:12px;margin-top:4px">Facultatif. Au mètre ruban, le matin à jeun. Le guide te montre où mesurer.</small>':t==='n5'?'<div class="su-n5'+(/faim|stress|digestion/i.test(q)?' inv':'')+'" data-bas="'+(/^libido/i.test(q)?'basse':/nourriture/i.test(q)?'difficile':'faible')+'" data-haut="'+(/^libido/i.test(q)?'haute':/nourriture/i.test(q)?'sereine':'élevé')+'">'+[1,2,3,4,5].map(function(n){return '<button type="button" data-n5="'+n+'">'+n+'</button>'}).join('')+'</div>'+(/^libido|nourriture/i.test(q)?'<small class="soft" style="display:block;font-size:12px;margin-top:4px">Facultatif, vu par Leni seul.</small>':''):t==='f'?'<input type="file" accept="'+(/vidéo/.test(q)?'video/*':'image/*')+'" multiple>':t==='nb'?(/^poids/i.test(q)&&moyB?'<input type="text" inputmode="decimal" value="'+String(Math.round(moyB*10)/10).replace('.',',')+'"><small class="soft" style="display:block;font-size:12px;margin-top:4px">Moyenne de tes '+pB.length+' pesée'+(pB.length>1?'s':'')+' des 7 derniers jours, calculée toute seule.</small>':(/^séances/i.test(q)&&seB?'<input type="text" inputmode="decimal" value="'+seB+'"><small class="soft" style="display:block;font-size:12px;margin-top:4px">Compté tout seul depuis ton carnet (7 derniers jours).</small>':'<input type="text" inputmode="decimal" placeholder="'+(/^séances/i.test(q)?'Ex. 4 / 5':/%/.test(q)?'Ex. 90':/pas/i.test(q)?'Ex. 9000':/minutes/i.test(q)?'Ex. 30':'Ex. 79,2')+'">')):'<textarea maxlength="600"></textarea>')+'</label>'};
+    OO=fait||bmMoi()?null:ooMoy(bsJours(null,{sj:(r[13]&&r[13].data)||[],log:SLx,pn:pn?[pn]:[]},jourLocal(-6),jourLocal()));
     setTimeout(suDieteAuto,0);
     var jb=jbJour(),jbRet=BIL_SEM<lundi(0),jbOk=jbOuvert()&&!(jb===0&&new Date().getDay()===1&&!jbRet),jbP=jbProchain();
-    var bil='<details class="card su-bil'+(jbOk&&!fait?' su-bil-j':'')+'" id="su-bil"'+((jbOk||jbRet)&&!fait?' open':'')+'><summary><span class="eyebrow">'+(bmMoi()?'Bilan du mois':'Bilan de la semaine')+'</span>'+(fait?'<small class="su-bil-t">Envoyé ✓</small>':jbRet?'<small class="su-bil-t su-bil-jt">À envoyer aujourd\'hui</small>':jbOk?'<small class="su-bil-t su-bil-jt">Jour de bilan</small>':'<small class="su-bil-t">Pour le '+jbP+' · ouvrable dès maintenant</small>')+'</summary>'+(rep?'<p class="bi-ia" style="margin-top:8px"><em>La réponse de Leni · semaine du '+jourCourt(rep.semaine_du)+'</em>'+esc(rep.reponse||'')+rgRetourLien(rep)+'</p>':'')+jbChoix(jb)+(fait?'<p class="soft" style="margin:6px 0 0">Leni te répond en vidéo sous 24 h.</p>':(jbRet?'<p class="soft" style="margin:6px 0 0">Bilan de la semaine du '+jourCourt(BIL_SEM)+' : tu peux encore l\'envoyer aujourd\'hui.</p>':!jbOk?'<p class="soft su-bil-av" style="margin:6px 0 0">Tes réponses restent sur ce téléphone jusqu\'à l\'envoi. Poids et mensurations : le matin à jeun.</p>':'')+'<p class="su-reste" id="su-reste"></p><div class="stack" id="su-form">'+qs.map(champ).join('')+'</div><div class="q" style="margin-top:12px"><span>Douleurs ou gênes cette semaine <small class="soft">(facultatif)</small></span><p class="soft" style="font-size:12px;margin:2px 0 6px">Touche la zone : une fois = gêne, deux fois = douleur, trois fois = efface.</p><div id="su-dz">'+corpsSvg(SU_DZ={},1)+'</div><p class="soft" id="su-dz-l" style="font-size:12px;margin:4px 0 0"></p></div><div id="su-phb">'+phBloc()+'</div><button class="btn block" type="button" id="su-envoi" style="margin-top:10px">Envoyer mon bilan à Leni</button>')+'</details>';
+    var bil='<details class="card su-bil'+(jbOk&&!fait?' su-bil-j':'')+'" id="su-bil"'+((jbOk||jbRet)&&!fait?' open':'')+'><summary><span class="eyebrow">'+(bmMoi()?'Bilan du mois':'Bilan de la semaine')+'</span>'+(fait?'<small class="su-bil-t">Envoyé ✓</small>':jbRet?'<small class="su-bil-t su-bil-jt">À envoyer aujourd\'hui</small>':jbOk?'<small class="su-bil-t su-bil-jt">Jour de bilan</small>':'<small class="su-bil-t">Pour le '+jbP+' · ouvrable dès maintenant</small>')+'</summary>'+(rep?'<p class="bi-ia" style="margin-top:8px"><em>La réponse de Leni · semaine du '+jourCourt(rep.semaine_du)+'</em>'+esc(rep.reponse||'')+rgRetourLien(rep)+'</p>':'')+jbChoix(jb)+(fait?'<p class="soft" style="margin:6px 0 0">Leni te répond en vidéo sous 24 h.</p>':(jbRet?'<p class="soft" style="margin:6px 0 0">Bilan de la semaine du '+jourCourt(BIL_SEM)+' : tu peux encore l\'envoyer aujourd\'hui.</p>':!jbOk?'<p class="soft su-bil-av" style="margin:6px 0 0">Tes réponses restent sur ce téléphone jusqu\'à l\'envoi. Poids et mensurations : le matin à jeun.</p>':'')+'<p class="su-reste" id="su-reste"></p><div class="stack" id="su-form">'+ooForm(qs,champ)+'</div><div class="q" style="margin-top:12px"><span>Douleurs ou gênes cette semaine <small class="soft">(facultatif)</small></span><p class="soft" style="font-size:12px;margin:2px 0 6px">Touche la zone : une fois = gêne, deux fois = douleur, trois fois = efface.</p><div id="su-dz">'+corpsSvg(SU_DZ={},1)+'</div><p class="soft" id="su-dz-l" style="font-size:12px;margin:4px 0 0"></p></div><div id="su-phb">'+phBloc()+'</div><button class="btn block" type="button" id="su-envoi" style="margin-top:10px">Envoyer mon bilan à Leni</button>')+'</details>';
     if(!fait&&jbOk)setTimeout(phCharge,60);
     var cor=function(n){var l=ex.filter(function(e){return e.exercice===n&&(e.correction||e.synthese||(e.annotations&&e.annotations.length))});if(!l.length)return '';return '<details class="su-bulle"><summary>'+l.length+' correction'+(l.length>1?'s':'')+' des semaines passées</summary>'+l.map(function(e){return '<p><small class="soft">'+jourCourt(e.cree_le)+'</small> '+esc(e.correction||'')+(e.synthese?' <span class="soft">· résumé : '+esc(e.synthese)+'</span>':'')+'</p>'+anBloc(e,0)+corRep(e)}).join('')+'</details>'};
     var prog='<div class="card" id="su-prog"><div class="eyebrow">Mon programme'+(pe?' · v'+pe.version:'')+'</div>'+progMenu(pes,pe,'prog')+(pe?progOnglets((pe.contenu.jours||[]),function(j){return progApercu(pe.contenu.jours||[],j)},{SL:SLx,cycle:pe.contenu.cycle}):r[1].error?sansReseau('Ton programme revient dès que tu captes.'):'<p class="soft" style="margin:6px 0 0">Leni prépare ton programme.</p>')+'</div>';
@@ -6117,7 +6181,7 @@ document.addEventListener('input',function(e){var t=e.target;if(!t.getAttribute)
   var k=t.getAttribute('data-cs-kg')||t.getAttribute('data-cs-r')||t.getAttribute('data-cs-rir');if(!k)return;var ij=k.split('.'),q=c.exos[+ij[0]].series[+ij[1]],v=t.value.replace(',','.').trim();
   if(t.hasAttribute('data-cs-kg'))q.kg=v===''?null:parseFloat(v);else if(t.hasAttribute('data-cs-r'))q.reps=v===''?null:parseInt(v,10);else q.rir=v===''?null:parseInt(v,10);csEcrit(CS_K,c)});
 document.addEventListener('change',function(e){var t=e.target;if(!t.matches||!t.matches('[data-choix-prog]'))return;store(t.getAttribute('data-choix-prog')==='prog'?'lf-prog-choisi':'lf-diete-choisie',t.value);suiviRendu()});
-function suReste(){bilBrSauve();var r=$('#su-reste');if(!r)return;if(!$$('#su-form [data-sq]').length){r.textContent='';return}var n=$$('#su-form [data-sq]').filter(function(l){if(l.getAttribute('data-opt'))return false;var t=l.getAttribute('data-t');if(t==='n5')return !$('.on',l);var i=$('input,textarea',l);return t==='f'?!(i.files&&i.files.length):!i.value.trim()}).length;r.textContent=n?'Il te reste '+n+' réponse'+(n>1?'s':'')+' à remplir.':'Tout est rempli, tu peux envoyer.'}
+function suReste(){bilBrSauve();ooReste();var r=$('#su-reste');if(!r)return;if(!$$('#su-form [data-sq]').length){r.textContent='';return}var n=$$('#su-form [data-sq]').filter(function(l){if(l.getAttribute('data-opt'))return false;var t=l.getAttribute('data-t');if(t==='n5')return !$('.on',l);var i=$('input,textarea',l);return t==='f'?!(i.files&&i.files.length):!i.value.trim()}).length;r.textContent=n?'Il te reste '+n+' réponse'+(n>1?'s':'')+' à remplir.':'Tout est rempli, tu peux envoyer.'}
 $('#su-body').addEventListener('input',suReste);
 
 /* ===== Journal alimentaire (Leni 29/11) : repas par repas, base Open Food Facts + « Mes aliments », scan du code-barres.
@@ -6766,8 +6830,9 @@ $('#su-body').addEventListener('click',function(e){
     pjEnvoie(jr,auj,o,id);return}
   var sl=e.target.closest('[data-selles]');if(sl){$$('#su-pj [data-selles]').forEach(function(b){b.classList.toggle('on',b===sl&&!b.classList.contains('on'))});var pid=$('#su-poids-ok').getAttribute('data-id');if(pid){var on=$('#su-pj [data-selles].on');sb.from('mesures').update({selles:on?on.getAttribute('data-selles'):null}).eq('id',pid).then(function(r){toast(r&&r.error?'Erreur, réessaie':'Enregistré')})}return}
   if(e.target.id==='su-envoi'){var o={email:MOI.email,semaine_du:BIL_SEM||lundi(0)},rep=[],MENS=null;
-    $$('#su-form [data-sq]').forEach(function(l){if(l.getAttribute('data-t')==='mens'){var mo={},tx=[];$$('[data-mm]',l).forEach(function(i){var v=parseFloat((i.value||'').replace(',','.'));if(v>20&&v<250){mo[i.getAttribute('data-mm')]=v;tx.push(i.getAttribute('data-ml').toLowerCase()+' '+String(v).replace('.',',')+' cm')}});if(tx.length){MENS=mo;rep.push('Mensurations : '+tx.join(', '))}return}var q=$('span',l).textContent,t=l.getAttribute('data-t'),v=t==='n5'?(($('.on',l)||{}).textContent||''):(t==='f'?'':($('input,textarea',l).value||'').trim());if(!v)return;rep.push(q+' : '+v);
+    var RO={};$$('#su-form [data-sq]').forEach(function(l){if(l.getAttribute('data-t')==='mens'){var mo={},tx=[];$$('[data-mm]',l).forEach(function(i){var v=parseFloat((i.value||'').replace(',','.'));if(v>20&&v<250){mo[i.getAttribute('data-mm')]=v;tx.push(i.getAttribute('data-ml').toLowerCase()+' '+String(v).replace('.',',')+' cm')}});if(tx.length){MENS=mo;rep.push('Mensurations : '+tx.join(', '))}return}var q=l.hasAttribute('data-oo')?ooLib(l.getAttribute('data-oo')):$('span',l).textContent,t=l.getAttribute('data-t'),v=t==='n5'?(($('.on',l)||{}).textContent||''):(t==='f'?'':($('input,textarea',l).value||'').trim());if(!v)return;rep.push(q+' : '+v);if(l.hasAttribute('data-oo')){RO[l.getAttribute('data-oo')]=+v;return}
       var nb=parseFloat(v.replace(',','.'));if(/^poids/i.test(q))o.poids=nb;else if(/^séances/i.test(q))o.seances=parseInt(v,10);else if(/^diète/i.test(q))o.diete=parseInt(v,10);else if(/^énergie/i.test(q))o.energie=+v;else if(/^sommeil/i.test(q))o.sommeil=+v;else if(/^faim/i.test(q))o.faim=+v;else if(/^digestion/i.test(q))o.digestion=+v;else if(/^appr[ée]ciation/i.test(q))o.appreciation=+v;else if(/^libido/i.test(q))o.libido=+v;else if(/^comment tu as vécu ta nourriture/i.test(q))o.rapport_alim=+v});
+    ooColonnes(o,RO);
     var dz=Object.keys(SU_DZ||{}).filter(function(k){return SU_DZ[k]}).map(function(k){return {z:k,n:SU_DZ[k]}});if(dz.length){o.douleurs=dz;rep.push('Douleurs : '+dzTexte(dz))}
     if(!rep.length){toast('Remplis au moins une réponse');return}o.ressenti=rep.join('\n');
     sb.from('bilans').insert(o).then(function(r){toast(r&&r.error?'Erreur, réessaie':'Bilan envoyé à Leni');if(!(r&&r.error)){bilBrEfface();BADGE.bil=true;badgesMaj();if(MENS)menEcrit(MENS);suiviRendu()}})}});
@@ -6972,20 +7037,47 @@ function biTextes(b){var R=biParse(b.ressenti);if(!R.bl.length)return '<p class=
   return '<div class="bi-txs">'+R.bl.map(function(k){var q=/\?/.test(k.v);return '<div class="bi-tx'+(q?' bi-q':'')+'"><span class="bi-tl">'+biIco(k.l,k.v)+' '+esc(k.l||'Commentaire')+'</span><p>'+esc(k.v)+'</p></div>'}).join('')+'</div>'+(R.src?'<p class="soft" style="font-size:11px;margin:8px 0 0">'+esc(R.src)+'</p>':'')}
 /* Cases « note moyenne + jours renseignés » (comme Fitbrothers) : saisies du jour sur les 7 jours du bilan, puis notes du bilan, puis notes reprises du Sheet */
 function biCouleur(v,sur,inv){var r=v/sur;if(inv)r=1-r;return r>=.7?'ok':r>=.5?'moy':'bas'}
-function biNotes(x,b){var f=biFen(b),J=(x._sj||[]).filter(function(j){return j.jour>=f.deb&&j.jour<=f.fin}),pr=(x._bi||[]).filter(function(y){return y.semaine_du<b.semaine_du})[0]||{},C=[],vu={};
-  var add=function(k,lab,val,sous,cl,av){vu[k]=1;C.push('<span class="bi-n '+(cl||'')+'" data-k="'+esc(k)+'"><small>'+lab+'</small><b>'+val+'</b><em>'+sous+'</em>'+(av?'<small class="bi-av">sem. dern. '+av+'</small>':'')+'</span>')};
+function biNotes(x,b){var f=biFen(b),J=(x._sj||[]).filter(function(j){return j.jour>=f.deb&&j.jour<=f.fin}),pr=(x._bi||[]).filter(function(y){return y.semaine_du<b.semaine_du})[0]||{},C=[],vu={},OV=ooCoach(x,b);
+  var add=function(k,lab,val,sous,cl,av){vu[k]=1;C.push('<span class="bi-n '+(cl||'')+'" data-k="'+esc(k)+'"><small>'+lab+'</small><b>'+val+'</b><em>'+sous+'</em>'+(OV[k]?OV[k].h:k==='diete'&&OV.plan?OV.plan.h.replace('>ON','>Suivi sur 5 : ON'):'')+(av?'<small class="bi-av">sem. dern. '+av+'</small>':'')+'</span>')};
   var D=[['sommeil_h','Sommeil','h',1,null],['energie','Énergie','/5',1,5],['moral','Moral','/5',1,5],['stress','Stress','/5',1,5,1],['satiete','Satiété','/5',1,5],['eau_l','Eau','L',1,null],['pas','Pas','',0,null],['cardio_min','Cardio','min',0,null,0,1],['kcal','Calories','kcal',0,null]];
   var W={energie:'Énergie',sommeil:'Sommeil',digestion:'Digestion',faim:'Faim',appreciation:'Appréciation',libido:'Libido',rapport_alim:'Alimentation'},f5=function(v){return v?v+'/5':''};
-  D.forEach(function(d){var v=J.map(function(j){return j[d[0]]}).filter(function(v){return v!==null&&v!==undefined&&v!==''&&!isNaN(+v)}).map(Number);if(!v.length)return;
+  D.forEach(function(d){if(d[0]==='satiete'&&OV.faim&&b.faim)return;var v=J.map(function(j){return j[d[0]]}).filter(function(v){return v!==null&&v!==undefined&&v!==''&&!isNaN(+v)}).map(Number);if(!v.length)return;
     var m=d[6]?v.reduce(function(t,y){return t+y},0):biMoy(v),wk=d[0]==='energie'?b.energie:d[0]==='sommeil_h'?b.sommeil:null;
     add(d[0]==='sommeil_h'?'sommeil':d[0],d[1],nb(m,d[3])+(d[2]?' <small>'+d[2]+'</small>':''),v.length+'/7 j'+(d[6]?' · total':'')+(wk?' · bilan '+wk+'/5':''),d[4]?biCouleur(m,d[4],d[5]):'',d[0]==='energie'?f5(pr.energie):d[0]==='sommeil_h'?f5(pr.sommeil):'')});
   if(b.seances!=null||b.seances_obj)add('seances','Séances',(b.seances==null?'–':b.seances)+'/'+(b.seances_obj||'–'),'bilan',b.seances_obj&&b.seances<b.seances_obj?'bas':'ok',pr.seances!=null?pr.seances+'/'+(pr.seances_obj||'–'):'');
   if(b.diete!=null)add('diete','Diète',b.diete+' %','bilan',b.diete>=90?'ok':b.diete>=80?'moy':'bas',pr.diete!=null?pr.diete+' %':'');
   Object.keys(W).forEach(function(k){if(vu[k]||!b[k])return;add(k,W[k],b[k]+'<small>/5</small>','note du bilan',k==='faim'?'':biCouleur(b[k],5),f5(pr[k]))});
+  [['moral','Moral'],['plan','Plan suivi']].forEach(function(k){if(OV[k[0]]&&!vu[k[0]]&&!(k[0]==='plan'&&vu.diete))add(k[0],k[1],nb(OV[k[0]].m,1)+'<small>/5</small>','sur la semaine',biCouleur(OV[k[0]].m,5))});
   var nrm=function(s){return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z]/g,'')};
-  biParse(b.ressenti).tu.forEach(function(t){var k=nrm(t.l),dej=Object.keys(vu).some(function(v){var w=nrm(W[v]||v);return k.indexOf(w)>=0||w.indexOf(k)>=0})||(/diete|adhesiondiete/.test(k)&&b.diete!=null);if(dej||vu['p_'+k])return;
+  biParse(b.ressenti).tu.forEach(function(t){if(OO_R.test(t.l))return;var k=nrm(t.l),dej=Object.keys(vu).some(function(v){var w=nrm(W[v]||v);return k.indexOf(w)>=0||w.indexOf(k)>=0})||(/diete|adhesiondiete/.test(k)&&b.diete!=null);if(dej||vu['p_'+k])return;
     add('p_'+k,esc(t.l),nb(t.v)+'<small>/'+t.sur+'</small>','note du bilan',t.v<=t.sur&&!/faim/.test(k)?biCouleur(t.v,t.sur,/stress|fatigue|douleur/.test(k)):'')});
   return C.length?'<div class="bi-ns">'+C.join('')+'</div>':'<p class="soft bi-vide">Aucune note cette semaine.</p>'}
+/* v440 (Leni 08/12, oui du 22/12) : jours ON et jours OFF séparés dans le bilan, pour décider de la répartition des calories.
+   Ce que l'élève a noté dans « Ma journée » n'est pas redemandé. Pas de champ en base : les réponses manquantes partent dans ressenti (« Faim, jours OFF : 4 »),
+   et faim / énergie de la semaine gardent leur colonne (moyenne des deux, selon le nombre de jours). La satiété notée chaque jour (5 = jamais faim) est retournée en faim. */
+var OO=null,OO_C=[['faim','Faim','faible','forte'],['moral','Moral','au plus bas','au top'],['energie','Énergie','épuisé','en pleine forme'],['plan','Plan suivi','pas du tout','à la lettre']],OO_S='on',OO_R=/^(Faim|Moral|Énergie|Plan suivi), jours (ON|OFF)$/;
+function ooMoy(J){var M={on:{n:0},off:{n:0}};J.forEach(function(j){M[j.ty==='off'?'off':'on'].n++});
+  ['on','off'].forEach(function(t){OO_C.forEach(function(c){var V=J.filter(function(j){return (j.ty==='off'?'off':'on')===t}).map(function(j){return c[0]==='faim'?(j.satiete==null?null:6-j.satiete):j[c[0]]}).filter(function(v){return v!=null});if(V.length)M[t][c[0]]={v:biMoy(V),k:V.length}})});
+  return M.on.n&&M.off.n?M:null}
+/* Leni 22/12 : un seul bouton Jours ON / Jours OFF en haut, pas « jours ON » répété sur chaque question. Congestion et énergie à l'entraînement : jours ON seulement. */
+function ooForm(qs,champ){var mis=0,E=[],dem={moral:1,plan:rgJOn('plan')};if(!OO)return qs.map(champ).join('');
+  var quoi=function(q){return /\(1-5\)/.test(q)&&/congestion|entra[iî]nement/i.test(q)?'ent':/^faim/i.test(q)?'faim':/^énergie/i.test(q)?'energie':''};qs.forEach(function(q,i){var k=quoi(q);if(k==='ent')E.push(champ(q,i));else if(k)dem[k]=1});
+  return qs.map(function(q,i){if(!quoi(q))return champ(q,i);return mis++?'':ooHtml(dem,E.join(''))}).join('')+(mis?'':ooHtml(dem,''))}
+function ooHtml(dem,ent){var P={on:'',off:''},D={on:[],off:[]};['on','off'].forEach(function(t){OO_C.forEach(function(c){if(!dem[c[0]])return;var d=OO[t][c[0]];if(d){D[t].push(c[1].toLowerCase()+' '+nb(d.v,1));return}
+    P[t]+='<label class="q" data-sq="oo-'+c[0]+'-'+t+'" data-oo="'+c[0]+'-'+t+'" data-t="n5"><span>'+c[1]+'</span><div class="su-n5'+(c[0]==='faim'?' inv':'')+'" data-bas="'+c[2]+'" data-haut="'+c[3]+'">'+[1,2,3,4,5].map(function(n){return '<button type="button" data-n5="'+n+'">'+n+'</button>'}).join('')+'</div></label>'})});P.on+=ent;
+  if(!P.on&&!P.off)return '';if(!P[OO_S])OO_S=OO_S==='on'?'off':'on';
+  return '<div class="oo"><div class="seg" role="group" aria-label="Type de jour">'+['on','off'].map(function(t){return '<button type="button" data-oo-s="'+t+'" class="'+(t===OO_S?'on':'')+'" aria-pressed="'+(t===OO_S)+'">Jours '+t.toUpperCase()+'<small></small></button>'}).join('')+'</div>'+
+    ['on','off'].map(function(t){return '<div class="oo-p" data-oo-p="'+t+'"'+(t===OO_S?'':' hidden')+'>'+(D[t].length?'<p class="soft">Déjà noté dans Ma journée, sur 5 : '+D[t].join(', ')+'.</p>':'')+P[t]+'</div>'}).join('')+'</div>'}
+/* Ce qu'il reste à noter, sur chaque bouton : l'autre type de jour ne s'oublie pas */
+function ooReste(){$$('#su-form [data-oo-s]').forEach(function(b){var n=$$('[data-oo-p="'+b.getAttribute('data-oo-s')+'"] [data-sq]',b.closest('.oo')).filter(function(l){return !$('.on',l)}).length;$('small',b).textContent=n?n+' à noter':'✓'})}
+function ooLib(k){k=k.split('-');return OO_C.filter(function(c){return c[0]===k[0]})[0][1]+', jours '+k[1].toUpperCase()}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-oo-s]');if(!b)return;OO_S=b.getAttribute('data-oo-s');$$('[data-oo-s]',b.parentNode).forEach(function(x){x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});$$('.oo-p',b.closest('.oo')).forEach(function(p){p.hidden=p.getAttribute('data-oo-p')!==OO_S});segMaj()});
+function ooColonnes(o,R){if(!OO)return;['faim','energie'].forEach(function(k){var t=0,n=0;['on','off'].forEach(function(j){var v=R[k+'-'+j]||(OO[j][k]&&OO[j][k].v);if(v){t+=v*OO[j].n;n+=OO[j].n}});if(n)o[k]=Math.round(t/n)})}
+/* Côté coach (Leni 22/12 : « juste un petit texte en plus ») : valeurs ON et OFF par note, affichées dans la case existante. al = au moins 1 point moins bien les jours OFF */
+function ooCoach(x,b){var f=biFen(b),M=ooMoy(bsJours(x,{sj:x._sj,log:x._sl,pn:(x._pg||[]).filter(function(p){return p.type==='nutrition'})},f.deb,f.fin)),R={},V={};
+  biParse(b.ressenti).tu.forEach(function(t){var m=OO_R.exec(t.l);if(m)R[OO_C.filter(function(c){return c[1]===m[1]})[0][0]+'-'+m[2].toLowerCase()]=t.v});
+  OO_C.forEach(function(c){var v=function(t){return M&&M[t][c[0]]?M[t][c[0]].v:R[c[0]+'-'+t]},a=v('on'),z=v('off');if(a==null||z==null)return;
+    V[c[0]]={m:M?(a*M.on.n+z*M.off.n)/(M.on.n+M.off.n):(a+z)/2,h:'<small class="bi-oo'+((c[0]==='faim'?z-a:a-z)>=1?' al':'')+'">ON '+nb(a,1)+' · OFF '+nb(z,1)+'</small>'}});return V}
 /* Poids de la semaine, comme le Sheet : moyenne, plus bas, écart, et chaque pesée des 7 jours */
 function biPoids(x,b){var f=biFen(b),M=x._me||[],P=M.filter(function(m){return m.poids&&m.jour>=f.deb&&m.jour<=f.fin}),A=M.filter(function(m){return m.poids&&m.jour>=jPlus(f.deb,-7)&&m.jour<f.deb}).map(function(m){return +m.poids});
   if(!P.length)return '<p class="soft bi-vide">Aucune pesée entre le '+jourCourt(f.deb+'T12:00:00')+' et le '+jourCourt(f.fin+'T12:00:00')+'.'+(b.poids?' Poids donné dans le bilan : <b>'+nb(b.poids,2)+' kg</b>.':'')+'</p>';
@@ -7677,6 +7769,7 @@ var ASTUCES={
     {sel:['#su-pj .iu-lien'],t:'Pesée en retard',d:"Tu notes plus tard ? Ouvre ceci pour choisir l'heure, un autre jour, ou les selles."},
     {sel:['#iu-jour'],t:'Ma journée',d:"Pas, eau, cardio, sommeil, ressentis. À l'intérieur, les flèches font défiler les jours pour revoir ou compléter un autre jour."},
     {sel:['#su-bil'],t:'Bilan de la semaine',d:"Il ne s'ouvre que le jour de ton bilan (dimanche ou mercredi, à choisir ici). Les autres jours, il reste replié."},
+    {sel:['#mis-box .mis-t'],t:'Mes missions',d:"Tes étapes et tes missions de la semaine. Au début de ton suivi, « Ta première semaine » te dit ce que tu reçois, ce que tu fais et quand Leni te répond."},
     {sel:['.rg-retour','#su-bil'],t:'Retour vidéo de Leni',d:"Quand Leni te répond en vidéo, le lien apparaît sous sa réponse, dans ton bilan et dans « Mes bilans passés »."},
     {sel:['#su-fin'],t:'Fin de ton suivi',d:"Ton parcours en chiffres. « Continuer avec Leni » ouvre son agenda pour parler de la suite."},
     {sel:['#su-pgr'],t:'Mes progrès',d:"Ton poids et tes mensurations depuis le début, tes plus belles progressions de force et ton assiduité."}],
@@ -8121,19 +8214,36 @@ var CC={d:null,ch:false},CC_L=[['a_valider','À regarder ou valider'],['a_monter
 function ccEsc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function ccCharge(){if(CC.ch)return;CC.ch=true;sb.from('contenus').select('donnees,maj_le').eq('cle','contenu-coach').maybeSingle().then(function(r){var d=null;try{d=r&&r.data?JSON.parse(r.data.donnees):null}catch(x){}CC.d=d||{};ccRendu()},function(){CC.ch=false})}
 function ccSauve(){CC.d.maj=new Date().toISOString();return sb.from('contenus').upsert({cle:'contenu-coach',mime:'application/json',donnees:JSON.stringify(CC.d),base64:false,maj_le:CC.d.maj}).then(function(r){if(r&&r.error)toast('Erreur, réessaie')})}
-function ccRendu(){var box=$('#co-contenu');if(!box)return;if(!CC.d){box.innerHTML='<p class="soft">Chargement…</p>';return}var d=CC.d;
-  var h='<div class="eyebrow">Création de contenu</div><h2 style="margin:4px 0 6px">Ce qui est à faire</h2><p class="cc-n">'+(d.maj?'Mis à jour le '+new Date(d.maj).toLocaleDateString('fr-BE',{day:'numeric',month:'long'})+'.':'')+'</p><div class="cc-g">';
-  CC_L.forEach(function(L){var a=d[L[0]]||[],af=a.filter(function(i){return !i.ok}),fa=a.filter(function(i){return i.ok}),va=L[0]==='a_valider';
-    if(va&&!af.length)return;/* v420 : les validations passent par « Contenu à valider » ; ne reste ici que ce qui y était encore */
-    h+='<section class="cc-l"><h3>'+L[1]+' <span class="soft" style="font-weight:400">('+af.length+')</span></h3>';
-    if(!af.length)h+='';
-    af.forEach(function(i,k){h+=ccItem(L[0],i,k+1)});
-    if(fa.length){h+='<details><summary class="cc-n" style="cursor:pointer">Fait ('+fa.length+')</summary>';fa.forEach(function(i){h+=ccItem(L[0],i,0)});h+='</details>'}
-    h+=va?'</section>':'<form class="cc-aj" data-cc-aj="'+L[0]+'"><input type="text" data-cc-t placeholder="Ajouter…" aria-label="Ajouter à '+L[1]+'"><button class="btn ghost" type="submit">Ajouter</button></form></section>'});
-  box.innerHTML=h+'</div>'}
+/* v443 (Leni 22/12 : « c'est très longiligne ») : une liste à la fois, choisie par sa case (nombre, prochaine date) ; « Aujourd'hui » réunit ce qui est daté d'aujourd'hui ou d'avant, toutes listes confondues. Rien n'est caché : la prochaine date de chaque liste et de chaque groupe reste écrite. */
+var CC_S=null,CC_TOUT=0,CC_N={a_valider:'À regarder',a_monter:'Montages',maison:'À la maison',salle:'À la salle'};
+/* date écrite dans le groupe ou la consigne (« Mer 23/12 », « Avant le 2/01 ») ; « après le 22/12 » n'est pas une échéance */
+function ccDate(i,l){var t=[i.groupe||'',i.quand||''].concat(l==='a_valider'?[i.t||'']:[]).join(' · '),re=/(\d{1,2})\/(\d{2})(?![\d\/])/g,m,n=new Date(),j0=jourLocal();
+  while((m=re.exec(t))){var j=+m[1],mo=+m[2];if(j<1||j>31||mo<1||mo>12||/après[^·,;.()]*$/i.test(t.slice(0,m.index)))continue;
+    var a=n.getFullYear(),d=mo-1-n.getMonth();if(d>6)a--;else if(d<-6)a++;var x=a+'-'+('0'+mo).slice(-2)+'-'+('0'+j).slice(-2);if(l==='a_valider'&&x<j0)continue;return x}
+  return ''}
+function ccTri(L,l){return L.map(function(i,k){return [ccDate(i,l)||'9',k,i]}).sort(function(a,b){return a[0]<b[0]?-1:a[0]>b[0]?1:a[1]-b[1]}).map(function(x){return x[2]})}
+function ccQuand(d){return !d?'':d<jourLocal()?'prévu '+jourCourt(d+'T12:00:00'):d===jourLocal()?'aujourd\'hui':jourCourt(d+'T12:00:00')}
+function ccConsigne(l,i){return l==='salle'?i.id==='s-ex-00':l==='maison'&&cc376Tete(i)}
+function ccRendu(){var box=$('#co-contenu');if(!box)return;if(!CC.d){box.innerHTML='<p class="soft">Chargement…</p>';return}cdCharge();var d=CC.d,j0=jourLocal(),A=[],T=[];
+  CC_L.forEach(function(L){var l=L[0],af=(d[l]||[]).filter(function(i){return !i.ok&&!ccConsigne(l,i)}),D=af.map(function(i){return ccDate(i,l)}).filter(Boolean).sort();
+    af.forEach(function(i){var x=ccDate(i,l);if(x&&x<=j0)A.push([x,l,i])});if(l==='a_valider'&&!af.length)return;/* v420 : les validations passent par « Contenu à valider » */
+    var pro=D.filter(function(x){return x>j0})[0];T.push([l,CC_N[l],af.length,pro?'prochain : '+ccQuand(pro):''])});
+  A.sort(function(a,b){return a[0]<b[0]?1:a[0]>b[0]?-1:0});if(A.length)T.unshift(['auj','Aujourd\'hui',A.length,'']);
+  if(!T.some(function(t){return t[0]===CC_S}))CC_S=T[0][0];
+  var h=cdHtml(CD.d)+'<h2>Création de contenu</h2><div class="cc-s" role="tablist">'+T.map(function(t){return '<button type="button" role="tab" aria-selected="'+(t[0]===CC_S)+'" data-cc-s="'+t[0]+'"><b>'+t[2]+'</b><span>'+t[1]+(t[3]?'<small>'+t[3]+'</small>':'')+'</span></button>'}).join('')+'</div>';
+  if(CC_S==='auj'){h+='<section class="cc-l"><div class="cc-2">'+A.map(function(x){return '<div>'+(x[1]==='salle'?cc371Item(x[2],0):ccItem(x[1],x[2],0)).replace('<div class="cc-t">','<div class="cc-t"><small class="cc-o">'+CC_N[x[1]]+(x[0]<j0?' · '+ccQuand(x[0]):'')+'</small>')+'</div>'}).join('')+'</div></section>'}
+  else{var l=CC_S,a=d[l]||[],r;
+    if(l==='salle')r=cc371Salle(a).h;else if(l==='maison')r=cc376Maison(a).h;
+    else{var af=ccTri(a.filter(function(i){return !i.ok}),l),fa=a.filter(function(i){return i.ok}),nb=CC_TOUT||af.length<9?af.length:8;
+      r='<div class="cc-2">'+af.slice(0,nb).map(function(i,k){return '<div>'+ccItem(l,i,k+1)+'</div>'}).join('')+'</div>'+(nb<af.length?'<button type="button" class="btn ghost block" data-cc-tout>Voir les '+(af.length-nb)+' autres</button>':'')+
+        (fa.length?'<details><summary class="cc-n">Fait ('+fa.length+')</summary>'+fa.map(function(i){return ccItem(l,i,0)}).join('')+'</details>':'')}
+    h+='<section class="cc-l">'+r+(l==='a_valider'?'':'<form class="cc-aj" data-cc-aj="'+l+'"><input type="text" data-cc-t placeholder="Ajouter…" aria-label="Ajouter à '+CC_N[l]+'"><button class="btn ghost" type="submit">Ajouter</button></form>')+'</section>'}
+  box.innerHTML=h;var c=$('.cd',box);if(c)c.addEventListener('toggle',function(e){if(e.target===this)CD.o=this.open})}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#co-contenu [data-cc-s],#co-contenu [data-cc-tout]');if(!b)return;if(b.hasAttribute('data-cc-tout'))CC_TOUT=1;else{CC_S=b.getAttribute('data-cc-s');CC_TOUT=0}ccRendu();if(CC_TOUT)return;var n=$('#co-contenu [data-cc-s="'+CC_S+'"]');if(n)n.focus({preventScroll:true})});
 /* v245 (Leni 09/12) : chaque élément « À regarder ou valider » porte le lien direct de la vidéo (Drive ou Metricool), ouvert d'un geste. Lien obligatoire pour cette liste. */
 function ccLien(u){u=String(u||'').trim();return /^https:\/\//.test(u)?u:''}
-function ccItem(l,i,n){var u=ccLien(i.lien);return '<div class="cc-i'+(i.ok?' fait':'')+'"><button type="button" class="cc-ok" data-cc-ok="'+l+'|'+ccEsc(i.id)+'" aria-label="'+(i.ok?'Remettre à faire':'Marquer fait')+'"></button><div class="cc-t">'+(n?n+'. ':'')+ccEsc(i.t)+(i.quand?'<span class="cc-q">'+ccEsc(i.quand)+'</span>':'')
+function ccQ(q){q=String(q||'');if(!q)return '';var c=q.length>90?q.slice(0,90).search(/[:.;!?](\s|$)/):-1;return q.length<=90?'<span class="cc-q">'+ccEsc(q)+'</span>':'<details class="cc-qd"><summary>'+ccEsc(c>20?q.slice(0,c):q.slice(0,q.slice(0,80).lastIndexOf(' ')))+'…</summary><p>'+ccEsc(q)+'</p></details>'}
+function ccItem(l,i,n){var u=ccLien(i.lien);return '<div class="cc-i'+(i.ok?' fait':'')+'"><button type="button" class="cc-ok" data-cc-ok="'+l+'|'+ccEsc(i.id)+'" aria-label="'+(i.ok?'Remettre à faire':'Marquer fait')+'"></button><div class="cc-t">'+(n?n+'. ':'')+ccEsc(i.t)+ccQ(i.quand)
   +(u?'<a class="cc-v" data-cc-lien href="'+ccEsc(u)+'" target="_blank" rel="noopener">Voir la vidéo ›</a>':(l==='a_valider'?'<span class="cc-sl" data-cc-sans-lien>Lien pas encore posé par ton stratège contenu</span>':''))+'</div></div>'}
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#co-contenu [data-cc-ok]');if(!b||!CC.d)return;var p=b.getAttribute('data-cc-ok').split('|'),a=CC.d[p[0]]||[];a.forEach(function(i){if(String(i.id)===p[1]){i.ok=!i.ok;i.fait_le=i.ok?new Date().toISOString():null}});ccRendu();ccSauve()});
 document.addEventListener('submit',function(e){var f=e.target.closest&&e.target.closest('#co-contenu [data-cc-aj]');if(!f)return;e.preventDefault();var inp=f.querySelector('[data-cc-t]'),t=inp.value.trim();if(!t||!CC.d)return;var l=f.getAttribute('data-cc-aj'),it={id:'l'+Date.now(),t:t,par:'leni'};(CC.d[l]=CC.d[l]||[]).push(it);ccRendu();ccSauve();toast('Ajouté')});
@@ -8524,7 +8634,7 @@ function tdbCle(l){var n=tdbNrm(l);
 /* « Congestion 100/10. » ou « Adhésion diète 10 (0 g hors plan) » : une note collée à son nom, sans deux-points */
 function tdbLibre(v){var m=String(v).match(/^([^\d:·]{2,40}?)\s+(\d+(?:[.,]\d+)?)(?:\s*\/\s*(\d+))?(?:\s*\(.*\))?[.,;]?$/);return m&&tdbCle(m[1])?m:null}
 function tdbNotesBilan(b){var N={},R=biParse(b.ressenti),s10=/sur 10/i.test(R.src||''),f=function(v,sur){v=+v;if(!isFinite(v))return null;return Math.max(0,Math.min(10,Math.round(v*10/(sur||10)*10)/10))};
-  R.tu.forEach(function(t){var k=tdbCle(t.l);if(!k||N[k]!==undefined)return;var v=t.v;if(k==='dadiete'&&v>10)v=v/10;N[k]=f(v,k==='dadiete'&&t.v>10?10:t.sur)});
+  R.tu.forEach(function(t){if(OO_R.test(t.l))return;var k=tdbCle(t.l);if(!k||N[k]!==undefined)return;var v=t.v;if(k==='dadiete'&&v>10)v=v/10;N[k]=f(v,k==='dadiete'&&t.v>10?10:t.sur)});
   R.bl.forEach(function(t){var l=t.l,v0=String(t.v),sur=null,m;if(!l){m=tdbLibre(v0);if(!m)return;l=m[1];v0=m[2];sur=m[3]?+m[3]:null}
     var k=tdbCle(l);if(!k||N[k]!==undefined)return;m=v0.match(/^(\d+(?:[.,]\d+)?)\b/);if(!m)return;var v=+m[1].replace(',','.');N[k]=f(k==='dadiete'&&v>10?v/10:v,sur||(k==='dadiete'&&v>10?10:(s10||v>5?10:5)))});
   var c5=function(k,col,inv){if(N[k]===undefined&&tdbN(b[col])!==null)N[k]=f(b[col]*2,10)};
@@ -9828,8 +9938,7 @@ function dem8Range(){var mi=$('#mi'),v=mi&&mi.parentNode;if(!v||!mi)return;var d
   if(!act){if(d){Array.prototype.slice.call(d.querySelectorAll(':scope > :not(summary)')).forEach(function(n){v.insertBefore(n,d)});d.remove()}return}
   if(!d){d=document.createElement('details');d.className='card dem8';d.innerHTML='<summary><span>Démarrage</span><b data-dem8n></b></summary>';
     ['.bar-card','#done-banner','#steps'].forEach(function(s){var n=$(s,v);if(n)d.appendChild(n)});var rs=$('#reset',v),p=rs&&rs.closest('p');if(p)d.appendChild(p);mi.after(d)}
-  var t=$('#pct');var b=$('[data-dem8n]',d);if(b&&t)b.textContent=t.textContent+' étapes'}
-(function(){var av=miRendu;miRendu=function(){var r=av.apply(this,arguments);try{dem8Range()}catch(z){}return r};var aa=miAffiche;miAffiche=function(){var r=aa.apply(this,arguments);try{dem8Range()}catch(z){}return r}})();
+  var b=$('[data-dem8n]',d),k=ETAPES.filter(function(e){return !done[e.id]}).length;if(b)b.textContent=k?k+' à faire':'fait'}
 /* v288 (Leni 12/12 03 h 08 : « photo du repas = petite icône à côté du repas », « estimation IA visible sans passer par Ajout rapide », pas de boutons texte empilés) : icône appareil photo à côté du nom du repas, qui lance directement l'estimation IA ; Copier la veille, Partager, Dupliquer, Enregistrer dans le menu ⋯ du repas */
 document.addEventListener('change',function(e){var i=e.target;if(!i.matches||!i.matches('[data-jacam]')||!i.files||!i.files[0])return;var f=i.files[0],n=i.getAttribute('data-jacam');JA.qa=n;JA.qph=null;JA.ed=JA.dup=null;jaRendu();var k=0,go=function(){var a=$('#ja .ja-qa [data-jaqauto]');if(!a){if(++k<40)setTimeout(go,50);return}try{var dt=new DataTransfer();dt.items.add(f);a.files=dt.files;a.dispatchEvent(new Event('change',{bubbles:true}))}catch(z){toast('Touche « Photo + estimation IA » pour ajouter la photo')}};go()});
 /* v289 (Leni 12/12 10 h 15 : « option pour répondre aux corrections d'exécution dans l'app ») : sous chaque correction de Leni, « Répondre à Leni » ; la réponse part dans la Discussion, avec l'exercice et un extrait de la correction */
@@ -10177,7 +10286,7 @@ function athElEst(){var r=MOI.eleve&&MOI.eleve.reglages;return !!(r&&r.statut===
 function athElHtml(){var r=(MOI.eleve&&MOI.eleve.reglages)||{},o=r.objectif||{},L=ATH_EL.l||[],sc=L.filter(function(e){return e.scene})[0],d=o.date||(sc&&sc.jour),t=jourLocal();
   var j=d?Math.round((Date.parse(String(d).slice(0,10)+'T12:00:00')-Date.parse(t+'T12:00:00'))/864e5):null;
   var M=L.filter(function(e){return e.detail===ATH_MPD}),du=M.filter(function(e){return String(e.jour).slice(0,10)<=t}),av=M.filter(function(e){return String(e.jour).slice(0,10)>t&&!e.fait}),n=du.filter(function(e){return e.fait}).length;
-  var h='<div class="card cream ath-el"><div class="eyebrow">Athlète'+(j!=null&&j>=0?' · J-'+j:'')+'</div><h3>'+esc(o.titre||(sc&&sc.titre)||'Ta compétition')+'</h3><p style="margin:0;font-size:14px">'+(d&&j>=0?esc(jourFr(String(d).slice(0,10)))+' · dans '+(j>13?Math.round(j/7)+' semaines':j+' jours'):'Date à fixer avec Leni')+'. Tu passes en priorité : bilans, réponses et corrections.'+(r.leni_present?' Leni sera là le jour J : il apporte '+esc(ATH_LENI.join(', '))+'.':'')+'</p></div>';
+  var h='<div class="card cream ath-el"><div class="eyebrow">Athlète'+(j!=null&&j>=0?' · J-'+j:'')+'</div><h3>'+esc(o.titre||(sc&&sc.titre)||'Ta compétition')+'</h3><p style="margin:0;font-size:14px">'+(d&&j>=0?esc(jourFr(String(d).slice(0,10)))+' · dans '+(j>13?Math.round(j/7)+' semaines':j+' jours'):'Date à fixer avec Leni')+'. Tu passes en priorité : bilans, réponses et corrections.'+(r.leni_present?' Leni sera là le jour J : il apporte '+esc(ATH_LENI.join(', '))+'.':'')+'</p>'+athQHtml()+'</div>';
   if(M.length)h+='<div class="card ath-mp"><div class="eyebrow">Missions prépa · '+n+'/'+du.length+'</div><div class="mi-j">'+du.map(function(e){return '<label class="mi-l"><input type="checkbox" data-ath-mp="'+e.id+'"'+(e.fait?' checked':'')+'><span>'+esc(e.titre)+'</span></label>'}).join('')+
     (av.length?'<details class="ath-av"><summary>À venir · '+av.length+'</summary>'+av.map(function(e){return '<div class="mi-l"><span><b>'+esc(e.titre)+'</b><small class="soft" style="display:block">à partir du '+esc(jourFr(String(e.jour).slice(0,10)))+'</small></span></div>'}).join('')+'</details>':'')+'</div>';
   return h}
@@ -10185,7 +10294,6 @@ function athElPose(){var box=$('#mi');if(!box)return;var old=$('#ath-el',box.par
   if(!old){old=document.createElement('div');old.id='ath-el';old.className='stack';box.parentNode.insertBefore(old,box)}old.innerHTML=athElHtml();
   if(!sb||!MOI.email||Date.now()-ATH_EL.t<20000)return;ATH_EL.t=Date.now();
   sb.from('prepa_etapes').select('id,jour,titre,detail,scene,fait').eq('email',MOI.email).order('jour').then(function(r){if(r&&!r.error){ATH_EL.l=r.data||[];var o=$('#ath-el');if(o)o.innerHTML=athElHtml()}})}
-var _miAffiche324=miAffiche;miAffiche=function(){var r=_miAffiche324.apply(this,arguments);try{athElPose()}catch(z){console.error(z)}return r};
 document.addEventListener('change',function(e){var c=e.target.closest&&e.target.closest('[data-ath-mp]');if(!c||!sb||MOI.role!=='eleve'||APERCU)return;var id=+c.getAttribute('data-ath-mp');
   sb.rpc('prepa_coche',{eid:id,ok:c.checked}).then(function(r){if(r&&r.error){toast('Erreur, réessaie');c.checked=!c.checked;return}(ATH_EL.l||[]).forEach(function(z){if(z.id===id)z.fait=c.checked});toast(c.checked?'Mission faite':'Mission à refaire');var o=$('#ath-el');if(o)o.innerHTML=athElHtml()})});
 /* test « Es-tu prêt » fait dans l'app par un élève : le résultat part sur sa fiche (scene.html appelle parent.LF_TEST_PRET) */
@@ -10220,7 +10328,6 @@ document.addEventListener('submit',function(e){var f=e.target.closest&&e.target.
   rgAvant().then(function(ok){if(!ok){b.disabled=false;toast('Rien n\'est envoyé sans ton accord');return}
   return sb.rpc('prepa_questionnaire',{rep:rep,note:'Ta prépa (réponses de l\'élève). '+L.join(' · ')}).then(function(r){if(r&&r.error){toast('Pas envoyé, réessaie');b.disabled=false;return}
     MOI.eleve.reglages=Object.assign({},MOI.eleve.reglages||{},{prepa_q:Object.assign({le:jourLocal()},rep)});toast('Envoyé à Leni');var o=$('#ath-el');if(o)o.innerHTML=athElHtml()})}).catch(function(){toast('Pas envoyé, réessaie');b.disabled=false})});
-var _athElHtml325=athElHtml;athElHtml=function(){var h=_athElHtml325.apply(this,arguments),i=h.indexOf('</p></div>');return i<0?h:h.slice(0,i+4)+athQHtml()+h.slice(i+4)};
 /* notes de prépa (coach) */
 function athNotes(x){var n=athRg(x).notes_prepa;return Array.isArray(n)?n:[]}
 function athNotesHtml(x,court){var N=athNotes(x).slice().reverse();
@@ -10246,7 +10353,6 @@ function misTete(v){var suivi=MOI.role==='eleve'&&(document.body.classList.conta
   else if(v==='suivi'){if(t)t.hidden=true}
   else if(t&&t.children.length){var dm=$('#v-demarrer'),ph=dm&&$('.page-head',dm);if(ph)Q.slice().reverse().forEach(function(q){var n=$(q,t);if(n)ph.after(n)});t.hidden=true}}
 var _misPlace334=misPlace;misPlace=function(v){var r=_misPlace334.apply(this,arguments);try{misTete(v)}catch(z){console.error(z)}return r};
-var _accDeplace334=accDeplace;accDeplace=function(on){var r=_accDeplace334.apply(this,arguments);try{if(on&&document.body.dataset.vue==='suivi')misTete('suivi')}catch(z){console.error(z)}return r};
 
 /* v335 (Leni 14/12 : « retirer les missions étapes d'onboarding une fois validées pour alléger le menu dépliant, le truc barre chargée fait un peu enfantin + mettre une pastille type notif sur le menu dépliant avec le nombre de missions à faire ») :
    plus de barre qui se charge (barre de musculation du démarrage, jauges des missions) ; une mission ou une étape validée disparaît de la liste ; le menu « Mes missions » porte une pastille ronde avec le nombre à faire. */
@@ -10259,7 +10365,6 @@ var _accDeplace334=accDeplace;accDeplace=function(on){var r=_accDeplace334.apply
   'body.clair .mis-t .mis-n:not(:empty){background:#192E33;color:#EBE3D0}';
   document.head.appendChild(st)})();
 function misCompte(b){var n=ETAPES.filter(function(e){return !done[e.id]&&e.qui!=='Leni'}).length+(document.body.classList.contains('mi-ok')?MI.reste||0:0);var c=$('.mis-n',b);if(c){c.textContent=n?(n>9?'9+':String(n)):'';c.setAttribute('aria-label',n+' mission'+(n>1?'s':'')+' à faire')}if(b.classList.contains('mis-pli'))b.hidden=!n}
-var _dem8Range335=dem8Range;dem8Range=function(){var r=_dem8Range335.apply(this,arguments);var b=$('[data-dem8n]');if(b){var k=ETAPES.filter(function(e){return !done[e.id]}).length;b.textContent=k?k+' à faire':'fait'}return r};
 
 /* v335 (Leni 14/12) côté coach : « on peut retirer les menus du bas, laisser uniquement le bouton menu en haut à gauche » ; « le bouton retour est en haut à gauche, pas un bouton dans le menu du type « <— tous les bilans » » ;
    « je dois pouvoir tout gérer sur tel pour les modifications de plans ». Plus de barre d'onglets en bas pour le coach (le menu ☰ en haut à gauche porte tout, avec la somme des pastilles) ;
@@ -10616,7 +10721,7 @@ function taRendu(box){var x=TA.id&&AF.l.filter(function(z){return z.id===TA.id})
   var c=TA.sub,d=taListe(c),R=c==='aujourdhui'?AF.l.filter(afDu).filter(afRap):[],pt=c==='questions'?[]:AF.l.filter(function(x){return x.statut==='plus_tard'&&taCat(x)===c});AF.ordre=c==='questions'?[]:d.map(function(x){return x.id});
   box.innerHTML='<div class="taf-s" role="tablist">'+TA_SUB.map(function(s){return '<button type="button" role="tab" aria-selected="'+(s[0]===c)+'" data-taf-s="'+s[0]+'">'+s[1]+(N[s[0]]?' <b>'+N[s[0]]+'</b>':'')+'</button>'}).join('')+'</div>'+
     (c==='questions'?'<p class="soft taf-i">Méthode, setting, contenu… Réponds quand tu as un moment ; la réponse repart au fil qui l\'a posée.</p>':'')+afRapBloc(R)+
-    (d.length?'<div class="taf-ls">'+d.map(function(x){return taLigne(x,c!=='questions')}).join('')+'</div>':'<p class="soft" style="margin:10px 0 0">'+(c==='questions'?'Aucune question en attente.':c==='contenu'&&!pt.length?'Aucune tâche de contenu en attente.':'Rien à faire ici.')+'</p>')+
+    (d.length?'<div class="taf-ls">'+d.map(function(x){return taLigne(x,c!=='questions')}).join('')+'</div>':c==='contenu'&&!pt.length?'':'<p class="soft" style="margin:10px 0 0">'+(c==='questions'?'Aucune question en attente.':'Rien à faire ici.')+'</p>')+
     (pt.length?'<details style="margin-top:12px"><summary class="eyebrow" style="cursor:pointer">Plus tard · '+pt.length+'</summary><div class="taf-ls">'+pt.map(function(x){return taLigne(x,false)}).join('')+'</div></details>':'');
   box.hidden=false;document.body.dataset.tasub=c||'';
   /* le plan de contenu se range sous sa liste */
@@ -11064,7 +11169,6 @@ function nt368Verif(){if(!sb||MOI.role!=='eleve'||!MOI.email||done.notifs||APERC
 function nt368Mi(){var b=$('#mi');if(!b)return;var o=$('#nt368',b);if(done.notifs||MOI.role!=='eleve'||b.hidden){if(o)o.remove();return}if(o)return;b.insertAdjacentHTML('afterbegin','<a class="card" id="nt368" href="#parametres"><div class="eyebrow">À faire une fois</div><h3>Active tes notifications</h3><p class="soft" style="font-size:14px">Pour savoir tout de suite quand Leni t\u2019écrit. Une minute dans Paramètres.</p></a>')}
 pushRendu=(function(f){return function(){var r=f.apply(this,arguments);try{if(REG&&REG.push)nt368Coche()}catch(z){}return r}})(pushRendu);
 chargerEtapes=(function(f){return function(){var p=f.apply(this,arguments);try{(p&&p.then?p:Promise.resolve()).then(function(){setTimeout(nt368Verif,300)})}catch(z){}return p}})(chargerEtapes);
-miRendu=(function(f){return function(){var r=f.apply(this,arguments);try{nt368Mi()}catch(z){}return r}})(miRendu);
 /* v368 (Leni 18/12 : « quand je change de jour, ça me remet en haut de la page ») : Ma journée reste au même endroit de l'écran quand on change de jour */
 var SJ368=null;
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-sjnav]');if(!b)return;var c=document.getElementById('su-jour');if(!c)return;SJ368={top:c.getBoundingClientRect().top,fin:Date.now()+1500};sj368Garde()},true);
@@ -11163,10 +11267,6 @@ function cc371Salle(a){var h='',tete=a.filter(function(i){return i.id==='s-ex-00
   if(fa.length){h+='<details><summary class="cc-n" style="cursor:pointer">Fait ('+fa.length+')</summary>';fa.forEach(function(i){h+=cc371Item(i,0)});h+='</details>'}
   if(df.length){h+='<details data-cc-df><summary class="cc-n" style="cursor:pointer">Déjà filmé ('+df.length+')</summary>';df.forEach(function(i){h+=cc371Item(i,0)});h+='</details>'}
   return {h:h,n:af.length}}
-ccRendu=(function(f){return function(){f.apply(this,arguments);var box=$('#co-contenu');if(!box||!CC.d)return;var a=CC.d.salle||[];
-  var aj=box.querySelector('form[data-cc-aj="salle"]'),sec=aj&&aj.closest('section.cc-l');if(!sec)return;
-  var r=cc371Salle(a),h3=sec.querySelector('h3');
-  sec.innerHTML=(h3?'<h3>'+h3.innerHTML.replace(/\(\d+\)/,'('+r.n+')')+'</h3>':'')+r.h+aj.outerHTML}})(ccRendu);
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#co-contenu [data-cc-pl]');if(!b||!CC.d)return;e.stopPropagation();
   var p=b.getAttribute('data-cc-pl').split('|'),a=CC.d[p[0]]||[],k=+p[2];
   a.forEach(function(i){if(String(i.id)!==p[1])return;var pl=cc371Plans(i);if(!pl[k])return;pl[k].ok=!pl[k].ok;var tous=pl.every(function(x){return x&&x.ok});
@@ -11201,7 +11301,7 @@ msgRe=(function(f){return function(k){var r=f.apply(this,arguments);if(MSG_ENV37
 /* v374 (Leni 18/12 22 h 04 : « les scripts, pas obligé de les mettre dans les tâches directement, un truc à déplier, sinon ça prend trop de place, surtout une vidéo YouTube ») : le texte prêt (script) est replié ; seule l'accroche (1re ligne) reste visible. Pareil pour les longs textes de Contenu (consignes de tournage, voix off). */
 function scr374Acc(t){var l=String(t||'').split('\n').map(function(x){return x.trim()}).filter(Boolean)[0]||'';l=l.replace(/^(HOOK|ACCROCHE|HOOK 1)\s*:\s*/i,'');return l.length>140?l.slice(0,137)+'…':l}
 function scr374(t){return '<p class="scr374-a">'+esc(scr374Acc(t))+'</p><details class="scr374"><summary>Voir le script</summary><pre class="taf-c">'+esc(t)+'</pre></details>'}
-ccItem=(function(f){return function(l,i,n){var t=String(i&&i.t||'');if(t.length<=160)return f.apply(this,arguments);var h=f.call(this,l,Object.assign({},i,{t:t.slice(0,t.search(/[.:;!?](\s|$)/)>20&&t.search(/[.:;!?](\s|$)/)<140?t.search(/[.:;!?](\s|$)/)+1:120).trim()+(t.search(/[.:;!?](\s|$)/)>20&&t.search(/[.:;!?](\s|$)/)<140?'':'…')}),n);
+ccItem=(function(f){return function(l,i,n){var t=String(i&&i.t||'');if(t.length<=160)return f.apply(this,arguments);var h=f.call(this,l,Object.assign({},i,{t:t.slice(0,t.search(/[.:;!?](\s|$)/)>8&&t.search(/[.:;!?](\s|$)/)<140?t.search(/[.:;!?](\s|$)/)+1:120).trim()+(t.search(/[.:;!?](\s|$)/)>8&&t.search(/[.:;!?](\s|$)/)<140?'':'…')}),n);
   return h.replace(/(<div class="cc-t">[\s\S]*?)(<span class="cc-q">|<a class="cc-v"|<span class="cc-sl"|<\/div><\/div>$)/,function(m,a,b){return a+'<details class="scr374"><summary>Voir tout</summary><p class="scr374-p">'+ccEsc(t)+'</p></details>'+b})}})(ccItem);
 ccItem=(function(f){return function(l,i,n){var h=f.apply(this,arguments),sc=i&&String(i.script||'').trim();if(!sc)return h;var d='<details class="scr374"><summary>Voir le script</summary><pre class="taf-c">'+ccEsc(sc)+'</pre></details>';return h.replace(/<\/div><\/div>$/,function(m){return d+m})}})(ccItem);
 var _cc371Salle374=cc371Salle;cc371Salle=function(a){var r=_cc371Salle374.apply(this,arguments);r.h=r.h.replace(/<div class="cc371-tete" data-cc-tete><b>([\s\S]*?)<\/b>/,function(m,b){var t=b;return t.length>160?'<div class="cc371-tete" data-cc-tete><details class="scr374"><summary><b>Consignes du tournage</b></summary><p class="scr374-p">'+t+'</p></details>':m});return r};
@@ -11210,14 +11310,14 @@ var CPL375P=false;
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.cpp [data-cpla="save"]');if(!b)return;CPL375P=!b.hasAttribute('data-br375')},true);
 /* v376 (Leni 19/12 01 h 06 : « regrouper les vidéos à filmer par format, ça commence à faire des longues listes ; groupes par setup ») :
    Tournages à la maison et à la salle en groupes repliables avec leur nombre, dans l'ordre du stratège contenu. Groupe = champ « groupe » s'il est posé,
-   sinon les voix off ensemble, sinon le « quand » (setup : Facecam ce soir · HORIZONTAL, fond noir…). Seul le premier groupe est ouvert ; l'app retient ce que Leni ouvre ou ferme.
+   sinon les voix off ensemble, sinon le « quand » (setup : Facecam ce soir · HORIZONTAL, fond noir…). Tous fermés, rangés par date (v443) ; l'app retient ce que Leni ouvre ou ferme.
    Un élément « À lire avant » (ou id …-00) s'affiche en consignes repliées, sans case. */
 var CC376_O={};
 function cc376Cle(l,g){return l+'|'+g}
-function cc376Groupes(l,af,gf,itemF,fus){var G=[],M={};af.forEach(function(i){var g=String(gf(i)).replace(/^\d+\.\s*/,'');if(!M[g]){M[g]=[];G.push(g)}M[g].push(i)});
+function cc376Groupes(l,af,gf,itemF,fus){var G=[],M={};ccTri(af,l).forEach(function(i){var g=String(gf(i)).replace(/^\d+\.\s*/,'');if(!M[g]){M[g]=[];G.push(g)}M[g].push(i)});
   if(fus){var S=G.filter(function(g){return M[g].length===1&&g!=='Voix off'});if(S.length>1){var A=[];S.forEach(function(g){A=A.concat(M[g]);delete M[g]});G=G.filter(function(g){return M[g]});if(M[fus])M[fus]=M[fus].concat(A);else{M[fus]=A;G.push(fus)}}}
-  var n=0,h='';
-  G.forEach(function(g,gi){var k=cc376Cle(l,g),ouv=k in CC376_O?CC376_O[k]:gi===0;var Q=M[g].map(function(i){return i.quand||''}),u=Q.every(function(q){return q===Q[0]});h+='<details class="cc376-g'+(u?' cc376-u':'')+'" data-cc376="'+ccEsc(k)+'"'+(ouv?' open':'')+'><summary><span>'+ccEsc(g)+'</span><b>'+M[g].length+'</b></summary>';M[g].forEach(function(i){h+=itemF(i,++n)});h+='</details>'});return h}
+  var n=0,h='<div class="cc-2">';
+  G.forEach(function(g){var k=cc376Cle(l,g),ouv=!!CC376_O[k],dt=M[g].map(function(i){return ccDate(i,l)}).filter(Boolean).sort()[0];var Q=M[g].map(function(i){return i.quand||''}),u=Q.every(function(q){return q===Q[0]});h+='<details class="cc376-g'+(u?' cc376-u':'')+'" data-cc376="'+ccEsc(k)+'"'+(ouv?' open':'')+'><summary><span>'+ccEsc(g)+(dt&&(dt<=jourLocal()||!/\d\/\d\d/.test(g))?'<small>'+ccQuand(dt)+'</small>':'')+'</span><b>'+M[g].length+'</b></summary>';M[g].forEach(function(i){h+=itemF(i,++n)});h+='</details>'});return h+'</div>'}
 document.addEventListener('toggle',function(e){var d=e.target;if(!d||!d.matches||!d.matches('#co-contenu details.cc376-g'))return;CC376_O[d.getAttribute('data-cc376')]=d.open},true);
 function cc376Tete(i){return i&&(/(^|-)m?00$/.test(String(i.id))||i.quand==='À lire avant')}
 function cc376Gm(i){return i.groupe||(/voix off/i.test((i.t||'')+' '+(i.quand||''))?'Voix off':(i.quand||'Autres'))}
@@ -11227,10 +11327,6 @@ function cc376Maison(a){var h='',T=a.filter(function(i){return cc376Tete(i)&&!i.
   h+=cc376Groupes('maison',af,cc376Gm,function(i,n){return ccItem('maison',i,n)},'Autres tournages');
   if(fa.length){h+='<details><summary class="cc-n" style="cursor:pointer">Fait ('+fa.length+')</summary>';fa.forEach(function(i){h+=ccItem('maison',i,0)});h+='</details>'}
   return {h:h,n:af.length}}
-ccRendu=(function(f){return function(){f.apply(this,arguments);var box=$('#co-contenu');if(!box||!CC.d)return;var a=CC.d.maison||[];
-  var aj=box.querySelector('form[data-cc-aj="maison"]'),sec=aj&&aj.closest('section.cc-l');if(!sec)return;
-  var r=cc376Maison(a),h3=sec.querySelector('h3');
-  sec.innerHTML=(h3?'<h3>'+h3.innerHTML.replace(/\(\d+\)/,'('+r.n+')')+'</h3>':'')+r.h+aj.outerHTML}})(ccRendu);
 /* v378 (Leni 19/12 11 h 36 : « faut obliger à renseigner un lieu de séance la première fois ») : pas de série validée ni de séance terminée sans salle.
    Le champ Lieu est pré-rempli avec la salle habituelle (csLieuHab) ; s'il est vide, il est signalé et ✓ / Terminer demandent d'abord la salle. Les séries ne partent donc plus jamais sans lieu. */
 function cs378Vide(){var c=csCours();return !!(c&&c.exos&&!String(c.lieu||'').trim())}
@@ -11305,7 +11401,6 @@ window.addEventListener('hashchange',function(){if(!APERCU||MOI.vrai!=='coach'||
 function ret382Reprend(){if(MOI.role!=='coach')return;var r=null;try{r=JSON.parse(sessionStorage.getItem('lf-ret382')||'null')}catch(z){}if(!r||!r.em)return;try{sessionStorage.removeItem('lf-ret382')}catch(z){}var n=0;
   (function essai(){if((CO.l||[]).some(function(y){return y.email===r.em})){if(location.hash!=='#coach-eleves')coAller('eleves');cppOuvre(r.em,r.ong);return}if(++n<60)setTimeout(essai,200)})()}
 /* v382 (Leni, carte 19/12 22 h 07) : « Payer par carte » n'apparaît qu'à partir du jour de l'échéance (un lien Stripe sans essai débite tout de suite : pas avant la date, franchise TVA) */
-var _paInstr382=paInstr;paInstr=function(x){if(x&&x.moyen==='stripe'&&x.lien&&!x.paye_le&&x.echeance&&x.echeance>jourLocal())return '<p class="soft" style="margin:8px 0 0">Le bouton de paiement apparaît le '+esc(jourFr(x.echeance))+'.</p>';return _paInstr382.apply(this,arguments)};
 /* v382 (Leni, carte 19/12 22 h 23 « Fusionner, en haut de la fiche ») : notes par pilier et notes de prépa = un seul bloc « Notes », ouvert, en haut d'Infos et départ */
 function no382Pose(){var n=CPP.node;if(!n)return;var fi=$('[data-cpp-p="fiche"]',n),dn=$('[data-cpp-p="donnees"]',n);if(!fi)return;
   var w=$('.cpp-no382',n);if(!w){w=document.createElement('section');w.className='cpp-no382';w.innerHTML='<h3>Notes</h3>';fi.parentNode.insertBefore(w,fi)}
@@ -11324,8 +11419,6 @@ function cojb383(x){var j=x._jb===3?3:0;return '<div class="cojb383" data-cojb="
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-cojbv]');if(!b||MOI.role!=='coach'||!sb)return;var w=b.closest('[data-cojb]'),em=w&&w.getAttribute('data-cojb'),x=(CO.l||[]).filter(function(y){return y.email===em})[0];if(!x)return;var v=+b.getAttribute('data-cojbv');
   var rg=Object.assign({},(x.reglages&&typeof x.reglages==='object')?x.reglages:{});rg.jour_bilan=v;if(rg._brouillon&&typeof rg._brouillon==='object'){rg._brouillon=Object.assign({},rg._brouillon,{jour_bilan:v})}
   sb.from('eleves').update({reglages:rg}).eq('email',em).then(function(r){if(r&&r.error){toast('Erreur, réessaie');return}x.reglages=rg;x._jb=v;$$('[data-cojbv]',w).forEach(function(z){var on=+z.getAttribute('data-cojbv')===v;z.classList.toggle('on',on);z.setAttribute('aria-pressed',String(on))});toast('Bilan le '+JB_N[v]+' pour '+(x.prenom||'l\'élève'))},function(){toast('Erreur, réessaie')})});
-jbJour=(function(f){return function(){var r=MOI.eleve&&MOI.eleve.reglages;if(MOI.role==='eleve'&&r&&typeof r==='object'&&r.jour_bilan!=null)return +r.jour_bilan===3?3:0;return f.apply(this,arguments)}})(jbJour);
-jbChoix=function(j){return '<div class="su-jb"><span class="soft">Ton jour de bilan : <b>'+esc(JB_N[j===3?3:0])+'</b></span></div>'};
 /* v384 (Leni 19/12) : un exercice de formation envoyé va dans « À revoir au bilan », sans notification.
    Leni n'est notifié que si la suite attend son feu vert : le module suivant appartient à une formation (2 ou 3) pas encore débloquée.
    Même ordre que ORDER dans academy.html. */
@@ -11335,10 +11428,6 @@ function fa384Alerte(l,acces){var k=String(l||'').split('.')[0].toLowerCase(),i=
   var n=FA384_ORDRE[i+1],f=fa384Form(n);if(f===1||f===fa384Form(k))return false;
   var a=(acces||(MOI.eleve&&MOI.eleve.formations)||[]).map(Number);return a.indexOf(f)<0}
 /* v384 (Leni 19/12) : le tuto vidéo des photos de bilan, lecteur visible au-dessus des cases photos (jamais derrière un bouton). */
-var PH384_U='https://cdn.jsdelivr.net/gh/lenimen/lf-guide@main/media/tuto-photos-bilan';
-if(typeof phBloc==='function'){var _phBloc384=phBloc;phBloc=function(){var h=_phBloc384.apply(this,arguments),m='même distance chaque semaine.</p>',i=h.indexOf(m);
-  if(i<0||MOI.role!=='eleve')return h;i+=m.length;
-  return h.slice(0,i)+'<div class="ph384"><video controls playsinline preload="none" poster="'+PH384_U+'.jpg" src="'+PH384_U+'.mp4"></video><small>Le tuto de Leni : comment prendre tes photos</small></div>'+h.slice(i)}}
 var _r382n=0;(function attend(){if(MOI&&MOI.role==='coach'){ret382Reprend();return}if(++_r382n<60)setTimeout(attend,250)})();
 document.addEventListener('click',function(e){var bf=e.target.closest&&e.target.closest('[data-bof]');if(!bf||MOI.role!=='coach')return;var id=+bf.getAttribute('data-bof'),x=(CO.l||[]).filter(function(y){return (y._bi||[]).some(function(b){return b.id===id})})[0];if(!x)return;e.preventDefault();e.stopImmediatePropagation();CPP_RET=null;coAller('eleves');setTimeout(function(){cppOuvre(x.email,'bilan')},120)},true);
 
@@ -11365,38 +11454,8 @@ window.addEventListener('hashchange',function(){if(location.hash!=='#formation'|
    3. plus d'onglet « Photos en plus » : dans chaque catégorie, un bouton « + Photo en plus » ; une case en plus montre en repère
       la photo de l'élève prise dans cette même case la fois d'avant (poses <cat>-x<n> dans photos_bilan) ;
    4. bilan hebdo : « Pas par jour en moyenne » pour tous les modèles (Leni peut la retirer par élève), pré-remplie avec les pas notés des 7 derniers jours. */
-var PH387={prev:{},n:{}};
-function ph387Num(id){var m=String(id||'').match(/^([a-z]+)-x(\d+)$/);return m?{c:m[1],i:+m[2]}:null}
-function ph387Poses(c){var s={};Object.keys(PH387.prev).concat(Object.keys(PH)).forEach(function(k){var m=ph387Num(k);if(m&&m.c===c)s[m.i]=1});
-  var nums=Object.keys(s).map(Number),n=Math.max(nums.length?Math.max.apply(null,nums):0,PH387.n[c]||0),L=[];for(var i=1;i<=n;i++)L.push(i);return L}
-function ph387Nom(c,i){var C=CATS.filter(function(k){return k[0]===c})[0];return (C?C[1]+' · ':'')+'Pose en plus '+i}
-function ph387Reg(c,i){var id=c+'-x'+i;if(!POSES.some(function(x){return x[0]===id}))POSES.push([id,ph387Nom(c,i),'La pose en plus de ton choix. Refais-la pareil chaque semaine : même angle, même distance.']);return id}
-var _poseEx387=poseEx;poseEx=function(id){var m=ph387Num(id);if(!m)return _poseEx387.apply(this,arguments);var v=PH387.prev[id];
-  return v&&v.url?'<img class="ph-exi" src="'+esc(v.url)+'" alt="Ta photo de la fois d\'avant" loading="lazy"><i class="ph387-av">La fois d\'avant</i>':poseSvg('face')};
-var _poseNom387=poseNom;poseNom=function(id){var m=ph387Num(id);return m?ph387Nom(m.c,m.i):_poseNom387.apply(this,arguments)};
-var _phBloc387=phBloc;phBloc=function(){if(PH_ONG==='plus')PH_ONG=null;var h=_phBloc387.apply(this,arguments);
-  h=h.replace(/<button type="button" role="tab" data-phong="plus"[\s\S]*?<\/button>/,'');
-  var mes=phCats(),o=PH_ONG&&CATS.some(function(c){return c[0]===PH_ONG})?PH_ONG:mes[0];
-  var ex=ph387Poses(o).map(function(i){var id=ph387Reg(o,i);return phTuile(POSES.filter(function(x){return x[0]===id})[0])}).join('')+
-    '<button type="button" class="ph-t ph387-aj" data-ph387="'+esc(o)+'"><span class="ph-i"><em>+</em></span><b>Photo en plus</b><small>Une pose en plus dans ta catégorie (ex. une pose que tu travailles).</small></button>';
-  var k=h.lastIndexOf('</div></div>');if(k>=0)h=h.slice(0,k)+ex+h.slice(k);
-  var vu=false;try{vu=localStorage.getItem('lf-ph388-vu')==='1'}catch(z){}
-  h=h.replace(/<div class="ph384">([\s\S]*?)<\/small><\/div>/,function(_,c){return '<details class="ph388-tuto"'+(vu?'':' open')+'><summary>Comment prendre tes photos</summary><div class="ph384">'+c+'</small></div></details>'});
-  return h};
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-ph387]');if(!b)return;var c=b.getAttribute('data-ph387'),n=ph387Poses(c).length+1;PH387.n[c]=n;var id=ph387Reg(c,n);phRendu();phVoir(id)});
 document.addEventListener('play',function(e){if(e.target&&e.target.closest&&e.target.closest('.ph384'))try{localStorage.setItem('lf-ph388-vu','1')}catch(z){}},true);
-var _phCharge387=phCharge;phCharge=function(){var r=_phCharge387.apply(this,arguments);try{if(sb&&sb.storage&&MOI.email&&sb.from('photos_bilan').select('pose,chemin,semaine_du').eq('email',MOI.email).lt)
-  sb.from('photos_bilan').select('pose,chemin,semaine_du').eq('email',MOI.email).lt('semaine_du',lundi(0)).like('pose','%-x%').order('semaine_du',{ascending:false}).limit(60).then(function(q){var L=((q&&q.data)||[]).filter(function(x){return ph387Num(x.pose)}),vus={},D=[];
-    L.forEach(function(x){if(!vus[x.pose]){vus[x.pose]=1;D.push(x)}});if(!D.length)return;
-    sb.storage.from('bilan-photos').createSignedUrls(D.map(function(x){return x.chemin}),3600).then(function(u){var U=(u&&u.data)||[];D.forEach(function(x,i){PH387.prev[x.pose]={url:U[i]&&U[i].signedUrl,sem:x.semaine_du}});phRendu()},function(){})},function(){})}catch(z){}return r};
-var _suQsFiltre388=suQsFiltre;suQsFiltre=function(Q){var L=_suQsFiltre388.apply(this,arguments);if(!L.some(function(q){return /^séances/i.test(q)})||L.some(function(q){return /pas par|nombre de pas|^pas\b/i.test(q)}))return L;
-  var i=-1;L.forEach(function(q,k){if(/^séances/i.test(q))i=k});L=L.slice();L.splice(i>=0?i+1:Math.min(1,L.length),0,'Pas par jour en moyenne');
-  /* v389 (Leni 20/12, après la comparaison avec le Sheet de Flow) : faim, congestion et repas non traqués actives d'office pour tous, juste après les pas */
-  var j=L.indexOf('Pas par jour en moyenne')+1,aj=[];
-  if(!L.some(function(q){return /faim|satiété/i.test(q)}))aj.push('Faim (1-5)');
-  if(!L.some(function(q){return /congestion/i.test(q)}))aj.push('Congestion à l\'entraînement (1-5)');
-  if(!L.some(function(q){return /non traqu/i.test(q)}))aj.push('Repas non traqués cette semaine');
-  L.splice.apply(L,[j,0].concat(aj));return L};
 function su388Remplit(){var f=document.getElementById('su-form');if(!f)return;
   $$('[data-sq][data-t="mens"]',f).forEach(function(l){if(l.dataset.mes388)return;l.dataset.mes388=1;var sm=$$('small.soft',l).filter(function(x){return /où mesurer/.test(x.textContent)})[0];
     if(sm)sm.innerHTML='Facultatif. Au mètre ruban, le matin à jeun.<br><a class="ph387-mes" href="#formation" data-lecon="A01.2">Où mesurer ?</a>'});
@@ -11546,7 +11605,7 @@ function bsJours(x,D,a,b){var S={},J={},P={},L={},o=[],d,act=(D.pn||[]).filter(f
   (D.sj||[]).forEach(function(r){S[String(r.jour).slice(0,10)]=r});(D.ja||[]).forEach(function(r){if(r.coche===false)return;var k=String(r.jour).slice(0,10);J[k]=(J[k]||0)+(+r.kcal||0)});
   (D.me||[]).forEach(function(m){if(+m.poids>0)P[String(m.jour).slice(0,10)]=+m.poids});(D.log||[]).forEach(function(r){var k=String(r.jour).slice(0,10);(L[k]=L[k]||{})[r.seance||'Séance']=1});
   for(d=a;d<=b;d=jPlus(d,1)){var r=S[d]||{},n=function(k){return r[k]!=null&&r[k]!==''&&!isNaN(+r[k])?+r[k]:null},ty=r.type_jour||(pl.jours?(pl.mode_jours==='seances'?(L[d]?'on':'off'):(pl.jours[(new Date(d+'T12:00:00').getDay()+6)%7]==='off'?'off':'on')):'on'),m=ty==='off'?(pl.off&&pl.off.p?pl.off:pl.on):pl.on;if(pl.cyc)m=cyM(pl,d,ty!=='off')||m;
-    o.push({d:d,ty:ty,poids:P[d]||null,kcal:n('kcal')||J[d]||null,ckcal:m&&m.p?kcal(m):null,pas:n('pas')||null,som:n('sommeil_h')||null,eau:n('eau_l'),sel:n('sel_g'),energie:n('energie'),stress:n('stress'),satiete:n('satiete'),digestion:n('digestion'),cardio:n('cardio_min'),ctype:r.cardio_type||'',fcr:n('fc_repos')||null,vfc:n('vfc_ms')||null,kact:n('kcal_actives')||null,plan:n('plan_resp'),sea:L[d]?Object.keys(L[d]).length:null,seaN:L[d]?Object.keys(L[d]).join(', '):''})}
+    o.push({d:d,ty:ty,poids:P[d]||null,kcal:n('kcal')||J[d]||null,ckcal:m&&m.p?kcal(m):null,pas:n('pas')||null,som:n('sommeil_h')||null,eau:n('eau_l'),sel:n('sel_g'),energie:n('energie'),moral:n('moral'),stress:n('stress'),satiete:n('satiete'),digestion:n('digestion'),cardio:n('cardio_min'),ctype:r.cardio_type||'',fcr:n('fc_repos')||null,vfc:n('vfc_ms')||null,kact:n('kcal_actives')||null,plan:n('plan_resp'),sea:L[d]?Object.keys(L[d]).length:null,seaN:L[d]?Object.keys(L[d]).join(', '):''})}
   o.pl=pl;return o}
 function bsMoy(a){return a.length?a.reduce(function(s,v){return s+v},0)/a.length:null}
 /* les pastilles : [clé, nom, unité, décimales, valeur du jour, objectif du jour, couleur de la moyenne] */
@@ -12352,9 +12411,6 @@ cp409Pose();cp409Charge();
 /* ===== v412 (22/12, passage des élèves déjà suivis) : rythme de bilan mensuel (eleves.reglages.rythme_bilan = 'mois', contrat d'autonomie) et nouveau contrat à signer.
    Bilan du mois = attendu quand le dernier a 4 semaines ou plus. Il reste remplissable à tout moment. Sans réglage : chaque semaine, comme avant. */
 /* der : lundi du dernier bilan ; w : lundi de la semaine regardée */
-jbOuvert=(function(f){return function(){return f.apply(this,arguments)&&bmAttendu()}})(jbOuvert);
-jbProchain=(function(f){return function(){var l=bmMoi()?bmLast():null;if(!l||bmDu(l,lundi(0)))return f.apply(this,arguments);var j=jbJour(),d=jPlus(l,28+(j===3?2:6));return JB_N[j]+' '+jourCourt(d+'T12:00:00')}})(jbProchain);
-bilSem=(function(f){return function(bl){if(bmMoi()){bmNote(bl);if(!bmDu(BM412.der,lundi(-7)))return lundi(0)}return f.apply(this,arguments)}})(bilSem);
 /* coach : le bilan mensuel n'est jamais « manquant » avant ses 4 semaines */
 bjListe=(function(f){return function(){var wd=new Date(jourLocal()+'T12:00:00').getDay();return f.apply(this,arguments).filter(function(o){return o.k===0||bmAttenduDe(o.x,o.k===1&&wd===1?lundi(-7):lundi(0))})}})(bjListe);
 el396Bilan=(function(f){return function(x,bj){var r=f.apply(this,arguments);if(!bmMois(x.reglages)||bj&&bj.k===0)return r;var l=bmDer(x._bi||[]);if(!l||bmDu(l,lundi(-7)))return r;var d=jPlus(l,28+(x._jb===3?2:6));return ['ok','Bilan du mois rendu','prochain le '+jourCourt(d+'T12:00:00')]}})(el396Bilan);
@@ -12372,10 +12428,6 @@ function ct412Pose(v){var n=$('#ct412');if(!n)return;var h=v==='suivi'&&SU_ONG==
 misPlace=(function(f){return function(v){var r=f.apply(this,arguments);ct412Pose(v);return r}})(misPlace);
 /* v412 (Leni 13/12) : à 12 semaines de la compète et moins, l'athlète envoie deux bilans par semaine, mercredi et dimanche.
    Mardi à jeudi = bilan du mercredi, vendredi à lundi = bilan du dimanche (jeudi et lundi : rattrapage). Avant ces 12 semaines, rien ne change. */
-jbJour=(function(f){return function(){return b2Moi()?b2Jour(new Date().getDay()):f.apply(this,arguments)}})(jbJour);
-jbProchain=(function(f){return function(){if(!b2Moi())return f.apply(this,arguments);var d=new Date().getDay(),j=d>=1&&d<=3?3:0;return JB_N[j]+' '+jourCourt(jPlus(jourLocal(),(j-d+7)%7)+'T12:00:00')}})(jbProchain);
-bilSem=(function(f){return function(bl){if(!b2Moi())return f.apply(this,arguments);return new Date().getDay()===1&&!b2Fait(bl)?lundi(-7):lundi(0)}})(bilSem);
-jbChoix=(function(f){return function(){return b2Moi()?'<div class="su-jb"><span class="soft">Tes jours de bilan : <b>mercredi et dimanche</b></span></div>':f.apply(this,arguments)}})(jbChoix);
 bjListe=(function(f){return function(){var L=f.apply(this,arguments).filter(function(o){return o.k===0||!athSerre(o.x)}),wd=new Date(jourLocal()+'T12:00:00').getDay();
   (CO.l||[]).forEach(function(x){if(x.actif===false||x.test||!athSerre(x)||L.some(function(o){return o.x===x}))return;var k=wd===1||wd===4?1:wd===0||wd===3?2:0;if(!k)return;
     if((x._bi||[]).some(function(b){return String(b.cree_le||'').slice(0,10)>=jPlus(jourLocal(),k===1?-1:0)}))return;
@@ -12474,9 +12526,12 @@ function vaRep(x){var o=Array.isArray(x.options)?x.options:[],id=esc(x.id);
   return '<div class="va-r"><label><span>Ce que tu changes</span><textarea maxlength="2000" rows="2" placeholder="Rien à changer ? Laisse vide. Sinon tape ou dicte." data-va-n="'+id+'">'+esc(VA.n[x.id]||'')+'</textarea></label><div class="row">'+(o.length?o:['Je valide']).map(function(v,i){return '<button class="btn small '+(i&&v==='Non'?'ghost':'plein')+'" type="button" data-va="'+id+'" data-v="'+esc(v)+'">'+esc(v)+'</button>'}).join('')+'<button class="btn ghost small" type="button" data-va="'+id+'" data-va-chg>Envoyer mes changements</button></div></div>'}
 function vaLiens(x){var e=x.extra||{},L=[];if(e.lien&&/^https:\/\//.test(e.lien))L.push({texte:e.lien_texte||'Ouvrir',url:e.lien});(Array.isArray(e.liens)?e.liens:[]).forEach(function(k){if(k&&/^https:\/\//.test(k.url))L.push(k)});
   return L.length?'<div class="row">'+L.map(function(k){return '<a class="btn ghost small" href="'+esc(k.url)+'" target="_blank" rel="noopener">'+esc(k.texte||'Ouvrir')+' ↗</a>'}).join('')+'</div>':''}
-function vaCarte(x){var e=x.extra||{};return '<article class="af va" data-vac="'+esc(x.id)+'"><h4>'+esc(String(x.titre||'').replace(/^À valider\s*:\s*/i,'').replace(/^./,function(c){return c.toUpperCase()}))+'</h4><small>'+[x.echeance?esc(jourFr(x.echeance)):'',esc(e.temps||''),esc(x.fil||'')].filter(Boolean).join(' · ')+'</small>'+vaTexte(x.contexte)+(x.reco?'<p class="reco"><b>Reco :</b> '+afLiens(esc(x.reco))+'</p>':'')+(e.copier?'<p class="va-t">'+afLiens(esc(e.copier))+'</p>':'')+vaLiens(x)+vaRep(x)+'</article>'}
+function vaCarte(x,o){var e=x.extra||{};return '<article class="af va" data-vac="'+esc(x.id)+'"><details'+(o===false?'':' open')+'><summary><h4>'+esc(String(x.titre||'').replace(/^À valider\s*:\s*/i,'').replace(/^./,function(c){return c.toUpperCase()}))+'</h4></summary><small>'+[x.echeance?esc(jourFr(x.echeance)):'',esc(e.temps||''),esc(x.fil||'')].filter(Boolean).join(' · ')+'</small>'+vaTexte(x.contexte)+(x.reco?'<p class="reco"><b>Reco :</b> '+afLiens(esc(x.reco))+'</p>':'')+(e.copier?'<p class="va-t">'+afLiens(esc(e.copier))+'</p>':'')+vaLiens(x)+vaRep(x)+'</details></article>'}
 function vaRendu(){var b=$('#co-valider');if(!b)return;var L=MOI.role==='coach'&&AF.ok?vaListe():[];if(!L.length){b.hidden=true;b.innerHTML='';return}
-  b.innerHTML='<details'+(VA.o?' open':'')+'><summary class="eyebrow">Contenu à valider · '+L.length+'</summary>'+L.map(vaCarte).join('')+'</details>';b.hidden=false;$('details',b).addEventListener('toggle',function(){VA.o=this.open})}
+  if(VA.c&&!L.some(function(x){return x.id===VA.c}))VA.c=null;
+  b.innerHTML='<details'+(VA.o?' open':'')+'><summary class="eyebrow">Contenu à valider · '+L.length+'</summary><div class="va-2">'+L.map(function(x,i){return vaCarte(x,VA.c?VA.c===x.id:!i)}).join('')+'</div></details>';b.hidden=false;$('details',b).addEventListener('toggle',function(){VA.o=this.open})}
+/* v443 : une carte ouverte à la fois ; la suivante s'ouvre dès qu'une réponse part */
+document.addEventListener('toggle',function(e){var d=e.target;if(!d||!d.matches||!d.matches('#co-valider .va>details')||!d.open)return;VA.c=d.parentNode.getAttribute('data-vac');$$('#co-valider .va>details[open]').forEach(function(x){if(x!==d)x.open=false})},true);
 /* la fiche ouverte par son lien direct garde les mêmes réponses que le bloc */
 taFiche=(function(f){return function(x){if(!vaEst(x)||x.statut!=='attente')return f.apply(this,arguments);return '<div class="taf-f"><button type="button" class="lien taf-x" data-taf-x>‹ Toutes les tâches</button>'+vaCarte(x)+'</div>'}})(taFiche);
 document.addEventListener('input',function(e){var t=e.target.closest&&e.target.closest('[data-va-n]');if(!t)return;var k=t.getAttribute('data-va-n');if(t.value.trim())VA.n[k]=t.value;else delete VA.n[k];try{localStorage.setItem('lf-va-n',JSON.stringify(VA.n))}catch(x){}});
@@ -12498,9 +12553,8 @@ function cdHtml(d){if(!d||typeof d!=='object')return '';var E=d.etages||{},D=d.d
   var et=[['tofu','Se faire connaître'],['mofu','Donner confiance'],['bofu','Convertir']].map(function(e){var L=cdListe(E[e[0]]);return L.length?'<h4>'+e[1]+'</h4><div class="cd-g">'+L.map(cdChiffre).join('')+'</div>':''}).join('');
   var de=[['refaire','À refaire'],['arreter','À arrêter'],['tester','À tester']].map(function(e){var L=cdListe(D[e[0]]||(e[0]==='tester'?D.test:null));return L.length?'<h4>'+e[1]+'</h4><ul class="cd-l">'+L.map(function(x){var u=ccLien(x.lien);return '<li><b>'+esc(x.t||'')+'</b>'+(x.pourquoi?'<span>'+esc(x.pourquoi)+'</span>':'')+(u?'<a href="'+esc(u)+'" target="_blank" rel="noopener">Voir la vidéo ›</a>':'')+'</li>'}).join('')+'</ul>':''}).join('');
   var F=cdListe(d.formats),fo=[['fixe','Fixes'],['test','En test'],['arrete','Arrêtés']].map(function(e){var L=F.filter(function(x){return x.statut===e[0]});return L.length?'<h4>'+e[1]+'</h4><ul class="cd-l">'+L.map(function(x){return '<li><b>'+esc(x.nom||'')+'</b>'+(x.note?'<span>'+esc(x.note)+'</span>':'')+'</li>'}).join('')+'</ul>':''}).join('');
-  if(!et&&!de&&!fo)return '';if(CD.o==null)CD.o=window.innerWidth>=900;
+  if(!et&&!de&&!fo)return '';
   return '<details class="cd"'+(CD.o?' open':'')+'><summary><span class="eyebrow">Tes chiffres de contenu</span><small class="soft">'+(j?'Semaine du '+jourCourt(j+'T12:00:00')+(vieux>1?', il y a '+vieux+' semaines':''):'')+'</small></summary><div class="cd-c">'+(et?'<section>'+et+'</section>':'')+(de?'<section><p class="cd-t">Décision du lundi</p>'+de+'</section>':'')+(fo?'<details class="cd-fo"><summary>Formats ('+F.length+')</summary>'+fo+'</details>':'')+'</div></details>'}
-ccRendu=(function(f){return function(){f.apply(this,arguments);cdCharge();var box=$('#co-contenu'),h=CC.d&&cdHtml(CD.d);if(!box||!h)return;box.insertAdjacentHTML('afterbegin',h);$('.cd',box).addEventListener('toggle',function(e){if(e.target===this)CD.o=this.open})}})(ccRendu);
 /* ===== v423 : contrôle avant de passer un élève sur l'app (coach seul). Liste calculée, rien n'est bloqué, créé ni envoyé.
    Un programme ou un plan en brouillon compte comme absent. Accord santé : le dernier « oui » de la version en cours (RG_V). */
 var CT={l:null,d:null,F:null};
