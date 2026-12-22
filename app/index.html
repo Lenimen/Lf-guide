@@ -1565,6 +1565,22 @@ html{touch-action:manipulation}
 .bl-v{display:flex;flex-wrap:wrap;gap:10px 22px;margin:10px 0 8px}.bl-v span{display:grid;gap:1px}.bl-v small{font-size:12.5px;color:var(--doux)}.bl-v b{font-size:16px;font-weight:600}.bl-v em{font-style:normal;font-weight:400;font-size:13px;color:var(--doux)}.bl-v i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
 .bl-t{white-space:pre-wrap;font-size:14px;line-height:1.5;max-height:9em;overflow:auto;border-top:1px solid var(--filet);padding-top:8px;margin:0 0 6px}.bl-d{margin:0 0 6px;font-size:14px;font-weight:600}
 /* v398 fin */
+/* v399 : raison d'un écart au plan, semaine jour par jour côté coach */
+.rs399{border-left:3px solid currentColor;padding:4px 0 4px 12px;margin:6px 0 10px}.rs399 p{margin:0 0 8px;font-size:14px}.rs-c{display:flex;flex-wrap:wrap;gap:8px}.rs-c button{font:inherit;font-size:14px;color:inherit;background:none;border:1px solid var(--filet);border-radius:999px;padding:9px 13px;min-height:40px;cursor:pointer}.rs-a{display:flex;gap:8px}.rs-a input{flex:1;min-width:0;font-size:16px}.rs-d{display:flex;gap:10px;align-items:baseline;justify-content:space-between;margin:4px 0 8px;font-size:13px;color:var(--doux)}.rs-d span{min-width:0;overflow-wrap:anywhere}.rs-d button{flex:none}
+.rs-t{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}.rs-t th,.rs-t td{padding:7px 4px;text-align:right;border-bottom:1px solid var(--filet);font-weight:400;white-space:nowrap}.rs-t th:first-child{text-align:left;padding-left:0}.rs-t thead th{font-size:12.5px;color:var(--doux)}.rs-t th small{margin-left:6px;font-size:11.5px;color:var(--doux)}.rs-t tfoot th,.rs-t tfoot td{font-weight:600;border-bottom:0}.rs-t td:last-child{padding-right:0}.rs-t .rs-ok{color:var(--bso);font-weight:600}.rs-t .rs-moy{color:var(--bsm);font-weight:600}.rs-t .rs-bas{color:var(--bsb);font-weight:600}
+.rs-e{margin:10px 0 0;font-size:13px;color:var(--doux)}.rs-n{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:10px}.rs-n small{color:var(--doux);font-size:12.5px}.rs-n p{margin:2px 0 0;font-size:14px;line-height:1.45;overflow-wrap:anywhere}.rs-n b{font-weight:600}
+@media(max-width:430px){.rs-t{font-size:13px}.rs-t th,.rs-t td{padding:7px 2px}.rs-t th small{display:block;margin:0}}
+/* v399 fin */
+/* v400 : pause dans l'accompagnement */
+.pz-w:empty{display:none}.pz-w{margin-top:10px}#pa-suivi h3{margin:0 0 4px}#pa-suivi .card>p{font-size:14px;margin:0}.pz-e{margin:0 0 8px;font-size:15px}.pz-e small{display:block;font-size:13.5px;color:var(--doux);margin-top:2px}.pz-u{margin:8px 0 0;font-size:13px;color:var(--doux)}.pz-d>summary{cursor:pointer;font-size:14px;padding:8px 0;text-decoration:underline;text-underline-offset:3px;list-style:none}.pz-d>summary::-webkit-details-marker{display:none}.pz-d p{font-size:14px;margin:0 0 10px}.pz-f{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin:8px 0}.pz-f>*{min-width:0}.pz-d .btn{margin-top:10px}.pz-b{display:flex;gap:14px;flex:none}
+/* v400 fin */
+/* v401 : quota de vidéos */
+.vq-l{display:flex;gap:8px;align-items:center;margin:10px 0 0;font-size:13px;line-height:1.35;opacity:.85}
+.vq-l svg{width:16px;height:16px;flex:none}
+.cs-film.vq-off:not(.att):not(.fait){opacity:.3}
+/* messages courts en bas : illisibles en mode clair (crème sur crème), et bulle trop ronde quand le texte est long */
+body #toast{color:#192E33;width:max-content;max-width:min(calc(100vw - 32px),460px);box-sizing:border-box;border-radius:22px;text-align:center}
+/* v401 fin */
 /* v393 : onglet Vidéos de la fiche, vert lisible sur le crème, photo à recharger */
 .vf393-n{font-style:normal;font-size:11px;font-weight:700;min-width:18px;height:18px;line-height:18px;border-radius:9px;padding:0 5px;box-sizing:border-box;text-align:center;background:#E8853A;color:#192E33;margin-left:auto}
 .vf393-n[hidden]{display:none}
@@ -4508,7 +4524,7 @@ function coCarte(x){
           MODULES.map(function(m){var f=x._fo.filter(function(y){return y.module===m.c})[0];return '<p class="soft" style="font-size:13px;margin:0">'+(f?'✓ ':'○ ')+esc(m.c)+' · '+esc(m.t)+(f&&f.fait_le?' · le '+new Date(f.fait_le).toLocaleDateString('fr-BE',{day:'numeric',month:'numeric'}):'')+(f&&f.envoye_le?' · exercice envoyé':'')+'</p>'}).join('')+'</div></details>'+
 
         '<div class="grid2"><label class="q"><span>Début</span><input type="date" data-k="date_debut" value="'+esc(x.date_debut||'')+'"></label>'+
-        '<label class="q"><span>Durée</span><select data-k="duree_sem">'+[16,20,24,26].map(function(n){return '<option value="'+n+'"'+(n==x.duree_sem?' selected':'')+'>'+(n==26?'6 mois':n+' sem.')+'</option>'}).join('')+'</select></label></div>'+
+        '<label class="q"><span>Durée</span><select data-k="duree_sem">'+[16,20,24,26].concat([16,20,24,26].indexOf(+x.duree_sem||26)<0?[+x.duree_sem]:[]).sort(function(a,b){return a-b}).map(function(n){return '<option value="'+n+'"'+(n==x.duree_sem?' selected':'')+'>'+(n==26?'6 mois':n+' sem.')+'</option>'}).join('')+'</select></label></div>'+(x.moi||typeof pzFiche!=='function'?'':pzFiche(x))+
         '<label class="q"><span>Lien de signature de son contrat (DocuSeal, tant qu\'il n\'a pas signé)</span><textarea data-k="lien_contrat" rows="1" class="url-ta" inputmode="url" spellcheck="false" placeholder="https://docuseal.com/s/…">'+esc(x.lien_contrat||'')+'</textarea></label>'+
         (x.bascule?''/* v370 (audit n° 15) : pas de lien du Sheet pour un élève passé dans l'app */:'<label class="q"><span>Lien de son fichier de suivi (optionnel)</span><textarea data-k="lien_suivi" rows="1" class="url-ta" inputmode="url" spellcheck="false" placeholder="https://docs.google.com/…">'+esc(x.lien_suivi||'')+'</textarea></label>')+
         '<details class="co-et"><summary>Étapes « Démarrer » faites : '+Object.keys(x._f).length+'/'+ETAPES.length+'</summary><div class="chips">'+ETAPES.map(function(t){var m=x._m[t.id],qui=m?({eleve:'par l\'élève',auto:'par l\'app',coach:'par toi',verif:'vérification'}[m.par]||'')+' le '+new Date(m.quand).toLocaleDateString('fr-BE',{day:'numeric',month:'numeric'}):'';return '<label><input type="checkbox" data-et="'+esc(t.id)+'"'+(x._f[t.id]?' checked':'')+'><span>'+esc(t.t)+(qui?'<small class="co-qui">'+(m.coche?'Cochée ':'Décochée ')+esc(qui)+'</small>':'')+'</span></label>'}).join('')+'</div></details>'+
@@ -8123,7 +8139,7 @@ function tdbHtml(x,R){if(!R||!R.sem.length)return '<p class="soft">Pas encore de
     '<p class="soft tdb-n">Écart de poids : moyenne de la semaine moins celle d\'avant, coloré selon la phase (vert dans la cible, orange à surveiller, rouge à l\'opposé). Moyenne basse : moyenne des 3 pesées les plus basses. ON / OFF : type de jour enregistré, sinon jour prévu dans la diète en vigueur. Notes sur 10 : saisies du jour (ON / OFF) ou note du bilan ; les notes sur 5 de l\'app sont doublées. Douleurs : gêne = 3, douleur = 7.</p>'}
 function tdbCharge(em){var q=function(p){return schPrudent(p)};
   return Promise.all([q(sb.from('mesures').select('*').eq('email',em).order('jour')),q(sb.from('suivi_jour').select('*').eq('email',em).order('jour')),q(sb.from('bilans').select('*').eq('email',em).order('semaine_du')),
-    q(lfTout(function(){return sb.from('journal_alim').select('jour,coche,nut,photo,kcal,p,g,l').eq('email',em).order('jour',{ascending:false}).order('id')},5000)),q(sb.from('programmes').select('type,version,actif,debut,cree_le,contenu').eq('email',em).eq('type','nutrition')),q(lfTout(function(){return sb.from('seances_log').select('jour').eq('email',em).order('jour',{ascending:false}).order('id')},5000))]).then(function(r){
+    q(lfTout(function(){return sb.from('journal_alim').select('jour,repas,nom,code,qte,grp,raison,coche,nut,photo,kcal,p,g,l').eq('email',em).order('jour',{ascending:false}).order('id')},5000)),q(sb.from('programmes').select('type,version,actif,debut,cree_le,contenu').eq('email',em).eq('type','nutrition')),q(lfTout(function(){return sb.from('seances_log').select('jour').eq('email',em).order('jour',{ascending:false}).order('id')},5000))]).then(function(r){
     var g=function(i){return (r[i]&&r[i].data)||[]};return {me:g(0),sj:g(1),bi:g(2),ja:g(3),pn:g(4),sl:g(5)}})}
 function tdbRendu(){if(!CPP.node)return;var pan=$('[data-cpp-p="tableau"]',CPP.node),em=CPP.em,x=cppX();if(!pan||!x||!sb)return;
   var dessine=function(D){if(CPP.em!==em||!CPP.node)return;var wr=$('.tdb-w',pan),sx=wr?wr.scrollLeft:null,sy=wr?wr.scrollTop:0;pan.innerHTML=tdbHtml(x,tdbCalc(x,D));wr=$('.tdb-w',pan);if(wr){wr.scrollLeft=sx===null?tdb393(wr):sx;wr.scrollTop=sy}};
@@ -11375,7 +11391,7 @@ function bsHtml(x,larg){var D=bsDonnees(x),P=bsPeriode(x,D),J=bsJours(x,D,P.a,P.
       passes=L.filter(function(j){return j.d<=P.auj}).length,ns=Math.max(1,J.length/7),col=p[0]==='sea'?(nj&&(P.b<=P.auj||!W)?(m/ns>=nj-.2?'ok':m/ns>=nj*.7?'moy':'bas'):''):m!=null&&p[6]?p[6](m,c):'';
       return '<button type="button" data-bs-p="'+p[0]+'" aria-expanded="'+(BS.p===p[0])+'"><small>'+(col?'<i class="bs-'+col+'"></i>':'')+p[1]+'</small><b>'+(m==null?'–':p[0]==='sea'?(W?m+(nj?'<small> / '+nj+'</small>':''):nb(m/ns,1)+'<small> / sem.</small>'):bsVal(p,m)+(c?'<small> / '+bsVal(p,c)+'</small>':'')+(p[2]?'<small> '+p[2]+'</small>':''))+'</b><small>'+(p[0]==='sea'?(W?(nj&&m<nj&&P.b<P.auj?nj-m+' manquée'+(nj-m>1?'s':''):'cette semaine'):m+' au total'):V.length+' / '+passes+' jour'+(passes>1?'s':''))+'</small></button>'}).join('')+'</div>';
   var po=bsPoids(x,D,P,larg-36),R=bsProg(x,D,P),pg=BS.g==='exos'?(R.ex.length?R.ex.slice().sort(bsTri).map(bsLigEx).join(''):'<p class="soft">Aucune séance notée sur la période.</p>'):BS.g==='seances'?bsSeances(R):BS.g==='global'?bsGlobal(R):bsCorps(x,R,P);
-  return tete+ps+(cur?'<div class="bs-dj">'+bsDetail(x,cur,J,larg)+'</div>':'')+
+  return tete+ps+(cur?'<div class="bs-dj">'+bsDetail(x,cur,J,larg)+'</div>':'')+(W?rsSemaine(x,D,J):'')+
     '<section class="bs-c"><div class="bs-ch2"><h3>Poids</h3><small>'+po.t+'</small></div>'+po.h+'</section>'+
     '<section class="bs-c"><div class="bs-ch2"><h3>Progression<small>'+(R.n===4?'sur 4 semaines':R.n===52?'sur 1 an':'depuis le début')+', à salle égale</small></h3>'+bsSeg('g',[['corps','Corps'],['exos','Exercices'],['seances','Séances'],['global','Global']],BS.g,'Progression')+'</div><div class="bs-pg">'+pg+'</div></section>'+
     '<button type="button" class="btn ghost small bs-tb" data-bs-tab>Tableau complet</button>'}
@@ -11647,6 +11663,146 @@ function bl398Pose(){var n=CPP.node,x=cppX();if(!n||!x||MOI.role!=='coach'||(CPP
 cppOnglet=(function(f){return function(){var r=f.apply(this,arguments);try{bl398Pose()}catch(z){console.error(z)}return r}})(cppOnglet);
 document.addEventListener('toggle',function(e){var d=e.target;if(d&&d.matches&&d.matches('.bl398')){BL398=d.open;store('lf-bl398',d.open?'1':'0')}},true);
 document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('[data-bl-o]'))cppOnglet('bilan')});
+/* ===== v399 (Leni 07/12, comme Fitbrothers : « écarts au plan avec raison ») : un aliment hors plan, ou un aliment du plan décoché, demande une courte raison.
+   Une seule question par repas, une touche suffit. Gardée dans journal_alim.raison ; le coach la lit dans « Bilan et suivi » avec la semaine jour par jour. ===== */
+var RS_C={hp:['Faim','Envie','Repas avec du monde','Rien d\'autre sous la main'],pm:['Pas faim','Pas le temps','Plus en stock','Oublié']},RS_O=null;
+function rsPlan(l){return /^plan:/.test(l.code||'')}
+function rsIds(R){var o={};[R].concat((R&&R.alts)||[]).forEach(function(q){((q&&q.items)||[]).forEach(function(it){(it.choix||[it]).forEach(function(a){o['plan:'+a.id]=1})})});return o}
+/* lignes d'un repas qui sortent du plan : hp = mangé en dehors, pm = prévu mais décoché alors que le reste du repas est mangé */
+function rsEcarts(R,l){var I=rsIds(R),m=l.some(function(x){return x.coche!==false});return {hp:l.filter(function(x){return x.coche!==false&&!rsPlan(x)&&!x.grp}),pm:l.filter(function(x){return x.coche===false&&I[x.code]&&(m||x.raison)})}}
+function rsHtml(n,l){var P=jaPl();if(!P||!P.repas||!P.repas.length||jaLibre()||APERCU)return '';var R=P.repas.filter(function(r){return r.nom===n})[0],E=rsEcarts(R,l),rec=jaJour()>=jourLocal(-1);
+  return ['hp','pm'].map(function(k){var L=E[k],T=L.filter(function(x){return !x.raison}),cle=n+'|'+k,t=k==='hp'?'Hors plan':'Pas mangé',ouv=RS_O&&RS_O.c===cle;if(!L.length)return '';if(ouv&&RS_O.t)T=L;
+    if(!T.length)return '<p class="rs-d"><span>'+t+' : '+esc(rsGroupe(L))+'</span><button type="button" class="lien" data-rs-ch="'+esc(cle)+'">Changer</button></p>';
+    if(!rec)return '';
+    return '<div class="rs399" data-rs="'+esc(cle)+'"><p>'+t+' : <b>'+esc(T.map(function(x){return x.nom}).join(', '))+'</b>. Pourquoi ?</p>'+(ouv&&RS_O.a?'<div class="rs-a"><input type="text" maxlength="120" enterkeyhint="done" data-rs-i aria-label="Ta raison" placeholder="Ta raison en quelques mots"><button type="button" class="btn small" data-rs-ok>Noter</button></div>':
+      '<div class="rs-c">'+RS_C[k].map(function(c){return '<button type="button" data-rs-v="'+esc(c)+'">'+esc(c)+'</button>'}).join('')+'<button type="button" data-rs-au>Autre</button></div>')+'</div>'}).join('')}
+/* « Cookies, Coca (Envie) ; Pain (Faim) » : les aliments regroupés par raison */
+function rsGroupe(L,f){var G={},o=[];L.forEach(function(x){var r=x.raison||'';if(!G[r]){G[r]=[];o.push(r)}G[r].push(f?f(x):x.nom)});return o.map(function(r){return G[r].join(', ')+' ('+(r||'raison pas donnée')+')'}).join(' ; ')}
+function rsNote(cle,v){v=String(v||'').trim().slice(0,120);if(!v){toast('Écris ta raison');return}var i=cle.lastIndexOf('|'),n=cle.slice(0,i),k=cle.slice(i+1),R=((jaPl()||{}).repas||[]).filter(function(r){return r.nom===n})[0],
+    L=rsEcarts(R,JA.lignes.filter(function(x){return x.repas===n}))[k].filter(function(x){return !x.raison||(RS_O&&RS_O.c===cle&&RS_O.t)});if(!L.length)return;
+  sb.from('journal_alim').update({raison:v}).in('id',L.map(function(x){return x.id})).then(function(r){if(r&&r.error){toast('Erreur, réessaie');return}L.forEach(function(x){x.raison=v});RS_O=null;toast('Raison notée');jaRendu()},function(){toast('Erreur, réessaie')})}
+jaRangs=(function(f){return function(n,l){var h=f.apply(this,arguments);try{h+=rsHtml(n,l)}catch(z){console.error(z)}return h}})(jaRangs);
+document.addEventListener('click',function(e){var t=e.target;if(!t.closest)return;var c=t.closest('[data-rs-ch]');if(c){RS_O={c:c.getAttribute('data-rs-ch'),t:1};jaRendu();return}
+  var w=t.closest('[data-rs]');if(!w)return;var k=w.getAttribute('data-rs'),v=t.closest('[data-rs-v]');if(v){v.disabled=true;rsNote(k,v.getAttribute('data-rs-v'));return}
+  if(t.closest('[data-rs-au]')){RS_O={c:k,a:1,t:RS_O&&RS_O.c===k&&RS_O.t};w.querySelector('.rs-c').outerHTML='<div class="rs-a"><input type="text" maxlength="120" enterkeyhint="done" data-rs-i aria-label="Ta raison" placeholder="Ta raison en quelques mots"><button type="button" class="btn small" data-rs-ok>Noter</button></div>';w.querySelector('[data-rs-i]').focus();return}
+  if(t.closest('[data-rs-ok]'))rsNote(k,w.querySelector('[data-rs-i]').value)});
+document.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.matches&&e.target.matches('[data-rs-i]')){e.preventDefault();rsNote(e.target.closest('[data-rs]').getAttribute('data-rs'),e.target.value)}});
+/* Coach : la semaine du bilan jour par jour face au plan, puis les écarts et leurs raisons */
+function rsMenu(x,j,ty){var T=(x._pg||[]).filter(function(p){return p.type==='plan'&&p.actif!==false}),pl=T.filter(function(p){return String(p.debut||'').slice(0,10)<=j})[0]||T[0],c=pl&&pl.contenu;return c?((ty==='off'&&(c.off||[]).length?c.off:c.repas)||[]):[]}
+/* part du menu cochée : pour chaque repas, la version (prévue ou alternative) la plus suivie */
+function rsSuivi(M,L){var C={},n=0,f=0;L.forEach(function(l){if(l.coche!==false&&rsPlan(l))C[l.code]=1});M.forEach(function(R){var b=null;[R].concat(R.alts||[]).forEach(function(q){var I=(q.items||[]).filter(function(it){return !it.opt&&!(it.choix&&it.choix[0]&&it.choix[0].opt)}),k=I.filter(function(it){return (it.choix||[it]).some(function(a){return C['plan:'+a.id]})}).length;if(I.length&&(!b||k/I.length>b[0]/b[1]))b=[k,I.length]});if(b){f+=b[0];n+=b[1]}});return n?f/n*100:null}
+function rsEau(M,L){var A={},t=0;M.forEach(function(R){[R].concat(R.alts||[]).forEach(function(q){(q.items||[]).forEach(function(it){(it.choix||[it]).forEach(function(a){A['plan:'+a.id]=a})})})});L.forEach(function(l){if(l.coche===false)return;var a=A[l.code];if(l.nut&&l.nut.eau_ml!=null)t+=+l.nut.eau_ml||0;else if(a&&+a.eau>0&&!eauMesure(a.nom))t+=(+a.eau)*(+a.qte>0&&+l.qte>0?l.qte/a.qte:1)});return t}
+function rsSemaine(x,D,J){var W={},S={},N=[],E=[],K=['kcal','p','g','l'],som=[],pe=[],ps=[];(D.ja||[]).forEach(function(l){var k=String(l.jour).slice(0,10);(W[k]=W[k]||[]).push(l)});(D.sj||[]).forEach(function(s){S[String(s.jour).slice(0,10)]=s});
+  var col=function(e){return e==null?'':Math.abs(e)<=10?'ok':Math.abs(e)<=25?'moy':'bas'},pc=function(e){return e==null?'–':(Math.round(e)>0?'+':Math.round(e)<0?'−':'')+Math.abs(Math.round(e))+' %'};
+  var h=J.map(function(j){var L=W[j.d]||[],s=S[j.d]||{},M=rsMenu(x,j.d,j.ty),m=L.filter(function(l){return l.coche!==false}),v=m.length?K.map(function(k){return m.reduce(function(a,l){return a+(+l[k]||0)},0)}):+s.kcal>0?[+s.kcal,+s.prot||0,+s.gluc||0,+s.lip||0]:null,
+      e=v&&j.ckcal?(v[0]/j.ckcal-1)*100:null,su=m.length&&M.length?rsSuivi(M,L):null,d=new Date(j.d+'T12:00:00'),t=[];
+    if(v)som.push(v);if(e!=null)pe.push(e);if(su!=null)ps.push(su);var ea=rsEau(M,L);if(ea)E.push(ea);
+    if(M.length&&L.length){var R={},hp=[],pm=[];L.forEach(function(l){(R[l.repas]=R[l.repas]||[]).push(l)});Object.keys(R).forEach(function(n){var z=rsEcarts(M.filter(function(q){return q.nom===n})[0],R[n]);hp=hp.concat(z.hp);pm=pm.concat(z.pm)});
+      if(hp.length)t.push('<b>Mangé en dehors :</b> '+esc(rsGroupe(hp,function(l){return l.nom+(+l.qte?' '+Math.round(l.qte)+' g':'')+' '+Math.round(+l.kcal||0)+' kcal'})));if(pm.length)t.push('<b>Pas mangé du plan :</b> '+esc(rsGroupe(pm)))}
+    if(String(s.note||'').trim())t.push('<b>Note du jour :</b> '+esc(String(s.note).trim()));
+    if(t.length)N.push('<li><small>'+d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric'})+'</small>'+t.map(function(q){return '<p>'+q+'</p>'}).join('')+'</li>');
+    return '<tr><th scope="row">'+d.toLocaleDateString('fr-FR',{weekday:'short'}).replace('.','')+' '+d.getDate()+'<small>'+(j.ty==='off'?'OFF':'ON')+'</small></th>'+(v?v.map(function(q){return '<td>'+Math.round(q).toLocaleString('fr-FR')+'</td>'}).join(''):'<td>–</td><td>–</td><td>–</td><td>–</td>')+'<td class="rs-'+col(e)+'">'+pc(e)+'</td><td>'+(su==null?'–':Math.round(su)+' %')+'</td></tr>'}).join('');
+  if(!som.length&&!N.length)return '';var mo=function(i){return Math.round(bsMoy(som.map(function(v){return v[i]}))).toLocaleString('fr-FR')},em=bsMoy(pe);
+  return '<section class="bs-c rs-s"><div class="bs-ch2"><h3>Nutrition jour par jour</h3><small>écart en calories avec l\'objectif du jour</small></div><table class="rs-t"><thead><tr><th scope="col">Jour</th><th scope="col">kcal</th><th scope="col">P</th><th scope="col">G</th><th scope="col">L</th><th scope="col">Écart</th><th scope="col">Plan</th></tr></thead><tbody>'+h+'</tbody>'+
+    (som.length>1?'<tfoot><tr><th scope="row">Moy.</th>'+[0,1,2,3].map(function(i){return '<td>'+mo(i)+'</td>'}).join('')+'<td class="rs-'+col(em)+'">'+pc(em)+'</td><td>'+(ps.length?Math.round(bsMoy(ps))+' %':'–')+'</td></tr></tfoot>':'')+'</table>'+
+    (E.length?'<p class="rs-e">Eau des aliments : '+nb(bsMoy(E)/1000,1)+' L par jour en moyenne, en plus de l\'eau bue.</p>':'')+(N.length?'<ul class="rs-n">'+N.join('')+'</ul>':'')+'</section>'}
+/* ===== v400 (Leni 25/11 et 06/12) : pause dans l'accompagnement. L'élève la demande, Leni accepte ou refuse, la fin du suivi recule d'autant.
+   4 semaines au maximum sur les 6 mois, jamais pour des vacances. Gardée dans eleves.reglages.pauses = [{du, sem}] ; la demande passe par demandes_appel (motif « pause »).
+   Les paiements ne bougent pas. ===== */
+var PZ_MAX=4,PZ={dem:null,lu:0};MOTIF_NOM.pause='Pause';
+function pzListe(x){var L=x&&x.reglages&&x.reglages.pauses;return Array.isArray(L)?L.filter(function(p){return p&&/^\d{4}-\d\d-\d\d$/.test(p.du)&&+p.sem>0}):[]}
+function pzUtil(x){return pzListe(x).reduce(function(a,p){return a+(+p.sem)},0)}
+function pzFin(p){return jPlus(p.du,7*p.sem)}
+function pzEn(x,j){j=j||jourLocal();return pzListe(x).filter(function(p){return p.du<=j&&j<pzFin(p)})[0]||null}
+function pzS(n){return n+' semaine'+(n>1?'s':'')}
+function pzJ(d){return jourCourt(d+'T12:00:00')}
+/* élève : dans Paramètres (« Mon suivi »), et dans la carte « Ton suivi » de l'accueil pour qui la voit encore */
+function pzCarte(){var e=MOI.eleve,ok=MOI.role==='eleve'&&e&&e.date_debut,c=$('#acc-suivi'),v=$('#v-parametres'),k=$('#pa-suivi');
+  if(!k&&v){k=document.createElement('div');k.id='pa-suivi';k.innerHTML='<h2 class="pa370">Mon suivi</h2><div class="card"><h3 data-pz-t></h3><p class="soft" data-pz-s></p><div class="pz-w"></div></div>';var hd=$('.page-head',v);hd.parentNode.insertBefore(k,hd.nextSibling)}
+  if(c&&!$('.pz-w',c)){var n=document.createElement('div');n.className='pz-w';c.appendChild(n)}if(k)k.hidden=!ok;var O=$$('#pa-suivi .pz-w,#acc-suivi .pz-w');if(!ok){O.forEach(function(o){o.innerHTML=''});return}
+  if(k){var fs=finSuivi(e),sm=Math.floor((Date.now()-Date.parse(e.date_debut))/6048e5)+1,tt=e.duree_sem||26;$('[data-pz-t]',k).textContent=sm<1?'Début le '+dateFr(new Date(e.date_debut+'T12:00:00')):fs>new Date()?'Semaine '+Math.min(sm,tt)+' sur '+tt:'Suivi terminé';$('[data-pz-s]',k).textContent=(fs>new Date()?'Fin prévue le ':'Depuis le ')+dateFr(fs)+'.'}
+  if(sb&&!APERCU&&!PZ.lu){PZ.lu=1;sb.from('demandes_appel').select('id,motif,reponses,cree_le').eq('email',MOI.email).eq('motif','pause').is('traite_le',null).order('cree_le',{ascending:false}).limit(1).then(function(r){PZ.dem=((r&&r.data)||[]).filter(function(d){return d.motif==='pause'})[0]||null;pzCarte()},function(){})}
+  var j=jourLocal(),en=pzEn(e),av=pzListe(e).filter(function(p){return p.du>j})[0],u=pzUtil(e),r=PZ_MAX-u,f=finSuivi(e),d=PZ.dem&&PZ.dem.reponses,h='';
+  if(en)h='<p class="pz-e"><b>En pause jusqu\'au '+pzJ(jPlus(pzFin(en),-1))+'</b><small>Pas de bilan ni de rappel d\'ici là. Tu reprends le '+pzJ(pzFin(en))+'.</small></p>';
+  else if(av)h='<p class="pz-e"><b>Pause prévue du '+pzJ(av.du)+' au '+pzJ(jPlus(pzFin(av),-1))+'</b></p>';
+  if(d)h+='<p class="pz-e"><b>Pause demandée : '+pzS(+d.semaines||1)+' dès le '+pzJ(d.du)+'</b><small>Leni te répond ici.</small></p>';
+  else if(!en&&!av&&r>0&&f&&f>new Date()&&e.date_debut<=j){var i,op='';for(i=1;i<=r;i++)op+='<option value="'+i+'">'+pzS(i)+'</option>';
+    h+='<details class="pz-d"><summary>Demander une pause</summary><p>Pour un vrai empêchement, pas pour des vacances : '+pzS(PZ_MAX)+' au maximum sur ton suivi'+(u?', il t\'en reste '+r:'')+'. La fin de ton suivi recule d\'autant, tes paiements ne changent pas.</p><div class="pz-f"><label class="q"><span>À partir du</span><input type="date" data-pz="du" min="'+j+'" value="'+jPlus(lundi(0),7)+'"></label><label class="q"><span>Durée</span><select data-pz="sem">'+op+'</select></label></div><label class="q"><span>Un mot pour Leni (sans détail médical)</span><input type="text" maxlength="200" data-pz="mot"></label><button type="button" class="btn small" data-pz-go>Envoyer ma demande</button></details>'}
+  if(u)h+='<p class="pz-u">'+u+' semaine'+(u>1?'s':'')+' de pause utilisée'+(u>1?'s':'')+' sur '+PZ_MAX+'</p>';O.forEach(function(o){o.innerHTML=h})}
+paramsRendu=(function(f){return function(){var r=f.apply(this,arguments);try{pzCarte()}catch(z){console.error(z)}return r}})(paramsRendu);
+suiviCarte=(function(f){return function(){var r=f.apply(this,arguments);try{pzCarte()}catch(z){console.error(z)}return r}})(suiviCarte);
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-pz-go]');if(!b)return;var w=b.closest('.pz-d'),g=function(k){return $('[data-pz="'+k+'"]',w).value};if(APERCU||!sb){toast('Aperçu : rien n\'est envoyé');return}
+  var v={du:g('du'),semaines:+g('sem'),mot:g('mot').trim()};if(!/^\d{4}-\d\d-\d\d$/.test(v.du)||v.du<jourLocal()){toast('Choisis une date à venir');return}b.disabled=true;
+  sb.from('demandes_appel').insert({email:MOI.email,motif:'pause',reponses:v}).then(function(r){if(r&&r.error){b.disabled=false;toast('Erreur, réessaie');return}PZ.dem={reponses:v};toast('Demande envoyée');pzCarte()},function(){b.disabled=false;toast('Erreur, réessaie')})});
+/* coach : relit la fiche en base avant d'écrire, pour ne perdre aucun autre réglage */
+function pzEcrit(x,fn,dSem){return Promise.resolve(sb.from('eleves').select('reglages,duree_sem').eq('email',x.email).maybeSingle()).then(function(r){if(!r||r.error||!r.data)throw 1;var g=Object.assign({},r.data.reglages||{}),L=fn(pzListe({reglages:g}).slice()),n=Math.max(4,Math.min(104,(+r.data.duree_sem||26)+dSem));L.sort(function(a,b){return a.du<b.du?-1:1});g.pauses=L;if(g._brouillon)g._brouillon=Object.assign({},g._brouillon,{pauses:L});
+    return Promise.resolve(sb.from('eleves').update({reglages:g,duree_sem:n}).eq('email',x.email)).then(function(u){if(u&&u.error)throw 1;x.reglages=Object.assign({},x.reglages||{},{pauses:L});if(x._pub)x._pub=Object.assign({},x._pub,{pauses:L});x.duree_sem=n})})}
+function pzDit(x,t,s){if(!x.moi)sb.from('notifs').insert({email:x.email,type:'leni',titre:t,texte:s||null,lien:'#parametres',cle:'pause-'+Date.now().toString(36)}).then(function(){},function(){})}
+function pzClot(id){EL396.dem=EL396.dem.filter(function(d){return d.id!==id});return Promise.resolve(sb.from('demandes_appel').update({traite_le:new Date().toISOString()}).eq('id',id))}
+function pzBt(d){return '<span class="pz-b"><button type="button" class="lien" data-pz-oui="'+d.id+'">Accepter</button><button type="button" class="lien" data-pz-non="'+d.id+'">Refuser</button></span>'}
+function pzTxt(d,x){var r=d.reponses||{},u=pzUtil(x),s=+r.semaines||1;return 'Demande une pause de '+pzS(s)+' dès le '+pzJ(r.du||jourLocal())+'<small>'+(r.mot?esc(r.mot)+' · ':'')+(u?u+' / '+PZ_MAX+' semaines déjà utilisées':'Première pause')+(u+s>PZ_MAX?' · dépasse les '+PZ_MAX+' semaines du contrat':'')+'</small>'}
+el396Taches=(function(f){return function(x){var D=EL396.dem,P=D.filter(function(d){return d.motif==='pause'&&d.email===x.email}),T;EL396.dem=D.filter(function(d){return d.motif!=='pause'});try{T=f.apply(this,arguments)}finally{EL396.dem=D}
+  return P.map(function(d){return '<div class="el-t"><span>'+pzTxt(d,x)+'</span>'+pzBt(d)+'</div>'}).concat(T)}})(el396Taches);
+jourRendu=(function(f){return function(l,p,dem){var r=f.apply(this,arguments);(dem||[]).forEach(function(d){if(d.motif!=='pause')return;var b=$('#co-jour [data-da="'+d.id+'"]');if(b){var s=b.parentNode.querySelector('.pa-s');if(s)s.textContent='Pause';var x=(l||[]).filter(function(y){return y.email===d.email})[0]||{},v=b.parentNode.querySelector('div');if(v)v.insertAdjacentHTML('beforeend','<br>'+pzTxt(d,x));b.outerHTML=pzBt(d)}});return r}})(jourRendu);
+document.addEventListener('click',function(e){var t=e.target;if(!t.closest||MOI.role!=='coach')return;var o=t.closest('[data-pz-oui]'),n=t.closest('[data-pz-non]'),b=o||n;
+  if(b){e.preventDefault();e.stopPropagation();var id=+b.getAttribute(o?'data-pz-oui':'data-pz-non'),d=EL396.dem.filter(function(q){return q.id===id})[0],x=d&&cplX(d.email);if(!d||!x){toast('Recharge la page');return}var r=d.reponses||{},p={du:r.du,sem:+r.semaines||1};b.disabled=true;
+    (o?pzEcrit(x,function(L){return L.concat([p])},p.sem):Promise.resolve()).then(function(){return pzClot(id)}).then(function(){if(o)pzDit(x,'Ta pause est acceptée','Du '+pzJ(p.du)+' au '+pzJ(jPlus(pzFin(p),-1))+'. La fin de ton suivi recule d\'autant.');else pzDit(x,'Ta demande de pause','Leni préfère en parler avec toi d\'abord.');toast(o?'Pause acceptée, fin du suivi le '+dateFr(finSuivi(x)):'Demande refusée');coachRendu()}).catch(function(){b.disabled=false;toast('Erreur, réessaie')});return}
+  var a=t.closest('[data-pz-aj]'),s=t.closest('[data-pz-su]');if(!a&&!s)return;var w=t.closest('.pz-c'),y=cplX(w.getAttribute('data-em'));if(!y)return;
+  if(a){var q={du:$('[data-pz=du]',w).value,sem:+$('[data-pz=sem]',w).value};if(!/^\d{4}-\d\d-\d\d$/.test(q.du)){toast('Choisis une date');return}a.disabled=true;pzEcrit(y,function(L){return L.concat([q])},q.sem).then(function(){toast('Pause ajoutée, fin du suivi le '+dateFr(finSuivi(y)));coachRendu()}).catch(function(){a.disabled=false;toast('Erreur, réessaie')});return}
+  var du=s.getAttribute('data-pz-su'),z=pzListe(y).filter(function(k){return k.du===du})[0];if(!z)return;s.disabled=true;pzEcrit(y,function(L){return L.filter(function(k){return k.du!==du})},-z.sem).then(function(){toast('Pause retirée, fin du suivi le '+dateFr(finSuivi(y)));coachRendu()}).catch(function(){s.disabled=false;toast('Erreur, réessaie')})},true);
+/* fiche de l'élève, sous les dates du suivi */
+function pzFiche(x){var u=pzUtil(x),i,op='';for(i=1;i<=PZ_MAX;i++)op+='<option value="'+i+'">'+pzS(i)+'</option>';
+  return '<details class="co-et pz-c" data-em="'+esc(x.email)+'"><summary>Pauses : '+u+' semaine'+(u>1?'s':'')+' sur '+PZ_MAX+(pzEn(x)?' · en pause':'')+'</summary>'+pzListe(x).map(function(p){return '<div class="el-t"><span>Du '+pzJ(p.du)+' au '+pzJ(jPlus(pzFin(p),-1))+'<small>'+pzS(+p.sem)+'</small></span><button type="button" class="lien" data-pz-su="'+p.du+'">Retirer</button></div>'}).join('')+
+    '<div class="pz-f"><label class="q"><span>À partir du</span><input type="date" data-pz="du" value="'+lundi(0)+'"></label><label class="q"><span>Durée</span><select data-pz="sem">'+op+'</select></label></div><button type="button" class="btn ghost small" data-pz-aj>Ajouter la pause</button><p class="soft" style="font-size:13px;margin:8px 0 0">La fin du suivi recule d\'autant. Pas de bilan attendu ni de rappel pendant la pause. Les paiements ne bougent pas.</p></details>'}
+/* pendant la pause : ni bilan attendu, ni alerte, et la semaine ne compte pas dans l'assiduité */
+bjListe=(function(f){return function(){return f.apply(this,arguments).filter(function(o){return !(o.k>0&&pzEn(o.x))})}})(bjListe);
+signaux=(function(f){return function(x){return pzEn(x)?[]:f.apply(this,arguments)}})(signaux);
+el396Bilan=(function(f){return function(x,bj){var p=pzEn(x);return p&&!(bj&&bj.k===0)?['','En pause','reprise le '+pzJ(pzFin(p))]:f.apply(this,arguments)}})(el396Bilan);
+assSemaines=(function(f){return function(x){var A=f.apply(this,arguments),P=pzListe(x);return P.length?A.filter(function(s){var a=jPlus(String(x.date_debut).slice(0,10),7*(s.k-1)),b=jPlus(a,7);return !P.some(function(p){return p.du<b&&pzFin(p)>a})}):A}})(assSemaines);
+/* ===== v401 (Leni 22/12 1 h 46) : quota de vidéos d'exécution.
+   4 semaines libres au début du suivi, puis une seule séance filmée par semaine de bilan, plus les exercices que Leni demande (reperes film_prio).
+   Toujours une seule vidéo par exercice et par semaine. Seul le bouton caméra se ferme : une vidéo déjà choisie part et arrive toujours.
+   Les vidéos des exercices de la Formation ne comptent pas. */
+var VQ_LIB=4,VQ={ex:null,pr:[],q:[],em:null,t:0};
+function vqDate(d){d=new Date(+d-4*36e5);return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+function vqJour(v){var m=/séance du (\d{1,2})\/(\d{1,2})/.exec(v.note||''),d=new Date(v.cree_le);if(!m)return vqDate(d);var a=d.getFullYear();if(+m[2]>d.getMonth()+1)a--;return a+'-'+('0'+m[2]).slice(-2)+'-'+('0'+m[1]).slice(-2)}
+function vqEcart(a,b){return Math.round((Date.parse(b+'T12:00:00')-Date.parse(a+'T12:00:00'))/864e5)}
+/* rang de la semaine de suivi, semaines de pause déjà passées retirées ; 0 si le suivi n'a pas commencé */
+function vqRang(x,j){if(!x||!x.date_debut)return 0;var d=String(x.date_debut).slice(0,10);if(j<d)return 0;var p=typeof pzListe!=='function'?0:pzListe(x).reduce(function(a,q){return a+(q.du>=d&&q.du<=j?Math.min(+q.sem,Math.floor(vqEcart(q.du,j)/7)+1):0)},0);return Math.max(1,Math.floor(vqEcart(d,j)/7)+1-p)}
+function vqForm(v){return /formation/i.test(v.note||'')}
+/* L : vidéos {exercice,cree_le,note}, P : demandes de Leni {texte,cree_le,actif}, jb : jour de bilan. Rend {ok, m : raison, s : jour de la séance déjà filmée, p : demandé par Leni} */
+function vqRegle(x,L,P,ex,jour,jb){var S=bsSem({_jb:jb},jour),F=jPlus(S,7),k=exN(ex),T=function(v){return Date.parse(v.cree_le)||0};L=L.filter(function(v){return !vqForm(v)});
+  var V=L.filter(function(v){var j=vqJour(v);return j>=S&&j<F}),der=L.reduce(function(a,v){return exN(v.exercice)===k?Math.max(a,T(v)):a},0);
+  if(P.some(function(p){return p.actif!==false&&exN(p.texte)===k&&T(p)>der}))return {ok:1,p:1};
+  if(V.some(function(v){return exN(v.exercice)===k}))return {ok:0,m:'Tu as déjà envoyé une vidéo de cet exercice cette semaine. Une seule suffit.'};
+  if(vqRang(x,jour)<=VQ_LIB)return {ok:1};
+  var J=V.filter(function(v){return !P.some(function(p){return exN(p.texte)===exN(v.exercice)&&T(p)<=T(v)})}).map(vqJour).sort();
+  if(!J.length||J.indexOf(jour)>=0)return {ok:1};
+  return {ok:0,s:J[0],m:'Tu as déjà filmé ta séance de '+vqNom(J[0])+' cette semaine. Tu en filmes une par semaine, plus les exercices que Leni te demande.'}}
+function vqNom(j){return JB_N[new Date(j+'T12:00:00').getDay()]}
+function vqActif(){return !!(sb&&MOI.role==='eleve'&&MOI.eleve&&MOI.email&&VQ.ex&&VQ.em===MOI.email)}
+function vqCharge(){if(!sb||MOI.role!=='eleve'||!MOI.email)return;if(VQ.em===MOI.email&&Date.now()-VQ.t<60000)return;var em=MOI.email;VQ.t=Date.now();if(VQ.em!==em)VQ.ex=null;VQ.em=em;
+  Promise.all([sb.from('executions').select('exercice,video_url,cree_le,note').eq('email',em).gte('cree_le',new Date(Date.now()-60*864e5).toISOString()).order('cree_le',{ascending:false}).limit(900),
+    schPrudent(sb.from('reperes').select('texte,cree_le,actif').eq('email',em).eq('type','film_prio')),APERCU?[]:exqTous()]).then(function(r){
+    if(!r[0]||r[0].error||VQ.em!==em)return;VQ.ex=(r[0].data||[]).filter(function(v){return v.video_url});VQ.pr=(r[1]&&r[1].data)||[];VQ.q=vqFile(r[2]);vqPose()}).catch(function(){})}
+function vqFile(Q){return (Q||[]).filter(function(j){return !j.trop&&!j.illisible}).map(function(j){return {exercice:j.ex,video_url:j.ch,cree_le:new Date(j.cree).toISOString(),note:j.note}})}
+function vqTout(){var u={};return VQ.ex.concat(VQ.q).filter(function(v){if(u[v.video_url])return false;u[v.video_url]=1;return true})}
+/* ferme ou ouvre chaque caméra, et une ligne sous le titre de la séance */
+function vqPose(){var c=csCours(),B=$('#cs');if(!B||!c||c.etape==='fin'||!vqActif())return;var I=$$('[data-film]',B);if(!I.length)return;var jour=c.jour||jourLocal(),L=vqTout(),jb=jbJour(),M={};
+  I.forEach(function(i){var n=i.getAttribute('data-film'),e=M[n]||(M[n]=vqRegle(MOI.eleve,L,VQ.pr,n,jour,jb)),l=i.closest('.cs-film'),off=!e.ok&&!l.classList.contains('ko');if(i.disabled!==off)i.disabled=off;l.classList.toggle('vq-off',off);if(off)l.setAttribute('data-vq',e.m);else l.removeAttribute('data-vq')});
+  var k=vqRang(MOI.eleve,jour),N=Object.keys(M),s=vqRegle(MOI.eleve,L,VQ.pr,'\u0000',jour,jb).s,pr=N.filter(function(n){return M[n].p}).length,
+    ici=L.some(function(v){return !vqForm(v)&&vqJour(v)===jour}),
+    t=k<=VQ_LIB?'Vidéos libres'+(k?' (semaine '+k+' sur '+VQ_LIB+')':'')+' : filme ce que tu veux, une vidéo par exercice.':
+      s?'Séance de '+vqNom(s)+' déjà filmée cette semaine.'+(pr?' Il reste '+(pr>1?'les '+pr+' exercices demandés':'l\'exercice demandé')+' par Leni.':''):
+      ici?'C\'est ta séance filmée de la semaine, une vidéo par exercice.':'Une séance filmée par semaine, celle que tu veux. Une vidéo par exercice.';
+  var p=$('.vq-l',B);if(!p){var a=$('.cs-top',B);if(!a)return;p=document.createElement('p');p.className='vq-l';a.parentNode.insertBefore(p,a.nextSibling)}if(p.getAttribute('data-t')!==t){p.setAttribute('data-t',t);p.innerHTML=IC.video+'<span>'+t+'</span>'}}
+csRendu=(function(f){return function(){var r=f.apply(this,arguments);try{vqPose()}catch(z){console.error(z)}return r}})(csRendu);
+exSerie=(function(f){return function(j,v){var r=f.apply(this,arguments);if(MOI.role==='eleve'&&VQ.ex)exqTous().then(function(Q){if(v===1&&j.ch&&!VQ.ex.some(function(z){return z.video_url===j.ch}))VQ.ex.unshift({exercice:j.ex,video_url:j.ch,cree_le:new Date(j.cree||Date.now()).toISOString(),note:j.note});VQ.q=vqFile(Q);vqPose()});return r}})(exSerie);
+(function(){var b=$('#su-body'),t=0;if(!b||!window.MutationObserver)return;new MutationObserver(function(){if(t||!$('#cs [data-film]'))return;t=requestAnimationFrame(function(){t=0;vqCharge();try{vqPose()}catch(z){console.error(z)}})}).observe(b,{childList:true,subtree:true})})();
+document.addEventListener('click',function(e){var l=e.target.closest&&e.target.closest('.cs-film.vq-off');if(l&&!l.classList.contains('att')){e.preventDefault();toast(l.getAttribute('data-vq'),4500)}});
+/* mission de l'élève et liste du coach : la règle est écrite au même endroit que la liste */
+miFilmHtml=(function(f){return function(F){var h=f.apply(this,arguments),k=vqRang(MOI.eleve,jourLocal());return h.replace('Une vidéo par exercice suffit.',k<=VQ_LIB?'Tes '+VQ_LIB+' premières semaines sont libres : filme ce que tu veux, une vidéo par exercice.':'Tu filmes une séance par semaine, celle que tu veux, plus les exercices demandés par Leni. Une vidéo par exercice.')}})(miFilmHtml);
+coFilm=(function(f){return function(x){var h=f.apply(this,arguments);if(!h)return h;var k=vqRang(x,jourLocal());return h.replace('Mets en priorité ce qu',(k<=VQ_LIB?'Vidéos libres'+(k?', semaine '+k+' sur '+VQ_LIB:' les '+VQ_LIB+' premières semaines')+', puis une séance par semaine. ':'Il filme une séance par semaine, plus tes demandes. ')+'Mets en priorité ce qu')}})(coFilm);
 </script>
 <!--shell-->
 </body>

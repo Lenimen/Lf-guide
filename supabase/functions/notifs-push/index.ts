@@ -6,7 +6,16 @@
 import { createClient } from "npm:@supabase/supabase-js@2.45.4";
 import webpush from "npm:web-push@3.6.7";
 
-const sb = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
+// Clé du service : la nouvelle clé secrète Supabase si elle existe, sinon l'ancienne (les anciennes clés s'arrêtent un jour).
+function cleService(): string {
+  try {
+    const k = JSON.parse(Deno.env.get("SUPABASE_SECRET_KEYS") || "{}").default;
+    if (k) return k;
+  } catch { /* format inattendu : ancienne clé */ }
+  return Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
+}
+
+const sb = createClient(Deno.env.get("SUPABASE_URL")!, cleService());
 const CORS = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "authorization, apikey, content-type, x-lf-cle", "Content-Type": "application/json" };
 const rep = (o: unknown, s = 200) => new Response(JSON.stringify(o), { status: s, headers: CORS });
 const HEURES: Record<string, number> = { jour: 20, semaine: 6.5 * 24 };
