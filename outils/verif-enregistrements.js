@@ -15,7 +15,7 @@ function lance(){
   fs.copyFileSync(KIT+'contenus.json',W+'/contenus.json');const PG=fs.mkdtempSync(W+'/pg-'),su=c=>process.getuid()===0?"su postgres -c '"+c+"'":c;
   if(process.getuid()===0)sh('chown postgres '+PG+' '+W+'/sock');
   sh(su(PB+'/initdb -D '+PG+' -A trust -U postgres'));sh(su(PB+'/pg_ctl -D '+PG+' -w -o "-p '+PP+' -k '+W+'/sock -c fsync=off" -l '+PG+'/journal start')+' >/dev/null 2>&1');
-  const fin=n=>{try{sh(su(PB+'/pg_ctl -D '+PG+' -m immediate stop'))}catch(e){}console.log('FIN '+n);process.exit(n?1:0)};
+  const fin=n=>{try{sh(su(PB+'/pg_ctl -D '+PG+' -m immediate stop'))}catch(e){}try{fs.rmSync(PG,{recursive:true,force:true})}catch(e){}console.log('FIN '+n);process.exit(n?1:0)};
   try{const q='psql -h '+W+'/sock -p '+PP+' -U postgres -q ',ici=path.join(__dirname,'enregistrements/');
     const suite=fs.existsSync(KIT+'suite.sql')?fs.readFileSync(KIT+'suite.sql','utf8'):'';
     fs.writeFileSync(W+'/tout.sql',fs.readFileSync(ici+'base.sql')+'\nset check_function_bodies=off;\n'+fs.readFileSync(KIT+'schema.sql','utf8').replace(/,MAINTAIN|MAINTAIN,/g,'')+'\n'+suite+'\ngrant usage on all sequences in schema public to anon,authenticated,service_role;\n'+fs.readFileSync(ici+'graine.sql'));
@@ -53,4 +53,4 @@ const DIT=/erreur|réessa|réseau|pas (été )?(enregistr|envoy|publi|ajout)|non
  }catch(e){E.push('scénario : '+String(e.message).split('\n')[0].slice(0,160))}S.etat.mode='ok';
  for(const q in P){const er=P[q]._err.splice(0).filter(x=>!/40\d|Failed|réglages non relus|42501|missions prépa/.test(x));if(er.length)E.push('JS '+er[0].slice(0,140))}
  if(E.length){ko.push(s.n);console.log('✗',s.n,'\n   '+E.join('\n   '))}else{ok++;console.log('✓',s.n)}}
- console.log('part',K,':',ok,'ok,',ko.length,'à revoir');await b.close();S.arrete();process.exit(ko.length?1:0)})();
+ console.log('part',K,':',ok,'ok,',ko.length,'à revoir');if(process.env.LF_SITES)require('fs').appendFileSync(process.env.LF_SITES,S.etat.log.map(x=>JSON.stringify({s:x.site,p:x.p.split('?')[0],m:x.m,c:x.s})).join('\n')+'\n');await b.close();S.arrete();process.exit(ko.length?1:0)})();
