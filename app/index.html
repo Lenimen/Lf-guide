@@ -1586,6 +1586,16 @@ body #toast{color:#192E33;width:max-content;max-width:min(calc(100vw - 32px),460
 @media(max-width:560px){.pc-l li{grid-template-columns:minmax(0,1fr) auto}.pc-l small{grid-column:1/-1}}
 .cp-regle{border:1px solid var(--line,rgba(235,227,208,.16));border-radius:14px;padding:12px 14px;margin-bottom:12px}.cp-regle summary{cursor:pointer;font-weight:600;min-height:24px}.cp-regle p{margin:8px 0 0}
 /* v408 parcours fin */
+/* v410 fiche administrative */
+.fc410{display:grid;gap:10px;justify-items:start;padding-bottom:12px;border-bottom:1px solid var(--filet)}.fc410 p{margin:0;font-size:14px;overflow-wrap:anywhere}.fc410 .btn{width:auto}
+.fc-f{display:grid;gap:18px}.fc-f fieldset{border:0;margin:0;padding:0;min-width:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.fc-f legend{font-weight:700;font-size:15px;padding:0;margin-bottom:10px}
+.fc-f label{display:grid;gap:4px;min-width:0;align-content:start}.fc-f label>span{font-size:13px;color:var(--doux)}.fc-f .large{grid-column:1/-1}.fc-f p{margin:0;font-size:13px}
+.fc-f :is(input,select,textarea),.fc-o :is(input,select){width:100%;min-width:0;box-sizing:border-box;min-height:44px;padding:10px 12px;border-radius:10px;border:1px solid var(--filet);background:var(--champ);color:inherit;font:inherit;font-size:16px}.fc-f textarea{min-height:88px;resize:vertical}
+.fc-f .fc-er{color:#d0603f;font-weight:600}.fc-f .fc-er:empty{display:none}.fc-bas{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.fc-bas .btn{width:auto}
+.fc-o{display:grid;gap:10px;margin:10px 0}.fc-l{display:grid}.fc-l button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center;min-height:52px;padding:10px 0;border:0;border-top:1px solid var(--filet);background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}.fc-l b,.fc-l small{overflow-wrap:anywhere}.fc-l small{color:var(--doux);font-size:13px}
+#fc-tout{width:auto;margin-top:12px}
+@media(max-width:480px){.fc-f fieldset{grid-template-columns:minmax(0,1fr)}}
+/* v410 fiche administrative fin */
 /* v393 : onglet Vidéos de la fiche, vert lisible sur le crème, photo à recharger */
 .vf393-n{font-style:normal;font-size:11px;font-weight:700;min-width:18px;height:18px;line-height:18px;border-radius:9px;padding:0 5px;box-sizing:border-box;text-align:center;background:#E8853A;color:#192E33;margin-left:auto}
 .vf393-n[hidden]{display:none}
@@ -8498,7 +8508,7 @@ function cppFicheHtml(x){var t=document.createElement('div');t.innerHTML=coCarte
     '<div class="cpf-h"><div class="cpf-qui">'+q('.co-top')+'<p class="soft">'+(x.moi?'':'Bilan le '+(x._jb===3?'mercredi':'dimanche')+' · ')+coSem(x)+' · '+coAct(x)+'</p></div>'+(enreg?enreg.outerHTML:'')+'</div>'+
     '<div class="cpf-r">'+q('.co-bars')+q('.co-pastilles')+q('.co-fin')+'</div>'+
     '<div class="cpf-g"><div class="cpf-col">'+
-      bloc('admin','Contrat et dates','début, durée, liens, paiements',q('.co-gerer .grid2')+lab('lien_contrat')+lab('lien_suivi')+coPaieEleve(x))+
+      bloc('admin','Contrat et dates','coordonnées, début, durée, paiements',q('.co-gerer .grid2')+lab('lien_contrat')+lab('lien_suivi')+coPaieEleve(x))+
       bloc('demarrage','Démarrage','étapes, formation, catégorie, nationalité',det(/^Étapes/)+det(/^Formation :/)+coForm(x)+coCats(x))+
       bloc('message','Message dans son app','',q('.co-msg').replace('<details class="co-msg"','<details class="co-msg" open'))+
     '</div><div class="cpf-col">'+
@@ -12126,6 +12136,67 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
   if(g('data-iu-va')){IU.entrainement=g('data-iu-vv')||'sea';if(csCours())CS.mini=false;location.hash='#'+g('data-iu-va');return}
   var i=g('data-iu-go'),n=0;IU.entrainement='sea';location.hash='#suivi-entrainement';(function va(){var c=SU_ONG==='entrainement'&&$('#su-prog [data-cs-go="'+i+'"]');if(c){c.click();return}if(++n<40)setTimeout(va,100)})()});
 window.addEventListener('hashchange',function(){iuFerme();if(!/^#suivi-/.test(location.hash)){IU.bilan='auj';IU.entrainement='sea'}});
+/* ===== v410 : fiche administrative (contact, facturation, étape, suite), table fiches_coach lisible par le coach seul.
+   Une fiche n'ouvre aucun accès et ne prévient personne : les anciens élèves et ceux qui n'ont pas de compte n'existent qu'ici.
+   Les dates d'un élève inscrit restent dans eleves (Contrat et dates), ses échéances dans paiements. ===== */
+var FC410={l:null,p:null,ko:0,q:'',et:'',
+  ET:[['paye','Payé'],['onboarding','Onboarding'],['dossier_attente','Dossier en attente'],['dossier_complet','Dossier complet'],['plans','Plans à faire'],['setup_a_faire','Setup à faire'],['setup_termine','Setup terminé'],['pret','Prêt à démarrer'],['actif','Actif'],['attente','En pause'],['termine','Terminé']],
+  MO:[['virement','Virement'],['stripe','Carte (Stripe)'],['paypal','PayPal'],['wero','Wero'],['cash','Espèces'],['gratuit','Gratuit']],
+  CH:[['dimanche','Dimanche'],['mercredi','Mercredi']],TE:[['a_demander','À demander'],['oui','Oui'],['non','Non']],
+  K:['prenom','nom_complet','email','telephone','adresse','num_entreprise','etape','cohorte','objectif','source','debut','fin','fin_engagement','renouvellement','tarif','total','moyen','prochaine_action','prochaine_action_le','temoignage','notes']};
+(function(){var b=document.querySelector('#v-coach .co-barre[data-cs]');if(b)b.insertAdjacentHTML('beforeend','<button class="btn ghost small" type="button" id="fc-tout">Toutes les fiches</button>')})();
+function fc410Lib(L,v){return (L.filter(function(o){return o[0]===v})[0]||['',''])[1]}
+function fc410Date(j){return j?new Date(j+'T12:00:00').toLocaleDateString('fr-BE',{day:'numeric',month:'long',year:'numeric'}):''}
+function fc410Charge(){if(FC410.l||FC410.p)return FC410.p||Promise.resolve();
+  FC410.p=schPrudent(lfTout(function(){return sb.from('fiches_coach').select('*').order('id')})).then(function(r){FC410.p=null;FC410.ko=r.data?0:1;if(r.data)FC410.l=r.data;fc410Pose()});return FC410.p}
+function fc410De(em){return (FC410.l||[]).filter(function(f){return f.email===em})[0]}
+function fc410Eleve(em){return em?(CO.l||[]).filter(function(x){return x.email===em})[0]:null}
+function fc410Resume(f){var T=[f.nom_complet,f.telephone?'+'+f.telephone:'',fc410Lib(FC410.ET,f.etape),f.tarif!=null?euros(f.tarif)+(f.moyen?' par '+fc410Lib(FC410.MO,f.moyen).toLowerCase():''):fc410Lib(FC410.MO,f.moyen),f.renouvellement?'renouvellement le '+fc410Date(f.renouvellement):''].filter(Boolean).join(' · ');
+  return '<p>'+esc(T)+'</p>'+(f.prochaine_action?'<p class="soft">À suivre'+(f.prochaine_action_le?' le '+fc410Date(f.prochaine_action_le):'')+' : '+esc(f.prochaine_action)+'</p>':'')}
+function fc410Bloc(em){var f=fc410De(em);if(FC410.ko)return '<p class="soft">La fiche administrative ne s\'est pas chargée.</p><button type="button" class="btn ghost small" data-fc-re>Réessayer</button>';
+  if(!FC410.l)return '<p class="soft">Chargement de la fiche…</p>';
+  return (f?fc410Resume(f):'<p class="soft">Coordonnées, facturation et étape : rien de noté.</p>')+'<button type="button" class="btn ghost small" data-fc-mod="'+esc(em)+'">'+(f?'Modifier':'Remplir la fiche')+'</button>'}
+function fc410Pose(){$$('[data-fc410]').forEach(function(n){n.innerHTML=fc410Bloc(n.getAttribute('data-fc410'))});fc410Rendu()}
+cppFicheHtml=(function(f){return function(x){var h=f.apply(this,arguments);if(!x||x.moi)return h;var k=h.indexOf('<div class="cpf-b">',h.indexOf('data-cpf="admin"'));if(k<0)return h;k+=19;fc410Charge();
+  return h.slice(0,k)+'<div class="fc410" data-fc410="'+esc(x.email)+'">'+fc410Bloc(x.email)+'</div>'+h.slice(k)}})(cppFicheHtml);
+/* la fenêtre commune : le nœud vit dans la page ouverte et disparaît avec elle */
+function fc410Fenetre(titre,n){iuFerme();var h=CPP.node&&CPP.node.isConnected?CPP.node:$('#v-coach');h.appendChild(n);iuOuvre(titre,[n],null,function(){n.remove()})}
+/* toutes les fiches, élèves inscrits sans fiche compris */
+function fc410Lignes(){var V={},L=(FC410.l||[]).map(function(f){if(f.email)V[f.email]=1;return {f:f,n:f.nom_complet||f.prenom,et:f.etape}});
+  (CO.l||[]).forEach(function(x){if(!V[x.email]&&!x.moi&&!x.test)L.push({em:x.email,n:x.prenom||x.email,et:'vide'})});
+  return L.sort(function(a,b){return String(a.n).localeCompare(String(b.n),'fr')})}
+function fc410Rendu(){var n=$('#fc410-l');if(!n)return;if(FC410.ko){n.innerHTML='<p class="soft">Les fiches ne se sont pas chargées.</p><button type="button" class="btn ghost small" data-fc-re>Réessayer</button>';return}if(!FC410.l){n.innerHTML='<p class="soft">Chargement…</p>';return}
+  var L=fc410Lignes(),s=$('#fc410-et'),q=exN(FC410.q),C={};L.forEach(function(o){C[o.et]=(C[o.et]||0)+1});
+  s.innerHTML='<option value="">Toutes ('+L.length+')</option>'+FC410.ET.concat([['vide','Fiche à remplir']]).filter(function(o){return C[o[0]]||FC410.et===o[0]}).map(function(o){return '<option value="'+o[0]+'">'+o[1]+' ('+(C[o[0]]||0)+')</option>'}).join('');s.value=FC410.et;
+  L=L.filter(function(o){var f=o.f||{};return (!FC410.et||o.et===FC410.et)&&(!q||exN([o.n,f.prenom,f.email||o.em,f.telephone].join(' ')).indexOf(q)>=0)});
+  n.innerHTML=L.map(function(o){var f=o.f||{};return '<button type="button" '+(o.f?'data-fc-id="'+f.id+'"':'data-fc-mod="'+esc(o.em)+'"')+'><b>'+esc(o.n)+'</b><small>'+esc(o.f?fc410Lib(FC410.ET,f.etape):'À remplir')+'</small></button>'}).join('')||'<p class="soft">Aucune fiche trouvée.</p>'}
+function fc410Liste(){var n=document.createElement('div');n.innerHTML='<p class="soft">Notion reste la référence pour l\'instant. Une fiche ne donne pas accès à l\'app.</p><div class="fc-o"><input type="search" id="fc410-q" placeholder="Nom, e-mail ou téléphone" aria-label="Chercher une fiche" value="'+esc(FC410.q)+'"><select id="fc410-et" aria-label="Étape"></select><button type="button" class="btn" data-fc-neuf>Nouvelle fiche</button></div><div class="fc-l" id="fc410-l"></div>';
+  fc410Fenetre('Toutes les fiches',n);fc410Rendu();fc410Charge()}
+function fc410Form(f,em,liste){var x=fc410Eleve(f?f.email:em),v=f||{email:em||'',prenom:x?x.prenom:'',etape:x&&x.actif===false?'termine':'actif'},n=document.createElement('form');n.className='fc-f';n.noValidate=true;
+  function c(k,l,t,a,g){return '<label'+(g?' class="large"':'')+'><span>'+l+'</span><input name="'+k+'" type="'+(t||'text')+'" value="'+esc(v[k]==null?'':(k==='telephone'&&v[k]?'+':'')+v[k])+'" autocomplete="off" '+(a||'')+'></label>'}
+  function s(k,l,L,vide){return '<label><span>'+l+'</span><select name="'+k+'">'+(vide?'<option value="">Non renseigné</option>':'')+L.map(function(o){return '<option value="'+o[0]+'"'+(v[k]===o[0]?' selected':'')+'>'+o[1]+'</option>'}).join('')+'</select></label>'}
+  function z(k,l,m){return '<label class="large"><span>'+l+'</span><textarea name="'+k+'" maxlength="'+m+'">'+esc(v[k]||'')+'</textarea></label>'}
+  var fin=x&&finSuivi(x);
+  n.innerHTML='<fieldset><legend>Contact</legend>'+c('prenom','Prénom','text','maxlength="80"')+c('nom_complet','Nom complet','text','maxlength="160"')+c('email','E-mail'+(x?' (compte de l\'app)':''),'email',x?'readonly':'maxlength="200"',1)+c('telephone','Téléphone, avec l\'indicatif','tel','placeholder="+32…" maxlength="24"',1)+'</fieldset>'+
+    '<fieldset><legend>Facturation</legend>'+c('adresse','Adresse','text','maxlength="400"',1)+c('num_entreprise','Numéro d\'entreprise','text','maxlength="60"')+s('moyen','Moyen de paiement',FC410.MO,1)+c('tarif','Échéance (€)','number','min="0" step="0.01" inputmode="decimal"')+c('total','Total (€)','number','min="0" step="0.01" inputmode="decimal"')+'</fieldset>'+
+    '<fieldset><legend>Accompagnement</legend>'+(x?'<p class="soft large">'+(x.date_debut?'Du '+fc410Date(x.date_debut)+' au '+dateFr(fin)+' '+fin.getFullYear()+'. ':'')+'Les dates se règlent dans « Contrat et dates ».</p>':c('debut','Début','date')+c('fin','Fin','date'))+s('etape','Étape',FC410.ET)+s('cohorte','Groupe de bilan',FC410.CH,1)+c('fin_engagement','Fin d\'engagement','date')+c('renouvellement','Renouvellement','date')+c('objectif','Objectif','text','maxlength="120"')+c('source','Origine du contact','text','maxlength="300"')+'</fieldset>'+
+    '<fieldset><legend>Suite</legend>'+c('prochaine_action_le','À faire le','date')+s('temoignage','Témoignage',FC410.TE,1)+z('prochaine_action','Prochaine action',1000)+z('notes','Notes (rien sur la santé ici)',4000)+'</fieldset>'+
+    '<p class="fc-er" role="alert"></p><div class="fc-bas"><button type="submit" class="btn">Enregistrer</button>'+(f?'<button type="button" class="btn ghost" data-fc-sup>Supprimer la fiche</button>':'')+'</div>';
+  var er=$('.fc-er',n),occ=0;function retour(t){iuFerme();toast(t);fc410Pose();if(liste)fc410Liste()}
+  function fini(p,ok){occ=1;Promise.resolve(p).then(function(r){occ=0;if(!r||r.error){er.textContent=r&&r.error&&r.error.code==='23505'?'Une autre fiche a déjà cet e-mail.':'Rien n\'a été enregistré, réessaie.';return}ok(r)},function(){occ=0;er.textContent='Rien n\'a été enregistré, réessaie.'})}
+  n.addEventListener('submit',function(e){e.preventDefault();if(occ)return;var d={},m='';FC410.K.forEach(function(k){var i=n.elements[k];if(i)d[k]=i.value.trim()||null});
+    if(d.email)d.email=d.email.toLowerCase();if(d.telephone)d.telephone=d.telephone.replace(/\(0\)/,'').replace(/\D/g,'').replace(/^00/,'');['tarif','total'].forEach(function(k){if(n.elements[k].validity.badInput||d[k]!=null&&!(+d[k]>=0))m='Vérifie les montants.';else if(d[k]!=null)d[k]=+d[k]});
+    if(!d.prenom)m='Il manque le prénom.';else if(d.email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email))m='Cet e-mail n\'est pas complet.';else if(d.telephone&&!/^[1-9]\d{7,14}$/.test(d.telephone))m='Écris le téléphone avec l\'indicatif, par exemple +32 ou +33.';else if(d.debut&&d.fin&&d.fin<d.debut)m='La fin est avant le début.';
+    er.textContent=m;if(m)return;
+    fini(f?sb.from('fiches_coach').update(d).eq('id',f.id).select():sb.from('fiches_coach').insert(d).select(),function(r){var g=r.data&&r.data[0];if(!g){er.textContent='Rien n\'a été enregistré, recharge la page.';return}FC410.l=(FC410.l||[]).filter(function(y){return y.id!==g.id}).concat([g]);retour('Fiche enregistrée')})});
+  n.addEventListener('click',function(e){var b=e.target.closest('[data-fc-sup]');if(!b||occ)return;if(!b._ok){b._ok=1;b.textContent='Confirmer la suppression';return}fini(sb.from('fiches_coach').delete().eq('id',f.id),function(){FC410.l=FC410.l.filter(function(y){return y.id!==f.id});retour('Fiche supprimée')})});
+  fc410Fenetre(f||em?'Fiche de '+(v.prenom||v.email):'Nouvelle fiche',n)}
+document.addEventListener('input',function(e){var t=e.target;if(t.id==='fc410-q'){FC410.q=t.value;fc410Rendu()}else if(t.id==='fc410-et'){FC410.et=t.value;fc410Rendu()}});
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#fc-tout,[data-fc-re],[data-fc-neuf],[data-fc-id],[data-fc-mod]');if(!b||MOI.role!=='coach')return;var l=!!b.closest('#fc410-l');
+  if(b.id==='fc-tout')return fc410Liste();if(b.matches('[data-fc-re]')){FC410.ko=0;fc410Pose();fc410Charge();return}if(b.matches('[data-fc-neuf]'))return fc410Form(null,'',true);
+  if(b.matches('[data-fc-id]'))return fc410Form(FC410.l.filter(function(f){return f.id===+b.getAttribute('data-fc-id')})[0],'',true);
+  var em=b.getAttribute('data-fc-mod');fc410Form(fc410De(em)||null,em,l)});
+/* ===== v410 fin ===== */
 /* ===== FIN INTERFACE 2 ===== */
 </script>
 <!--shell-->
