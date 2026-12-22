@@ -160,7 +160,7 @@ body{color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.6;mar
     if(q.type==='id'){
       h+='<div class="field"><label for="lfc-prenom">Prénom</label><input id="lfc-prenom" type="text" autocomplete="given-name" value="'+esc(A.prenom||'')+'"></div>'+
          '<div class="field"><label for="lfc-email">Email (pour la confirmation de l\'appel)</label><input id="lfc-email" type="email" autocomplete="email" value="'+esc(A.email||'')+'"></div>'+
-         '<div class="field"><label for="lfc-age">Âge</label><input id="lfc-age" type="text" inputmode="numeric" maxlength="2" style="max-width:90px" value="'+esc(A.age||'')+'"></div>';
+         '<div class="field"><label for="lfc-age">Âge</label><input id="lfc-age" type="text" inputmode="numeric" maxlength="2" style="max-width:90px" value="'+esc(A.age||'')+'"></div><p class="priv" style="font-size:12px;margin:2px 0 10px;opacity:.8"><a href="https://app.thelfmethod.com/confidentialite.html" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">Comment tes données sont gardées</a></p>';
     }else if(q.type==='text'){
       h+='<div class="field"><label for="lfc-pourquoi">Ta réponse</label><textarea id="lfc-pourquoi">'+esc(A.pourquoi||'')+'</textarea></div>';
     }else{

@@ -2332,7 +2332,7 @@ lfTheme();try{matchMedia('(prefers-color-scheme: light)').addEventListener('chan
       <div id="rdv-q" class="qs"></div>
       <p class="err" id="rdv-err" hidden>Il manque ton prénom ou ton e-mail.</p>
       <button class="btn block" type="submit" id="rdv-go">Choisir mon créneau</button>
-      <p class="soft" style="font-size:12px;text-align:center">Tes réponses sont jointes à ta réservation, pour que je prépare l'appel.</p>
+      <p class="soft" style="font-size:12px;text-align:center">Tes réponses sont jointes à ta réservation, pour que je prépare l'appel. <a href="https://app.thelfmethod.com/confidentialite.html" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">Comment tes données sont gardées</a></p>
     </form>
     <div id="cal-slot"></div>
   </main>
@@ -7217,7 +7217,7 @@ function clHtml(o){
   if(w&&w.e&&Date.now()-w.t<3600000)return '<div class="cl" data-clo="'+o+'"><div class="eyebrow">Ton compte gratuit</div><h3>Recopie le code reçu</h3><p class="soft">Envoyé à <b>'+esc(w.e)+'</b>. Regarde aussi dans les spams.</p><form class="cl-f" data-clcode="" novalidate><input type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="Code à 6 chiffres" aria-label="Code reçu par e-mail"><p class="cl-err" hidden></p><button class="btn block" type="submit">Valider</button><button type="button" class="cl-l" data-clretour="">Changer d\'e-mail</button></form></div>';
   return '<div class="cl" data-clo="'+o+'"><div class="eyebrow">Gratuit · 30 secondes</div><h3>'+(o==='calendrier'?'Crée ton compte gratuit':'Garde ton résultat et ta feuille de route')+'</h3><p class="soft">Crée ton compte gratuit : tu retrouves tout ici et tu débloques le calendrier des compètes 2027. Pas de mot de passe, un code par e-mail.</p>'+
     '<form class="cl-f" data-clform="" novalidate><input type="text" name="cl-p" autocomplete="given-name" maxlength="60" placeholder="Prénom" aria-label="Prénom"><input type="email" name="cl-e" autocomplete="email" maxlength="200" placeholder="E-mail" aria-label="E-mail"><input type="text" name="cl-i" autocomplete="off" maxlength="60" placeholder="@ton_pseudo Instagram (facultatif)" aria-label="Instagram (facultatif)">'+
-    '<label class="cl-ok"><input type="checkbox" name="cl-a"><span>'+esc(CL_ACCORD)+'</span></label><p class="cl-err" hidden></p><button class="btn block" type="submit">Créer mon compte gratuit</button></form></div>';
+    '<label class="cl-ok"><input type="checkbox" name="cl-a"><span>'+esc(CL_ACCORD)+'</span></label><p class="priv" style="font-size:12px;margin:2px 0 10px;opacity:.8"><a href="https://app.thelfmethod.com/confidentialite.html" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">Comment tes données sont gardées</a></p><p class="cl-err" hidden></p><button class="btn block" type="submit">Créer mon compte gratuit</button></form></div>';
 }
 function clMaj(){$$('.cl[data-clo]').forEach(function(c){var o=c.getAttribute('data-clo'),d=document.createElement('div');d.innerHTML=clHtml(o);c.replaceWith(d.firstChild)})}
 function clErr(f,t){var e=f.querySelector('.cl-err');e.textContent=t||'';e.hidden=!t}
