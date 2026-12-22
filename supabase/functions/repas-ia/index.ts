@@ -13,7 +13,7 @@ function cleService(): string {
 }
 
 const sb = createClient(Deno.env.get("SUPABASE_URL")!, cleService());
-const CORS = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "authorization, apikey, content-type", "Content-Type": "application/json" };
+const CORS = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type", "Content-Type": "application/json" };
 const rep = (o: unknown, s = 200) => new Response(JSON.stringify(o), { status: s, headers: CORS });
 const consigne = (nom: string) => `Tu es nutritionniste du sport. Tu estimes les apports du repas visible sur la photo, pour l'assiette ENTIÈRE telle qu'elle est servie.${nom ? ` La personne l'a nommé : « ${nom.slice(0, 80)} ».` : ""}
 Identifie chaque aliment, estime son poids cuit en grammes d'après la taille de l'assiette, des couverts et des contenants, et compte les matières grasses de cuisson et les sauces probables.
@@ -48,7 +48,7 @@ Deno.serve(async (req) => {
   const r = await fetch("https://api.anthropic.com/v1/messages", {
     method: "POST",
     headers: { "x-api-key": cle, "anthropic-version": "2023-06-01", "content-type": "application/json" },
-    body: JSON.stringify({ model: "claude-sonnet-5-5", max_tokens: 900, messages: [{ role: "user", content: [
+    body: JSON.stringify({ model: "claude-sonnet-5-6", max_tokens: 900, messages: [{ role: "user", content: [
       { type: "image", source: { type: "base64", media_type: type, data: img } }, { type: "text", text: consigne(String(corps.nom || "")) } ] }] }),
   });
   if (!r.ok) { console.log("anthropic", r.status, (await r.text()).slice(0, 300)); return rep({ erreur: "ia" }, 502); }

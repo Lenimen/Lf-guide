@@ -13,7 +13,7 @@ function cleService(): string {
 }
 
 const sb = createClient(Deno.env.get("SUPABASE_URL")!, cleService());
-const CORS = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "authorization, apikey, content-type", "Content-Type": "application/json" };
+const CORS = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type", "Content-Type": "application/json" };
 const rep = (o: unknown, s = 200) => new Response(JSON.stringify(o), { status: s, headers: CORS });
 const CLES = "kcal, p (protéines g), g (glucides g), l (lipides g), ags (acides gras saturés g), su (sucres g), fib (fibres totales g), fsol (fibres solubles g), fins (fibres insolubles g), sel (sel g), mono, poly, o3, o6, o9 (g), chol (mg), vA (µg), vD (µg), vE (mg), vK (µg), vC (mg), b1, b2, b3, b6 (mg), b9 (µg), b12 (µg), ca, fe, mg, zn, k, ph (mg), se (µg), io (µg)";
 const CONSIGNE = `Tu lis la photo d'une étiquette alimentaire (tableau nutritionnel ou texte, souvent en français, néerlandais ou anglais).

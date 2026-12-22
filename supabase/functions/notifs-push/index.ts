@@ -16,7 +16,7 @@ function cleService(): string {
 }
 
 const sb = createClient(Deno.env.get("SUPABASE_URL")!, cleService());
-const CORS = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "authorization, apikey, content-type, x-lf-cle", "Content-Type": "application/json" };
+const CORS = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type, x-lf-cle", "Content-Type": "application/json" };
 const rep = (o: unknown, s = 200) => new Response(JSON.stringify(o), { status: s, headers: CORS });
 const HEURES: Record<string, number> = { jour: 20, semaine: 6.5 * 24 };
 
