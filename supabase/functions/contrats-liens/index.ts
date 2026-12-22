@@ -7,7 +7,16 @@
 // Le champ manuel de l'espace coach reste en secours : un lien collé par Leni n'est remplacé que par un lien DocuSeal plus récent.
 import { createClient } from "npm:@supabase/supabase-js@2.45.4";
 
-const sb = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
+// Clé du service : la nouvelle clé secrète Supabase si elle existe, sinon l'ancienne (les anciennes clés s'arrêtent un jour).
+function cleService(): string {
+  try {
+    const k = JSON.parse(Deno.env.get("SUPABASE_SECRET_KEYS") || "{}").default;
+    if (k) return k;
+  } catch { /* format inattendu : ancienne clé */ }
+  return Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
+}
+
+const sb = createClient(Deno.env.get("SUPABASE_URL")!, cleService());
 const CLE = Deno.env.get("DOCUSEAL_API_KEY") || "";
 const API = (Deno.env.get("DOCUSEAL_API_URL") || "https://api.docuseal.com").replace(/\/$/, "");
 const SITE = API.includes("docuseal.eu") ? "https://docuseal.eu" : "https://docuseal.com";

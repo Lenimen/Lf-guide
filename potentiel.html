@@ -11,7 +11,7 @@ body{background:#192E33;margin:0}
 .lfp{
   --paper:#192E33; --deep:#122E33; --sheet:#213B41; --ink:#EBE3D0; --card:#E5DDC7; --ink-soft:#AEB9B2; --line:#3A5359;
   --display:"Outfit","Avenir Next","Century Gothic",Arial,sans-serif;
-  --body:Verdana,Geneva,"DejaVu Sans",sans-serif;
+  --body:var(--display);
   color-scheme:dark;
   background:var(--paper);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.6;text-align:left;
   -webkit-text-size-adjust:100%;overflow-wrap:break-word;
@@ -132,6 +132,11 @@ body{background:#192E33;margin:0}
 .lfp .refs ol{display:grid;gap:4px}
 .lfp footer{font-size:11px;color:var(--ink-soft);padding-top:18px}
 @media (max-width:360px){.lfp .grid{grid-template-columns:1fr}.lfp .kv b{font-size:20px}}
+/* même habillage que l'app : Outfit partout, angles arrondis, titres sans capitales */
+.lfp h1,.lfp h2,.lfp h3,.lfp .btn,.lfp .seg button{text-transform:none;letter-spacing:0}.lfp label,.lfp .lab{text-transform:none;letter-spacing:0;font-size:13px;font-weight:600}.lfp h2{font-size:clamp(20px,5.5vw,26px)}.lfp .hero h1 em{border-radius:8px}
+.lfp .box,.lfp .big,.lfp .kv,.lfp .truth,.lfp .cta,.lfp .share canvas{border-radius:18px}.lfp .kv,.lfp .truth{overflow:hidden}.lfp .truth{border-color:var(--line)}
+.lfp input[type=number],.lfp .keep input[type=text],.lfp .keep input[type=email]{border-radius:12px}
+.lfp .seg{border-radius:999px;overflow:hidden}.lfp .seg button{font-weight:600}.lfp .chips button,.lfp .btn{border-radius:999px}.lfp .btn{border-width:1px;font-weight:600}.lfp .meter,.lfp .yr .bar{border-radius:99px;overflow:hidden}
 </style>
 
 <div class="lfp" id="lfp">
@@ -263,6 +268,7 @@ body{background:#192E33;margin:0}
       <div class="f"><label for="k-email">Email</label><input type="email" id="k-email" autocomplete="email" inputmode="email"></div>
       <input type="text" id="k-hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
       <label class="consent" for="k-ok"><input type="checkbox" id="k-ok"> J'accepte que LF Coaching garde mon résultat et m'envoie le guide et des emails (conseils, contenus, offres). Désinscription en un clic à tout moment.</label>
+      <p class="priv" style="font-size:12px;margin:2px 0 10px;opacity:.8"><a href="https://app.thelfmethod.com/confidentialite.html" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">Comment tes données sont gardées</a></p>
       <button class="btn solid" type="submit">Garder mon résultat</button>
       <p class="msg" id="k-msg" aria-live="polite"></p>
     </form>
@@ -304,8 +310,8 @@ body{background:#192E33;margin:0}
     <div class="cta">
       <div class="label">Par Leni Fauconnier · athlète naturel</div>
       <h2 id="cta-h">Ton plafond est loin&nbsp;? Bonne nouvelle.</h2>
-      <p id="cta-p">Je suis athlète naturel en compétition (champion BIFBB Men's Physique -23, 4e WNBF bodybuilding junior), coach EREPS niveau 4 et NASM. Mon travail, c'est de te faire gagner les kilos qui restent sans perdre des années. Commence par le guide gratuit, puis on en parle si tu veux aller plus loin.</p>
-      <a class="b" id="cta-guide" href="https://lfauconnier27.systeme.io/5e2d6ea8?source=outil-potentiel">Le guide gratuit : de pratiquant à athlète</a>
+      <p id="cta-p">Je suis athlète naturel en compétition (1er Men's Physique junior à la Cornetto Cup 2025, 4e junior au WNBF Belgium 2024), coach EREPS niveau 4 et NASM. Mon travail, c'est de te faire gagner les kilos qui restent sans perdre des années. Commence par le guide gratuit, puis on en parle si tu veux aller plus loin.</p>
+      <a class="b" id="cta-guide" href="https://app.thelfmethod.com/?source=outil-potentiel#scene">Fais le test : es-tu prêt à faire ta compétition ?</a>
       <a class="b alt" id="cta-app" href="https://lfauconnier27.systeme.io/98dd870d?source=outil-potentiel">Candidater à un appel découverte</a>
     </div>
 
@@ -502,7 +508,7 @@ body{background:#192E33;margin:0}
 
   // Fin de page : loin du plafond = gagner du muscle ; proche = monter sur scène (retour de Leni, 16/10)
   function cta(proche){
-    var bio='Je suis athlète naturel en compétition (champion BIFBB Men\'s Physique -23, 4e WNBF bodybuilding junior), coach EREPS niveau 4 et NASM. ';
+    var bio='Je suis athlète naturel en compétition (1er Men\'s Physique junior à la Cornetto Cup 2025, 4e junior au WNBF Belgium 2024), coach EREPS niveau 4 et NASM. ';
     if(proche){
       $('cta-h').textContent='Proche de ton plafond ? Let\'s go sur scène.';
       $('cta-p').textContent=bio+'Quand il reste peu de muscle à gagner, la différence se fait sur la sèche, le posing et la présentation. Une compétition naturelle, c\'est le meilleur moyen de montrer ce que tu as construit. Je t\'y prépare, posing compris.';
