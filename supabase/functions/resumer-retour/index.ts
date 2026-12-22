@@ -14,7 +14,7 @@ function cleService(): string {
 }
 
 const sb = createClient(Deno.env.get("SUPABASE_URL")!, cleService());
-const CORS = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "authorization, apikey, content-type, x-client-info, x-sonde, x-eleve, x-prenom", "Access-Control-Allow-Methods": "POST, OPTIONS", "Content-Type": "application/json" };
+const CORS = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type, x-sonde, x-eleve, x-prenom", "Content-Type": "application/json" };
 const rep = (o: unknown, s = 200) => new Response(JSON.stringify(o), { status: s, headers: CORS });
 const MAX_OCTETS = 24 * 1024 * 1024; // OpenAI accepte 25 Mo par fichier
 const PLAFOND_JOUR = 30;
