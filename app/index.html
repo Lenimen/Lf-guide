@@ -8,6 +8,13 @@
 <title>LF Coaching</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Coaching en ligne en bodybuilding naturel avec Leni Fauconnier : appel découverte, guides gratuits, démarrage, formation et ressources.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LF Coaching">
+<meta property="og:title" content="Es-tu prêt à faire ta compétition ?">
+<meta property="og:description" content="Le test gratuit en 3 minutes : ton verdict, ta catégorie, ton échéance et ton plan.">
+<meta property="og:url" content="https://app.thelfmethod.com/">
+<meta property="og:image" content="https://app.thelfmethod.com/apercu-lien.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#192E33">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -1702,26 +1709,16 @@ body.cp-verrou #v-competitions>*:not(.page-head):not(#cp-verrou){display:none!im
 .cl-l{background:none;border:0;color:var(--doux);font:inherit;font-size:13px;text-decoration:underline;padding:0;cursor:pointer;justify-self:start}
 /* Parcours visiteur « Ta première compète » (Leni 03/12) */
 #v-point>.page-head{display:none}
-.pt-top{display:flex;align-items:center;gap:10px;margin-bottom:18px}
-.pt-bar{flex:1;height:6px;border-radius:3px;background:var(--filet);overflow:hidden}.pt-bar i{display:block;height:100%;background:var(--creme);border-radius:3px;transition:width .3s var(--ease)}
-.pt-n{font-size:12px;color:var(--doux);white-space:nowrap}
-.pt-retour{background:none;border:0;color:var(--doux);font:inherit;font-size:13px;padding:6px 0;cursor:pointer}
-.pt-q{font-size:20px;line-height:1.35;font-weight:600;margin:6px 0 22px;min-height:4.1em}
-.pt-yn{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pt-yn .btn{min-height:60px;font-size:17px}
-.pt-in{animation:ptIn .28s var(--ease)}@keyframes ptIn{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
-.pt-score{display:flex;align-items:baseline;gap:6px;margin:4px 0 8px}.pt-score b{font-size:56px;line-height:1;font-weight:800}.pt-score span{font-size:20px;color:var(--doux)}
-.pt-g{height:10px;border-radius:5px;background:var(--filet);overflow:hidden;margin-bottom:14px}.pt-g i{display:block;height:100%;width:0;background:var(--creme);border-radius:5px;transition:width .9s var(--ease)}
 .pt-manque{margin:8px 0 0;padding:0;list-style:none}.pt-manque li{padding:10px 0;border-top:1px solid var(--filet);font-size:14px;line-height:1.45}.pt-manque li small{display:block;color:var(--doux);font-size:12px;margin-bottom:2px}
-.pt-suite{margin-top:18px;padding:16px;border-radius:14px;border:1px solid var(--filet)}.pt-suite h3{margin:0 0 4px}.pt-suite p{margin:0 0 12px;font-size:14px}
 .pt-acts{display:grid;gap:10px;margin-top:12px}
-.pt-acc .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.pt-acc .row .btn{flex:1 1 140px}
 .vs-src{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}.vs-src th,.vs-src td{padding:6px 4px;text-align:right;border-bottom:1px solid var(--filet)}.vs-src th:first-child,.vs-src td:first-child{text-align:left}
-@media (prefers-reduced-motion:reduce){.pt-in{animation:none}.pt-g i,.pt-bar i{transition:none}}
 /* Mode athlète (Leni 29/11) : ses onglets à elle à la place d'Appel / Démarrer / Formation */
 body.reserve .tabs a[data-tab=demarrer],body.reserve .tabs a.tab-ath,body.reserve #reglage-b,body.reserve #cloche,body.reserve #v-accueil .eleve-seul.grid2,body.reserve #v-accueil a.eleve-seul,body.reserve #acc-missions,body.reserve #acc-suivi,body.reserve #acc-prog,body.reserve #acc-msg,body.reserve #acc-prepa,body.reserve #parr-accueil,body.reserve #satis-accueil{display:none!important}
 body.reserve .tabs a.tab-vis[data-tab=guides]{display:grid}body.reserve #v-guides #gratuit,body.reserve #v-guides .scene27{display:block!important}body.reserve #v-guides #gratuit .card.cream[href*="ig.me"]{display:none!important}
 .res-place h2{margin:4px 0 8px}.res-place .row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}.res-place .row .btn{margin:0;white-space:nowrap;justify-content:center;text-align:center;min-height:44px}.res-place .row .btn:first-child{grid-column:1/-1}body:not(.clair) .res-place{background:#EBE3D0;color:#192E33}body:not(.clair) .res-place .eyebrow,body:not(.clair) .res-place .soft{color:rgba(25,46,51,.72)}body:not(.clair) .res-place h2{color:#192E33}body:not(.clair) .res-place .row .btn{background:transparent;color:#192E33;border:1.5px solid rgba(25,46,51,.35);box-shadow:none}body:not(.clair) .res-place .row .btn:first-child{background:#192E33;color:#EBE3D0;border-color:#192E33}
 .tabs a.tab-vis{display:none}body[data-role=visiteur] .tabs a.tab-vis{display:grid}body[data-role=visiteur] .tabs a[data-tab=accueil]:not(.tab-vis){display:none!important}
+/* iPhone : le bouton « Je fais le test » doit tomber au-dessus de la barre du bas dès l'ouverture (il était caché dessous, 22/12) */
+@media (max-width:599px){.cover.visiteur-seul{min-height:min(640px,max(460px,calc(100svh - 165px - env(safe-area-inset-bottom,0px))))}}
 #acc-test{margin-top:6px}#acc-test .sec-head{margin-bottom:8px}
 .tabs a.tab-ath{display:none}
 body.athlete .tabs a.tab-ath,body.suivi .tabs a.tab-ath{display:grid}
@@ -2531,7 +2528,6 @@ lfTheme();try{matchMedia('(prefers-color-scheme: light)').addEventListener('chan
       <a class="card" href="#demarrer"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 12h20M5 8v8M8 6v12M16 6v12M19 8v8"/></svg></span><div><h3>Démarrer</h3><p class="soft" style="font-size:13px">Tes étapes de départ</p></div></a>
       <a class="card acc-form" href="#formation"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg></span><div><h3>Formation</h3><p class="soft" style="font-size:13px">Tes modules</p></div></a>
     </div>
-    <div class="card visiteur-seul pt-acc" id="acc-point" hidden></div>
     <div class="cover visiteur-seul">
       <img src="photos/leni-hero.jpg" alt="Leni Fauconnier sur scène en Men's Physique, WNBF" fetchpriority="high">
       <div class="in">
@@ -2539,7 +2535,7 @@ lfTheme();try{matchMedia('(prefers-color-scheme: light)').addEventListener('chan
         <h1>Deviens un<br><span>athlète</span><br>naturel</h1>
         <p>Programme, nutrition, posing et suivi chaque semaine, avec moi. Six mois pour changer de niveau.</p>
         <div class="row">
-          <a class="btn" href="#point" data-ev="point-accueil">Je fais le test · 2 min</a>
+          <a class="btn" href="#scene" data-ev="point-accueil">Je fais le test</a>
           <a class="btn ghost" href="#appel">Réserver mon appel</a>
         </div>
       </div>
@@ -2601,7 +2597,7 @@ lfTheme();try{matchMedia('(prefers-color-scheme: light)').addEventListener('chan
     <a class="card cream visiteur-seul" href="#appel" style="text-decoration:none">
       <div class="eyebrow">Coaching individuel · 6 mois</div>
       <h2>On regarde ensemble si c'est fait pour toi</h2>
-      <p class="soft">Quelques questions, puis un appel découverte de 30 minutes. Tu choisis ton créneau.</p>
+      <p class="soft">Quelques questions, puis un appel découverte de 30 à 45 minutes. Tu choisis ton créneau.</p>
       <span class="arrow">Réserver mon appel</span>
     </a>
     <footer>© <span data-brand="nom">LF Coaching</span> · Leni Fauconnier · BCE 1033.759.781 · Flémalle, Belgique</footer>
@@ -2612,7 +2608,7 @@ lfTheme();try{matchMedia('(prefers-color-scheme: light)').addEventListener('chan
     <div class="page-head">
       <div class="eyebrow">Rendez-vous</div>
       <h1>Prendre rendez-vous</h1>
-      <p class="lede">Choisis pourquoi tu veux m'appeler. Deux ou trois questions, puis tu choisis ton créneau.</p>
+      <p class="lede">Choisis pourquoi tu veux m'appeler. Quelques questions, puis tu choisis ton créneau.</p>
     </div>
     <div class="stack" id="motifs"></div>
     <form class="card" id="rdv-form" hidden novalidate>
@@ -2620,7 +2616,7 @@ lfTheme();try{matchMedia('(prefers-color-scheme: light)').addEventListener('chan
       <div id="rdv-q" class="qs"></div>
       <p class="err" id="rdv-err" hidden>Il manque ton prénom ou ton e-mail.</p>
       <button class="btn block" type="submit" id="rdv-go">Choisir mon créneau</button>
-      <p class="soft" style="font-size:12px;text-align:center">Tes réponses sont jointes à ta réservation, pour que je prépare l'appel.</p>
+      <p class="soft" style="font-size:12px;text-align:center">Tes réponses sont jointes à ta réservation, pour que je prépare l'appel. <a href="https://app.thelfmethod.com/confidentialite.html" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">Comment tes données sont gardées</a></p>
     </form>
     <div id="cal-slot"></div>
   </main>
@@ -2817,15 +2813,15 @@ lfTheme();try{matchMedia('(prefers-color-scheme: light)').addEventListener('chan
       <div class="sec-head"><h2>Comment ça se passe</h2></div>
       <div class="card">
         <ul class="fi-l">
-          <li><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span>Tu fais le test, 2 minutes, pour voir où tu en es</li>
-          <li><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></span>On s'appelle 30 minutes : je te pose mes questions, tu poses les tiennes</li>
+          <li><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span>Tu fais le test, 3 minutes, pour voir où tu en es</li>
+          <li><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></span>On s'appelle 30 à 45 minutes : je te pose mes questions, tu poses les tiennes</li>
           <li><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span>Si c'est un oui des deux côtés, on démarre. Le tarif, je te le donne pendant l'appel.</li>
         </ul>
       </div>
     </section>
 
     <div class="card cream">
-      <div class="eyebrow">Appel découverte · 30 minutes</div>
+      <div class="eyebrow">Appel découverte · 30 à 45 minutes</div>
       <h2>On regarde ensemble si c'est fait pour toi</h2>
       <div class="pt-acts"><a class="btn block" href="#appel" data-ev="esp-appel-bas">Réserver mon appel</a><a class="btn ghost block" href="#point">Faire le test gratuitement</a></div>
     </div>
@@ -3626,9 +3622,7 @@ renderRes();
    agenda = clé de LIENS : créer un type d'événement Cal.com par motif et mettre son lien dans LIENS. */
 var SOURCES=['Instagram','TikTok','YouTube','Un guide gratuit','Bouche-à-oreille','Un élève','Autre'];
 var MOTIFS=[
-  {id:'decouverte', t:'Je veux qu\'on parle de mon projet', d:'Appel découverte · 30 min · gratuit', agenda:'agenda', candidature:true, qs:[
-    {k:'objectif', l:'Ton objectif principal', type:'chips', o:['Prendre du muscle','Sécher','Préparer une compétition','Autre']}
-  ]},
+  {id:'decouverte', t:'Je veux qu\'on parle de mon projet', d:'Appel découverte · 30 à 45 min · gratuit', agenda:'agenda', candidature:true, qs:[]},
   {id:'posing', t:'Mon posing', d:'Appel posing gratuit · 20 min', agenda:'agendaPosing', qs:[
     {k:'categorie', l:'Ta catégorie', type:'chips', o:["Men's Physique",'Classic Physique','Bodybuilding','Bikini','Autre']},
     {k:'compet', l:'Compétition prévue (nom et date si tu la connais)', type:'text'},
@@ -3681,7 +3675,7 @@ $('#rdv-form').addEventListener('submit',function(e){stat('clic','creneau-'+(mot
   var url;
   if(motif.candidature){
     /* Client potentiel : on garde la candidature (qualification, parents des mineurs), qui se termine par l'agenda */
-    try{var u=new URL(LIENS.candidature);u.searchParams.set('source','app'+(v.source?'-'+v.source.toLowerCase().replace(/[^a-z]+/g,'-'):''));u.searchParams.set('prenom',v.prenom);u.searchParams.set('email',v.email);if(v.objectif)u.searchParams.set('objectif',v.objectif);url=u.toString()}catch(x){url=LIENS.candidature}
+    try{var u=new URL(LIENS.candidature);u.searchParams.set('source','app'+(v.source?'-'+v.source.toLowerCase().replace(/[^a-z]+/g,'-'):''));u.searchParams.set('prenom',v.prenom);u.searchParams.set('email',v.email);url=u.toString()}catch(x){url=LIENS.candidature}
     window.open(url,'_blank','noopener')||(location.href=url);return;
   }
   var base=LIENS[motif.agenda]||LIENS.agenda;
@@ -4092,8 +4086,8 @@ function outilTheme(){var f=document.getElementById('outil-frame');if(!f)return;
 function ouvrirOutil(n){
   var f=$('#outil-frame'),u='guides/'+OUTILS[n]+'?source='+(n==='guide'?'app-guide':encodeURIComponent(SRC)+'-app');if(n==='scene'&&MOI.role==='eleve'&&MOI.email)u+='&client=1'; /* v324 : un élève fait le test sans la porte prospect, son résultat part sur sa fiche */
   $('#outil-back').href=aAcces()&&(MOI.role!=='ouvert'||store('lf-eleve'))?'#formation':'#guides';
-  if(n==='scene'&&!aAcces())$('#outil-back').href='#point';
-  $('#outil-back').textContent=$('#outil-back').getAttribute('href')==='#formation'?'‹ La formation':$('#outil-back').getAttribute('href')==='#point'?'‹ Ton point':'‹ Ressources gratuites';
+  if(n==='scene'&&!aAcces())$('#outil-back').href='#accueil';
+  $('#outil-back').textContent=$('#outil-back').getAttribute('href')==='#formation'?'‹ La formation':$('#outil-back').getAttribute('href')==='#accueil'?'‹ Accueil':'‹ Ressources gratuites';
   /* v218 (Leni 06/12 : « j'appuie une fois sur retour, ça met un écran blanc ») : changer f.src ajoutait une page à l'historique ; location.replace n'en ajoute pas */
   var vide=true;try{vide=!f.contentWindow||f.contentWindow.location.href==='about:blank'}catch(e){vide=false}
   if(f.dataset.n===n&&!vide)return;f.dataset.n=n;f.style.height=n==='scene'?'60vh':'80vh';f.style.minHeight=n==='scene'?'0':'80vh';try{f.contentWindow.location.replace(u)}catch(e){f.src=u}
@@ -7755,74 +7749,24 @@ setInterval(function(){if(MOI.role!=='coach')return;var n=[].some.call(document.
 function coAller(sec){var h='#coach-'+(sec==='jour'?'eleves':sec);if(location.hash!==h)location.hash=h}
 /* v299 (Leni 12/12 13 h 31 : « appuyer sur son nom et que ça m'envoie sur l'interface plan ») : le nom dans l'en-tête de la discussion ouvre le plan de l'élève */
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-mg-plan]');if(!b)return;var em=b.getAttribute('data-mg-plan'),n=0;coAller('eleves');(function essai(){if((CO.l||[]).some(function(y){return y.email===em})){cppOuvre(em,'bilan');return}if(++n<40)setTimeout(essai,150)})()});
-/* Parcours visiteur « Ta première compète » (Leni 03/12) : les 10 questions du test du guide, une carte à la fois,
-   puis le score sur 10, ce qui manque en premier et la feuille de route (outil scene.html, même fichier que sur Systeme.io).
-   Les réponses restent sur le téléphone (lf-point) ; seuls des compteurs anonymes partent dans stats. */
-var PT_Q=["Je peux dire, pour chaque exercice de mon programme, quel muscle et quelle fonction il cible.",
- "Je note mes charges, répétitions et réglages à chaque séance.",
- "Je sais si j'ai progressé sur un exercice par rapport à il y a 4 semaines, chiffres à l'appui.",
- "Mon exécution est la même d'une séance à l'autre (amplitude, trajectoire, réglages).",
- "Je connais approximativement mes apports en calories et en macronutriments (protéines, glucides, lipides) sur une journée type.",
- "Je dors en moyenne 7 heures ou plus.",
- "Je me pèse ou me mesure dans des conditions comparables.",
- "Je fais des photos de suivi standardisées (même lumière, mêmes poses).",
- "J'ai déjà travaillé mes poses, même seul devant un miroir.",
- "Je sais dans quelle fédération et quelle catégorie je pourrais concourir."];
-var PT_PIL=['Entraînement','Entraînement','Mesure','Entraînement','Nutrition','Mesure','Mesure','Mesure','Road to Stage','Road to Stage'];
-function ptEtat(){var e=store('lf-point');return e&&typeof e==='object'?e:{r:[]}}
-function ptProfil(n){return n<=3?['Pratiquant',"Tu as de la motivation, il te manque la structure. C'est là que se cachent les progrès les plus rapides."]:n<=7?['Pratiquant avancé',"De bonnes bases, mais tu laisses des résultats sur la table par manque de mesure ou de cohérence."]:['Athlète',"Tu fonctionnes déjà comme un compétiteur. La question devient : quand, où, et avec quel accompagnement pour réussir ta première compète ?"]}
-function ptScore(e){return (e.r||[]).filter(function(x){return x==='oui'}).length}
-var PT_VA=0;
+/* Test du visiteur : un seul test, « Es-tu prêt » (scene.html). Le petit test de 10 questions qui passait avant est retiré :
+   ressource gratuite unique (Leni 13/12), et les visiteurs s'arrêtaient à son résultat avant de laisser un contact (relevé du 22/12). */
+var PT_VA=0; /* #point : descendre jusqu'au test */
 function ptRendu(){
-  var e=ptEtat(),box=$('#pt');if(!box)return;e.r=e.r||[];var i=e.r.length;
-  if(i<PT_Q.length){
-    box.innerHTML='<div class="pt-top"><div class="pt-bar" role="progressbar" aria-valuemin="0" aria-valuemax="10" aria-valuenow="'+i+'"><i style="width:'+(i*10)+'%"></i></div><span class="pt-n">'+(i+1)+' / 10</span></div>'+
-      '<div class="pt-in"><div class="eyebrow">'+(i===0?'Le point en 2 minutes':'Pilier '+PT_PIL[i])+'</div><p class="pt-q">'+esc(PT_Q[i])+'</p>'+
-      '<div class="pt-yn"><button type="button" class="btn" data-pt="oui">Oui</button><button type="button" class="btn ghost" data-pt="non">Non</button></div>'+
-      (i>0?'<button type="button" class="pt-retour" data-ptb="">‹ Question précédente</button>':'<p class="soft" style="font-size:12px;margin:14px 0 0">Réponds franchement : tes réponses restent sur ton téléphone.</p>')+'</div>';
-    return}
-  var n=ptScore(e),pr=ptProfil(n),dejaVu=e.vu;
-  var non=[];e.r.forEach(function(x,k){if(x!=='oui')non.push(k)});
-  /* Ordre de priorité du guide : mesure, entraînement, nutrition, puis la scène */
-  var ord={'Mesure':0,'Entraînement':1,'Nutrition':2,'Road to Stage':3};non.sort(function(a,b){return ord[PT_PIL[a]]-ord[PT_PIL[b]]||a-b});
-  var sc=store('lf-scene-v1'),fr=sc&&sc.ok;
-  box.innerHTML='<div class="eyebrow">Ton résultat</div><div class="pt-score"><b>'+n+'</b><span>/ 10</span></div><div class="pt-g"><i data-w="'+(n*10)+'"></i></div>'+
-    '<h2 style="margin:0 0 6px">Profil : '+pr[0]+'</h2><p class="soft" style="margin:0">'+pr[1]+'</p>'+
-    (non.length?'<h3 style="margin:18px 0 0">À mettre en place en premier</h3><ul class="pt-manque">'+non.slice(0,4).map(function(k){return '<li><small>Pilier '+PT_PIL[k]+'</small>'+esc(PT_Q[k])+'</li>'}).join('')+'</ul>'+(non.length>4?'<p class="soft" style="font-size:12px;margin:6px 0 0">Et '+(non.length-4)+' autre'+(non.length-4>1?'s':'')+' point'+(non.length-4>1?'s':'')+' ensuite.</p>':''):'<p style="margin:14px 0 0">Tu coches tout. Il te reste à fixer ta compète et à te faire accompagner pour la réussir.</p>')+
-    '<div class="pt-suite"><div class="eyebrow">Étape suivante</div><h3>Ta feuille de route</h3><p class="soft">Ta catégorie, ta fédération, ton échéance réaliste, ton budget et tes prochaines étapes. Encore 2 minutes.</p>'+
-      '<a class="btn block" href="#scene" data-ev="point-feuille">'+(fr?'Revoir ma feuille de route':'Voir ma feuille de route')+'</a></div>'+
-    '<div class="pt-acts"><a class="btn ghost block" href="#appel" data-ev="point-appel">Réserver mon appel</a><a class="btn ghost block" href="#guides">Les outils et ressources gratuites</a>'+
-    '<button type="button" class="pt-retour" data-ptz="" style="justify-self:center">Refaire le test</button></div>'+clHtml('point');
-  var g=box.querySelector('.pt-g i');if(dejaVu)g.style.transition='none';requestAnimationFrame(function(){requestAnimationFrame(function(){g.style.width=g.getAttribute('data-w')+'%'})});
-  if(!dejaVu){e.vu=1;store('lf-point',e)}
-}
-document.addEventListener('click',function(ev){
-  var b=ev.target.closest('[data-pt],[data-ptb],[data-ptz]');if(!b||!b.closest('#pt'))return;
-  var e=ptEtat();e.r=e.r||[];
-  if(b.hasAttribute('data-ptz')){store('lf-point',{r:[]});ptRendu();remonter();return}
-  if(b.hasAttribute('data-ptb')){e.r.pop();delete e.vu;store('lf-point',e);ptRendu();return}
-  if(e.r.length>=PT_Q.length)return;
-  e.r.push(b.getAttribute('data-pt'));if(e.r.length===1)stat('clic','point-debut');
-  if(e.r.length===PT_Q.length){e.date=jourLocal();stat('clic','point-fini');remonter()}
-  store('lf-point',e);ptRendu();
-});
-/* Accueil visiteur : ton point et ta feuille de route gardés sur le téléphone */
-function ptAccueil(){
-  var c=$('#acc-point');if(!c)return;var e=ptEtat(),fini=(e.r||[]).length>=PT_Q.length;
-  if(!fini||aAcces()||$('#acc-test')){c.hidden=true;return}
-  var n=ptScore(e),sc=store('lf-scene-v1'),fr=sc&&sc.ok;
-  c.hidden=false;c.innerHTML='<div class="eyebrow">Ta première compète</div><h3 style="margin:4px 0">Ton point : '+n+'/10 · '+ptProfil(n)[0]+'</h3>'+
-    '<p class="soft" style="margin:0;font-size:14px">'+(fr?'Ta feuille de route est prête'+(sc.prenom?', '+esc(sc.prenom):'')+'. Prochaine étape : en parler ensemble.':'Prochaine étape : ta feuille de route, en 2 minutes.')+'</p>'+
-    '<div class="row"><a class="btn" href="'+(fr?'#appel':'#scene')+'" data-ev="'+(fr?'acc-point-appel':'acc-point-feuille')+'">'+(fr?'Réserver mon appel':'Ma feuille de route')+'</a><a class="btn ghost" href="'+(fr?'#scene':'#point')+'">'+(fr?'Ma feuille de route':'Mon résultat')+'</a></div>'+(clCompte()?'':clHtml('accueil'));
+  var box=$('#pt');if(!box)return;var sc=store('lf-scene-v1')||{},fait=!!sc.ok,cours=!fait&&sc.a&&Object.keys(sc.a).length>0;
+  box.innerHTML='<div class="eyebrow">'+(fait?'Ton test est fait':'Gratuit · 3 minutes')+'</div><h3 style="margin:4px 0 0">Es-tu prêt à faire ta compétition ?</h3>'+
+    '<ul class="pt-manque"><li>Ton verdict, et pourquoi</li><li>Ta catégorie, ton échéance et ton budget</li><li>Ton plan, avec une fiche par point à travailler</li></ul>'+
+    '<div class="pt-acts"><a class="btn block" href="#scene" data-ev="test-ouvre">'+(fait?'Revoir mon résultat':cours?'Reprendre le test':'Commencer le test')+'</a>'+
+    (fait?'<a class="btn ghost block" href="#appel" data-ev="point-appel">Réserver mon appel</a>':'')+'</div>'+(fait?clHtml('point'):'');
 }
 /* Coach : d'où viennent les visiteurs et jusqu'où ils vont (test SCÈNE contre GUIDE, plan visiteur du 02/12) */
 function vsSources(){
   var c=$('#co-sources');if(!c||!sb||MOI.role!=='coach'||c.dataset.charge===jourLocal())return;c.dataset.charge=jourLocal();
   var d=new Date(Date.now()-30*864e5).toISOString();
   lfTout(function(){return sb.from('stats').select('type,cible,source').gte('quand',d).order('id')},20000).then(function(r){
-    var l=(r&&r.data)||[],G={},cols=[['visite','Visites'],['point-debut','Point commencé'],['point-fini','Point fini'],['scene','Feuille de route'],['appel','Appel / candidature']];
+    var l=(r&&r.data)||[],G={},cols=[['visite','Visites'],['scene-debut','Test commencé'],['scene-contact','Demande de contact'],['scene-resultat','Résultat vu'],['appel','Appel / candidature']];
     function grp(x){x=String(x||'').toLowerCase();return /scene|sc%c3%a8ne|scène/.test(x)?'SCÈNE':/guide/.test(x)?'GUIDE':/bio/.test(x)?'Bio':'Autres'}
-    l.forEach(function(x){var k=grp(x.source),g=G[k]=G[k]||{};var col=x.type==='visite'?'visite':x.type==='vue'&&x.cible==='scene'?'scene':x.type==='clic'&&(x.cible==='point-debut'||x.cible==='point-fini')?x.cible:x.type==='clic'&&/candidature|appel|creneau|analyse/.test(x.cible)?'appel':null;if(col)g[col]=(g[col]||0)+1});
+    l.forEach(function(x){var k=grp(x.source),g=G[k]=G[k]||{};var col=x.type==='visite'?'visite':x.type==='vue'&&/^scene-(debut|contact|resultat)$/.test(x.cible)?x.cible:x.type==='clic'&&/candidature|appel|creneau|analyse/.test(x.cible)?'appel':null;if(col)g[col]=(g[col]||0)+1});
     var ks=['SCÈNE','GUIDE','Bio','Autres'].filter(function(k){return G[k]});
     $('#co-sources-b').innerHTML=ks.length?'<table class="vs-src"><tr><th>Source</th>'+cols.map(function(x){return '<th>'+x[1]+'</th>'}).join('')+'</tr>'+ks.map(function(k){return '<tr><td>'+k+'</td>'+cols.map(function(x){return '<td>'+(G[k][x[0]]||0)+'</td>'}).join('')+'</tr>'}).join('')+'</table>':'<p class="soft" style="margin:8px 0 0;font-size:13px">Pas encore de visite comptée sur 30 jours.</p>';
   },function(){});
@@ -7839,9 +7783,9 @@ function clHtml(o){
   if(clCompte()){var c=store('lf-compte')||{};return '<div class="cl" data-clo="'+o+'"><div class="eyebrow">Ton compte gratuit</div><p style="margin:4px 0 0">Connecté'+(c.prenom?' : <b>'+esc(c.prenom)+'</b>':'')+' ('+esc(MOI.email)+'). Ton point est gardé et le calendrier des compètes 2027 est débloqué.'+'</p><button type="button" class="cl-l" data-deco="" style="margin-top:8px">Se déconnecter</button></div>'}
   var w=store('lf-cl');
   if(w&&w.e&&Date.now()-w.t<3600000)return '<div class="cl" data-clo="'+o+'"><div class="eyebrow">Ton compte gratuit</div><h3>Recopie le code reçu</h3><p class="soft">Envoyé à <b>'+esc(w.e)+'</b>. Regarde aussi dans les spams.</p><form class="cl-f" data-clcode="" novalidate><input type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="Code à 6 chiffres" aria-label="Code reçu par e-mail"><p class="cl-err" hidden></p><button class="btn block" type="submit">Valider</button><button type="button" class="cl-l" data-clretour="">Changer d\'e-mail</button></form></div>';
-  return '<div class="cl" data-clo="'+o+'"><div class="eyebrow">Gratuit · 30 secondes</div><h3>'+(o==='calendrier'?'Crée ton compte gratuit':'Garde ton point et ta feuille de route')+'</h3><p class="soft">Crée ton compte gratuit : tu retrouves tout ici et tu débloques le calendrier des compètes 2027. Pas de mot de passe, un code par e-mail.</p>'+
+  return '<div class="cl" data-clo="'+o+'"><div class="eyebrow">Gratuit · 30 secondes</div><h3>'+(o==='calendrier'?'Crée ton compte gratuit':'Garde ton résultat et ta feuille de route')+'</h3><p class="soft">Crée ton compte gratuit : tu retrouves tout ici et tu débloques le calendrier des compètes 2027. Pas de mot de passe, un code par e-mail.</p>'+
     '<form class="cl-f" data-clform="" novalidate><input type="text" name="cl-p" autocomplete="given-name" maxlength="60" placeholder="Prénom" aria-label="Prénom"><input type="email" name="cl-e" autocomplete="email" maxlength="200" placeholder="E-mail" aria-label="E-mail"><input type="text" name="cl-i" autocomplete="off" maxlength="60" placeholder="@ton_pseudo Instagram (facultatif)" aria-label="Instagram (facultatif)">'+
-    '<label class="cl-ok"><input type="checkbox" name="cl-a"><span>'+esc(CL_ACCORD)+'</span></label><p class="cl-err" hidden></p><button class="btn block" type="submit">Créer mon compte gratuit</button></form></div>';
+    '<label class="cl-ok"><input type="checkbox" name="cl-a"><span>'+esc(CL_ACCORD)+'</span></label><p class="priv" style="font-size:12px;margin:2px 0 10px;opacity:.8"><a href="https://app.thelfmethod.com/confidentialite.html" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">Comment tes données sont gardées</a></p><p class="cl-err" hidden></p><button class="btn block" type="submit">Créer mon compte gratuit</button></form></div>';
 }
 function clMaj(){$$('.cl[data-clo]').forEach(function(c){var o=c.getAttribute('data-clo'),d=document.createElement('div');d.innerHTML=clHtml(o);c.replaceWith(d.firstChild)})}
 function clErr(f,t){var e=f.querySelector('.cl-err');e.textContent=t||'';e.hidden=!t}
@@ -7928,7 +7872,7 @@ function route(){
   if(v==='connexion'&&MOI.role!=='ouvert'&&!sb)cxErr('Connexion indisponible pour le moment (pas de réseau ?).');
   if(v==='accueil'||v==='ressources')satisRendu();
   var el=$('#esp-lien');if(el)el.hidden=!espOuvert();
-  if(v==='accueil')ptRendu();if(v==='accueil')ptAccueil();if(PT_VA){PT_VA=0;setTimeout(function(){var a=$('#acc-test');if(a&&a.offsetParent){var y=a.getBoundingClientRect().top+scrollY-70;scrollTo(0,y)}},150)}if(v==='coach')vsSources();
+  if(v==='accueil')ptRendu();if(PT_VA){PT_VA=0;setTimeout(function(){var a=$('#acc-test');if(a&&a.offsetParent){var y=a.getBoundingClientRect().top+scrollY-70;scrollTo(0,y)}},150)}if(v==='coach')vsSources();
   if(v==='paiements')paiementsRendu();
   if(v==='prepa')prepaRendu();
   if(v==='suivi')suiviRendu();
