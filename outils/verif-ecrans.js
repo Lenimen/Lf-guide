@@ -1943,4 +1943,15 @@ for(const W of [390,1280]){const p=await b.newPage({viewport:{width:W,height:W==
     if(FICHES.tuto)o.push('l\'ancienne vidéo du tuto est encore là');delete navigator.onLine;
     if(document.documentElement.scrollWidth>innerWidth+1)o.push('déborde');return o},[faux.toString(),contenus,ELEVES]));
   await p.screenshot({path:path.join(OUT,'v445-'+W+'.png')});await p.close();if(o.length){pb++;log('✗ v445 sans réseau et fin de suivi '+W+' : '+o.join(' ; '))}else log('✓ v445 '+W+' : plan et pesée sans réseau, fin de suivi, questions sous leur note')}
+/* v449 : calendrier des compétitions (dates vérifiées le 22/12, mention « Date non confirmée ») et app hors ligne */
+{const p=await b.newPage({viewport:{width:390,height:844}}),o=[];p.on('pageerror',e=>o.push('erreur '+e.message));await p.goto('http://localhost:'+PORT+'/');await p.waitForTimeout(600);
+  o.push(...await p.evaluate(async()=>{const o=[],w=n=>new Promise(r=>setTimeout(r,n)),D=n=>(CP.filter(c=>c.n.indexOf(n)>=0)[0]||{});
+    const A=[['Miami Natural','2027-05-01'],['European Championships Am/Pro Physique','2027-06-05'],['World Championships Am/Pro Physique','2027-10-30'],['Winter Cup','2027-12-05']];A.forEach(a=>{if(D(a[0]).d!==a[1])o.push(a[0]+' : '+D(a[0]).d)});
+    if(D('Winter Cup').k!=='b|2027-12-06|Winter Cup – AINBB'||cp409Cle(D('Winter Cup'))!==D('Winter Cup').k)o.push('clé d\'origine perdue');
+    if(CP.length!==MP_SHOWS.length||CP.some(c=>!c.xy||c.xy.length!==2||!c.d||!c.p||!c.fe))o.push('compétition incomplète');const K=CP.map(cp409Cle);if(new Set(K).size!==K.length)o.push('compétition en double');
+    location.hash='#competitions';await w(400);const I=[...document.querySelectorAll('#cp-list .cp-it2')],nc=I.filter(x=>/Date non confirmée/.test(x.textContent)).length;if(nc!==cpListe().filter(c=>c.pr==='nc').length||nc<15)o.push('mention non confirmée : '+nc);
+    if(document.documentElement.scrollWidth>innerWidth+1)o.push('la page déborde');return o}));
+  if(process.env.CAP449)await p.screenshot({path:process.env.CAP449,fullPage:false});
+  const s=fs.readFileSync(path.join(__dirname,'..','app','sw.js'),'utf8');if(!/n!==VERSION&&n!==LIBS/.test(s)||!/mode==='navigate'\?caches\.match\('index\.html'\)/.test(s)||!/status>=500/.test(s))o.push('hors ligne : règle perdue dans sw.js');
+  await p.close();if(o.length){pb++;log('✗ v449 : '+o.join(' ; '))}else log('✓ v449 : calendrier des compétitions vérifié, app hors ligne')}
 log("webhooks Make interceptés (aucun envoyé) : "+(global.HOOKS||0));await b.close();srv.close();log("FIN "+pb);process.exit(pb?1:0)})();
