@@ -4118,7 +4118,7 @@ function hlClient(c){var R={data:null,error:{message:'hors ligne'},count:null},p
   return new Proxy(c,{get:function(t,k){if(k==='from'||k==='rpc')return function(){return o};if(k==='functions')return {invoke:function(){return p}};if(k==='storage')return {from:function(){return o}};var v=t[k];return typeof v==='function'?v.bind(t):v}})}
 function hlCoupe(){if(HL_SB||!sb||sb.__ls||APERCU||navigator.onLine!==false||!hlQui())return;HL_SB=sb;sb=hlClient(sb);window.sb=sb}
 function hlRend(){if(!HL_SB||HL_SB.absente)return;sb=HL_SB;window.sb=sb;HL_SB=null}
-/* v460 (Leni 22/12, en pleine séance : « J'ai été déco en rechargeant l'app ») : au rechargement, sur un réseau lent, l'écran de connexion s'affichait au bout de 3 s alors que la connexion existait toujours.
+/* v461 (Leni 22/12, en pleine séance : « J'ai été déco en rechargeant l'app ») : au rechargement, sur un réseau lent, l'écran de connexion s'affichait au bout de 3 s alors que la connexion existait toujours.
    Tant qu'une connexion est gardée sur ce téléphone, on ne montre plus jamais cet écran : après 5 s sans réponse, l'app s'ouvre avec la dernière copie et réessaie toute seule. Seules une vraie fin de connexion ou « Se déconnecter » y mènent. */
 function hlConnu(){try{var c=JSON.parse(localStorage.getItem('lf-role-c')||'null');return c&&c.em&&c.r&&c.r!=='visiteur'&&Object.keys(localStorage).some(function(k){return /^sb-.+-auth-token$/.test(k)})?c.em:null}catch(e){return null}}
 function hlLim(p,ms){return new Promise(function(ok){var t=setTimeout(function(){ok({data:null,error:{name:'Delai',message:'délai dépassé'}})},ms||5000);Promise.resolve(p).then(function(r){clearTimeout(t);ok(r)},function(e){clearTimeout(t);ok({data:null,error:e||{name:'Erreur'}})})})}
@@ -4141,7 +4141,7 @@ function majSession(){
   hlCoupe();var hq=HL_SB?hlQui():null;
   return (hq?new Promise(function(ok){/* tout répond aussitôt : attendre que la page entière soit lue */var d={data:{session:{user:{email:hq}}}};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){ok(d)});else ok(d)}):hlConnu()?hlLim(sb.auth.getSession()):sb.auth.getSession()).then(function(r){
     var ses=r.data&&r.data.session;
-    /* v460 : toute erreur ou attente trop longue, tant que la connexion est gardée ici (une vraie fin de connexion l'efface) */
+    /* v461 : toute erreur ou attente trop longue, tant que la connexion est gardée ici (une vraie fin de connexion l'efface) */
     if(!ses&&r.error&&(hq=hlConnu())){hlForce();ses={user:{email:hq}};MOI.roleProv=1}
     if(!ses){hlTout();pqVieux();MOI={role:'visiteur',email:null,eleve:null};try{localStorage.removeItem('lf-role-c')}catch(e){}return}
     MOI.email=(ses.user.email||'').toLowerCase();
@@ -8286,7 +8286,7 @@ document.addEventListener('click',function(e){
 window.addEventListener('hashchange',route);
 appliquerRole();
 /* L'écran d'ouverture part dès que la session est connue (au plus tard 3 s), et reste au moins le temps d'une animation */
-(function(){var t0=Date.now(),fin=function(){var d=document.getElementById('splash');if(!d||d.dataset.f)return;d.dataset.f=1;setTimeout(function(){d.classList.add('out');setTimeout(function(){d.remove()},350)},Math.max(0,300-(Date.now()-t0)))};var deja=hlConnu();Promise.resolve(majSession()).then(fin,fin);setTimeout(fin,deja?16000:3000)/* v460 : déjà connecté = jamais l'écran de connexion pendant l'attente */})();
+(function(){var t0=Date.now(),fin=function(){var d=document.getElementById('splash');if(!d||d.dataset.f)return;d.dataset.f=1;setTimeout(function(){d.classList.add('out');setTimeout(function(){d.remove()},350)},Math.max(0,300-(Date.now()-t0)))};var deja=hlConnu();Promise.resolve(majSession()).then(fin,fin);setTimeout(fin,deja?16000:3000)/* v461 : déjà connecté = jamais l'écran de connexion pendant l'attente */})();
 /* Au retour depuis les apps récentes, Supabase renvoie SIGNED_IN pour le même compte : on ne recharge plus la page (Leni 29/11 : petite animation de rechargement, hauteur perdue sur Nutrition) */
 if(sb)sb.auth.onAuthStateChange(function(ev,ses){var em=((ses&&ses.user&&ses.user.email)||'').toLowerCase();if(ev==='SIGNED_OUT'||(ev==='SIGNED_IN'&&em!==(MOI.email||'')))majSession()});
 
