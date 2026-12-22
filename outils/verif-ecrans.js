@@ -1351,4 +1351,27 @@ for(const W of [390,1280]){const p=await b.newPage({viewport:{width:W,height:900
     c.exos[0].note='épaule';c.exos[0].ouv=true;c.exos[1].ouv=true;csEcrit(CS_K,c);csRendu();await w(80);const E=$$('#cs .cs-ex'),t=E[0].textContent,i=['Descends droit.','Pour toi','2e série pausée','Sangle','Pieds : bas','Une séance sur deux au pendulum','épaule'].map(z=>t.indexOf(z));
     if(i.some((v,k)=>v<0||(k&&v<i[k-1])))o.push('ordre de la fiche : '+i.join(','));if(/Pour toi/.test(E[1].textContent))o.push('« Pour toi » vide');if(document.documentElement.scrollWidth>394)o.push('déborde');E[0].scrollIntoView();return o}));
   await p.screenshot({path:path.join(OUT,'v405-seance.png')});await p.close();if(o.length){pb++;log('✗ v405 : '+o.join(' ; '))}else log('✓ v405 : en séance, description commune puis « Pour toi », note de Leni visible')}
+/* Vidéos allégées (Leni 22/12) : une vidéo fabriquée ici passe par l'écran de coupe, sort en MP4 720 px, l'original est gardé si la conversion échoue,
+   une vidéo déjà en attente n'est jamais convertie ; journal d'erreurs sans e-mail ni contenu ; notes du coach lues dans leur table. */
+{const p=await b.newPage({viewport:{width:390,height:844}}),o=[];await p.goto('http://localhost:'+PORT+'/');await p.waitForTimeout(800);
+  await p.evaluate(()=>{window.V={ins:[],up:[],err:[]};MOI.role='eleve';MOI.email='b@exemple.com';const li=d=>Promise.resolve({data:d,error:null});
+    sb=window.sb={rpc:(n,a)=>{V.err.push(a);return li(null)},storage:{from:()=>({list:()=>li([]),upload:(ch,bl)=>{V.up.push({ch,bl});return li({})}})},from:()=>({insert:x=>{V.ins.push(x);return li(null)},select:()=>({eq:()=>({maybeSingle:()=>li(null),eq:()=>({limit:()=>li([])})})})})};
+    window.film=()=>new Promise(ok=>{const c=document.createElement('canvas');c.width=1080;c.height=1920;const x=c.getContext('2d'),r=new MediaRecorder(c.captureStream(15),{mimeType:'video/webm',videoBitsPerSecond:3e6}),m=[];let n=0;const t=setInterval(()=>{x.fillStyle='hsl('+(n*9)+',60%,50%)';x.fillRect(0,0,1080,1920);n++},66);r.ondataavailable=e=>m.push(e.data);r.onstop=()=>{clearInterval(t);ok(new File(m,'serie.webm',{type:'video/webm'}))};r.start();setTimeout(()=>r.stop(),5200)})});
+  const prete=await p.evaluate(async()=>{if(!vcPeut())return 'le navigateur du contrôle ne sait pas convertir';window.F=await film();/* durée absente des enregistrements du navigateur : on passe par une première conversion */
+    const j={blob:F,coupe:{a:0,b:5}};const M=await vcConvertit(j,()=>{});if(!M)return 'première conversion vide';window.F=new File([M],'serie.mov',{type:'video/mp4'});return ''});if(prete)o.push(prete);
+  if(!prete){await p.evaluate(()=>{window.P=exFile(F,'Squat','0.1')});
+    /* machine chargée : si la vidéo n'est pas lue en 8 s, l'app envoie l'original sans écran (voulu) ; on refait un seul essai */
+    let vu=await p.waitForSelector('#vc',{timeout:9000}).catch(()=>null);if(!vu){await p.evaluate(async()=>{await P;V.up=[];V.ins=[];window.P=exFile(F,'Squat','0.1')});vu=await p.waitForSelector('#vc',{timeout:9000}).catch(()=>null)}
+    if(!vu)o.push('écran de coupe absent');
+    else{const r=await p.evaluate(async()=>{const o=[];await new Promise(r=>setTimeout(r,300));await exqPompe();if(V.up.length)o.push('la vidéo part avant le choix');if(document.documentElement.scrollWidth>innerWidth)o.push('écran de coupe trop large');
+      for(let i=0;i<4;i++)document.querySelector('[data-vcp=a]').dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowRight',bubbles:true}));if(!/Gardé/.test(document.querySelector('[data-vcn]').textContent))o.push('poignée de début sans effet');
+      document.querySelector('[data-vc=oui]').click();await P;const u=V.up[0];if(!u||!/\.mp4$/.test(u.ch)||V.ins.length!==1||V.ins[0].video_url!==u.ch)return o.concat('vidéo convertie pas reçue');
+      const v=document.createElement('video');v.src=URL.createObjectURL(u.bl);await new Promise(r=>{v.onloadedmetadata=v.onerror=r});if(v.videoWidth!==720||v.videoHeight!==1280)o.push('taille '+v.videoWidth+'×'+v.videoHeight);if(v.duration>3.6)o.push('passage pas coupé ('+v.duration+' s)');
+      if((await exqTous()).length)o.push('vidéo restée en file');
+      const vl=vcLib;vcLib=()=>Promise.reject(new Error('essai'));const j=(id,vc)=>({id,email:MOI.email,ch:'b/'+id+'.mov',ex:'Row',fk:'0.4',type:'video/mp4',taille:F.size,blob:F,url:null,cree:1,note:'n',vc});
+      await exqMet(j('ko',1));await exqPompe();if(!V.up[1]||V.up[1].ch!=='b/ko.mov'||V.up[1].bl.size!==F.size)o.push('conversion ratée : original pas envoyé');vcLib=vl;
+      await exqMet(j('vieille'));await exqPompe();if(!V.up[2]||V.up[2].bl.size!==F.size||V.up[2].ch!=='b/vieille.mov')o.push('ancienne vidéo en attente modifiée');
+      V.err=[];ERR_N=0;ERR_VU={};errNote('raté jean@mail.com "Mon poids 82"','x');await new Promise(r=>setTimeout(r,200));const e=JSON.stringify(V.err);if(!V.err.length||/jean|82/.test(e))o.push('journal d\'erreurs absent ou trop bavard');
+      const b=bcPlat({data:[{id:1,bilans_coach:{pense_bete:'p',contexte_wa:null}}]}).data[0];if(b.pense_bete!=='p'||'bilans_coach' in b)o.push('notes du coach pas remises sur le bilan');return o});o.push(...r)}}
+  await p.close();if(o.length){pb++;log('✗ vidéos allégées : '+o.join(' ; '))}else log('✓ vidéos allégées : coupe avec poignées, MP4 720 px, original en repli, file existante intacte ; journal d\'erreurs sans contenu')}
 log("webhooks Make interceptés (aucun envoyé) : "+(global.HOOKS||0));await b.close();srv.close();log("FIN "+pb);process.exit(pb?1:0)})();
