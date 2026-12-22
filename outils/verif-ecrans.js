@@ -2011,4 +2011,21 @@ for(const W of [390,1280]){const p=await b.newPage({viewport:{width:W,height:844
     H=innerHeight;i().blur();visualViewport.dispatchEvent(new Event('resize'));await w(1800);const tb=q('.tabs');if(tb&&getComputedStyle(tb).display==='none')o.push('barre du bas pas revenue');
     if(document.documentElement.classList.contains('saisie'))o.push('saisie encore active');location.hash='#parametres';route();await w(300);if(!ob())o.push('anti-rebond absent hors séance');csEcrit(CS_K,null,1);return o},[faux.toString(),contenus,ELEVES]));
   await cx.close();if(o.length){pb++;log('✗ v455 clavier : '+o.join(' ; '))}else log('✓ v455 clavier : la case reste à l\'écran pendant la saisie')}
+/* Test visiteur (22/12) : textes lisibles en clair et en sombre dans les outils, bouton du test touchable sur petit iPhone, question 1 directe, chaque question vue depuis son titre, appel sous le verdict */
+{const o=[];for(const mode of ['light','dark']){const c=await b.newContext({viewport:{width:320,height:454},colorScheme:mode});await c.route(/make\.com|supabase\.co/i,r=>r.fulfill({status:200,contentType:'application/json',body:'[]'}));
+  const p=await c.newPage();p.on('pageerror',e=>o.push('erreur '+e.message));const url='http://localhost:'+PORT+'/';
+  for(const v of ['potentiel','posing','scene']){await p.goto('about:blank');await p.goto(url+'#'+v);await p.waitForTimeout(1200);
+    (await p.evaluate(()=>{const f=document.querySelector('#outil-frame'),d=f.contentDocument,w=f.contentWindow,out=[];d.querySelectorAll('[hidden]').forEach(e=>e.hidden=false);
+      const P=s=>{const m=s.match(/[\d.]+/g).map(Number);return m.length<4?[...m,1]:m},L=c=>{const q=c.slice(0,3).map(x=>{x/=255;return x<=.03928?x/12.92:Math.pow((x+.055)/1.055,2.4)});return .2126*q[0]+.7152*q[1]+.0722*q[2]};
+      d.querySelectorAll('.big,.big *,.offre,.offre *').forEach(e=>{if(![...e.childNodes].some(n=>n.nodeType===3&&n.data.trim())||!e.offsetParent)return;let x=e,bg;while(x&&(bg=P(w.getComputedStyle(x).backgroundColor))[3]<1)x=x.parentElement;const a=L(P(w.getComputedStyle(e).color)),z=L(bg),r=(Math.max(a,z)+.05)/(Math.min(a,z)+.05);if(r<3)out.push('« '+e.textContent.trim().slice(0,30)+' » illisible ('+r.toFixed(1)+')')});return out.slice(0,4)})).forEach(x=>o.push(v+' '+mode+' : '+x))}
+  await p.goto('about:blank');await p.goto(url);await p.waitForTimeout(1200);
+  if(!await p.evaluate(()=>{const e=document.querySelector('.cover [data-ev=point-accueil]'),r=e.getBoundingClientRect(),h=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);return !!h&&e.contains(h)}))o.push('« Je fais le test » caché à l\'arrivée');
+  await p.evaluate(()=>document.querySelector('.cover [data-ev=point-accueil]').click());await p.waitForTimeout(1200);
+  o.push(...await p.evaluate(async()=>{const o=[],w=n=>new Promise(r=>setTimeout(r,n)),d=document.querySelector('#outil-frame').contentDocument,$=s=>d.querySelector(s);if($('#s-quiz').hidden)return ['le bouton n\'ouvre pas la question 1'];
+    for(let i=0;i<30&&$('#s-gate').hidden;i++){d.querySelectorAll('#qb .grp').forEach(g=>{const x=g.querySelector('.opt');if(x)x.click()});await w(200);if(!$('#next').hidden&&!$('#next').disabled){$('#next').scrollIntoView({block:'end'});$('#next').click();await w(80)}
+      const t=$('#qt').getBoundingClientRect().top+document.querySelector('#outil-frame').getBoundingClientRect().top;if($('#s-gate').hidden&&(t<0||t>innerHeight)){o.push($('#qn').textContent+' : titre hors de l\'écran');break}}
+    if($('#s-gate').hidden){o.push('le test ne va pas au bout');return o}
+    $('#g-prenom').value='Essai';$('#g-ig').value='essai';$('#g-ok').checked=true;$('#gate button[type=submit]').click();await w(200);if($('#s-road').hidden||!$('#cta-haut').offsetParent)o.push('pas de bouton d\'appel sous le verdict');else{$('#cta-haut').click();await w(200);if(location.hash!=='#appel')o.push('le bouton d\'appel n\'ouvre pas la page Appel')}return o}));
+  await c.close()}
+  if(o.length){pb++;log('✗ test visiteur : '+o.join(' ; '))}else log('✓ test visiteur : lisible en clair et en sombre, un geste jusqu\'à la question 1, appel sous le verdict')}
 log("webhooks Make interceptés (aucun envoyé) : "+(global.HOOKS||0));await b.close();srv.close();log("FIN "+pb);process.exit(pb?1:0)})();
