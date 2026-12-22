@@ -2598,6 +2598,35 @@ body[data-role=coach]:not(.apercu) .co-tiroir a{position:relative;align-items:ce
 .hl-n{margin:0 0 12px;font-size:13px}#su-form .sq-s{margin-top:-6px}
 .fin-c{display:grid;gap:12px;margin-bottom:14px}.fin-c h2,.fin-c p{margin:0}.fin-k{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.fin-k>div{border:1px solid var(--filet);border-radius:14px;padding:12px}.fin-k b{display:block;font-size:24px;line-height:1.1}.fin-k small{display:block;margin-top:4px;font-size:13px;color:var(--doux)}
 @media(min-width:760px){.fin-k{grid-template-columns:repeat(4,minmax(0,1fr))}}
+/* LISIBILITÉ (22/12) : textes mesurés sous un contraste de 3 dans l'un des deux modes. Contrôle : outils/lisible.js, joué par verif-ecrans.js. Aucune couleur nouvelle hors de la palette. */
+/* exemples dans les champs vides : gris du navigateur, presque invisible sur le pétrole */
+::placeholder{color:color-mix(in srgb,currentColor 72%,transparent);opacity:1}
+.iu-kg input::placeholder{opacity:.9}#cs .cs-s input::placeholder{color:rgba(235,227,208,.6)}body.clair #cs .cs-s input::placeholder{color:rgba(25,46,51,.62)}
+.academy-box #lfa .builder textarea::placeholder{color:var(--doux)}
+/* séance : « Superset avec… » avait perdu son fond, le texte se confondait avec la ligne */
+#cs .cs-exh .cs-cnt.cs-ssc{background:#EBE3D0;color:#192E33}body.clair #cs .cs-exh .cs-cnt.cs-ssc{background:#192E33;color:#EBE3D0}
+body.clair .cs-corh b{color:#8F5B14}
+/* barre d'aperçu en clair : crème sur crème */
+body.clair .apercu-barre{background:#192E33;color:#EBE3D0}body.clair .apercu-barre button{background:#EBE3D0;color:#192E33}
+/* textes atténués, mais qui se lisent */
+.nb.fut{opacity:.62}.notif.lue{opacity:.76}.tl-ch span.ok{opacity:.74}.nc-g text{opacity:.75}.co-el.off{opacity:.76}.tl2-ph.tl2-av{opacity:.8}.cc-i.fait .cc-t{opacity:.76}.cc-i.fait .cc-q{opacity:1}
+.bq-g button small,.phx-cats .ph-ong i{opacity:.88}.co-film .cof-s:not(.ok){opacity:.88}.ja-row.off .ja-i{opacity:.84}.bi-n small.bi-av{color:inherit;opacity:.88}
+/* pastille d'un choix (.seg) : placée par la feuille de style. Le script ne la déplaçait qu'au clic, avant que le nouveau choix soit enregistré : « Mercredi » restait écrit crème sur blanc */
+.seg:has(>button:nth-of-type(1).on){--i:0!important}.seg:has(>button:nth-of-type(2).on){--i:1!important}.seg:has(>button:nth-of-type(3).on){--i:2!important}.seg:has(>button:nth-of-type(4).on){--i:3!important}.seg:has(>button:nth-of-type(5).on){--i:4!important}.seg:has(>button:nth-of-type(6).on){--i:5!important}.seg:has(>button:nth-of-type(7).on){--i:6!important}
+.seg:has(>button:nth-of-type(2):last-of-type){--n:2!important}.seg:has(>button:nth-of-type(3):last-of-type){--n:3!important}.seg:has(>button:nth-of-type(4):last-of-type){--n:4!important}.seg:has(>button:nth-of-type(5):last-of-type){--n:5!important}.seg:has(>button:nth-of-type(6):last-of-type){--n:6!important}.seg:has(>button:nth-of-type(7):last-of-type){--n:7!important}
+/* fiche élève, deux modes : choix actif des vidéos, écrit pétrole sur pétrole */
+body.clair .cof382-m button[aria-pressed=true]{background:#192E33;color:#EBE3D0}body:not(.clair) .cof382-m button[aria-pressed=true]{background:#EBE3D0;color:#192E33}
+/* cartes crème en sombre : bouton et mention écrits crème sur crème */
+body:not(.clair) .card.cream .btn.ghost{color:#192E33;border-color:rgba(25,46,51,.42)}body:not(.clair) .line.feat .end{color:#4A5E5F}dialog.iu-pop .card.cream{background:#EBE3D0}body.clair dialog.iu-pop .card.cream{background:#192E33}
+/* formation : orange et rouge des trois niveaux, écrits */
+body.clair .academy-box #lfa :is(.co,.feux .fx-orange:not(.on)){color:#A4581C}body:not(.clair) .academy-box #lfa :is(.cr,.feux .fx-rouge:not(.on)){color:#EC8577}
+/* espace coach en clair */
+body.clair :is(.bq-relb b,.bq-rel){color:#A4581C}body.clair .cd-f.h{color:#2E7D4F}body.clair .pub-bar b{color:#A32E20}
+/* fiche élève en sombre : blocs restés aux couleurs du clair, donc invisibles */
+body[data-role=coach]:not(.clair):not(.apercu) .cpp :is(.bq-pick,.bq,.ent-wk,.cojb383,.cpl-obj,.cpl-tot){--creme:#EBE3D0;--petrole:#192E33;--carte:#1C3338;--champ:#26444B;--doux:#B7B09E;--filet:rgba(235,227,208,.18)}
+body[data-role=coach]:not(.clair):not(.apercu) .cpp .bq-i.pris .bq-plus{color:#192E33}body[data-role=coach]:not(.clair):not(.apercu) .cpp .su-g{color:#EBE3D0}body[data-role=coach]:not(.clair):not(.apercu) .cpp svg [fill="#EBE3D0"]{fill:#EBE3D0}body[data-role=coach]:not(.clair):not(.apercu) .cpp svg [stroke="#EBE3D0"]{stroke:#EBE3D0}
+body[data-role=coach]:not(.clair):not(.apercu) .cpp :is(.ko,.co-alerte,.su-bil-jt,.mv-n,.ja-mi .trop,.cs-remp-c,.cs-remp-o,.bi-n i.up,.bq-rel,.bq-relb b,.bk-m,[style*="color:#E8B48A"]){color:#E8B48A!important}
+body[data-role=coach]:not(.clair):not(.apercu) .cpp :is(.dn,[style*="color:#9fd3a8"],[style*="color:#7FD08B"]){color:#83C78B!important}body[data-role=coach]:not(.clair):not(.apercu) :is(.cpp [style*="color:#E07A6A"],.cpp .bi-k .ko2 b,.mi8-g.ko .mi8-h span){color:#EC8577!important}
 </style>
 <!--shell-->
 </head>
@@ -2808,7 +2837,7 @@ lfTheme();try{matchMedia('(prefers-color-scheme: light)').addEventListener('chan
       <h1>Charge ta barre</h1>
       <p class="lede"></p>
     </div>
-    <a class="card cream" id="mon-suivi" hidden target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit">
+    <a class="card cream" id="mon-suivi" hidden target="_blank" rel="noopener" style="display:block;text-decoration:none">
       <div class="eyebrow">Ton suivi</div>
       <p style="font-size:15px"><b>Ouvrir mon fichier de suivi</b> : ton programme, ta diète et tes saisies de la semaine.</p>
     </a>
@@ -4270,7 +4299,7 @@ document.addEventListener('click',function(e){
   setTimeout(function(){window.print();document.title=titre;fermes.forEach(function(d){d.open=false})},150);
 });
 /* v302 (Leni 12/12 03 h 43 : « nouvelle DA partout, y compris les ressources, la Formation et le test première compète ») : les outils ouverts dans l'app (test première compète, potentiel naturel, guides, ressources) suivent le mode clair : variables de couleur remplacées dans la page de l'outil (même origine). */
-var OUTIL_CLAIR='.top img{filter:brightness(0) opacity(.85)}:root,body,.lfs,.lfp,.lfg{--sheet-deep:#E5DDC7!important;--signal:#192E33!important;--good:#2E7D4F!important;--warn:#A4581C!important;--soft:#4A5E5F!important;--paper:#EBE3D0!important;--deep:#E5DDC7!important;--sheet:#F8F4EB!important;--ink:#192E33!important;--ink-soft:#4A5E5F!important;--line:rgba(25,46,51,.18)!important;--champ:#F8F4EB!important;--carte:#F4EEE1!important;--filet:rgba(25,46,51,.12)!important;--card:#192E33!important;--offre:#F4EEE1!important;color-scheme:light}/* encart du verdict : fond pétrole, texte crème (il était crème sur crème) */.big input[type=text]{background:rgba(235,227,208,.1)!important;border-color:rgba(235,227,208,.3)!important}.big input::placeholder{color:rgba(235,227,208,.6)!important}.big .btn.ghost{border-color:rgba(235,227,208,.4)!important}html,body{background:#EBE3D0!important;color:#192E33}';
+var OUTIL_CLAIR='.top img{filter:brightness(0) opacity(.85)}:root,body,.lfs,.lfp,.lfg{--sheet-deep:#E5DDC7!important;--signal:#192E33!important;--good:#2E7D4F!important;--warn:#A4581C!important;--soft:#4A5E5F!important;--paper:#EBE3D0!important;--deep:#E5DDC7!important;--sheet:#F8F4EB!important;--ink:#192E33!important;--ink-soft:#4A5E5F!important;--line:rgba(25,46,51,.18)!important;--champ:#F8F4EB!important;--carte:#F4EEE1!important;--filet:rgba(25,46,51,.12)!important;--card:#192E33!important;--offre:#F4EEE1!important;color-scheme:light}/* doré du guide posing : foncé quand c\'est du texte */.lfg h1 em,.lfg .compte{color:#8A5E1C!important}/* encart du verdict : fond pétrole, texte crème (il était crème sur crème) */.big input[type=text]{background:rgba(235,227,208,.1)!important;border-color:rgba(235,227,208,.3)!important}.big input::placeholder{color:rgba(235,227,208,.6)!important}.big .btn.ghost{border-color:rgba(235,227,208,.4)!important}html,body{background:#EBE3D0!important;color:#192E33}';
 function outilTheme(){var f=document.getElementById('outil-frame');if(!f)return;var c=document.body.classList.contains('clair');f.style.background=c?'#EBE3D0':'';try{var d=f.contentDocument;if(!d||!d.head)return;var st=d.getElementById('lf-clair');if(c&&!st){st=d.createElement('style');st.id='lf-clair';st.textContent=OUTIL_CLAIR;d.head.appendChild(st)}else if(!c&&st)st.remove()}catch(e){}}
 var SC_GO=0;/* « Je fais le test » mène droit à la première question */
 document.addEventListener('click',function(e){if(e.target.closest('[data-ev=point-accueil],[data-ev=test-ouvre]'))SC_GO=1},true);
