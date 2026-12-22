@@ -6,6 +6,7 @@
    - une sous-page (ou un sous-écran d'onglet) sans flèche retour en haut ;
    - une page qui ne s'ouvre pas tout en haut, ou un texte caché sous l'en-tête fixe.
    - des blocs collés, un titre trop près du cadre au-dessus, ou une lueur claire qui déborde sur un titre ;
+   - un texte illisible, en clair ou en sombre, dans tout ce qui s'ouvre pendant les contrôles (outils/lisible.js) ;
    - chez un élève : un texte destiné aux visiteurs (« gratuit », « Réserver un appel », « Deviens un athlète »).
    Usage : node outils/verif-ecrans.js [dossier-captures] [dossier-fiches]
    (sert app/ sur le port 8768, ou PORT=nnnn si ce port est pris par un autre contrôle). Sortie non nulle s'il y a un problème. */
@@ -50,9 +51,22 @@ function faux(contenus,eleves){
   return {from:q,functions:{invoke:()=>Promise.resolve({data:{ok:true}})},auth:{signOut:()=>Promise.resolve(),onAuthStateChange:()=>{}}};
 }
 const ROLES={visiteur:['accueil','appel','contact','connexion','mensurations','potentiel','posing','guide','vacuum','etirements'],eleve:['accueil','messages','suivi','suivi-nutrition','suivi-entrainement','prepa','paiements','demarrer','formation','bikini','echauffement','mobilite','parrainage','vacuum','etirements','cheatmeals','notifs','parametres'],coach:['coach','competitions','notifs']};
-(async()=>{const b=await chromium.launch();
+(async()=>{const b=await chromium.launch();const LIS=require('./lisible').branche(b,process.env.LIS_OPT&&JSON.parse(process.env.LIS_OPT));
 /* Aucun appel réel aux webhooks Make pendant la vérif (29/11 : l'Academy chargée ici avec x@exemple.com a déclenché « Academy suivi → journal » ~3 300 fois) */
 {const np=b.newPage.bind(b);b.newPage=async o=>{const p=await np(o);await p.addInitScript(()=>{window.LF_TOUT_COACH=1});await p.route(/make\.com|integromat/i,r=>(global.HOOKS=(global.HOOKS||0)+1,r.fulfill({status:200,contentType:'application/json',body:'{}'})));return p}}
+/* LISIBILITÉ des outils et de la formation (22/12) : chaque outil avec toutes ses étapes dépliées, chaque leçon de chaque module, mesurés en clair et en sombre par outils/lisible.js */
+const lisPages=async part=>{let n=0;const o=[],p=await b.newPage({viewport:{width:390,height:844}});p.on('pageerror',e=>o.push('erreur '+e.message));
+  await p.route('https://raw.githubusercontent.com/**',r=>r.fulfill({status:200,contentType:'text/html',body:fs.readFileSync(path.join(__dirname,'..','academy.html'),'utf8')}));await p.route(/supabase\.co/i,r=>r.fulfill({status:200,contentType:'application/json',body:'[]'}));
+  const url='http://localhost:'+PORT+'/';await p.goto(url);await p.waitForTimeout(900);
+  if(!part){for(const v of ['potentiel','posing','scene','mensurations','guide','res-suivi','res-analyse','res-base','res-vie','res-mental','res-photos']){await p.goto('about:blank');await p.goto(url+'#'+v);await p.waitForTimeout(1300);
+      const k=await p.evaluate(()=>{const d=document.getElementById('outil-frame').contentDocument;if(!d||!d.body||!d.body.innerText.trim())return 0;d.querySelectorAll('[hidden]').forEach(e=>e.hidden=false);d.querySelectorAll('details').forEach(e=>e.open=true);lisMesure();return 1});if(k)n++;else o.push('outil vide : '+v)}
+    /* les pages qui s'ouvrent hors de l'app (liens envoyés) */
+    for(const f of fs.readdirSync(path.join(__dirname,'..')).filter(f=>f.endsWith('.html')).map(f=>'guides/'+f).concat('confidentialite.html')){await p.goto(url+f);await p.waitForTimeout(500);await p.evaluate(()=>{document.querySelectorAll('[hidden]').forEach(e=>e.hidden=false);document.querySelectorAll('details').forEach(e=>e.open=true);lisMesure()}).catch(e=>o.push(f+' : '+e.message.split('\n')[0]));n++}}
+  else{await p.evaluate(([role,contenus,eleves,fx])=>{window.sb=eval('('+fx+')')(contenus,eleves);sb=window.sb;MOI.role='coach';MOI.email='x@exemple.com';document.body.dataset.role='coach';appliquerRole();location.hash='#formation';route()},['coach',contenus,ELEVES,faux.toString()]);await p.waitForFunction(()=>window.lfaOpen,null,{timeout:8000}).catch(()=>0);
+    const M=[...new Set((fs.readFileSync(path.join(__dirname,'..','academy.html'),'utf8').match(/\bcode:'[A-Z]\d\d'/g)||[]).map(x=>x.slice(6,9)))];
+    for(const c of M.filter((x,i)=>i%2===part-1)){for(let i=1;i<40;i++){const t=await p.evaluate(([c,i])=>{if(!window.lfaOpen||!lfaOpen(c,i))return null;const z=document.getElementById('lfa');z.querySelectorAll('details').forEach(d=>d.open=true);const q=z.querySelectorAll('.opts button')[0];if(q)q.click();lisMesure();return (document.getElementById('lfa-code')||{}).textContent+z.innerText.slice(0,300)},[c,i]);if(!t){o.push('module fermé : '+c);break}if(t===p._t)break;p._t=t;n++}}
+    if(n<40)o.push('trop peu de leçons ouvertes ('+n+')')}
+  await p.close();return o.length?'✗ lisibilité, '+(part?'formation':'outils')+' : '+o.slice(0,6).join(' ; '):'✓ lisibilité, '+(part?'formation '+part+'/2 : '+n+' leçons mesurées':'outils et pages : '+n+' mesurés')};
 let pb=0;const log=m=>{console.log(m)};
 /* Mise à jour : le service worker doit revalider les pages (GitHub Pages met max-age=600, sinon l'ancienne version reste 10 min) */
 if(!/cache:'no-cache'/.test(fs.readFileSync(path.join(APP,'sw.js'),'utf8'))){pb++;log('✗ sw.js : les pages ne sont pas revalidées (cache:\'no-cache\' manquant), une mise en ligne peut rester invisible 10 min')}else log('✓ sw.js revalide les pages à chaque ouverture');
@@ -2028,4 +2042,11 @@ for(const W of [390,1280]){const p=await b.newPage({viewport:{width:W,height:844
     $('#g-prenom').value='Essai';$('#g-ig').value='essai';$('#g-ok').checked=true;$('#gate button[type=submit]').click();await w(200);if($('#s-road').hidden||!$('#cta-haut').offsetParent)o.push('pas de bouton d\'appel sous le verdict');else{$('#cta-haut').click();await w(200);if(location.hash!=='#appel')o.push('le bouton d\'appel n\'ouvre pas la page Appel')}return o}));
   await c.close()}
   if(o.length){pb++;log('✗ test visiteur : '+o.join(' ; '))}else log('✓ test visiteur : lisible en clair et en sombre, un geste jusqu\'à la question 1, appel sous le verdict')}
-log("webhooks Make interceptés (aucun envoyé) : "+(global.HOOKS||0));await b.close();srv.close();log("FIN "+pb);process.exit(pb?1:0)})();
+/* lisibilité : outils et pages, puis la formation en deux moitiés (trois morceaux pour verif-parallele.js) */
+{const r=await lisPages(0);if(r[0]==='✗')pb++;log(r)}
+{const r=await lisPages(1);if(r[0]==='✗')pb++;log(r)}
+{const r=await lisPages(2);if(r[0]==='✗')pb++;log(r)}
+log("webhooks Make interceptés (aucun envoyé) : "+(global.HOOKS||0));
+/* LISIBILITÉ (22/12) : tout ce que les contrôles ci-dessus ont ouvert est aussi mesuré, en clair et en sombre (outils/lisible.js) */
+{const d=LIS.defauts();if(process.env.LIS_LOG)fs.appendFileSync(process.env.LIS_LOG,d.map(x=>JSON.stringify(x)+'\n').join(''));if(d.length){pb+=d.length;d.slice(0,25).forEach(x=>log('✗ illisible en '+x.m+' (contraste '+x.r+') : « '+x.t+' » ['+x.k+'] '+x.v+', '+x.c))}else log('✓ tout se lit en clair et en sombre')}
+await b.close();srv.close();log("FIN "+pb);process.exit(pb?1:0)})();
