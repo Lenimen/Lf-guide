@@ -11,7 +11,7 @@ body{background:#192E33;margin:0}
 .lfp{
   --paper:#192E33; --deep:#122E33; --sheet:#213B41; --ink:#EBE3D0; --card:#E5DDC7; --ink-soft:#AEB9B2; --line:#3A5359;
   --display:"Outfit","Avenir Next","Century Gothic",Arial,sans-serif;
-  --body:Verdana,Geneva,"DejaVu Sans",sans-serif;
+  --body:var(--display);
   color-scheme:dark;
   background:var(--paper);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.6;text-align:left;
   -webkit-text-size-adjust:100%;overflow-wrap:break-word;
@@ -132,6 +132,11 @@ body{background:#192E33;margin:0}
 .lfp .refs ol{display:grid;gap:4px}
 .lfp footer{font-size:11px;color:var(--ink-soft);padding-top:18px}
 @media (max-width:360px){.lfp .grid{grid-template-columns:1fr}.lfp .kv b{font-size:20px}}
+/* même habillage que l'app : Outfit partout, angles arrondis, titres sans capitales */
+.lfp h1,.lfp h2,.lfp h3,.lfp .btn,.lfp .seg button{text-transform:none;letter-spacing:0}.lfp label,.lfp .lab{text-transform:none;letter-spacing:0;font-size:13px;font-weight:600}.lfp h2{font-size:clamp(20px,5.5vw,26px)}.lfp .hero h1 em{border-radius:8px}
+.lfp .box,.lfp .big,.lfp .kv,.lfp .truth,.lfp .cta,.lfp .share canvas{border-radius:18px}.lfp .kv,.lfp .truth{overflow:hidden}.lfp .truth{border-color:var(--line)}
+.lfp input[type=number],.lfp .keep input[type=text],.lfp .keep input[type=email]{border-radius:12px}
+.lfp .seg{border-radius:999px;overflow:hidden}.lfp .seg button{font-weight:600}.lfp .chips button,.lfp .btn{border-radius:999px}.lfp .btn{border-width:1px;font-weight:600}.lfp .meter,.lfp .yr .bar{border-radius:99px;overflow:hidden}
 </style>
 
 <div class="lfp" id="lfp">
