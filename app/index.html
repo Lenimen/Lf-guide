@@ -10989,7 +10989,7 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
 
 /* v366 (Leni 18/12 00 h 46 : « je vois pas la différence entre Envoyer à l'élève et Envoyer le retour à Maxime ») :
    un seul bouton envoie le texte ET la vidéo (« Envoyer le retour à … ») ; sous la vidéo, Télécharger et Supprimer en vrais boutons ; plus de champ Loom. */
-function recPret(id){var l=RECS[id]||[],E=biEleve(id),ok=E&&recOk(E.x),pr=E&&E.x&&E.x.prenom||'l\'élève';return '<div id="bi-recok" class="soft rec6" style="font-size:12px;margin:0">'+l.map(function(r,i){var ext=/mp4/.test(r.mime||'')?'mp4':'webm';return '<div class="rec6-l"><span>'+(r.ret?'Retrouvée après fermeture · ':'')+'Vidéo '+(l.length>1?'partie '+(i+1)+' ':'')+'('+Math.floor(r.s/60)+' min '+('0'+r.s%60).slice(-2)+')'+(r.env?' · <b>déjà envoyée</b>':'')+'</span><a class="btn ghost small" href="'+r.u+'" download="bilan-'+id+'-'+(i+1)+'.'+ext+'">Télécharger</a><button type="button" class="btn ghost small" data-rec-suppr="'+id+'|'+r.part+'">Supprimer</button></div>'}).join('')+(l.length?'<p style="margin:4px 0 0">'+(ok?'« Envoyer le retour à '+esc(pr)+' » envoie ton texte et la vidéo ensemble.':'L\'envoi de la vidéo à l\'élève s\'active à la bascule.')+' Pour ajouter une partie, relance l\'enregistrement.</p>':'')+'</div>'}
+function recPret(id){var l=RECS[id]||[],E=biEleve(id),ok=E&&recOk(E.x),pr=E&&E.x&&E.x.prenom||'l\'élève';return '<div id="bi-recok" class="soft rec6" style="font-size:12px;margin:0">'+l.map(function(r,i){var ext=/mp4/.test(r.mime||'')?'mp4':'webm';return '<div class="rec6-l"><span>'+(r.ret?'Retrouvée après fermeture · ':'')+'Vidéo '+(l.length>1?'partie '+(i+1)+' ':'')+'('+Math.floor(r.s/60)+' min '+('0'+r.s%60).slice(-2)+')'+(r.env?' · <b>déjà envoyée</b>':'')+'</span><a class="btn ghost small" href="'+r.u+'" download="bilan-'+id+'-'+(i+1)+'.'+ext+'">Télécharger</a><button type="button" class="btn ghost small" data-rec-suppr="'+id+'|'+r.part+'">Supprimer</button></div>'}).join('')+(l.length?'<p style="margin:4px 0 0">'+(ok?'« Envoyer le retour à '+esc(pr)+' » envoie ton texte et la vidéo ensemble.':'L\'envoi de la vidéo à l\'élève s\'active à la bascule.')+' Pour ajouter une partie, relance l\'enregistrement.</p>':'')+rsmBouton(id)+'</div>'}
 
 /* v366 (Leni 18/12 00 h 52 : « il n'y a pas le petit bouton à côté de la nutrition, je sais pas qui croire ») :
    un point sur « Nutrition » dès que le plan a des changements pas enregistrés ; en quittant la fiche, une vraie question : Enregistrer, Garder en brouillon ou Ignorer. */
@@ -12515,6 +12515,38 @@ function microNote(n){return n?' '+n+' aliment'+(n>1?'s estimés':' estimé')+' 
 function seEcrit(em,on){return Promise.resolve(sb.from('eleves').select('reglages').eq('email',em).maybeSingle()).then(function(r){if(!r||r.error||!r.data)throw 1;var m=function(g){g=Object.assign({},g||{});if(on)g.sans_engagement=true;else delete g.sans_engagement;return g},g=m(r.data.reglages);if(g._brouillon)g._brouillon=m(g._brouillon);
   return Promise.resolve(sb.from('eleves').update({reglages:g}).eq('email',em)).then(function(u){if(u&&u.error)throw 1})})}
 function pzFinT(x){var f=finSuivi(x);return f?', fin du suivi le '+dateFr(f):''}
+/* ===== v430 (Leni 18/12 4 h 02, voie choisie le 22/12) : « Résumer la vidéo » dans le bilan. Le son du retour vidéo (jamais l'image) part vers la fonction resumer-retour
+   (OpenAI transcrit, Claude résume) ; le résumé arrive dans la case écrite, que Leni corrige avant « Envoyer le retour ». Les missions sont PROPOSÉES à cocher, jamais créées seules.
+   Le bouton n'existe que si la fonction répond « actif » (désactivée tant que l'accord des élèves et les contrats ne sont pas en place), et la fonction refuse tout élève sans accord santé v5. ===== */
+var RSM={actif:null,sonde:false};
+function rsmSonde(id){if(RSM.sonde||!sb||!sb.functions)return;RSM.sonde=true;
+  Promise.resolve(sb.functions.invoke('resumer-retour',{headers:{'x-sonde':'1'},body:{}})).then(function(r){RSM.actif=!!(r&&r.data&&r.data.actif);if(RSM.actif){var ok=$('#bi-recok');if(ok)ok.outerHTML=recPret(id)}},function(){RSM.actif=false})}
+function rsmBouton(id){var l=RECS[id]||[];if(RSM.actif===null&&l.length)rsmSonde(id);
+  if(!RSM.actif||!l.some(function(r){return !r.env}))return '';
+  return '<div class="rec6-l"><button type="button" class="btn ghost small" data-rsm="'+id+'">Résumer la vidéo</button><span data-rsm-st style="font-size:12px"></span></div><div data-rsm-mi="'+id+'"></div>'}
+function rsmWav(bufs){var R=12000,tot=0,mono=[];
+  return Promise.all(bufs.map(function(b){var oc=new (window.OfflineAudioContext||window.webkitOfflineAudioContext)(1,Math.max(1,Math.ceil(b.duration*R)),R),s=oc.createBufferSource();s.buffer=b;s.connect(oc.destination);s.start(0);
+    return oc.startRendering().then(function(o){var d=o.getChannelData(0);mono.push(d);tot+=d.length})})).then(function(){
+    if(tot*2+44>24*1024*1024)throw 'long';var v=new DataView(new ArrayBuffer(44+tot*2)),w=function(o,t){for(var k=0;k<t.length;k++)v.setUint8(o+k,t.charCodeAt(k))};
+    w(0,'RIFF');v.setUint32(4,36+tot*2,true);w(8,'WAVE');w(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,R,true);v.setUint32(28,R*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,tot*2,true);
+    var p=44;mono.forEach(function(d){for(var k=0;k<d.length;k++){var x=Math.max(-1,Math.min(1,d[k]));v.setInt16(p,x<0?x*32768:x*32767,true);p+=2}});return new Blob([v],{type:'audio/wav'})})}
+function rsmExtrait(l){var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return Promise.reject('nav');var ac=new AC();
+  return Promise.all(l.map(function(r){return fetch(r.u).then(function(x){return x.arrayBuffer()}).then(function(a){return ac.decodeAudioData(a)})})).then(function(b){try{ac.close()}catch(z){}return rsmWav(b)})}
+function rsmMissions(id,l){var z=document.querySelector('[data-rsm-mi="'+id+'"]');if(!z||!l||!l.length)return;
+  z.innerHTML='<p style="margin:6px 0 2px;font-size:12px"><b>Missions proposées</b> (coche celles que tu veux donner)</p>'+l.map(function(t,i){return '<label style="display:flex;gap:8px;align-items:flex-start;font-size:13px;margin:3px 0"><input type="checkbox" data-rsm-c="'+i+'"> <span>'+esc(t)+'</span></label>'}).join('')+'<button type="button" class="btn ghost small" data-rsm-ajout="'+id+'">Ajouter les missions cochées</button>';
+  z._l=l}
+document.addEventListener('click',function(e){var t=e.target;if(!t.closest)return;
+  var b=t.closest('[data-rsm]');if(b){var id=+b.getAttribute('data-rsm'),E=biEleve(id),l=(RECS[id]||[]).filter(function(r){return !r.env}),st=b.parentNode.querySelector('[data-rsm-st]');if(!E||!l.length||b.disabled)return;
+    var dit=function(m){if(st)st.textContent=m};b.disabled=true;dit('Je prépare le son…');
+    rsmExtrait(l).then(function(wav){dit('Transcription et résumé…');return sb.functions.invoke('resumer-retour',{body:wav,headers:{'Content-Type':'audio/wav','x-eleve':E.x.email,'x-prenom':encodeURIComponent(E.x.prenom||'')}})}).then(function(r){
+      var d=r&&r.data,s=r&&r.error&&r.error.context&&r.error.context.status;b.disabled=false;
+      if(d&&d.ok){var ta=document.querySelector('[data-br="'+id+'"]');if(ta){ta.value=(ta.value.trim()?ta.value.replace(/\s+$/,'')+'\n\n':'')+d.resume;ta.dispatchEvent(new Event('input',{bubbles:true}))}
+        dit('Résumé posé dans ton bilan écrit : relis-le avant d\'envoyer.'+((d.a_verifier||[]).length?' À vérifier : '+d.a_verifier.join(' ; '):''));rsmMissions(id,d.missions);return}
+      dit(s===403?'Cet élève n\'a pas encore accepté le nouvel accord santé : rien n\'a été envoyé.':s===429?'Limite du jour atteinte.':s===503?'Le résumé n\'est pas activé.':d&&d.erreur==='vide'?'Je n\'ai rien entendu dans la vidéo.':'Pas réussi, écris le résumé toi-même.')},
+      function(er){b.disabled=false;dit(er==='long'?'Vidéo trop longue pour le résumé : écris-le toi-même.':'Pas réussi, écris le résumé toi-même.')});return}
+  var a=t.closest('[data-rsm-ajout]');if(a){var id2=+a.getAttribute('data-rsm-ajout'),E2=biEleve(id2),z=a.parentNode,sel=[];Array.prototype.forEach.call(z.querySelectorAll('[data-rsm-c]'),function(c){if(c.checked&&z._l&&z._l[+c.getAttribute('data-rsm-c')])sel.push(z._l[+c.getAttribute('data-rsm-c')])});
+    if(!E2||!sel.length){toast('Coche au moins une mission');return}a.disabled=true;
+    Promise.resolve(sb.from('missions').insert(sel.map(function(m){return {email:E2.x.email,semaine_du:lundi(0),texte:m.slice(0,160)}}))).then(function(r){if(r&&r.error){a.disabled=false;toast('Erreur, réessaie');return}z.innerHTML='';toast(sel.length+' mission'+(sel.length>1?'s':'')+' ajoutée'+(sel.length>1?'s':''))})}});
 /* v428 : pesée (Leni 22/12 : « le bouton pour valider la pesée, il est extrêmement lent, je crois qu'il bug »). La pesée partait tout de suite, mais sur iPhone la case gardait le clavier : le nouveau rendu attendait qu'on la quitte (v348) et le message restait caché derrière le clavier.
    Au toucher : le clavier se ferme, le bouton tourne, la ligne se met à jour dès la réponse, et la page se rafraîchit sans passer par « Chargement… ». Un deuxième toucher ne renvoie rien. */
 var SU_DOUX=0,PJ_EN=0,PJ_DOUTE=0;
