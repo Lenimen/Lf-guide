@@ -1250,6 +1250,8 @@ body.clair:not([data-role=coach]),body.clair.apercu{--carte:#F4EEE1;--carte-2:#F
 .su-hist>summary::after{content:'';width:7px;height:7px;border-right:2px solid var(--doux);border-bottom:2px solid var(--doux);transform:rotate(45deg);margin:-4px 4px 0 auto;transition:transform .2s}
 .su-hist[open]>summary::after{transform:rotate(-135deg);margin-top:4px}
 @media(max-width:480px){.top:has(#retour:not([hidden])) > img{display:none}.brand small.ong{font-size:15px!important;letter-spacing:0}}
+/* v466 : à l'étroit, c'est le prénom qui se raccourcit, pas le titre de la page */
+@media(max-width:480px){body[data-role=eleve] .top>.pill{flex:0 50 auto;min-width:44px;overflow:hidden;text-overflow:ellipsis}}
 .pg-v13>div{grid-template-columns:minmax(0,10.5em) minmax(0,1fr) 26px}.pg-v13 span{white-space:normal;overflow:visible}
 /* v301 élève : séance en cours plus compacte (numéros, en-tête, outils sur une ligne) */
 .cs-top{align-items:flex-start}.cs-top .eyebrow{white-space:nowrap}.cs-heure{display:block;font-size:12px;margin-top:2px}
