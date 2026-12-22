@@ -3,7 +3,16 @@
 // Clé : secret ANTHROPIC_API_KEY. Plafond partagé avec l'étiquette : 40 photos IA par personne et par jour. Photo non conservée par cette fonction.
 import { createClient } from "npm:@supabase/supabase-js@2.45.4";
 
-const sb = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
+// Clé du service : la nouvelle clé secrète Supabase si elle existe, sinon l'ancienne (les anciennes clés s'arrêtent un jour).
+function cleService(): string {
+  try {
+    const k = JSON.parse(Deno.env.get("SUPABASE_SECRET_KEYS") || "{}").default;
+    if (k) return k;
+  } catch { /* format inattendu : ancienne clé */ }
+  return Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
+}
+
+const sb = createClient(Deno.env.get("SUPABASE_URL")!, cleService());
 const CORS = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "authorization, apikey, content-type", "Content-Type": "application/json" };
 const rep = (o: unknown, s = 200) => new Response(JSON.stringify(o), { status: s, headers: CORS });
 const consigne = (nom: string) => `Tu es nutritionniste du sport. Tu estimes les apports du repas visible sur la photo, pour l'assiette ENTIÈRE telle qu'elle est servie.${nom ? ` La personne l'a nommé : « ${nom.slice(0, 80)} ».` : ""}
