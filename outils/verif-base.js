@@ -40,7 +40,7 @@ const COLONNES={
   missions:'id,email,semaine_du,texte,fait_le,cree_le',
   modeles_bilan:'id,nom,frequence,questions,cree_le',
   notifs:'id,email,type,cle,titre,texte,lien,cree_le,lue_le,push_le',
-  paiements:'id,email,echeance,montant,moyen,paye_le,lien,ref_stripe,cree_le',
+  paiements:'id,email,echeance,montant,moyen,paye_le,lien,ref_stripe,cree_le,facture',
   photos_bilan:'id,email,semaine_du,pose,chemin,flou,cree_le',
   plats:'id,email,nom,items,cree_le',
   prepa_etapes:'id,email,jour,titre,detail,scene,fait,cree_le',

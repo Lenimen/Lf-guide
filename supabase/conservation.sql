@@ -3,7 +3,8 @@
    lf_effacer_eleve(mail)        : liste ce qui serait effacé, sans rien toucher.
    lf_effacer_eleve(mail, true)  : efface. Refusé si l'élève est actif, si les 12 mois ne sont pas passés, ou s'il reste des photos et vidéos
                                    (elles s'effacent d'abord par l'API de stockage, jamais en SQL).
-   Gardés, avec leur propre durée : consentements (preuve d'accord) et paiements. */
+   Gardés, avec leur propre durée : consentements (preuve d'accord), paiements et leurs factures PDF (espace « factures », 10 ans).
+   Avant d'effacer : récupérer les factures depuis la fiche de l'élève, elle disparaît avec lui. */
 create or replace function public.lf_effacer_eleve(p_email text, p_effacer boolean default false)
 returns jsonb language plpgsql security definer set search_path to 'public' as $function$
 declare v_mail text := lower(trim(p_email)); v_fin date; v_actif boolean; v_table text; n bigint; v_res jsonb := '{}'; v_fichiers bigint;
