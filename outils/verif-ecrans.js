@@ -6,6 +6,7 @@
    - une sous-page (ou un sous-écran d'onglet) sans flèche retour en haut ;
    - une page qui ne s'ouvre pas tout en haut, ou un texte caché sous l'en-tête fixe.
    - des blocs collés, un titre trop près du cadre au-dessus, ou une lueur claire qui déborde sur un titre ;
+   - un texte illisible, en clair ou en sombre, dans tout ce qui s'ouvre pendant les contrôles (outils/lisible.js) ;
    - chez un élève : un texte destiné aux visiteurs (« gratuit », « Réserver un appel », « Deviens un athlète »).
    Usage : node outils/verif-ecrans.js [dossier-captures] [dossier-fiches]
    (sert app/ sur le port 8768, ou PORT=nnnn si ce port est pris par un autre contrôle). Sortie non nulle s'il y a un problème. */
@@ -50,9 +51,22 @@ function faux(contenus,eleves){
   return {from:q,functions:{invoke:()=>Promise.resolve({data:{ok:true}})},auth:{signOut:()=>Promise.resolve(),onAuthStateChange:()=>{}}};
 }
 const ROLES={visiteur:['accueil','appel','contact','connexion','mensurations','potentiel','posing','guide','vacuum','etirements'],eleve:['accueil','messages','suivi','suivi-nutrition','suivi-entrainement','prepa','paiements','demarrer','formation','bikini','echauffement','mobilite','parrainage','vacuum','etirements','cheatmeals','notifs','parametres'],coach:['coach','competitions','notifs']};
-(async()=>{const b=await chromium.launch();
+(async()=>{const b=await chromium.launch();const LIS=require('./lisible').branche(b,process.env.LIS_OPT&&JSON.parse(process.env.LIS_OPT));
 /* Aucun appel réel aux webhooks Make pendant la vérif (29/11 : l'Academy chargée ici avec x@exemple.com a déclenché « Academy suivi → journal » ~3 300 fois) */
 {const np=b.newPage.bind(b);b.newPage=async o=>{const p=await np(o);await p.addInitScript(()=>{window.LF_TOUT_COACH=1});await p.route(/make\.com|integromat/i,r=>(global.HOOKS=(global.HOOKS||0)+1,r.fulfill({status:200,contentType:'application/json',body:'{}'})));return p}}
+/* LISIBILITÉ des outils et de la formation (22/12) : chaque outil avec toutes ses étapes dépliées, chaque leçon de chaque module, mesurés en clair et en sombre par outils/lisible.js */
+const lisPages=async part=>{let n=0;const o=[],p=await b.newPage({viewport:{width:390,height:844}});p.on('pageerror',e=>o.push('erreur '+e.message));
+  await p.route('https://raw.githubusercontent.com/**',r=>r.fulfill({status:200,contentType:'text/html',body:fs.readFileSync(path.join(__dirname,'..','academy.html'),'utf8')}));await p.route(/supabase\.co/i,r=>r.fulfill({status:200,contentType:'application/json',body:'[]'}));
+  const url='http://localhost:'+PORT+'/';await p.goto(url);await p.waitForTimeout(900);
+  if(!part){for(const v of ['potentiel','posing','scene','mensurations','guide','res-suivi','res-analyse','res-base','res-vie','res-mental','res-photos']){await p.goto('about:blank');await p.goto(url+'#'+v);await p.waitForTimeout(1300);
+      const k=await p.evaluate(()=>{const d=document.getElementById('outil-frame').contentDocument;if(!d||!d.body||!d.body.innerText.trim())return 0;d.querySelectorAll('[hidden]').forEach(e=>e.hidden=false);d.querySelectorAll('details').forEach(e=>e.open=true);lisMesure();return 1});if(k)n++;else o.push('outil vide : '+v)}
+    /* les pages qui s'ouvrent hors de l'app (liens envoyés) */
+    for(const f of fs.readdirSync(path.join(__dirname,'..')).filter(f=>f.endsWith('.html')).map(f=>'guides/'+f).concat('confidentialite.html')){await p.goto(url+f);await p.waitForTimeout(500);await p.evaluate(()=>{document.querySelectorAll('[hidden]').forEach(e=>e.hidden=false);document.querySelectorAll('details').forEach(e=>e.open=true);lisMesure()}).catch(e=>o.push(f+' : '+e.message.split('\n')[0]));n++}}
+  else{await p.evaluate(([role,contenus,eleves,fx])=>{window.sb=eval('('+fx+')')(contenus,eleves);sb=window.sb;MOI.role='coach';MOI.email='x@exemple.com';document.body.dataset.role='coach';appliquerRole();location.hash='#formation';route()},['coach',contenus,ELEVES,faux.toString()]);await p.waitForFunction(()=>window.lfaOpen,null,{timeout:8000}).catch(()=>0);
+    const M=[...new Set((fs.readFileSync(path.join(__dirname,'..','academy.html'),'utf8').match(/\bcode:'[A-Z]\d\d'/g)||[]).map(x=>x.slice(6,9)))];
+    for(const c of M.filter((x,i)=>i%2===part-1)){for(let i=1;i<40;i++){const t=await p.evaluate(([c,i])=>{if(!window.lfaOpen||!lfaOpen(c,i))return null;const z=document.getElementById('lfa');z.querySelectorAll('details').forEach(d=>d.open=true);const q=z.querySelectorAll('.opts button')[0];if(q)q.click();lisMesure();return (document.getElementById('lfa-code')||{}).textContent+z.innerText.slice(0,300)},[c,i]);if(!t){o.push('module fermé : '+c);break}if(t===p._t)break;p._t=t;n++}}
+    if(n<40)o.push('trop peu de leçons ouvertes ('+n+')')}
+  await p.close();return o.length?'✗ lisibilité, '+(part?'formation':'outils')+' : '+o.slice(0,6).join(' ; '):'✓ lisibilité, '+(part?'formation '+part+'/2 : '+n+' leçons mesurées':'outils et pages : '+n+' mesurés')};
 let pb=0;const log=m=>{console.log(m)};
 /* Mise à jour : le service worker doit revalider les pages (GitHub Pages met max-age=600, sinon l'ancienne version reste 10 min) */
 if(!/cache:'no-cache'/.test(fs.readFileSync(path.join(APP,'sw.js'),'utf8'))){pb++;log('✗ sw.js : les pages ne sont pas revalidées (cache:\'no-cache\' manquant), une mise en ligne peut rester invisible 10 min')}else log('✓ sw.js revalide les pages à chaque ouverture');
@@ -804,7 +818,7 @@ for(const W of [390,1280]){const p=await b.newPage({viewport:{width:W,height:900
      /* v385 : lien #eleve-<email>:<onglet> des notifications coach, hauteur gardée dans la Formation */
      if(typeof el385Hash!=='function'||typeof el385Essai!=='function'||String(route).indexOf('el385Hash')<0||typeof FO385Y!=='number')o.push('v385 : lien #eleve- des notifications ou hauteur de la Formation non gérés');
      /* v384 (Leni 19/12) : exercice de formation notifié seulement si la suite attend le feu vert ; tuto photos visible au-dessus des photos du bilan */
-     if(typeof fa384Alerte!=='function'||!fa384Alerte('A06.3',[])||fa384Alerte('A06.3',[2])||fa384Alerte('C02.4',[])||fa384Alerte('S05.1',[])||!fa384Alerte('S11.2',[2])||fa384Alerte('S11.2',[2,3])||fa384Alerte('P07.1',[])||(()=>{const r=MOI.role;MOI.role='eleve';const h=phBloc();MOI.role=r;return h.indexOf('tuto-photos-bilan.mp4')<0})())o.push('v384 : règle de notification des exercices de formation ou tuto photos du bilan absents');
+     if(typeof fa384Alerte!=='function'||!fa384Alerte('C07.3',[])||fa384Alerte('A06.3',[2])||fa384Alerte('C02.4',[])||fa384Alerte('S05.1',[])||!fa384Alerte('S11.2',[2])||fa384Alerte('S11.2',[2,3])||fa384Alerte('P07.1',[])||(()=>{const r=MOI.role;MOI.role='eleve';const h=phBloc();MOI.role=r;return h.indexOf('tuto-photos-bilan.mp4')<0})())o.push('v384 : règle de notification des exercices de formation ou tuto photos du bilan absents');
      if(typeof msg373Hash!=='function'||!/vrai==='coach'[\s\S]*lf-athlete[\s\S]*reload/.test(String(msg373Hash)))o.push('v379 : notification de message en mode athlète ne repasse pas en coach');
      {const B=[...document.querySelectorAll('.page-head')].filter(ph=>!ph.querySelector(':scope>h1')||ph.querySelector('.eyebrow p,.eyebrow h1'));if(B.length)o.push('v380 : en-tête de page cassé ('+B.length+', ex. '+(B[0].closest('main')||{}).id+') : h1 hors de .page-head ou .lede dans .eyebrow, miRendu plante et Ma semaine reste sur l\'onglet précédent')}
      if(typeof msgFil==='function'&&typeof mr381Menu==='function'){const dv=document.createElement('div');document.body.appendChild(dv);const n=new Date().toISOString();dv.innerHTML=msgFil([{id:9,de:'eleve',audio:'a@b.c/vocal/1.webm',audio_s:14,cree_le:n},{id:10,de:'eleve',texte:'Salut',cree_le:n},{id:11,de:'coach',texte:'secret',retire_le:n,cree_le:n}],'eleve');
@@ -1402,7 +1416,7 @@ for(const W of [390,1280]){const p=await b.newPage({viewport:{width:W,height:900
     T('semaine suivie','2026-12-07','80,5 kg en moyenne | 2 500 kcal par jour | Sèche');T('avant l\'app','2025-06-02','75,4 kg | prévu 3 250 ON / 2 950 OFF | Surplus');T('texte trop long','2026-04-13','Longue');T('sans rien','2024-01-01','');T('fin de la première phase','2026-11-23','Recomposition');T('début de la deuxième','2026-11-30','99 kg | Sèche');
     const h=phxTuile({k:'now',x:{id:1,email:x.email,semaine_du:'2026-12-07',pose:'ls-face'}},'ls-face');if((h.match(/hq-r/g)||[]).length!==1||!/Sèche/.test(h))o.push('repères absents sous la photo');
     MOI.role='eleve';if(/hq-r/.test(phxTuile({k:'now',x:{id:1,email:x.email,semaine_du:'2026-12-07',pose:'ls-face'}},'ls-face')))o.push('montré à l\'élève');CO.l=v;
-    const d=document.createElement('div');d.style.cssText='position:fixed;inset:0;z-index:999;background:var(--fond,#fff);padding:16px';d.innerHTML='<div class="phx-g">'+h+h+'</div>';document.body.appendChild(d);if(d.scrollWidth>d.clientWidth+1)o.push('déborde');return o}));
+    const d=document.createElement('div');d.style.cssText='position:fixed;inset:0;z-index:999;background:var(--petrole);padding:16px';d.innerHTML='<div class="phx-g">'+h+h+'</div>';document.body.appendChild(d);if(d.scrollWidth>d.clientWidth+1)o.push('déborde');return o}));
   await p.screenshot({path:path.join(OUT,'v405-historique.png')});await p.close();if(o.length){pb++;log('✗ v405 historique : '+o.join(' ; '))}else log('✓ v405 historique : poids moyen, calories et phase sous chaque photo comparée')}
 /* v408 : accord santé demandé avant « Ta prépa », et « J'en parle avec Leni » possible aux questions de santé */
 {const p=await b.newPage({viewport:{width:393,height:852}});const o=[];p.on('pageerror',e=>o.push('erreur '+e.message));
@@ -2046,4 +2060,32 @@ for(const W of [390,1280]){const p=await b.newPage({viewport:{width:W,height:844
     joue('connexion fermée','ferme',1,async({p,o,etat})=>{await p.waitForTimeout(4000);const e=await etat();if(!e.cx||e.role!=='visiteur')o.push('une vraie fin de connexion doit mener à l\'écran de connexion ('+JSON.stringify(e)+')')}),
     joue('jamais connecté','bon',0,async({p,o,etat})=>{await p.evaluate(()=>localStorage.setItem('t-reseau','ferme'));await p.reload();await p.waitForTimeout(3000);const e=await etat();if(!e.cx)o.push('l\'écran de connexion ne s\'affiche plus')})]);
   const o=[].concat(...R);if(o.length){pb++;log('✗ v461 connexion : '+o.join(' ; '))}else log('✓ v461 connexion : séance gardée et reprise toute seule sur réseau lent ou coupé')}
-log("webhooks Make interceptés (aucun envoyé) : "+(global.HOOKS||0));await b.close();srv.close();log("FIN "+pb);process.exit(pb?1:0)})();
+/* lisibilité : outils et pages, puis la formation en deux moitiés (trois morceaux pour verif-parallele.js) */
+{const r=await lisPages(0);if(r[0]==='✗')pb++;log(r)}
+{const r=await lisPages(1);if(r[0]==='✗')pb++;log(r)}
+{const r=await lisPages(2);if(r[0]==='✗')pb++;log(r)}
+/* v463 : vidéo de posing dans le bilan (Leni 22/12), pour un élève en prépa ou si le modèle de bilan demande une vidéo. Elle part par la file des vidéos d'exécution.
+   Module A06 devenu C07 : une leçon commencée sur le téléphone suit. */
+{const p=await b.newPage({viewport:{width:375,height:812}});const o=[];p.on('pageerror',e=>o.push('erreur '+e.message));
+  await p.goto('http://localhost:'+PORT+'/');await p.waitForTimeout(600);
+  o.push(...await p.evaluate(async()=>{const o=[],w=n=>new Promise(r=>setTimeout(r,n));MOI.role='eleve';MOI.email='z@exemple.com';MOI.eleve={prenom:'Z',reglages:{statut:'prepa'}};
+    const L=[],F=exFile,T=exqTous;let att=[];window.exqTous=()=>Promise.resolve(att);window.exFile=(f,ex,fk,nt)=>{L.push([f.name,ex,fk,nt]);att=[{ex,id:'1'}];exqMaj();return Promise.resolve()};
+    POSV.on=false;if(posvBloc())o.push('montré hors prépa');POSV.on=athEst(MOI.eleve);if(!POSV.on)o.push('absent en prépa');
+    const d=document.createElement('div');d.style.cssText='position:fixed;inset:0;z-index:999;background:var(--petrole);padding:16px';d.innerHTML='<div class="card">'+posvBloc()+'</div>';document.body.appendChild(d);
+    if(!/facultatif/.test(d.textContent)||!/vers la droite/.test(d.textContent))o.push('consigne absente');if(d.scrollWidth>d.clientWidth+1)o.push('déborde');if(d.querySelector('.btn').getBoundingClientRect().height<44)o.push('bouton trop petit');
+    const i=d.querySelector('[data-posv]'),dt=new DataTransfer();dt.items.add(new File(['x'],'pose.mp4',{type:'video/mp4'}));i.files=dt.files;i.dispatchEvent(new Event('change',{bubbles:true}));await w(80);
+    if(L.length!==1||!/^Posing/.test(L[0][1])||L[0][3]!=='Vidéo de posing envoyée depuis le bilan')o.push('vidéo pas confiée à la file : '+JSON.stringify(L));
+    if(!/gardée dans l'app/.test(d.textContent))o.push('attente pas dite');
+    const s0=window.sb;const q={select:()=>q,eq:()=>q,order:()=>q,limit:()=>Promise.resolve({data:[{exercice:POSV_EX,cree_le:new Date().toISOString()}]})};sb={from:()=>q};att=[];await exqMaj();await w(80);if(!/Reçue par Leni/.test(d.textContent))o.push('réception pas dite');
+    sb={from:()=>({select:()=>({eq:()=>({eq:()=>({order:()=>({limit:()=>Promise.resolve({data:[]})})})})})})};att=[{ex:POSV_EX}];await exqMaj();att=[];await exqMaj();await w(80);if(/Reçue/.test(d.textContent))o.push('annulée mais dite reçue');
+    sb=s0;window.exFile=F;window.exqTous=T;
+    const vu=String(_biPage390);if(!/\^posing/i.test(vu))o.push('page du bilan sans la partie posing');
+    if(!fa384Form('c07')||fa384Form('c07')!==1)o.push('C07 hors formation 1');return o}));
+  await p.screenshot({path:path.join(OUT,'v463-posing.png')});await p.close();
+  const p2=await b.newPage();await p2.addInitScript(()=>{localStorage.setItem('lf-academy-v1',JSON.stringify({a06:{i:1,seen:{0:1},check:{},b:{},done:1}}))});await p2.route('**/ac-essai.html',r=>r.fulfill({status:200,contentType:'text/html',body:fs.readFileSync(path.join(__dirname,'..','academy.html'),'utf8')}));await p2.goto('http://localhost:'+PORT+'/ac-essai.html').catch(()=>{});await p2.waitForTimeout(500);
+  const m=JSON.parse(await p2.evaluate(()=>localStorage.getItem('lf-academy-v1')));if(m.a06||!m.c07||!m.c07.done)o.push('leçon commencée perdue avec C07');await p2.close();
+  if(o.length){pb++;log('✗ v463 posing : '+o.join(' ; '))}else log('✓ v463 posing : vidéo du bilan en prépa, gardée puis reçue, C07 en formation 1')}
+log("webhooks Make interceptés (aucun envoyé) : "+(global.HOOKS||0));
+/* LISIBILITÉ (22/12) : tout ce que les contrôles ci-dessus ont ouvert est aussi mesuré, en clair et en sombre (outils/lisible.js) */
+{const d=LIS.defauts();if(process.env.LIS_LOG)fs.appendFileSync(process.env.LIS_LOG,d.map(x=>JSON.stringify(x)+'\n').join(''));if(d.length){pb+=d.length;d.slice(0,25).forEach(x=>log('✗ illisible en '+x.m+' (contraste '+x.r+') : « '+x.t+' » ['+x.k+'] '+x.v+', '+x.c))}else log('✓ tout se lit en clair et en sombre')}
+await b.close();srv.close();log("FIN "+pb);process.exit(pb?1:0)})();

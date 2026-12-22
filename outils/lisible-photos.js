@@ -1,0 +1,11 @@
+/* Regarder les défauts trouvés par lisible.js avant de corriger.
+   1) mkdir /tmp/p ; LIS_OPT='{"photos":"/tmp/p"}' node outils/verif-parallele.js captures   (garde une copie de chaque page en défaut)
+   2) node outils/lisible-photos.js /tmp/p   → une image par défaut, le texte visé entouré en rouge. */
+const fs=require('fs'),path=require('path'),http=require('http'),{chromium}=require('playwright');const D=process.argv[2],APP=path.join(__dirname,'..','app');
+if(!D){console.log('dossier ?');process.exit(1)}
+const srv=http.createServer((q,r)=>{const u=decodeURIComponent(q.url.split('?')[0]),f=u.startsWith('/__p/')?path.join(D,path.basename(u)):path.join(APP,path.normalize(u));fs.readFile(f,(e,d)=>{r.writeHead(e?404:200,f.endsWith('.html')?{'Content-Type':'text/html; charset=utf-8'}:f.endsWith('.css')?{'Content-Type':'text/css'}:{});r.end(e?'':d)})}).listen(0,async()=>{
+  const b=await chromium.launch(),L=fs.readdirSync(D).filter(f=>f.endsWith('.html')&&!fs.existsSync(path.join(D,f.replace(/html$/,'png'))));
+  const un=async()=>{let f;while(f=L.shift()){const w=+f.split('_')[0]||390,p=await b.newPage({viewport:{width:w,height:844}});try{await p.goto('http://localhost:'+srv.address().port+'/__p/'+encodeURIComponent(f),{waitUntil:'domcontentloaded'});
+    await p.addStyleTag({content:'*,*::before,*::after{animation:none!important;transition:none!important}'});const q=await p.evaluate(()=>{const e=document.querySelector('[data-lis]');if(!e)return null;for(let x=e;x&&x!==document.body;x=x.parentElement){x.hidden=false;if('open' in x)x.open=true;if(getComputedStyle(x).display==='none')x.style.display='block';if(getComputedStyle(x).visibility==='hidden')x.style.visibility='visible'}e.scrollIntoView({block:'center'});e.style.outline='2px solid red';e.style.outlineOffset='2px';const r=e.getBoundingClientRect();return [r.x,r.y,r.width,r.height]});await p.waitForTimeout(150);
+    if(q){const W=Math.min(w,380),H=170;await p.screenshot({path:path.join(D,f.replace(/html$/,'png')),clip:{x:Math.max(0,Math.min(q[0]+q[2]/2-W/2,w-W)),y:Math.max(0,Math.min(q[1]+q[3]/2-H/2,844-H)),width:W,height:H}})}}catch(e){console.log(f,e.message.split('\n')[0])}await p.close()}};
+  await Promise.all([un(),un(),un()]);await b.close();srv.close()});
