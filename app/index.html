@@ -6755,13 +6755,14 @@ function objTxt(c){var a=[];if(c.pas_obj)a.push('<b>'+Number(c.pas_obj).toLocale
   return a.length?'Tes objectifs : '+a.join(' · ')+pt:''}
 /* Bibliothèque de compléments : posologie et précautions, affichées sous chaque complément (Leni 29/11). Repères généraux, pas un avis médical. */
 var COMP_LIB=[
- [/berb[ée]rine/i,"Souvent 500 mg 2 à 3 fois par jour, au début des repas. Peut gêner la digestion au départ et interagit avec certains médicaments (dont ceux du diabète) : en parler à un médecin avant d'en prendre."],
+ [/berb[ée]rine/i,"Je ne la conseille pas. Si tu en prends déjà, parles-en à ton médecin ou à ton pharmacien."],
  [/cr[ée]atine/i,"3 à 5 g par jour suffisent pour la plupart des gens, à heure libre, tous les jours y compris au repos."],
  [/caf[ée]ine/i,"30 à 60 min avant la séance. Pas dans les 8 h avant le coucher, sinon le sommeil en pâtit. 400 mg par jour au total maximum, café compris."],
  [/b[êe]ta.?alanine/i,"Agit par accumulation : à prendre tous les jours, même au repos. Les picotements sont normaux et sans danger ; répartir la dose sur les repas de la journée (ex. 4,2 g en 3 ou 4 prises) les limite."],
  [/citrulline/i,"6 à 12 g de citrulline malate, 45 à 60 min avant la séance."],
  [/taurine/i,"1 à 6 g par jour, moment libre, souvent avant la séance."],
- [/vitamine d|d3/i,"Avec un repas qui contient des graisses (meilleure absorption). Au-delà de 4 000 UI par jour sur la durée, faire contrôler son taux sanguin de vitamine D."],
+ [/vitamine d|d3/i,"Avec un repas qui contient des graisses (meilleure absorption). 2 000 UI par jour au maximum, tous produits compris ; au-delà, c'est ton médecin qui décide. Si ton produit contient aussi de la K2 et que tu prends un anticoagulant : pas de K2 sans ton médecin."],
+ [/vitamine\s*k|\bk2\b/i,"Avec un repas qui contient des graisses. Avec un anticoagulant, pas de K2 sans ton médecin."],
  [/om[ée]ga/i,"Avec un repas qui contient des graisses. En 2 prises si renvois. Avis médical en cas de traitement anticoagulant."],
  [/multivitamine/i,"Pendant un repas. Vérifier ce qu'elle apporte déjà en zinc, vitamine D et magnésium pour ne pas cumuler."],
  [/zinc/i,"Loin (environ 2 h) des produits laitiers, du calcium et du fer, qui gênent son absorption. Avec un peu de nourriture s'il donne la nausée. 25 mg par jour au total maximum sur la durée, multivitamine comprise."],
@@ -12440,7 +12441,7 @@ var TX409_G=[['etape','Étapes de départ'],['bulle','Bulles d\'aide'],['pose','
 function tx409Blocs(g){if(g==='rappel'){var B=[];TX409_R.forEach(function(r,i){if(i%2)B[B.length-1].l.push([r[0],'Message',r[2]]);else B.push({n:r[1].split(' : ')[0],l:[[r[0],/début/.test(r[1])?'Début du titre':'Titre',r[2]]]})});return B}
   var M={},S=[];tx409Liste().filter(function(z){return z[1]===g}).forEach(function(z){var p=g==='comp'?z[0]:z[0].replace(/\.(t|d|code|url)$/,'');if(!M[p]){M[p]={n:'',s:g==='bulle'?(TX409_V[z[4]]||z[4].replace(/^suivi-/,'')):g==='pose'?z[4]:'',l:[]};S.push(M[p])}
     var o=TX409.o[z[0]]===undefined?z[2][z[3]]:TX409.o[z[0]],tit=/\.t$/.test(z[0])&&g!=='comp';M[p].l.push([z[0],g==='comp'?'Conseil':g==='pose'?'Consigne':tit?'Titre':/\.code$/.test(z[0])?'Code':/\.url$/.test(z[0])?'Lien':'Texte',o]);if(tit)M[p].n=TX409.v[z[0]]||o;if(g==='comp')M[p].n=tx409Comp(z[2][0]);if(g==='pose')M[p].n=z[2][1]});return S}
-var TX409_C=['Berbérine','Créatine','Caféine','Bêta-alanine','Citrulline','Taurine','Vitamine D','Oméga 3','Multivitamines','Zinc','Magnésium','Ashwagandha','Glycine'];
+var TX409_C=['Berbérine','Créatine','Caféine','Bêta-alanine','Citrulline','Taurine','Vitamine D','Vitamine K','Oméga 3','Multivitamines','Zinc','Magnésium','Ashwagandha','Glycine'];
 function tx409Comp(re){return TX409_C.filter(function(x){return re.test(x)})[0]||re.source.split('|')[0].replace(/\[(.)[^\]]*\]/g,'$1').replace(/\W+/g,' ')}
 function tx409Rendu(){var b=$('#tx409');if(!b)return;var q=sansAcc(TX409.q.trim()),G=q?TX409_G.map(function(g){return g[0]}):[TX409.g],n=0,h='';
   G.forEach(function(g){var s='',B=tx409Blocs(g).filter(function(z){return !q||sansAcc(z.n+' '+z.l.map(function(l){return (TX409.v[l[0]]||'')+' '+l[2]}).join(' ')).indexOf(q)>=0});n+=B.length;if(q&&B.length)h+='<h3 class="tx-h">'+esc(TX409_G.filter(function(x){return x[0]===g})[0][1])+'</h3>';
