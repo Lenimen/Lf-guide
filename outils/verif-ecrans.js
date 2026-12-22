@@ -1368,9 +1368,10 @@ for(const W of [390,1280]){const p=await b.newPage({viewport:{width:W,height:900
 /* Vidéos allégées (Leni 22/12) : une vidéo fabriquée ici passe par l'écran de coupe, sort en MP4 720 px, l'original est gardé si la conversion échoue,
    une vidéo déjà en attente n'est jamais convertie ; journal d'erreurs sans e-mail ni contenu ; notes du coach lues dans leur table. */
 {const p=await b.newPage({viewport:{width:390,height:844}}),o=[];await p.goto('http://localhost:'+PORT+'/');await p.waitForTimeout(800);
-  await p.evaluate(()=>{window.V={ins:[],up:[],err:[]};MOI.role='eleve';MOI.email='b@exemple.com';const li=d=>Promise.resolve({data:d,error:null});
+  /* film fixe de 5,2 s en 1080 × 1920 : filmé en temps réel, il sortait trop court quand la machine était chargée */
+  await p.evaluate(film64=>{window.V={ins:[],up:[],err:[]};MOI.role='eleve';MOI.email='b@exemple.com';const li=d=>Promise.resolve({data:d,error:null});
     sb=window.sb={rpc:(n,a)=>{V.err.push(a);return li(null)},storage:{from:()=>({list:()=>li([]),upload:(ch,bl)=>{V.up.push({ch,bl});return li({})}})},from:()=>({insert:x=>{V.ins.push(x);return li(null)},select:()=>({eq:()=>({maybeSingle:()=>li(null),eq:()=>({limit:()=>li([])})})})})};
-    window.film=()=>new Promise(ok=>{const c=document.createElement('canvas');c.width=1080;c.height=1920;const x=c.getContext('2d'),r=new MediaRecorder(c.captureStream(15),{mimeType:'video/webm',videoBitsPerSecond:3e6}),m=[];let n=0;const t=setInterval(()=>{x.fillStyle='hsl('+(n*9)+',60%,50%)';x.fillRect(0,0,1080,1920);n++},66);r.ondataavailable=e=>m.push(e.data);r.onstop=()=>{clearInterval(t);ok(new File(m,'serie.webm',{type:'video/webm'}))};r.start();setTimeout(()=>r.stop(),5200)})});
+    window.film=()=>fetch('data:video/webm;base64,'+film64).then(r=>r.blob()).then(x=>new File([x],'serie.webm',{type:'video/webm'}))},fs.readFileSync(path.join(__dirname,'film-essai.webm')).toString('base64'));
   const prete=await p.evaluate(async()=>{if(!vcPeut())return 'le navigateur du contrôle ne sait pas convertir';window.F=await film();/* durée absente des enregistrements du navigateur : on passe par une première conversion */
     const j={blob:F,coupe:{a:0,b:5}};const dur=f=>new Promise(r=>{const v=document.createElement('video');v.onloadedmetadata=()=>r(v.duration);v.onerror=()=>r(0);v.src=URL.createObjectURL(f)});let M=await vcConvertit(j,()=>{});if(!M)return 'première conversion vide';
     /* machine chargée : l'enregistrement peut sortir trop court (moins de 4 s = envoi entier, sans écran) ; on refilme, trois essais au plus */
