@@ -47,7 +47,7 @@ function mesure(opt){
       if(vu){const r=e.getBoundingClientRect();if(r.width<2||r.height<2)continue}
       if(e.disabled||e.closest('[disabled],[aria-disabled=true]'))continue;
       if(parseFloat(s.fontSize)<1)continue;
-      let op=1;for(let x=e;x;x=x.parentElement){const o=+cs(x).opacity;if(o<1&&cs(x).animationName==='none')op*=o}/* une apparition en cours compte comme finie */if(op<.35)continue;/* effacé exprès */
+      let op=1;for(let x=e;x;x=x.parentElement){const o=+cs(x).opacity;if(o<1&&cs(x).animationName==='none'&&!(x.closest('#ja-colle')))op*=o}/* une apparition en cours compte comme finie ; #ja-colle : la barre des calories apparaît au fil du défilement, on la mesure pleine */if(op<.35)continue;/* effacé exprès */
       if((s.webkitTextFillColor||'').replace(/\s/g,'')==='rgba(0,0,0,0)')continue;
       const cc=ps?w.getComputedStyle(e,ps):s,co=P(svg?(s.fill==='none'?s.stroke:s.fill):cc.color).slice();co[3]*=op*(ps?+cc.opacity:1);
       const F=sous(e);if(!F)continue;let bg=F[0],r=0;F.forEach(f=>{const q=R(sur(co,f),f);if(q>r){r=q;bg=f}});
