@@ -80,7 +80,7 @@ body{background:#192E33;margin:0}
     <ul class="liste">
       <li>Une vidéo Loom de 15 à 20 minutes : chaque pose reprise, ce qui marche, ce qui te coûte des points et comment le corriger.</li>
       <li>Tes 3 corrections prioritaires et des exercices de posing à faire chaque jour.</li>
-      <li>Un regard sur tes transitions : comment tu passes d'une pose à l'autre, toujours en tournant vers la droite. Je te donne des conseils, pas une chorégraphie : ta façon de bouger reste la tienne.</li>
+      <li>Un regard sur tes transitions : comment tu passes d'une pose à l'autre, toujours en tournant vers la droite, en 2 à 3 secondes, avec les effets gardés pour ta présentation individuelle. Je te donne des conseils, pas une chorégraphie : ta façon de bouger reste la tienne.</li>
       <li>Un contrôle 14 jours plus tard : tu renvoies tes poses, je te réponds par une vidéo courte. Si ta compète tombe avant, on fait ce contrôle juste avant la compète.</li>
       <li>La vidéo arrive sous 3 jours après réception de tes poses.</li>
     </ul>
@@ -151,7 +151,7 @@ body{background:#192E33;margin:0}
       <p class="petit">Paiement sécurisé par Stripe. Après le paiement, envoie-moi tes vidéos en DM Instagram (@leni_fit_) ou sur WhatsApp.</p>
       <p class="petit">Pas encore prêt ? Réserve d'abord un <a href="https://cal.com/leni-fauconnier/posing" target="_blank" rel="noopener">appel posing gratuit de 20 min</a>.</p>
     </div>
-    <p class="signature">Leni Fauconnier, coach et compétiteur naturel. Champion BIFBB Men's Physique -23, 4e WNBF bodybuilding junior -23.</p>
+    <p class="signature">Leni Fauconnier, coach et compétiteur naturel. 1er Men's Physique junior à la Cornetto Cup 2025 (BIFBB), 4e junior bodybuilding au WNBF Belgium 2024.</p>
   </section>
 </div>
 </div>
@@ -159,6 +159,14 @@ body{background:#192E33;margin:0}
 <script>
 (function(){
   var root=document.getElementById('lfc');
+  /* Compteur anonyme de la page et du bouton de paiement (aucune donnée personnelle) */
+  function compte(statut){
+    if(/#client/.test(location.hash))return;
+    var s=new URLSearchParams(location.search).get('source')||'direct';
+    try{fetch('https://hook.eu1.make.com/yuj106tsuw4yoglspqcu4ee14zmbcmn1',{method:'POST',mode:'no-cors',keepalive:true,body:new URLSearchParams({type:'visite',source:s,statut:statut,page:'correction-posing'})}).catch(function(){})}catch(e){}
+  }
+  compte('ouverte');
+  root.querySelector('.paiement .cta').addEventListener('click',function(){compte('paiement')});
   var tabs=root.querySelectorAll('.onglets button');
   tabs.forEach(function(b){b.addEventListener('click',function(){
     tabs.forEach(function(x){x.setAttribute('aria-selected',x===b?'true':'false');});
