@@ -5506,9 +5506,12 @@ function exN0(n){return String(n||'').toLowerCase().replace(/[—–]/g,'-').rep
    charges, réglages, corrections, vidéos et courbes se suivent, rien n'est réécrit en base. */
 var EXA={};try{EXA=JSON.parse(localStorage.getItem('lf-exa')||'{}')||{}}catch(x){}
 function exN(n){var k=exN0(n);return Object.prototype.hasOwnProperty.call(EXA,k)?EXA[k]:k}
-function exaDe(L){var M={},T={},noms={};(L||[]).forEach(function(p){if(!p||p.type!=='entrainement'||p.actif===false)return;((p.contenu&&p.contenu.jours)||[]).forEach(function(j){(j.exos||[]).forEach(function(e){noms[exN0(e.n)]=1;
-  String(e.anc||'').split(';').map(exN0).filter(Boolean).forEach(function(a){if(a!==exN0(e.n)){if(M[a]&&M[a]!==exN0(e.n))T[a]=1;M[a]=exN0(e.n)}})})})});
-  Object.keys(M).forEach(function(a){if(T[a]||noms[a])delete M[a]});return M}
+/* v416 : un ancien nom resté dans une version plus ancienne ne coupe plus le lien ; un ancien nom encore utilisé dans la même version, une plus récente, ou chez un autre élève le coupe */
+function exaDe(L){var E={},R={},T={},U={};(L||[]).forEach(function(p){if(!p||p.type!=='entrainement'||p.actif===false)return;var g=E[p.email||'']=E[p.email||'']||{m:{},t:{},n:{}},q=String(p.cree_le||'');
+  ((p.contenu&&p.contenu.jours)||[]).forEach(function(j){(j.exos||[]).forEach(function(e){var n=exN0(e.n);if(!(g.n[n]>q))g.n[n]=q;
+    String(e.anc||'').split(';').map(exN0).filter(Boolean).forEach(function(a){if(a===n)return;if(g.m[a]&&g.m[a]!==n)g.t[a]=1;g.m[a]=n;if(!(g.d||(g.d={}))[a]||g.d[a]<q)g.d[a]=q})})})});
+  Object.keys(E).forEach(function(k){var g=E[k];Object.keys(g.n).forEach(function(n){(U[n]=U[n]||{})[k]=1});Object.keys(g.m).forEach(function(a){if(g.t[a]||(g.n[a]!==undefined&&g.n[a]>=g.d[a]))return;if(R[a]&&R[a].n!==g.m[a])T[a]=1;R[a]=R[a]||{n:g.m[a],k:{}};R[a].k[k]=1})});
+  var M={};Object.keys(R).forEach(function(a){if(!T[a]&&!Object.keys(U[a]||{}).some(function(k){return !R[a].k[k]}))M[a]=R[a].n});return M}
 function exaPose(L){EXA=exaDe(L);try{localStorage.setItem('lf-exa',JSON.stringify(EXA))}catch(x){}}
 function csRgDe(RG,n){var k=exN(n);if(RG[k])return RG[k];var o=Object.keys(RG).filter(function(z){return z.indexOf('uni:')!==0&&RG[z]&&exN(z)===k})[0];return o?RG[o]:''}
 var EXF=[['lc','Ischios','Leg curl',/leg curl|nordic/i],['tr','Triceps','Triceps',/triceps|french press|pushdown|barre au front|skull|overhead extension/i],['cu','Biceps','Curl',/curl/i],['mo','Mollets','Mollets',/mollet|calf/i],['le','Quadriceps','Leg extension',/leg extension|sissy/i],['abd','Fessiers','Abduction',/abduct/i],['add','Adducteurs','Adduction',/adduct|fente latérale/i],
@@ -12437,6 +12440,10 @@ nu7Pose=(function(f){return function(){var r=f.apply(this,arguments);try{var n=C
   if(!d.classList.contains('cda415')){d.classList.add('cda415');$('summary',d).innerHTML='Maintien calorique <small>calculé selon plusieurs méthodes</small>';$('.cda-b',d).insertAdjacentHTML('beforebegin','<div class="row"><button type="button" class="btn ghost small" data-cda-cy>Mettre dans le cycle des calories</button></div>');var c=$('[data-cyw]',w);if(c)w.insertBefore(d,c);else w.appendChild(d)}}catch(z){console.error(z)}return r}})(nu7Pose);
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-cda-cy]');if(!b)return;var d=b.closest('[data-cda]'),t=cdaCalc(d).tdee,w=$('[data-cyw]',d.parentNode),i=w&&$('[data-cy="maint"]',w);if(!t){toast('Remplis le poids, la taille et l\'âge');return}if(!i){toast('Le cycle demande des jours fixes');return}
   i.value=t;w.open=true;cyMaj(w);i.focus();toast('Maintenance du cycle : '+nb(t,0)+' kcal')});
+/* v416 : anciens noms d'exercices, élève par élève quand sa page est ouverte, communs à tous sinon */
+function exa416(em){var L=CO.l||[];if(em)L=L.filter(function(x){return x.email===em});exaPose([].concat.apply([],L.map(function(x){return (x._pg||[]).map(function(p){return p.email?p:Object.assign({email:x.email},p)})})))}
+cppOuvre=(function(f){return function(em){exa416(em);return f.apply(this,arguments)}})(cppOuvre);
+cppFerme=(function(f){return function(){var r=f.apply(this,arguments);if(!CPP.node)exa416();return r}})(cppFerme);
 </script>
 <!--shell-->
 </body>
