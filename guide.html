@@ -248,6 +248,7 @@ html,body{background:#192E33!important;overflow-x:hidden}
       </div>
       <input type="text" id="gHp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
       <label class="consent" for="gOk"><input type="checkbox" id="gOk"> J'accepte de recevoir le guide et des emails de LF Coaching (conseils, contenus, offres). Désinscription en un clic à tout moment.</label>
+      <p class="priv" style="font-size:12px;margin:2px 0 10px;opacity:.8"><a href="https://app.thelfmethod.com/confidentialite.html" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">Comment tes données sont gardées</a></p>
       <button class="btn solid" type="submit">Voir mon résultat</button>
       <p class="proof">Plus de 110 pratiquants ont déjà reçu leur résultat · avis des lecteurs : 4,8/5 · zéro spam, désinscription en un clic</p>
       <p class="gate-err" id="gErr" role="alert" hidden></p>
@@ -587,6 +588,9 @@ html,body{background:#192E33!important;overflow-x:hidden}
   var qs={};try{new URLSearchParams(location.search).forEach(function(v,k){qs[k]=v})}catch(e){}
   var isClient=location.hash==='#client'||qs.client==='1';
   var SOURCE=qs.source||qs.utm_source||(location.hash&&!isClient?location.hash.slice(1):'')||'direct';
+  /* Ressource gratuite unique (Leni 13/12) : les anciens liens du guide ouvrent le test « Es-tu prêt » dans l'app, avec leur source.
+     Gardent le guide : un élève (#client), une personne déjà inscrite (son plan est ici), ou ?ancien=1. */
+  if(!isClient&&!S.unlocked&&!qs.ancien&&/systeme\.io$/.test(location.hostname)&&window.self===window.top){location.replace('https://app.thelfmethod.com/?source='+encodeURIComponent(SOURCE)+'#scene');return}
   function send(data){try{var b=new URLSearchParams();for(var k in data)b.append(k,data[k]==null?'':data[k]);
     return fetch(HOOK,{method:'POST',mode:'no-cors',body:b}).catch(function(){})}catch(e){return Promise.resolve()}}
   /* Mesure : une visite par navigateur et par jour, un test terminé par navigateur (pas en mode client) */
