@@ -135,7 +135,8 @@ body{background:#192E33;margin:0}
 .lfs input:focus{outline:0;border-color:rgba(235,227,208,.5)}
 .lfs .big{border-radius:18px;font-family:var(--body)}
 .lfs .big input[type=text]{background:rgba(25,46,51,.08);color:var(--paper);border-color:rgba(25,46,51,.18)}
-.lfs .big input::placeholder{color:rgba(25,46,51,.5)}
+.lfs ::placeholder{color:color-mix(in srgb,currentColor 72%,transparent);opacity:1} /* gris du navigateur : presque invisible sur le pétrole */
+.lfs .big input::placeholder{color:rgba(25,46,51,.66)}
 .lfs .big .f label{color:var(--paper);opacity:.7}
 .lfs .offer,.lfs .shows li{border-radius:12px}
 .lfs .shows .d,.lfs .step .v,.lfs .cat b{text-transform:none;letter-spacing:0}
@@ -162,7 +163,7 @@ body{background:#192E33;margin:0}
 .lfs .rl a.first{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .lfs .rl a.first:after{color:var(--paper)}
 .lfs .rl small{display:block;font-weight:400;color:var(--ink-soft);font-size:13px}
-.lfs .rl a.first small{color:rgba(25,46,51,.7)}
+.lfs .rl a.first small{color:inherit;opacity:.8}
 </style>
 
 <div class="lfs" id="lfs">
