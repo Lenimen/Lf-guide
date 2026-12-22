@@ -87,7 +87,10 @@ a.rg-retour{display:inline-block;margin-top:8px;font-weight:600}
 [hidden]{display:none!important}
 html,body{background:var(--petrole)}
 /* v242 (Leni 09/12 16 h 32 : « de nouveau le bug où quand je rentre dans une case, ça me met tout en bas ») : sur iOS, overscroll-behavior:none (v235, anti-rebond) empêche la page de revenir sur la case quand le clavier s'ouvre. Anti-rebond seulement hors saisie. */
-html:not(:has(body.clavier)),body:not(.clavier){overscroll-behavior:none}
+/* v455 (Leni 22/12, en pleine séance : « j'ai le bug de retour en bas de la page ») : la classe clavier était retirée par v273 au premier défilement, avant que le clavier soit ouvert, et l'anti-rebond revenait au pire moment.
+   L'anti-rebond suit maintenant sa propre classe (saisie), posée dès le toucher et gardée tant qu'une case a le focus, et il ne s'applique jamais pendant une séance. */
+html:not(.saisie),html:not(.saisie) body{overscroll-behavior:none}
+html:has(#v-suivi:not([hidden]) #cs .cs-ex),html:has(#v-suivi:not([hidden]) #cs .cs-ex) body{overscroll-behavior:auto}
 body{margin:0;color:var(--creme);font-family:var(--body);font-size:16px;line-height:1.55;font-weight:400;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--petrole);z-index:30}
 a{color:inherit}
@@ -2594,7 +2597,7 @@ body[data-role=coach]:not(.apercu) .co-tiroir a{position:relative;align-items:ce
 .fin-c{display:grid;gap:12px;margin-bottom:14px}.fin-c h2,.fin-c p{margin:0}.fin-k{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.fin-k>div{border:1px solid var(--filet);border-radius:14px;padding:12px}.fin-k b{display:block;font-size:24px;line-height:1.1}.fin-k small{display:block;margin-top:4px;font-size:13px;color:var(--doux)}
 @media(min-width:760px){.fin-k{grid-template-columns:repeat(4,minmax(0,1fr))}}
 
-/* v454 : aides par IA (éteintes) */
+/* v456 : aides par IA (éteintes) */
 .aia-acc .rg-ok{margin:8px 0}.aia-acc small{display:block;font-weight:400;color:var(--doux);margin-top:4px;line-height:1.4}.aia-acc .soft{font-size:12px}.aia-acc input:disabled+span{opacity:.6}
 #aia-r{display:grid;gap:10px;margin-top:12px}#aia-r p{margin:0}#aia-r .lien{min-height:44px;justify-self:center;font-size:14px}#aia-r-b{grid-column:1/-1}
 .aia-al{border:1px solid var(--filet);border-radius:14px;padding:12px;display:grid;gap:8px;min-width:0}.aia-al label{display:flex;gap:10px;align-items:center;min-height:28px}.aia-al input[type=checkbox]{width:22px;height:22px;flex:none;accent-color:var(--creme)}.aia-al small{color:var(--doux);font-size:13px}.aia-al .aia-v{color:var(--creme)}
@@ -2708,7 +2711,7 @@ lfTheme();try{matchMedia('(prefers-color-scheme: light)').addEventListener('chan
         <img src="photos/leni-profil.jpg" alt="Leni Fauconnier sur le podium avec sa médaille, BFBF">
         <div style="display:grid;gap:10px;min-width:0">
           <div><h2>Leni Fauconnier</h2><p class="soft" style="font-size:14px">Je coache comme je me prépare : en naturel, avec des données, et sans raccourci.</p></div>
-          <div class="creds"><span class="chip">EREPS niveau 4</span><span class="chip">NASM</span><span class="chip">4e WNBF junior</span></div>
+          <div class="creds"><span class="chip">EREPS niveau 4</span><span class="chip">NASM</span><span class="chip">1er New Face et junior, Cornetto Cup 2025</span><span class="chip">4e WNBF junior</span></div>
         </div>
       </div>
     </section>
@@ -2908,7 +2911,7 @@ lfTheme();try{matchMedia('(prefers-color-scheme: light)').addEventListener('chan
         <p style="margin:0 0 10px">Parce que j'adore ça. J'ai toujours voulu partager mes connaissances au maximum, avec un maximum de gens. J'ai aimé le bodybuilding sur tous les plans, et j'ai envie de le faire découvrir.</p>
         <p style="margin:0 0 10px">J'ai aussi été accompagné moi-même. Ce que j'y ai vu : des stratégies qui paraissent complexes mais sans aucune justification, des connaissances jamais mises à jour, une méthode présentée comme la vérité absolue, et quand ça se passe mal, la faute qui retombe sur le client.</p>
         <p style="margin:0">Chez moi, c'est l'inverse : chaque choix est expliqué, je mets mes connaissances à jour, je te demande des vidéos de tes exécutions chaque semaine, et on décide ensemble. Si quelque chose ne marche pas, on cherche pourquoi, ensemble.</p>
-        <div class="creds" style="margin-top:12px"><span class="chip">EREPS niveau 4</span><span class="chip">NASM</span><span class="chip">4e WNBF junior</span></div>
+        <div class="creds" style="margin-top:12px"><span class="chip">EREPS niveau 4</span><span class="chip">NASM</span><span class="chip">1er New Face et junior, Cornetto Cup 2025</span><span class="chip">4e WNBF junior</span></div>
       </div>
     </section>
 
@@ -5831,7 +5834,8 @@ var JB_C=0;function suiviRendu(){sbEcoute();assEleve();if(!JB_C&&MOI.role==='ele
     setTimeout(suDieteAuto,0);
     var jb=jbJour(),jbRet=BIL_SEM<lundi(0),jbOk=jbOuvert()&&!(jb===0&&new Date().getDay()===1&&!jbRet),jbP=jbProchain();
     var bil='<details class="card su-bil'+(jbOk&&!fait?' su-bil-j':'')+'" id="su-bil"'+((jbOk||jbRet)&&!fait?' open':'')+'><summary><span class="eyebrow">'+(bmMoi()?'Bilan du mois':'Bilan de la semaine')+'</span>'+(fait?'<small class="su-bil-t">Envoyé ✓</small>':jbRet?'<small class="su-bil-t su-bil-jt">À envoyer aujourd\'hui</small>':jbOk?'<small class="su-bil-t su-bil-jt">Jour de bilan</small>':'<small class="su-bil-t">Pour le '+jbP+' · ouvrable dès maintenant</small>')+'</summary>'+(rep?'<p class="bi-ia" style="margin-top:8px"><em>La réponse de Leni · semaine du '+jourCourt(rep.semaine_du)+'</em>'+esc(rep.reponse||'')+rgRetourLien(rep)+'</p>':'')+jbChoix(jb)+(fait?'<p class="soft" style="margin:6px 0 0">Leni te répond en vidéo sous 24 h.</p>':(jbRet?'<p class="soft" style="margin:6px 0 0">Bilan de la semaine du '+jourCourt(BIL_SEM)+' : tu peux encore l\'envoyer aujourd\'hui.</p>':!jbOk?'<p class="soft su-bil-av" style="margin:6px 0 0">Tes réponses restent sur ce téléphone jusqu\'à l\'envoi. Poids et mensurations : le matin à jeun.</p>':'')+'<p class="su-reste" id="su-reste"></p><div class="stack" id="su-form">'+ooForm(qs,champ)+'</div><div class="q" style="margin-top:12px"><span>Douleurs ou gênes cette semaine <small class="soft">(facultatif)</small></span><p class="soft" style="font-size:12px;margin:2px 0 6px">Touche la zone : une fois = gêne, deux fois = douleur, trois fois = efface.</p><div id="su-dz">'+corpsSvg(SU_DZ={},1)+'</div><p class="soft" id="su-dz-l" style="font-size:12px;margin:4px 0 0"></p></div><div id="su-phb">'+phBloc()+'</div><button class="btn block" type="button" id="su-envoi" style="margin-top:10px">Envoyer mon bilan à Leni</button>')+'</details>';
-    if(!fait&&jbOk)setTimeout(phCharge,60);
+    /* v452 : bilan rempli en avance = les photos déjà envoyées se rechargent à l'ouverture du bilan (avant : seulement le jour du bilan, l'élève les croyait perdues) */
+    if(!fait)setTimeout(function(){var d=$('#su-bil');if(jbOk||!d||d.open)phCharge();else d.addEventListener('toggle',phCharge,{once:true})},60);
     var cor=function(n){var l=ex.filter(function(e){return e.exercice===n&&(e.correction||e.synthese||(e.annotations&&e.annotations.length))});if(!l.length)return '';return '<details class="su-bulle"><summary>'+l.length+' correction'+(l.length>1?'s':'')+' des semaines passées</summary>'+l.map(function(e){return '<p><small class="soft">'+jourCourt(e.cree_le)+'</small> '+esc(e.correction||'')+(e.synthese?' <span class="soft">· résumé : '+esc(e.synthese)+'</span>':'')+'</p>'+anBloc(e,0)+corRep(e)}).join('')+'</details>'};
     var prog='<div class="card" id="su-prog"><div class="eyebrow">Mon programme'+(pe?' · v'+pe.version:'')+'</div>'+progMenu(pes,pe,'prog')+(pe?progOnglets((pe.contenu.jours||[]),function(j){return progApercu(pe.contenu.jours||[],j)},{SL:SLx,cycle:pe.contenu.cycle}):r[1].error?sansReseau('Ton programme revient dès que tu captes.'):'<p class="soft" style="margin:6px 0 0">Leni prépare ton programme.</p>')+'</div>';
     var nut;if(!pn)nut='<div class="card"><div class="eyebrow">Ma nutrition</div>'+(r[1].error?sansReseau('Ta nutrition revient dès que tu captes.'):'<p class="soft" style="margin:6px 0 0">Leni fixe tes calories à ton premier bilan. Ta nutrition s\'affichera ici.</p>')+'</div>';
@@ -7527,7 +7531,7 @@ function apOuvre(demId,nom){if(MOI.role!=='coach'||$('#ap'))return;
     if(rr[0].error){d.innerHTML='<p class="soft" style="margin:40px 0;text-align:center">Le script n\'a pas pu être chargé. Réessaie.</p><div class="ap-bar"><button class="ap-ok" type="button" data-ap-x aria-label="Fermer">'+AP_IC.x+'</button></div>';return}
     (rr[0].data||[]).forEach(function(s){if(!/^archive/.test(s.cle))AP.S[s.cle]=s});
     var n=(rr[1].data||[])[0];if(n){AP.id=n.id;AP.coches=n.coches||[];AP.fiche=n.fiche||{};AP.notes=n.notes||'';AP.script=AP.S[n.script]?n.script:'actuel';if(!AP.nom)AP.nom=n.prospect||''}
-    if(!AP.S[AP.script])AP.script=Object.keys(AP.S)[0]||'actuel';apRendu()},function(){d.innerHTML='<p class="soft" style="margin:40px 0;text-align:center">Pas de connexion. Réessaie.</p><div class="ap-bar"><button class="ap-ok" type="button" data-ap-x aria-label="Fermer">'+AP_IC.x+'</button></div>'})}
+    if(!AP.S[AP.script])AP.script=Object.keys(AP.S)[0]||'actuel';apReprend();apRendu()},function(){d.innerHTML='<p class="soft" style="margin:40px 0;text-align:center">Pas de connexion. Réessaie.</p><div class="ap-bar"><button class="ap-ok" type="button" data-ap-x aria-label="Fermer">'+AP_IC.x+'</button></div>'})}
 function apRendu(){var d=$('#ap');if(!d||!AP)return;var S=AP.S[AP.script],P=apParse(S&&S.texte),h='',sec='',prem=-1;
   P.etapes.forEach(function(e,i){if(prem<0&&AP.coches.indexOf(i)<0)prem=i});
   P.etapes.forEach(function(e,i){if(e.s!==sec){sec=e.s;if(sec)h+='<div class="ap-sec">'+esc(sec)+'</div>'}var ok=AP.coches.indexOf(i)>=0;
@@ -7539,21 +7543,27 @@ function apRendu(){var d=$('#ap');if(!d||!AP)return;var S=AP.S[AP.script],P=apPa
    '<div class="ap-c" data-v="'+AP.vue+'"><div class="ap-pe">'+h+'</div><div class="ap-pn">'+(f?'<div class="ap-sec">Fiche</div>'+f:'')+'<div class="ap-sec">Notes</div><textarea class="ap-t" data-ap-n placeholder="Notes de l\'appel" aria-label="Notes de l\'appel">'+esc(AP.notes)+'</textarea><p class="ap-sv" id="ap-sv"></p></div></div>'+
    '<div class="ap-bar"><button class="ap-sg'+(AP.vue==='etapes'?' on':'')+'" type="button" data-ap-v="etapes">Étapes '+nf+'/'+P.etapes.length+'</button><button class="ap-sg'+(AP.vue==='notes'?' on':'')+'" type="button" data-ap-v="notes">Notes</button><button class="ap-ok" type="button" data-ap-fin aria-label="Terminer l\'appel" title="Terminer l\'appel">'+AP_IC.ok+'</button></div>'}
 /* enregistrement : copie locale tout de suite (une coupure réseau ne perd rien), base 800 ms après la dernière frappe */
-function apSauve(now){if(!AP)return;try{localStorage.setItem('lf-ap',JSON.stringify({dem:AP.dem,id:AP.id,nom:AP.nom,coches:AP.coches,fiche:AP.fiche,notes:AP.notes,script:AP.script}))}catch(e){}
-  clearTimeout(apSauve._t);var go=function(){if(!AP||AP._env)return;AP._env=1;var row={prospect:AP.nom,script:AP.script,coches:AP.coches,fiche:AP.fiche,notes:AP.notes,maj_le:new Date().toISOString()};
-    var fin=function(r){if(AP)AP._env=0;var sv=$('#ap-sv');if(sv)sv.textContent=r&&r.error?'Pas enregistré, réessaie':'Enregistré'};
-    if(AP.id)sb.from('appel_notes').update(row).eq('id',AP.id).then(fin,fin);else{row.demande_id=AP.dem;sb.from('appel_notes').insert(row).select('id').single().then(function(r){if(r&&r.data&&AP)AP.id=r.data.id;fin(r)},fin)}};
+/* v452 : une écriture à la fois (la première crée la ligne, les suivantes la complètent) ; avant, une note tapée pendant un envoi se perdait et « Terminer » pouvait créer deux appels */
+var AP_F=Promise.resolve(),AP_N=0;
+function apLocal(A){A._n=++AP_N;try{localStorage.setItem('lf-ap',JSON.stringify({dem:A.dem,id:A.id,nom:A.nom,coches:A.coches,fiche:A.fiche,notes:A.notes,script:A.script,t:Date.now()}))}catch(e){}}
+function apEcrit(A,fini){var row={prospect:A.nom,script:A.script,coches:A.coches.slice(),fiche:Object.assign({},A.fiche),notes:A.notes,maj_le:new Date().toISOString()},n=A._n;if(fini)row.fini_le=row.maj_le;
+  return AP_F=AP_F.then(function(){return A.id?sb.from('appel_notes').update(row).eq('id',A.id):sb.from('appel_notes').insert(Object.assign({demande_id:A.dem},row)).select('id').single()}).then(function(r){
+    if(r&&!r.error){if(!A.id&&r.data)A.id=r.data.id;if(n===A._n&&A._n===AP_N)try{localStorage.removeItem('lf-ap')}catch(z){}}return r||{error:1}},function(e){return {error:e||1}})}
+/* notes restées sur l'appareil (réseau coupé, app fermée) : reprises à la réouverture du même appel */
+function apReprend(){var l=null;try{l=JSON.parse(localStorage.getItem('lf-ap')||'null')}catch(z){}if(!l||(l.dem||null)!==AP.dem||!(Date.now()-l.t<(AP.dem?7*864e5:108e5))||(!AP.dem&&AP.nom&&l.nom!==AP.nom))return;
+  AP.id=l.id||AP.id;AP.nom=l.nom||AP.nom;AP.coches=l.coches||[];AP.fiche=l.fiche||{};AP.notes=l.notes||'';if(AP.S[l.script])AP.script=l.script;apSauve()}
+function apSauve(now){if(!AP)return;apLocal(AP);
+  clearTimeout(apSauve._t);var A=AP,go=function(){apEcrit(A).then(function(r){var sv=AP===A&&$('#ap-sv');if(sv)sv.textContent=r.error?'Pas enregistré, gardé sur cet appareil':'Enregistré'})};
   if(now)go();else apSauve._t=setTimeout(go,800)}
 document.addEventListener('click',function(e){var t=e.target;if(!t.closest)return;var b=t.closest('[data-ap]');
   if(b&&MOI.role==='coach'){e.stopPropagation();var id=b.getAttribute('data-ap');apOuvre(id?+id:null,b.getAttribute('data-ap-nom')||'');return}
   if(!AP||!t.closest('#ap'))return;
-  if(t.closest('[data-ap-x]')){apSauve(true);AP=null;var a=$('#ap');if(a)a.remove();document.body.style.overflow='';return}
+  if(t.closest('[data-ap-x]')){if(AP._n)apSauve(true);AP=null;var a=$('#ap');if(a)a.remove();document.body.style.overflow='';return}
   var s=t.closest('[data-ap-s]');if(s){var i=+s.getAttribute('data-ap-s'),k=AP.coches.indexOf(i);if(k<0)AP.coches.push(i);else AP.coches.splice(k,1);var sc=$('#ap .ap-c').scrollTop;apRendu();$('#ap .ap-c').scrollTop=sc;apSauve();return}
   var v=t.closest('[data-ap-v]');if(v){AP.vue=v.getAttribute('data-ap-v');var c=$('#ap .ap-c');c.setAttribute('data-v',AP.vue);$$('#ap .ap-sg').forEach(function(z){z.classList.toggle('on',z===v)});c.scrollTop=0;return}
   if(t.closest('[data-ap-sw]')){var au=Object.keys(AP.S).filter(function(k){return k!==AP.script})[0];if(au){AP.script=au;AP.coches=[];apRendu();apSauve()}return}
-  if(t.closest('[data-ap-fin]')){clearTimeout(apSauve._t);var fait=function(r){if(r&&r.error){toast('Pas enregistré, réessaie');return}AP=null;try{localStorage.removeItem('lf-ap')}catch(x){}var a=$('#ap');if(a)a.remove();document.body.style.overflow='';toast('Appel enregistré')};
-    var row={prospect:AP.nom,script:AP.script,coches:AP.coches,fiche:AP.fiche,notes:AP.notes,maj_le:new Date().toISOString(),fini_le:new Date().toISOString()};
-    if(AP.id)sb.from('appel_notes').update(row).eq('id',AP.id).then(fait,fait);else{row.demande_id=AP.dem;sb.from('appel_notes').insert(row).then(fait,fait)}}},true);
+  if(t.closest('[data-ap-fin]')){var A=AP;if(A._fin)return;A._fin=1;clearTimeout(apSauve._t);apLocal(A);
+    apEcrit(A,1).then(function(r){A._fin=0;if(r.error){toast('Pas enregistré, réessaie. Tes notes sont gardées sur cet appareil');return}if(AP===A){AP=null;var a=$('#ap');if(a)a.remove();document.body.style.overflow=''}toast('Appel enregistré')})}},true);
 document.addEventListener('input',function(e){if(!AP||!e.target.closest||!e.target.closest('#ap'))return;var t=e.target;
   if(t.hasAttribute('data-ap-nom'))AP.nom=t.value;else if(t.hasAttribute('data-ap-n'))AP.notes=t.value;else if(t.hasAttribute('data-ap-f'))AP.fiche[t.getAttribute('data-ap-f')]=t.value;else return;apSauve()});
 document.addEventListener('keydown',function(e){if(AP&&e.key==='Escape'){var x=$('#ap [data-ap-x]');if(x)x.click()}});
@@ -7906,13 +7916,19 @@ var POS_REST=false;
   if(p.h!==location.hash||!(p.y>0))return;
   POS_REST=true;var n=0,ok=0,stop=function(){clearInterval(iv);POS_REST=false},iv=setInterval(function(){n++;if(n>100||location.hash!==p.h)return stop();if(document.documentElement.scrollHeight>=p.y+innerHeight*.6){if(Math.abs(scrollY-p.y)>3)scrollTo(0,p.y);else if(++ok>10)stop()}},100);
   ['touchstart','wheel','keydown'].forEach(function(ev){addEventListener(ev,stop,{once:true,passive:true})})})();
+var CLAV_T=0;/* heure d'entrée dans la dernière case (v455) */
 /* Clavier iPhone (Leni 29/11) : la barre du bas remontait au milieu de l'écran et la page sautait. Pendant la saisie on cache la barre, et on recale la page quand le clavier se ferme */
 (function(){if(!matchMedia('(pointer:coarse)').matches)return;var champ=function(el){return el&&el.matches&&el.matches('input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=range]),textarea,select')};
   /* v211 (Leni 05/12 : « quand je tape dans une case ça me met de nouveau tout en bas ») : pendant 2 s après l'entrée dans une case, si la page saute
      et que la case sort de l'écran visible (clavier compris), on la ramène au centre. La bannière de séance flottante est cachée aussi pendant la saisie. */
-  var GC=null;function garde(){if(!GC)return;var i=GC.i;if(document.activeElement!==i||Date.now()-GC.t>4000){GC=null;return}var r=i.getBoundingClientRect(),vv=window.visualViewport,h0=vv?vv.offsetTop:0,vh=vv?vv.height:innerHeight;/* v242 : zone visible = fenêtre du clavier (offsetTop compris), sinon on recentrait une case déjà visible et la page sautait */if(r.bottom<h0||r.top>h0+vh-20){try{i.scrollIntoView({block:'center'})}catch(x){}}}
+  /* v455 : la garde ne s'arrête plus au bout de 4 s. Elle tient tant que le clavier est ouvert et que l'élève n'a pas bougé la page lui-même (doigt qui glisse, molette) ni touché ailleurs. */
+  var GC=null,H=document.documentElement;function ouvert(){var vv=window.visualViewport;return !!vv&&vv.height<innerHeight*.85}
+  function garde(){if(!GC)return;var i=GC.i;if(document.activeElement!==i||!i.offsetParent){GC=null;return}if(Date.now()-GC.t>4000&&!ouvert())return;var r=i.getBoundingClientRect(),vv=window.visualViewport,h0=vv?vv.offsetTop:0,vh=vv?vv.height:innerHeight;/* v242 : zone visible = fenêtre du clavier (offsetTop compris), sinon on recentrait une case déjà visible et la page sautait */if(r.bottom<h0||r.top>h0+vh-20){try{i.scrollIntoView({block:'center'})}catch(x){}/* centrée derrière le clavier : on la remonte dans la partie visible */r=i.getBoundingClientRect();if(r.bottom>h0+vh-20)scrollBy(0,Math.round(r.top+r.height/2-h0-vh*.45))}}
   addEventListener('scroll',function(){if(GC)requestAnimationFrame(garde)},{passive:true});if(window.visualViewport)visualViewport.addEventListener('resize',function(){if(GC)setTimeout(garde,60)});
-  document.addEventListener('focusin',function(e){if(champ(e.target)){document.body.classList.add('clavier');GC={i:e.target,t:Date.now()};setTimeout(garde,350);setTimeout(garde,900);setTimeout(garde,1800)}});
+  ['touchmove','wheel'].forEach(function(n){addEventListener(n,function(){GC=null},{passive:true})});
+  document.addEventListener('pointerdown',function(e){if(champ(e.target))H.classList.add('saisie');else GC=null},{passive:true,capture:true});
+  document.addEventListener('focusin',function(e){if(champ(e.target)){H.classList.add('saisie');document.body.classList.add('clavier');CLAV_T=Date.now();GC={i:e.target,t:Date.now()};setTimeout(garde,350);setTimeout(garde,900);setTimeout(garde,1800)}});
+  document.addEventListener('focusout',function(){setTimeout(function(){if(!champ(document.activeElement))H.classList.remove('saisie')},600)});
   document.addEventListener('focusout',function(){setTimeout(function(){if(!champ(document.activeElement)){document.body.classList.remove('clavier');window.scrollTo(window.scrollX,window.scrollY)}},120)});
   /* v218 (Leni 06/12 : « lorsque le clavier sort pour écrire quelque chose, tout le menu monte ») : un champ dans un guide (iframe) ne déclenchait rien ; la taille de l'écran visible suffit à savoir que le clavier est ouvert */
   if(window.visualViewport)visualViewport.addEventListener('resize',function(){if(visualViewport.height<innerHeight*.75)document.body.classList.add('clavier');else if(visualViewport.height>innerHeight*.85&&!champ(document.activeElement))document.body.classList.remove('clavier')})})();
@@ -9824,11 +9840,11 @@ function el11Init(x){var p=String(x.prenom||'').toLowerCase(),t=String(x.email||
 function el11Noms(){var c={};(CO.l||[]).forEach(function(x){if(x._p0==null)x._p0=x.prenom;var k=String(x._p0||'').trim().toLowerCase();c[k]=(c[k]||0)+1});
   (CO.l||[]).forEach(function(x){var k=String(x._p0||'').trim().toLowerCase();if(c[k]>1&&!x.moi){var i=el11Init(x);x.prenom=x._p0+(i?' '+i:'')}else x.prenom=x._p0})}
 /* v272 (Leni 12/12 02 h 33 : « il a pas reçu une notification alors que j'ai corrigé ses vidéos ») : première correction d'une vidéo = une notification
-   dans la cloche de l'élève (une seule par vidéo, clé cor-<id>), lien vers son onglet Bilan. Écrite par l'espace coach (droit coach sur notifs), rien en aperçu. */
+   dans la cloche de l'élève (une seule par vidéo, clé cor-<id>), lien vers son onglet Séance, où se trouve la carte « Mes vidéos et corrections ». Écrite par l'espace coach (droit coach sur notifs), rien en aperçu. */
 /* v273 (Leni 02 h 53 : « pour les choses répétitives comme ça, il faudrait que ça arrive en une seule vague ») : une seule notification par jour et par élève,
    et aucune pendant un bilan ouvert (les corrections partent avec la notification du bilan ; la pastille de l'onglet Bilan reste). */
 function corNotif(id){if(!sb||!id||APERCU||MOI.role!=='coach'||BO)return;sb.from('executions').select('email,exercice').eq('id',id).maybeSingle().then(function(r){var e=r&&r.data;if(!e||!e.email)return;
-  sb.from('notifs').upsert({email:e.email,type:'leni',titre:'Leni a corrigé tes vidéos d\'exécution',texte:null,lien:'#suivi-bilan',cle:'cor-'+jourLocal()},{onConflict:'email,cle',ignoreDuplicates:true}).then(function(){},function(){})},function(){})}
+  sb.from('notifs').upsert({email:e.email,type:'leni',titre:'Leni a corrigé tes vidéos d\'exécution',texte:null,lien:'#suivi-entrainement',cle:'cor-'+jourLocal()},{onConflict:'email,cle',ignoreDuplicates:true}).then(function(){},function(){})},function(){})}
 /* v273 (Leni 12/12 00 h 30, 02 h 11, 02 h 14) : onglet Bilan du plan = « Physique et posing ».
    - « Faire le bilan » toujours là : sans bilan en attente, le bouton ouvre le dernier bilan reçu avec la caméra et l'enregistrement d'écran.
    - Photos par pose avec un commentaire de posing sous chaque pose (semaine de la dernière photo), gardé dans reperes (type posing_com, jour = semaine, mesure = pose).
@@ -9913,7 +9929,7 @@ document.addEventListener('change',function(e){var t=e.target;if(!t.matches||!t.
   if(n>0&&n<=3000)o.cardio_sem=n;else o.cardio_sem=undefined;g.objectifs=o;x.reglages=g;rgSauve(x)});
 /* v273 (Leni 12/12 02 h 53 : « je n'ai plus mes menus… ah, ils sont revenus ») : la barre du bas était cachée tant qu'un champ gardait le focus après la fermeture du clavier.
    Dès que l'écran visible reprend presque toute la hauteur, le clavier est fermé : la barre revient, même si le champ garde le focus. */
-(function(){var vv=window.visualViewport;if(!vv)return;var ok=function(){if(vv.height>innerHeight*.85)document.body.classList.remove('clavier')};vv.addEventListener('resize',function(){setTimeout(ok,80)});addEventListener('scroll',ok,{passive:true});document.addEventListener('visibilitychange',function(){if(!document.hidden)setTimeout(ok,200)})})();
+(function(){var vv=window.visualViewport;if(!vv)return;var ok=function(){/* v455 : clavier en train de s'ouvrir, la hauteur n'a pas encore changé */if(Date.now()-CLAV_T<1500){clearTimeout(ok.t);ok.t=setTimeout(ok,1550-(Date.now()-CLAV_T));return}if(vv.height>innerHeight*.85)document.body.classList.remove('clavier')};vv.addEventListener('resize',function(){setTimeout(ok,80)});addEventListener('scroll',ok,{passive:true});document.addEventListener('visibilitychange',function(){if(!document.hidden)setTimeout(ok,200)})})();
 /* v274 (Leni 12/12 02 h 45) : onglet Entraînement de la fiche élève au style des maquettes :
    barre d'actions à icônes + menu ⋯, organisation de la semaine repliée, volume par muscle collé en haut
    (comme les macros de la nutrition), cartes d'exercice plus compactes avec « Remplacer » en icône. */
@@ -11524,7 +11540,7 @@ function fa384Alerte(l,acces){var k=String(l||'').split('.')[0].toLowerCase(),i=
 var _r382n=0;(function attend(){if(MOI&&MOI.role==='coach'){ret382Reprend();return}if(++_r382n<60)setTimeout(attend,250)})();
 document.addEventListener('click',function(e){var bf=e.target.closest&&e.target.closest('[data-bof]');if(!bf||MOI.role!=='coach')return;var id=+bf.getAttribute('data-bof'),x=(CO.l||[]).filter(function(y){return (y._bi||[]).some(function(b){return b.id===id})})[0];if(!x)return;e.preventDefault();e.stopImmediatePropagation();CPP_RET=null;coAller('eleves');setTimeout(function(){cppOuvre(x.email,'bilan')},120)},true);
 
-/* v454 : trois aides par IA demandées au cahier des charges, écrites et ÉTEINTES (fonction aide-ia). Rien ne s'affiche tant que la fonction n'est pas ouverte.
+/* v456 : trois aides par IA demandées au cahier des charges, écrites et ÉTEINTES (fonction aide-ia). Rien ne s'affiche tant que la fonction n'est pas ouverte.
    1. Repas dicté (Leni : « l'élève dicte « 200 g de riz, un blanc de poulet… » », « jamais d'ajout sans validation »).
    2. Vocaux et messages d'élèves : résumé et réponses proposées ; Leni relit et envoie lui-même.
    3. Analyse d'un bilan : seulement après le retour de Leni (« verrouillée tant que Leni n'a pas fait son propre diagnostic, jamais vue par l'élève »). */
