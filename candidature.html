@@ -107,7 +107,7 @@ body{color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.6;mar
   </div>
 
   <div class="foot">
-    <p>Tes réponses ne sont enregistrées nulle part sur cette page. Elles sont seulement ajoutées à ta réservation d'appel, pour que je le prépare.</p>
+    <p>Tes réponses ne sont enregistrées nulle part sur cette page. Elles sont seulement ajoutées à ta réservation d'appel, pour que je le prépare. Je compte juste, sans nom ni e-mail, combien de personnes arrivent au bout.</p>
     <p>Une question avant ? Écris-moi sur Instagram : <a href="https://instagram.com/leni_fit_" target="_blank" rel="noopener">@leni_fit_</a></p>
   </div>
 </div>
@@ -116,7 +116,7 @@ body{color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.6;mar
 <script>
 (function(){
   var CAL='https://cal.com/leni-fauconnier/decouverte';
-  var GUIDE='https://lfauconnier27.systeme.io/5e2d6ea8?source=candidature';
+  var TEST='https://app.thelfmethod.com/?source=candidature#scene';
   var PARENTS='https://lfauconnier27.systeme.io/435f67a8'; /* page parents sur Systeme.io (vide = bouton masqué) */
   var qs=new URLSearchParams(location.search);
   var SOURCE=qs.get('source')||'direct';
@@ -134,7 +134,14 @@ body{color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.6;mar
     {k:'budget',t:'Est-ce que tu serais prêt à investir 300 à 400 € dès aujourd\'hui pour ton objectif ?',hint:'C\'est le montant pour démarrer, le détail se voit en appel.',o:['Oui, et j\'ai les moyens de mettre le prix pour un suivi premium','Oui, sans hésiter : mon objectif vaut bien plus que ça','Oui, si c\'est le bon accompagnement','Pas aujourd\'hui, il me faudrait 1 ou 2 mois','Non, pas en ce moment']},
     {k:'pourquoi',t:'Pourquoi maintenant, et pas dans 6 mois ?',type:'text',hint:'Une ou deux phrases suffisent.'}
   ];
-  var A={};
+  /* Prénom et e-mail déjà donnés dans l'app : arrivent dans l'adresse, on ne les redemande pas */
+  var A={prenom:(qs.get('prenom')||'').trim().slice(0,60),email:(qs.get('email')||'').trim().slice(0,120)};
+  /* Compteur anonyme, même circuit que le test (onglet Visites) : ouverte, puis issue, puis agenda. Ni nom, ni e-mail, ni réponse. */
+  var HOOK='https://hook.eu1.make.com/yuj106tsuw4yoglspqcu4ee14zmbcmn1',VU={};
+  function compte(statut){
+    if(VU[statut]||!/systeme\.io$/.test(location.hostname))return;VU[statut]=1;
+    try{fetch(HOOK,{method:'POST',mode:'no-cors',keepalive:true,body:new URLSearchParams({type:'visite',source:SOURCE,statut:statut,page:'candidature'})}).catch(function(){})}catch(e){}
+  }
   var CONSEILS='Des conseils ponctuels sur quelques questions';
   var PLUSTARD='Pas aujourd\'hui, il me faudrait 1 ou 2 mois';
   var PREMIUM='Oui, et j\'ai les moyens de mettre le prix pour un suivi premium';
@@ -228,7 +235,7 @@ body{color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.6;mar
     document.getElementById('bar').style.width='100%';
     document.getElementById('count').textContent='Terminé';
     document.getElementById('nav').hidden=true;
-    var v=verdict();
+    var v=verdict();compte('finie-'+v);
     var rows=[['Prénom',A.prenom],['Cherche',A.besoin],['Âge',A.age],['Muscu',A.anciennete],['Objectif',A.objectif],['Compétition',A.compet],['Ce qui coince',(A.blocage||[]).join(', ')],['Coach avant',A.coach],['Séances',A.seances],['Décision',A.decideur],['Budget',A.budget],['Pourquoi maintenant',A.pourquoi]];
     var recap='<div class="recap">'+rows.map(function(r){return '<div><span>'+esc(r[0])+'</span><span>'+esc(r[1]||'—')+'</span></div>'}).join('')+'</div>';
     var h='<div class="res">';
@@ -237,7 +244,7 @@ body{color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.6;mar
       h+='<span class="stamp">Profil retenu</span>'+
         '<h2>'+esc(A.prenom)+', on s\'appelle.</h2>'+
         '<p>Ton profil correspond à ce que je fais de mieux. Choisis ton créneau : tes réponses sont déjà jointes, je prépare l\'appel avant qu\'on se parle.</p>'+
-        '<div class="row"><a class="btn solid" href="'+url+'" target="_blank" rel="noopener">Choisir mon créneau</a></div>'+
+        '<div class="row"><a class="btn solid" id="lfc-cal" href="'+url+'" target="_blank" rel="noopener">Choisir mon créneau</a></div>'+
         '<div class="note"><h3>Pour gagner du temps</h3><p>Après ta réservation, envoie-moi 4 photos (face, dos, deux profils) et ton programme actuel sur Instagram ou WhatsApp. Prévois 45 minutes au calme.</p></div>';
       var mineur=+A.age<18;
       if(A.decideur==='Avec mes parents'||mineur){
@@ -255,14 +262,16 @@ body{color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.6;mar
       }[v];
       h+='<span class="stamp wait">Pas encore</span>'+
         '<h2>'+esc(A.prenom)+', commence par ici.</h2>'+
-        '<p>'+esc(why)+' Fais le test gratuit « De pratiquant à athlète » : tu sauras où tu en es sur les 4 piliers et tu repars avec un plan de 30 jours.</p>'+
-        '<div class="row"><a class="btn solid" href="'+GUIDE+'" target="_blank" rel="noopener">Faire le test gratuit</a></div>'+
+        '<p>'+esc(why)+' Fais le test gratuit « Es-tu prêt à faire ta compétition ? » : tu sauras où tu en es et ce qu\'il te reste à mettre en place.</p>'+
+        '<div class="row"><a class="btn solid" href="'+TEST+'" target="_blank" rel="noopener">Faire le test gratuit</a></div>'+
         '<p class="small">Si ta situation change, reviens remplir ce dossier. Il sera toujours là.</p>';
     }
     h+='<span class="label">Ton dossier</span>'+recap+'</div>';
     stage.innerHTML=h;scrollTop();
+    var cal=document.getElementById('lfc-cal');if(cal)cal.addEventListener('click',function(){compte('agenda')});
   }
 
+  compte('ouverte');
   draw();
 })();
 </script>

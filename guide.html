@@ -587,6 +587,9 @@ html,body{background:#192E33!important;overflow-x:hidden}
   var qs={};try{new URLSearchParams(location.search).forEach(function(v,k){qs[k]=v})}catch(e){}
   var isClient=location.hash==='#client'||qs.client==='1';
   var SOURCE=qs.source||qs.utm_source||(location.hash&&!isClient?location.hash.slice(1):'')||'direct';
+  /* Ressource gratuite unique (Leni 13/12) : les anciens liens du guide ouvrent le test « Es-tu prêt » dans l'app, avec leur source.
+     Gardent le guide : un élève (#client), une personne déjà inscrite (son plan est ici), ou ?ancien=1. */
+  if(!isClient&&!S.unlocked&&!qs.ancien&&/systeme\.io$/.test(location.hostname)&&window.self===window.top){location.replace('https://app.thelfmethod.com/?source='+encodeURIComponent(SOURCE)+'#scene');return}
   function send(data){try{var b=new URLSearchParams();for(var k in data)b.append(k,data[k]==null?'':data[k]);
     return fetch(HOOK,{method:'POST',mode:'no-cors',body:b}).catch(function(){})}catch(e){return Promise.resolve()}}
   /* Mesure : une visite par navigateur et par jour, un test terminé par navigateur (pas en mode client) */
