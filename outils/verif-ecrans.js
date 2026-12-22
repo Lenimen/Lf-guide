@@ -2064,6 +2064,27 @@ for(const W of [390,1280]){const p=await b.newPage({viewport:{width:W,height:844
 {const r=await lisPages(0);if(r[0]==='✗')pb++;log(r)}
 {const r=await lisPages(1);if(r[0]==='✗')pb++;log(r)}
 {const r=await lisPages(2);if(r[0]==='✗')pb++;log(r)}
+/* v463 : vidéo de posing dans le bilan (Leni 22/12), pour un élève en prépa ou si le modèle de bilan demande une vidéo. Elle part par la file des vidéos d'exécution.
+   Module A06 devenu C07 : une leçon commencée sur le téléphone suit. */
+{const p=await b.newPage({viewport:{width:375,height:812}});const o=[];p.on('pageerror',e=>o.push('erreur '+e.message));
+  await p.goto('http://localhost:'+PORT+'/');await p.waitForTimeout(600);
+  o.push(...await p.evaluate(async()=>{const o=[],w=n=>new Promise(r=>setTimeout(r,n));MOI.role='eleve';MOI.email='z@exemple.com';MOI.eleve={prenom:'Z',reglages:{statut:'prepa'}};
+    const L=[],F=exFile,T=exqTous;let att=[];window.exqTous=()=>Promise.resolve(att);window.exFile=(f,ex,fk,nt)=>{L.push([f.name,ex,fk,nt]);att=[{ex,id:'1'}];exqMaj();return Promise.resolve()};
+    POSV.on=false;if(posvBloc())o.push('montré hors prépa');POSV.on=athEst(MOI.eleve);if(!POSV.on)o.push('absent en prépa');
+    const d=document.createElement('div');d.style.cssText='position:fixed;inset:0;z-index:999;background:var(--petrole);padding:16px';d.innerHTML='<div class="card">'+posvBloc()+'</div>';document.body.appendChild(d);
+    if(!/facultatif/.test(d.textContent)||!/vers la droite/.test(d.textContent))o.push('consigne absente');if(d.scrollWidth>d.clientWidth+1)o.push('déborde');if(d.querySelector('.btn').getBoundingClientRect().height<44)o.push('bouton trop petit');
+    const i=d.querySelector('[data-posv]'),dt=new DataTransfer();dt.items.add(new File(['x'],'pose.mp4',{type:'video/mp4'}));i.files=dt.files;i.dispatchEvent(new Event('change',{bubbles:true}));await w(80);
+    if(L.length!==1||!/^Posing/.test(L[0][1])||L[0][3]!=='Vidéo de posing envoyée depuis le bilan')o.push('vidéo pas confiée à la file : '+JSON.stringify(L));
+    if(!/gardée dans l'app/.test(d.textContent))o.push('attente pas dite');
+    const s0=window.sb;const q={select:()=>q,eq:()=>q,order:()=>q,limit:()=>Promise.resolve({data:[{exercice:POSV_EX,cree_le:new Date().toISOString()}]})};sb={from:()=>q};att=[];await exqMaj();await w(80);if(!/Reçue par Leni/.test(d.textContent))o.push('réception pas dite');
+    sb={from:()=>({select:()=>({eq:()=>({eq:()=>({order:()=>({limit:()=>Promise.resolve({data:[]})})})})})})};att=[{ex:POSV_EX}];await exqMaj();att=[];await exqMaj();await w(80);if(/Reçue/.test(d.textContent))o.push('annulée mais dite reçue');
+    sb=s0;window.exFile=F;window.exqTous=T;
+    const vu=String(_biPage390);if(!/\^posing/i.test(vu))o.push('page du bilan sans la partie posing');
+    if(!fa384Form('c07')||fa384Form('c07')!==1)o.push('C07 hors formation 1');return o}));
+  await p.screenshot({path:path.join(OUT,'v463-posing.png')});await p.close();
+  const p2=await b.newPage();await p2.addInitScript(()=>{localStorage.setItem('lf-academy-v1',JSON.stringify({a06:{i:1,seen:{0:1},check:{},b:{},done:1}}))});await p2.route('**/ac-essai.html',r=>r.fulfill({status:200,contentType:'text/html',body:fs.readFileSync(path.join(__dirname,'..','academy.html'),'utf8')}));await p2.goto('http://localhost:'+PORT+'/ac-essai.html').catch(()=>{});await p2.waitForTimeout(500);
+  const m=JSON.parse(await p2.evaluate(()=>localStorage.getItem('lf-academy-v1')));if(m.a06||!m.c07||!m.c07.done)o.push('leçon commencée perdue avec C07');await p2.close();
+  if(o.length){pb++;log('✗ v463 posing : '+o.join(' ; '))}else log('✓ v463 posing : vidéo du bilan en prépa, gardée puis reçue, C07 en formation 1')}
 log("webhooks Make interceptés (aucun envoyé) : "+(global.HOOKS||0));
 /* LISIBILITÉ (22/12) : tout ce que les contrôles ci-dessus ont ouvert est aussi mesuré, en clair et en sombre (outils/lisible.js) */
 {const d=LIS.defauts();if(process.env.LIS_LOG)fs.appendFileSync(process.env.LIS_LOG,d.map(x=>JSON.stringify(x)+'\n').join(''));if(d.length){pb+=d.length;d.slice(0,25).forEach(x=>log('✗ illisible en '+x.m+' (contraste '+x.r+') : « '+x.t+' » ['+x.k+'] '+x.v+', '+x.c))}else log('✓ tout se lit en clair et en sombre')}

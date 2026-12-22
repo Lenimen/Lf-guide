@@ -3481,18 +3481,18 @@ var ETAPES = [
 ];
 
 var MODULES = [
-  {c:'C01',t:'Comment fonctionne ton coaching LF',m:10},
-  {c:'C02',t:'Tes données et ton check-in',m:11},
+  {c:'C01',t:'Comment fonctionne ton coaching LF',m:7},
+  {c:'C02',t:'Tes données et ton check-in',m:5},
   {c:'C03',t:'Savoir exécuter ton programme',m:16},
   {c:'C04',t:"L'effort : proximité de l'échec et RIR",m:12},
-  {c:'C05',t:'Nutrition pratique : énergie, macros, hydratation',m:16,pub:'2026-11-09'},
+  {c:'C05',t:'Nutrition pratique : énergie, macros, hydratation',m:11,pub:'2026-11-09'},
   {c:'A01',t:'Progresser : ce qui compte vraiment',m:14,pub:'2026-11-16'},
-  {c:'A02',t:'Hypertrophie',m:10,pub:'2026-11-23'},
+  {c:'A02',t:'Hypertrophie',m:9,pub:'2026-11-23'},
   {c:'A03',t:'Analyser un exercice (biomécanique)',m:13,pub:'2026-11-30'},
   {c:'A04',t:'Comprendre ta programmation',m:15,pub:'2026-12-07'},
   {c:'E01',t:'Le cas Gaëtan, 65 semaines de suivi',m:25,pub:'2026-12-14'},
-  {c:'A05',t:"Nutrition d'athlète et suppléments",m:14,pub:'2026-12-21'},
-  {c:'C07',t:"Ton rôle d'athlète : communication et esprit critique",m:17,pub:'2026-12-28'}
+  {c:'A05',t:"Nutrition d'athlète et suppléments",m:9,pub:'2026-12-21'},
+  {c:'C07',t:"Ton rôle d'athlète : communication et esprit critique",m:5,pub:'2026-12-28'}
 ];
 
 /* Pour un élève, une seule liste : ses ressources + les guides publics (sans le mot « gratuit »). */
@@ -5329,7 +5329,7 @@ function phBloc(){var mes=phCats(),K=CATS.filter(function(c){return c[0]!=='plus
   '<p class="soft ph-oblig">'+(a?(PH_DEM?'Ta catégorie : ces photos sont demandées cette semaine.':'Ta catégorie.'):'Facultatif : ajoute ces poses si tu veux.')+'</p><div class="ph-g">'+C[2].map(phTuile).join('')+
   ph387Poses(o).map(function(i){var id=ph387Reg(o,i);return phTuile(POSES.filter(function(x){return x[0]===id})[0])}).join('')+
   '<button type="button" class="ph-t ph387-aj" data-ph387="'+esc(o)+'"><span class="ph-i"><em>+</em></span><b>Photo en plus</b><small>Une pose en plus dans ta catégorie (ex. une pose que tu travailles).</small></button></div></div>'}
-/* v464 (Leni 22/12 : « Posing, à la fréquence des bilans ? Il faut rajouter l'option sur le bilan hebdo ») : vidéo de posing dans le bilan, facultative, pour un élève en prépa.
+/* v463 (Leni 22/12 : « Posing, à la fréquence des bilans ? Il faut rajouter l'option sur le bilan hebdo ») : vidéo de posing dans le bilan, facultative, pour un élève en prépa.
    Elle passe par la même file que les vidéos de séance (copie dans l'app, coupe, reprise si le réseau tombe) et arrive chez Leni dans « Posing à corriger pendant le bilan ».
    Une question « (vidéo) » d'un modèle de bilan ouvre le même bloc : avant, le fichier choisi n'était envoyé nulle part. */
 var POSV={on:false,der:'',att:0},POSV_EX='Posing : enchaînement';
