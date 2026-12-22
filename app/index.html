@@ -9184,7 +9184,7 @@ var GR_TRAIT={poids:4,kcal:4,eau:4,pas:4,som:4,nrjj:4,morj:4,vol:0,sea:0,comp:0,
 function grDec(k){return k==='pas'||k.indexOf('kcal')===0||k==='vol'||k==='sea'||k==='comp'?0:1}
 function graphe(x,id){var D=grData(x),sel=grSel(),dispo=GR_SERIES.filter(function(s){return D[s.k]&&D[s.k].length});if(!dispo.length)return '';
   var S=dispo.filter(function(s){return sel.indexOf(s.k)>=0}),W=640,H=74,PL=6,PR=56,PT=8,PB=8,t0=grT0([].concat.apply([],S.map(function(s){return D[s.k].map(function(q){return q.d})}))),t1=Date.now(),
-    X=function(d){return PL+(Date.parse(d)-t0)/(t1-t0)*(W-PL-PR)},J=864e5,h='';
+    X=function(d){return Math.max(PL,PL+(Date.parse(d)-t0)/(t1-t0)*(W-PL-PR))},J=864e5,h='';
   S.forEach(function(s){var p=D[s.k].filter(function(q){return Date.parse(q.d)>=t0-J}),dc=grDec(s.k);if(!p.length)return;
     var ys=p.map(function(q){return q.v}),y0=Math.min.apply(null,ys),y1=Math.max.apply(null,ys),m=(y1-y0)*0.12||Math.max(1,Math.abs(y1)*0.02);y0-=m;y1+=m;
     var Y=function(v){return PT+(y1-v)/(y1-y0)*(H-PT-PB)},d='',g=GR_TRAIT[s.k]==null?4:GR_TRAIT[s.k],L=[],pr=null;
