@@ -2699,7 +2699,7 @@ lfTheme();try{matchMedia('(prefers-color-scheme: light)').addEventListener('chan
         <img src="photos/leni-profil.jpg" alt="Leni Fauconnier sur le podium avec sa médaille, BFBF">
         <div style="display:grid;gap:10px;min-width:0">
           <div><h2>Leni Fauconnier</h2><p class="soft" style="font-size:14px">Je coache comme je me prépare : en naturel, avec des données, et sans raccourci.</p></div>
-          <div class="creds"><span class="chip">EREPS niveau 4</span><span class="chip">NASM</span><span class="chip">4e WNBF junior</span></div>
+          <div class="creds"><span class="chip">EREPS niveau 4</span><span class="chip">NASM</span><span class="chip">1er New Face et junior, Cornetto Cup 2025</span><span class="chip">4e WNBF junior</span></div>
         </div>
       </div>
     </section>
@@ -2899,7 +2899,7 @@ lfTheme();try{matchMedia('(prefers-color-scheme: light)').addEventListener('chan
         <p style="margin:0 0 10px">Parce que j'adore ça. J'ai toujours voulu partager mes connaissances au maximum, avec un maximum de gens. J'ai aimé le bodybuilding sur tous les plans, et j'ai envie de le faire découvrir.</p>
         <p style="margin:0 0 10px">J'ai aussi été accompagné moi-même. Ce que j'y ai vu : des stratégies qui paraissent complexes mais sans aucune justification, des connaissances jamais mises à jour, une méthode présentée comme la vérité absolue, et quand ça se passe mal, la faute qui retombe sur le client.</p>
         <p style="margin:0">Chez moi, c'est l'inverse : chaque choix est expliqué, je mets mes connaissances à jour, je te demande des vidéos de tes exécutions chaque semaine, et on décide ensemble. Si quelque chose ne marche pas, on cherche pourquoi, ensemble.</p>
-        <div class="creds" style="margin-top:12px"><span class="chip">EREPS niveau 4</span><span class="chip">NASM</span><span class="chip">4e WNBF junior</span></div>
+        <div class="creds" style="margin-top:12px"><span class="chip">EREPS niveau 4</span><span class="chip">NASM</span><span class="chip">1er New Face et junior, Cornetto Cup 2025</span><span class="chip">4e WNBF junior</span></div>
       </div>
     </section>
 
@@ -9814,11 +9814,11 @@ function el11Init(x){var p=String(x.prenom||'').toLowerCase(),t=String(x.email||
 function el11Noms(){var c={};(CO.l||[]).forEach(function(x){if(x._p0==null)x._p0=x.prenom;var k=String(x._p0||'').trim().toLowerCase();c[k]=(c[k]||0)+1});
   (CO.l||[]).forEach(function(x){var k=String(x._p0||'').trim().toLowerCase();if(c[k]>1&&!x.moi){var i=el11Init(x);x.prenom=x._p0+(i?' '+i:'')}else x.prenom=x._p0})}
 /* v272 (Leni 12/12 02 h 33 : « il a pas reçu une notification alors que j'ai corrigé ses vidéos ») : première correction d'une vidéo = une notification
-   dans la cloche de l'élève (une seule par vidéo, clé cor-<id>), lien vers son onglet Bilan. Écrite par l'espace coach (droit coach sur notifs), rien en aperçu. */
+   dans la cloche de l'élève (une seule par vidéo, clé cor-<id>), lien vers son onglet Séance, où se trouve la carte « Mes vidéos et corrections ». Écrite par l'espace coach (droit coach sur notifs), rien en aperçu. */
 /* v273 (Leni 02 h 53 : « pour les choses répétitives comme ça, il faudrait que ça arrive en une seule vague ») : une seule notification par jour et par élève,
    et aucune pendant un bilan ouvert (les corrections partent avec la notification du bilan ; la pastille de l'onglet Bilan reste). */
 function corNotif(id){if(!sb||!id||APERCU||MOI.role!=='coach'||BO)return;sb.from('executions').select('email,exercice').eq('id',id).maybeSingle().then(function(r){var e=r&&r.data;if(!e||!e.email)return;
-  sb.from('notifs').upsert({email:e.email,type:'leni',titre:'Leni a corrigé tes vidéos d\'exécution',texte:null,lien:'#suivi-bilan',cle:'cor-'+jourLocal()},{onConflict:'email,cle',ignoreDuplicates:true}).then(function(){},function(){})},function(){})}
+  sb.from('notifs').upsert({email:e.email,type:'leni',titre:'Leni a corrigé tes vidéos d\'exécution',texte:null,lien:'#suivi-entrainement',cle:'cor-'+jourLocal()},{onConflict:'email,cle',ignoreDuplicates:true}).then(function(){},function(){})},function(){})}
 /* v273 (Leni 12/12 00 h 30, 02 h 11, 02 h 14) : onglet Bilan du plan = « Physique et posing ».
    - « Faire le bilan » toujours là : sans bilan en attente, le bouton ouvre le dernier bilan reçu avec la caméra et l'enregistrement d'écran.
    - Photos par pose avec un commentaire de posing sous chaque pose (semaine de la dernière photo), gardé dans reperes (type posing_com, jour = semaine, mesure = pose).

@@ -1979,4 +1979,13 @@ for(const [L,W,H] of [['390',390,844],['320',320,640],['1280',1280,900]]){const 
     if(!/2 000 UI/.test(compLib('Vitamine D3'))||!/Pendant un repas/.test(compLib('Multivitamines'))||!/renvois/.test(compLib('Oméga 3')))o.push('un autre complément a changé');
     COMP_LIB.forEach(c=>{if(!TX409_C.some(x=>c[0].test(x)))o.push('complément sans nom dans les textes du coach : '+c[0])});return o}));
   await p.close();if(o.length){pb++;log('✗ v453 compléments : '+o.join(' ; '))}else log('✓ v453 : conseils de santé des compléments')}
+/* v455 : palmarès de Leni (New Face et junior à la Cornetto Cup 2025, 4e à la WNBF) et notification de correction qui ouvre l'écran où la correction se lit */
+for(const W of [390,1280]){const p=await b.newPage({viewport:{width:W,height:844}}),o=[];p.on('pageerror',e=>o.push('erreur '+e.message));await p.goto('http://localhost:'+PORT+'/');await p.waitForTimeout(600);
+  o.push(...await p.evaluate(()=>{const o=[],C=[...document.querySelectorAll('.creds')];if(C.length!==2)o.push('rangées du palmarès : '+C.length);
+    C.forEach((c,i)=>{const t=[...c.querySelectorAll('.chip')].map(x=>x.textContent.trim());if(t.indexOf('1er New Face et junior, Cornetto Cup 2025')<0||t.indexOf('4e WNBF junior')<0)o.push('palmarès '+i+' : '+t.join(' | '))});
+    if(/New Face[^<]{0,30}WNBF/.test(document.body.textContent))o.push('New Face attribué à la WNBF');
+    if(!/lien:'#suivi-entrainement'/.test(corNotif.toString()))o.push('notification de correction : mauvais écran');
+    const v=C.filter(c=>c.offsetParent)[0];if(v){const r=v.getBoundingClientRect();[...v.children].forEach(x=>{if(x.getBoundingClientRect().right>r.right+1)o.push('pastille qui dépasse')})}else o.push('palmarès pas visible à l\'accueil');
+    if(v)v.scrollIntoView({block:'center'});if(document.documentElement.scrollWidth>innerWidth+1)o.push('déborde');return o}));
+  await p.screenshot({path:path.join(OUT,'v455-'+W+'.png')});await p.close();if(o.length){pb++;log('✗ v455 palmarès '+W+' : '+o.join(' ; '))}else log('✓ v455 '+W+' : palmarès et notification de correction')}
 log("webhooks Make interceptés (aucun envoyé) : "+(global.HOOKS||0));await b.close();srv.close();log("FIN "+pb);process.exit(pb?1:0)})();
