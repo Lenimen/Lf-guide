@@ -18,6 +18,7 @@ const CORS = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers
 const rep = (o: unknown, s = 200) => new Response(JSON.stringify(o), { status: s, headers: CORS });
 const MAX_OCTETS = 24 * 1024 * 1024; // OpenAI accepte 25 Mo par fichier
 const PLAFOND_JOUR = 30;
+const VERSION_ACCORD_MIN = 5; // accord santé version 5 = celui qui cite OpenAI et Anthropic pour les retours vidéo
 
 const consigne = (prenom: string) => `Tu résumes le retour vidéo qu'un coach de musculation (Leni) vient d'enregistrer pour son élève${prenom ? ` ${prenom.slice(0, 40)}` : ""}. Tu as la transcription brute.
 Écris le résumé À LA PLACE de Leni, en le tutoyant : « tu », phrases courtes, naturel, sans emojis, sans titre, sans formule de salutation. Garde les consignes précises (exercices, charges, séries, rythme, repas), rien d'inventé, aucun chiffre qui ne soit pas dans la transcription.
@@ -36,6 +37,15 @@ Deno.serve(async (req) => {
   const email = u.email.toLowerCase();
   const { data: co } = await sb.from("coachs").select("email").eq("email", email).maybeSingle();
   if (!co) return rep({ erreur: "réservé au coach" }, 403);
+  // L'élève doit avoir accepté l'accord santé v5 : sinon rien n'est envoyé, même si l'interrupteur est ouvert. Son e-mail ne sert qu'à cette vérification, il n'est jamais envoyé aux prestataires.
+  const eleve = (req.headers.get("x-eleve") || "").toLowerCase().trim();
+  if (!eleve) return rep({ erreur: "eleve" }, 400);
+  const [{ data: el }, { data: ac }] = await Promise.all([
+    sb.from("eleves").select("email").eq("email", eleve).eq("actif", true).maybeSingle(),
+    sb.from("consentements").select("accepte,version").eq("email", eleve).eq("objet", "sante").order("cree_le", { ascending: false }).limit(1).maybeSingle(),
+  ]);
+  if (!el) return rep({ erreur: "eleve" }, 404);
+  if (!ac?.accepte || (ac.version || 0) < VERSION_ACCORD_MIN) return rep({ erreur: "accord" }, 403);
   const depuis = new Date(Date.now() - 864e5).toISOString();
   const { count } = await sb.from("ia_log").select("id", { count: "exact", head: true }).eq("email", email).eq("quoi", "resume_retour").gte("cree_le", depuis);
   if ((count || 0) >= PLAFOND_JOUR) return rep({ erreur: "plafond" }, 429);
