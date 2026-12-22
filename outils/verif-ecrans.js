@@ -1940,6 +1940,8 @@ for(const W of [390,1280]){const p=await b.newPage({viewport:{width:W,height:W==
     hlGarde('eleve',g);const h=JSON.parse(localStorage.getItem('lf-hors-ligne'));if(!h.t)o.push('copie hors réseau sans date');h.t-=31*864e5;localStorage.setItem('lf-hors-ligne',JSON.stringify(h));if(hlLit('eleve','x@exemple.com')||localStorage.getItem('lf-hors-ligne'))o.push('copie de plus de 30 jours pas effacée');
     localStorage.setItem('lf-pesees-attente',JSON.stringify({em:'x@exemple.com',j:{'2020-01-01':{poids:80}}}));pqVieux();if(localStorage.getItem('lf-pesees-attente'))o.push('vieille pesée pas effacée');
     hlGarde('eleve',g);pqGarde('2026-12-01',{poids:80});const r0=sb.rpc;sb.rpc=function(n){return n==='mon_role'?Promise.resolve({data:'visiteur',error:null}):r0.apply(this,arguments)};await majSession();if(localStorage.getItem('lf-hors-ligne')||localStorage.getItem('lf-pesees-attente'))o.push('compte fermé : une copie reste');sb.rpc=r0;
+    /* la notification d'une correction ouvre l'écran où la correction se lit */
+    if(!/lien:'#suivi-entrainement'/.test(corNotif.toString()))o.push('notification de correction : mauvais écran');
     if(FICHES.tuto)o.push('l\'ancienne vidéo du tuto est encore là');delete navigator.onLine;
     if(document.documentElement.scrollWidth>innerWidth+1)o.push('déborde');return o},[faux.toString(),contenus,ELEVES]));
   await p.screenshot({path:path.join(OUT,'v445-'+W+'.png')});await p.close();if(o.length){pb++;log('✗ v445 sans réseau et fin de suivi '+W+' : '+o.join(' ; '))}else log('✓ v445 '+W+' : plan et pesée sans réseau, fin de suivi, questions sous leur note')}
