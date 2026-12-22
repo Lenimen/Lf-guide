@@ -1389,4 +1389,18 @@ for(const W of [390,1280]){const p=await b.newPage({viewport:{width:W,height:900
     MOI.role='eleve';if(/hq-r/.test(phxTuile({k:'now',x:{id:1,email:x.email,semaine_du:'2026-12-07',pose:'ls-face'}},'ls-face')))o.push('montré à l\'élève');CO.l=v;
     const d=document.createElement('div');d.style.cssText='position:fixed;inset:0;z-index:999;background:var(--fond,#fff);padding:16px';d.innerHTML='<div class="phx-g">'+h+h+'</div>';document.body.appendChild(d);if(d.scrollWidth>d.clientWidth+1)o.push('déborde');return o}));
   await p.screenshot({path:path.join(OUT,'v405-historique.png')});await p.close();if(o.length){pb++;log('✗ v405 historique : '+o.join(' ; '))}else log('✓ v405 historique : poids moyen, calories et phase sous chaque photo comparée')}
+/* v408 : accord santé demandé avant « Ta prépa », et « J'en parle avec Leni » possible aux questions de santé */
+{const p=await b.newPage({viewport:{width:393,height:852}});const o=[];p.on('pageerror',e=>o.push('erreur '+e.message));
+  await p.goto('http://localhost:'+PORT+'/');await p.waitForTimeout(600);
+  o.push(...await p.evaluate(async()=>{const o=[],w=n=>new Promise(r=>setTimeout(r,n));window._c=[];window._r=[];const vrai=window.sb;
+    sb=window.sb={rpc:(n,a)=>{_r.push(a);return Promise.resolve({})},from:()=>({select:()=>{const z={eq:()=>z,order:()=>z,limit:()=>Promise.resolve({data:_c.slice(-1)}),then:(a,e)=>Promise.resolve({data:_c.slice(-1)}).then(a,e)};return z},insert:x=>{_c.push(x);return Promise.resolve({})}})};
+    MOI.role='eleve';MOI.athlete=true;MOI.email='z@exemple.com';MOI.eleve={prenom:'Z',reglages:{statut:'prepa'}};
+    const d=document.createElement('div');document.body.appendChild(d);d.innerHTML=athQHtml();const f=d.querySelector('form'),env=async()=>{f.querySelector('[data-athqk=faim]').value='le soir';f.dispatchEvent(new Event('submit',{bubbles:true,cancelable:true}));await w(80)};
+    await env();if($('#rg').hidden)return ['accord pas demandé'];if(_r.length)o.push('envoyé avant l\'accord');$('#rg-tard').click();await w(60);if(_r.length||f.querySelector('button[type=submit]').disabled)o.push('« Plus tard » : envoyé ou bouton bloqué');
+    await env();$('#rg-c').checked=true;$('#rg-c').dispatchEvent(new Event('change',{bubbles:true}));$('#rg-oui').click();await w(150);if(_c.length!==1||_c[0].version!==RG_V||_r.length!==1||!$('#rg').hidden)o.push('accord puis envoi : '+_c.length+'/'+_r.length);
+    d.innerHTML='';MOI.eleve.reglages={statut:'prepa'};d.innerHTML=athQHtml();const g=d.querySelector('form');g.querySelector('[data-athqk=faim]').value='x';g.dispatchEvent(new Event('submit',{bubbles:true,cancelable:true}));await w(80);if(!$('#rg').hidden||_r.length!==2)o.push('accord redemandé');d.remove();
+    if(/elle fait appel/.test($('#rg').textContent))o.push('texte de l\'accord');
+    QE_R={sexe:'Femme'};const S=QE.filter(z=>z.t==='Ta santé')[0],R=['bless','antec','aller','medic','tca','etat','regles'];R.forEach(k=>{const q=S.q.filter(z=>z[0]===k)[0];if(!/J'en parle avec Leni|J&#39;en parle avec Leni/.test(qeChamp(q)))o.push('pas de sortie sur '+k)});
+    if(/en parle avec Leni/.test(qeChamp(QE.filter(z=>z.t==='Ta nutrition')[0].q[1])))o.push('sortie hors santé');return o}));
+  await p.close();if(o.length){pb++;log('✗ v408 : '+o.join(' ; '))}else log('✓ v408 : accord santé avant « Ta prépa », questions de santé qu\'on peut garder pour l\'appel')}
 log("webhooks Make interceptés (aucun envoyé) : "+(global.HOOKS||0));await b.close();srv.close();log("FIN "+pb);process.exit(pb?1:0)})();

@@ -2687,7 +2687,7 @@ lfTheme();try{matchMedia('(prefers-color-scheme: light)').addEventListener('chan
     <p><b>Qui en est responsable.</b> LF Coaching, Leni Fauconnier, Rue de Mons-Lez-Liège 316, 4400 Flémalle, Belgique (BCE 1033.759.781). Contact : <a href="mailto:leni@thelfmethod.com">leni@thelfmethod.com</a>.</p>
     <p><b>Pourquoi.</b> Seulement pour ton accompagnement : adapter ton programme, ta nutrition et tes retours. Rien n'est vendu. Rien n'est publié sans ton accord séparé (les cases « image » de ton contrat).</p>
     <p><b>Sur quelle base.</b> Ton consentement explicite, que tu donnes ici en cochant la case. Tes coordonnées et tes paiements, eux, sont traités parce qu'ils sont nécessaires à ton contrat.</p>
-    <p><b>Qui y a accès.</b> Leni. Pour faire tourner l'app, elle fait appel à des prestataires qui traitent les données seulement pour son compte : Supabase (hébergement de l'app, serveurs à Francfort, en Europe) et des outils d'aide à la préparation des retours, dont l'IA Claude d'Anthropic, qui n'utilise pas tes données pour s'entraîner. Quand un prestataire est établi hors de l'Union européenne, le transfert est encadré par les clauses contractuelles types de la Commission européenne.</p>
+    <p><b>Qui y a accès.</b> Leni. Pour faire tourner l'app, il fait appel à des prestataires qui traitent les données seulement pour son compte : Supabase (hébergement de l'app, serveurs à Francfort, en Europe) et des outils d'aide à la préparation des retours, dont l'IA Claude d'Anthropic, qui n'utilise pas tes données pour s'entraîner. Quand un prestataire est établi hors de l'Union européenne, le transfert est encadré par les clauses contractuelles types de la Commission européenne.</p>
     <p><b>Combien de temps.</b> Pendant ton accompagnement, puis 3 ans maximum, sauf si tu demandes leur suppression avant. Les factures sont gardées le temps imposé par la loi comptable.</p>
     <p><b>Tes droits.</b> Tu peux voir, corriger, télécharger ou supprimer tes données, limiter leur utilisation ou t'y opposer, en écrivant à leni@thelfmethod.com. Tu peux retirer ton accord à tout moment dans Paramètres, aussi simplement que tu l'as donné : ce qui a été fait avant reste valable, et l'app arrête d'enregistrer tes données de santé. Tu peux aussi te plaindre auprès de l'Autorité de protection des données (<a href="https://www.autoriteprotectiondonnees.be" target="_blank" rel="noopener">autoriteprotectiondonnees.be</a>).</p>
     <label class="rg-ok"><input type="checkbox" id="rg-c"><span>J'accepte que LF Coaching traite mes données de santé (poids, mensurations, photos dont celles de mes repas, bilans, libido, rapport à l'alimentation, cycle, séances, prises de sang) pour mon accompagnement.</span></label>
@@ -4193,7 +4193,10 @@ function rgCharge(){if(!rgConcerne()){RG=null;return Promise.resolve(null)}
 function rgVerifie(){if(MOI.reserve)return;rgCharge().then(function(e){if(!e)return;var tard=false;try{tard=sessionStorage.getItem('lf-rg-tard')==='1'}catch(x){}
   var ok=e.accepte&&e.version>=RG_V,retire=e.accepte===false;baskRafraichit();if(!ok&&!retire&&!tard)rgOuvre();else if(ok)qeVerifie()})}
 function rgOuvre(){var o=$('#rg');if(!o)return;$('#rg-c').checked=false;$('#rg-oui').disabled=true;$('#rg-err').hidden=true;o.hidden=false;document.body.classList.add('rg-ouvert')}
-function rgFerme(){$('#rg').hidden=true;document.body.classList.remove('rg-ouvert')}
+function rgFerme(){$('#rg').hidden=true;document.body.classList.remove('rg-ouvert');var s=RG_SUITE;RG_SUITE=null;if(s)s(!!(RG&&RG.accepte&&RG.version>=RG_V))}
+/* v408 : avant un envoi qui contient des données de santé ; rend true si l'accord existe ou vient d'être donné, false sinon */
+var RG_SUITE=null;function rgAvant(){return sb.from('consentements').select('version,accepte,cree_le').eq('email',MOI.email).eq('objet','sante').order('cree_le',{ascending:false}).limit(1).then(function(r){if(r&&r.error)throw r.error;var c=r&&r.data&&r.data[0];if(c)RG=c;
+  if(c&&c.accepte&&c.version>=RG_V)return true;return new Promise(function(ok){RG_SUITE=ok;rgOuvre()})})}
 function rgEcrit(oui){return sb.from('consentements').insert({email:MOI.email,objet:'sante',version:RG_V,accepte:oui,agent:(navigator.userAgent||'').slice(0,200)}).then(function(r){if(r&&r.error)throw r.error;RG={version:RG_V,accepte:oui,cree_le:new Date().toISOString()};return RG})}
 /* ===== Questionnaire d'entrée (Leni 01/12) : obligatoire après l'accord santé, avant d'accéder au suivi.
    Base : l'ancien questionnaire Fitbrothers (outils/app-lf/questionnaire-entree-fitbrothers.json) + repères, matériel, gym tour (pas bloquant).
@@ -4213,10 +4216,10 @@ var QE=[
   ['morpho','Naturellement, sans faire attention, il t\'est plus facile de…','choix',['Prendre du poids','Perdre du poids','Ni l\'un ni l\'autre']],
   ['motivation','À quel point tu es motivé(e) ?','echelle'],['discipline','À quel point tu es discipliné(e) ?','echelle'],
   ['coachPasse','Déjà suivi(e) par un coach ou un nutritionniste ?','oui',{ph:'Qui, combien de temps, ce qui a marché ou pas'}]]},
- {t:'Ta santé',d:'Ça reste entre toi et Leni.',q:[
-  ['bless','Blessures ou douleurs','oui',{ph:'Où, depuis quand, ce qui fait mal'}],['antec','Antécédents médicaux','oui'],['aller','Allergies ou intolérances','oui'],
-  ['medic','Médicaments, alcool, tabac ou autres','oui'],['tca','Relation compliquée avec la nourriture','oui',{ph:'Seulement ce que tu veux bien dire : ça aide Leni à bien t\'accompagner'}],
-  ['etat','Grossesse ou allaitement','choix',['Non','Enceinte','J\'allaite'],{si:QE_F}],['regles','Règles abondantes','choix',['Non','Oui'],{si:QE_F}],['contraception','Contraception','txt',{si:QE_F,opt:1}],
+ {t:'Ta santé',d:'Ça reste entre toi et Leni. Si tu préfères ne pas l\'écrire, choisis « J\'en parle avec Leni ».',q:[
+  ['bless','Blessures ou douleurs','oui',{passe:1,ph:'Où, depuis quand, ce qui fait mal'}],['antec','Antécédents médicaux','oui',{passe:1}],['aller','Allergies ou intolérances','oui',{passe:1}],
+  ['medic','Médicaments, alcool, tabac ou autres','oui',{passe:1}],['tca','Relation compliquée avec la nourriture','oui',{passe:1,ph:'Seulement ce que tu veux bien dire : ça aide Leni à bien t\'accompagner'}],
+  ['etat','Grossesse ou allaitement','choix',['Non','Enceinte','J\'allaite','J\'en parle avec Leni'],{si:QE_F}],['regles','Règles abondantes','choix',['Non','Oui','J\'en parle avec Leni'],{si:QE_F}],['contraception','Contraception','txt',{si:QE_F,opt:1}],
   ['sang','Prise de sang récente','fichier',{opt:1,acc:'image/*',aide:'Facultatif : une photo de tes résultats.'}]]},
  {t:'Ton quotidien',q:[
   ['sommeil','Qualité du sommeil','choix',['Très mauvaise','Mauvaise','Moyenne','Bonne','Excellente']],['hSommeil','Heures de sommeil par nuit','num',{u:'h'}],
@@ -4254,7 +4257,7 @@ function qeChamp(q){var k=q[0],ty=q[2],o=qeOpt(q),v=QE_R[k],L=Array.isArray(q[3]
   var h='';
   if(ty==='choix')h=ch(L,0);else if(ty==='multi')h=ch(L,1);else if(ty==='jours')h=ch(QE_J,1);
   else if(ty==='echelle')h=ch(['1','2','3','4','5','6','7','8','9','10'],0).replace('qe-cs"','qe-cs qe-10"');
-  else if(ty==='oui')h=ch(['Non','Oui'],0)+(v==='Oui'?'<textarea class="qe-in" rows="2" data-qk="'+k+'_d" placeholder="'+esc(o.ph||'Précise')+'">'+esc(QE_R[k+'_d']||'')+'</textarea>':'');
+  else if(ty==='oui')h=ch(['Non','Oui'].concat(o.passe?['J\'en parle avec Leni']:[]),0)+(v==='Oui'?'<textarea class="qe-in" rows="2" data-qk="'+k+'_d" placeholder="'+esc(o.ph||'Précise')+'">'+esc(QE_R[k+'_d']||'')+'</textarea>':'');
   else if(ty==='long')h='<textarea class="qe-in" rows="3" data-qk="'+k+'" placeholder="'+esc(o.ph||'')+'">'+esc(v||'')+'</textarea>';
   else if(ty==='fichier')h='<label class="btn ghost small qe-f"><input type="file" accept="'+(o.acc||'image/*')+'" data-qf="'+k+'" hidden>'+(v?'✓ Envoyé, remplacer':QE_R['_up_'+k]?'Envoi…':'Choisir un fichier')+'</label>';
   else if(ty==='photos'){var P=QE_R.photos||{};h='<div class="qe-ph">'+POSES.filter(function(x){return /^(face|dos|profil-d|profil-g)$/.test(x[0])}).map(function(x){var pp=P[x[0]];return '<label class="qe-pt'+(pp?' on':'')+'"><input type="file" accept="image/*" data-qph="'+x[0]+'" hidden>'+(QE_R['_url_'+x[0]]?'<img src="'+QE_R['_url_'+x[0]]+'" alt="">':'')+'<span>'+(pp?'✓ ':'')+esc(x[1])+'</span></label>'}).join('')+'</div>'}
@@ -9941,8 +9944,9 @@ document.addEventListener('submit',function(e){var f=e.target.closest&&e.target.
   var pc=(f.querySelector('[name=athq-parc]:checked')||{}).value||'jamais',av=pc!=='jamais',rep={parcours:pc},L=['Parcours : '+(ATH_PARC.filter(function(p){return p[0]===pc})[0]||['',''])[1]];
   ATH_Q.forEach(function(z){if(z.av&&!av)return;var v='';if(z.o){var c=f.querySelector('[name=athq-'+z.k+']:checked');v=c?c.value:'';var lb=z.o.filter(function(p){return p[0]===v})[0];if(lb)L.push('Cardio : '+lb[1].toLowerCase())}else{var a=f.querySelector('[data-athqk="'+z.k+'"]');v=a?a.value.trim():'';if(v)L.push(z.l.split(' :')[0].split(' (')[0]+' : '+v)}if(v)rep[z.k]=v});
   var b=f.querySelector('button[type=submit]');b.disabled=true;
-  sb.rpc('prepa_questionnaire',{rep:rep,note:'Ta prépa (réponses de l\'élève). '+L.join(' · ')}).then(function(r){if(r&&r.error){toast('Pas envoyé, réessaie');b.disabled=false;return}
-    MOI.eleve.reglages=Object.assign({},MOI.eleve.reglages||{},{prepa_q:Object.assign({le:jourLocal()},rep)});toast('Envoyé à Leni');var o=$('#ath-el');if(o)o.innerHTML=athElHtml()},function(){toast('Pas envoyé, réessaie');b.disabled=false})});
+  rgAvant().then(function(ok){if(!ok){b.disabled=false;toast('Rien n\'est envoyé sans ton accord');return}
+  return sb.rpc('prepa_questionnaire',{rep:rep,note:'Ta prépa (réponses de l\'élève). '+L.join(' · ')}).then(function(r){if(r&&r.error){toast('Pas envoyé, réessaie');b.disabled=false;return}
+    MOI.eleve.reglages=Object.assign({},MOI.eleve.reglages||{},{prepa_q:Object.assign({le:jourLocal()},rep)});toast('Envoyé à Leni');var o=$('#ath-el');if(o)o.innerHTML=athElHtml()})}).catch(function(){toast('Pas envoyé, réessaie');b.disabled=false})});
 var _athElHtml325=athElHtml;athElHtml=function(){var h=_athElHtml325.apply(this,arguments),i=h.indexOf('</p></div>');return i<0?h:h.slice(0,i+4)+athQHtml()+h.slice(i+4)};
 /* notes de prépa (coach) */
 function athNotes(x){var n=athRg(x).notes_prepa;return Array.isArray(n)?n:[]}
