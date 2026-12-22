@@ -1432,4 +1432,36 @@ for(const L of [1280,390]){const p=await b.newPage({viewport:{width:L,height:900
     if(!/Habitudes :\n- .*Coucher à 23 h/.test(pc408Texte(x)))o.push('résumé copié');const m=S().querySelector('[data-pc=moins]');m.click();if(!base.parcours.length)o.push('retiré sans confirmation');m.click();await w(150);if(base.parcours.length)o.push('ligne pas retirée');
     const s=S();if(s.scrollWidth>s.clientWidth+1||document.documentElement.scrollWidth>innerWidth+1)o.push('déborde');s.scrollIntoView();return o}));
   await p.waitForTimeout(200);await p.screenshot({path:path.join(OUT,'v408-parcours-'+L+'.png')});await p.close();if(o.length){pb++;log('✗ v408 parcours '+L+' : '+o.join(' ; '))}else log('✓ v408 parcours '+L+' : départ, aujourd\'hui, journal, ajout et retrait sans toucher au reste')}
+/* v408 : ce que l'élève note se voit côté coach (type de cardio, pouls, variabilité, calories actives, plan respecté, épaules) */
+{const p=await b.newPage({viewport:{width:1280,height:900}});const o=[];p.on('pageerror',e=>o.push('erreur '+e.message));
+  await p.goto('http://localhost:'+PORT+'/');await p.waitForTimeout(600);
+  o.push(...await p.evaluate(()=>{const o=[],x={email:'z@z',_bi:[]},D={pn:[],log:[],ja:[],me:[],sj:[{jour:'2026-12-15',cardio_min:30,cardio_type:'Vélo',fc_repos:52,vfc_ms:61,kcal_actives:640,plan_resp:4}]};
+    const J=bsJours(x,D,'2026-12-14','2026-12-20'),P=bsPast({}),g=k=>P.filter(z=>z[0]===k)[0];
+    [['plan',4],['fcr',52],['vfc',61],['kact',640],['cardio',30]].forEach(([k,v])=>{const z=g(k);if(!z)return o.push('pastille '+k+' absente');if(z[4](J[1])!==v)o.push(k+' : '+z[4](J[1]));if(z[4](J[2])!=null)o.push(k+' inventé un jour vide')});
+    const d=document.createElement('div');d.innerHTML=bsDetail(x,g('cardio'),J,600);if(d.textContent.indexOf('Vélo')<0)o.push('type de cardio absent du détail');if(!/bpm/.test(g('fcr')[2]))o.push('unité');
+    if(!RC_M.some(z=>z[0]==='epaules'))o.push('épaules absentes des courbes');return o}));
+  await p.close();if(o.length){pb++;log('✗ v408 champs coach : '+o.join(' ; '))}else log('✓ v408 champs coach : cardio, pouls, variabilité, calories actives, plan respecté, épaules')}
+/* v408 : règle WNBF du pays d'origine, épaules, programme et plan en image dans le questionnaire */
+{const p=await b.newPage({viewport:{width:390,height:844}});const o=[];p.on('pageerror',e=>o.push('erreur '+e.message));
+  await p.goto('http://localhost:'+PORT+'/');await p.waitForTimeout(600);
+  o.push(...await p.evaluate(()=>{const o=[],r0=MOI.role,e0=MOI.eleve,q0=QE_R,B={fe:'WNBF Belgium',p:'Belgique'},F={fe:'WNBF France',p:'France'},A={fe:'AFBBN',p:'Belgique'};
+    MOI.role='eleve';MOI.eleve={reglages:{nationalite:'Français'}};if(!cp408Pays(B))o.push('show belge sans rappel pour un Français');if(cp408Pays(F))o.push('rappel dans son pays');if(cp408Pays(A))o.push('rappel hors WNBF');
+    MOI.eleve={reglages:{}};QE_R={};if(cp408Pays(B))o.push('rappel sans nationalité');MOI.eleve={reglages:{nationalite:'belge'}};if(cp408Pays(B))o.push('rappel pour un Belge en Belgique');
+    if(!CP.some(c=>/Lion Cup 2027/.test(c.n))||CP.some(c=>/non annonc/.test(c.n)))o.push('nom Lion Cup');if(!MENS_C.some(c=>c[0]==='epaules'))o.push('épaules');
+    const Q=()=>QE.map(qeQs).reduce((a,l)=>a.concat(l.map(q=>q[0])),[]);QE_R={planActuel:'Non'};if(Q().indexOf('planImage')>=0)o.push('image du plan sans plan');QE_R={planActuel:'Oui'};if(Q().indexOf('planImage')<0||Q().indexOf('progImage')<0)o.push('images absentes');
+    MOI.eleve={reglages:{nationalite:'français'}};CP_FE='tout';CP_M='tout';CP_F='tout';cpRendu();const l=document.querySelector('#cp-list');if(!l.querySelector('.cp-regle')||l.textContent.indexOf('Top 5 dans ton pays')<0)o.push('liste sans la règle');document.body.dataset.role='eleve';
+    let n=l;while(n&&n!==document.body){n.hidden=false;n.style.display=n.classList.contains('page')?'block':n.style.display;n=n.parentNode}l.querySelector('details').open=true;l.scrollIntoView();MOI.role=r0;MOI.eleve=e0;QE_R=q0;return o}));
+  await p.waitForTimeout(200);await p.screenshot({path:path.join(OUT,'v408-regle-wnbf.png')});await p.close();if(o.length){pb++;log('✗ v408 règle WNBF et images : '+o.join(' ; '))}else log('✓ v408 : règle WNBF du pays, épaules, programme et plan en image')}
+/* v408 : diète changée en cours de journée, brouillon jamais montré */
+{const p=await b.newPage({viewport:{width:390,height:844}});const o=[];p.on('pageerror',e=>o.push('erreur '+e.message));
+  await p.goto('http://localhost:'+PORT+'/');await p.waitForTimeout(600);
+  o.push(...await p.evaluate(()=>{const o=[],R=(n,...i)=>({nom:n,items:i.map(k=>({id:k,nom:k,k:100,p:1,g:1,l:1,qte:100}))}),V1={repas:[R('Repas 1','a1'),R('Repas 2','a2'),R('Repas 4','a4')],off:[R('Repas 1','o1')]},V2={repas:[R('Repas 1','b1'),R('Repas 2','b2'),R('Repas 3','b3')]},
+      pg=[{type:'plan',version:3,actif:false,contenu:{repas:[R('Repas 1','brouillon')]}},{type:'plan',version:2,actif:true,contenu:V2},{type:'plan',version:1,actif:false,contenu:V1}],A=pl408Avant(pg,pg[1]),l=(r,c,x)=>({repas:r,code:'plan:'+c,coche:x!==false}),ids=P=>P.repas.map(r=>r.items[0].id).join(',');
+    if(A.length!==1||A[0]!==V1)o.push('anciennes versions : '+A.length);
+    const T=(nom,L,off,pr,att)=>{const g=ids(pl408Mix(V2,A,L,off,pr));if(g!==att)o.push(nom+' : '+g)};
+    T('rien de coché',[],false,false,'b1,b2,b3');T('repas 1 mangé avant',[l('Repas 1','a1')],false,false,'a1,b2,b3');T('décoché',[l('Repas 1','a1',false)],false,false,'b1,b2,b3');T('repas 1 du nouveau plan',[l('Repas 1','b1')],false,false,'b1,b2,b3');
+    T('repas retiré du nouveau plan',[l('Repas 4','a4')],false,false,'b1,b2,b3,a4');T('athlète',[l('Repas 1','a1')],false,true,'a1,a2,a4');T('jour OFF',[l('Repas 1','o1')],true,false,'o1,b2,b3');T('aliment inconnu',[l('Repas 1','zz')],false,false,'b1,b2,b3');
+    if(V2.repas[0].avant||V1.repas[0].avant)o.push('plan modifié en mémoire');
+    JA.plan=V2;JA.avant=A;JA.pn=null;JA.lignes=[l('Repas 1','a1')];JA.mes=[];const n=jaPlanRepas('Repas 1',[],[]);if(!jaLibre()&&n.indexOf('ta diète d')<0)o.push('repas pas signalé : '+n.slice(0,120));return o}));
+  await p.close();if(o.length){pb++;log('✗ v408 diète changée en cours de journée : '+o.join(' ; '))}else log('✓ v408 diète changée en cours de journée : repas mangés gardés, suite sur la nouvelle, athlète le lendemain')}
 log("webhooks Make interceptés (aucun envoyé) : "+(global.HOOKS||0));await b.close();srv.close();log("FIN "+pb);process.exit(pb?1:0)})();
