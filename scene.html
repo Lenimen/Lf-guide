@@ -114,6 +114,8 @@ body{background:#192E33;margin:0}
 .lfs .top{border-bottom:1px solid var(--filet)}
 .lfs.inapp .top{display:none}
 .lfs.inapp .wrap{padding-top:8px}
+.lfs.inapp :is(#s-gate,#s-road){padding-top:16px} /* le haut de l'encart ne passe plus sous l'en-tête de l'app */
+.lfs #qt:focus{outline:0}
 /* dans l'app, « Commencer le test » visible sans défiler sur iPhone */
 @media (max-width:480px){.lfs.inapp #s-home .hero{padding-top:8px;padding-bottom:14px}.lfs.inapp #s-home section{margin-top:16px;padding-top:0}.lfs.inapp #s-home h1{font-size:28px}}
 .lfs .gets,.lfs .gets li,.lfs .step,.lfs details,.lfs details:last-of-type,.lfs footer{border-color:var(--filet)}
@@ -173,6 +175,10 @@ body{background:#192E33;margin:0}
       <h1>De pratiquant à athlète : es-tu prêt à faire ta compétition ?</h1>
       <p class="lede">Réponds à quelques questions, et découvre où tu en es et ce qu'il te reste à mettre en place.</p>
     </div>
+    <section>
+      <button class="btn solid" id="go" type="button">Commencer le test</button>
+      <p class="soft small">Par Leni Fauconnier, athlète naturel en compétition et coach.</p>
+    </section>
     <div class="gcard">
       <p>En 3 minutes, tu reçois :</p>
       <ul>
@@ -181,10 +187,6 @@ body{background:#192E33;margin:0}
         <li><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Ton plan, avec une fiche par point à travailler</li>
       </ul>
     </div>
-    <section>
-      <button class="btn solid" id="go" type="button">Commencer le test</button>
-      <p class="soft small">Par Leni Fauconnier, athlète naturel en compétition et coach.</p>
-    </section>
   </div>
 
   <!-- Test -->
@@ -230,6 +232,8 @@ body{background:#192E33;margin:0}
         <h2 id="r-head"></h2>
         <p id="r-sub"></p>
       </div>
+      <div id="r-appel" hidden><a class="btn solid" id="cta-haut" href="https://lfauconnier27.systeme.io/98dd870d?source=outil-scene" target="_blank" rel="noopener">Réserver mon appel découverte</a>
+      <p class="soft small" style="margin-top:8px">L'appel est gratuit : on regarde ton résultat ensemble et ce que tu mets en place en premier. L'accompagnement, lui, est payant.</p></div>
       <ul class="shows" id="r-dom" style="margin-top:14px"></ul>
     </section>
     <section style="gap:0">
@@ -387,11 +391,11 @@ body{background:#192E33;margin:0}
   var src='';try{var q=new URLSearchParams(location.search).get('source');if(q&&/^[\w-]{1,40}$/.test(q))src=q}catch(e){}
   try{if(window.self!==window.top)root.classList.add('inapp')}catch(e){root.classList.add('inapp')}
   var SRC=(src?src+'-':'')+'outil-scene';
-  root.querySelectorAll('#cta-app,a[data-src]').forEach(function(a){try{var u=new URL(a.href);u.searchParams.set('source',SRC);a.href=u.toString()}catch(e){}});
+  root.querySelectorAll('#cta-app,#cta-haut,a[data-src]').forEach(function(a){try{var u=new URL(a.href);u.searchParams.set('source',SRC);a.href=u.toString()}catch(e){}});
   /* Dans l'app : plus de renvoi vers Systeme.io, les boutons ouvrent la page de l'app (Leni 12/12) */
   if(root.classList.contains('inapp')){
     var go=function(a,h){a.href='#'+h;a.removeAttribute('target');a.onclick=function(e){e.preventDefault();try{window.top.location.hash='#'+h}catch(x){window.open('https://app.thelfmethod.com/#'+h,'_top')}}};
-    var ca=$('cta-app');if(ca)go(ca,'appel');
+    ['cta-app','cta-haut'].forEach(function(k){go($(k),'appel')});
     root.querySelectorAll('a[data-src]').forEach(function(a){if(/g=posing/.test(a.href))go(a,'posing')});
   }
 
@@ -457,6 +461,7 @@ body{background:#192E33;margin:0}
   function done(q){return (q.only&&!q.only())||q.g.every(function(g){return g.num||g.txt||S.a[g.k]})}
   function act(){return Q.filter(function(q){return !q.only||q.only()})}
 
+  var VU=0;/* chaque question s'affiche depuis son titre : après « Continuer », la page restait au milieu de la liste */
   function render(){
     var A=act(),q=Q[i],n=A.indexOf(q);ev('q'+(n+1));$('qn').textContent='Question '+(n+1)+' sur '+A.length;$('bar').style.width=(n/A.length*100)+'%';
     $('qt').textContent=q.t;$('qh').textContent=q.h||'';$('qh').hidden=!q.h;$('back').hidden=(n===0);
@@ -505,6 +510,8 @@ body{background:#192E33;margin:0}
     });
     $('next').hidden=!multi;$('next').disabled=!done(q);
     try{$('qt').focus({preventScroll:true})}catch(e){}
+    if(VU)try{root.scrollIntoView({block:'start'})}catch(e){}
+    VU=1;
   }
   function next(){
     if(!done(Q[i]))return;
@@ -514,9 +521,12 @@ body{background:#192E33;margin:0}
     if(S.ok||CLIENT){road()}else{show('s-gate')}
   }
   $('go').onclick=function(){i=0;show('s-quiz');render()};
+  /* Depuis le bouton de l'app : droit aux questions, ou là où il s'était arrêté */
+  window.LF_GO=function(){if(S.ok||CLIENT||!$('s-quiz').hidden||!$('s-gate').hidden)return;var k=0;while(k<Q.length&&done(Q[k]))k++;i=k<Q.length?k:Q.length-1;show('s-quiz');render()};
   $('next').onclick=next;
   $('back').onclick=function(){var j=i-1;while(j>0&&Q[j].only&&!Q[j].only())j--;if(j>=0){i=j;render()}};
   $('back2').onclick=function(){i=Q.length-1;show('s-quiz');render()};
+  ['cta-app','cta-haut'].forEach(function(k){$(k).addEventListener('click',function(){ev('appel')})});
   $('redo').onclick=function(){i=0;show('s-quiz');render()};
 
   /* ---------- Les shows : Europe, source officielle uniquement (calendrier du projet, relevé du 28/11/2026) ---------- */
@@ -797,7 +807,7 @@ body{background:#192E33;margin:0}
     var tard=(r.debutant||r.d2028||r.verdict==='pas');
     $('rv-p').textContent=(r.verdict==='pas'?"Ta marche à suivre commence par la construction : c'est le muscle bâti maintenant qui fera la différence le jour J. ":"")+"Je regarde ton résultat, tes photos et, si tu veux, ton ancien programme, puis je te propose quelque chose de correct. Tu verras ensuite si tu veux le mettre en place avec moi. C'est gratuit.";
     $('o-c').textContent="Si tu démarres mon accompagnement (payant, le prix se voit en appel) et que tu montes sur scène en 2027 dans une fédération naturelle testée, je rembourse tes frais de compète (licence, inscription, test antidopage, tan) jusqu'à 400 €, sur reçus après la scène.";
-    $('o-c').hidden=tard||CLIENT;$('cta-app').hidden=CLIENT;
+    $('o-c').hidden=tard||CLIENT;$('cta-app').hidden=CLIENT;$('r-appel').hidden=CLIENT||r.dope;
     show('s-road');
     /* v324 (Leni 13/12, statut athlète) : fait dans l'app par un élève connecté, le résultat (verdict, catégorie, échéance, points à renforcer) part sur sa fiche ; rien d'autre (ni santé, ni réponses brutes) */
     try{if(window.parent!==window&&window.parent.LF_TEST_PRET)window.parent.LF_TEST_PRET({verdict:r.verdict,categorie:$('r-cat').textContent,echeance:$('r-when').textContent,a_renforcer:(r.gaps||[]).join(' ; ')})}catch(err){}
@@ -835,5 +845,6 @@ body{background:#192E33;margin:0}
 
   // Retour sur la page : la feuille de route déjà débloquée se rouvre directement
   if((S.ok||CLIENT)&&Q.every(done)){road()}
+  else if(/[?&]go=1/.test(location.search))window.LF_GO();
 })();
 </script>
