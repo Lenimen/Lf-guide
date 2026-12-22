@@ -1972,4 +1972,17 @@ for(const [L,W,H] of [['390',390,844],['320',320,640],['1280',1280,900]]){const 
     cppOuvre('b@exemple.com','fiche');await w(600);const B=CPP.node.querySelector('[data-fc410]');B.closest('details').open=true;const s=B.querySelector('.soc450');if(!s)return ['société absente de la fiche'];if(s.querySelector('i')||s.textContent.indexOf('<i>Exemple</i> SRL')<0||s.textContent.indexOf('0123.456.749')<0)o.push('fiche : '+s.textContent);
     s.querySelector('[data-soc450]').click();if(!/Signataire : Camille Exemple, Gérant/.test(c)||!/Assujettie à la TVA : Oui/.test(c))o.push('copie : '+c);B.scrollIntoView({block:'start'});if(document.documentElement.scrollWidth>innerWidth+1||B.scrollWidth>B.clientWidth+1)o.push('fiche déborde');return o}));
   await p.waitForTimeout(300);await p.screenshot({path:path.join(OUT,'v450-fiche-'+L+'.png')});await p.close();if(o.length){pb++;log('✗ v450 société '+L+' : '+o.join(' ; '))}else log('✓ v450 société '+L+' : champs, numéro BCE, retour à Moi, fiche et copie')}
+/* v453 : conseils de santé des compléments (berbérine, vitamine D, K2 ; oui de Leni 22/12), palmarès de Leni (New Face et junior à la Cornetto Cup 2025, 4e à la WNBF) et notification de correction qui ouvre l'écran où la correction se lit */
+for(const W of [390,1280]){const p=await b.newPage({viewport:{width:W,height:844}}),o=[];p.on('pageerror',e=>o.push('erreur '+e.message));await p.goto('http://localhost:'+PORT+'/');await p.waitForTimeout(600);
+  o.push(...await p.evaluate(()=>{const o=[],C=[...document.querySelectorAll('.creds')];if(C.length!==2)o.push('rangées du palmarès : '+C.length);
+    C.forEach((c,i)=>{const t=[...c.querySelectorAll('.chip')].map(x=>x.textContent.trim());if(t.indexOf('1er New Face et junior, Cornetto Cup 2025')<0||t.indexOf('4e WNBF junior')<0)o.push('palmarès '+i+' : '+t.join(' | '))});
+    if(/New Face[^<]{0,30}WNBF/.test(document.body.textContent))o.push('New Face attribué à la WNBF');
+    const a=compLib('Vitamine D3 + K2'),k=compLib('Vitamine K2'),b=compLib('Berbérine');
+    if(!/2 000 UI par jour au maximum/.test(a)||!/pas de K2 sans ton médecin/.test(a)||/4 000/.test(a))o.push('vitamine D3 + K2 : '+a);if(!/anticoagulant, pas de K2 sans ton médecin/.test(k))o.push('vitamine K2 : '+k);if(!/^Je ne la conseille pas/.test(b)||/500 mg/.test(b))o.push('berbérine : '+b);
+    if(!/2 000 UI/.test(compLib('Vitamine D3'))||!/multi|Pendant un repas/.test(compLib('Multivitamines'))||!/renvois/.test(compLib('Oméga 3')))o.push('un autre complément a changé');
+    COMP_LIB.forEach(c=>{const n=TX409_C.filter(x=>c[0].test(x));if(!n.length)o.push('complément sans nom dans les textes du coach : '+c[0])});
+    if(!/lien:'#suivi-entrainement'/.test(corNotif.toString()))o.push('notification de correction : mauvais écran');
+    const v=C.filter(c=>c.offsetParent)[0];if(v){const r=v.getBoundingClientRect();[...v.children].forEach(x=>{if(x.getBoundingClientRect().right>r.right+1)o.push('pastille qui dépasse')})}else o.push('palmarès pas visible à l\'accueil');
+    if(v)v.scrollIntoView({block:'center'});if(document.documentElement.scrollWidth>innerWidth+1)o.push('déborde');return o}));
+  await p.screenshot({path:path.join(OUT,'v453-'+W+'.png')});await p.close();if(o.length){pb++;log('✗ v453 palmarès '+W+' : '+o.join(' ; '))}else log('✓ v453 '+W+' : palmarès, compléments et notification de correction')}
 log("webhooks Make interceptés (aucun envoyé) : "+(global.HOOKS||0));await b.close();srv.close();log("FIN "+pb);process.exit(pb?1:0)})();
