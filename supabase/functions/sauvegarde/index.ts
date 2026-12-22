@@ -1,7 +1,10 @@
 // Sauvegarde de nuit (Leni 07/12) : rend les données de suivi des élèves au script Google de Leni, qui les range dans un Sheet privé par élève.
-// Lecture seule. Pas de JWT : la requête porte le secret du script, comparé à son empreinte SHA-256 (SAUVEGARDE_EMPREINTE). Sans empreinte configurée, la fonction refuse tout.
+// Lecture seule. Pas de JWT : la requête porte le secret du script, comparé à son empreinte SHA-256. Sans empreinte valable, la fonction refuse tout.
+// La version en ligne porte l'empreinte dans la constante EMPREINTE (reprendre celle du journal de preparer() avant de redéployer) ; le réglage SAUVEGARDE_EMPREINTE, s'il existe, passe devant.
 // Ni messages, ni photos, ni questionnaires, ni paiements : seulement ce qu'il faut pour continuer le suivi si l'app tombe.
 import { createClient } from 'jsr:@supabase/supabase-js@2';
+
+const EMPREINTE = '';
 
 function cleService(): string {
   try {
@@ -30,7 +33,7 @@ const TABLES: Record<string, { cols: string; tri: string }> = {
 
 Deno.serve(async (req) => {
   if (req.method !== 'POST') return J({ erreur: 'méthode' }, 405);
-  const attendu = (Deno.env.get('SAUVEGARDE_EMPREINTE') || '').trim().toLowerCase();
+  const attendu = (Deno.env.get('SAUVEGARDE_EMPREINTE') || EMPREINTE).trim().toLowerCase();
   const recu = req.headers.get('x-sauvegarde-secret') || '';
   if (!/^[0-9a-f]{64}$/.test(attendu) || recu.length < 32 || (await sha256(recu)) !== attendu) return J({ erreur: 'refusé' }, 401);
 
