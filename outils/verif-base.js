@@ -19,7 +19,7 @@ const COLONNES={
   banque_operations:'id,compte,jour,montant,devise,libelle,contrepartie,categorie_proposee,statut,brut,cree_le',
   bilan_temps:'email,jour,secondes,maj_le',
   bilans:'id,email,semaine_du,poids,seances,seances_obj,sommeil,energie,faim,diete,ressenti,video_url,synthese,traite_le,cree_le,reponse,digestion,appreciation,contexte_wa,pense_bete,douleurs,retour_url,retour_vu_le',
-  bilans_coach:'bilan_id,pense_bete,contexte_wa,maj_le',
+  bilans_coach:'bilan_id,pense_bete,contexte_wa,maj_le,analyse_claude,analyse_claude_etat,analyse_claude_le',
   coachs:'email',
   consentements:'id,email,objet,version,accepte,cree_le,agent',
   contenus:'cle,mime,donnees,base64,maj_le',
