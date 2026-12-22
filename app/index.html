@@ -3083,9 +3083,9 @@ var LIENS = {
 /* v191 (vidéo de Hugo 04/12 11 h 39) : l'agenda Cal.com intégré restait une page blanche sur iPhone. On ouvre l'agenda dans un nouvel onglet. */
 var AGENDA_INTEGRE = false;
 
-/* Comptes (Supabase, UE). Vide = app ouverte comme avant. La clé anon est publique par conception :
+/* Comptes (Supabase, UE). Vide = app ouverte comme avant. Clé publique par conception (nouveau format « publishable » de Supabase depuis v403) :
    les droits sont dans la base (RLS), voir supabase/schema.sql. */
-var SUPA = { url: 'https://cjxedjshafmjgrkhdaqp.supabase.co', anon: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNqeGVkanNoYWZtamdya2hkYXFwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU2MDczNDcsImV4cCI6MjExMTE4MzM0N30.5jRyeExqCSHBVlK3DL1p0i_I92wos2iNHTknHTtz3Vk' };
+var SUPA = { url: 'https://cjxedjshafmjgrkhdaqp.supabase.co', anon: 'sb_publishable_sXd2wfy1_H2EcDejN0145g_DCqQgqy2' };
 var MOI = {role:'ouvert',email:null,eleve:null};   /* statut de la personne connectée */
 
 var GUIDES = [
