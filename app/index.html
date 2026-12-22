@@ -5068,7 +5068,7 @@ function misPlace(v){var suivi=MOI.role==='eleve'&&(document.body.classList.cont
   else if(v==='suivi'){b.hidden=true}
   else if(v==='demarrer'){b.classList.remove('mis-pli');var d=$('#v-demarrer'),h=$('.page-head',d);if(b.parentNode!==d){if(h)h.after(b);else d.appendChild(b)}var t=$('.mis-t',b);if(t)t.remove();b.hidden=false}
   s1Pose(b)}
-/* v439 (oui de Leni, 22/12) : « Ta première semaine », en première ligne de Mes missions, jusqu'à 14 jours après le début du suivi. Les étapes à cocher restent dans les missions, elles ne sont pas répétées ici. */
+/* v440 (oui de Leni, 22/12) : « Ta première semaine », en première ligne de Mes missions, jusqu'à 14 jours après le début du suivi. Les étapes à cocher restent dans les missions, elles ne sont pas répétées ici. */
 function s1Ok(){var e=MOI.eleve,d=e&&e.date_debut&&String(e.date_debut).slice(0,10);if(MOI.role!=='eleve'||!e||e.qe_ancien||MOI.reserve)return false;return d?jourLocal()<jPlus(d,14):ETAPES.some(function(z){return !done[z.id]})}
 function s1Pose(b){var l=$('.s1-l',b);if(typeof iuLigne!=='function')return;if(!s1Ok()){if(l)l.remove();return}if(l)return;var t=$('.mis-t',b),h=iuLigne('data-s1','Ta première semaine','Ce que tu reçois, ce que tu fais, quand je te réponds').replace('card iu-k','card iu-k s1-l');if(t)t.insertAdjacentHTML('afterend',h);else b.insertAdjacentHTML('afterbegin',h)}
 function s1Ouvre(){var j=jbJour(),li=function(L){return '<dl>'+L.map(function(q){return '<div><dt>'+q[0]+'</dt><dd>'+q[1]+'</dd></div>'}).join('')+'</dl>'},n=document.createElement('div'),z=document.createElement('div');n.className='s1';
@@ -6969,7 +6969,7 @@ function biNotes(x,b){var f=biFen(b),J=(x._sj||[]).filter(function(j){return j.j
   biParse(b.ressenti).tu.forEach(function(t){if(OO_R.test(t.l))return;var k=nrm(t.l),dej=Object.keys(vu).some(function(v){var w=nrm(W[v]||v);return k.indexOf(w)>=0||w.indexOf(k)>=0})||(/diete|adhesiondiete/.test(k)&&b.diete!=null);if(dej||vu['p_'+k])return;
     add('p_'+k,esc(t.l),nb(t.v)+'<small>/'+t.sur+'</small>','note du bilan',t.v<=t.sur&&!/faim/.test(k)?biCouleur(t.v,t.sur,/stress|fatigue|douleur/.test(k)):'')});
   return C.length?'<div class="bi-ns">'+C.join('')+'</div>':'<p class="soft bi-vide">Aucune note cette semaine.</p>'}
-/* v439 (Leni 08/12, oui du 22/12) : jours ON et jours OFF séparés dans le bilan, pour décider de la répartition des calories.
+/* v440 (Leni 08/12, oui du 22/12) : jours ON et jours OFF séparés dans le bilan, pour décider de la répartition des calories.
    Ce que l'élève a noté dans « Ma journée » n'est pas redemandé. Pas de champ en base : les réponses manquantes partent dans ressenti (« Faim, jours OFF : 4 »),
    et faim / énergie de la semaine gardent leur colonne (moyenne des deux, selon le nombre de jours). La satiété notée chaque jour (5 = jamais faim) est retournée en faim. */
 var OO=null,OO_C=[['faim','Faim','faible','forte'],['moral','Moral','au plus bas','au top'],['energie','Énergie','épuisé','en pleine forme'],['plan','Plan suivi','pas du tout','à la lettre']],OO_S='on',OO_R=/^(Faim|Moral|Énergie|Plan suivi), jours (ON|OFF)$/;
