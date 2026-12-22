@@ -1165,4 +1165,34 @@ for(const W of [390,1280]){const p=await b.newPage({viewport:{width:W,height:900
   const all=u.concat(o,o2,o3);if(errs.length)all.push('erreurs JS : '+errs.slice(0,3).join(' | '));
   if(all.length){pb++;log('✗ v258 : '+all.join(' ; '))}else log('✓ v258 : objectifs par type de jour, brouillon et Publier, réglages comme son écran, Fiche allégée, photos dans Bilan, courbes dans Tableau');
   await p.close()}
+/* v396 : Mes élèves, une ligne par élève */
+{const p=await b.newPage({viewport:{width:1440,height:900}});const o=[];p.on('pageerror',e=>o.push('erreur '+e.message));
+  await p.goto('http://localhost:'+PORT+'/');await p.waitForTimeout(700);
+  await p.evaluate(([contenus,eleves,fx])=>{window.LF_TOUT_COACH=0;window.sb=eval('('+fx+')')(contenus,eleves);sb=window.sb;MOI.role='coach';QE_ETAT='fini';MOI.email='x@exemple.com';document.body.dataset.role='coach';if(window.appliquerRole)appliquerRole()},[contenus,ELEVES,faux.toString()]);
+  await p.evaluate(()=>{location.hash='#coach-eleves';route()});await p.waitForTimeout(1500);
+  o.push(...await p.evaluate(async()=>{const o=[],q=s=>document.querySelector(s),qa=s=>[...document.querySelectorAll(s)],w=n=>new Promise(r=>setTimeout(r,n));
+    if(qa('#el396 [data-el]').length!==CO.l.filter(x=>x.actif&&!x.test).length)o.push('il manque des élèves dans la liste');
+    for(const i of ['co-bj','co-alertes','co-jour','co-revoir','co-kpi'])if(document.getElementById(i).offsetParent)o.push(i+' encore affiché');if([...document.querySelectorAll('#co-list>*')].some(e=>e.offsetParent))o.push('ancien tableau encore affiché');
+    const d=q('#el396 [data-el="b@exemple.com"]');if(!d)return ['élève absent de la liste'];if(!/Bilan reçu/.test(d.querySelector('summary').textContent))o.push('bilan reçu pas sur la ligne');
+    d.open=true;await w(60);el396Rendu();if(!q('#el396 [data-el="b@exemple.com"]').open)o.push('la ligne se referme quand la liste se met à jour');
+    if(!/vidéo.*à corriger/.test(q('#el396 [data-el="b@exemple.com"] .el-i').textContent))o.push('vidéo à corriger absente');
+    /* ordre, athlète devant dans son groupe, manquant, inactif, demande d'appel */
+    const L0=CO.l,D0=EL396.dem,x=CO.l.find(y=>y.email==='b@exemple.com'),n=(e,p2)=>Object.assign({},x,{email:e,prenom:e[0].toUpperCase(),_bi:[],_ex:[],_rm:[],_re:[],_mi:[],_sl:[],_sj:[],_me:[],_act:Date.now(),_foBloque:false,date_debut:jourLocal(),_jb:(new Date(jourLocal()+'T12:00:00').getDay()+3)%7,_cy:[]},p2);
+    CO.l=[n('z@x',{}),n('y@x',{reglages:{statut:'prepa'}}),n('m@x',{bascule:true}),n('i@x',{actif:false}),n('t@x',{test:true}),x];EL396.dem=[{id:901,email:'z@x',motif:'point',reponses:{},cree_le:new Date().toISOString()},{id:902,email:'z@x',motif:'point',reponses:{},cree_le:new Date().toISOString()}];el396Rendu();
+    const ord=qa('#el396 [data-el]').map(e=>e.dataset.el).join(' ');if(ord!=='b@exemple.com z@x y@x m@x')o.push('ordre de la liste : '+ord);
+    if(!/Bilan manquant/.test(q('#el396 [data-el="m@x"] summary').textContent))o.push('bilan manquant non signalé');
+    if(!/2 fois/.test(q('#el396 [data-el="z@x"]').textContent))o.push('demandes d\'appel répétées pas regroupées');
+    q('#el396 [data-el-dem="901,902"]').click();await w(200);if(q('#el396 [data-el-dem]'))o.push('« Traité » ne retire pas la demande');
+    q('#el396-c [data-el-c="off"]').click();if(qa('#el396 [data-el]').map(e=>e.dataset.el).join()!=='i@x')o.push('filtre Inactifs');
+    q('#el396-c [data-el-c="ath"]').click();if(qa('#el396 [data-el]').map(e=>e.dataset.el).join()!=='y@x')o.push('filtre Athlètes');
+    q('#el396-c [data-el-c="tous"]').click();q('#co-q').value='m@';q('#co-q').dispatchEvent(new Event('input',{bubbles:true}));await w(120);if(qa('#el396 [data-el]').map(e=>e.dataset.el).join()!=='m@x')o.push('recherche');
+    q('#co-q').value='';CO.l=L0;EL396.dem=D0;el396Rendu();
+    q('#el396 [data-el-vu="b@exemple.com"]').click();await w(200);if(q('#el396 [data-el-vu="b@exemple.com"]'))o.push('« Marquer comme vu » sans effet');AVU={};
+    q('#el396 [data-el-o="nutri"][data-em="b@exemple.com"]').click();await w(400);if(!CPP.node||CPP.ong!=='nutri'||CPP.node.getBoundingClientRect().width<innerWidth-2)o.push('bouton Nutrition : la page de l\'élève ne s\'affiche pas');return o}));
+  await p.close();
+  for(const cl of [0,1]){const m=await b.newPage({viewport:{width:360,height:800}});await m.goto('http://localhost:'+PORT+'/');await m.waitForTimeout(600);
+    await m.evaluate(([contenus,eleves,fx])=>{window.LF_TOUT_COACH=0;window.sb=eval('('+fx+')')(contenus,eleves);sb=window.sb;MOI.role='coach';QE_ETAT='fini';MOI.email='x@exemple.com';document.body.dataset.role='coach';if(window.appliquerRole)appliquerRole()},[contenus,ELEVES,faux.toString()]);
+    await m.evaluate(cl=>{document.body.classList.toggle('clair',!!cl);location.hash='#coach-eleves';route()},cl);await m.waitForTimeout(1200);
+    const r=await m.evaluate(()=>{const o=[];document.querySelectorAll('#el396 [data-el]').forEach(d=>d.open=true);if(document.documentElement.scrollWidth>innerWidth+1)o.push('la liste déborde sur téléphone');document.querySelectorAll('#el396 *').forEach(e=>{const r=e.getBoundingClientRect();if(r.width&&r.right>innerWidth+1)o.push('dépasse : '+e.className)});return o.slice(0,4)});o.push(...r);await m.close()}
+  if(o.length){pb++;log('✗ v396 : '+o.join(' ; '))}else log('✓ v396 : Mes élèves en une ligne par élève (ordre, filtres, recherche, tâches, vu, boutons, téléphone)')}
 log("webhooks Make interceptés (aucun envoyé) : "+(global.HOOKS||0));await b.close();srv.close();log("FIN "+pb);process.exit(pb?1:0)})();
