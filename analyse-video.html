@@ -1,0 +1,155 @@
+<!-- BROUILLON, pas en ligne : « Analyse vidéo complète » (49 €), physique + posing + programme + ébauche de stratégie en une vidéo de 10 à 12 min. Le lien Stripe manque exprès (LIEN en bas) : à créer seulement au go de Leni. À charger par la page guide avec ?g=analyse-video. -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Analyse vidéo complète</title>
+<style>/* Outfit hébergée par l'app, contours fusionnés : la police variable de Google Fonts dessinait mal certaines lettres sur Mac (« a » coupé, Leni 28/11) */@font-face{font-family:'Outfit';font-style:normal;font-weight:400;font-display:swap;src:url(https://app.thelfmethod.com/fonts/outfit-400.woff2) format('woff2')}@font-face{font-family:'Outfit';font-style:normal;font-weight:500;font-display:swap;src:url(https://app.thelfmethod.com/fonts/outfit-500.woff2) format('woff2')}@font-face{font-family:'Outfit';font-style:normal;font-weight:600;font-display:swap;src:url(https://app.thelfmethod.com/fonts/outfit-600.woff2) format('woff2')}@font-face{font-family:'Outfit';font-style:normal;font-weight:700;font-display:swap;src:url(https://app.thelfmethod.com/fonts/outfit-700.woff2) format('woff2')}@font-face{font-family:'Outfit';font-style:normal;font-weight:800;font-display:swap;src:url(https://app.thelfmethod.com/fonts/outfit-800.woff2) format('woff2')}@font-face{font-family:'Outfit';font-style:normal;font-weight:900;font-display:swap;src:url(https://app.thelfmethod.com/fonts/outfit-900.woff2) format('woff2')}</style>
+<style>
+/* THE LF METHOD : pétrole + crème (marque/DA.md). Un seul thème sombre, comme hub.html et potentiel.html.
+   Injectée dans Systeme.io par le chargeur : les styles de html/body sont perdus et la page hôte centre le texte en serif.
+   Donc tout est porté par .lfc (le conteneur) et chaque sélecteur est préfixé par .lfc. */
+body{background:#192E33;margin:0}
+.lfc{
+  --paper:#192E33; --sheet:#213B41; --ink:#EBE3D0; --ink-soft:#AEB9B2; --line:#3A5359; --gold:#D3A55A;
+  --display:"Outfit","Avenir Next","Century Gothic",Arial,sans-serif;
+  --body:Verdana,Geneva,"DejaVu Sans",sans-serif;
+  color-scheme:dark;
+  background:var(--paper);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.6;text-align:left;
+  -webkit-text-size-adjust:100%;overflow-wrap:break-word;
+}
+.lfc *,.lfc *::before,.lfc *::after{box-sizing:border-box}
+.lfc [hidden]{display:none!important}
+.lfc .wrap{max-width:720px;margin:0 auto;padding:0 16px 64px}
+.lfc p,.lfc li,.lfc span,.lfc div,.lfc b{font-family:inherit;text-align:inherit}
+.lfc h1,.lfc h2{font-family:var(--display);line-height:1.1;text-wrap:balance;margin:0;color:var(--ink);text-align:left}
+.lfc h1{font-weight:800;font-size:clamp(32px,8vw,48px);text-transform:uppercase;letter-spacing:.02em}
+.lfc h1 .prix{color:var(--gold);white-space:nowrap}
+.lfc h2{font-weight:700;font-size:22px;text-transform:uppercase;letter-spacing:.04em;margin-bottom:14px}
+.lfc p{margin:0;max-width:65ch;color:inherit}
+.lfc a{color:var(--ink);text-decoration-color:var(--gold);text-underline-offset:3px}
+.lfc :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.lfc .top{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:18px 0;border-bottom:2px solid var(--ink)}
+.lfc .brand{font-family:var(--display);font-weight:600;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+.lfc .hero{display:grid;gap:14px;padding:34px 0 30px}
+.lfc .lead{font-size:17px;color:var(--ink)}
+.lfc section{padding:28px 0;border-top:1px solid var(--line)}
+.lfc ul.liste{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.lfc ul.liste li{padding-left:26px;position:relative}
+.lfc ul.liste li::before{content:"";position:absolute;left:3px;top:.6em;width:10px;height:10px;border-radius:2px;background:var(--gold)}
+.lfc ul.non li::before{background:none;border:2px solid var(--ink-soft);border-radius:50%}
+.lfc .etapes{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:0;padding:0;list-style:none;counter-reset:e}
+.lfc .etapes li{counter-increment:e;background:var(--sheet);border:1px solid var(--line);border-radius:10px;padding:14px;min-width:0}
+.lfc .etapes li::before{content:counter(e);display:block;font:800 28px/1 var(--display);color:var(--gold);margin-bottom:6px}
+.lfc .etapes b{display:block;font-family:var(--display);font-weight:700}
+.lfc .etapes span{color:var(--ink-soft);font-size:14px}
+.lfc .onglets{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.lfc .onglets button{font:600 14px var(--body);padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.lfc .onglets button[aria-selected="true"]{background:var(--gold);color:#10201F;border-color:var(--gold)}
+.lfc .poses{background:var(--sheet);border:1px solid var(--line);border-radius:10px;padding:18px}
+.lfc .poses ol{margin:0;padding-left:22px;display:grid;gap:4px}
+.lfc .galerie{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;margin-top:16px}
+.lfc .galerie figure{margin:0;min-width:0}
+.lfc .galerie img{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;border-radius:8px;background:var(--paper)}
+.lfc .galerie figcaption{font-size:12px;color:var(--ink-soft);margin-top:4px;line-height:1.3}
+.lfc .note{color:var(--ink-soft);font-size:14px;margin-top:12px}
+.lfc .paiement{background:var(--ink);color:#192E33;border-radius:14px;padding:26px 22px;display:grid;gap:12px}
+.lfc .paiement h2{color:#192E33;margin:0}
+.lfc .cta{display:block;text-align:center;font:700 18px var(--display);padding:15px 22px;border-radius:10px;background:#192E33;color:var(--ink);text-decoration:none}
+.lfc .petit{font-size:13px;color:#3A5359}
+.lfc .duree{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.lfc .duree li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;background:var(--sheet);border:1px solid var(--line);border-radius:10px;padding:14px;align-items:start}
+.lfc .duree .m{font:800 26px/1 var(--display);color:var(--gold)}
+.lfc .duree .m small{display:block;font:500 12px/1.3 var(--body);color:var(--ink-soft);margin-top:3px}
+.lfc .duree b{display:block;font-family:var(--display);font-weight:700;font-size:17px}
+.lfc .duree span.t{color:var(--ink-soft);font-size:14px}
+.lfc .deux{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.lfc .deux>div{border:1px solid var(--line);border-radius:10px;padding:18px}
+.lfc .deux>div.oui{background:var(--sheet);border-color:var(--gold)}
+.lfc .deux h3{font:700 18px/1.2 var(--display);margin:0 0 12px;color:var(--ink)}
+.lfc .galerie.trois{grid-template-columns:repeat(3,minmax(0,1fr));max-width:420px}
+.lfc .cta[aria-disabled="true"]{opacity:.55;cursor:default}
+.lfc .signature{color:var(--ink-soft);font-size:14px;margin-top:16px}
+</style>
+
+<div class="lfc" id="lfc">
+<div class="wrap">
+  <div class="top"><span class="brand">THE LF METHOD</span><span class="brand">Analyse</span></div>
+
+  <div class="hero">
+    <h1>Analyse vidéo complète <span class="prix">49 €</span></h1>
+    <p class="lead">Tu m'envoies tes photos, tes poses et ton programme. Je te renvoie une vidéo de 10 à 12 minutes où je regarde tout ensemble et je te dis par quoi commencer.</p>
+  </div>
+
+  <section>
+    <h2>Ce qu'il y a dans ta vidéo</h2>
+    <ol class="duree">
+      <li><div class="m">3<small>min</small></div><div><b>Ton physique</b><span class="t">Tes points forts, tes points faibles et ce que je viserais en premier.</span></div></li>
+      <li><div class="m">3<small>min</small></div><div><b>Ton posing</b><span class="t">Tes 4 côtés et 2 poses de ton choix : ce qui marche et la correction la plus utile.</span></div></li>
+      <li><div class="m">3<small>min</small></div><div><b>Ton programme d'entraînement</b><span class="t">Ta répartition, ton volume et tes exercices : ce que je garde, ce que je change et pourquoi.</span></div></li>
+      <li><div class="m">3<small>min</small></div><div><b>Ton ébauche de stratégie</b><span class="t">Tes 3 priorités dans l'ordre, et la direction pour les prochains mois.</span></div></li>
+    </ol>
+    <p class="note">Tu gardes la vidéo et tu la revois quand tu veux. Elle arrive sous 72 h, une fois que j'ai tout reçu.</p>
+  </section>
+
+  <section>
+    <h2>La différence avec l'analyse gratuite</h2>
+    <div class="deux">
+      <div><h3>Gratuite, en DM</h3><ul class="liste non"><li>Ton physique seulement</li><li>Ta priorité n°1</li><li>Une vidéo courte</li></ul></div>
+      <div class="oui"><h3>Complète, 49 €</h3><ul class="liste"><li>Physique, posing et programme</li><li>Tes 3 priorités, dans l'ordre</li><li>Une ébauche de stratégie</li></ul></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Pour qui</h2>
+    <ul class="liste">
+      <li>Tu t'entraînes sérieusement, tu te coaches seul et tu veux un avis extérieur.</li>
+      <li>Tu penses à une première compète et tu veux savoir où tu en es.</li>
+      <li>Tu veux voir comment je travaille avant de t'engager dans un suivi.</li>
+    </ul>
+    <p class="note">Réservé aux personnes majeures.</p>
+  </section>
+
+  <section>
+    <h2>Ce que ce n'est pas</h2>
+    <ul class="liste non">
+      <li>Pas un suivi : pas de bilans, pas de messages après la vidéo.</li>
+      <li>Je ne t'écris pas un nouveau programme ni une diète : je corrige celui que tu as.</li>
+      <li>Pas un avis médical : pour une douleur ou une blessure, vois un professionnel de santé.</li>
+    </ul>
+    <p class="note">Si tu rejoins l'accompagnement dans les 30 jours, les 49 € sont déduits.</p>
+  </section>
+
+  <section>
+    <h2>Ce que tu m'envoies</h2>
+    <ul class="liste">
+      <li>3 photos en short ou en slip, haut et bas du corps visibles : face, profil, dos.</li>
+      <li>Une vidéo de tes 4 côtés et de 2 poses. Les placements sont dans mon <a href="https://lfauconnier27.systeme.io/5e2d6ea8?g=posing&amp;source=analyse-video" target="_blank" rel="noopener">guide posing gratuit</a>.</li>
+      <li>Ton programme actuel : une capture, une photo ou un Sheet, avec tes séries et tes charges.</li>
+      <li>En quelques lignes : ton objectif, ton âge, ta taille, ton poids, depuis quand tu t'entraînes et ce qui te bloque.</li>
+    </ul>
+    <div class="galerie trois"><figure><img src="https://raw.githubusercontent.com/lenimen/lf-guide/main/media/posing/mp-face.jpg" alt="Leni, face" loading="lazy" width="480" height="853"><figcaption>Face</figcaption></figure><figure><img src="https://raw.githubusercontent.com/lenimen/lf-guide/main/media/posing/mp-profil-1.jpg" alt="Leni, profil" loading="lazy" width="480" height="853"><figcaption>Profil</figcaption></figure><figure><img src="https://raw.githubusercontent.com/lenimen/lf-guide/main/media/posing/mp-dos.jpg" alt="Leni, dos" loading="lazy" width="480" height="853"><figcaption>Dos</figcaption></figure></div>
+    <p class="note">Pas de posing ? Dis-le-moi, je passe plus de temps sur ton programme.</p>
+  </section>
+
+  <section>
+    <h2>Tes images</h2>
+    <p>Elles servent uniquement à ton analyse. Si tu es d'accord pour que je m'en serve comme exemple dans mon contenu, tu le choisis au paiement : oui, oui avec le visage flouté, ou non. Ça ne change rien à ta vidéo.</p>
+  </section>
+
+  <section>
+    <div class="paiement">
+      <h2>Analyse vidéo complète · 49 €</h2>
+      <a class="cta" id="lfc-payer" aria-disabled="true">Paiement pas encore ouvert</a>
+      <p class="petit">Un seul paiement, sécurisé par Stripe. Après, tu m'envoies tout en DM Instagram (@leni_fit_).</p>
+      <p class="petit">En payant, tu me demandes de commencer sans attendre la fin des 14 jours de rétractation. Tu peux annuler tant que ta vidéo n'est pas livrée, plus après.</p>
+    </div>
+    <p class="signature">Leni Fauconnier, coach et compétiteur naturel. 1er Men's Physique junior à la Cornetto Cup 2025 (BIFBB), 4e junior bodybuilding au WNBF Belgium 2024.</p>
+  </section>
+</div>
+</div>
+
+<script>
+(function(){
+  var LIEN=''; /* lien Stripe : à remplir seulement quand Leni dit go */
+  var b=document.getElementById('lfc-payer');
+  if(LIEN){b.href=LIEN;b.target='_blank';b.rel='noopener';b.removeAttribute('aria-disabled');b.textContent='Je réserve mon analyse'}
+})();
+</script>
