@@ -1743,4 +1743,19 @@ for(const W of [390,1280]){const p=await b.newPage({viewport:{width:W,height:900
     const P=me.map(m=>({d:m.jour,v:m.poids}));for(const [k,f] of [['courbe',()=>courbe(P,'Tour de taille')],['courbe2',()=>courbe2(P,'Poids','kg')],['courbePoids',()=>courbePoids(x)],['courbe courte',()=>courbe(P.slice(-2),'Bras')]]){let t='';try{t=f()}catch(e){o.push(k+' '+e.message)}h.innerHTML=t;mesure(k)}
     return {o:[...new Set(o)],n}});o.push(...r.o);if(r.n<20)o.push('seulement '+r.n+' graphiques vus');
   await p.screenshot({path:path.join(OUT,'v423-graphiques-'+W+'.png')});await p.close();if(o.length){pb++;log('✗ v423 graphiques '+W+' ('+r.n+' vus) : '+o.slice(0,25).join(' ; '))}else log('✓ v423 graphiques '+W+' : '+r.n+' tracés, tous dans leur cadre')}
+/* v424 : micronutriments des aliments du plan lus par leur nom */
+for(const W of [390,1280]){const p=await b.newPage({viewport:{width:W,height:900}}),o=[];p.on('pageerror',e=>o.push('erreur '+e.message));await p.goto('http://localhost:'+PORT+'/');await p.waitForTimeout(600);
+  await p.evaluate(([fx,c,e])=>{window.sb=eval('('+fx+')')(c,e);MOI={connu:true,email:'coach@x.com',role:'coach',eleve:null};document.body.dataset.role='coach'},[faux.toString(),contenus,ELEVES]);await p.waitForTimeout(500);
+  o.push(...await p.evaluate(async()=>{const o=[];await microCharge();if(!LF_N||!LF_N.p)return ['liste absente'];
+    Object.keys(LF_N.p).forEach(n=>{const v=LF_N.p[n],a=typeof v==='string'?LF_N.a[v]:v;if(!Array.isArray(a)||a.length!==LF_N.k.length)o.push('valeurs de '+n)});
+    const L=n=>Object.assign({code:'plan:z1',qte:200,kcal:100,p:1,g:1,l:1,coche:true},n),e=L({nom:'épinards ',nut:null}),av=JSON.stringify(e),d=microDe(e),i=LF_N.k.indexOf('mg'),r=LF_N.p['Épinards'],r100=(typeof r==='string'?LF_N.a[r]:r)[i];
+    if(!d||Math.abs(d.mg-r100*2)>.01)o.push('épinards : '+JSON.stringify(d));if(JSON.stringify(e)!==av)o.push('ligne modifiée');
+    if(microDe(L({nom:'Épinards',nut:{mg:1}})).mg!==1||microDe(L({nom:'Épinards',nut:{mg:1}})).k!=null)o.push('valeurs existantes complétées');
+    const w=microDe(L({nom:'Épinards',nut:{eau_ml:50}}));if(w.eau_ml!==50||!(w.mg>0))o.push('eau perdue');
+    if(microDe(L({nom:'Épinards',code:null})))o.push('hors plan');if(microDe(L({nom:'Aliment inconnu'})))o.push('inconnu');if(microDe(L({nom:'Épinards',qte:0})))o.push('sans quantité');
+    const J=[e,L({nom:'Rice Krispies'}),L({nom:'Whey'}),L({nom:'Épinards',coche:false})],t=jaTot(J);if(t.nl!==3||t.ne!==1||t.nc.mg!==2||t.kcal!==300)o.push('total '+JSON.stringify([t.nl,t.ne,t.nc.mg,t.kcal]));
+    const pr={sexe:'h',naissance:'1998-01-01'},jl=J.map(z=>Object.assign({jour:jourLocal()},z)),h=mi7Rendu({email:'m@x',_pg:[]},pr,jl);if(!/1 aliment estimé d'après un produit proche/.test(h))o.push('coach : estimation absente');if(!/mi8-g/.test(h))o.push('jauges');
+    JA.pr=pr;JA.prEd=false;const h2=jaDet(t,{kcal:2500});if(!/1 aliment estimé/.test(h2)||!/2\/3 aliments/.test(h2))o.push('élève : estimation ou couverture absente');
+    const z=document.createElement('main');z.id='z424';z.style.cssText='padding:80px 16px 16px';z.innerHTML=h2+h;z.querySelector('details').open=true;document.body.appendChild(z);[...document.body.children].forEach(c=>{if(c!==z&&!/STYLE|SCRIPT/.test(c.tagName))c.style.display='none'});if(document.documentElement.scrollWidth>innerWidth+1)o.push('déborde');return o}));
+  await p.screenshot({path:path.join(OUT,'v424-micro-'+W+'.png'),fullPage:true});await p.close();if(o.length){pb++;log('✗ v424 micronutriments '+W+' : '+o.join(' ; '))}else log('✓ v424 micronutriments '+W+' : lus par le nom, rien de modifié, estimation dite, élève et coach')}
 log("webhooks Make interceptés (aucun envoyé) : "+(global.HOOKS||0));await b.close();srv.close();log("FIN "+pb);process.exit(pb?1:0)})();
