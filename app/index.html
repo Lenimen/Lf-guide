@@ -1629,6 +1629,7 @@ body #toast{color:#192E33;width:max-content;max-width:min(calc(100vw - 32px),460
 .fc-o{display:grid;gap:10px;margin:10px 0}.fc-l{display:grid}.fc-l button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center;min-height:52px;padding:10px 0;border:0;border-top:1px solid var(--filet);background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}.fc-l b,.fc-l small{overflow-wrap:anywhere}.fc-l small{color:var(--doux);font-size:13px}
 #fc-tout{width:auto;margin-top:12px}
 @media(max-width:480px){.fc-f fieldset{grid-template-columns:minmax(0,1fr)}}
+.soc450{display:grid;gap:4px;justify-items:start}.soc450 p{white-space:pre-line}.soc450 span{color:var(--doux)}.soc450 .btn{margin-top:6px}
 /* v410 fiche administrative fin */
 /* v393 : onglet Vidéos de la fiche, vert lisible sur le crème, photo à recharger */
 .vf393-n{font-style:normal;font-size:11px;font-weight:700;min-width:18px;height:18px;line-height:18px;border-radius:9px;padding:0 5px;box-sizing:border-box;text-align:center;background:#E8853A;color:#192E33;margin-left:auto}
@@ -4579,6 +4580,9 @@ function rgEcrit(oui){return sb.from('consentements').insert({email:MOI.email,ob
    Leni 02/12 : nouveaux élèves seulement ; eleves.qe_ancien = arrivés avant (réponses Fitbrothers reprises par outils/app-lf/import/qe-depuis-fitbrothers.py après leur accord santé). */
 var QE_OUVERT=true,QE_V=1,QE_R={},QE_I=0,QE_ETAT=null;
 var QE_J=['Lu','Ma','Me','Je','Ve','Sa','Di'],QE_F=function(){return QE_R.sexe==='Femme'};
+var QE_SOC=function(){return QE_R.payeur==='Ma société'};
+/* numéro d'entreprise belge : 10 chiffres, les 2 derniers = 97 moins le reste des 8 premiers. Rend 0123.456.789, ou '' s'il est faux */
+function qeBce(v){var n=String(v||'').replace(/^\s*BE/i,'').replace(/[\s.\-]/g,'');if(/^\d{9}$/.test(n))n='0'+n;return /^[01]\d{9}$/.test(n)&&97-(+n.slice(0,8))%97===+n.slice(8)?n.slice(0,4)+'.'+n.slice(4,7)+'.'+n.slice(7):''}
 var QE_MAT=['Haltères','Barres et disques','Rack à squat','Smith machine','Banc réglable','Poulies (vis-à-vis)','Presse à cuisses','Hack squat','Leg extension','Leg curl','Pendulum ou belt squat','Hip thrust (machine)','Abducteurs, adducteurs','Développé (machine)','Rowing (machine)','Tirage vertical','Pec deck','Élévations latérales (machine)','Mollets (machine)','Élastiques','Kettlebells','Cardio (tapis, vélo, stairmaster)'];
 var QE_MUS=['Pectoraux','Dos','Épaules','Biceps','Triceps','Avant-bras','Abdos','Fessiers','Quadriceps','Ischios','Adducteurs','Mollets'];
 var QE=[
@@ -4619,6 +4623,17 @@ var QE=[
   ['appetitMatin','De l\'appétit le matin ?','choix',['Oui, facilement','Pas vraiment','Non, jamais']],['nbRepas','Repas possibles par jour','choix',['2','3','4','5','6']],
   ['hydra','Eau par jour','num',{u:'L'}],['adore','Aliments que tu adores','txt'],['refuse','Aliments que tu détestes ou refuses de manger','txt',{opt:1}],
   ['complements','Compléments que tu prends','txt',{opt:1}],['troisJours','Ce que tu as mangé ces 3 derniers jours','long',{ph:'En gros, repas par repas. Pas besoin de peser.'}]]},
+ /* v450 (Leni 22/12) : l'élève qui paie avec sa société donne ici ce qu'il faut pour le contrat et la facture */
+ {t:'Ton contrat et tes factures',d:'Pour les mettre au bon nom.',q:[
+  ['payeur','Qui paie ton accompagnement ?','choix',['Moi, à titre personnel','Ma société']],
+  ['socNom','Nom et forme de la société','txt',{si:QE_SOC,ph:'Ex. Dupont SRL',aide:'Si tu as déjà reçu un contrat à ton nom, préviens Leni avant de le signer.'}],
+  ['socPays','Pays de la société','choix',['Belgique','France','Autre pays'],{si:QE_SOC}],['socPaysNom','Quel pays ?','txt',{si:function(){return QE_SOC()&&QE_R.socPays==='Autre pays'}}],
+  ['socBce','Numéro d\'entreprise (BCE)','txt',{si:function(){return QE_SOC()&&QE_R.socPays==='Belgique'},ph:'Ex. 0123.456.789',aide:'10 chiffres, avec ou sans le « BE ».',verif:function(v){return qeBce(v)?'':'Ce numéro d\'entreprise n\'est pas valide. Vérifie les 10 chiffres.'}}],
+  ['socNum','Numéro d\'entreprise ou de TVA','txt',{si:function(){return QE_SOC()&&!!QE_R.socPays&&QE_R.socPays!=='Belgique'},ph:'Ex. SIRET ou numéro de TVA'}],
+  ['socTva','Ta société est assujettie à la TVA ?','choix',['Oui','Non','Je ne sais pas'],{si:QE_SOC}],
+  ['socAdr','Adresse du siège','long',{si:QE_SOC,ph:'Rue et numéro, code postal, ville'}],
+  ['socSigne','Prénom et nom de la personne qui signe pour la société','txt',{si:QE_SOC}],['socFonction','Sa fonction','txt',{si:QE_SOC,ph:'Ex. gérant, administratrice'}],
+  ['socMail','E-mail pour recevoir les factures','txt',{si:QE_SOC,verif:function(v){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim())?'':'Cet e-mail n\'est pas complet.'}}]]},
  {t:'Ton point de départ',d:'Tes photos restent privées : seuls toi et Leni les voyez.',q:[
   /* v421 (Leni 07/12) : Lifestyle ou Compétiteur, puis la catégorie ; une case par pose avec l'exemple, pour un « avant » sur chaque pose */
   ['photosType','Tes photos de départ','choix',['Lifestyle','Compétiteur'],{aide:'Compétiteur : tu ajoutes les poses de ta catégorie, posing compris.'}],
@@ -4654,9 +4669,10 @@ function qeRendu(){var o=$('#qe');if(!o)return;var sec=QE[QE_I],n=QE.length,der=
 function qeManque(sec){var m=[];qeQs(sec).forEach(function(q){var k=q[0],ty=q[2],o=qeOpt(q),v=QE_R[k];if(o.opt)return;
   if(ty==='photos'){var P=QE_R.photos||{};if(['face','dos','profil-d','profil-g'].some(function(x){return !P[x]}))m.push(k);return}
   if(ty==='oui'){if(!v||(v==='Oui'&&!String(QE_R[k+'_d']||'').trim()))m.push(k);return}
-  if(Array.isArray(v)?!v.length:!String(v==null?'':v).trim())m.push(k);else if(ty==='num'&&!(parseFloat(String(v).replace(',','.'))>0))m.push(k)});return m}
+  if(Array.isArray(v)?!v.length:!String(v==null?'':v).trim())m.push(k);else if(ty==='num'&&!(parseFloat(String(v).replace(',','.'))>0)||o.verif&&o.verif(String(v)))m.push(k)});return m}
 function qeLocal(){try{localStorage.setItem('lf-qe-'+MOI.email,JSON.stringify({r:qePropre(),i:QE_I}))}catch(x){}}
-function qePropre(){var r={};for(var k in QE_R)if(!/^_(up|url)_/.test(k))r[k]=QE_R[k];return r}
+/* une réponse société qui ne s'applique plus (retour à « Moi », autre pays) ne part pas en base */
+function qePropre(){var r={},non={};QE.forEach(function(s){s.q.forEach(function(q){var o=qeOpt(q);if(/^soc/.test(q[0])&&!o.si())non[q[0]]=1})});for(var k in QE_R)if(!/^_(up|url)_/.test(k)&&!non[k])r[k]=QE_R[k];if(r.socBce)r.socBce=qeBce(r.socBce)||r.socBce;return r}
 function qeSauve(fin){var o={email:MOI.email,reponses:Object.assign(qePropre(),{_v:QE_V}),etape:QE_I,maj:new Date().toISOString()};if(fin)o.fini_le=o.maj;return sb.from('questionnaires').upsert(o).then(function(r){if(r&&r.error)throw r.error})}
 function qeNum(v){var x=parseFloat(String(v||'').replace(',','.'));return x>0?x:null}
 function qeFin(){var R=QE_R,pn={email:MOI.email,sexe:R.sexe==='Femme'?'f':'h',naissance:R.naissance||null,taille_cm:Math.round(qeNum(R.taille)||0)||null,regime:{'Végétarien':'vege','Vegan':'vegan'}[R.regime]||'omni',etat:{'Enceinte':'enceinte','J\'allaite':'allaite'}[R.etat]||'aucun',regles_abondantes:R.regles==='Oui',maj:new Date().toISOString()};
@@ -4666,13 +4682,13 @@ function qeFin(){var R=QE_R,pn={email:MOI.email,sexe:R.sexe==='Femme'?'f':'h',na
   return sb.from('profil_nutri').upsert(pn).then(q0).then(function(){if(!(po>30&&po<300))return;return sb.from('mesures').select('id').eq('email',MOI.email).eq('jour',auj).then(function(r){q0(r);if(r&&r.data&&r.data.length)return;return sb.from('mesures').insert({email:MOI.email,jour:auj,poids:po,heure:new Date().toTimeString().slice(0,5)}).then(q0)})}).then(function(){if(R.jourBilan==='Mercredi'||R.jourBilan==='Dimanche'){var jb=R.jourBilan==='Mercredi'?3:0;store('lf-jb:'+MOI.email,String(jb));return sb.from('reglages').upsert({email:MOI.email,jour_bilan:jb,maj_le:new Date().toISOString()}).then(q0)}}).then(function(){return qeSauve(true)}).then(function(){JA.pr=pn;try{localStorage.removeItem('lf-qe-'+MOI.email)}catch(x){}})}
 document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('#qe [data-qk][data-qv],#qe [data-qe]');if(!t)return;
   if(t.hasAttribute('data-qv')){var k=t.getAttribute('data-qk'),v=t.getAttribute('data-qv');if(t.hasAttribute('data-qm')){var a=(QE_R[k]||[]).slice(),i=a.indexOf(v);if(i<0)a.push(v);else a.splice(i,1);QE_R[k]=a;t.classList.toggle('on',i<0);t.setAttribute('aria-pressed',i<0);if(k==='prioMuscles'||k==='photosCat'){var yo=$('.qe-boite').scrollTop;qeRendu();$('.qe-boite').scrollTop=yo;var fo=$$('#qe [data-qk="'+k+'"]').filter(function(z){return z.getAttribute('data-qv')===v})[0];if(fo)fo.focus({preventScroll:true})}}
-    else{QE_R[k]=v;var rr=k==='sexe'||k==='photosType'||t.closest('.qe-q').querySelector('textarea')||v==='Oui';if(rr){var y=$('.qe-boite').scrollTop;qeRendu();$('.qe-boite').scrollTop=y;var ta=v==='Oui'&&$('#qe [data-qk="'+k+'_d"]');if(ta)ta.focus()}else{$$('.qe-c[data-qk="'+k+'"]',t.parentNode).forEach(function(b){b.classList.toggle('on',b===t);b.setAttribute('aria-pressed',b===t)})}}
+    else{QE_R[k]=v;var rr=k==='sexe'||k==='photosType'||k==='payeur'||k==='socPays'||t.closest('.qe-q').querySelector('textarea')||v==='Oui';if(rr){var y=$('.qe-boite').scrollTop;qeRendu();$('.qe-boite').scrollTop=y;var ta=v==='Oui'&&$('#qe [data-qk="'+k+'_d"]');if(ta)ta.focus()}else{$$('.qe-c[data-qk="'+k+'"]',t.parentNode).forEach(function(b){b.classList.toggle('on',b===t);b.setAttribute('aria-pressed',b===t)})}}
     var qq=t.closest('.qe-q');if(qq)qq.classList.remove('ko');qeLocal();return}
   var act=t.getAttribute('data-qe'),er=$('#qe-err');
   if(act==='prec'){QE_I=Math.max(0,QE_I-1);qeRendu();return}
   if(act==='suiv'){var m=qeManque(QE[QE_I]);$$('#qe .qe-q.ko').forEach(function(x){x.classList.remove('ko')});
     if(Object.keys(QE_R).some(function(k){return /^_up_/.test(k)&&QE_R[k]})){er.textContent='Attends la fin de l\'envoi du fichier.';er.hidden=false;return}
-    if(m.length){m.forEach(function(k){var q=$('#qe [data-qq="'+k+'"]');if(q)q.classList.add('ko')});er.textContent=m.length>1?'Il manque '+m.length+' réponses (en orange).':'Il manque une réponse (en orange).';er.hidden=false;var q0=$('#qe .qe-q.ko');if(q0)q0.scrollIntoView({block:'center',behavior:'smooth'});return}
+    if(m.length){m.forEach(function(k){var q=$('#qe [data-qq="'+k+'"]');if(q)q.classList.add('ko')});var fx=qeQs(QE[QE_I]).filter(function(q){return m.length===1&&q[0]===m[0]&&qeOpt(q).verif&&String(QE_R[q[0]]||'').trim()})[0];er.textContent=fx?qeOpt(fx).verif(String(QE_R[fx[0]])):m.length>1?'Il manque '+m.length+' réponses (en orange).':'Il manque une réponse (en orange).';er.hidden=false;var q0=$('#qe .qe-q.ko');if(q0)q0.scrollIntoView({block:'center',behavior:'smooth'});return}
     t.disabled=true;var der=QE_I===QE.length-1;
     if(!der){QE_I++;qeSauve(false).catch(function(){});qeLocal();qeRendu();return}
     qeFin().then(function(){QE_ETAT='fini';var o=$('#qe');o.innerHTML='<div class="qe-boite qe-merci"><h2>Merci, c\'est envoyé</h2><p>Leni lit tes réponses et s\'en sert pour ton programme et ta diète.</p><button type="button" class="btn" data-qe="ok">Accéder à l\'app</button></div>'},function(){t.disabled=false;er.textContent='Pas envoyé (connexion ?). Tes réponses sont gardées, réessaie dans un instant.';er.hidden=false});return}
@@ -12330,7 +12346,7 @@ window.addEventListener('hashchange',function(){iuFerme();if(!/^#suivi-/.test(lo
 /* ===== v410 : fiche administrative (contact, facturation, étape, suite), table fiches_coach lisible par le coach seul.
    Une fiche n'ouvre aucun accès et ne prévient personne : les anciens élèves et ceux qui n'ont pas de compte n'existent qu'ici.
    Les dates d'un élève inscrit restent dans eleves (Contrat et dates), ses échéances dans paiements. ===== */
-var FC410={l:null,p:null,ko:0,q:'',et:'',
+var FC410={s:{},l:null,p:null,ko:0,q:'',et:'',
   ET:[['paye','Payé'],['onboarding','Onboarding'],['dossier_attente','Dossier en attente'],['dossier_complet','Dossier complet'],['plans','Plans à faire'],['setup_a_faire','Setup à faire'],['setup_termine','Setup terminé'],['pret','Prêt à démarrer'],['actif','Actif'],['attente','En pause'],['termine','Terminé']],
   MO:[['virement','Virement'],['stripe','Carte (Stripe)'],['paypal','PayPal'],['wero','Wero'],['cash','Espèces'],['gratuit','Gratuit']],
   CH:[['dimanche','Dimanche'],['mercredi','Mercredi']],TE:[['a_demander','À demander'],['oui','Oui'],['non','Non']],
@@ -12349,9 +12365,16 @@ function fc410De(em){return (FC410.l||[]).filter(function(f){return f.email===em
 function fc410Eleve(em){return em?(CO.l||[]).filter(function(x){return x.email===em})[0]:null}
 function fc410Resume(f){var T=[f.nom_complet,f.telephone?'+'+f.telephone:'',fc410Lib(FC410.ET,f.etape),f.tarif!=null?euros(f.tarif)+(f.moyen?' par '+fc410Lib(FC410.MO,f.moyen).toLowerCase():''):fc410Lib(FC410.MO,f.moyen),f.renouvellement?'renouvellement le '+fc410Date(f.renouvellement):''].filter(Boolean).join(' · ');
   return '<p>'+esc(T)+'</p>'+(f.prochaine_action?'<p class="soft">À suivre'+(f.prochaine_action_le?' le '+fc410Date(f.prochaine_action_le):'')+' : '+esc(f.prochaine_action)+'</p>':'')}
+/* v450 : la société donnée au questionnaire d'entrée, à reprendre dans le contrat et la facture (lue dans questionnaires, jamais recopiée seule) */
+function soc450(em){if(!em||em in FC410.s)return FC410.s[em]||null;FC410.s[em]=null;
+  sb.from('questionnaires').select('reponses').eq('email',em).maybeSingle().then(function(r){if(!r||r.error){delete FC410.s[em];return}var R=r.data&&r.data.reponses;if(R&&R.payeur==='Ma société'){FC410.s[em]=R;fc410Pose()}},function(){delete FC410.s[em]});return null}
+function soc450Lignes(R){return [['Société',R.socNom],['Siège',[R.socAdr,R.socPays==='Autre pays'?R.socPaysNom:R.socPays].filter(Boolean).join(', ')],['Numéro d\'entreprise',R.socBce||R.socNum],['Assujettie à la TVA',R.socTva],['Signataire',[R.socSigne,R.socFonction].filter(Boolean).join(', ')],['E-mail pour les factures',R.socMail]].filter(function(l){return l[1]})}
+function soc450Html(em){var R=soc450(em);return R?'<div class="soc450"><b>Paie avec sa société</b>'+soc450Lignes(R).map(function(l){return '<p><span>'+l[0]+'</span> '+esc(l[1])+'</p>'}).join('')+'<button type="button" class="btn ghost small" data-soc450="'+esc(em)+'">Copier pour le contrat et la facture</button></div>':''}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-soc450]'),R=b&&FC410.s[b.getAttribute('data-soc450')];if(!R)return;
+  try{navigator.clipboard.writeText(soc450Lignes(R).map(function(l){return l[0]+' : '+l[1]}).join('\n')).then(function(){toast('Copié')},function(){toast('Copie impossible ici')})}catch(x){toast('Copie impossible ici')}});
 function fc410Bloc(em){var f=fc410De(em);if(FC410.ko)return '<p class="soft">La fiche administrative ne s\'est pas chargée.</p><button type="button" class="btn ghost small" data-fc-re>Réessayer</button>';
   if(!FC410.l)return '<p class="soft">Chargement de la fiche…</p>';
-  return (f?fc410Resume(f):'<p class="soft">Coordonnées, facturation et étape : rien de noté.</p>')+co416Html(em)+'<button type="button" class="btn ghost small" data-fc-mod="'+esc(em)+'">'+(f?'Modifier':'Remplir la fiche')+'</button>'}
+  return (f?fc410Resume(f):'<p class="soft">Coordonnées, facturation et étape : rien de noté.</p>')+soc450Html(em)+co416Html(em)+'<button type="button" class="btn ghost small" data-fc-mod="'+esc(em)+'">'+(f?'Modifier':'Remplir la fiche')+'</button>'}
 function fc410Pose(){$$('[data-fc410]').forEach(function(n){n.innerHTML=fc410Bloc(n.getAttribute('data-fc410'))});fc410Rendu()}
 /* la fenêtre commune : le nœud vit dans la page ouverte et disparaît avec elle */
 function fc410Fenetre(titre,n){iuFerme();var h=CPP.node&&CPP.node.isConnected?CPP.node:$('#v-coach');h.appendChild(n);iuOuvre(titre,[n],null,function(){n.remove()})}
