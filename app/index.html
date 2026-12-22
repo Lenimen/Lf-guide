@@ -1545,6 +1545,12 @@ body.clair .el-g.w{color:#8F4712}body.clair .el-g.ok{color:#23672F}body.clair .e
 .tl2-ph{overflow:clip}.tl2-ph>b,.tl2-ph>span:not(.tl2-grip):not(.tl2-pc){position:sticky;left:8px;width:max-content;max-width:100%}.tl2-ph>span:not(.tl2-grip):not(.tl2-pc){display:block}
 body[data-role=coach]:not(.clair) .tl2-ph.tl2-est{color:#EBE3D0;border-color:color-mix(in srgb,var(--c) 55%,#fff)}
 /* v397 fin */
+/* v398 : bilan sous les yeux dans l'éditeur de plan, plus de zoom au double tap */
+html{touch-action:manipulation}
+.bl-w:empty{display:none}.bl398{border:1px solid var(--filet);border-radius:14px;background:var(--carte);padding:10px 14px;margin:0 0 14px}.bl398{--bso:#2E7D4F;--bsm:#C07A2C;--bsb:#B0352B}body[data-role=coach]:not(.clair) .bl398{--bso:#83C78B;--bsm:#E8B48A;--bsb:#EC8577}.bl-v i.bs-ok{background:var(--bso)}.bl-v i.bs-moy{background:var(--bsm)}.bl-v i.bs-bas{background:var(--bsb)}.bl398>summary{cursor:pointer;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}.bl398>summary small{color:var(--doux);font-size:13px}
+.bl-v{display:flex;flex-wrap:wrap;gap:10px 22px;margin:10px 0 8px}.bl-v span{display:grid;gap:1px}.bl-v small{font-size:12.5px;color:var(--doux)}.bl-v b{font-size:16px;font-weight:600}.bl-v em{font-style:normal;font-weight:400;font-size:13px;color:var(--doux)}.bl-v i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
+.bl-t{white-space:pre-wrap;font-size:14px;line-height:1.5;max-height:9em;overflow:auto;border-top:1px solid var(--filet);padding-top:8px;margin:0 0 6px}.bl-d{margin:0 0 6px;font-size:14px;font-weight:600}
+/* v398 fin */
 /* v393 : onglet Vidéos de la fiche, vert lisible sur le crème, photo à recharger */
 .vf393-n{font-style:normal;font-size:11px;font-weight:700;min-width:18px;height:18px;line-height:18px;border-radius:9px;padding:0 5px;box-sizing:border-box;text-align:center;background:#E8853A;color:#192E33;margin-left:auto}
 .vf393-n[hidden]{display:none}
@@ -11214,20 +11220,20 @@ function bsDonnees(x){return BS.D[x.email]||{me:x._me||[],sj:x._sj||[],ja:[],pn:
 /* lecture complète une fois par minute au plus ; la page s'affiche tout de suite avec ce que la fiche a déjà */
 function bsCharge(x){var em=x.email;if(!sb||BS.t[em]&&Date.now()-BS.t[em]<6e4)return;BS.t[em]=Date.now();
   Promise.all([tdbCharge(em),schPrudent(lfTout(function(){return sb.from('seances_log').select('jour,seance,exercice,groupe,series,lieu').eq('email',em).order('jour',{ascending:false}).order('id')},5000))]).then(function(r){
-    var D=r[0];D.log=((r[1]&&r[1].data)||[]).filter(function(z){return z.jour&&Array.isArray(z.series)});if(!D.log.length)D.log=x._sl||[];BS.D[em]=D;if(CPP.em===em&&CPP.ong==='bilan')bsPose()}).then(null,function(e){BS.t[em]=0;console.error(e)})}
+    var D=r[0];D.log=((r[1]&&r[1].data)||[]).filter(function(z){return z.jour&&Array.isArray(z.series)});if(!D.log.length)D.log=x._sl||[];BS.D[em]=D;if(CPP.em===em){if(CPP.ong==='bilan')bsPose();else bl398Pose()}}).then(null,function(e){BS.t[em]=0;console.error(e)})}
 /* une entrée par jour de a à b : ce qui a été noté, et le type de jour (saisi, sinon prévu par la diète en vigueur) */
 function bsJours(x,D,a,b){var S={},J={},P={},L={},o=[],d,act=(D.pn||[]).filter(function(p){return p.actif!==false}).sort(function(u,v){return (+v.version||0)-(+u.version||0)})[0],pl=(act&&act.contenu)||{};
   (D.sj||[]).forEach(function(r){S[String(r.jour).slice(0,10)]=r});(D.ja||[]).forEach(function(r){if(r.coche===false)return;var k=String(r.jour).slice(0,10);J[k]=(J[k]||0)+(+r.kcal||0)});
   (D.me||[]).forEach(function(m){if(+m.poids>0)P[String(m.jour).slice(0,10)]=+m.poids});(D.log||[]).forEach(function(r){var k=String(r.jour).slice(0,10);(L[k]=L[k]||{})[r.seance||'Séance']=1});
   for(d=a;d<=b;d=jPlus(d,1)){var r=S[d]||{},n=function(k){return r[k]!=null&&r[k]!==''&&!isNaN(+r[k])?+r[k]:null},ty=r.type_jour||(pl.jours?(pl.mode_jours==='seances'?(L[d]?'on':'off'):(pl.jours[(new Date(d+'T12:00:00').getDay()+6)%7]==='off'?'off':'on')):'on'),m=ty==='off'?(pl.off&&pl.off.p?pl.off:pl.on):pl.on;
-    o.push({d:d,ty:ty,poids:P[d]||null,kcal:n('kcal')||J[d]||null,ckcal:m&&m.p?kcal(m):null,pas:n('pas')||null,som:n('sommeil_h')||null,eau:n('eau_l'),energie:n('energie'),stress:n('stress'),satiete:n('satiete'),digestion:n('digestion'),cardio:n('cardio_min'),sea:L[d]?Object.keys(L[d]).length:null,seaN:L[d]?Object.keys(L[d]).join(', '):''})}
+    o.push({d:d,ty:ty,poids:P[d]||null,kcal:n('kcal')||J[d]||null,ckcal:m&&m.p?kcal(m):null,pas:n('pas')||null,som:n('sommeil_h')||null,eau:n('eau_l'),sel:n('sel_g'),energie:n('energie'),stress:n('stress'),satiete:n('satiete'),digestion:n('digestion'),cardio:n('cardio_min'),sea:L[d]?Object.keys(L[d]).length:null,seaN:L[d]?Object.keys(L[d]).join(', '):''})}
   o.pl=pl;return o}
 function bsMoy(a){return a.length?a.reduce(function(s,v){return s+v},0)/a.length:null}
 /* les pastilles : [clé, nom, unité, décimales, valeur du jour, objectif du jour, couleur de la moyenne] */
 function bsPast(pl){var seuil=function(ok,moy,inv){return function(v){return inv?(v<=ok?'ok':v<=moy?'moy':'bas'):(v>=ok?'ok':v>=moy?'moy':'bas')}},vs=function(v,c,serre){if(!c)return '';var r=v/c;return serre?(Math.abs(r-1)<=.07?'ok':Math.abs(r-1)<=.15?'moy':'bas'):(r>=.93?'ok':r>=.75?'moy':'bas')};
   var ob=function(k){return function(){return +pl[k]>0?+pl[k]:null}},eau=function(t){return function(j){return j.ty===t&&j.eau>0?j.eau:null}};
-  return [['kcal','Calories','kcal',0,function(j){return j.kcal},function(j){return j.ckcal},function(v,c){return vs(v,c,1)}],['pas','Pas','',0,function(j){return j.pas},ob('pas_obj'),vs],['som','Sommeil','',1,function(j){return j.som},function(){return null},seuil(7,6)],
-    ['eauon','Eau, jours ON','L',1,eau('on'),ob('eau_obj'),vs],['eauoff','Eau, jours OFF','L',1,eau('off'),ob('eau_obj'),vs],['energie','Énergie','/ 5',1,function(j){return j.energie},function(){return null},seuil(3.5,2.5)],
+  return [['kcal','Calories','kcal',0,function(j){return j.kcal},function(j){return j.ckcal},function(v,c){return vs(v,c,1)}],['pas','Pas','',0,function(j){return j.pas},ob('pas_obj'),vs],['som','Sommeil','',1,function(j){return j.som},ob('sommeil_obj'),function(v,c){return c?vs(v,c):v>=7?'ok':v>=6?'moy':'bas'}],
+    ['eauon','Eau, jours ON','L',1,eau('on'),ob('eau_obj'),vs],['eauoff','Eau, jours OFF','L',1,eau('off'),ob('eau_obj'),vs],['sel','Sel','g',1,function(j){return j.sel},ob('sel_obj'),vs],['energie','Énergie','/ 5',1,function(j){return j.energie},function(){return null},seuil(3.5,2.5)],
     ['satiete','Satiété','/ 5',1,function(j){return j.satiete},function(){return null},seuil(3.5,2.5)],['stress','Stress','/ 5',1,function(j){return j.stress},function(){return null},seuil(2.5,3.5,1)],['digestion','Digestion','/ 5',1,function(j){return j.digestion},function(){return null},seuil(3.5,2.5)],
     ['cardio','Cardio','min',0,function(j){return j.cardio},ob('cardio_obj'),vs],['sea','Séances','',0,function(j){return j.sea},function(){return null},null]]}
 function bsVal(p,v){return p[0]==='som'?suH(v):v>=1000?Math.round(v).toLocaleString('fr-FR'):nb(v,p[3])}
@@ -11295,13 +11301,13 @@ function bsGlobal(R){var c=R.ex.filter(function(e){return e.pc!=null}),v=bsMP(R.
 function bsSeg(att,L,k,lab){return '<div class="bs-sg" role="group" aria-label="'+lab+'">'+L.map(function(z){return '<button type="button" data-bs-'+att+'="'+z[0]+'" aria-pressed="'+(z[0]===k)+'">'+z[1]+'</button>'}).join('')+'</div>'}
 function bsHtml(x,larg){var D=bsDonnees(x),P=bsPeriode(x,D),J=bsJours(x,D,P.a,P.b<P.auj?P.b:P.auj<P.a?P.b:P.auj),PA=bsPast(J.pl),nj=entPrevues(x),ph=phaseDe(x),W=BS.z==='sem',tout=[].concat(D.sj||[]);
   if(W)J=bsJours(x,D,P.a,P.b);J=J.filter(function(j){return W||j.d<=P.auj});
-  var vus=function(p){if(p[0]==='sea'||p[0]==='kcal'||p[0]==='pas'||p[0]==='som')return true;var c={energie:'energie',satiete:'satiete',stress:'stress',digestion:'digestion',cardio:'cardio_min'}[p[0]]||'eau_l';return tout.some(function(r){return r[c]!=null&&r[c]!==''&&(c!=='cardio_min'||+r[c]>0)})};
+  var vus=function(p){if(p[0]==='sea'||p[0]==='kcal'||p[0]==='pas'||p[0]==='som')return true;var c={energie:'energie',satiete:'satiete',stress:'stress',digestion:'digestion',cardio:'cardio_min',sel:'sel_g'}[p[0]]||'eau_l';return tout.some(function(r){return r[c]!=null&&r[c]!==''&&(c!=='cardio_min'||+r[c]>0)})};
   PA=PA.filter(vus);if(BS.p==null)BS.p=W?'pas':'';var cur=PA.filter(function(p){return p[0]===BS.p})[0];
   var tete='<div class="bs-h"><div><h2>'+(W?'Semaine du '+jourCourt(P.a+'T12:00:00'):jourCourt(P.a+'T12:00:00')+' au '+jourCourt((P.b<P.auj?P.b:P.auj)+'T12:00:00'))+'</h2><small>'+[x._sem?'Semaine '+x._sem+(x.duree_sem?' sur '+x.duree_sem:''):'',ph].filter(Boolean).map(esc).join(' · ')+'</small></div>'+
     (W||BS.z==='mois'?'<div class="bs-nv"><button type="button" data-bs-n="-1" aria-label="Période précédente"'+(P.a<=P.deb?' disabled':'')+'>‹</button><button type="button" data-bs-n="1" aria-label="Période suivante"'+(P.b>=P.auj?' disabled':'')+'>›</button></div>':'')+bsSeg('z',BS_Z,BS.z,'Période')+'</div>';
   var ps='<div class="bs-ps">'+PA.map(function(p){var L=J.filter(function(j){return (p[0]!=='eauon'||j.ty==='on')&&(p[0]!=='eauoff'||j.ty==='off')}),V=L.map(p[4]).filter(function(v){return v!=null}),m=p[0]==='sea'?(V.length?V.reduce(function(a,b){return a+b},0):0):bsMoy(V),c=bsMoy(L.filter(function(j){return p[4](j)!=null}).map(p[5]).filter(Boolean)),
       passes=L.filter(function(j){return j.d<=P.auj}).length,ns=Math.max(1,J.length/7),col=p[0]==='sea'?(nj&&(P.b<=P.auj||!W)?(m/ns>=nj-.2?'ok':m/ns>=nj*.7?'moy':'bas'):''):m!=null&&p[6]?p[6](m,c):'';
-      return '<button type="button" data-bs-p="'+p[0]+'" aria-expanded="'+(BS.p===p[0])+'"><small>'+(col?'<i class="bs-'+col+'"></i>':'')+p[1]+'</small><b>'+(m==null?'–':p[0]==='sea'?(W?m+(nj?'<small> / '+nj+'</small>':''):nb(m/ns,1)+'<small> / sem.</small>'):bsVal(p,m)+(p[2]?'<small> '+p[2]+'</small>':''))+'</b><small>'+(p[0]==='sea'?(W?(nj&&m<nj&&P.b<P.auj?nj-m+' manquée'+(nj-m>1?'s':''):'cette semaine'):m+' au total'):V.length+' / '+passes+' jour'+(passes>1?'s':''))+'</small></button>'}).join('')+'</div>';
+      return '<button type="button" data-bs-p="'+p[0]+'" aria-expanded="'+(BS.p===p[0])+'"><small>'+(col?'<i class="bs-'+col+'"></i>':'')+p[1]+'</small><b>'+(m==null?'–':p[0]==='sea'?(W?m+(nj?'<small> / '+nj+'</small>':''):nb(m/ns,1)+'<small> / sem.</small>'):bsVal(p,m)+(c?'<small> / '+bsVal(p,c)+'</small>':'')+(p[2]?'<small> '+p[2]+'</small>':''))+'</b><small>'+(p[0]==='sea'?(W?(nj&&m<nj&&P.b<P.auj?nj-m+' manquée'+(nj-m>1?'s':''):'cette semaine'):m+' au total'):V.length+' / '+passes+' jour'+(passes>1?'s':''))+'</small></button>'}).join('')+'</div>';
   var po=bsPoids(x,D,P,larg-36),R=bsProg(x,D,P),pg=BS.g==='exos'?(R.ex.length?R.ex.slice().sort(bsTri).map(bsLigEx).join(''):'<p class="soft">Aucune séance notée sur la période.</p>'):BS.g==='seances'?bsSeances(R):BS.g==='global'?bsGlobal(R):bsCorps(x,R,P);
   return tete+ps+(cur?'<div class="bs-dj">'+bsDetail(x,cur,J,larg)+'</div>':'')+
     '<section class="bs-c"><div class="bs-ch2"><h3>Poids</h3><small>'+po.t+'</small></div>'+po.h+'</section>'+
@@ -11559,6 +11565,22 @@ function mp397(){var x=MOI.athlete&&MOI.eleve,o=x&&x.reglages&&x.reglages.object
 mpRendu=(function(f){return function(){try{var P=MP&&mp397();if(P)MP.phases=P}catch(z){console.error(z)}return f.apply(this,arguments)}})(mpRendu);
 mpFrise=(function(f){return function(){var h=f.apply(this,arguments);if(mp397())h=h.replace(/<button type="button" class="nj-t" data-mpe="p:new">.*?<\/button>/,'');return h}})(mpFrise);
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-mpe^="p:"]');if(!b||!mp397())return;e.preventDefault();e.stopImmediatePropagation();toast('Tes phases viennent de ta Timeline : change-les dans ta fiche, espace coach')},true);
+/* ===== v398 (Leni 16/12 : « toutes les informations comprises dans l'interface bilan soient aussi dans l'interface de modification de plan ») :
+   en haut de Nutrition et d'Entraînement, la semaine du bilan affiché dans « Bilan et suivi », en valeur / objectif, avec ce que l'élève a écrit. ===== */
+var BL398=store('lf-bl398')!=='0';
+function bl398Html(x){var D=bsDonnees(x),z=BS.z,P,J,PA,b0;BS.z='sem';try{P=bsPeriode(x,D);J=bsJours(x,D,P.a,P.b);PA=bsPast(J.pl)}finally{BS.z=z}
+  b0=(x._bi||[]).filter(function(b){return bsSemBilan(x,b)===P.a})[0];var nj=entPrevues(x),L=[],pv=bsJours(x,{me:D.me},P.a,P.b).filter(function(j){return j.poids}),av=bsJours(x,{me:D.me},jPlus(P.a,-7),jPlus(P.a,-1)).filter(function(j){return j.poids}),f=function(j){return j.poids},m=bsMoy(pv.map(f)),m0=bsMoy(av.map(f));
+  if(m!=null)L.push('<span><small>Poids moyen</small><b>'+nb(m,1)+' kg</b>'+(m0!=null?'<small>'+(m-m0>0?'+':m-m0<0?'−':'')+nb(Math.abs(m-m0),1)+' kg</small>':'')+'</span>');
+  PA.forEach(function(p){var V=J.map(p[4]).filter(function(v){return v!=null});if(!V.length)return;var c=bsMoy(J.filter(function(j){return p[4](j)!=null}).map(p[5]).filter(Boolean)),s=p[0]==='sea',v=s?V.reduce(function(a,b){return a+b},0):bsMoy(V),ob=s?nj:c,k=p[6]?p[6](v,c):'';
+    L.push('<span><small>'+(k?'<i class="bs-'+k+'"></i>':'')+p[1]+'</small><b>'+(s?v:bsVal(p,v))+(ob?'<em> / '+(s?ob:bsVal(p,ob))+'</em>':'')+(p[2]&&!(ob&&p[2].charAt(0)==='/')?'<em> '+p[2]+'</em>':'')+'</b></span>')});
+  if(!L.length&&!b0)return '';
+  var t=b0?String(b0.ressenti||'').trim():'',d=b0&&Array.isArray(b0.douleurs)?b0.douleurs.length:0;
+  return '<details class="bl398"'+(BL398?' open':'')+'><summary><b>Son bilan</b><small>semaine du '+jourCourt(P.a+'T12:00:00')+(b0?'':' · pas encore envoyé')+'</small></summary><div class="bl-v">'+L.join('')+'</div>'+(d?'<p class="bl-d">'+d+' douleur'+(d>1?'s':'')+' signalée'+(d>1?'s':'')+'</p>':'')+(t?'<div class="bl-t">'+esc(t)+'</div>':'')+'<button type="button" class="lien" data-bl-o>Ouvrir le bilan</button></details>'}
+function bl398Pose(){var n=CPP.node,x=cppX();if(!n||!x||MOI.role!=='coach'||(CPP.ong!=='nutri'&&CPP.ong!=='entr'))return;var c=$('.cpp-p[data-cpp-p="'+CPP.ong+'"]',n);if(!c)return;var o=$(':scope>.bl-w',c);
+  if(!o){o=document.createElement('div');o.className='bl-w';c.insertBefore(o,c.firstChild)}var h='';try{h=bl398Html(x)}catch(z){console.error(z)}if(o._h!==h){o._h=h;o.innerHTML=h}bsCharge(x)}
+cppOnglet=(function(f){return function(){var r=f.apply(this,arguments);try{bl398Pose()}catch(z){console.error(z)}return r}})(cppOnglet);
+document.addEventListener('toggle',function(e){var d=e.target;if(d&&d.matches&&d.matches('.bl398')){BL398=d.open;store('lf-bl398',d.open?'1':'0')}},true);
+document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('[data-bl-o]'))cppOnglet('bilan')});
 </script>
 <!--shell-->
 </body>
