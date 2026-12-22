@@ -2590,6 +2590,8 @@ lfTheme();try{matchMedia('(prefers-color-scheme: light)').addEventListener('chan
     <a class="card cream parr-card" href="#formation" id="satis-accueil" hidden><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8 11h8M8 14h5"/></svg></span><div style="min-width:0"><div class="eyebrow">2 minutes</div><h3 id="satis-accueil-t">Ton avis sur le coaching</h3><p class="soft" style="font-size:13px">C'est le moment, ça m'aide à mieux te suivre</p></div></a>
 
 
+    <a class="card visiteur-seul" id="esp-lien" href="#en-savoir-plus" data-ev="esp-lien" style="text-decoration:none" hidden><div class="eyebrow">L'accompagnement</div><h3>En savoir plus sur l'accompagnement</h3><span class="arrow">Voir le détail</span></a>
+
     <section>
       <div class="sec-head"><h2>Ton coach</h2></div>
       <div class="card coach">
@@ -2753,6 +2755,84 @@ lfTheme();try{matchMedia('(prefers-color-scheme: light)').addEventListener('chan
       <p class="soft" style="margin:0">C'est la formation que suivent mes élèves pendant l'accompagnement : un module chaque semaine, en vidéo, avec des exercices à m'envoyer. Ils la retrouvent ici, dans l'app.</p>
       <ul class="fi-l"><li><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7v10M3 9v6M18 7v10M21 9v6M6 12h12"/></svg></span>Entraînement, nutrition, mesure : les bases de la méthode</li><li><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span>Des exercices corrigés par moi au bilan</li><li><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg></span>La route jusqu'à ta première scène</li></ul>
       <div class="pt-acts"><a class="btn block" href="#appel" data-ev="formation-appel">Réserver mon appel</a><a class="btn ghost block" href="#point">Faire le test gratuitement</a></div>
+    </div>
+  </main>
+
+  <!-- ============ EN SAVOIR PLUS (visiteur) ============ -->
+  <!-- Texte de Leni du 22/12 (pourquoi il coache, ses 3 valeurs). Invisible aux visiteurs tant que ESP_PUBLIC=false : seul le coach la voit (aperçu visiteur compris). -->
+  <main class="view" id="v-en-savoir-plus" hidden>
+    <div class="banner tall">
+      <img src="photos/leni-hero.jpg" alt="Leni Fauconnier sur scène en Men's Physique, WNBF" loading="lazy">
+      <div class="in"><div style="display:grid;gap:6px"><div class="eyebrow" style="color:#D6D2C4">Accompagnement individuel · 6 mois</div><h1 style="font-size:32px;font-weight:800">L'accompagnement, en détail</h1></div></div>
+    </div>
+    <div class="card">
+      <p style="margin:0 0 4px">Je t'accompagne pour que tu progresses longtemps, en naturel, jusqu'à ta première compète si c'est ton objectif. C'est un accompagnement payant, avec moi, chaque semaine.</p>
+      <div class="pt-acts"><a class="btn block" href="#appel" data-ev="esp-appel-haut">Réserver mon appel</a></div>
+    </div>
+
+    <section>
+      <div class="sec-head"><h2>Pour qui</h2></div>
+      <div class="card">
+        <p style="margin:0">Tu t'entraînes sérieusement, tu es naturel et tu veux le rester. Tu veux préparer ta première compète, ou faire mieux que la précédente, avec un cadre et quelqu'un qui t'explique ce qu'il fait.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-head"><h2>Ce que tu reçois</h2></div>
+      <div class="card">
+        <ul class="fi-l">
+          <li><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7v10M3 9v6M18 7v10M21 9v6M6 12h12"/></svg></span>Un programme d'entraînement et une diète faits pour toi, ajustés au fil des semaines</li>
+          <li><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg></span>Un bilan vidéo chaque semaine, où je te réponds en vidéo</li>
+          <li><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg></span>Tes exécutions corrigées : je te demande des vidéos d'exécution chaque semaine, et je te dis quoi changer</li>
+          <li><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="2"/><path d="M12 7v6M6 9l6 2 6-2M9 21l3-8 3 8"/></svg></span>Le posing, travaillé en prépa avec moi</li>
+          <li><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 21l1.9-5.4A8 8 0 1 1 21 12z"/></svg></span>Ma disponibilité tous les jours : tu m'écris quand tu en as besoin</li>
+          <li><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></span>L'app LF : tes séances, tes repas, tes mesures et nos échanges au même endroit</li>
+          <li><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg></span>La formation : 12 modules pour comprendre ce que tu fais</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-head"><h2>Pourquoi je coache</h2></div>
+      <div class="card">
+        <p style="margin:0 0 10px">Parce que j'adore ça. J'ai toujours voulu partager mes connaissances au maximum, avec un maximum de gens. J'ai aimé le bodybuilding sur tous les plans, et j'ai envie de le faire découvrir.</p>
+        <p style="margin:0 0 10px">J'ai aussi été accompagné moi-même. Ce que j'y ai vu : des stratégies qui paraissent complexes mais sans aucune justification, des connaissances jamais mises à jour, une méthode présentée comme la vérité absolue, et quand ça se passe mal, la faute qui retombe sur le client.</p>
+        <p style="margin:0">Chez moi, c'est l'inverse : chaque choix est expliqué, je mets mes connaissances à jour, je te demande des vidéos de tes exécutions chaque semaine, et on décide ensemble. Si quelque chose ne marche pas, on cherche pourquoi, ensemble.</p>
+        <div class="creds" style="margin-top:12px"><span class="chip">EREPS niveau 4</span><span class="chip">NASM</span><span class="chip">4e WNBF junior</span></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-head"><h2>Trois choses qui comptent pour moi</h2></div>
+      <div class="stack">
+        <div class="card"><h3 style="margin:0 0 4px">Progresser longtemps</h3><p class="soft" style="margin:0">En naturel, en gardant ta santé. On vise la durée, pas un coup d'éclat.</p></div>
+        <div class="card"><h3 style="margin:0 0 4px">Comprendre pourquoi</h3><p class="soft" style="margin:0">Je t'explique chaque changement que je fais. Tu n'appliques pas à l'aveugle, tu apprends.</p></div>
+        <div class="card"><h3 style="margin:0 0 4px">Zéro tabou, une vraie équipe</h3><p class="soft" style="margin:0">Tu n'es pas un chiffre. Tu fais partie de mon équipe, et on se dit les choses franchement. La plupart de mes élèves sont devenus des amis.</p></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-head"><h2>Pour qui ce n'est pas fait</h2></div>
+      <div class="card">
+        <p style="margin:0">Si tu veux un résultat rapide sans t'investir sur tous les plans (entraînement, repas, sommeil, bilans), ce n'est pas pour toi. L'accompagnement marche quand tu joues le jeu chaque semaine.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-head"><h2>Comment ça se passe</h2></div>
+      <div class="card">
+        <ul class="fi-l">
+          <li><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span>Tu fais le test, 2 minutes, pour voir où tu en es</li>
+          <li><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></span>On s'appelle 30 minutes : je te pose mes questions, tu poses les tiennes</li>
+          <li><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span>Si c'est un oui des deux côtés, on démarre. Le tarif, je te le donne pendant l'appel.</li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="card cream">
+      <div class="eyebrow">Appel découverte · 30 minutes</div>
+      <h2>On regarde ensemble si c'est fait pour toi</h2>
+      <div class="pt-acts"><a class="btn block" href="#appel" data-ev="esp-appel-bas">Réserver mon appel</a><a class="btn ghost block" href="#point">Faire le test gratuitement</a></div>
     </div>
   </main>
 
@@ -7410,8 +7490,8 @@ $('#mob-choix').addEventListener('change',function(e){if(MOB&&e.target.name==='m
 /* Navigation */
 /* Outils publics : vue = nom, fichier servi dans guides/ */
 var OUTILS={guide:'guide.html',mensurations:'mensurations.html',potentiel:'potentiel.html',posing:'posing.html',scene:'scene.html','res-suivi':'res-suivi.html','res-analyse':'res-analyse.html','res-base':'res-base.html','res-vie':'res-vie.html','res-mental':'res-mental.html','res-photos':'res-photos.html'};
-var VUES=['competitions','messages','suivi','prepa','paiements','accueil','appel','guides','contact','demarrer','formation','ressources','bikini','echauffement','mobilite','parrainage','connexion','coach','notifs','parametres','point','formation-info'].concat(Object.keys(FICHES),Object.keys(OUTILS));
-var TAB_DE={point:'accueil','formation-info':'formation',competitions:'coach',messages:'messages',guides:'accueil',contact:'accueil',bikini:'formation',echauffement:'formation',mobilite:'formation',parrainage:'formation',coach:'coach',notifs:'accueil',parametres:'accueil'};
+var VUES=['competitions','messages','suivi','prepa','paiements','accueil','appel','guides','contact','demarrer','formation','ressources','bikini','echauffement','mobilite','parrainage','connexion','coach','notifs','parametres','point','formation-info','en-savoir-plus'].concat(Object.keys(FICHES),Object.keys(OUTILS));
+var TAB_DE={point:'accueil','en-savoir-plus':'accueil','formation-info':'formation',competitions:'coach',messages:'messages',guides:'accueil',contact:'accueil',bikini:'formation',echauffement:'formation',mobilite:'formation',parrainage:'formation',coach:'coach',notifs:'accueil',parametres:'accueil'};
 Object.keys(FICHES).forEach(function(k){TAB_DE[k]='formation'});
 Object.keys(OUTILS).forEach(function(k){TAB_DE[k]='accueil'});
 /* Statistiques anonymes (aucune donnée personnelle, pas de cookie) : arrivée du jour + source,
@@ -7775,6 +7855,7 @@ function route(){
   if(rgBloque(location.hash)){location.replace('#accueil');return}
   var v=(location.hash||'').replace('#',''),su=v.match(/^suivi-(entrainement|nutrition|bilan)$/);if(su){if(SU_JV!==su[1]){SU_J=0;SU_JV=su[1]}SU_ONG=su[1];v='suivi'}else if(v==='suivi')SU_ONG=null;var cse=v.match(/^coach-(discussion|bilans|taches|videos|contenu|eleves|paiements|reglages)$/);if(cse){CO_SEC=cse[1];v='coach'}else if(v==='coach')CO_SEC='jour';if(window.LF_TOUT_COACH)delete document.body.dataset.cosec;else document.body.dataset.cosec=CO_SEC;if(v==='coach')afaireAffiche();if(VUES.indexOf(v)<0)v='accueil';
   if(v==='point'){v='accueil';PT_VA=1}
+  if(v==='en-savoir-plus'&&!espOuvert()){location.replace('#accueil');return}
   if(MOI.role==='coach'&&['accueil','demarrer','ressources','suivi'].indexOf(v)>=0){location.replace('#coach');return}
   if(v==='accueil'&&MOI.role==='eleve'&&(document.body.classList.contains('suivi')||MOI.athlete)){location.replace(document.body.classList.contains('rg-no-bilan')?'#demarrer':'#suivi-bilan');return}
   /* v304 (Leni 12/12 15 h 17, carte « Oui, onglet Ma semaine ») : pour l'élève suivi, Missions est dans « Ma semaine » (ancien onglet Bilan) */
@@ -7816,6 +7897,7 @@ function route(){
   var ak=v==='suivi'&&SU_ONG?'suivi-'+SU_ONG:v;aideMaj();setTimeout(function(){if((location.hash||'#accueil').slice(1)!==ak)return;if(ak==='accueil')introAuto();else astuceVue(ak)},700);
   if(v==='connexion'&&MOI.role!=='ouvert'&&!sb)cxErr('Connexion indisponible pour le moment (pas de réseau ?).');
   if(v==='accueil'||v==='ressources')satisRendu();
+  var el=$('#esp-lien');if(el)el.hidden=!espOuvert();
   if(v==='accueil')ptRendu();if(v==='accueil')ptAccueil();if(PT_VA){PT_VA=0;setTimeout(function(){var a=$('#acc-test');if(a&&a.offsetParent){var y=a.getBoundingClientRect().top+scrollY-70;scrollTo(0,y)}},150)}if(v==='coach')vsSources();
   if(v==='paiements')paiementsRendu();
   if(v==='prepa')prepaRendu();
@@ -7827,6 +7909,8 @@ function route(){
 /* Même page redessinée (contenu rechargé) : on garde la hauteur de page le temps que le contenu revienne, sinon le navigateur remonte */
 function garderHauteur(y){var b=document.body;if(!(y>0)){b.style.minHeight='';return}if(Math.abs(scrollY-y)>3)scrollTo(0,y);var n=0,iv=setInterval(function(){n++;if(Math.abs(scrollY-y)>3&&n<6)scrollTo(0,y);if(n>25){clearInterval(iv);b.style.minHeight=''}},100);['touchstart','wheel'].forEach(function(ev){addEventListener(ev,function(){n=Math.max(n,6)},{once:true,passive:true})})}
 var ROUTE_H=null;
+/* Page « En savoir plus » (ouverte à tous le 22/12, ok de Leni) : ESP_PUBLIC=false = vue seulement par le coach (aperçu visiteur compris) tant que Leni n'a pas relu le texte ; true = ouverte à tous. */
+var ESP_PUBLIC=true;function espOuvert(){return ESP_PUBLIC||MOI.role==='coach'||MOI.vrai==='coach'}
 /* Chaque page s'ouvre tout en haut, sous l'en-tête (Safari peut rétablir l'ancienne position après le changement de page) */
 try{history.scrollRestoration='manual'}catch(e){}
 function remonter(){window.scrollTo(0,0);requestAnimationFrame(function(){window.scrollTo(0,0)});setTimeout(function(){window.scrollTo(0,0)},60)}
