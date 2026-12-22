@@ -1,4 +1,4 @@
-// Faux Supabase : app + PostgREST réel + stockage et connexion simulés. Modes : ok, refus, coupe, lent, zero
+// Faux Supabase : app + PostgREST réel + stockage et connexion simulés. Modes : ok, refus, coupe, lent, zero ; lko = lectures en panne dont l'adresse correspond
 const W=process.env.LF_ENR||'/tmp/lf-enr';
 const http=require('http'),fs=require('fs'),path=require('path'),{Client}=require(W+'/node_modules/pg'),jwt=require(W+'/node_modules/jsonwebtoken'),{spawn}=require('child_process');
 const PORT=+process.env.PORT||8790,PR=PORT+1000,SEC='x'.repeat(40),APP=process.env.APP||path.join(__dirname,'..','..','app');
@@ -22,6 +22,7 @@ const srv=http.createServer(async(q,r)=>{try{
     const e={m:q.method,p:p+u.search,site:q.headers['x-site']||'',corps:/json/.test(q.headers['content-type']||'')?corps.toString().slice(0,4000):'['+corps.length+' o]',t:Date.now(),ecrit};
     if(ecrit||/rpc/.test(p))etat.log.push(e);const fin=(s,x)=>{e.s=s;if(s>=400)e.err=String(x||'').slice(0,300)};
     if(ecrit&&etat.mode==='coupe'||etat.mode==='tout-coupe'||(etat.mode==='lecture-coupe'&&lect&&!/mon_role/.test(p))){fin(0);q.socket.destroy();return}
+    if(lect&&etat.lko&&new RegExp(etat.lko).test(decodeURIComponent(p+u.search))){fin(500,'lecture en panne');return J(r,500,{code:'XX000',message:'lecture en panne'})}
     if(ecrit&&etat.mode==='refus'){fin(403,'simulé');return J(r,403,{code:'42501',message:'refus simulé'})}
     if(ecrit&&etat.mode==='lent')await new Promise(x=>setTimeout(x,900));
     if(p.startsWith('/auth/v1')){if(/user/.test(p)){try{const c=jwt.verify(tok,SEC);return J(r,200,session(c.email).user)}catch(x){return J(r,401,{})}}return J(r,200,{})}
