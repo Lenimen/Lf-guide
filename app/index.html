@@ -87,7 +87,10 @@ a.rg-retour{display:inline-block;margin-top:8px;font-weight:600}
 [hidden]{display:none!important}
 html,body{background:var(--petrole)}
 /* v242 (Leni 09/12 16 h 32 : « de nouveau le bug où quand je rentre dans une case, ça me met tout en bas ») : sur iOS, overscroll-behavior:none (v235, anti-rebond) empêche la page de revenir sur la case quand le clavier s'ouvre. Anti-rebond seulement hors saisie. */
-html:not(:has(body.clavier)),body:not(.clavier){overscroll-behavior:none}
+/* v455 (Leni 22/12, en pleine séance : « j'ai le bug de retour en bas de la page ») : la classe clavier était retirée par v273 au premier défilement, avant que le clavier soit ouvert, et l'anti-rebond revenait au pire moment.
+   L'anti-rebond suit maintenant sa propre classe (saisie), posée dès le toucher et gardée tant qu'une case a le focus, et il ne s'applique jamais pendant une séance. */
+html:not(.saisie),html:not(.saisie) body{overscroll-behavior:none}
+html:has(#v-suivi:not([hidden]) #cs .cs-ex),html:has(#v-suivi:not([hidden]) #cs .cs-ex) body{overscroll-behavior:auto}
 body{margin:0;color:var(--creme);font-family:var(--body);font-size:16px;line-height:1.55;font-weight:400;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--petrole);z-index:30}
 a{color:inherit}
@@ -7903,13 +7906,19 @@ var POS_REST=false;
   if(p.h!==location.hash||!(p.y>0))return;
   POS_REST=true;var n=0,ok=0,stop=function(){clearInterval(iv);POS_REST=false},iv=setInterval(function(){n++;if(n>100||location.hash!==p.h)return stop();if(document.documentElement.scrollHeight>=p.y+innerHeight*.6){if(Math.abs(scrollY-p.y)>3)scrollTo(0,p.y);else if(++ok>10)stop()}},100);
   ['touchstart','wheel','keydown'].forEach(function(ev){addEventListener(ev,stop,{once:true,passive:true})})})();
+var CLAV_T=0;/* heure d'entrée dans la dernière case (v455) */
 /* Clavier iPhone (Leni 29/11) : la barre du bas remontait au milieu de l'écran et la page sautait. Pendant la saisie on cache la barre, et on recale la page quand le clavier se ferme */
 (function(){if(!matchMedia('(pointer:coarse)').matches)return;var champ=function(el){return el&&el.matches&&el.matches('input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=range]),textarea,select')};
   /* v211 (Leni 05/12 : « quand je tape dans une case ça me met de nouveau tout en bas ») : pendant 2 s après l'entrée dans une case, si la page saute
      et que la case sort de l'écran visible (clavier compris), on la ramène au centre. La bannière de séance flottante est cachée aussi pendant la saisie. */
-  var GC=null;function garde(){if(!GC)return;var i=GC.i;if(document.activeElement!==i||Date.now()-GC.t>4000){GC=null;return}var r=i.getBoundingClientRect(),vv=window.visualViewport,h0=vv?vv.offsetTop:0,vh=vv?vv.height:innerHeight;/* v242 : zone visible = fenêtre du clavier (offsetTop compris), sinon on recentrait une case déjà visible et la page sautait */if(r.bottom<h0||r.top>h0+vh-20){try{i.scrollIntoView({block:'center'})}catch(x){}}}
+  /* v455 : la garde ne s'arrête plus au bout de 4 s. Elle tient tant que le clavier est ouvert et que l'élève n'a pas bougé la page lui-même (doigt qui glisse, molette) ni touché ailleurs. */
+  var GC=null,H=document.documentElement;function ouvert(){var vv=window.visualViewport;return !!vv&&vv.height<innerHeight*.85}
+  function garde(){if(!GC)return;var i=GC.i;if(document.activeElement!==i||!i.offsetParent){GC=null;return}if(Date.now()-GC.t>4000&&!ouvert())return;var r=i.getBoundingClientRect(),vv=window.visualViewport,h0=vv?vv.offsetTop:0,vh=vv?vv.height:innerHeight;/* v242 : zone visible = fenêtre du clavier (offsetTop compris), sinon on recentrait une case déjà visible et la page sautait */if(r.bottom<h0||r.top>h0+vh-20){try{i.scrollIntoView({block:'center'})}catch(x){}/* centrée derrière le clavier : on la remonte dans la partie visible */r=i.getBoundingClientRect();if(r.bottom>h0+vh-20)scrollBy(0,Math.round(r.top+r.height/2-h0-vh*.45))}}
   addEventListener('scroll',function(){if(GC)requestAnimationFrame(garde)},{passive:true});if(window.visualViewport)visualViewport.addEventListener('resize',function(){if(GC)setTimeout(garde,60)});
-  document.addEventListener('focusin',function(e){if(champ(e.target)){document.body.classList.add('clavier');GC={i:e.target,t:Date.now()};setTimeout(garde,350);setTimeout(garde,900);setTimeout(garde,1800)}});
+  ['touchmove','wheel'].forEach(function(n){addEventListener(n,function(){GC=null},{passive:true})});
+  document.addEventListener('pointerdown',function(e){if(champ(e.target))H.classList.add('saisie');else GC=null},{passive:true,capture:true});
+  document.addEventListener('focusin',function(e){if(champ(e.target)){H.classList.add('saisie');document.body.classList.add('clavier');CLAV_T=Date.now();GC={i:e.target,t:Date.now()};setTimeout(garde,350);setTimeout(garde,900);setTimeout(garde,1800)}});
+  document.addEventListener('focusout',function(){setTimeout(function(){if(!champ(document.activeElement))H.classList.remove('saisie')},600)});
   document.addEventListener('focusout',function(){setTimeout(function(){if(!champ(document.activeElement)){document.body.classList.remove('clavier');window.scrollTo(window.scrollX,window.scrollY)}},120)});
   /* v218 (Leni 06/12 : « lorsque le clavier sort pour écrire quelque chose, tout le menu monte ») : un champ dans un guide (iframe) ne déclenchait rien ; la taille de l'écran visible suffit à savoir que le clavier est ouvert */
   if(window.visualViewport)visualViewport.addEventListener('resize',function(){if(visualViewport.height<innerHeight*.75)document.body.classList.add('clavier');else if(visualViewport.height>innerHeight*.85&&!champ(document.activeElement))document.body.classList.remove('clavier')})})();
@@ -9910,7 +9919,7 @@ document.addEventListener('change',function(e){var t=e.target;if(!t.matches||!t.
   if(n>0&&n<=3000)o.cardio_sem=n;else o.cardio_sem=undefined;g.objectifs=o;x.reglages=g;rgSauve(x)});
 /* v273 (Leni 12/12 02 h 53 : « je n'ai plus mes menus… ah, ils sont revenus ») : la barre du bas était cachée tant qu'un champ gardait le focus après la fermeture du clavier.
    Dès que l'écran visible reprend presque toute la hauteur, le clavier est fermé : la barre revient, même si le champ garde le focus. */
-(function(){var vv=window.visualViewport;if(!vv)return;var ok=function(){if(vv.height>innerHeight*.85)document.body.classList.remove('clavier')};vv.addEventListener('resize',function(){setTimeout(ok,80)});addEventListener('scroll',ok,{passive:true});document.addEventListener('visibilitychange',function(){if(!document.hidden)setTimeout(ok,200)})})();
+(function(){var vv=window.visualViewport;if(!vv)return;var ok=function(){/* v455 : clavier en train de s'ouvrir, la hauteur n'a pas encore changé */if(Date.now()-CLAV_T<1500){clearTimeout(ok.t);ok.t=setTimeout(ok,1550-(Date.now()-CLAV_T));return}if(vv.height>innerHeight*.85)document.body.classList.remove('clavier')};vv.addEventListener('resize',function(){setTimeout(ok,80)});addEventListener('scroll',ok,{passive:true});document.addEventListener('visibilitychange',function(){if(!document.hidden)setTimeout(ok,200)})})();
 /* v274 (Leni 12/12 02 h 45) : onglet Entraînement de la fiche élève au style des maquettes :
    barre d'actions à icônes + menu ⋯, organisation de la semaine repliée, volume par muscle collé en haut
    (comme les macros de la nutrition), cartes d'exercice plus compactes avec « Remplacer » en icône. */

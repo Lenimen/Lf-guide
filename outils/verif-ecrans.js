@@ -26,7 +26,7 @@ const PREC=()=>{const o=[];if(typeof csDerniere!=='function')return ['csDerniere
   const r3=csDerniere('Squat',SL,'Legs B','Saint nicolas');if(!r3||r3.jour!=='2026-12-01')o.push('« Préc. » : séance du même nom récente non prioritaire ('+(r3&&r3.jour)+')');
   const r4=csDerniere('Presse incliné - Machine',SL,'Legs B','Jemeppe');if(!r4||r4.jour!=='2026-12-02')o.push('« Préc. » : même salle non prioritaire');
   return o};
-const SAUT=async(lim)=>{const o=[];document.body.classList.add('clavier');if(getComputedStyle(document.documentElement).overscrollBehaviorY==='none'||getComputedStyle(document.body).overscrollBehaviorY==='none')o.push('anti-rebond actif pendant la saisie (iOS : la page ne revient plus sur la case)');document.body.classList.remove('clavier');if(getComputedStyle(document.body).overscrollBehaviorY!=='none')o.push('anti-rebond absent hors saisie');const w=n=>new Promise(r=>setTimeout(r,n)),vu=document.querySelector('.cpp')||[...document.querySelectorAll('main.view')].find(m=>!m.hidden);if(!vu)return o;
+const SAUT=async(lim)=>{const o=[];document.body.classList.add('clavier');document.documentElement.classList.add('saisie');if(getComputedStyle(document.documentElement).overscrollBehaviorY==='none'||getComputedStyle(document.body).overscrollBehaviorY==='none')o.push('anti-rebond actif pendant la saisie (iOS : la page ne revient plus sur la case)');document.body.classList.remove('clavier');document.documentElement.classList.remove('saisie');if(getComputedStyle(document.body).overscrollBehaviorY!=='none'&&!document.querySelector('#v-suivi:not([hidden]) #cs .cs-ex'))o.push('anti-rebond absent hors saisie');const w=n=>new Promise(r=>setTimeout(r,n)),vu=document.querySelector('.cpp')||[...document.querySelectorAll('main.view')].find(m=>!m.hidden);if(!vu)return o;
   const C=[...vu.querySelectorAll('input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=range]):not([type=hidden]):not([type=date]):not([type=time]),textarea')].filter(e=>e.offsetParent&&!e.disabled&&!e.readOnly&&!e.closest('[hidden],details:not([open])')).slice(0,lim||12);
   for(const el of C){if(!el.isConnected||!el.offsetParent)continue;el.scrollIntoView({block:'center'});await w(60);const y0=scrollY,sel=el.getAttribute('aria-label')||el.name||el.placeholder||[...el.attributes].map(a=>a.name).filter(n=>/^data-/.test(n)).join(' ')||el.tagName;
     el.focus();el.dispatchEvent(new Event('focusin',{bubbles:true}));const v0=el.value;if(el.type!=='number'&&el.type!=='email'&&el.type!=='url')el.value=v0+'a';el.dispatchEvent(new Event('input',{bubbles:true}));await w(450);
@@ -1988,4 +1988,27 @@ for(const W of [390,1280]){const p=await b.newPage({viewport:{width:W,height:844
     const v=C.filter(c=>c.offsetParent)[0];if(v){const r=v.getBoundingClientRect();[...v.children].forEach(x=>{if(x.getBoundingClientRect().right>r.right+1)o.push('pastille qui dépasse')})}else o.push('palmarès pas visible à l\'accueil');
     if(v)v.scrollIntoView({block:'center'});if(document.documentElement.scrollWidth>innerWidth+1)o.push('déborde');return o}));
   await p.screenshot({path:path.join(OUT,'v455-'+W+'.png')});await p.close();if(o.length){pb++;log('✗ v455 palmarès '+W+' : '+o.join(' ; '))}else log('✓ v455 '+W+' : palmarès et notification de correction')}
+/* v455 clavier : la séance ne saute plus en bas de page pendant la saisie (Leni 05/12, 09/12, 16/12, 22/12) */
+{const cx=await b.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true}),p=await cx.newPage(),o=[];p.on('pageerror',e=>o.push('erreur '+e.message));await p.goto('http://localhost:'+PORT+'/');await p.waitForTimeout(600);
+  o.push(...await p.evaluate(async([fx,c,e])=>{const o=[],w=n=>new Promise(r=>setTimeout(r,n)),q=s=>document.querySelector(s),ob=()=>[document.documentElement,document.body].some(z=>getComputedStyle(z).overscrollBehaviorY==='none');
+    window.sb=eval('('+fx+')')(c,e);sb=window.sb;MOI.role='eleve';QE_ETAT='fini';MOI.email='x@exemple.com';MOI.eleve={prenom:'Test',lien_contrat:'https://docuseal.com/s/exemple',date_debut:new Date(Date.now()-150*864e5).toISOString().slice(0,10),duree_sem:26,test:true,bascule:true};document.body.dataset.role='eleve';if(window.appliquerRole)appliquerRole();
+    if(!matchMedia('(pointer:coarse)').matches)return ['le contrôle doit tourner en écran tactile'];
+    location.hash='#suivi-entrainement';route();await w(900);
+    csEcrit(CS_K,{nom:'Upper',lieu:'Jemeppe',debut:Date.now(),email:MOI.email,exos:[1,2,3,4,5,6,7,8].map(n=>({n:'Exercice '+n,p:'3 × 8-12',rep:'2 min 30',ouv:n<4,series:[1,2,3].map(()=>({kg:null,reps:null,rir:null,ok:false}))}))},1);CS.mini=false;csRendu();await w(300);
+    const K='#cs [data-cs-kg="1.0"]',i=()=>q(K),vis=()=>{const r=i().getBoundingClientRect();return r.top>=0&&r.bottom<=visualViewport.offsetTop+visualViewport.height};if(!i())return ['case de charge absente'];
+    if(ob())o.push('anti-rebond actif pendant une séance');
+    /* 1. le doigt touche la case, l'iPhone défile avant que le clavier ait réduit l'écran */
+    i().scrollIntoView({block:'center'});await w(100);i().dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}));i().focus({preventScroll:true});scrollBy(0,12);await w(250);
+    if(!document.body.classList.contains('clavier'))o.push('la page se croit clavier fermé pendant son ouverture');if(ob())o.push('anti-rebond revenu pendant l\'ouverture du clavier');
+    i().value='62,5';i().dispatchEvent(new Event('input',{bubbles:true}));
+    /* 2. clavier ouvert depuis plus de 4 s, la page part tout en bas : la case revient */
+    let H=430;Object.defineProperty(visualViewport,'height',{configurable:true,get:()=>H});visualViewport.dispatchEvent(new Event('resize'));await w(4300);
+    scrollTo(0,document.documentElement.scrollHeight);await w(500);if(!vis())o.push('la case ne revient pas quand la page saute en bas');
+    if(document.activeElement!==i())o.push('la case a perdu le clavier');if(i().value!=='62,5'||csCours().exos[1].series[0].kg!==62.5)o.push('charge perdue');
+    /* 3. si c'est lui qui fait glisser la page, on ne le contrarie pas */
+    i().dispatchEvent(new Event('touchmove',{bubbles:true}));scrollTo(0,document.documentElement.scrollHeight);await w(500);if(vis())o.push('la page revient alors que l\'élève la fait glisser');
+    /* 4. clavier fermé : la barre du bas revient ; ailleurs, l'anti-rebond aussi */
+    H=innerHeight;i().blur();visualViewport.dispatchEvent(new Event('resize'));await w(1800);const tb=q('.tabs');if(tb&&getComputedStyle(tb).display==='none')o.push('barre du bas pas revenue');
+    if(document.documentElement.classList.contains('saisie'))o.push('saisie encore active');location.hash='#parametres';route();await w(300);if(!ob())o.push('anti-rebond absent hors séance');csEcrit(CS_K,null,1);return o},[faux.toString(),contenus,ELEVES]));
+  await cx.close();if(o.length){pb++;log('✗ v455 clavier : '+o.join(' ; '))}else log('✓ v455 clavier : la case reste à l\'écran pendant la saisie')}
 log("webhooks Make interceptés (aucun envoyé) : "+(global.HOOKS||0));await b.close();srv.close();log("FIN "+pb);process.exit(pb?1:0)})();
