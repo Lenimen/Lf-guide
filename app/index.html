@@ -4117,18 +4117,35 @@ function hlQui(){try{var h=hlTout();return h&&h.em&&roleCache(h.em)&&Object.keys
 function hlClient(c){var R={data:null,error:{message:'hors ligne'},count:null},p=Promise.resolve(R),o=new Proxy(function(){},{get:function(t,k){if(k==='then'||k==='catch'||k==='finally')return p[k].bind(p);return function(){return o}}});
   return new Proxy(c,{get:function(t,k){if(k==='from'||k==='rpc')return function(){return o};if(k==='functions')return {invoke:function(){return p}};if(k==='storage')return {from:function(){return o}};var v=t[k];return typeof v==='function'?v.bind(t):v}})}
 function hlCoupe(){if(HL_SB||!sb||sb.__ls||APERCU||navigator.onLine!==false||!hlQui())return;HL_SB=sb;sb=hlClient(sb);window.sb=sb}
-function hlRend(){if(!HL_SB)return;sb=HL_SB;window.sb=sb;HL_SB=null}
+function hlRend(){if(!HL_SB||HL_SB.absente)return;sb=HL_SB;window.sb=sb;HL_SB=null}
+/* v461 (Leni 22/12, en pleine séance : « J'ai été déco en rechargeant l'app ») : au rechargement, sur un réseau lent, l'écran de connexion s'affichait au bout de 3 s alors que la connexion existait toujours.
+   Tant qu'une connexion est gardée sur ce téléphone, on ne montre plus jamais cet écran : après 5 s sans réponse, l'app s'ouvre avec la dernière copie et réessaie toute seule. Seules une vraie fin de connexion ou « Se déconnecter » y mènent. */
+function hlConnu(){try{var c=JSON.parse(localStorage.getItem('lf-role-c')||'null');return c&&c.em&&c.r&&c.r!=='visiteur'&&Object.keys(localStorage).some(function(k){return /^sb-.+-auth-token$/.test(k)})?c.em:null}catch(e){return null}}
+function hlLim(p,ms){return new Promise(function(ok){var t=setTimeout(function(){ok({data:null,error:{name:'Delai',message:'délai dépassé'}})},ms||5000);Promise.resolve(p).then(function(r){clearTimeout(t);ok(r)},function(e){clearTimeout(t);ok({data:null,error:e||{name:'Erreur'}})})})}
+/* réseau trop lent : même chose que sans réseau, si une copie existe */
+function hlForce(){if(HL_SB||!sb||sb.__ls||APERCU||!hlQui())return;HL_SB=sb;sb=hlClient(sb);window.sb=sb}
+var HL_T=null;
+function hlSonde(){clearTimeout(HL_T);HL_T=setTimeout(function(){var c=HL_SB||window.SB0||sb;if(!MOI.roleProv||!c||c.absente)return;
+  var a=document.activeElement;if(document.hidden||(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)))return hlSonde();
+  hlLim(c.auth.getSession()).then(function(r){if(!(r&&r.data)||(r.error&&!r.data.session))return hlSonde();if(navigator.onLine===false)return hlSonde();
+    hlRend();majSession().then(function(){if(!MOI.roleProv){try{csEnvoie()}catch(e){}try{pqEnvoie()}catch(e){}}})})},6000)}
+/* bibliothèque de connexion pas arrivée (coupure pendant le chargement) : l'app s'ouvre avec la copie, puis se recharge une fois la bibliothèque là, jamais pendant une saisie */
+if(!sb&&SUPA.url&&!window.supabase&&hlConnu()){HL_SB={absente:1,auth:{getSession:function(){return Promise.resolve({data:{session:null},error:{name:'Absente'}})},onAuthStateChange:function(){return {data:{subscription:{unsubscribe:function(){}}}}},signOut:function(){try{Object.keys(localStorage).forEach(function(k){if(/^sb-.+-auth-token$/.test(k))localStorage.removeItem(k)})}catch(e){}return Promise.resolve({error:null})}}};sb=hlClient(HL_SB);window.sb=sb;
+  (function essai(n){setTimeout(function(){var o=document.querySelector('script[src*="supabase-js"]'),z=document.createElement('script');if(!o)return;z.src=o.src;
+    z.onload=function(){(function va(){var a=document.activeElement;if(document.hidden||(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)))return setTimeout(va,3000);location.reload()})()};
+    z.onerror=function(){z.remove();essai(n+1)};document.head.appendChild(z)},Math.min(30000,3000*(n+1)))})(0)}
 window.addEventListener('offline',hlCoupe);window.addEventListener('online',hlRend);
 window.addEventListener('online',roleRevoit);document.addEventListener('visibilitychange',function(){if(!document.hidden)setTimeout(roleRevoit,1500)});
 function majSession(){
   if(!sb){appliquerRole();return Promise.resolve()}
   hlCoupe();var hq=HL_SB?hlQui():null;
-  return (hq?new Promise(function(ok){/* tout répond aussitôt : attendre que la page entière soit lue */var d={data:{session:{user:{email:hq}}}};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){ok(d)});else ok(d)}):sb.auth.getSession()).then(function(r){
+  return (hq?new Promise(function(ok){/* tout répond aussitôt : attendre que la page entière soit lue */var d={data:{session:{user:{email:hq}}}};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){ok(d)});else ok(d)}):hlConnu()?hlLim(sb.auth.getSession()):sb.auth.getSession()).then(function(r){
     var ses=r.data&&r.data.session;
-    if(!ses&&r.error&&r.error.name==='AuthRetryableFetchError'&&(hq=hlQui())){ses={user:{email:hq}};MOI.roleProv=1}
+    /* v461 : toute erreur ou attente trop longue, tant que la connexion est gardée ici (une vraie fin de connexion l'efface) */
+    if(!ses&&r.error&&(hq=hlConnu())){hlForce();ses={user:{email:hq}};MOI.roleProv=1}
     if(!ses){hlTout();pqVieux();MOI={role:'visiteur',email:null,eleve:null};try{localStorage.removeItem('lf-role-c')}catch(e){}return}
     MOI.email=(ses.user.email||'').toLowerCase();
-    return (window.SB0||sb).rpc('mon_role').then(function(x){var rc=roleCache(MOI.email);
+    var ro=(HL_SB?sb:window.SB0||sb).rpc('mon_role');return (roleCache(MOI.email)?hlLim(ro):ro).then(function(x){var rc=roleCache(MOI.email);if(x.error&&x.error.name==='Delai')hlForce();
       if(x.error&&rc){MOI.role=rc;MOI.roleProv=1}else{MOI.role=x.error?'visiteur':(x.data||'visiteur');MOI.roleProv=0;if(!x.error){roleCache(MOI.email,MOI.role);if(MOI.role==='visiteur'){hlEfface();pqGarde(null)}/* compte fermé : rien ne reste sur le téléphone */}}
       if(MOI.role!=='coach'&&APERCU){APERCU=null;APERCU_MEM={};try{sessionStorage.removeItem('lf-apercu')}catch(e){}}
       if(MOI.role==='coach'&&APERCU){MOI.vrai='coach';if(!sb.__ls){window.SB0=sb;sb=lectureSeule(sb);sb.__ls=1;window.sb=sb}
@@ -4138,13 +4155,13 @@ function majSession(){
         MOI.email=APERCU.email;}
       var ath=false;try{ath=sessionStorage.getItem('lf-athlete')==='1'||localStorage.getItem('lf-athlete')==='1'}catch(er){} /* gardé d'une ouverture à l'autre (Leni 29/11 : l'app rouvrait en coach sur une page élève vide) */
       if(MOI.role==='coach'&&!APERCU&&ath){MOI.vrai='coach';MOI.athlete=1;MOI.role='eleve'}else MOI.athlete=0;
-      if(MOI.role==='eleve')return sb.from('eleves').select('prenom,date_debut,duree_sem,lien_suivi,lien_contrat,etapes_faites,test,bascule,qe_ancien,categories,formations,reglages').eq('email',MOI.email).maybeSingle().then(function(e){MOI.eleve=e.data||(e.error?hlLit('eleve',MOI.email):null);if(e.data)hlGarde('eleve',hlEleve(e.data));
+      if(MOI.role==='eleve')return (function(q){return hlLit('eleve',MOI.email)?hlLim(q):q})(sb.from('eleves').select('prenom,date_debut,duree_sem,lien_suivi,lien_contrat,etapes_faites,test,bascule,qe_ancien,categories,formations,reglages').eq('email',MOI.email).maybeSingle()).then(function(e){if(e.error&&e.error.name==='Delai'){hlForce();MOI.roleProv=1}MOI.eleve=e.data||(e.error?hlLit('eleve',MOI.email):null);if(e.data)hlGarde('eleve',hlEleve(e.data));
         /* v336 place réservée (offre du 15/12) : avant sa date de début, l'élève lit l'app (Formation, compètes, outils) sans plan ni bilan ; rien n'est écrit */
         MOI.reserve=!MOI.athlete&&reserveDe(MOI.eleve)?1:0;if(MOI.reserve&&!sb.__ls){window.SB0=window.SB0||sb;sb=lectureSeule(sb);sb.__ls=1;window.sb=sb}
         var f=(MOI.eleve&&MOI.eleve.etapes_faites)||[],chg=0;f.forEach(function(id){if(!done[id]){done[id]=1;chg=1}});if(chg){store('lf-onboarding',done);renderSteps(false)}
         return rgEleveCharge().then(function(){return chargerEtapes()})});
     }).then(function(){if(MOI.role==='eleve'||MOI.role==='coach')return chargerLiens()});
-  }).catch(function(){}).then(appliquerRole);
+  }).catch(function(){}).then(function(){/* réponse arrivée avant la fin de la lecture de la page : les écrans ne sont pas encore là */return document.readyState==='loading'?new Promise(function(ok){document.addEventListener('DOMContentLoaded',function(){ok()})}):null}).then(appliquerRole).then(function(){if(MOI.roleProv)hlSonde()});
 }
 function appliquerRole(){
   try{csReposMaj();csFlot()}catch(e){}
@@ -8269,7 +8286,7 @@ document.addEventListener('click',function(e){
 window.addEventListener('hashchange',route);
 appliquerRole();
 /* L'écran d'ouverture part dès que la session est connue (au plus tard 3 s), et reste au moins le temps d'une animation */
-(function(){var t0=Date.now(),fin=function(){var d=document.getElementById('splash');if(!d||d.dataset.f)return;d.dataset.f=1;setTimeout(function(){d.classList.add('out');setTimeout(function(){d.remove()},350)},Math.max(0,300-(Date.now()-t0)))};Promise.resolve(majSession()).then(fin,fin);setTimeout(fin,3000)})();
+(function(){var t0=Date.now(),fin=function(){var d=document.getElementById('splash');if(!d||d.dataset.f)return;d.dataset.f=1;setTimeout(function(){d.classList.add('out');setTimeout(function(){d.remove()},350)},Math.max(0,300-(Date.now()-t0)))};var deja=hlConnu();Promise.resolve(majSession()).then(fin,fin);setTimeout(fin,deja?16000:3000)/* v461 : déjà connecté = jamais l'écran de connexion pendant l'attente */})();
 /* Au retour depuis les apps récentes, Supabase renvoie SIGNED_IN pour le même compte : on ne recharge plus la page (Leni 29/11 : petite animation de rechargement, hauteur perdue sur Nutrition) */
 if(sb)sb.auth.onAuthStateChange(function(ev,ses){var em=((ses&&ses.user&&ses.user.email)||'').toLowerCase();if(ev==='SIGNED_OUT'||(ev==='SIGNED_IN'&&em!==(MOI.email||'')))majSession()});
 
