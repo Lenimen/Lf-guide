@@ -1586,6 +1586,19 @@ body #toast{color:#192E33;width:max-content;max-width:min(calc(100vw - 32px),460
 @media(max-width:560px){.pc-l li{grid-template-columns:minmax(0,1fr) auto}.pc-l small{grid-column:1/-1}}
 .cp-regle{border:1px solid var(--line,rgba(235,227,208,.16));border-radius:14px;padding:12px 14px;margin-bottom:12px}.cp-regle summary{cursor:pointer;font-weight:600;min-height:24px}.cp-regle p{margin:8px 0 0}
 /* v408 parcours fin */
+/* v409 textes */
+.cp9{display:grid;gap:12px}.cp9 .q input,.cp9 .q select{width:100%;box-sizing:border-box;min-height:48px}.cp9-2{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:end}.cp9-2>*{min-width:0}.cp9-c{display:flex;align-items:center;gap:10px;min-height:44px}.cp9-x{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px}.cp9 .lien,.cp9-x .lien,.cp-b .lien{min-height:44px}#tx409{display:grid;gap:12px}#tx409 [data-tx-q]{width:100%;min-height:48px;padding:0 16px;border:1px solid var(--filet);border-radius:14px;background:transparent;color:inherit;font:inherit;font-size:16px}#tx409 .tx-g{display:flex;flex-wrap:wrap;gap:8px}#tx409 .tx-g button{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--filet);background:transparent;color:inherit;font:inherit;font-size:14px}#tx409 .tx-g button[aria-pressed=true]{background:var(--creme);color:var(--petrole);border-color:var(--creme)}.tx-h{font-size:13px;font-weight:600;margin:16px 0 4px;opacity:.75}.tx-b{border-bottom:1px solid var(--filet)}.tx-b summary{display:flex;justify-content:space-between;gap:12px;align-items:center;min-height:48px;cursor:pointer;list-style:none}.tx-b summary::-webkit-details-marker{display:none}.tx-b summary b{font-weight:500}.tx-b summary small{opacity:.75}.tx-b .q{margin:8px 0}.tx-a{gap:14px;align-items:center;margin:10px 0 16px}
+/* v409 textes fin */
+/* v410 fiche administrative */
+.fc410{display:grid;gap:10px;justify-items:start;padding-bottom:12px;border-bottom:1px solid var(--filet)}.fc410 p{margin:0;font-size:14px;overflow-wrap:anywhere}.fc410 .btn{width:auto}
+.fc-f{display:grid;gap:18px}.fc-f fieldset{border:0;margin:0;padding:0;min-width:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.fc-f legend{font-weight:700;font-size:15px;padding:0;margin-bottom:10px}
+.fc-f label{display:grid;gap:4px;min-width:0;align-content:start}.fc-f label>span{font-size:13px;color:var(--doux)}.fc-f .large{grid-column:1/-1}.fc-f p{margin:0;font-size:13px}
+.fc-f :is(input,select,textarea),.fc-o :is(input,select){width:100%;min-width:0;box-sizing:border-box;min-height:44px;padding:10px 12px;border-radius:10px;border:1px solid var(--filet);background:var(--champ);color:inherit;font:inherit;font-size:16px}.fc-f textarea{min-height:88px;resize:vertical}
+.fc-f .fc-er{color:#d0603f;font-weight:600}.fc-f .fc-er:empty{display:none}.fc-bas{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.fc-bas .btn{width:auto}
+.fc-o{display:grid;gap:10px;margin:10px 0}.fc-l{display:grid}.fc-l button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center;min-height:52px;padding:10px 0;border:0;border-top:1px solid var(--filet);background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}.fc-l b,.fc-l small{overflow-wrap:anywhere}.fc-l small{color:var(--doux);font-size:13px}
+#fc-tout{width:auto;margin-top:12px}
+@media(max-width:480px){.fc-f fieldset{grid-template-columns:minmax(0,1fr)}}
+/* v410 fiche administrative fin */
 /* v393 : onglet Vidéos de la fiche, vert lisible sur le crème, photo à recharger */
 .vf393-n{font-style:normal;font-size:11px;font-weight:700;min-width:18px;height:18px;line-height:18px;border-radius:9px;padding:0 5px;box-sizing:border-box;text-align:center;background:#E8853A;color:#192E33;margin-left:auto}
 .vf393-n[hidden]{display:none}
@@ -3854,6 +3867,7 @@ function majSession(){
 function appliquerRole(){
   try{csReposMaj();csFlot()}catch(e){}
   try{rgAppliquer()}catch(e){}
+  try{tx409Charge();cp409Charge()}catch(e){}/* v409 : textes et compétitions réglés par Leni */
   if(MOI.role!=='eleve')MOI.reserve=0;document.body.classList.toggle('reserve',!!MOI.reserve);resCarte();
   var w=$('#who-link');document.body.dataset.role=MOI.role;prepaCarte();suiviCarte();missionsCarte();motCarte();var sa=$('#acc-suivi-app');if(sa)sa.hidden=!(MOI.role==='eleve'&&suiviOk()&&MOI.eleve&&MOI.eleve.test&&!MOI.eleve.bascule);accGros();msgCarte();progCarte();renderMotifs();rgVerifie();
   if(MOI.role==='coach'&&['','#','#accueil','#appel','#demarrer','#ressources'].indexOf(location.hash)>=0)location.hash='#coach';
@@ -4194,7 +4208,7 @@ function cpRendu(){var av=$('#cp-av');if(av)av.hidden=CP_PUBLIC||MOI.role!=='coa
   $('#cp-fed').innerHTML='<option value="tout">Toutes</option><option value="WNBF*"'+(CP_FE==='WNBF*'?' selected':'')+'>WNBF (tous les pays)</option>'+fs.map(function(f){return '<option value="'+esc(f)+'"'+(CP_FE===f?' selected':'')+'>'+esc(f)+'</option>'}).join('');
   if(CP_F==='teste'||CP_F==='qualif')CP_F='tout';var F=[['tout','Partout'],['europe','Europe'],['amerique','Amériques'],['oceanie','Océanie'],['asie','Asie']],ch=function(k,t,on){return '<label><input type="checkbox" data-cpf="'+k+'"'+(on?' checked':'')+'><span>'+t+'</span></label>'};
   $('#cp-f').innerHTML=F.map(function(f){return ch(f[0],f[1],CP_F===f[0])}).join('')+ch('teste','Contrôle systématique',CP_TE)+ch('qualif','Pro-qualifiers',CP_QA)+(CP_F!=='tout'||CP_TE||CP_QA||CP_M!=='tout'||CP_FE!=='tout'?'<button type="button" class="lien" data-cpraz style="font-size:13px">Tout effacer</button>':'');
-  var l=cpListe(),sansVille=l.filter(function(c){return !c.loc}).length;
+  var l=cpListe(),sansVille=l.filter(function(c){return !c.v}).length;
   $('#cp-n').textContent=l.length+' compétition'+(l.length>1?'s':'')+(sansVille?' · '+sansVille+' sans ville annoncée, placée'+(sansVille>1?'s':'')+' au centre du pays':'');
   var mo2='',o='';l.forEach(function(c){var m=new Date(c.d+'T12:00:00').toLocaleDateString('fr-BE',{month:'long',year:'numeric'});if(m!==mo2){o+='<p class="eyebrow cp-m">'+esc(m)+'</p>';mo2=m}
     var k=CP_CTL[c.c]||CP_CTL.a_verifier,j=cpJ(c),dd=new Date(c.d+'T12:00:00');o+='<div class="cp-it cp-it2"><div class="cp-cal" style="--cp-c:'+cpCoul(c)+'"><b>'+(c.pr==='mois'?'?':dd.getDate())+'</b><small>'+esc(dd.toLocaleDateString('fr-BE',{month:'short'}).replace('.',''))+'</small></div><div class="cp-cc"><div class="cp-d">'+esc(cpDate(c))+(j>=0?' · dans '+(j<60?j+' j':Math.round(j/30.4)+' mois'):' · en cours')+'</div><b>'+esc(c.n)+'</b><span class="soft">'+esc((c.v?c.v+', ':'Ville pas encore annoncée, ')+c.p)+' · '+esc(c.fe)+'</span>'+
@@ -4207,7 +4221,7 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
 /* v177 (Leni 03/12 23 h 34 : « il n'y a pas WNBF France, Italie, Portugal, Allemagne ») : affiliés WNBF européens actifs en 2026 dont la date 2027 n'est pas encore annoncée (page European Events de worldnaturalbb.com lue le 03/12/2026). Retirer une ligne dès que sa date 2027 sort et l'ajouter à CP. */
 var CP_NA=[['Italie','5 shows en 2026 (Rome, Milan, Cesena, Naples, finale Pro Am)'],['Espagne','4 shows en 2026 dont le championnat d\'Espagne et la Minotaur Pro Cup'],['Allemagne','championnat d\'Allemagne Pro Qualifier et Iron Walhalla Pro en 2026'],['Portugal','Legends League en septembre 2026'],['Pologne','2 shows en 2026'],['Suisse','Swiss Pro Cup en octobre 2026'],['Norvège','Natural Grand Prix en octobre 2026'],['Chypre / Grèce','Achilles Rage en septembre 2026'],['Hongrie','date jamais annoncée'],['Bulgarie, Turquie, Ukraine','un show chacun en 2026']];
 function cpNa(){if(CP_M!=='tout'||!(CP_F==='tout'||CP_F==='europe')||!(CP_FE==='tout'||CP_FE==='WNBF*'))return '';
-  return '<div class="card cp-na"><p class="eyebrow">WNBF en Europe</p><h3>Dates 2027 pas encore annoncées</h3><p class="soft">Ces pays ont une fédération WNBF qui organise chaque année, mais leur date 2027 n\'est pas encore sortie. On l\'ajoute dès qu\'elle est publiée.</p><ul>'+CP_NA.map(function(x){return '<li><b>'+esc(x[0])+'</b> · '+esc(x[1])+'</li>'}).join('')+'</ul><a href="https://worldnaturalbb.com/european-events/" target="_blank" rel="noopener">Calendrier officiel WNBF Europe</a></div>'}
+  return '<div class="card cp-na"><p class="eyebrow">WNBF en Europe</p><h3>Dates 2027 pas encore annoncées</h3><p class="soft">Ces pays ont une fédération WNBF qui organise chaque année, mais leur date 2027 n\'est pas encore sortie. On l\'ajoute dès qu\'elle est publiée.</p><ul>'+CP_NA.filter(function(x){return !CP.some(function(c){return String(c._k).indexOf('n|')===0&&/^WNBF/.test(c.fe)&&c.p===x[0]})}).map(function(x){return '<li><b>'+esc(x[0])+'</b> · '+esc(x[1])+'</li>'}).join('')+'</ul><a href="https://worldnaturalbb.com/european-events/" target="_blank" rel="noopener">Calendrier officiel WNBF Europe</a></div>'}
 function cpCarte(l){var el=$('#cp-map');if(!el)return;
   if(!window.L){if(!cpCarte.ch){cpCarte.ch=1;var c=document.createElement('link');c.rel='stylesheet';c.href='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css';document.head.appendChild(c);
     var sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js';sc.onload=function(){cpCarte(cpListe())};sc.onerror=function(){el.innerHTML='<p class="soft" style="padding:12px">Carte indisponible (pas de réseau ?). La liste ci-dessous reste à jour.</p>'};document.head.appendChild(sc)}return}
@@ -4216,7 +4230,7 @@ function cpCarte(l){var el=$('#cp-map');if(!el)return;
   setTimeout(function(){CP_MAP.invalidateSize();if(CP_MAP._lfp&&CP_MAP._lfp.length>1)CP_MAP.fitBounds(CP_MAP._lfp,{padding:[24,24],maxZoom:5})},60);CP_MAP._lfc.clearLayers();var pts=[],vu={};
   l.forEach(function(c){if(!c.xy)return;var xy=c.xy.slice(),k=xy.join(',');if(vu[k]){xy=[xy[0]+0.18*vu[k],xy[1]+0.22*vu[k]]}vu[k]=(vu[k]||0)+1;pts.push(xy);var co=cpCoul(c);
     L.circleMarker(xy,c.loc?{radius:8,color:'#0f1d20',weight:2,fillColor:co,fillOpacity:1}:{radius:8,color:co,weight:3,dashArray:'3 3',fillColor:'#0f1d20',fillOpacity:.6})
-     .bindPopup('<b>'+esc(c.n)+'</b><br>'+esc(cpDate(c))+'<br>'+esc(c.loc?(c.v||c.p):'Ville pas encore annoncée ('+c.p+')')+(c.qa?'<br>Pro-qualifier':'')+(c.u?'<br><a href="'+esc(c.u)+'" target="_blank" rel="noopener">Site officiel</a>':'')).addTo(CP_MAP._lfc)});
+     .bindPopup('<b>'+esc(c.n)+'</b><br>'+esc(cpDate(c))+'<br>'+esc(c.v?c.v+(c.loc?'':' ('+c.p+', placée au centre du pays)'):'Ville pas encore annoncée ('+c.p+')')+(c.qa?'<br>Pro-qualifier':'')+(c.u?'<br><a href="'+esc(c.u)+'" target="_blank" rel="noopener">Site officiel</a>':'')).addTo(CP_MAP._lfc)});
   CP_MAP._lfp=pts;if(pts.length>1)CP_MAP.fitBounds(pts,{padding:[24,24],maxZoom:5});else if(pts.length)CP_MAP.setView(pts[0],5)}
 document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('[data-cpraz]')){CP_F='tout';CP_TE=CP_QA=false;CP_M='tout';CP_FE='tout';cpRendu()}});
 document.addEventListener('change',function(e){var b=e.target;if(b.hasAttribute&&b.hasAttribute('data-cpf')){var k=b.getAttribute('data-cpf');if(k==='teste')CP_TE=b.checked;else if(k==='qualif')CP_QA=b.checked;else CP_F=b.checked&&k!=='tout'?k:'tout';cpRendu()}else if(b.id==='cp-mois'){CP_M=b.value;cpRendu()}else if(b.id==='cp-fed'){CP_FE=b.value;cpRendu()}});
@@ -8498,7 +8512,7 @@ function cppFicheHtml(x){var t=document.createElement('div');t.innerHTML=coCarte
     '<div class="cpf-h"><div class="cpf-qui">'+q('.co-top')+'<p class="soft">'+(x.moi?'':'Bilan le '+(x._jb===3?'mercredi':'dimanche')+' · ')+coSem(x)+' · '+coAct(x)+'</p></div>'+(enreg?enreg.outerHTML:'')+'</div>'+
     '<div class="cpf-r">'+q('.co-bars')+q('.co-pastilles')+q('.co-fin')+'</div>'+
     '<div class="cpf-g"><div class="cpf-col">'+
-      bloc('admin','Contrat et dates','début, durée, liens, paiements',q('.co-gerer .grid2')+lab('lien_contrat')+lab('lien_suivi')+coPaieEleve(x))+
+      bloc('admin','Contrat et dates','coordonnées, début, durée, paiements',q('.co-gerer .grid2')+lab('lien_contrat')+lab('lien_suivi')+coPaieEleve(x))+
       bloc('demarrage','Démarrage','étapes, formation, catégorie, nationalité',det(/^Étapes/)+det(/^Formation :/)+coForm(x)+coCats(x))+
       bloc('message','Message dans son app','',q('.co-msg').replace('<details class="co-msg"','<details class="co-msg" open'))+
     '</div><div class="cpf-col">'+
@@ -12126,7 +12140,150 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
   if(g('data-iu-va')){IU.entrainement=g('data-iu-vv')||'sea';if(csCours())CS.mini=false;location.hash='#'+g('data-iu-va');return}
   var i=g('data-iu-go'),n=0;IU.entrainement='sea';location.hash='#suivi-entrainement';(function va(){var c=SU_ONG==='entrainement'&&$('#su-prog [data-cs-go="'+i+'"]');if(c){c.click();return}if(++n<40)setTimeout(va,100)})()});
 window.addEventListener('hashchange',function(){iuFerme();if(!/^#suivi-/.test(location.hash)){IU.bilan='auj';IU.entrainement='sea'}});
+/* ===== v410 : fiche administrative (contact, facturation, étape, suite), table fiches_coach lisible par le coach seul.
+   Une fiche n'ouvre aucun accès et ne prévient personne : les anciens élèves et ceux qui n'ont pas de compte n'existent qu'ici.
+   Les dates d'un élève inscrit restent dans eleves (Contrat et dates), ses échéances dans paiements. ===== */
+var FC410={l:null,p:null,ko:0,q:'',et:'',
+  ET:[['paye','Payé'],['onboarding','Onboarding'],['dossier_attente','Dossier en attente'],['dossier_complet','Dossier complet'],['plans','Plans à faire'],['setup_a_faire','Setup à faire'],['setup_termine','Setup terminé'],['pret','Prêt à démarrer'],['actif','Actif'],['attente','En pause'],['termine','Terminé']],
+  MO:[['virement','Virement'],['stripe','Carte (Stripe)'],['paypal','PayPal'],['wero','Wero'],['cash','Espèces'],['gratuit','Gratuit']],
+  CH:[['dimanche','Dimanche'],['mercredi','Mercredi']],TE:[['a_demander','À demander'],['oui','Oui'],['non','Non']],
+  K:['prenom','nom_complet','email','telephone','adresse','num_entreprise','etape','cohorte','objectif','source','debut','fin','fin_engagement','renouvellement','tarif','total','moyen','prochaine_action','prochaine_action_le','temoignage','notes']};
+(function(){var b=document.querySelector('#v-coach .co-barre[data-cs]');if(b)b.insertAdjacentHTML('beforeend','<button class="btn ghost small" type="button" id="fc-tout">Toutes les fiches</button>')})();
+function fc410Lib(L,v){return (L.filter(function(o){return o[0]===v})[0]||['',''])[1]}
+function fc410Date(j){return j?new Date(j+'T12:00:00').toLocaleDateString('fr-BE',{day:'numeric',month:'long',year:'numeric'}):''}
+function fc410Charge(){if(FC410.l||FC410.p)return FC410.p||Promise.resolve();
+  FC410.p=schPrudent(lfTout(function(){return sb.from('fiches_coach').select('*').order('id')})).then(function(r){FC410.p=null;FC410.ko=r.data?0:1;if(r.data)FC410.l=r.data;fc410Pose()});return FC410.p}
+function fc410De(em){return (FC410.l||[]).filter(function(f){return f.email===em})[0]}
+function fc410Eleve(em){return em?(CO.l||[]).filter(function(x){return x.email===em})[0]:null}
+function fc410Resume(f){var T=[f.nom_complet,f.telephone?'+'+f.telephone:'',fc410Lib(FC410.ET,f.etape),f.tarif!=null?euros(f.tarif)+(f.moyen?' par '+fc410Lib(FC410.MO,f.moyen).toLowerCase():''):fc410Lib(FC410.MO,f.moyen),f.renouvellement?'renouvellement le '+fc410Date(f.renouvellement):''].filter(Boolean).join(' · ');
+  return '<p>'+esc(T)+'</p>'+(f.prochaine_action?'<p class="soft">À suivre'+(f.prochaine_action_le?' le '+fc410Date(f.prochaine_action_le):'')+' : '+esc(f.prochaine_action)+'</p>':'')}
+function fc410Bloc(em){var f=fc410De(em);if(FC410.ko)return '<p class="soft">La fiche administrative ne s\'est pas chargée.</p><button type="button" class="btn ghost small" data-fc-re>Réessayer</button>';
+  if(!FC410.l)return '<p class="soft">Chargement de la fiche…</p>';
+  return (f?fc410Resume(f):'<p class="soft">Coordonnées, facturation et étape : rien de noté.</p>')+'<button type="button" class="btn ghost small" data-fc-mod="'+esc(em)+'">'+(f?'Modifier':'Remplir la fiche')+'</button>'}
+function fc410Pose(){$$('[data-fc410]').forEach(function(n){n.innerHTML=fc410Bloc(n.getAttribute('data-fc410'))});fc410Rendu()}
+cppFicheHtml=(function(f){return function(x){var h=f.apply(this,arguments);if(!x||x.moi)return h;var k=h.indexOf('<div class="cpf-b">',h.indexOf('data-cpf="admin"'));if(k<0)return h;k+=19;fc410Charge();
+  return h.slice(0,k)+'<div class="fc410" data-fc410="'+esc(x.email)+'">'+fc410Bloc(x.email)+'</div>'+h.slice(k)}})(cppFicheHtml);
+/* la fenêtre commune : le nœud vit dans la page ouverte et disparaît avec elle */
+function fc410Fenetre(titre,n){iuFerme();var h=CPP.node&&CPP.node.isConnected?CPP.node:$('#v-coach');h.appendChild(n);iuOuvre(titre,[n],null,function(){n.remove()})}
+/* toutes les fiches, élèves inscrits sans fiche compris */
+function fc410Lignes(){var V={},L=(FC410.l||[]).map(function(f){if(f.email)V[f.email]=1;return {f:f,n:f.nom_complet||f.prenom,et:f.etape}});
+  (CO.l||[]).forEach(function(x){if(!V[x.email]&&!x.moi&&!x.test)L.push({em:x.email,n:x.prenom||x.email,et:'vide'})});
+  return L.sort(function(a,b){return String(a.n).localeCompare(String(b.n),'fr')})}
+function fc410Rendu(){var n=$('#fc410-l');if(!n)return;if(FC410.ko){n.innerHTML='<p class="soft">Les fiches ne se sont pas chargées.</p><button type="button" class="btn ghost small" data-fc-re>Réessayer</button>';return}if(!FC410.l){n.innerHTML='<p class="soft">Chargement…</p>';return}
+  var L=fc410Lignes(),s=$('#fc410-et'),q=exN(FC410.q),C={};L.forEach(function(o){C[o.et]=(C[o.et]||0)+1});
+  s.innerHTML='<option value="">Toutes ('+L.length+')</option>'+FC410.ET.concat([['vide','Fiche à remplir']]).filter(function(o){return C[o[0]]||FC410.et===o[0]}).map(function(o){return '<option value="'+o[0]+'">'+o[1]+' ('+(C[o[0]]||0)+')</option>'}).join('');s.value=FC410.et;
+  L=L.filter(function(o){var f=o.f||{};return (!FC410.et||o.et===FC410.et)&&(!q||exN([o.n,f.prenom,f.email||o.em,f.telephone].join(' ')).indexOf(q)>=0)});
+  n.innerHTML=L.map(function(o){var f=o.f||{};return '<button type="button" '+(o.f?'data-fc-id="'+f.id+'"':'data-fc-mod="'+esc(o.em)+'"')+'><b>'+esc(o.n)+'</b><small>'+esc(o.f?fc410Lib(FC410.ET,f.etape):'À remplir')+'</small></button>'}).join('')||'<p class="soft">Aucune fiche trouvée.</p>'}
+function fc410Liste(){var n=document.createElement('div');n.innerHTML='<p class="soft">Notion reste la référence pour l\'instant. Une fiche ne donne pas accès à l\'app.</p><div class="fc-o"><input type="search" id="fc410-q" placeholder="Nom, e-mail ou téléphone" aria-label="Chercher une fiche" value="'+esc(FC410.q)+'"><select id="fc410-et" aria-label="Étape"></select><button type="button" class="btn" data-fc-neuf>Nouvelle fiche</button></div><div class="fc-l" id="fc410-l"></div>';
+  fc410Fenetre('Toutes les fiches',n);fc410Rendu();fc410Charge()}
+function fc410Form(f,em,liste){var x=fc410Eleve(f?f.email:em),v=f||{email:em||'',prenom:x?x.prenom:'',etape:x&&x.actif===false?'termine':'actif'},n=document.createElement('form');n.className='fc-f';n.noValidate=true;
+  function c(k,l,t,a,g){return '<label'+(g?' class="large"':'')+'><span>'+l+'</span><input name="'+k+'" type="'+(t||'text')+'" value="'+esc(v[k]==null?'':(k==='telephone'&&v[k]?'+':'')+v[k])+'" autocomplete="off" '+(a||'')+'></label>'}
+  function s(k,l,L,vide){return '<label><span>'+l+'</span><select name="'+k+'">'+(vide?'<option value="">Non renseigné</option>':'')+L.map(function(o){return '<option value="'+o[0]+'"'+(v[k]===o[0]?' selected':'')+'>'+o[1]+'</option>'}).join('')+'</select></label>'}
+  function z(k,l,m){return '<label class="large"><span>'+l+'</span><textarea name="'+k+'" maxlength="'+m+'">'+esc(v[k]||'')+'</textarea></label>'}
+  var fin=x&&finSuivi(x);
+  n.innerHTML='<fieldset><legend>Contact</legend>'+c('prenom','Prénom','text','maxlength="80"')+c('nom_complet','Nom complet','text','maxlength="160"')+c('email','E-mail'+(x?' (compte de l\'app)':''),'email',x?'readonly':'maxlength="200"',1)+c('telephone','Téléphone, avec l\'indicatif','tel','placeholder="+32…" maxlength="24"',1)+'</fieldset>'+
+    '<fieldset><legend>Facturation</legend>'+c('adresse','Adresse','text','maxlength="400"',1)+c('num_entreprise','Numéro d\'entreprise','text','maxlength="60"')+s('moyen','Moyen de paiement',FC410.MO,1)+c('tarif','Échéance (€)','number','min="0" step="0.01" inputmode="decimal"')+c('total','Total (€)','number','min="0" step="0.01" inputmode="decimal"')+'</fieldset>'+
+    '<fieldset><legend>Accompagnement</legend>'+(x?'<p class="soft large">'+(x.date_debut?'Du '+fc410Date(x.date_debut)+' au '+dateFr(fin)+' '+fin.getFullYear()+'. ':'')+'Les dates se règlent dans « Contrat et dates ».</p>':c('debut','Début','date')+c('fin','Fin','date'))+s('etape','Étape',FC410.ET)+s('cohorte','Groupe de bilan',FC410.CH,1)+c('fin_engagement','Fin d\'engagement','date')+c('renouvellement','Renouvellement','date')+c('objectif','Objectif','text','maxlength="120"')+c('source','Origine du contact','text','maxlength="300"')+'</fieldset>'+
+    '<fieldset><legend>Suite</legend>'+c('prochaine_action_le','À faire le','date')+s('temoignage','Témoignage',FC410.TE,1)+z('prochaine_action','Prochaine action',1000)+z('notes','Notes (rien sur la santé ici)',4000)+'</fieldset>'+
+    '<p class="fc-er" role="alert"></p><div class="fc-bas"><button type="submit" class="btn">Enregistrer</button>'+(f?'<button type="button" class="btn ghost" data-fc-sup>Supprimer la fiche</button>':'')+'</div>';
+  var er=$('.fc-er',n),occ=0;function retour(t){iuFerme();toast(t);fc410Pose();if(liste)fc410Liste()}
+  function fini(p,ok){occ=1;Promise.resolve(p).then(function(r){occ=0;if(!r||r.error){er.textContent=r&&r.error&&r.error.code==='23505'?'Une autre fiche a déjà cet e-mail.':'Rien n\'a été enregistré, réessaie.';return}ok(r)},function(){occ=0;er.textContent='Rien n\'a été enregistré, réessaie.'})}
+  n.addEventListener('submit',function(e){e.preventDefault();if(occ)return;var d={},m='';FC410.K.forEach(function(k){var i=n.elements[k];if(i)d[k]=i.value.trim()||null});
+    if(d.email)d.email=d.email.toLowerCase();if(d.telephone)d.telephone=d.telephone.replace(/\(0\)/,'').replace(/\D/g,'').replace(/^00/,'');['tarif','total'].forEach(function(k){if(n.elements[k].validity.badInput||d[k]!=null&&!(+d[k]>=0))m='Vérifie les montants.';else if(d[k]!=null)d[k]=+d[k]});
+    if(!d.prenom)m='Il manque le prénom.';else if(d.email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email))m='Cet e-mail n\'est pas complet.';else if(d.telephone&&!/^[1-9]\d{7,14}$/.test(d.telephone))m='Écris le téléphone avec l\'indicatif, par exemple +32 ou +33.';else if(d.debut&&d.fin&&d.fin<d.debut)m='La fin est avant le début.';
+    er.textContent=m;if(m)return;
+    fini(f?sb.from('fiches_coach').update(d).eq('id',f.id).select():sb.from('fiches_coach').insert(d).select(),function(r){var g=r.data&&r.data[0];if(!g){er.textContent='Rien n\'a été enregistré, recharge la page.';return}FC410.l=(FC410.l||[]).filter(function(y){return y.id!==g.id}).concat([g]);retour('Fiche enregistrée')})});
+  n.addEventListener('click',function(e){var b=e.target.closest('[data-fc-sup]');if(!b||occ)return;if(!b._ok){b._ok=1;b.textContent='Confirmer la suppression';return}fini(sb.from('fiches_coach').delete().eq('id',f.id),function(){FC410.l=FC410.l.filter(function(y){return y.id!==f.id});retour('Fiche supprimée')})});
+  fc410Fenetre(f||em?'Fiche de '+(v.prenom||v.email):'Nouvelle fiche',n)}
+document.addEventListener('input',function(e){var t=e.target;if(t.id==='fc410-q'){FC410.q=t.value;fc410Rendu()}else if(t.id==='fc410-et'){FC410.et=t.value;fc410Rendu()}});
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#fc-tout,[data-fc-re],[data-fc-neuf],[data-fc-id],[data-fc-mod]');if(!b||MOI.role!=='coach')return;var l=!!b.closest('#fc410-l');
+  if(b.id==='fc-tout')return fc410Liste();if(b.matches('[data-fc-re]')){FC410.ko=0;fc410Pose();fc410Charge();return}if(b.matches('[data-fc-neuf]'))return fc410Form(null,'',true);
+  if(b.matches('[data-fc-id]'))return fc410Form(FC410.l.filter(function(f){return f.id===+b.getAttribute('data-fc-id')})[0],'',true);
+  var em=b.getAttribute('data-fc-mod');fc410Form(fc410De(em)||null,em,l)});
+/* ===== v410 fin ===== */
 /* ===== FIN INTERFACE 2 ===== */
+/* ===== v409 (Leni 09/12 « gérer moi tous les paramètres variables de l'interface du client ») : Réglages › Textes de l'app.
+   Tout est gardé dans contenus « textes-app » {clé: texte}. Un texte vide ou retiré rend le texte d'origine. Les rappels automatiques lisent les mêmes clés en base (lf_texte). */
+var TX409={v:{},o:{},ch:null,g:'etape',q:''};
+/* rappels envoyés par la base : clé, nom, texte d'origine. Même liste que dans supabase/textes.sql */
+var TX409_R=[['rappel.soir.titre','Rappel du soir : début du titre','Ce soir, il te reste'],['rappel.soir.texte','Rappel du soir : message','Deux minutes dans l\'app et ta journée est complète.'],
+  ['rappel.etape.titre','Étape de départ en attente : début du titre','Prochaine étape :'],['rappel.etape.texte','Étape de départ en attente : message','Tu en es là dans « Démarrer ». Une fois faite, coche-la.'],
+  ['rappel.avis.titre','Avis sur le coaching : début du titre','Ton avis sur le coaching'],['rappel.avis.texte','Avis sur le coaching : message','Deux minutes, une question par écran. Ça m\'aide à ajuster ton suivi.'],
+  ['rappel.appel.titre','Appel pas réservé : titre','Petit rappel : ton appel'],['rappel.appel.texte','Appel pas réservé : message','Tu n\'as pas encore réservé ton appel. Un clic et c\'est calé.']];
+var TX409_V={'suivi-entrainement':'Entraînement','suivi-nutrition':'Nutrition','suivi-bilan':'Bilan','suivi-progres':'Progrès'};
+/* chaque texte : [clé, groupe, nom, objet, champ] ; l'objet est celui que l'app affiche déjà */
+function tx409Liste(){var L=[];ETAPES.forEach(function(e){L.push(['etape.'+e.id+'.t','etape',e,'t'],['etape.'+e.id+'.d','etape',e,'d'])});
+  Object.keys(ASTUCES).forEach(function(k){ASTUCES[k].forEach(function(a,i){L.push(['bulle.'+k+'.'+(a._c||(a._c=exN(a.t)))+'.t','bulle',a,'t',k],['bulle.'+k+'.'+a._c+'.d','bulle',a,'d',k])})});
+  POSES.forEach(function(p){L.push(['pose.'+p[0]+'.d','pose',p,2,'Toutes les poses'])});
+  CATS.forEach(function(c){(c[2]||[]).forEach(function(p){L.push(['pose.'+c[0]+'-'+p[0]+'.d','pose',p,2,c[1]])})});
+  COMP_LIB.forEach(function(c,i){L.push(['comp.'+c[0].source,'comp',c,1])});
+  PARTENAIRES.forEach(function(p){['t','d','code','url'].forEach(function(f){L.push(['part.'+p.id+'.'+f,'part',p,f])})});return L}
+/* remplace dans les objets de l'app, en gardant le texte d'origine pour pouvoir y revenir */
+function tx409Pose(){tx409Liste().forEach(function(z){var k=z[0],o=z[2],f=z[3],v=TX409.v[k];if(TX409.o[k]===undefined)TX409.o[k]=o[f];o[f]=v&&(f!=='url'||/^https:\/\//.test(v))?v:TX409.o[k]});if(typeof partRendu==='function')partRendu()}
+function tx409Lit(d){try{d=JSON.parse(d||'{}')}catch(z){d={}}return d&&typeof d==='object'&&!Array.isArray(d)?d:{}}
+function tx409Charge(){if(!sb||(MOI.role!=='eleve'&&MOI.role!=='coach'))return Promise.resolve(false);if(TX409.ch)return TX409.ch;
+  return TX409.ch=Promise.resolve(sb.from('contenus').select('donnees').eq('cle','textes-app').maybeSingle()).then(function(r){if(r&&r.error)throw 1;TX409.v=tx409Lit(r&&r.data&&r.data.donnees);tx409Pose();if(Object.keys(TX409.v).length)try{renderSteps(false)}catch(z){}return true}).catch(function(){TX409.ch=null;return false})}
+/* l'élève passé dans l'app a son propre texte pour le questionnaire (dem369Adapte) : il devient le texte d'origine, puis le texte de Leni repasse devant */
+dem369Adapte=(function(f){return function(){var a=DEM369,r=f.apply(this,arguments);if(!a&&DEM369){delete TX409.o['etape.depart.d'];tx409Pose()}return r}})(dem369Adapte);
+var TX409_G=[['etape','Étapes de départ'],['bulle','Bulles d\'aide'],['pose','Photos et poses'],['comp','Compléments'],['part','Partenaires'],['rappel','Rappels automatiques']];
+/* lignes à l'écran : un bloc par étape, bulle, pose… avec titre et texte ensemble */
+function tx409Blocs(g){if(g==='rappel'){var B=[];TX409_R.forEach(function(r,i){if(i%2)B[B.length-1].l.push([r[0],'Message',r[2]]);else B.push({n:r[1].split(' : ')[0],l:[[r[0],/début/.test(r[1])?'Début du titre':'Titre',r[2]]]})});return B}
+  var M={},S=[];tx409Liste().filter(function(z){return z[1]===g}).forEach(function(z){var p=g==='comp'?z[0]:z[0].replace(/\.(t|d|code|url)$/,'');if(!M[p]){M[p]={n:'',s:g==='bulle'?(TX409_V[z[4]]||z[4].replace(/^suivi-/,'')):g==='pose'?z[4]:'',l:[]};S.push(M[p])}
+    var o=TX409.o[z[0]]===undefined?z[2][z[3]]:TX409.o[z[0]],tit=/\.t$/.test(z[0])&&g!=='comp';M[p].l.push([z[0],g==='comp'?'Conseil':g==='pose'?'Consigne':tit?'Titre':/\.code$/.test(z[0])?'Code':/\.url$/.test(z[0])?'Lien':'Texte',o]);if(tit)M[p].n=TX409.v[z[0]]||o;if(g==='comp')M[p].n=tx409Comp(z[2][0]);if(g==='pose')M[p].n=z[2][1]});return S}
+var TX409_C=['Berbérine','Créatine','Caféine','Bêta-alanine','Citrulline','Taurine','Vitamine D','Oméga 3','Multivitamines','Zinc','Magnésium','Ashwagandha','Glycine'];
+function tx409Comp(re){return TX409_C.filter(function(x){return re.test(x)})[0]||re.source.split('|')[0].replace(/\[(.)[^\]]*\]/g,'$1').replace(/\W+/g,' ')}
+function tx409Rendu(){var b=$('#tx409');if(!b)return;var q=sansAcc(TX409.q.trim()),G=q?TX409_G.map(function(g){return g[0]}):[TX409.g],n=0,h='';
+  G.forEach(function(g){var s='',B=tx409Blocs(g).filter(function(z){return !q||sansAcc(z.n+' '+z.l.map(function(l){return (TX409.v[l[0]]||'')+' '+l[2]}).join(' ')).indexOf(q)>=0});n+=B.length;if(q&&B.length)h+='<h3 class="tx-h">'+esc(TX409_G.filter(function(x){return x[0]===g})[0][1])+'</h3>';
+    B.forEach(function(z){if(!q&&z.s&&z.s!==s){s=z.s;h+='<h3 class="tx-h">'+esc(s)+'</h3>'}var ch=z.l.some(function(l){return TX409.v[l[0]]});
+      h+='<details class="tx-b"><summary><b>'+esc(z.n)+'</b>'+(ch?'<small>modifié</small>':'')+'</summary>'+z.l.map(function(l){var v=TX409.v[l[0]]||l[2],id='tx-'+l[0].replace(/[^\w-]/g,'_');return '<label class="q" for="'+esc(id)+'"><span>'+l[1]+'</span>'+(/^(Titre|Début du titre|Code|Lien)$/.test(l[1])?'<input type="text" maxlength="120" ':'<textarea rows="'+Math.min(7,Math.max(2,Math.ceil(v.length/48)))+'" maxlength="900" ')+'id="'+esc(id)+'" data-tx="'+esc(l[0])+'"'+(/^(Titre|Début du titre|Code|Lien)$/.test(l[1])?' value="'+esc(v)+'">':'>'+esc(v)+'</textarea>')+'</label>'}).join('')+
+        '<div class="row tx-a"><button type="button" class="btn small" data-tx-ok>Enregistrer</button>'+(ch?'<button type="button" class="lien" data-tx-or>Remettre le texte d\'origine</button>':'')+'</div></details>'})});
+  $('[data-tx-l]',b).innerHTML=h||'<p class="soft">Aucun texte trouvé.</p>';$$('[data-tx-g]',b).forEach(function(x){x.setAttribute('aria-pressed',String(!q&&x.getAttribute('data-tx-g')===TX409.g))})}
+/* relit la base avant d'écrire : une autre fenêtre ouverte ne perd rien */
+function tx409Sauve(C){if(APERCU||!sb)return Promise.resolve(false);return Promise.resolve(sb.from('contenus').select('donnees').eq('cle','textes-app').maybeSingle()).then(function(r){if(r&&r.error)throw 1;var d=tx409Lit(r&&r.data&&r.data.donnees);Object.keys(C).forEach(function(k){if(C[k])d[k]=C[k];else delete d[k]});
+  return Promise.resolve(sb.from('contenus').upsert({cle:'textes-app',mime:'application/json',donnees:JSON.stringify(d),base64:false,maj_le:new Date().toISOString()})).then(function(w){if(w&&w.error)throw 1;TX409.v=d;tx409Pose();return true})}).catch(function(){return false})}
+function tx409Monte(){var a=$('#co-reglages');if(!a||$('#co-textes'))return;a.insertAdjacentHTML('afterend','<details data-cs="reglages" class="card" id="co-textes"><summary class="eyebrow" style="cursor:pointer;margin:0">Textes de l\'app</summary><p class="soft" style="font-size:13px;margin:8px 0">Ce que l\'élève lit. Un changement est visible dès qu\'il rouvre l\'app.</p><div id="tx409"><input type="search" data-tx-q placeholder="Chercher un mot" aria-label="Chercher dans les textes" autocomplete="off"><div class="tx-g" role="group" aria-label="Type de texte">'+TX409_G.map(function(g){return '<button type="button" data-tx-g="'+g[0]+'" aria-pressed="false">'+g[1]+'</button>'}).join('')+'</div><div data-tx-l></div></div></details>');
+  var d=$('#co-textes');d.hidden=a.hidden;d.addEventListener('toggle',function(e){if(e.target===d&&d.open){$('[data-tx-l]',d).innerHTML='<p class="soft">Chargement…</p>';tx409Charge().then(function(ok){if(ok)tx409Rendu();else $('[data-tx-l]',d).innerHTML='<p class="soft">Pas de connexion. Referme et rouvre pour réessayer.</p>'})}});
+  d.addEventListener('input',function(e){if(e.target.matches('[data-tx-q]')){TX409.q=e.target.value;tx409Rendu()}});
+  d.addEventListener('click',function(e){var g=e.target.closest('[data-tx-g]'),ok=e.target.closest('[data-tx-ok]'),or=e.target.closest('[data-tx-or]'),t=ok||or;if(g){TX409.g=g.getAttribute('data-tx-g');TX409.q='';$('[data-tx-q]',d).value='';tx409Rendu();return}
+    if(!t)return;var b=t.closest('.tx-b'),C={},R={};TX409_R.forEach(function(r){R[r[0]]=r[2]});$$('[data-tx]',b).forEach(function(i){var k=i.getAttribute('data-tx'),v=i.value.trim(),o=R[k]!==undefined?R[k]:TX409.o[k];C[k]=or||!v||v===o?'':v});
+    if(Object.keys(C).some(function(k){return /\.url$/.test(k)&&C[k]&&!/^https:\/\//.test(C[k])})){toast('Le lien doit commencer par https://');return}
+    t.disabled=true;tx409Sauve(C).then(function(r){t.disabled=false;if(!r){toast(APERCU?'Aperçu : rien n\'est modifié':'Erreur, réessaie');return}toast(or?'Texte d\'origine remis':'Texte enregistré');var y=$$('.tx-b',d).indexOf(b);tx409Rendu();var n=$$('.tx-b',d)[y];if(n)n.open=true})})}
+tx409Monte();
+if(MOI.role==='eleve'||MOI.role==='coach')tx409Charge();
+/* ===== v409 suite (même demande) : le calendrier des compétitions se règle dans la page Les compètes, par Leni seul.
+   Gardé dans contenus « compets-app » {clé: compétition} ; {x:1} = retirée du calendrier (rien n'est effacé, on peut la remettre). CP reste la liste d'origine. */
+var CP409={b:CP.slice(),v:{},ch:null};
+var CP409_XY={'Suisse':[46.8,8.2],'Portugal':[39.6,-8],'Pologne':[52,19.3],'Norvège':[60.5,9],'Suède':[60,15.5],'Danemark':[56,9.5],'Finlande':[62,25.7],'Autriche':[47.6,14.1],'Luxembourg':[49.8,6.1],'Grèce':[39,22],'Chypre':[35,33.2],'Hongrie':[47.1,19.4],'Bulgarie':[42.7,25.3],'Turquie':[39,35],'Ukraine':[49,31.4],'Roumanie':[45.9,25],'République tchèque':[49.8,15.5],'Canada':[45.5,-75.7],'Nouvelle-Zélande':[-41,174],'Japon':[36,138.5]};
+function cp409Cle(c){return 'b|'+c.d+'|'+c.n}
+/* ville déjà connue = même point sur la carte ; sinon le milieu du pays */
+function cp409Xy(c){var S=CP409.b,n=function(t){return sansAcc(String(t||'').trim())},a=c.v&&S.filter(function(x){return x.p===c.p&&x.xy&&n(x.v)===n(c.v)})[0];if(a)return {xy:a.xy,loc:1};var z=S.filter(function(x){return x.p===c.p&&x.xy}).sort(function(x,y){return x.loc-y.loc})[0];return {xy:z?z.xy:CP409_XY[c.p]||null,loc:0}}
+function cp409Pose(){var L=[];CP409.b.forEach(function(c){var k=cp409Cle(c),m=CP409.v[k];if(m&&m.x)return;L.push(m?Object.assign({},c,m,{_k:k}):Object.assign(c,{_k:k}))});
+  Object.keys(CP409.v).forEach(function(k){var m=CP409.v[k];if(k.indexOf('n|')===0&&m&&!m.x&&m.d&&m.n)L.push(Object.assign({f:'',v:'',p:'',fe:'',c:'a_verifier',pr:'',u:'',nv:'',qa:0,rq:0,loc:0},m,{_k:k}))});
+  L.sort(function(a,b){return a.d<b.d?-1:a.d>b.d?1:0});CP.length=0;L.forEach(function(c){if(c.u&&!/^https?:\/\//.test(c.u))c.u='';CP.push(c)});
+  MP_SHOWS.length=0;CP.forEach(function(c){MP_SHOWS.push([c.d,c.n,c.v,c.pr?1:0])})}
+/* le visiteur n'a pas accès aux contenus : la base lui donne seulement les compétitions et les partenaires (lf_publics) */
+function cp409Charge(){if(!sb||!MOI.role)return Promise.resolve(false);if(CP409.ch)return CP409.ch;var vis=MOI.role!=='eleve'&&MOI.role!=='coach';if(vis&&!MOI.email)return Promise.resolve(false);
+  return CP409.ch=Promise.resolve(vis?sb.rpc('lf_publics'):sb.from('contenus').select('donnees').eq('cle','compets-app').maybeSingle()).then(function(r){if(!r||r.error)throw 1;var d=r.data||{};CP409.v=tx409Lit(vis?d.compets:d.donnees);if(vis&&MOI.role!=='eleve'&&MOI.role!=='coach'){TX409.v=tx409Lit(d.textes);tx409Pose()}cp409Pose();if(!$('#v-competitions').hidden)cpRendu();return true}).catch(function(){CP409.ch=null;return false})}
+function cp409Sauve(k,c){if(APERCU||!sb||MOI.role!=='coach')return Promise.resolve(false);return Promise.resolve(sb.from('contenus').select('donnees').eq('cle','compets-app').maybeSingle()).then(function(r){if(!r||r.error)throw 1;var d=tx409Lit(r.data&&r.data.donnees);if(c)d[k]=c;else delete d[k];
+  return Promise.resolve(sb.from('contenus').upsert({cle:'compets-app',mime:'application/json',donnees:JSON.stringify(d),base64:false,maj_le:new Date().toISOString()})).then(function(w){if(w&&w.error)throw 1;CP409.v=d;cp409Pose();cpRendu();return true})}).catch(function(){return false})}
+cpRendu=(function(f){return function(){var r=f.apply(this,arguments);if(MOI.role!=='coach'||APERCU)return r;var L=cpListe();$$('#cp-list .cp-it2').forEach(function(x,i){var c=L[i];if(c&&c._k)$('.cp-b',x).insertAdjacentHTML('beforeend','<button type="button" class="lien" data-cp9="'+esc(c._k)+'">Modifier</button>')});
+  var X=Object.keys(CP409.v).filter(function(k){return CP409.v[k]&&CP409.v[k].x});$('#cp-list').insertAdjacentHTML('afterbegin','<button type="button" class="btn ghost block" data-cp9="">Ajouter une compétition</button>');
+  if(X.length)$('#cp-list').insertAdjacentHTML('beforeend','<details class="cp-regle"><summary>Retirées du calendrier ('+X.length+')</summary>'+X.map(function(k){var m=CP409.v[k],n=m.n||k.split('|').slice(2).join('|');return '<div class="cp9-x"><span>'+esc(n)+'</span><button type="button" class="lien" data-cp9r="'+esc(k)+'">Remettre</button></div>'}).join('')+'</details>');return r}})(cpRendu);
+function cp409Ouvre(k){var c=CP.filter(function(x){return x._k===k})[0]||{d:'',f:'',n:'',v:'',p:'',fe:'WNBF',c:'systematique',pr:'',u:'',nv:'',qa:0,rq:0},f=document.createElement('form');f.className='cp9';f.noValidate=true;
+  var I=function(n,t,ty,x){return '<label class="q"><span>'+t+'</span><input name="'+n+'" type="'+(ty||'text')+'" value="'+esc(c[n]||'')+'" autocomplete="off" '+(x||'')+'></label>'},S=function(n,t,O){return '<label class="q"><span>'+t+'</span><select name="'+n+'">'+O.map(function(o){return '<option value="'+o[0]+'"'+((c[n]||'')===o[0]?' selected':'')+'>'+o[1]+'</option>'}).join('')+'</select></label>'},U=function(q){var u={};CP409.b.concat(CP).forEach(function(x){if(x[q])u[x[q]]=1});if(q==='p')Object.keys(CP409_XY).forEach(function(x){u[x]=1});return '<datalist id="cp9-'+q+'">'+Object.keys(u).sort().map(function(x){return '<option value="'+esc(x)+'">'}).join('')+'</datalist>'};
+  f.innerHTML=I('n','Nom','text','maxlength="120"')+'<div class="cp9-2">'+I('d','Date','date')+I('f','Fin (si plusieurs jours)','date')+'</div>'+S('pr','Précision de la date',[['','Date confirmée'],['approx','Date approximative'],['mois','Mois connu, jour pas encore annoncé']])+
+    '<div class="cp9-2">'+I('v','Ville','text','maxlength="80"')+I('p','Pays','text','list="cp9-p" maxlength="40"')+'</div>'+I('fe','Fédération','text','list="cp9-fe" maxlength="40"')+S('c','Contrôle antidopage',[['systematique','Systématique'],['partiel','Partiel'],['aucun_connu','Pas de contrôle connu'],['a_verifier','À vérifier']])+I('u','Site officiel','url','placeholder="https://"')+I('nv','Précision affichée','text','maxlength="120" placeholder="Ex. Amateur et Pro"')+
+    '<label class="cp9-c"><input type="checkbox" name="qa"'+(c.qa?' checked':'')+'><span>Pro-qualifier</span></label><label class="cp9-c"><input type="checkbox" name="rq"'+(c.rq?' checked':'')+'><span>Qualification requise</span></label>'+U('p')+U('fe')+
+    '<button type="submit" class="btn block">Enregistrer</button>'+(k?'<button type="button" class="lien" data-cp9x>Retirer du calendrier</button>':'');
+  f.addEventListener('submit',function(e){e.preventDefault();var g=function(n){return f.elements[n].value.trim()},m={n:g('n'),d:g('d'),f:g('f'),pr:g('pr'),v:g('v'),p:g('p'),fe:g('fe'),c:g('c'),u:g('u'),nv:g('nv'),qa:f.elements.qa.checked?1:0,rq:f.elements.rq.checked?1:0};
+    if(!m.n||!m.d||!m.p||!m.fe){toast('Il manque le nom, la date, le pays ou la fédération');return}if(m.f&&m.f<m.d){toast('La fin est avant le début');return}if(m.u&&!/^https?:\/\//.test(m.u)){toast('Le lien doit commencer par https://');return}
+    if(m.v===(c.v||'')&&m.p===c.p&&c.xy){m.xy=c.xy;m.loc=c.loc}else{var z=cp409Xy(m);m.xy=z.xy;m.loc=z.loc}cp409Fin(f,k||'n|'+Date.now(),m,'Compétition enregistrée')});
+  var x=$('[data-cp9x]',f);if(x)x.addEventListener('click',function(){cp409Fin(f,k,k.indexOf('n|')===0?Object.assign({},CP409.v[k],{x:1}):Object.assign({},CP409.v[k]||{},{x:1}),'Retirée du calendrier')});
+  $('#v-competitions').appendChild(f);iuOuvre(k?'Modifier la compétition':'Nouvelle compétition',[f],function(){},function(){f.remove()})}
+function cp409Fin(f,k,m,t){var B=$$('button',f);B.forEach(function(b){b.disabled=true});cp409Sauve(k,m).then(function(r){B.forEach(function(b){b.disabled=false});if(!r){toast(APERCU?'Aperçu : rien n\'est modifié':'Erreur, réessaie');return}iuFerme();toast(t)})}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-cp9],[data-cp9r]');if(!b||MOI.role!=='coach')return;if(b.hasAttribute('data-cp9')){cp409Ouvre(b.getAttribute('data-cp9'));return}
+  var k=b.getAttribute('data-cp9r'),m=Object.assign({},CP409.v[k]);delete m.x;b.disabled=true;cp409Sauve(k,Object.keys(m).length?m:null).then(function(r){b.disabled=false;toast(r?'Remise dans le calendrier':'Erreur, réessaie')})});
+cp409Pose();cp409Charge();
 </script>
 <!--shell-->
 </body>

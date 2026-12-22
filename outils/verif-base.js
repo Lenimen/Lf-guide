@@ -26,6 +26,7 @@ const COLONNES={
   erreurs_app:'id,cree_le,version,ecran,message,source,appareil,role',
   etapes_eleve:'email,etape,coche,par,quand,message,lien',
   executions:'id,email,exercice,video_url,note,correction,synthese,corrige_le,cree_le,annotations,vu_coach_le,correction_vu_le',
+  fiches_coach:'id,email,prenom,nom_complet,telephone,adresse,num_entreprise,etape,cohorte,objectif,source,debut,fin,fin_engagement,renouvellement,tarif,total,moyen,rappels_auto,temoignage,prochaine_action,prochaine_action_le,notes,notion_id,cree_le,maj_le',
   finances_historique:'mois,ca,dep_pro,dep_a_verifier,dep_perso,note,source,maj_le',
   formation_eleve:'email,module,fait_le,envoye_le,vu_le',
   formation_envois:'id,email,lecon,texte,envoye_le,vu_le',
