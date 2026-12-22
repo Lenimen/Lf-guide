@@ -10940,7 +10940,7 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
 
 /* v366 (Leni 18/12 00 h 46 : « je vois pas la différence entre Envoyer à l'élève et Envoyer le retour à Maxime ») :
    un seul bouton envoie le texte ET la vidéo (« Envoyer le retour à … ») ; sous la vidéo, Télécharger et Supprimer en vrais boutons ; plus de champ Loom. */
-function recPret(id){var l=RECS[id]||[],E=biEleve(id),ok=E&&recOk(E.x),pr=E&&E.x&&E.x.prenom||'l\'élève';return '<div id="bi-recok" class="soft rec6" style="font-size:12px;margin:0">'+l.map(function(r,i){var ext=/mp4/.test(r.mime||'')?'mp4':'webm';return '<div class="rec6-l"><span>'+(r.ret?'Retrouvée après fermeture · ':'')+'Vidéo '+(l.length>1?'partie '+(i+1)+' ':'')+'('+Math.floor(r.s/60)+' min '+('0'+r.s%60).slice(-2)+')'+(r.env?' · <b>déjà envoyée</b>':'')+'</span><a class="btn ghost small" href="'+r.u+'" download="bilan-'+id+'-'+(i+1)+'.'+ext+'">Télécharger</a><button type="button" class="btn ghost small" data-rec-suppr="'+id+'|'+r.part+'">Supprimer</button></div>'}).join('')+(l.length?'<p style="margin:4px 0 0">'+(ok?'« Envoyer le retour à '+esc(pr)+' » envoie ton texte et la vidéo ensemble.':'L\'envoi de la vidéo à l\'élève s\'active à la bascule.')+' Pour ajouter une partie, relance l\'enregistrement.</p>':'')+'</div>'}
+function recPret(id){var l=RECS[id]||[],E=biEleve(id),ok=E&&recOk(E.x),pr=E&&E.x&&E.x.prenom||'l\'élève';return '<div id="bi-recok" class="soft rec6" style="font-size:12px;margin:0">'+l.map(function(r,i){var ext=/mp4/.test(r.mime||'')?'mp4':'webm';return '<div class="rec6-l"><span>'+(r.ret?'Retrouvée après fermeture · ':'')+'Vidéo '+(l.length>1?'partie '+(i+1)+' ':'')+'('+Math.floor(r.s/60)+' min '+('0'+r.s%60).slice(-2)+')'+(r.env?' · <b>déjà envoyée</b>':'')+'</span><a class="btn ghost small" href="'+r.u+'" download="bilan-'+id+'-'+(i+1)+'.'+ext+'">Télécharger</a><button type="button" class="btn ghost small" data-rec-suppr="'+id+'|'+r.part+'">Supprimer</button></div>'}).join('')+(l.length?'<p style="margin:4px 0 0">'+(ok?'« Envoyer le retour à '+esc(pr)+' » envoie ton texte et la vidéo ensemble.':'L\'envoi de la vidéo à l\'élève s\'active à la bascule.')+' Pour ajouter une partie, relance l\'enregistrement.</p>':'')+rsmBouton(id)+'</div>'}
 
 /* v366 (Leni 18/12 00 h 52 : « il n'y a pas le petit bouton à côté de la nutrition, je sais pas qui croire ») :
    un point sur « Nutrition » dès que le plan a des changements pas enregistrés ; en quittant la fiche, une vraie question : Enregistrer, Garder en brouillon ou Ignorer. */
@@ -12472,9 +12472,9 @@ function pzFinT(x){var f=finSuivi(x);return f?', fin du suivi le '+dateFr(f):''}
 var RSM={actif:null,sonde:false};
 function rsmSonde(id){if(RSM.sonde||!sb||!sb.functions)return;RSM.sonde=true;
   Promise.resolve(sb.functions.invoke('resumer-retour',{headers:{'x-sonde':'1'},body:{}})).then(function(r){RSM.actif=!!(r&&r.data&&r.data.actif);if(RSM.actif){var ok=$('#bi-recok');if(ok)ok.outerHTML=recPret(id)}},function(){RSM.actif=false})}
-recPret=(function(f){return function(id){var h=f(id),l=RECS[id]||[];if(RSM.actif===null&&l.length)rsmSonde(id);
-  if(!RSM.actif||!l.some(function(r){return !r.env}))return h;var i=h.lastIndexOf('</div>');if(i<0)return h;
-  return h.slice(0,i)+'<div class="rec6-l"><button type="button" class="btn ghost small" data-rsm="'+id+'">Résumer la vidéo</button><span data-rsm-st style="font-size:12px"></span></div><div data-rsm-mi="'+id+'"></div>'+h.slice(i)}})(recPret);
+function rsmBouton(id){var l=RECS[id]||[];if(RSM.actif===null&&l.length)rsmSonde(id);
+  if(!RSM.actif||!l.some(function(r){return !r.env}))return '';
+  return '<div class="rec6-l"><button type="button" class="btn ghost small" data-rsm="'+id+'">Résumer la vidéo</button><span data-rsm-st style="font-size:12px"></span></div><div data-rsm-mi="'+id+'"></div>'}
 function rsmWav(bufs){var R=12000,tot=0,mono=[];
   return Promise.all(bufs.map(function(b){var oc=new (window.OfflineAudioContext||window.webkitOfflineAudioContext)(1,Math.max(1,Math.ceil(b.duration*R)),R),s=oc.createBufferSource();s.buffer=b;s.connect(oc.destination);s.start(0);
     return oc.startRendering().then(function(o){var d=o.getChannelData(0);mono.push(d);tot+=d.length})})).then(function(){
