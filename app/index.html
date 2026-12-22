@@ -3497,6 +3497,7 @@ function jSemaines(d){var j=Math.round((new Date(d+'T12:00:00')-new Date(jourLoc
 function sansEng(x){var g=x&&(x._pub||x.reglages);return !!(g&&g.sans_engagement===true)}
 function finSuivi(x){if(!x||!x.date_debut||sansEng(x))return null;var d=new Date(x.date_debut+'T12:00:00');d.setDate(d.getDate()+7*(x.duree_sem||26));return d}
 function joursAvant(d){return Math.ceil((d-new Date())/864e5)}
+function finOk(){var f=MOI.role==='eleve'&&!MOI.athlete&&finSuivi(MOI.eleve);return !!f&&joursAvant(f)<=0}
 function dateFr(d){return d.toLocaleDateString('fr-BE',{day:'numeric',month:'long'})}
 function suiviCarte(){var c=$('#acc-suivi');if(!c)return;c.hidden=true;var e=MOI.eleve;if(MOI.role!=='eleve'||!e||!e.date_debut)return;
   var fin=finSuivi(e),tot=e.duree_sem||26,sem=Math.floor((Date.now()-Date.parse(e.date_debut))/6048e5)+1,j=fin?joursAvant(fin):0;
@@ -4049,11 +4050,22 @@ function roleRevoit(){if(MOI.roleProv&&navigator.onLine!==false)majSession()}
 /* v443 (oui de Leni, 22/12) : son plan sans réseau. Dernière copie gardée sur ce téléphone seulement (fiche, accord santé, programmes en cours), relue quand le réseau manque, effacée à la déconnexion.
    hlCoupe : sans réseau, une connexion expirée faisait attendre chaque lecture une demi-minute ; un client « hors ligne » répond tout de suite, le vrai revient avec le réseau. */
 var HL_K='lf-hors-ligne',HL_SB=null;
-function hlLit(k,em){try{var h=JSON.parse(localStorage.getItem(HL_K)||'null');return h&&h.em===em&&h[k]||null}catch(e){return null}}
-function hlGarde(k,v){if(APERCU||MOI.role!=='eleve'||!MOI.email||!v)return;try{var h=JSON.parse(localStorage.getItem(HL_K)||'null');if(!h||h.em!==MOI.email)h={em:MOI.email};h[k]=v;localStorage.setItem(HL_K,JSON.stringify(h))}catch(e){}}
+/* 30 jours sans joindre le serveur : la copie s'efface */
+function hlTout(){try{var h=JSON.parse(localStorage.getItem(HL_K)||'null');if(h&&!(Date.now()-h.t<30*864e5)){hlEfface();return null}return h}catch(e){return null}}
+/* seulement ce que les écrans sans réseau lisent : ni objectif, ni questionnaire, ni paiements */
+function hlEleve(e){var g=e.reglages||{},r={};['jour_bilan','rythme_bilan','statut'].forEach(function(k){if(g[k]!==undefined)r[k]=g[k]});return Object.assign({},e,{reglages:r,lien_contrat:null})}
+function hlLit(k,em){try{var h=hlTout();return h&&h.em===em&&h[k]||null}catch(e){return null}}
+function hlGarde(k,v){if(APERCU||MOI.role!=='eleve'||!MOI.email||!v)return;try{var h=hlTout();if(!h||h.em!==MOI.email)h={em:MOI.email};h[k]=v;h.t=Date.now();localStorage.setItem(HL_K,JSON.stringify(h))}catch(e){}}
 function hlEfface(){try{localStorage.removeItem(HL_K);localStorage.removeItem('lf-carnet-cache')}catch(e){}}
+/* pesées faites sans réseau (envoi : pqEnvoie). Ici et pas plus bas : la connexion peut répondre avant la lecture de la fin de la page. */
+var PQ_K='lf-pesees-attente',PQ_EN=0,PQ_DECO=0;
+function pqLit(){if(APERCU)return {};try{var q=JSON.parse(localStorage.getItem(PQ_K)||'null');return q&&q.em===MOI.email&&q.j||{}}catch(e){return {}}}
+/* déconnecté depuis plus de 30 jours : la pesée jamais envoyée s'efface aussi */
+function pqVieux(){try{var q=JSON.parse(localStorage.getItem(PQ_K)||'null');if(q&&!Object.keys(q.j||{}).some(function(d){return Date.now()-new Date(d+'T12:00:00')<30*864e5}))localStorage.removeItem(PQ_K)}catch(e){}}
+function pqN(){return Object.keys(pqLit()).length}
+function pqGarde(jr,o){if(APERCU)return;try{var j=pqLit();if(o)j[jr]=o;else if(jr)delete j[jr];if(!jr||!Object.keys(j).length)localStorage.removeItem(PQ_K);else localStorage.setItem(PQ_K,JSON.stringify({em:MOI.email,j:j}))}catch(e){}}
 /* l'élève connecté la dernière fois, tant que sa connexion n'a pas été fermée sur ce téléphone */
-function hlQui(){try{var h=JSON.parse(localStorage.getItem(HL_K)||'null');return h&&h.em&&roleCache(h.em)&&Object.keys(localStorage).some(function(k){return /^sb-.+-auth-token$/.test(k)})?h.em:null}catch(e){return null}}
+function hlQui(){try{var h=hlTout();return h&&h.em&&roleCache(h.em)&&Object.keys(localStorage).some(function(k){return /^sb-.+-auth-token$/.test(k)})?h.em:null}catch(e){return null}}
 function hlClient(c){var R={data:null,error:{message:'hors ligne'},count:null},p=Promise.resolve(R),o=new Proxy(function(){},{get:function(t,k){if(k==='then'||k==='catch'||k==='finally')return p[k].bind(p);return function(){return o}}});
   return new Proxy(c,{get:function(t,k){if(k==='from'||k==='rpc')return function(){return o};if(k==='functions')return {invoke:function(){return p}};if(k==='storage')return {from:function(){return o}};var v=t[k];return typeof v==='function'?v.bind(t):v}})}
 function hlCoupe(){if(HL_SB||!sb||sb.__ls||APERCU||navigator.onLine!==false||!hlQui())return;HL_SB=sb;sb=hlClient(sb);window.sb=sb}
@@ -4066,10 +4078,10 @@ function majSession(){
   return (hq?new Promise(function(ok){/* tout répond aussitôt : attendre que la page entière soit lue */var d={data:{session:{user:{email:hq}}}};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){ok(d)});else ok(d)}):sb.auth.getSession()).then(function(r){
     var ses=r.data&&r.data.session;
     if(!ses&&r.error&&r.error.name==='AuthRetryableFetchError'&&(hq=hlQui())){ses={user:{email:hq}};MOI.roleProv=1}
-    if(!ses){MOI={role:'visiteur',email:null,eleve:null};try{localStorage.removeItem('lf-role-c')}catch(e){}return}
+    if(!ses){hlTout();pqVieux();MOI={role:'visiteur',email:null,eleve:null};try{localStorage.removeItem('lf-role-c')}catch(e){}return}
     MOI.email=(ses.user.email||'').toLowerCase();
     return (window.SB0||sb).rpc('mon_role').then(function(x){var rc=roleCache(MOI.email);
-      if(x.error&&rc){MOI.role=rc;MOI.roleProv=1}else{MOI.role=x.error?'visiteur':(x.data||'visiteur');MOI.roleProv=0;if(!x.error)roleCache(MOI.email,MOI.role)}
+      if(x.error&&rc){MOI.role=rc;MOI.roleProv=1}else{MOI.role=x.error?'visiteur':(x.data||'visiteur');MOI.roleProv=0;if(!x.error){roleCache(MOI.email,MOI.role);if(MOI.role==='visiteur'){hlEfface();pqGarde(null)}/* compte fermé : rien ne reste sur le téléphone */}}
       if(MOI.role!=='coach'&&APERCU){APERCU=null;APERCU_MEM={};try{sessionStorage.removeItem('lf-apercu')}catch(e){}}
       if(MOI.role==='coach'&&APERCU){MOI.vrai='coach';if(!sb.__ls){window.SB0=sb;sb=lectureSeule(sb);sb.__ls=1;window.sb=sb}
         if(APERCU.role==='visiteur'){MOI.role='visiteur';MOI.email=null;MOI.eleve=null;return}
@@ -4078,7 +4090,7 @@ function majSession(){
         MOI.email=APERCU.email;}
       var ath=false;try{ath=sessionStorage.getItem('lf-athlete')==='1'||localStorage.getItem('lf-athlete')==='1'}catch(er){} /* gardé d'une ouverture à l'autre (Leni 29/11 : l'app rouvrait en coach sur une page élève vide) */
       if(MOI.role==='coach'&&!APERCU&&ath){MOI.vrai='coach';MOI.athlete=1;MOI.role='eleve'}else MOI.athlete=0;
-      if(MOI.role==='eleve')return sb.from('eleves').select('prenom,date_debut,duree_sem,lien_suivi,lien_contrat,etapes_faites,test,bascule,qe_ancien,categories,formations,reglages').eq('email',MOI.email).maybeSingle().then(function(e){MOI.eleve=e.data||(e.error?hlLit('eleve',MOI.email):null);if(e.data)hlGarde('eleve',e.data);
+      if(MOI.role==='eleve')return sb.from('eleves').select('prenom,date_debut,duree_sem,lien_suivi,lien_contrat,etapes_faites,test,bascule,qe_ancien,categories,formations,reglages').eq('email',MOI.email).maybeSingle().then(function(e){MOI.eleve=e.data||(e.error?hlLit('eleve',MOI.email):null);if(e.data)hlGarde('eleve',hlEleve(e.data));
         /* v336 place réservée (offre du 15/12) : avant sa date de début, l'élève lit l'app (Formation, compètes, outils) sans plan ni bilan ; rien n'est écrit */
         MOI.reserve=!MOI.athlete&&reserveDe(MOI.eleve)?1:0;if(MOI.reserve&&!sb.__ls){window.SB0=window.SB0||sb;sb=lectureSeule(sb);sb.__ls=1;window.sb=sb}
         var f=(MOI.eleve&&MOI.eleve.etapes_faites)||[],chg=0;f.forEach(function(id){if(!done[id]){done[id]=1;chg=1}});if(chg){store('lf-onboarding',done);renderSteps(false)}
@@ -12586,10 +12598,6 @@ function pjEnvoie(jr,auj,o,id){if(PJ_EN)return;suLache348();
     if((z&&z.code)||APERCU){dit(avant);toast('Pesée pas enregistrée, touche encore ✓',4000);return}
     pqGarde(jr,o);var i=$('#su-poids');if(i)i.value='';toast((navigator.onLine===false?'Pas de réseau : ta':'Ta')+' pesée est gardée, elle partira toute seule',4000);SU_C=null;SU_DOUX=1;suiviRendu();if(navigator.onLine!==false)setTimeout(pqEnvoie,20000)})}
 /* v443 (oui de Leni, 22/12) : pesées faites sans réseau, une par jour, gardées sur le téléphone. Avant d'envoyer, on regarde si le jour est déjà en base : jamais de doublon. */
-var PQ_K='lf-pesees-attente',PQ_EN=0,PQ_DECO=0;
-function pqLit(){if(APERCU)return {};try{var q=JSON.parse(localStorage.getItem(PQ_K)||'null');return q&&q.em===MOI.email&&q.j||{}}catch(e){return {}}}
-function pqN(){return Object.keys(pqLit()).length}
-function pqGarde(jr,o){if(APERCU)return;try{var j=pqLit();if(o)j[jr]=o;else if(jr)delete j[jr];if(!jr||!Object.keys(j).length)localStorage.removeItem(PQ_K);else localStorage.setItem(PQ_K,JSON.stringify({em:MOI.email,j:j}))}catch(e){}}
 function pqMele(me){var q=pqLit(),J=Object.keys(q);if(!J.length)return me;var V={};me=me.map(function(x){var d=String(x.jour).slice(0,10);if(!q[d]||V[d])return x;V[d]=1;return Object.assign({},x,q[d],{att:1})});
   J.forEach(function(d){if(!V[d])me.push(Object.assign({jour:d,att:1},q[d]))});return me.sort(function(a,b){return String(a.jour)<String(b.jour)?-1:1})}
 function pqEnvoie(){var J=Object.keys(pqLit()).sort(),em=MOI.email;if(PQ_EN||PJ_EN||!J.length||!sb||HL_SB||MOI.role!=='eleve'||navigator.onLine===false)return;PQ_EN=1;var n=0,fini=function(){PQ_EN=0;if(!n)return;if(pqN())setTimeout(pqEnvoie,300);PJ_DOUTE=0;SU_C=null;toast(n>1?'Tes '+n+' pesées en attente sont parties':'Ta pesée en attente est partie');if(document.body.dataset.vue==='suivi'&&SU_ONG!=='entrainement'){SU_DOUX=1;suiviRendu()}};
@@ -12601,7 +12609,6 @@ window.addEventListener('online',function(){setTimeout(pqEnvoie,1500)});document
 function bilRange(){var f=$('#su-form');if(!f)return;var T=[/appr[ée]ciation/i,/nourriture|alimentation/i,/énergie/i,/sommeil/i,/faim|satiété/i,/digestion/i,/libido/i,/stress/i],q=function(l){return ($('span',l)||{}).textContent||''},N=$$('[data-sq][data-t=n5]',f);
   $$('[data-sq][data-t=tx]',f).forEach(function(l){var t=T.filter(function(x){return x.test(q(l))})[0],n=t&&N.filter(function(x){return t.test(q(x))})[0];if(!n||n.closest('.oo'))return;l.classList.add('sq-s');n.after(l)})}
 /* v443 (oui de Leni, 22/12) : fin du suivi. Son parcours en chiffres et un bouton pour continuer, en haut de Ma semaine (élève suivi dans l'app) ou de l'accueil. */
-function finOk(){var f=MOI.role==='eleve'&&!MOI.athlete&&finSuivi(MOI.eleve);return !!f&&joursAvant(f)<=0}
 function finHtml(me,SL,bl){var e=MOI.eleve,c=function(v,t){return '<div><b>'+v+'</b><small>'+t+'</small></div>'},P=me.filter(function(x){return x.poids}),S={},K='';SL.forEach(function(x){S[String(x.jour).slice(0,10)+'|'+(x.seance||'')]=1});
   var ns=Object.keys(S).length,d=P.length>1?Math.round((P[P.length-1].poids-P[0].poids)*10)/10:null;
   K+=c(e.duree_sem||26,'semaines ensemble');if(ns)K+=c(ns+(SL.length>=1000?'+':''),'séance'+(ns>1?'s':'')+' notée'+(ns>1?'s':''));if(bl.length)K+=c(bl.length,'bilan'+(bl.length>1?'s':'')+' envoyé'+(bl.length>1?'s':''));

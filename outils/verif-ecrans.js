@@ -1864,6 +1864,11 @@ for(const W of [390,1280]){const p=await b.newPage({viewport:{width:W,height:W==
     on=true;window.dispatchEvent(new Event('online'));await w(2600);if(E.length!==1||!/78.8$/.test(E[0])||pqN())o.push('pesée en attente : envois '+E.join()+', reste '+pqN());
     /* déconnexion : plus rien sur le téléphone */
     hlEfface();if(localStorage.getItem('lf-hors-ligne')||localStorage.getItem('lf-carnet-cache'))o.push('déconnexion : une copie reste sur le téléphone');
+    /* copie triée, 30 jours au plus, effacée si le compte est fermé */
+    MOI.role='eleve';MOI.email='x@exemple.com';const g=hlEleve({prenom:'T',lien_contrat:'l',reglages:{jour_bilan:1,objectif:{},prepa_q:{},pauses:[]}});if(Object.keys(g.reglages).join()!=='jour_bilan'||g.lien_contrat)o.push('copie hors réseau : trop de données gardées');
+    hlGarde('eleve',g);const h=JSON.parse(localStorage.getItem('lf-hors-ligne'));if(!h.t)o.push('copie hors réseau sans date');h.t-=31*864e5;localStorage.setItem('lf-hors-ligne',JSON.stringify(h));if(hlLit('eleve','x@exemple.com')||localStorage.getItem('lf-hors-ligne'))o.push('copie de plus de 30 jours pas effacée');
+    localStorage.setItem('lf-pesees-attente',JSON.stringify({em:'x@exemple.com',j:{'2020-01-01':{poids:80}}}));pqVieux();if(localStorage.getItem('lf-pesees-attente'))o.push('vieille pesée pas effacée');
+    hlGarde('eleve',g);pqGarde('2026-12-01',{poids:80});const r0=sb.rpc;sb.rpc=function(n){return n==='mon_role'?Promise.resolve({data:'visiteur',error:null}):r0.apply(this,arguments)};await majSession();if(localStorage.getItem('lf-hors-ligne')||localStorage.getItem('lf-pesees-attente'))o.push('compte fermé : une copie reste');sb.rpc=r0;
     if(FICHES.tuto)o.push('l\'ancienne vidéo du tuto est encore là');delete navigator.onLine;
     if(document.documentElement.scrollWidth>innerWidth+1)o.push('déborde');return o},[faux.toString(),contenus,ELEVES]));
   await p.screenshot({path:path.join(OUT,'v443-'+W+'.png')});await p.close();if(o.length){pb++;log('✗ v443 sans réseau et fin de suivi '+W+' : '+o.join(' ; '))}else log('✓ v443 '+W+' : plan et pesée sans réseau, fin de suivi, questions sous leur note')}
