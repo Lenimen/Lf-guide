@@ -1358,11 +1358,14 @@ for(const W of [390,1280]){const p=await b.newPage({viewport:{width:W,height:900
     sb=window.sb={rpc:(n,a)=>{V.err.push(a);return li(null)},storage:{from:()=>({list:()=>li([]),upload:(ch,bl)=>{V.up.push({ch,bl});return li({})}})},from:()=>({insert:x=>{V.ins.push(x);return li(null)},select:()=>({eq:()=>({maybeSingle:()=>li(null),eq:()=>({limit:()=>li([])})})})})};
     window.film=()=>new Promise(ok=>{const c=document.createElement('canvas');c.width=1080;c.height=1920;const x=c.getContext('2d'),r=new MediaRecorder(c.captureStream(15),{mimeType:'video/webm',videoBitsPerSecond:3e6}),m=[];let n=0;const t=setInterval(()=>{x.fillStyle='hsl('+(n*9)+',60%,50%)';x.fillRect(0,0,1080,1920);n++},66);r.ondataavailable=e=>m.push(e.data);r.onstop=()=>{clearInterval(t);ok(new File(m,'serie.webm',{type:'video/webm'}))};r.start();setTimeout(()=>r.stop(),5200)})});
   const prete=await p.evaluate(async()=>{if(!vcPeut())return 'le navigateur du contrôle ne sait pas convertir';window.F=await film();/* durée absente des enregistrements du navigateur : on passe par une première conversion */
-    const j={blob:F,coupe:{a:0,b:5}};const M=await vcConvertit(j,()=>{});if(!M)return 'première conversion vide';window.F=new File([M],'serie.mov',{type:'video/mp4'});return ''});if(prete)o.push(prete);
+    const j={blob:F,coupe:{a:0,b:5}};const dur=f=>new Promise(r=>{const v=document.createElement('video');v.onloadedmetadata=()=>r(v.duration);v.onerror=()=>r(0);v.src=URL.createObjectURL(f)});let M=await vcConvertit(j,()=>{});if(!M)return 'première conversion vide';
+    /* machine chargée : l'enregistrement peut sortir trop court (moins de 4 s = envoi entier, sans écran) ; on refilme, trois essais au plus */
+    window.DU=[await dur(M)];for(let k=0;k<2&&DU[DU.length-1]<4.3;k++){window.F=await film();M=await vcConvertit({blob:F,coupe:{a:0,b:5}},()=>{});if(!M)return 'conversion vide';DU.push(await dur(M))}
+    window.F=new File([M],'serie.mov',{type:'video/mp4'});return ''});if(prete)o.push(prete);
   if(!prete){await p.evaluate(()=>{window.P=exFile(F,'Squat','0.1')});
     /* machine chargée : si la vidéo n'est pas lue en 8 s, l'app envoie l'original sans écran (voulu) ; on refait un seul essai */
     let vu=await p.waitForSelector('#vc',{timeout:9000}).catch(()=>null);if(!vu){await p.evaluate(async()=>{await P;V.up=[];V.ins=[];window.P=exFile(F,'Squat','0.1')});vu=await p.waitForSelector('#vc',{timeout:9000}).catch(()=>null)}
-    if(!vu)o.push('écran de coupe absent');
+    if(!vu)o.push('écran de coupe absent (vidéo de '+(await p.evaluate(()=>DU.map(d=>d.toFixed(1)).join(', ')))+' s)');
     else{const r=await p.evaluate(async()=>{const o=[];await new Promise(r=>setTimeout(r,300));await exqPompe();if(V.up.length)o.push('la vidéo part avant le choix');if(document.documentElement.scrollWidth>innerWidth)o.push('écran de coupe trop large');
       for(let i=0;i<4;i++)document.querySelector('[data-vcp=a]').dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowRight',bubbles:true}));if(!/Gardé/.test(document.querySelector('[data-vcn]').textContent))o.push('poignée de début sans effet');
       document.querySelector('[data-vc=oui]').click();await P;const u=V.up[0];if(!u||!/\.mp4$/.test(u.ch)||V.ins.length!==1||V.ins[0].video_url!==u.ch)return o.concat('vidéo convertie pas reçue');
@@ -1374,4 +1377,16 @@ for(const W of [390,1280]){const p=await b.newPage({viewport:{width:W,height:900
       V.err=[];ERR_N=0;ERR_VU={};errNote('raté jean@mail.com "Mon poids 82"','x');await new Promise(r=>setTimeout(r,200));const e=JSON.stringify(V.err);if(!V.err.length||/jean|82/.test(e))o.push('journal d\'erreurs absent ou trop bavard');
       const b=bcPlat({data:[{id:1,bilans_coach:{pense_bete:'p',contexte_wa:null}}]}).data[0];if(b.pense_bete!=='p'||'bilans_coach' in b)o.push('notes du coach pas remises sur le bilan');return o});o.push(...r)}}
   await p.close();if(o.length){pb++;log('✗ vidéos allégées : '+o.join(' ; '))}else log('✓ vidéos allégées : coupe avec poignées, MP4 720 px, original en repli, file existante intacte ; journal d\'erreurs sans contenu')}
+/* v405 historique : sous chaque photo comparée, poids moyen de la semaine, calories et phase de ce moment-là (coach seulement) */
+{const p=await b.newPage({viewport:{width:393,height:852}});const o=[];p.on('pageerror',e=>o.push('erreur '+e.message));
+  await p.goto('http://localhost:'+PORT+'/');await p.waitForTimeout(600);
+  o.push(...await p.evaluate(()=>{const o=[],nu=s=>s.replace(/\s/g,' ');MOI.role='coach';
+    const x={email:'h@exemple.com',date_debut:'2026-11-02',reglages:{historique_phases:[{nom:'Surplus',du:'2025-05-10',au:'2026-03-22',kcal:'3 250 ON / 2 950 OFF'},{nom:'Longue',du:'2026-04-06',au:'2026-05-31',kcal:'une explication bien trop longue pour tenir sous une photo'}],objectif:{debut:'2026-11-02',phases:[{nom:'Recomposition',len:4},{nom:'Sèche',len:8}]}},
+      _me:[{jour:'2026-12-06',poids:99},{jour:'2026-12-07',poids:80},{jour:'2026-12-13',poids:81},{jour:'2026-12-13',poids:null},{jour:'2026-12-14',poids:60},{jour:'2025-06-03',poids:75.44}],_sj:[{jour:'2026-12-07',kcal:2400},{jour:'2026-12-08',kcal:2500},{jour:'2026-12-09',kcal:2600},{jour:'2026-12-10',kcal:0}]},v=CO.l;CO.l=[x];
+    const T=(n,s,a)=>{const r=nu(hq408Repere(x,s).join(' | '));if(r!==a)o.push(n+' : '+r)};
+    T('semaine suivie','2026-12-07','80,5 kg en moyenne | 2 500 kcal par jour | Sèche');T('avant l\'app','2025-06-02','75,4 kg | prévu 3 250 ON / 2 950 OFF | Surplus');T('texte trop long','2026-04-13','Longue');T('sans rien','2024-01-01','');T('fin de la première phase','2026-11-23','Recomposition');T('début de la deuxième','2026-11-30','99 kg | Sèche');
+    const h=phxTuile({k:'now',x:{id:1,email:x.email,semaine_du:'2026-12-07',pose:'ls-face'}},'ls-face');if((h.match(/hq-r/g)||[]).length!==1||!/Sèche/.test(h))o.push('repères absents sous la photo');
+    MOI.role='eleve';if(/hq-r/.test(phxTuile({k:'now',x:{id:1,email:x.email,semaine_du:'2026-12-07',pose:'ls-face'}},'ls-face')))o.push('montré à l\'élève');CO.l=v;
+    const d=document.createElement('div');d.style.cssText='position:fixed;inset:0;z-index:999;background:var(--fond,#fff);padding:16px';d.innerHTML='<div class="phx-g">'+h+h+'</div>';document.body.appendChild(d);if(d.scrollWidth>d.clientWidth+1)o.push('déborde');return o}));
+  await p.screenshot({path:path.join(OUT,'v405-historique.png')});await p.close();if(o.length){pb++;log('✗ v405 historique : '+o.join(' ; '))}else log('✓ v405 historique : poids moyen, calories et phase sous chaque photo comparée')}
 log("webhooks Make interceptés (aucun envoyé) : "+(global.HOOKS||0));await b.close();srv.close();log("FIN "+pb);process.exit(pb?1:0)})();
