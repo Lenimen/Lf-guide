@@ -1538,6 +1538,13 @@ body.clair .el-g.w{color:#8F4712}body.clair .el-g.ok{color:#23672F}body.clair .e
 .el-sg{list-style:none;margin:4px 0 8px;padding:0;display:grid;gap:4px}.el-sg li{padding-left:16px;position:relative}.el-sg li::before{content:'';position:absolute;left:0;top:.5em;width:7px;height:7px;border-radius:50%;background:var(--filet)}.el-sg li.fort::before{background:#E08A4B}.el-o [data-el-o=bilan]{background:#192E33!important;color:#fff!important;border-color:#192E33!important}body:not(.clair) .el-o [data-el-o=bilan]{background:#EBE3D0!important;color:#192E33!important}.el-o{display:flex;flex-direction:column;gap:8px}.el-p>summary{cursor:pointer;margin:0}.el-pb{display:grid;gap:12px;margin-top:12px}
 @media(max-width:900px){.el-d>summary{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 12px;gap:8px 12px}.el-d>summary::after{grid-column:3;grid-row:1}.el-s{text-align:right}.el-a{text-align:right}.el-j{margin-left:auto}.el-w{grid-column:1/3}.el-i{grid-template-columns:minmax(0,1fr)}.el-o{flex-direction:row;flex-wrap:wrap}}
 /* v396 fin */
+/* v397 : zoom de la Timeline */
+.tl2-z{display:inline-flex;border:1px solid var(--filet);border-radius:99px;padding:3px;gap:2px;margin-right:auto}.tl2-z button{all:unset;cursor:pointer;padding:6px 12px;border-radius:99px;font-size:13px;color:var(--creme)}.tl2-z button[aria-pressed=true]{background:#192E33;color:#fff;font-weight:600}body[data-role=coach]:not(.clair) .tl2-z button[aria-pressed=true]{background:#EBE3D0;color:#192E33}.tl2-z button:focus-visible{outline:2px solid #E89A62;outline-offset:1px}
+.tl2-wk{position:absolute;top:17px;padding-left:4px;font-size:11px;color:var(--doux);white-space:nowrap;border-left:1px solid var(--filet);line-height:14px}
+.tl2-ph.tl2-av{cursor:default;opacity:.55;touch-action:auto}
+.tl2-ph{overflow:clip}.tl2-ph>b,.tl2-ph>span:not(.tl2-grip):not(.tl2-pc){position:sticky;left:8px;width:max-content;max-width:100%}.tl2-ph>span:not(.tl2-grip):not(.tl2-pc){display:block}
+body[data-role=coach]:not(.clair) .tl2-ph.tl2-est{color:#EBE3D0;border-color:color-mix(in srgb,var(--c) 55%,#fff)}
+/* v397 fin */
 /* v393 : onglet Vidéos de la fiche, vert lisible sur le crème, photo à recharger */
 .vf393-n{font-style:normal;font-size:11px;font-weight:700;min-width:18px;height:18px;line-height:18px;border-radius:9px;padding:0 5px;box-sizing:border-box;text-align:center;background:#E8853A;color:#192E33;margin-left:auto}
 .vf393-n[hidden]{display:none}
@@ -8691,9 +8698,9 @@ function tlSem(t0,k){var t=new Date(t0.getTime());t.setDate(t.getDate()+7*k);ret
 function tlCoul(p){var n=String(p.nom||'').toLowerCase();return /d[ée]ficit|s[eè]che|cut/.test(n)?'#8a5a2b':/masse|bulk/.test(n)?'#192E33':/pr[ée]pa|peak|sc[eè]ne/.test(n)?'#7a2e2e':/reverse|maintien|pause/.test(n)?'#5B7A6E':'#4A5B5E'}
 function tlKc(k){k=String(k||'').trim();return k?(/^[+\-−]?\s*[\d\s.,]+$/.test(k)?k+' kcal':k):''}
 function tlChart(x,o){var t0=tlDebut(x,o),P=o.phases||[],W=TL.W,tot=P.reduce(function(a,p){return a+Math.max(1,+p.len||1)},0),now=Math.floor((Date.now()-t0.getTime())/(7*864e5)),
-    cs=o.date?Math.round((Date.parse(o.date+'T12:00:00')-t0.getTime())/(7*864e5)):null,N=Math.max(40,tot+(cs===null?10:0),(cs||0)+4,now+6),h='',s=0,LB=[];
+    cs=o.date?Math.round((Date.parse(o.date+'T12:00:00')-t0.getTime())/(7*864e5)):null,N=Math.max(40,tot+(cs===null?10:0),(cs||0)+4,now+6),h='',s=0,LB=[],K0=tl397Avant(x,t0);W=TL.W=tl397W(K0+Math.max(N,tot+4));h+=tl397Avt(x,t0,W,K0)+tl397Lundis(t0,W,K0,N);
   var M=['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'],m=-1;
-  for(var k=0;k<N;k++){var d=tlSem(t0,k);if(d.getMonth()!==m){m=d.getMonth();if(k===0&&tlSem(t0,2).getMonth()!==m)continue;h+='<div class="tl2-mo" style="left:'+(k*W)+'px"><span>'+M[m]+(m===0||k===0?' '+String(d.getFullYear()).slice(2):'')+'</span></div>'}}
+  for(var k=-K0;k<N;k++){var d=tlSem(t0,k);if(d.getMonth()!==m){m=d.getMonth();if(k===-K0&&tlSem(t0,k+2).getMonth()!==m)continue;if(W<9&&m%(W<3.5?12:W<5?6:3))continue;h+='<div class="tl2-mo" style="left:'+(k*W)+'px"><span>'+M[m]+(m===0||k===-K0||W<5?' '+String(d.getFullYear()).slice(2):'')+'</span></div>'}}
   P.forEach(function(p,i){var l=Math.max(1,+p.len||1),w=l*W,c=tlCoul(p),ty=p.type||'fixe',nm=p.nom||'Phase',kc=tlKc(p.kcal),large=w>=110;
     h+='<div class="tl2-ph tl2-'+ty+(TL.sel===i?' sel':'')+'" data-tl-ph="'+i+'" style="left:'+(s*W)+'px;width:'+(w-2)+'px;--c:'+c+'" title="'+esc(nm)+' · '+l+' sem.'+(kc?' · '+esc(kc):'')+'">'+(large?'<b>'+esc(nm)+'</b><span>'+l+' sem.'+(kc?' · '+esc(kc):'')+'</span>':'<span class="tl2-pc">'+l+'</span>')+(ty!=='ouv'?'<span class="tl2-grip" data-tl-grip="'+i+'" aria-label="Changer la durée"></span>':'')+'</div>';
     if(!large)LB.push({x:s*W,t:nm+' · '+l+' sem.'+(kc?' · '+kc:''),k:'ph',i:i});s+=l});
@@ -8704,7 +8711,7 @@ function tlChart(x,o){var t0=tlDebut(x,o),P=o.phases||[],W=TL.W,tot=P.reduce(fun
   if(now>=0&&now<N)h+='<div class="tl2-now" style="left:'+(((Date.now()-t0.getTime())/(7*864e5))*W)+'px"><span>Aujourd\'hui</span></div>';
   if(cs!==null&&cs>=0)h+='<div class="tl2-cmp" style="left:'+(cs*W)+'px"><b>'+esc(o.type==='Monter sur scène'||!o.type?'Compète':'Échéance')+'</b>'+esc(jourCourt(o.date+'T12:00:00'))+'</div>';
   else if(o.type==='Monter sur scène'||/comp[eè]t|sc[eè]ne|wnbf|classic|physique/i.test(o.titre||''))h+='<svg class="tl2-brk" style="left:'+(s*W+6)+'px" viewBox="0 0 30 44" preserveAspectRatio="none" aria-hidden="true"><path d="M6 0l6 8-6 8 6 8-6 8 6 8-6 4M18 0l6 8-6 8 6 8-6 8 6 8-6 4" fill="none" stroke="#4A5B5E" stroke-width="1.4"/></svg><div class="tl2-cmp" style="left:'+(s*W+42)+'px"><b>Compète</b>date à fixer</div>';
-  return '<div class="tl2-c"><div class="tl2-i" style="height:'+Math.max(130,H)+'px;width:'+(Math.max(N,(s+12))*W+160)+'px">'+h+'</div></div>'}
+  return '<div class="tl2-c"><div class="tl2-i" data-av="'+Math.round(K0*W)+'" style="height:'+Math.max(130,H)+'px;margin-left:'+(12+K0*W)+'px;width:'+(TL.z==='tout'?Math.max(N,s+4)*W+136:Math.max(N,(s+12))*W+160)+'px">'+h+'</div></div>'}
 function tlTable(x,o){var t0=tlDebut(x,o),s=0;return '<div class="tl2-ps">'+
   (o.phases||[]).map(function(p,i){var d=tlSem(t0,s);s+=Math.max(1,+p.len||1);return '<div class="tl2-pr'+(TL.sel===i?' sel':'')+'" data-tl-row="'+i+'">'+
     '<i class="tl2-sq" style="background:'+tlCoul(p)+'"></i><label class="tl2-l1"><span>Phase</span><input data-tlf="nom" value="'+esc(p.nom||'')+'" placeholder="Prise de masse"></label>'+
@@ -11528,6 +11535,30 @@ document.addEventListener('click',function(e){var t=e.target;if(MOI.role!=='coac
   if(b=t.closest('[data-el-dem]')){var ids=b.getAttribute('data-el-dem').split(',').map(Number);b.disabled=true;
     sb.from('demandes_appel').update({traite_le:new Date().toISOString()}).in('id',ids).then(function(r){if(r&&r.error){toast('Erreur, réessaie');b.disabled=false;return}toast('Demande traitée');EL396.dem=EL396.dem.filter(function(d){return ids.indexOf(d.id)<0});el396Rendu()});return}
   if(b=t.closest('[data-fo392v]')){var id=+b.closest('[data-fo392]').getAttribute('data-fo392'),n0=0,iv=setInterval(function(){if(!$('#el396 [data-fo392="'+id+'"]')){clearInterval(iv);EL396.rev=EL396.rev.filter(function(r){return r.id!==id});el396Rendu()}else if(++n0>40)clearInterval(iv)},250)}});
+/* ===== v397 (note de Leni du 21/12, P4 et B12) : zoom Semaine / Mois / An / Tout sur la Timeline, phases passées reconstituées (reglages.historique_phases) en gris avant le début de la frise,
+   et une seule source : « Ma prépa » lit les phases de la Timeline dès qu'elle en contient. ===== */
+var TLZ=[['sem','Semaine'],['mois','Mois'],['an','An'],['tout','Tout']];TL.z='an';
+function tl397H(x){var L=x&&x.reglages&&x.reglages.historique_phases;return (Array.isArray(L)?L:[]).filter(function(p){return p&&p.nom&&/^\d{4}-\d\d-\d\d/.test(p.du||'')}).sort(function(a,b){return a.du<b.du?-1:1})}
+function tl397Sem(d,t0){return (Date.parse(String(d).slice(0,10)+'T12:00:00')-t0.getTime())/(7*864e5)}
+/* semaines à montrer avant la frise : seulement ce qui précède son premier lundi */
+function tl397Avant(x,t0){var k=0;tl397H(x).forEach(function(p){k=Math.max(k,Math.ceil(-tl397Sem(p.du,t0)))});return Math.max(0,Math.min(520,k))}
+function tl397W(n){var c=CPP.node&&$('[data-tl-chart]',CPP.node),v=(c&&c.clientWidth)||(CPP.node&&$('.cpp-c',CPP.node)||{}).clientWidth||900;v=Math.max(260,v-24);
+  return TL.z==='sem'?Math.max(110,v/4):TL.z==='mois'?Math.max(40,v/13):TL.z==='tout'?Math.max(2,(v-160)/n):Math.max(12,v/53)}
+function tl397Avt(x,t0,W,k0){var h='';if(!k0)return h;tl397H(x).forEach(function(p){var a=tl397Sem(p.du,t0),b=Math.min(0,p.au?tl397Sem(p.au,t0)+1/7:0);if(a>=0||b<=a)return;var w=(b-a)*W;
+    h+='<div class="tl2-ph tl2-av" style="left:'+(a*W)+'px;width:'+Math.max(3,w-2)+'px;--c:'+tlCoul(p)+'" title="'+esc(p.nom)+' · du '+jourCourt(p.du)+(p.au?' au '+jourCourt(p.au):'')+(p.kcal?' · '+esc(tlKc(p.kcal)):'')+(p.deduite?' · déduite':'')+(p.source?' · '+esc(p.source):'')+'">'+(w>=70?'<b>'+esc(p.nom)+'</b><span>'+Math.max(1,Math.round(b-a))+' sem.'+(p.deduite?' · déduite':'')+'</span>':'')+'</div>'});return h}
+function tl397Lundis(t0,W,k0,N){if(W<40)return '';var h='',p=W<90?2:1;for(var k=-k0;k<N;k+=p)h+='<span class="tl2-wk" style="left:'+(k*W)+'px">'+jourCourt(tlSem(t0,k))+'</span>';return h}
+function tl397Centre(w){var c=w&&$('.tl2-c',w),n=c&&$('.tl2-now',c);if(!c)return;if(TL.z==='tout'){c.scrollLeft=0;return}if(n)c.scrollLeft=Math.max(0,n.offsetLeft+(+$('.tl2-i',c).getAttribute('data-av')||0)-c.clientWidth*(TL.z==='an'?0.35:0.4))}
+cppObj=(function(f){return function(x){var t=document.createElement('div');t.innerHTML=f.apply(this,arguments);var h=$('.tl2-h',t),s=h&&$('.soft',h);if(s)s.insertAdjacentHTML('afterend','<div class="tl2-z" role="group" aria-label="Zoom">'+TLZ.map(function(z){return '<button type="button" data-tl-z="'+z[0]+'" aria-pressed="'+(z[0]===TL.z)+'">'+z[1]+'</button>'}).join('')+'</div>');
+  return t.innerHTML}})(cppObj);
+function tl397Refait(){var w=CPP.node&&$('.tl2[data-cppobj]',CPP.node);if(!w||!w.offsetParent)return;tlRedessine(w,false);tl397Centre(w)}
+cppOnglet=(function(f){return function(o){var r=f.apply(this,arguments);if(o==='obj')try{tl397Refait()}catch(z){console.error(z)}return r}})(cppOnglet);
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-tl-z]');if(!b)return;TL.z=b.getAttribute('data-tl-z');$$('[data-tl-z]',b.parentNode).forEach(function(z){z.setAttribute('aria-pressed',z===b)});tl397Refait()});
+/* Ma prépa : phases de la Timeline */
+function mp397(){var x=MOI.athlete&&MOI.eleve,o=x&&x.reglages&&x.reglages.objectif;if(!o||!(o.phases||[]).length)return null;var t=tlDebut(x,o),s=0;
+  return o.phases.map(function(p){var d=tlSem(t,s);s+=Math.max(1,+p.len||1);return {nom:p.nom||'Phase',date:iso392(d)}})}
+mpRendu=(function(f){return function(){try{var P=MP&&mp397();if(P)MP.phases=P}catch(z){console.error(z)}return f.apply(this,arguments)}})(mpRendu);
+mpFrise=(function(f){return function(){var h=f.apply(this,arguments);if(mp397())h=h.replace(/<button type="button" class="nj-t" data-mpe="p:new">.*?<\/button>/,'');return h}})(mpFrise);
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-mpe^="p:"]');if(!b||!mp397())return;e.preventDefault();e.stopImmediatePropagation();toast('Tes phases viennent de ta Timeline : change-les dans ta fiche, espace coach')},true);
 </script>
 <!--shell-->
 </body>

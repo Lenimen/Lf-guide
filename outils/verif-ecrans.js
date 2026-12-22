@@ -1195,4 +1195,18 @@ for(const W of [390,1280]){const p=await b.newPage({viewport:{width:W,height:900
     await m.evaluate(cl=>{document.body.classList.toggle('clair',!!cl);location.hash='#coach-eleves';route()},cl);await m.waitForTimeout(1200);
     const r=await m.evaluate(()=>{const o=[];document.querySelectorAll('#el396 [data-el]').forEach(d=>d.open=true);if(document.documentElement.scrollWidth>innerWidth+1)o.push('la liste déborde sur téléphone');document.querySelectorAll('#el396 *').forEach(e=>{const r=e.getBoundingClientRect();if(r.width&&r.right>innerWidth+1)o.push('dépasse : '+e.className)});return o.slice(0,4)});o.push(...r);await m.close()}
   if(o.length){pb++;log('✗ v396 : '+o.join(' ; '))}else log('✓ v396 : Mes élèves en une ligne par élève (ordre, filtres, recherche, tâches, vu, boutons, téléphone)')}
+/* v397 : zoom de la Timeline, phases passées, Ma prépa lit la Timeline */
+{const p=await b.newPage({viewport:{width:1440,height:900}});const o=[];p.on('pageerror',e=>o.push('erreur '+e.message));
+  await p.goto('http://localhost:'+PORT+'/');await p.waitForTimeout(700);
+  await p.evaluate(([contenus,eleves,fx])=>{window.LF_TOUT_COACH=0;window.sb=eval('('+fx+')')(contenus,eleves);sb=window.sb;MOI.role='coach';QE_ETAT='fini';MOI.email='x@exemple.com';document.body.dataset.role='coach';if(window.appliquerRole)appliquerRole()},[contenus,ELEVES,faux.toString()]);
+  await p.evaluate(()=>{location.hash='#coach-eleves';route()});await p.waitForTimeout(1300);
+  o.push(...await p.evaluate(async()=>{const o=[],w=n=>new Promise(r=>setTimeout(r,n)),x=CO.l.find(y=>y.email==='b@exemple.com'),lun=k=>jourLocal(k*7),ob={debut:lun(-20),phases:[{nom:'Surplus',len:18,type:'fixe'},{nom:'Maintien',len:4,type:'fixe'},{nom:'Prépa',len:30,type:'est'}],reperes:[{nom:'Show',s:40}]};
+    x.reglages=Object.assign({},x.reglages,{objectif:ob,historique_phases:[{nom:'Sèche',du:lun(-60),au:lun(-40),deduite:true},{nom:'Pendant la frise',du:lun(-3)}]});cppOuvre('b@exemple.com','obj');await w(300);
+    const q=s=>CPP.node.querySelector(s),L=()=>q('[data-tl-ph="0"]').getBoundingClientRect().width,c=()=>q('.tl2-c');const T={};
+    for(const z of ['sem','mois','an','tout']){q('[data-tl-z="'+z+'"]').click();await w(60);T[z]=L();const n=q('.tl2-now').getBoundingClientRect(),r=c().getBoundingClientRect();if(n.left<r.left||n.left>r.right)o.push(z+' : aujourd\'hui hors de vue');if(CPP.node.querySelectorAll('.tl2-av').length!==1)o.push(z+' : phases passées')}
+    if(!(T.sem>T.mois&&T.mois>T.an&&T.an>T.tout))o.push('le zoom ne change pas l\'échelle '+JSON.stringify(T));if(c().scrollWidth>c().clientWidth+2)o.push('« Tout » ne tient pas dans la page');
+    const a=q('.tl2-av').getBoundingClientRect(),r0=c().getBoundingClientRect();if(a.left<r0.left-1)o.push('phase passée coupée');
+    const av=JSON.stringify(x.reglages.historique_phases);q('[data-tl-add="ph"]').click();if(JSON.stringify(x.reglages.historique_phases)!==av)o.push('phases passées perdues à l\'enregistrement');
+    const A=MOI.athlete,E=MOI.eleve,M=MP;MOI.athlete=1;MOI.eleve={reglages:{objectif:ob}};MP={competitions:[{nom:'Show',date:lun(20)}],phases:[{nom:'Ancienne',date:lun(1)}]};mpRendu();const h=document.getElementById('acc-moi-prepa');if(!h||/Ancienne/.test(h.textContent)||!/Maintien/.test(h.textContent)||h.querySelector('[data-mpe="p:new"]'))o.push('Ma prépa ne lit pas la Timeline');MOI.athlete=A;MOI.eleve=E;MP=M;return o}));
+  await p.close();if(o.length){pb++;log('✗ v397 : '+o.join(' ; '))}else log('✓ v397 : Timeline avec zoom Semaine / Mois / An / Tout, phases passées en gris, Ma prépa sur les mêmes phases')}
 log("webhooks Make interceptés (aucun envoyé) : "+(global.HOOKS||0));await b.close();srv.close();log("FIN "+pb);process.exit(pb?1:0)})();
