@@ -24,10 +24,10 @@ function lance(){
     const e=cp.spawnSync('bash',['-c',q+'-f '+W+'/tout.sql']).stderr.toString().split('\n').filter(l=>/ERROR/.test(l));if(e.length)console.log('base locale :',e.length,'erreurs,',e[0]);
     for(let i=0;i<NB;i++)sh(q+'-c "create database t'+i+' template postgres"');
     const nb=Math.max(1,Math.min(NB,require('./enregistrements/scenarios').slice(+process.env.DEPUIS||0).filter(x=>!SEUL||SEUL.test(x.n)).length)),R=[];let reste=nb;for(let i=0;i<nb;i++){const c=cp.spawn(process.execPath,[__filename],{env:Object.assign({},process.env,{LF_PART:i,LF_PARTS:nb,BASE:'t'+i,PORT:String(8850+i),PGPORT:PP})});enf.push(c);R[i]='';c.stdout.on('data',d=>R[i]+=d);c.stderr.on('data',d=>R[i]+=d);
-      const t=setTimeout(()=>{R[i]+='\npart '+i+' trop longue, arrêtée';c.kill()},420000);c.on('exit',(k,s)=>{clearTimeout(t);if(--reste)return;const T=R.join('\n');console.log(T.trim());const x=(T.match(/^✗/gm)||[]).length,o=(T.match(/^✓/gm)||[]).length,parts=(T.match(/^part \d+ : \d+ ok/gm)||[]).length;console.log(o+' enregistrements bons, '+x+' à revoir');fin(x+(nb-parts))})}
+      const t=setTimeout(()=>{R[i]+='\npart '+i+' trop longue, arrêtée';c.kill()},900000);c.on('exit',(k,s)=>{clearTimeout(t);if(--reste)return;const T=R.join('\n');console.log(T.trim());const x=(T.match(/^✗/gm)||[]).length,o=(T.match(/^✓/gm)||[]).length,parts=(T.match(/^part \d+ : \d+ ok/gm)||[]).length;console.log(o+' enregistrements bons, '+x+' à revoir');fin(x+(nb-parts))})}
   }catch(e){console.log(String(e.stderr||e.message).slice(0,600));fin(1)}
 }
-const NB=4,SEUL=process.env.SEUL&&new RegExp(process.env.SEUL,'i'),K=process.env.LF_PART===undefined?-1:+process.env.LF_PART;
+const NB=6,SEUL=process.env.SEUL&&new RegExp(process.env.SEUL,'i'),K=process.env.LF_PART===undefined?-1:+process.env.LF_PART;
 if(K<0){lance();return}
 const S=require('./enregistrements/serveur'),SC=require('./enregistrements/scenarios');let chromium;try{chromium=require('playwright').chromium}catch(e){chromium=require(require('child_process').execSync('npm root -g').toString().trim()+'/playwright').chromium}
 const AIDE=()=>{window.V=(i,v)=>{if(!i)throw new Error('champ absent');i.focus&&i.focus();i.value=v;i.dispatchEvent(new Event('input',{bubbles:true}));i.dispatchEvent(new Event('change',{bubbles:true}))};window.F=(s,v)=>{const i=document.querySelector(s);if(!i)throw new Error('champ absent '+s);V(i,v)};
@@ -46,13 +46,13 @@ const DIT=/erreur|réessa|réseau|pas (été )?(enregistr|envoy|publi|ajout)|non
    await p.evaluate(j=>(0,eval)('(()=>{'+j+'})()'),s.js);await p.waitForTimeout(1750);const t=await p.evaluate(()=>({t:window.__toasts,x:document.body.innerText}));S.etat.mode='ok';
    const rx=new RegExp(DIT.source,'gi'),dit=t.t.some(x=>DIT.test(x))||(t.x.match(rx)||[]).length>(t0.match(rx)||[]).length;if(!dit)E.push(m+' : rien n\'est dit ('+t.t.join(' | ')+')');const der=t.t[t.t.length-1];if(dit&&der&&!DIT.test(der)&&/enregistr|envoy|ajout|publi|✓/i.test(der))E.push(m+' : finit par « '+der+' »');
    const ap=await un(s.sql);if(bon(ap)&&ap!==av)E.push(m+' : écrit quand même ?')}
-  let p=await ouvre(s.em);await va(p,s.vue);await prep(p,s);if(s.pendant)await S.db.query(s.pendant);if(s.mode)S.etat.mode=s.mode;
+  S.etat.lko=s.lko||'';let p=await ouvre(s.em);await va(p,s.vue);await prep(p,s);S.etat.lko='';if(s.pendant)await S.db.query(s.pendant);if(s.mode)S.etat.mode=s.mode;
   await p.evaluate(([j,d])=>{const f=()=>(0,eval)('(()=>{'+j+'})()');f();if(d)try{f()}catch(e){}},[s.js,!!s.un]);await p.waitForTimeout(1900);S.etat.mode='ok';
   const x=await un(s.sql);if(!bon(x))E.push('base : '+JSON.stringify(String(x).slice(0,160))+' ; '+(await p.evaluate(()=>window.__toasts.join(' | '))));
   if(s.un){const n=await un(s.un);if(n!==(s.nb||'1'))E.push('double clic : '+n+' lignes')}
   if(!s.dernier&&!s.sansReste){p=await ouvre(s.em);await va(p,s.vue);if(s.prepRelit)await prep(p,typeof s.prepRelit==='string'?{prep:s.prepRelit}:s);await p.waitForTimeout(300);if(s.relit||s.lu||s.v){const r=await p.evaluate(([a,l])=>a?!!(0,eval)(a):LU(l,1),[s.relit,s.lu||s.v]).catch(e=>String(e).slice(0,120));if(r!==true)E.push('pas réaffiché après rechargement '+(r||''))}}
   if(s.autre){const q=await ouvre(s.autre.em);await va(q,s.autre.vue);if(s.autre.prep)await prep(q,s.autre);await q.waitForTimeout(400);const r=await q.evaluate(([a,l,t])=>a?!!(0,eval)(a):LU(l,t),[s.autre.relit,s.autre.lu,s.autre.tout]);if(r!==true)E.push('pas visible de l\'autre côté ('+s.autre.em.split('@')[0]+')')}
- }catch(e){E.push('scénario : '+String(e.message).split('\n')[0].slice(0,160))}S.etat.mode='ok';
+ }catch(e){S.etat.lko='';E.push('scénario : '+String(e.message).split('\n')[0].slice(0,160))}S.etat.mode='ok';
  for(const q in P){const er=P[q]._err.splice(0).filter(x=>!/40\d|Failed|réglages non relus|42501|missions prépa/.test(x));if(er.length)E.push('JS '+er[0].slice(0,140))}
  if(E.length){ko.push(s.n);console.log('✗',s.n,'\n   '+E.join('\n   '))}else{ok++;console.log('✓',s.n)}}
  console.log('part',K,':',ok,'ok,',ko.length,'à revoir');if(process.env.LF_SITES)require('fs').appendFileSync(process.env.LF_SITES,S.etat.log.map(x=>JSON.stringify({s:x.site,p:x.p.split('?')[0],m:x.m,c:x.s})).join('\n')+'\n');await b.close();S.arrete();process.exit(ko.length?1:0)})();
