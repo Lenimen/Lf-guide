@@ -2,8 +2,10 @@
 var VERSION='lf-app-v452';
 /* Bibliothèques à adresse versionnée : cache à part, gardé d'une version de l'app à l'autre (sinon la première ouverture hors ligne après une mise à jour n'a plus Supabase) */
 var LIBS='lf-libs';
-var FICHIERS=['./','index.html','manifest.webmanifest','fonts/outfit-400.woff2','fonts/outfit-600.woff2','fonts/outfit-700.woff2','fonts/outfit-800.woff2','icons/logo-creme.png','icons/icon-192.png'];
-self.addEventListener('install',function(e){e.waitUntil(caches.open(VERSION).then(function(c){return c.addAll(FICHIERS)}).then(function(){return self.skipWaiting()}))});
+/* La page est demandée une seule fois puis gardée sous ses deux adresses (avant : deux téléchargements de 650 Ko à la première visite) */
+var FICHIERS=['manifest.webmanifest','fonts/outfit-400.woff2','fonts/outfit-600.woff2','fonts/outfit-700.woff2','fonts/outfit-800.woff2','icons/logo-creme.png','icons/icon-192.png'];
+function page(c){return fetch('./',{cache:'no-cache'}).then(function(r){if(!r.ok)throw new Error('page '+r.status);return Promise.all([c.put('./',r.clone()),c.put('index.html',r)])})}
+self.addEventListener('install',function(e){e.waitUntil(caches.open(VERSION).then(function(c){return Promise.all([page(c),c.addAll(FICHIERS)])}).then(function(){return self.skipWaiting()}))});
 self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(k){return Promise.all(k.filter(function(n){return n!==VERSION&&n!==LIBS}).map(function(n){return caches.delete(n)}))}).then(function(){return self.clients.claim()}))});
 self.addEventListener('fetch',function(e){
   var u=new URL(e.request.url);

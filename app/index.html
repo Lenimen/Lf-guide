@@ -3,6 +3,7 @@
 <head>
 <link rel="preload" href="fonts/outfit-400.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/outfit-600.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/outfit-700.woff2" as="font" type="font/woff2" crossorigin>
 <meta charset="utf-8">
+<link rel="preconnect" href="https://cjxedjshafmjgrkhdaqp.supabase.co" crossorigin>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <!--/shell-->
 <title>LF Coaching</title>
@@ -2696,7 +2697,7 @@ lfTheme();try{matchMedia('(prefers-color-scheme: light)').addEventListener('chan
     <section>
       <div class="sec-head"><h2>Ton coach</h2></div>
       <div class="card coach">
-        <img src="photos/leni-profil.jpg" alt="Leni Fauconnier sur le podium avec sa médaille, BFBF">
+        <img src="photos/leni-profil.jpg" alt="Leni Fauconnier sur le podium avec sa médaille, BFBF" loading="lazy">
         <div style="display:grid;gap:10px;min-width:0">
           <div><h2>Leni Fauconnier</h2><p class="soft" style="font-size:14px">Je coache comme je me prépare : en naturel, avec des données, et sans raccourci.</p></div>
           <div class="creds"><span class="chip">EREPS niveau 4</span><span class="chip">NASM</span><span class="chip">4e WNBF junior</span></div>
@@ -2828,7 +2829,7 @@ lfTheme();try{matchMedia('(prefers-color-scheme: light)').addEventListener('chan
   <!-- ============ FORMATION ============ -->
   <main class="view" id="v-formation" hidden>
     <div class="banner tall">
-      <img src="photos/leni-formation.jpg" alt="Leni Fauconnier sur scène, WNBF">
+      <img src="photos/leni-formation.jpg" alt="Leni Fauconnier sur scène, WNBF" loading="lazy">
       <div class="in">
         <div style="display:grid;gap:6px"><div class="eyebrow" style="color:#D6D2C4">LF Athlete Academy</div><h1 style="font-size:32px;font-weight:800">Ta formation</h1></div>
         <div class="ring" id="ring"><b id="ring-txt">0<small>sur 12</small></b></div>
@@ -4112,10 +4113,12 @@ function hlCoupe(){if(HL_SB||!sb||sb.__ls||APERCU||navigator.onLine!==false||!hl
 function hlRend(){if(!HL_SB)return;sb=HL_SB;window.sb=sb;HL_SB=null}
 window.addEventListener('offline',hlCoupe);window.addEventListener('online',hlRend);
 window.addEventListener('online',roleRevoit);document.addEventListener('visibilitychange',function(){if(!document.hidden)setTimeout(roleRevoit,1500)});
+/* Supabase annonce « connecté » pendant que le chargement de départ tourne encore : on attend sa fin avant de juger, sinon tout se charge deux fois */
+var MAJ_EN=null;
 function majSession(){
   if(!sb){appliquerRole();return Promise.resolve()}
   hlCoupe();var hq=HL_SB?hlQui():null;
-  return (hq?new Promise(function(ok){/* tout répond aussitôt : attendre que la page entière soit lue */var d={data:{session:{user:{email:hq}}}};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){ok(d)});else ok(d)}):sb.auth.getSession()).then(function(r){
+  var chargement=(hq?new Promise(function(ok){/* tout répond aussitôt : attendre que la page entière soit lue */var d={data:{session:{user:{email:hq}}}};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){ok(d)});else ok(d)}):sb.auth.getSession()).then(function(r){
     var ses=r.data&&r.data.session;
     if(!ses&&r.error&&r.error.name==='AuthRetryableFetchError'&&(hq=hlQui())){ses={user:{email:hq}};MOI.roleProv=1}
     if(!ses){hlTout();pqVieux();MOI={role:'visiteur',email:null,eleve:null};try{localStorage.removeItem('lf-role-c')}catch(e){}return}
@@ -4134,9 +4137,10 @@ function majSession(){
         /* v336 place réservée (offre du 15/12) : avant sa date de début, l'élève lit l'app (Formation, compètes, outils) sans plan ni bilan ; rien n'est écrit */
         MOI.reserve=!MOI.athlete&&reserveDe(MOI.eleve)?1:0;if(MOI.reserve&&!sb.__ls){window.SB0=window.SB0||sb;sb=lectureSeule(sb);sb.__ls=1;window.sb=sb}
         var f=(MOI.eleve&&MOI.eleve.etapes_faites)||[],chg=0;f.forEach(function(id){if(!done[id]){done[id]=1;chg=1}});if(chg){store('lf-onboarding',done);renderSteps(false)}
-        return rgEleveCharge().then(function(){return chargerEtapes()})});
-    }).then(function(){if(MOI.role==='eleve'||MOI.role==='coach')return chargerLiens()});
+        return Promise.all([rgEleveCharge().then(chargerEtapes),rgCharge()])});
+    }).then(function(){if(MOI.role==='eleve'||MOI.role==='coach')chargerLiens()/* sans attendre : les liens s'affichent quand ils arrivent */});
   }).catch(function(){}).then(appliquerRole);
+  MAJ_EN=chargement;var fini=function(){if(MAJ_EN===chargement)MAJ_EN=null};chargement.then(fini,fini);return chargement;
 }
 function appliquerRole(){
   try{csReposMaj();csFlot()}catch(e){}
@@ -4565,13 +4569,14 @@ function accDeplace(on){var dm=$('#v-demarrer'),ac=$('#v-accueil');if(!dm||!ac)r
   if(on&&document.body.dataset.vue==='suivi')essaie(function(){misTete('suivi')})}
 /* le suivi est ouvert : règlement accepté, faux élève, ou aperçu du coach sur un élève passé dans l'app */
 function suiviOk(){var e=MOI.eleve;return !!(e&&(e.test||(e.bascule&&((APERCU&&MOI.vrai==='coach')||(RG&&RG.accepte&&RG.version>=RG_V)))))}
-function baskRafraichit(){if(!(MOI.eleve&&MOI.eleve.bascule))return;var sa=$('#acc-suivi-app');if(sa)sa.hidden=true;accGros();msgCarte();progCarte();if(/^#suivi/.test(location.hash)&&typeof suiviRendu==='function')suiviRendu()}
+var SU_SIG=null;function suSig(){return MOI.email+'|'+suiviOk()+'|'+(RG?RG.accepte+':'+RG.version:'')}
+function baskRafraichit(siChange){if(!(MOI.eleve&&MOI.eleve.bascule))return;var sa=$('#acc-suivi-app');if(sa)sa.hidden=true;accGros();msgCarte();progCarte();if(/^#suivi/.test(location.hash)&&typeof suiviRendu==='function'&&!(siChange===true&&SU_SIG===suSig()))suiviRendu()}
 /* v196 (Leni 04/12 14 h 01 : « me mettre en cliente pour moi-même ») : en vue élève de son propre compte (athlète), le coach passé en vrai client (bascule, pas test) reçoit aussi la fenêtre de consentement santé : personne ne peut l'accepter à sa place. */
 function rgConcerne(){return !!(sb&&MOI.role==='eleve'&&MOI.email&&!(MOI.athlete&&!(MOI.eleve&&MOI.eleve.bascule&&!MOI.eleve.test))&&!(APERCU&&MOI.vrai==='coach')&&(RG_OUVERT||(MOI.eleve&&(MOI.eleve.test||MOI.eleve.bascule))))}
 function rgCharge(){if(!rgConcerne()){RG=null;return Promise.resolve(null)}
   return sb.from('consentements').select('version,accepte,cree_le').eq('email',MOI.email).eq('objet','sante').order('cree_le',{ascending:false}).limit(1).then(function(r){var d=r&&r.data&&r.data[0];if(r&&r.error)return RG=hlLit('rg',MOI.email);if(d&&d.accepte)hlGarde('rg',d);RG=d||{aucun:1};return RG},function(){RG=null;return null})}
 function rgVerifie(){if(MOI.reserve)return;rgCharge().then(function(e){if(!e)return;var tard=false;try{tard=sessionStorage.getItem('lf-rg-tard')==='1'}catch(x){}
-  var ok=e.accepte&&e.version>=RG_V,retire=e.accepte===false;baskRafraichit();if(!ok&&!retire&&!tard)rgOuvre();else if(ok)qeVerifie()})}
+  var ok=e.accepte&&e.version>=RG_V,retire=e.accepte===false;baskRafraichit(true);if(!ok&&!retire&&!tard)rgOuvre();else if(ok)qeVerifie()})}
 function rgOuvre(){var o=$('#rg');if(!o)return;$('#rg-c').checked=false;$('#rg-oui').disabled=true;$('#rg-err').hidden=true;o.hidden=false;document.body.classList.add('rg-ouvert')}
 function rgFerme(){$('#rg').hidden=true;document.body.classList.remove('rg-ouvert');var s=RG_SUITE;RG_SUITE=null;if(s)s(!!(RG&&RG.accepte&&RG.version>=RG_V))}
 /* v408 : avant un envoi qui contient des données de santé ; rend true si l'accord existe ou vient d'être donné, false sinon */
@@ -5802,7 +5807,7 @@ function cyAction(k,id,b){var em=MOI.email,dt=($('#su-cy-d')||{}).value||jourLoc
   if(k==='tout'){if(!b.dataset.sur){b.dataset.sur=1;b.textContent='Touche encore pour tout effacer';setTimeout(function(){if(b.isConnected){delete b.dataset.sur;b.textContent='Effacer tout mon historique du cycle'}},4000);return}
     sb.from('cycle_regles').delete().eq('email',em).then(function(r){ok(r,'Historique du cycle effacé')})}}
 var SB_W=null;function sbEcoute(){if(!sb||SB_W===sb)return;var P=Object.getPrototypeOf(sb);if(!P||typeof P.from!=='function')return;SB_W=sb;sb.from=function(t){var q=P.from.call(this,t);['insert','upsert','update','delete'].forEach(function(m){var o=q[m];if(typeof o==='function')q[m]=function(){SU_C=null;return o.apply(q,arguments)}});return q}}
-var JB_C=0;function suiviRendu(){sbEcoute();assEleve();if(!JB_C&&MOI.role==='eleve'){JB_C=1;setTimeout(jbCharge,0)}var box=$('#su-body');if(!box)return;var vrai=!(MOI.eleve&&(suiviOk()||suApercu())),ph=$('#v-suivi .page-head');if(ph){$('.eyebrow',ph).textContent=vrai?'Espace élève':'Espace élève · Aperçu';$('h1',ph).textContent=vrai?'Mon programme':'Mon suivi';var fsu=faitEnTete('suivi');$('.lede',ph).textContent=fsu?fsu.charAt(0).toUpperCase()+fsu.slice(1):vrai?'Tes séances : exercices, séries, intensité, repos et réglages.':'Ton bilan, ton programme, ta nutrition et ton poids au même endroit.'}
+var JB_C=0;function suiviRendu(){sbEcoute();assEleve();if(!JB_C&&MOI.role==='eleve'){JB_C=1;setTimeout(jbCharge,0)}var box=$('#su-body');if(!box)return;SU_SIG=suSig();var vrai=!(MOI.eleve&&(suiviOk()||suApercu())),ph=$('#v-suivi .page-head');if(ph){$('.eyebrow',ph).textContent=vrai?'Espace élève':'Espace élève · Aperçu';$('h1',ph).textContent=vrai?'Mon programme':'Mon suivi';var fsu=faitEnTete('suivi');$('.lede',ph).textContent=fsu?fsu.charAt(0).toUpperCase()+fsu.slice(1):vrai?'Tes séances : exercices, séries, intensité, repos et réglages.':'Ton bilan, ton programme, ta nutrition et ton poids au même endroit.'}
   if(!(MOI.role==='eleve'&&MOI.eleve&&(suiviOk()||suApercu())&&MOI.email)){iuPose(null);var hab='<div class="card"><p class="soft" style="margin:0">Ton suivi (séances, poids, bilans) se fait dans ton app de suivi habituelle.'+(MOI.eleve&&MOI.eleve.lien_suivi?' <a href="'+esc(MOI.eleve.lien_suivi)+'" target="_blank" rel="noopener">Ouvrir mon suivi</a>':'')+'</p></div>';
     if(!(MOI.role==='eleve'&&MOI.email&&sb)){box.innerHTML=hab;return}
     sb.from('programmes').select('nom,version,contenu,type').eq('email',MOI.email).eq('type','entrainement').eq('actif',true).order('version',{ascending:false}).limit(1).then(function(r){var pe=r&&r.data&&r.data[0];box.innerHTML=(pe?progLecture(pe):'')+hab},function(){box.innerHTML=hab});return}
@@ -8177,7 +8182,7 @@ appliquerRole();
 /* L'écran d'ouverture part dès que la session est connue (au plus tard 3 s), et reste au moins le temps d'une animation */
 (function(){var t0=Date.now(),fin=function(){var d=document.getElementById('splash');if(!d||d.dataset.f)return;d.dataset.f=1;setTimeout(function(){d.classList.add('out');setTimeout(function(){d.remove()},350)},Math.max(0,300-(Date.now()-t0)))};Promise.resolve(majSession()).then(fin,fin);setTimeout(fin,3000)})();
 /* Au retour depuis les apps récentes, Supabase renvoie SIGNED_IN pour le même compte : on ne recharge plus la page (Leni 29/11 : petite animation de rechargement, hauteur perdue sur Nutrition) */
-if(sb)sb.auth.onAuthStateChange(function(ev,ses){var em=((ses&&ses.user&&ses.user.email)||'').toLowerCase();if(ev==='SIGNED_OUT'||(ev==='SIGNED_IN'&&em!==(MOI.email||'')))majSession()});
+if(sb)sb.auth.onAuthStateChange(function(ev,ses){var em=((ses&&ses.user&&ses.user.email)||'').toLowerCase(),juge=function(){if(ev==='SIGNED_OUT'||(ev==='SIGNED_IN'&&em!==(MOI.email||'')))majSession()};if(ev==='SIGNED_IN'&&MAJ_EN)MAJ_EN.then(juge,juge);else juge()});
 
 /* Installation */
 (function(){
