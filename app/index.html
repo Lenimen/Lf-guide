@@ -7065,7 +7065,7 @@ function apOuvre(demId,nom){if(MOI.role!=='coach'||$('#ap'))return;
   var q=sb.from('appel_notes').select('*').is('fini_le',null).order('maj_le',{ascending:false}).limit(1);q=demId?q.eq('demande_id',demId):q.is('demande_id',null).gte('maj_le',new Date(Date.now()-3*36e5).toISOString());
   Promise.all([sb.from('appel_script').select('*'),q]).then(function(rr){
     if(rr[0].error){d.innerHTML='<p class="soft" style="margin:40px 0;text-align:center">Le script n\'a pas pu être chargé. Réessaie.</p><div class="ap-bar"><button class="ap-ok" type="button" data-ap-x aria-label="Fermer">'+AP_IC.x+'</button></div>';return}
-    (rr[0].data||[]).forEach(function(s){AP.S[s.cle]=s});
+    (rr[0].data||[]).forEach(function(s){if(!/^archive/.test(s.cle))AP.S[s.cle]=s});
     var n=(rr[1].data||[])[0];if(n){AP.id=n.id;AP.coches=n.coches||[];AP.fiche=n.fiche||{};AP.notes=n.notes||'';AP.script=AP.S[n.script]?n.script:'actuel';if(!AP.nom)AP.nom=n.prospect||''}
     if(!AP.S[AP.script])AP.script=Object.keys(AP.S)[0]||'actuel';apRendu()},function(){d.innerHTML='<p class="soft" style="margin:40px 0;text-align:center">Pas de connexion. Réessaie.</p><div class="ap-bar"><button class="ap-ok" type="button" data-ap-x aria-label="Fermer">'+AP_IC.x+'</button></div>'})}
 function apRendu(){var d=$('#ap');if(!d||!AP)return;var S=AP.S[AP.script],P=apParse(S&&S.texte),h='',sec='',prem=-1;
