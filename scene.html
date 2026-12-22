@@ -573,7 +573,6 @@ body{background:#192E33;margin:0}
     ["2027-07-17","17 juillet 2027","WNBF Shannon Kelly Classic","lieu à venir","US","WNBF",T_WNBF,"Sur qualification ou Pro-Am"],
     ["2027-08-07","7 août 2027","WNBF LA Natural Muscle Mayhem","Los Angeles","US","WNBF",T_WNBF,"Sur qualification ou Pro-Am"],
     ["2027-08-21","21 août 2027","The Open Natural 2027","Kirkland (WA)","US","The Open Natural",T_PM,"Sur qualification ou Pro-Am"],
-    ["2027-09-01","1er au 30 septembre 2027","WNBF European Championships Pro-Am 2027","Tarragone","ES","WNBF-EUROPE",T_WNBF,"Sur qualification ou Pro-Am"],
     ["2027-09-05","5 septembre 2027","Universe","Los Angeles","US","Physique Mania",T_PM,""],
     ["2027-09-25","25 septembre 2027","WNBF Sands of Strength","lieu à venir","US","WNBF",T_WNBF,"Sur qualification ou Pro-Am"],
     ["2027-10-02","2 octobre 2027","Season C","Brisbane","AU","WNBF Australia",T_WNBF,""],
@@ -736,7 +735,8 @@ body{background:#192E33;margin:0}
       var item=function(s){var e=document.createElement('li');
         e.innerHTML='<span class="d"></span><span></span><span class="t"></span>';
         e.children[0].textContent=s[1];e.children[1].textContent=s[2]+' · '+s[5]+' · '+s[3]+(PAYS[s[4]]&&s[3].indexOf('Monaco')<0?', '+PAYS[s[4]]:'');
-        e.children[2].textContent=s[6]+(s[7]?' · '+s[7]:'');if(s[8])e.className='nc';return e};
+        var w=s[5].indexOf('WNBF')<0?'':a.pays==='FR'&&s[4]!=='FR'?' · WNBF France : top 5 en France requis pour les compétitions internationales':a.pays==='BE'&&/European|World/.test(s[2])?' · Depuis la Belgique : licence belge, Lion Cup et sélection':'';
+        e.children[2].textContent=s[6]+(s[7]?' · '+s[7]:'')+w;if(s[8])e.className='nc';return e};
       top.forEach(function(s){ul.appendChild(item(s))});
       if(rest.length){var more=document.createElement('li');more.className='more';var dt=document.createElement('details'),sm=document.createElement('summary');
         sm.textContent='Voir les '+rest.length+' autres shows';dt.appendChild(sm);var u2=document.createElement('ul');u2.className='shows';rest.forEach(function(s){u2.appendChild(item(s))});dt.appendChild(u2);more.appendChild(dt);ul.appendChild(more)}
