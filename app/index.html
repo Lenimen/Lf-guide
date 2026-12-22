@@ -7909,8 +7909,8 @@ function route(){
 /* Même page redessinée (contenu rechargé) : on garde la hauteur de page le temps que le contenu revienne, sinon le navigateur remonte */
 function garderHauteur(y){var b=document.body;if(!(y>0)){b.style.minHeight='';return}if(Math.abs(scrollY-y)>3)scrollTo(0,y);var n=0,iv=setInterval(function(){n++;if(Math.abs(scrollY-y)>3&&n<6)scrollTo(0,y);if(n>25){clearInterval(iv);b.style.minHeight=''}},100);['touchstart','wheel'].forEach(function(ev){addEventListener(ev,function(){n=Math.max(n,6)},{once:true,passive:true})})}
 var ROUTE_H=null;
-/* Page « En savoir plus » : ESP_PUBLIC=false = vue seulement par le coach (aperçu visiteur compris) tant que Leni n'a pas relu le texte ; true = ouverte à tous. */
-var ESP_PUBLIC=false;function espOuvert(){return ESP_PUBLIC||MOI.role==='coach'||MOI.vrai==='coach'}
+/* Page « En savoir plus » (ouverte à tous le 22/12, ok de Leni) : ESP_PUBLIC=false = vue seulement par le coach (aperçu visiteur compris) tant que Leni n'a pas relu le texte ; true = ouverte à tous. */
+var ESP_PUBLIC=true;function espOuvert(){return ESP_PUBLIC||MOI.role==='coach'||MOI.vrai==='coach'}
 /* Chaque page s'ouvre tout en haut, sous l'en-tête (Safari peut rétablir l'ancienne position après le changement de page) */
 try{history.scrollRestoration='manual'}catch(e){}
 function remonter(){window.scrollTo(0,0);requestAnimationFrame(function(){window.scrollTo(0,0)});setTimeout(function(){window.scrollTo(0,0)},60)}
