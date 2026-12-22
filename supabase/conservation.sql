@@ -11,7 +11,7 @@ declare v_mail text := lower(trim(p_email)); v_fin date; v_actif boolean; v_tabl
 begin
   if mon_role() is distinct from 'coach' then raise exception 'réservé au coach'; end if;
   if exists (select 1 from coachs where lower(email) = v_mail) then raise exception 'compte du coach'; end if;
-  select e.actif, coalesce(f.fin, e.date_debut + e.duree_sem * 7) into v_actif, v_fin
+  select e.actif, coalesce(f.fin, case when coalesce(e.reglages->>'sans_engagement','')<>'true' then e.date_debut + e.duree_sem * 7 end) into v_actif, v_fin
     from eleves e left join lateral (select max(x.fin) fin from fiches_coach x where lower(x.email) = v_mail) f on true
     where lower(e.email) = v_mail;
   if not found then raise exception 'élève introuvable'; end if;

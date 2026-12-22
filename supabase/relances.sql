@@ -1,5 +1,6 @@
 -- v423 (22/12/2026) : relances et annonces de modules. Remplace lf_relances() (appelée chaque jour à 16 h 40 UTC par lf-relances).
 -- 1. Rien pour un élève qui ne s'est jamais connecté lui-même (auth.users.last_sign_in_at) : une coche ou un réglage posé par Leni ne compte plus.
+-- 3. (v424) Sans engagement (eleves.reglages.sans_engagement) : pas d'avis « Avant la fin ».
 -- 2. Une seule annonce par semaine, le jour où sort le dernier module de la semaine ; elle cite tous les modules sortis.
 create or replace function public.lf_relances() returns integer language plpgsql security definer set search_path to 'public' as $function$
 declare
@@ -12,7 +13,7 @@ declare
 begin
   select count(*), max((value->>0)::date), string_agg(value->>1,' · ' order by (value->>0)::date, key) into nb, dernier, noms
     from jsonb_each(mods) where (value->>0)::date between sem and sem+6;
-  for e in select el.email, el.etapes_faites, el.date_debut, el.duree_sem from eleves el
+  for e in select el.email, el.etapes_faites, el.date_debut, el.duree_sem, coalesce(el.reglages->>'sans_engagement','')='true' as sans_eng from eleves el
       where el.actif and not lf_en_pause(el.reglages,current_date)
         and exists (select 1 from auth.users u where lower(u.email)=lower(el.email) and u.last_sign_in_at is not null) loop
     select max(q) into derniere from (select quand q from etapes_eleve where email=e.email union all select maj_le from reglages where email=e.email
@@ -38,7 +39,7 @@ begin
     if e.date_debut is not null then
       j := current_date - e.date_debut;
       for fen in select * from (values ('s3',21,34,'Semaine 3'),('mid',84,104,'Mi-parcours'),('fin',coalesce(e.duree_sem,26)*7-21,coalesce(e.duree_sem,26)*7+7,'Avant la fin')) v(c,a,b,t) loop
-        if j between fen.a and fen.b then
+        if j between fen.a and fen.b and not (fen.c='fin' and e.sans_eng) then
           insert into notifs(email,type,cle,titre,texte,lien) values (e.email,'etape','avis-'||fen.c,
             lf_texte('rappel.avis.titre','Ton avis sur le coaching')||' ('||fen.t||')',lf_texte('rappel.avis.texte','Deux minutes, une question par écran. Ça m''aide à ajuster ton suivi.'),'#accueil')
           on conflict (email,cle) do nothing;
