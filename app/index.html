@@ -1551,6 +1551,12 @@ html{touch-action:manipulation}
 .bl-v{display:flex;flex-wrap:wrap;gap:10px 22px;margin:10px 0 8px}.bl-v span{display:grid;gap:1px}.bl-v small{font-size:12.5px;color:var(--doux)}.bl-v b{font-size:16px;font-weight:600}.bl-v em{font-style:normal;font-weight:400;font-size:13px;color:var(--doux)}.bl-v i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
 .bl-t{white-space:pre-wrap;font-size:14px;line-height:1.5;max-height:9em;overflow:auto;border-top:1px solid var(--filet);padding-top:8px;margin:0 0 6px}.bl-d{margin:0 0 6px;font-size:14px;font-weight:600}
 /* v398 fin */
+/* v399 : raison d'un écart au plan, semaine jour par jour côté coach */
+.rs399{border-left:3px solid currentColor;padding:4px 0 4px 12px;margin:6px 0 10px}.rs399 p{margin:0 0 8px;font-size:14px}.rs-c{display:flex;flex-wrap:wrap;gap:8px}.rs-c button{font:inherit;font-size:14px;color:inherit;background:none;border:1px solid var(--filet);border-radius:999px;padding:9px 13px;min-height:40px;cursor:pointer}.rs-a{display:flex;gap:8px}.rs-a input{flex:1;min-width:0;font-size:16px}.rs-d{display:flex;gap:10px;align-items:baseline;justify-content:space-between;margin:4px 0 8px;font-size:13px;color:var(--doux)}.rs-d span{min-width:0;overflow-wrap:anywhere}.rs-d button{flex:none}
+.rs-t{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}.rs-t th,.rs-t td{padding:7px 4px;text-align:right;border-bottom:1px solid var(--filet);font-weight:400;white-space:nowrap}.rs-t th:first-child{text-align:left;padding-left:0}.rs-t thead th{font-size:12.5px;color:var(--doux)}.rs-t th small{margin-left:6px;font-size:11.5px;color:var(--doux)}.rs-t tfoot th,.rs-t tfoot td{font-weight:600;border-bottom:0}.rs-t td:last-child{padding-right:0}.rs-t .rs-ok{color:var(--bso);font-weight:600}.rs-t .rs-moy{color:var(--bsm);font-weight:600}.rs-t .rs-bas{color:var(--bsb);font-weight:600}
+.rs-e{margin:10px 0 0;font-size:13px;color:var(--doux)}.rs-n{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:10px}.rs-n small{color:var(--doux);font-size:12.5px}.rs-n p{margin:2px 0 0;font-size:14px;line-height:1.45;overflow-wrap:anywhere}.rs-n b{font-weight:600}
+@media(max-width:430px){.rs-t{font-size:13px}.rs-t th,.rs-t td{padding:7px 2px}.rs-t th small{display:block;margin:0}}
+/* v399 fin */
 /* v393 : onglet Vidéos de la fiche, vert lisible sur le crème, photo à recharger */
 .vf393-n{font-style:normal;font-size:11px;font-weight:700;min-width:18px;height:18px;line-height:18px;border-radius:9px;padding:0 5px;box-sizing:border-box;text-align:center;background:#E8853A;color:#192E33;margin-left:auto}
 .vf393-n[hidden]{display:none}
@@ -8057,7 +8063,7 @@ function tdbHtml(x,R){if(!R||!R.sem.length)return '<p class="soft">Pas encore de
     '<p class="soft tdb-n">Écart de poids : moyenne de la semaine moins celle d\'avant, coloré selon la phase (vert dans la cible, orange à surveiller, rouge à l\'opposé). Moyenne basse : moyenne des 3 pesées les plus basses. ON / OFF : type de jour enregistré, sinon jour prévu dans la diète en vigueur. Notes sur 10 : saisies du jour (ON / OFF) ou note du bilan ; les notes sur 5 de l\'app sont doublées. Douleurs : gêne = 3, douleur = 7.</p>'}
 function tdbCharge(em){var q=function(p){return schPrudent(p)};
   return Promise.all([q(sb.from('mesures').select('*').eq('email',em).order('jour')),q(sb.from('suivi_jour').select('*').eq('email',em).order('jour')),q(sb.from('bilans').select('*').eq('email',em).order('semaine_du')),
-    q(lfTout(function(){return sb.from('journal_alim').select('jour,coche,nut,photo,kcal,p,g,l').eq('email',em).order('jour',{ascending:false}).order('id')},5000)),q(sb.from('programmes').select('type,version,actif,debut,cree_le,contenu').eq('email',em).eq('type','nutrition')),q(lfTout(function(){return sb.from('seances_log').select('jour').eq('email',em).order('jour',{ascending:false}).order('id')},5000))]).then(function(r){
+    q(lfTout(function(){return sb.from('journal_alim').select('jour,repas,nom,code,qte,grp,raison,coche,nut,photo,kcal,p,g,l').eq('email',em).order('jour',{ascending:false}).order('id')},5000)),q(sb.from('programmes').select('type,version,actif,debut,cree_le,contenu').eq('email',em).eq('type','nutrition')),q(lfTout(function(){return sb.from('seances_log').select('jour').eq('email',em).order('jour',{ascending:false}).order('id')},5000))]).then(function(r){
     var g=function(i){return (r[i]&&r[i].data)||[]};return {me:g(0),sj:g(1),bi:g(2),ja:g(3),pn:g(4),sl:g(5)}})}
 function tdbRendu(){if(!CPP.node)return;var pan=$('[data-cpp-p="tableau"]',CPP.node),em=CPP.em,x=cppX();if(!pan||!x||!sb)return;
   var dessine=function(D){if(CPP.em!==em||!CPP.node)return;var wr=$('.tdb-w',pan),sx=wr?wr.scrollLeft:null,sy=wr?wr.scrollTop:0;pan.innerHTML=tdbHtml(x,tdbCalc(x,D));wr=$('.tdb-w',pan);if(wr){wr.scrollLeft=sx===null?tdb393(wr):sx;wr.scrollTop=sy}};
@@ -11309,7 +11315,7 @@ function bsHtml(x,larg){var D=bsDonnees(x),P=bsPeriode(x,D),J=bsJours(x,D,P.a,P.
       passes=L.filter(function(j){return j.d<=P.auj}).length,ns=Math.max(1,J.length/7),col=p[0]==='sea'?(nj&&(P.b<=P.auj||!W)?(m/ns>=nj-.2?'ok':m/ns>=nj*.7?'moy':'bas'):''):m!=null&&p[6]?p[6](m,c):'';
       return '<button type="button" data-bs-p="'+p[0]+'" aria-expanded="'+(BS.p===p[0])+'"><small>'+(col?'<i class="bs-'+col+'"></i>':'')+p[1]+'</small><b>'+(m==null?'–':p[0]==='sea'?(W?m+(nj?'<small> / '+nj+'</small>':''):nb(m/ns,1)+'<small> / sem.</small>'):bsVal(p,m)+(c?'<small> / '+bsVal(p,c)+'</small>':'')+(p[2]?'<small> '+p[2]+'</small>':''))+'</b><small>'+(p[0]==='sea'?(W?(nj&&m<nj&&P.b<P.auj?nj-m+' manquée'+(nj-m>1?'s':''):'cette semaine'):m+' au total'):V.length+' / '+passes+' jour'+(passes>1?'s':''))+'</small></button>'}).join('')+'</div>';
   var po=bsPoids(x,D,P,larg-36),R=bsProg(x,D,P),pg=BS.g==='exos'?(R.ex.length?R.ex.slice().sort(bsTri).map(bsLigEx).join(''):'<p class="soft">Aucune séance notée sur la période.</p>'):BS.g==='seances'?bsSeances(R):BS.g==='global'?bsGlobal(R):bsCorps(x,R,P);
-  return tete+ps+(cur?'<div class="bs-dj">'+bsDetail(x,cur,J,larg)+'</div>':'')+
+  return tete+ps+(cur?'<div class="bs-dj">'+bsDetail(x,cur,J,larg)+'</div>':'')+(W?rsSemaine(x,D,J):'')+
     '<section class="bs-c"><div class="bs-ch2"><h3>Poids</h3><small>'+po.t+'</small></div>'+po.h+'</section>'+
     '<section class="bs-c"><div class="bs-ch2"><h3>Progression<small>'+(R.n===4?'sur 4 semaines':R.n===52?'sur 1 an':'depuis le début')+', à salle égale</small></h3>'+bsSeg('g',[['corps','Corps'],['exos','Exercices'],['seances','Séances'],['global','Global']],BS.g,'Progression')+'</div><div class="bs-pg">'+pg+'</div></section>'+
     '<button type="button" class="btn ghost small bs-tb" data-bs-tab>Tableau complet</button>'}
@@ -11581,6 +11587,49 @@ function bl398Pose(){var n=CPP.node,x=cppX();if(!n||!x||MOI.role!=='coach'||(CPP
 cppOnglet=(function(f){return function(){var r=f.apply(this,arguments);try{bl398Pose()}catch(z){console.error(z)}return r}})(cppOnglet);
 document.addEventListener('toggle',function(e){var d=e.target;if(d&&d.matches&&d.matches('.bl398')){BL398=d.open;store('lf-bl398',d.open?'1':'0')}},true);
 document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('[data-bl-o]'))cppOnglet('bilan')});
+/* ===== v399 (Leni 07/12, comme Fitbrothers : « écarts au plan avec raison ») : un aliment hors plan, ou un aliment du plan décoché, demande une courte raison.
+   Une seule question par repas, une touche suffit. Gardée dans journal_alim.raison ; le coach la lit dans « Bilan et suivi » avec la semaine jour par jour. ===== */
+var RS_C={hp:['Faim','Envie','Repas avec du monde','Rien d\'autre sous la main'],pm:['Pas faim','Pas le temps','Plus en stock','Oublié']},RS_O=null;
+function rsPlan(l){return /^plan:/.test(l.code||'')}
+function rsIds(R){var o={};[R].concat((R&&R.alts)||[]).forEach(function(q){((q&&q.items)||[]).forEach(function(it){(it.choix||[it]).forEach(function(a){o['plan:'+a.id]=1})})});return o}
+/* lignes d'un repas qui sortent du plan : hp = mangé en dehors, pm = prévu mais décoché alors que le reste du repas est mangé */
+function rsEcarts(R,l){var I=rsIds(R),m=l.some(function(x){return x.coche!==false});return {hp:l.filter(function(x){return x.coche!==false&&!rsPlan(x)&&!x.grp}),pm:l.filter(function(x){return x.coche===false&&I[x.code]&&(m||x.raison)})}}
+function rsHtml(n,l){var P=jaPl();if(!P||!P.repas||!P.repas.length||jaLibre()||APERCU)return '';var R=P.repas.filter(function(r){return r.nom===n})[0],E=rsEcarts(R,l),rec=jaJour()>=jourLocal(-1);
+  return ['hp','pm'].map(function(k){var L=E[k],T=L.filter(function(x){return !x.raison}),cle=n+'|'+k,t=k==='hp'?'Hors plan':'Pas mangé',ouv=RS_O&&RS_O.c===cle;if(!L.length)return '';if(ouv&&RS_O.t)T=L;
+    if(!T.length)return '<p class="rs-d"><span>'+t+' : '+esc(rsGroupe(L))+'</span><button type="button" class="lien" data-rs-ch="'+esc(cle)+'">Changer</button></p>';
+    if(!rec)return '';
+    return '<div class="rs399" data-rs="'+esc(cle)+'"><p>'+t+' : <b>'+esc(T.map(function(x){return x.nom}).join(', '))+'</b>. Pourquoi ?</p>'+(ouv&&RS_O.a?'<div class="rs-a"><input type="text" maxlength="120" enterkeyhint="done" data-rs-i aria-label="Ta raison" placeholder="Ta raison en quelques mots"><button type="button" class="btn small" data-rs-ok>Noter</button></div>':
+      '<div class="rs-c">'+RS_C[k].map(function(c){return '<button type="button" data-rs-v="'+esc(c)+'">'+esc(c)+'</button>'}).join('')+'<button type="button" data-rs-au>Autre</button></div>')+'</div>'}).join('')}
+/* « Cookies, Coca (Envie) ; Pain (Faim) » : les aliments regroupés par raison */
+function rsGroupe(L,f){var G={},o=[];L.forEach(function(x){var r=x.raison||'';if(!G[r]){G[r]=[];o.push(r)}G[r].push(f?f(x):x.nom)});return o.map(function(r){return G[r].join(', ')+' ('+(r||'raison pas donnée')+')'}).join(' ; ')}
+function rsNote(cle,v){v=String(v||'').trim().slice(0,120);if(!v){toast('Écris ta raison');return}var i=cle.lastIndexOf('|'),n=cle.slice(0,i),k=cle.slice(i+1),R=((jaPl()||{}).repas||[]).filter(function(r){return r.nom===n})[0],
+    L=rsEcarts(R,JA.lignes.filter(function(x){return x.repas===n}))[k].filter(function(x){return !x.raison||(RS_O&&RS_O.c===cle&&RS_O.t)});if(!L.length)return;
+  sb.from('journal_alim').update({raison:v}).in('id',L.map(function(x){return x.id})).then(function(r){if(r&&r.error){toast('Erreur, réessaie');return}L.forEach(function(x){x.raison=v});RS_O=null;toast('Raison notée');jaRendu()},function(){toast('Erreur, réessaie')})}
+jaRangs=(function(f){return function(n,l){var h=f.apply(this,arguments);try{h+=rsHtml(n,l)}catch(z){console.error(z)}return h}})(jaRangs);
+document.addEventListener('click',function(e){var t=e.target;if(!t.closest)return;var c=t.closest('[data-rs-ch]');if(c){RS_O={c:c.getAttribute('data-rs-ch'),t:1};jaRendu();return}
+  var w=t.closest('[data-rs]');if(!w)return;var k=w.getAttribute('data-rs'),v=t.closest('[data-rs-v]');if(v){v.disabled=true;rsNote(k,v.getAttribute('data-rs-v'));return}
+  if(t.closest('[data-rs-au]')){RS_O={c:k,a:1,t:RS_O&&RS_O.c===k&&RS_O.t};w.querySelector('.rs-c').outerHTML='<div class="rs-a"><input type="text" maxlength="120" enterkeyhint="done" data-rs-i aria-label="Ta raison" placeholder="Ta raison en quelques mots"><button type="button" class="btn small" data-rs-ok>Noter</button></div>';w.querySelector('[data-rs-i]').focus();return}
+  if(t.closest('[data-rs-ok]'))rsNote(k,w.querySelector('[data-rs-i]').value)});
+document.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.matches&&e.target.matches('[data-rs-i]')){e.preventDefault();rsNote(e.target.closest('[data-rs]').getAttribute('data-rs'),e.target.value)}});
+/* Coach : la semaine du bilan jour par jour face au plan, puis les écarts et leurs raisons */
+function rsMenu(x,j,ty){var T=(x._pg||[]).filter(function(p){return p.type==='plan'&&p.actif!==false}),pl=T.filter(function(p){return String(p.debut||'').slice(0,10)<=j})[0]||T[0],c=pl&&pl.contenu;return c?((ty==='off'&&(c.off||[]).length?c.off:c.repas)||[]):[]}
+/* part du menu cochée : pour chaque repas, la version (prévue ou alternative) la plus suivie */
+function rsSuivi(M,L){var C={},n=0,f=0;L.forEach(function(l){if(l.coche!==false&&rsPlan(l))C[l.code]=1});M.forEach(function(R){var b=null;[R].concat(R.alts||[]).forEach(function(q){var I=(q.items||[]).filter(function(it){return !it.opt&&!(it.choix&&it.choix[0]&&it.choix[0].opt)}),k=I.filter(function(it){return (it.choix||[it]).some(function(a){return C['plan:'+a.id]})}).length;if(I.length&&(!b||k/I.length>b[0]/b[1]))b=[k,I.length]});if(b){f+=b[0];n+=b[1]}});return n?f/n*100:null}
+function rsEau(M,L){var A={},t=0;M.forEach(function(R){[R].concat(R.alts||[]).forEach(function(q){(q.items||[]).forEach(function(it){(it.choix||[it]).forEach(function(a){A['plan:'+a.id]=a})})})});L.forEach(function(l){if(l.coche===false)return;var a=A[l.code];if(l.nut&&l.nut.eau_ml!=null)t+=+l.nut.eau_ml||0;else if(a&&+a.eau>0&&!eauMesure(a.nom))t+=(+a.eau)*(+a.qte>0&&+l.qte>0?l.qte/a.qte:1)});return t}
+function rsSemaine(x,D,J){var W={},S={},N=[],E=[],K=['kcal','p','g','l'],som=[],pe=[],ps=[];(D.ja||[]).forEach(function(l){var k=String(l.jour).slice(0,10);(W[k]=W[k]||[]).push(l)});(D.sj||[]).forEach(function(s){S[String(s.jour).slice(0,10)]=s});
+  var col=function(e){return e==null?'':Math.abs(e)<=10?'ok':Math.abs(e)<=25?'moy':'bas'},pc=function(e){return e==null?'–':(Math.round(e)>0?'+':Math.round(e)<0?'−':'')+Math.abs(Math.round(e))+' %'};
+  var h=J.map(function(j){var L=W[j.d]||[],s=S[j.d]||{},M=rsMenu(x,j.d,j.ty),m=L.filter(function(l){return l.coche!==false}),v=m.length?K.map(function(k){return m.reduce(function(a,l){return a+(+l[k]||0)},0)}):+s.kcal>0?[+s.kcal,+s.prot||0,+s.gluc||0,+s.lip||0]:null,
+      e=v&&j.ckcal?(v[0]/j.ckcal-1)*100:null,su=m.length&&M.length?rsSuivi(M,L):null,d=new Date(j.d+'T12:00:00'),t=[];
+    if(v)som.push(v);if(e!=null)pe.push(e);if(su!=null)ps.push(su);var ea=rsEau(M,L);if(ea)E.push(ea);
+    if(M.length&&L.length){var R={},hp=[],pm=[];L.forEach(function(l){(R[l.repas]=R[l.repas]||[]).push(l)});Object.keys(R).forEach(function(n){var z=rsEcarts(M.filter(function(q){return q.nom===n})[0],R[n]);hp=hp.concat(z.hp);pm=pm.concat(z.pm)});
+      if(hp.length)t.push('<b>Mangé en dehors :</b> '+esc(rsGroupe(hp,function(l){return l.nom+(+l.qte?' '+Math.round(l.qte)+' g':'')+' '+Math.round(+l.kcal||0)+' kcal'})));if(pm.length)t.push('<b>Pas mangé du plan :</b> '+esc(rsGroupe(pm)))}
+    if(String(s.note||'').trim())t.push('<b>Note du jour :</b> '+esc(String(s.note).trim()));
+    if(t.length)N.push('<li><small>'+d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric'})+'</small>'+t.map(function(q){return '<p>'+q+'</p>'}).join('')+'</li>');
+    return '<tr><th scope="row">'+d.toLocaleDateString('fr-FR',{weekday:'short'}).replace('.','')+' '+d.getDate()+'<small>'+(j.ty==='off'?'OFF':'ON')+'</small></th>'+(v?v.map(function(q){return '<td>'+Math.round(q).toLocaleString('fr-FR')+'</td>'}).join(''):'<td>–</td><td>–</td><td>–</td><td>–</td>')+'<td class="rs-'+col(e)+'">'+pc(e)+'</td><td>'+(su==null?'–':Math.round(su)+' %')+'</td></tr>'}).join('');
+  if(!som.length&&!N.length)return '';var mo=function(i){return Math.round(bsMoy(som.map(function(v){return v[i]}))).toLocaleString('fr-FR')},em=bsMoy(pe);
+  return '<section class="bs-c rs-s"><div class="bs-ch2"><h3>Nutrition jour par jour</h3><small>écart en calories avec l\'objectif du jour</small></div><table class="rs-t"><thead><tr><th scope="col">Jour</th><th scope="col">kcal</th><th scope="col">P</th><th scope="col">G</th><th scope="col">L</th><th scope="col">Écart</th><th scope="col">Plan</th></tr></thead><tbody>'+h+'</tbody>'+
+    (som.length>1?'<tfoot><tr><th scope="row">Moy.</th>'+[0,1,2,3].map(function(i){return '<td>'+mo(i)+'</td>'}).join('')+'<td class="rs-'+col(em)+'">'+pc(em)+'</td><td>'+(ps.length?Math.round(bsMoy(ps))+' %':'–')+'</td></tr></tfoot>':'')+'</table>'+
+    (E.length?'<p class="rs-e">Eau des aliments : '+nb(bsMoy(E)/1000,1)+' L par jour en moyenne, en plus de l\'eau bue.</p>':'')+(N.length?'<ul class="rs-n">'+N.join('')+'</ul>':'')+'</section>'}
 </script>
 <!--shell-->
 </body>
