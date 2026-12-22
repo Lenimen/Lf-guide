@@ -1161,7 +1161,7 @@ for(const W of [390,1280]){const p=await b.newPage({viewport:{width:W,height:900
   const o=await p.evaluate(()=>{const o=[],n=document.querySelector('.cpp');if(!n)return ['page en grand absente'];
     const f=n.querySelector('[data-cpp-p=fiche]');if(f.querySelector('[data-cpf=mesures]'))o.push('mesures et photos encore dans la Fiche');
     if(!f.querySelector('.rg-jr'))o.push('journal de l\'élève pas présenté comme son écran');if(f.querySelector('[data-rgo=cardio_mode]'))o.push('objectifs encore en double dans Réglages');
-    cppOnglet('nutri');const w=n.querySelector('[data-ot-w]');if(!w)return o.concat('pas d\'objectifs par type de jour dans Nutrition');
+    cppOnglet('nutri');const w=n.querySelector('[data-ot-w]');if(!w)return o.concat('pas d\'objectifs par type de jour dans Nutrition');if(!w.querySelector('[data-ot12-cs]'))o.push('case « Cardio total sur la semaine » absente');
     if(!/Jour OFF/.test(w.textContent))o.push('ligne Jour OFF absente');const I=[...w.querySelectorAll('input[data-of=min]')];if(I.length<3)o.push('pas une ligne par séance');
     const B=[...n.querySelectorAll('.nu-s button')].filter(b=>b.offsetParent);if(B.some(b=>b.getBoundingClientRect().width<24))o.push('boutons ON/OFF de la semaine type encore écrasés');
     I[1].value='15';I[1].dispatchEvent(new Event('change',{bubbles:true}));return o});
