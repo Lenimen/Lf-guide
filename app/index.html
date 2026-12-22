@@ -2500,6 +2500,8 @@ body:is(.reserve,[data-role=visiteur]) #v-accueil .grid2>a[href="#contact"]{grid
 .grid2>.card{align-content:start}
 /* accueil du visiteur : deux boutons entiers, jamais coupés en deux lignes */
 @media(max-width:430px){#v-accueil .cover .row{display:grid;grid-template-columns:1fr}}
+/* petit iPhone dans Instagram : « Je fais le test » restait sous la barre du bas */
+@media(max-width:430px) and (max-height:600px){#v-accueil .cover.visiteur-seul{min-height:0}#v-accueil .cover .in{gap:10px;padding:84px 16px 16px}#v-accueil .cover .tagline{display:none}#v-accueil .cover h1{font-size:34px}#v-accueil .cover p{font-size:14px;line-height:1.4}}
 /* démos : un bouton lecture */
 .ech-ex:has(>.ech-pl){grid-template-columns:minmax(0,1fr) 40px;column-gap:12px}.ech-ex:has(>.ech-pl)>*{grid-column:1/-1}.ech-ex:has(>.ech-pl)>p{grid-column:1}.ech-ex>.ech-pl{grid-column:2;justify-self:end;align-self:start;display:grid;place-items:center;width:40px;height:40px;margin:0;padding:0;border:1px solid var(--filet);border-radius:50%;background:none;color:var(--creme);cursor:pointer}.ech-ex>.ech-pl[aria-expanded=false] svg{margin-left:2px}
 /* compètes : la date une seule fois, le site et la modification en icônes */
@@ -4250,16 +4252,19 @@ document.addEventListener('click',function(e){
   setTimeout(function(){window.print();document.title=titre;fermes.forEach(function(d){d.open=false})},150);
 });
 /* v302 (Leni 12/12 03 h 43 : « nouvelle DA partout, y compris les ressources, la Formation et le test première compète ») : les outils ouverts dans l'app (test première compète, potentiel naturel, guides, ressources) suivent le mode clair : variables de couleur remplacées dans la page de l'outil (même origine). */
-var OUTIL_CLAIR='.top img{filter:brightness(0) opacity(.85)}:root,body,.lfs,.lfp,.lfg{--sheet-deep:#E5DDC7!important;--signal:#192E33!important;--good:#2E7D4F!important;--warn:#A4581C!important;--soft:#4A5E5F!important;--paper:#EBE3D0!important;--deep:#E5DDC7!important;--sheet:#F8F4EB!important;--ink:#192E33!important;--ink-soft:#4A5E5F!important;--line:rgba(25,46,51,.18)!important;--champ:#F8F4EB!important;--carte:#F4EEE1!important;--filet:rgba(25,46,51,.12)!important;color-scheme:light}html,body{background:#EBE3D0!important;color:#192E33}';
+var OUTIL_CLAIR='.top img{filter:brightness(0) opacity(.85)}:root,body,.lfs,.lfp,.lfg{--sheet-deep:#E5DDC7!important;--signal:#192E33!important;--good:#2E7D4F!important;--warn:#A4581C!important;--soft:#4A5E5F!important;--paper:#EBE3D0!important;--deep:#E5DDC7!important;--sheet:#F8F4EB!important;--ink:#192E33!important;--ink-soft:#4A5E5F!important;--line:rgba(25,46,51,.18)!important;--champ:#F8F4EB!important;--carte:#F4EEE1!important;--filet:rgba(25,46,51,.12)!important;--card:#192E33!important;--offre:#F4EEE1!important;color-scheme:light}/* encart du verdict : fond pétrole, texte crème (il était crème sur crème) */.big input[type=text]{background:rgba(235,227,208,.1)!important;border-color:rgba(235,227,208,.3)!important}.big input::placeholder{color:rgba(235,227,208,.6)!important}.big .btn.ghost{border-color:rgba(235,227,208,.4)!important}html,body{background:#EBE3D0!important;color:#192E33}';
 function outilTheme(){var f=document.getElementById('outil-frame');if(!f)return;var c=document.body.classList.contains('clair');f.style.background=c?'#EBE3D0':'';try{var d=f.contentDocument;if(!d||!d.head)return;var st=d.getElementById('lf-clair');if(c&&!st){st=d.createElement('style');st.id='lf-clair';st.textContent=OUTIL_CLAIR;d.head.appendChild(st)}else if(!c&&st)st.remove()}catch(e){}}
+var SC_GO=0;/* « Je fais le test » mène droit à la première question */
+document.addEventListener('click',function(e){if(e.target.closest('[data-ev=point-accueil],[data-ev=test-ouvre]'))SC_GO=1},true);
 function ouvrirOutil(n){
-  var f=$('#outil-frame'),u='guides/'+OUTILS[n]+'?source='+(n==='guide'?'app-guide':encodeURIComponent(SRC)+'-app');if(n==='scene'&&MOI.role==='eleve'&&MOI.email)u+='&client=1'; /* v324 : un élève fait le test sans la porte prospect, son résultat part sur sa fiche */
+  var go=n==='scene'&&SC_GO;SC_GO=0;
+  var f=$('#outil-frame'),u='guides/'+OUTILS[n]+'?source='+(n==='guide'?'app-guide':encodeURIComponent(SRC)+'-app');if(n==='scene'&&MOI.role==='eleve'&&MOI.email)u+='&client=1';if(go)u+='&go=1'; /* v324 : un élève fait le test sans la porte prospect, son résultat part sur sa fiche */
   $('#outil-back').href=aAcces()&&(MOI.role!=='ouvert'||store('lf-eleve'))?'#formation':'#guides';
   if(n==='scene'&&!aAcces())$('#outil-back').href='#accueil';
   $('#outil-back').textContent=$('#outil-back').getAttribute('href')==='#formation'?'‹ La formation':$('#outil-back').getAttribute('href')==='#accueil'?'‹ Accueil':'‹ Ressources gratuites';
   /* v218 (Leni 06/12 : « j'appuie une fois sur retour, ça met un écran blanc ») : changer f.src ajoutait une page à l'historique ; location.replace n'en ajoute pas */
   var vide=true;try{vide=!f.contentWindow||f.contentWindow.location.href==='about:blank'}catch(e){vide=false}
-  if(f.dataset.n===n&&!vide)return;f.dataset.n=n;f.style.height=n==='scene'?'60vh':'80vh';f.style.minHeight=n==='scene'?'0':'80vh';try{f.contentWindow.location.replace(u)}catch(e){f.src=u}
+  if(f.dataset.n===n&&!vide){if(go)try{f.contentWindow.LF_GO()}catch(e){}return}f.dataset.n=n;f.style.height=n==='scene'?'60vh':'80vh';f.style.minHeight=n==='scene'?'0':'80vh';try{f.contentWindow.location.replace(u)}catch(e){f.src=u}
 }
 (function(){
   var f=$('#outil-frame');
@@ -8067,7 +8072,7 @@ function vsSources(){
   lfTout(function(){return sb.from('stats').select('type,cible,source').gte('quand',d).order('id')},20000).then(function(r){
     var l=(r&&r.data)||[],G={},cols=[['visite','Visites'],['scene-debut','Test commencé'],['scene-contact','Demande de contact'],['scene-resultat','Résultat vu'],['appel','Appel / candidature']];
     function grp(x){x=String(x||'').toLowerCase();return /scene|sc%c3%a8ne|scène/.test(x)?'SCÈNE':/guide/.test(x)?'GUIDE':/bio/.test(x)?'Bio':'Autres'}
-    l.forEach(function(x){var k=grp(x.source),g=G[k]=G[k]||{};var col=x.type==='visite'?'visite':x.type==='vue'&&/^scene-(debut|contact|resultat)$/.test(x.cible)?x.cible:x.type==='clic'&&/candidature|appel|creneau|analyse/.test(x.cible)?'appel':null;if(col)g[col]=(g[col]||0)+1});
+    l.forEach(function(x){if(/essai|test|interne|controle/i.test(x.source||''))return;/* nos propres essais */var k=grp(x.source),g=G[k]=G[k]||{};var col=x.type==='visite'?'visite':x.type==='vue'&&/^scene-(debut|contact|resultat)$/.test(x.cible)?x.cible:x.type==='clic'&&/candidature|appel|creneau|analyse/.test(x.cible)||x.cible==='scene-appel'?'appel':null;if(col)g[col]=(g[col]||0)+1});
     var ks=['SCÈNE','GUIDE','Bio','Autres'].filter(function(k){return G[k]});
     $('#co-sources-b').innerHTML=ks.length?'<table class="vs-src"><tr><th>Source</th>'+cols.map(function(x){return '<th>'+x[1]+'</th>'}).join('')+'</tr>'+ks.map(function(k){return '<tr><td>'+k+'</td>'+cols.map(function(x){return '<td>'+(G[k][x[0]]||0)+'</td>'}).join('')+'</tr>'}).join('')+'</table>':'<p class="soft" style="margin:8px 0 0;font-size:13px">Pas encore de visite comptée sur 30 jours.</p>';
   },function(){});
