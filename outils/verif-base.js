@@ -12,6 +12,8 @@ const COLONNES={
   a_faire:'id,onglet,titre,contexte,reco,options,fil,echeance,statut,reponse,transmis,extra,cree_le,maj_le',
   alertes_vues:'email,cle,vu_le',
   aliments:'id,email,nom,marque,code,kcal,p,g,l,portion,source,cree_le,nut',
+  appel_notes:'id,demande_id,prospect,script,coches,fiche,notes,cree_le,maj_le,fini_le',
+  appel_script:'cle,titre,texte,valide,maj_le',
   automatisations:'id,semaine,titre,texte,lien,actif,cree_le,cible,relance_jours',
   banque_connexion:'id,session_id,comptes,valide_jusqu,etat,derniere_synchro,erreur,maj_le',
   banque_operations:'id,compte,jour,montant,devise,libelle,contrepartie,categorie_proposee,statut,brut,cree_le',
