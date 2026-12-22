@@ -1,0 +1,16 @@
+name: Vérif base
+# Contrôle rapide à chaque PR : syntaxe de l'app et accord avec la base (tables, colonnes, limites). Les écrans restent vérifiés par outils/verif-ecrans.js.
+on:
+  pull_request:
+    paths: ['app/**', 'outils/verif-base.js', '.github/workflows/verif-base.yml']
+permissions:
+  contents: read
+jobs:
+  verif:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node outils/verif-base.js
