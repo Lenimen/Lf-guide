@@ -1558,7 +1558,7 @@ html{touch-action:manipulation}
 @media(max-width:430px){.rs-t{font-size:13px}.rs-t th,.rs-t td{padding:7px 2px}.rs-t th small{display:block;margin:0}}
 /* v399 fin */
 /* v400 : pause dans l'accompagnement */
-#acc-pause:empty{display:none}#acc-pause{margin-top:10px}.pz-e{margin:0 0 8px;font-size:15px}.pz-e small{display:block;font-size:13.5px;color:var(--doux);margin-top:2px}.pz-u{margin:8px 0 0;font-size:13px;color:var(--doux)}.pz-d>summary{cursor:pointer;font-size:14px;padding:8px 0;text-decoration:underline;text-underline-offset:3px;list-style:none}.pz-d>summary::-webkit-details-marker{display:none}.pz-d p{font-size:14px;margin:0 0 10px}.pz-f{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin:8px 0}.pz-f>*{min-width:0}.pz-d .btn{margin-top:10px}.pz-b{display:flex;gap:14px;flex:none}
+.pz-w:empty{display:none}.pz-w{margin-top:10px}#pa-suivi h3{margin:0 0 4px}#pa-suivi .card>p{font-size:14px;margin:0}.pz-e{margin:0 0 8px;font-size:15px}.pz-e small{display:block;font-size:13.5px;color:var(--doux);margin-top:2px}.pz-u{margin:8px 0 0;font-size:13px;color:var(--doux)}.pz-d>summary{cursor:pointer;font-size:14px;padding:8px 0;text-decoration:underline;text-underline-offset:3px;list-style:none}.pz-d>summary::-webkit-details-marker{display:none}.pz-d p{font-size:14px;margin:0 0 10px}.pz-f{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin:8px 0}.pz-f>*{min-width:0}.pz-d .btn{margin-top:10px}.pz-b{display:flex;gap:14px;flex:none}
 /* v400 fin */
 /* v393 : onglet Vidéos de la fiche, vert lisible sur le crème, photo à recharger */
 .vf393-n{font-style:normal;font-size:11px;font-weight:700;min-width:18px;height:18px;line-height:18px;border-radius:9px;padding:0 5px;box-sizing:border-box;text-align:center;background:#E8853A;color:#192E33;margin-left:auto}
@@ -11643,8 +11643,11 @@ function pzFin(p){return jPlus(p.du,7*p.sem)}
 function pzEn(x,j){j=j||jourLocal();return pzListe(x).filter(function(p){return p.du<=j&&j<pzFin(p)})[0]||null}
 function pzS(n){return n+' semaine'+(n>1?'s':'')}
 function pzJ(d){return jourCourt(d+'T12:00:00')}
-/* élève : dans la carte « Ton suivi » */
-function pzCarte(){var c=$('#acc-suivi');if(!c)return;var o=$('#acc-pause');if(!o){o=document.createElement('div');o.id='acc-pause';c.appendChild(o)}var e=MOI.eleve;if(c.hidden||!e){o.innerHTML='';return}
+/* élève : dans Paramètres (« Mon suivi »), et dans la carte « Ton suivi » de l'accueil pour qui la voit encore */
+function pzCarte(){var e=MOI.eleve,ok=MOI.role==='eleve'&&e&&e.date_debut,c=$('#acc-suivi'),v=$('#v-parametres'),k=$('#pa-suivi');
+  if(!k&&v){k=document.createElement('div');k.id='pa-suivi';k.innerHTML='<h2 class="pa370">Mon suivi</h2><div class="card"><h3 data-pz-t></h3><p class="soft" data-pz-s></p><div class="pz-w"></div></div>';var hd=$('.page-head',v);hd.parentNode.insertBefore(k,hd.nextSibling)}
+  if(c&&!$('.pz-w',c)){var n=document.createElement('div');n.className='pz-w';c.appendChild(n)}if(k)k.hidden=!ok;var O=$$('#pa-suivi .pz-w,#acc-suivi .pz-w');if(!ok){O.forEach(function(o){o.innerHTML=''});return}
+  if(k){var fs=finSuivi(e),sm=Math.floor((Date.now()-Date.parse(e.date_debut))/6048e5)+1,tt=e.duree_sem||26;$('[data-pz-t]',k).textContent=sm<1?'Début le '+dateFr(new Date(e.date_debut+'T12:00:00')):fs>new Date()?'Semaine '+Math.min(sm,tt)+' sur '+tt:'Suivi terminé';$('[data-pz-s]',k).textContent=(fs>new Date()?'Fin prévue le ':'Depuis le ')+dateFr(fs)+'.'}
   if(sb&&!APERCU&&!PZ.lu){PZ.lu=1;sb.from('demandes_appel').select('id,motif,reponses,cree_le').eq('email',MOI.email).eq('motif','pause').is('traite_le',null).order('cree_le',{ascending:false}).limit(1).then(function(r){PZ.dem=((r&&r.data)||[]).filter(function(d){return d.motif==='pause'})[0]||null;pzCarte()},function(){})}
   var j=jourLocal(),en=pzEn(e),av=pzListe(e).filter(function(p){return p.du>j})[0],u=pzUtil(e),r=PZ_MAX-u,f=finSuivi(e),d=PZ.dem&&PZ.dem.reponses,h='';
   if(en)h='<p class="pz-e"><b>En pause jusqu\'au '+pzJ(jPlus(pzFin(en),-1))+'</b><small>Pas de bilan ni de rappel d\'ici là. Tu reprends le '+pzJ(pzFin(en))+'.</small></p>';
@@ -11652,7 +11655,8 @@ function pzCarte(){var c=$('#acc-suivi');if(!c)return;var o=$('#acc-pause');if(!
   if(d)h+='<p class="pz-e"><b>Pause demandée : '+pzS(+d.semaines||1)+' dès le '+pzJ(d.du)+'</b><small>Leni te répond ici.</small></p>';
   else if(!en&&!av&&r>0&&f&&f>new Date()&&e.date_debut<=j){var i,op='';for(i=1;i<=r;i++)op+='<option value="'+i+'">'+pzS(i)+'</option>';
     h+='<details class="pz-d"><summary>Demander une pause</summary><p>Pour un vrai empêchement, pas pour des vacances : '+pzS(PZ_MAX)+' au maximum sur ton suivi'+(u?', il t\'en reste '+r:'')+'. La fin de ton suivi recule d\'autant, tes paiements ne changent pas.</p><div class="pz-f"><label class="q"><span>À partir du</span><input type="date" data-pz="du" min="'+j+'" value="'+jPlus(lundi(0),7)+'"></label><label class="q"><span>Durée</span><select data-pz="sem">'+op+'</select></label></div><label class="q"><span>Un mot pour Leni (sans détail médical)</span><input type="text" maxlength="200" data-pz="mot"></label><button type="button" class="btn small" data-pz-go>Envoyer ma demande</button></details>'}
-  if(u)h+='<p class="pz-u">'+u+' semaine'+(u>1?'s':'')+' de pause utilisée'+(u>1?'s':'')+' sur '+PZ_MAX+'</p>';o.innerHTML=h}
+  if(u)h+='<p class="pz-u">'+u+' semaine'+(u>1?'s':'')+' de pause utilisée'+(u>1?'s':'')+' sur '+PZ_MAX+'</p>';O.forEach(function(o){o.innerHTML=h})}
+paramsRendu=(function(f){return function(){var r=f.apply(this,arguments);try{pzCarte()}catch(z){console.error(z)}return r}})(paramsRendu);
 suiviCarte=(function(f){return function(){var r=f.apply(this,arguments);try{pzCarte()}catch(z){console.error(z)}return r}})(suiviCarte);
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-pz-go]');if(!b)return;var w=b.closest('.pz-d'),g=function(k){return $('[data-pz="'+k+'"]',w).value};if(APERCU||!sb){toast('Aperçu : rien n\'est envoyé');return}
   var v={du:g('du'),semaines:+g('sem'),mot:g('mot').trim()};if(!/^\d{4}-\d\d-\d\d$/.test(v.du)||v.du<jourLocal()){toast('Choisis une date à venir');return}b.disabled=true;
@@ -11660,7 +11664,7 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
 /* coach : relit la fiche en base avant d'écrire, pour ne perdre aucun autre réglage */
 function pzEcrit(x,fn,dSem){return Promise.resolve(sb.from('eleves').select('reglages,duree_sem').eq('email',x.email).maybeSingle()).then(function(r){if(!r||r.error||!r.data)throw 1;var g=Object.assign({},r.data.reglages||{}),L=fn(pzListe({reglages:g}).slice()),n=Math.max(4,Math.min(104,(+r.data.duree_sem||26)+dSem));L.sort(function(a,b){return a.du<b.du?-1:1});g.pauses=L;if(g._brouillon)g._brouillon=Object.assign({},g._brouillon,{pauses:L});
     return Promise.resolve(sb.from('eleves').update({reglages:g,duree_sem:n}).eq('email',x.email)).then(function(u){if(u&&u.error)throw 1;x.reglages=Object.assign({},x.reglages||{},{pauses:L});if(x._pub)x._pub=Object.assign({},x._pub,{pauses:L});x.duree_sem=n})})}
-function pzDit(x,t,s){if(!x.moi)sb.from('notifs').insert({email:x.email,type:'leni',titre:t,texte:s||null,lien:'#accueil',cle:'pause-'+Date.now().toString(36)}).then(function(){},function(){})}
+function pzDit(x,t,s){if(!x.moi)sb.from('notifs').insert({email:x.email,type:'leni',titre:t,texte:s||null,lien:'#parametres',cle:'pause-'+Date.now().toString(36)}).then(function(){},function(){})}
 function pzClot(id){EL396.dem=EL396.dem.filter(function(d){return d.id!==id});return Promise.resolve(sb.from('demandes_appel').update({traite_le:new Date().toISOString()}).eq('id',id))}
 function pzBt(d){return '<span class="pz-b"><button type="button" class="lien" data-pz-oui="'+d.id+'">Accepter</button><button type="button" class="lien" data-pz-non="'+d.id+'">Refuser</button></span>'}
 function pzTxt(d,x){var r=d.reponses||{},u=pzUtil(x),s=+r.semaines||1;return 'Demande une pause de '+pzS(s)+' dès le '+pzJ(r.du||jourLocal())+'<small>'+(r.mot?esc(r.mot)+' · ':'')+(u?u+' / '+PZ_MAX+' semaines déjà utilisées':'Première pause')+(u+s>PZ_MAX?' · dépasse les '+PZ_MAX+' semaines du contrat':'')+'</small>'}
