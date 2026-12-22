@@ -3689,7 +3689,7 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp
 var APERCU=null,APERCU_MEM={};try{APERCU=JSON.parse(sessionStorage.getItem('lf-apercu')||'null')}catch(e){}
 function store(k,v){if(APERCU){if(v===undefined)return APERCU_MEM.hasOwnProperty(k)?APERCU_MEM[k]:null;APERCU_MEM[k]=v;return}
   try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||'null');localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}
-/* ===== FILET DES ENREGISTREMENTS (v450, Leni 22/12 : « Infos et départ » n'enregistrait plus rien, sans aucun message) =====
+/* ===== FILET DES ENREGISTREMENTS (v451, Leni 22/12 : « Infos et départ » n'enregistrait plus rien, sans aucun message) =====
    Toutes les écritures vers la base passent par fltFetch. Si l'une d'elles est refusée ou coupée après un geste de la personne et que l'écran n'a rien dit,
    l'app affiche « Pas enregistré ». Un écran qui annonce lui-même l'échec (« réessaie », « gardé », « réseau »…) garde son message, sans doublon.
    Restent muettes les écritures de fond (compteurs, marques « vu », séance en cours et séances en attente, qui repartent seules). Contrôle : outils/verif-enregistrements.js */
@@ -3932,7 +3932,7 @@ function syncEtape(id,on,par){
   if(!sb||MOI.role!=='eleve'||!MOI.email)return;
   delete VERIF[id];
   sb.from('etapes_eleve').upsert({email:MOI.email,etape:id,coche:on,par:par||'eleve',quand:new Date().toISOString(),message:null,lien:null}).then(function(r){if(!(r&&r.error))return;
-    /* v450 : une coche reste sur le téléphone et repart au retour du réseau ou à la prochaine ouverture (chargerEtapes) ; une étape décochée redevient cochée */
+    /* v451 : une coche reste sur le téléphone et repart au retour du réseau ou à la prochaine ouverture (chargerEtapes) ; une étape décochée redevient cochée */
     if(on){if(par==='eleve')toast('Coche gardée sur ton téléphone : elle partira toute seule',4000);window.addEventListener('online',chargerEtapes,{once:true})}
     else{done[id]=1;store('lf-onboarding',done);renderSteps(false);toast('Pas enregistré, réessaie')}},function(){});
 }
@@ -4678,7 +4678,7 @@ function qeNum(v){var x=parseFloat(String(v||'').replace(',','.'));return x>0?x:
 function qeFin(){var R=QE_R,pn={email:MOI.email,sexe:R.sexe==='Femme'?'f':'h',naissance:R.naissance||null,taille_cm:Math.round(qeNum(R.taille)||0)||null,regime:{'Végétarien':'vege','Vegan':'vegan'}[R.regime]||'omni',etat:{'Enceinte':'enceinte','J\'allaite':'allaite'}[R.etat]||'aucun',regles_abondantes:R.regles==='Oui',maj:new Date().toISOString()};
   var po=qeNum(R.poids),auj=jourLocal();
   var q0=function(r){if(r&&r.error)throw r.error;return r};
-  /* v450 : le questionnaire n'est marqué fini qu'une fois le profil, le poids et le jour de bilan enregistrés ; sinon il reste ouvert et l'élève peut renvoyer */
+  /* v451 : le questionnaire n'est marqué fini qu'une fois le profil, le poids et le jour de bilan enregistrés ; sinon il reste ouvert et l'élève peut renvoyer */
   return sb.from('profil_nutri').upsert(pn).then(q0).then(function(){if(!(po>30&&po<300))return;return sb.from('mesures').select('id').eq('email',MOI.email).eq('jour',auj).then(function(r){q0(r);if(r&&r.data&&r.data.length)return;return sb.from('mesures').insert({email:MOI.email,jour:auj,poids:po,heure:new Date().toTimeString().slice(0,5)}).then(q0)})}).then(function(){if(R.jourBilan==='Mercredi'||R.jourBilan==='Dimanche'){var jb=R.jourBilan==='Mercredi'?3:0;store('lf-jb:'+MOI.email,String(jb));return sb.from('reglages').upsert({email:MOI.email,jour_bilan:jb,maj_le:new Date().toISOString()}).then(q0)}}).then(function(){return qeSauve(true)}).then(function(){JA.pr=pn;try{localStorage.removeItem('lf-qe-'+MOI.email)}catch(x){}})}
 document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('#qe [data-qk][data-qv],#qe [data-qe]');if(!t)return;
   if(t.hasAttribute('data-qv')){var k=t.getAttribute('data-qk'),v=t.getAttribute('data-qv');if(t.hasAttribute('data-qm')){var a=(QE_R[k]||[]).slice(),i=a.indexOf(v);if(i<0)a.push(v);else a.splice(i,1);QE_R[k]=a;t.classList.toggle('on',i<0);t.setAttribute('aria-pressed',i<0);if(k==='prioMuscles'||k==='photosCat'){var yo=$('.qe-boite').scrollTop;qeRendu();$('.qe-boite').scrollTop=yo;var fo=$$('#qe [data-qk="'+k+'"]').filter(function(z){return z.getAttribute('data-qv')===v})[0];if(fo)fo.focus({preventScroll:true})}}
@@ -6782,7 +6782,7 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
 /* Suivi du jour (eau, pas, sommeil, compléments) : enregistré tout seul, sans bouton (reco Fitbrothers) */
 var MENS_C=[['taille','Taille','82'],['hanches','Hanches','96'],['poitrine','Poitrine','104'],['bras','Bras','38'],['cuisse','Cuisse','58'],['epaules','Épaules','120']];
 function menEcrit(m){var j=jourLocal();return sb.from('mesures').select('id').eq('email',MOI.email).eq('jour',j).order('id',{ascending:false}).limit(1).then(function(r){var id=r&&r.data&&r.data[0]&&r.data[0].id;SU_C=null;return id?sb.from('mesures').update(m).eq('id',id):sb.from('mesures').insert(Object.assign({email:MOI.email,jour:j},m))}).then(function(r){if(r&&r.error)toast('Mensurations non enregistrées, réessaie')})}
-/* une saisie attend 700 ms avant de partir : l'état est relevé tout de suite, et part aussitôt si on change d'écran ou si on ferme l'app (v450) */
+/* une saisie attend 700 ms avant de partir : l'état est relevé tout de suite, et part aussitôt si on change d'écran ou si on ferme l'app (v451) */
 var ATT={};function attPose(k,fn,ms){if(ATT[k])clearTimeout(ATT[k].t);ATT[k]={f:fn,t:setTimeout(function(){delete ATT[k];fn()},ms)}}
 function attPart(){Object.keys(ATT).forEach(function(k){var a=ATT[k];delete ATT[k];clearTimeout(a.t);try{a.f()}catch(z){console.error(z)}})}
 document.addEventListener('visibilitychange',function(){if(document.hidden)attPart()});addEventListener('pagehide',attPart);addEventListener('hashchange',attPart);
@@ -9239,7 +9239,7 @@ function rgPrep(x){rgSepare(x);essaieMuet(function(){rgActivite(x)})}
 function rgSepare(x){var g=x.reglages;if(!g||typeof g!=='object'||Array.isArray(g)){x._pub={};return}var b=g._brouillon,p=Object.assign({},g);delete p._brouillon;x._pub=p;
   x.reglages=b&&typeof b==='object'?Object.assign({},b,{objectif:p.objectif||b.objectif}):Object.assign({},p);if(!x.reglages.objectif)delete x.reglages.objectif}
 function rgBrouillon(x){return !!x&&!!x._pub&&rgSansObj(x._pub)!==rgSansObj(x.reglages)}
-/* v450 : les réglages sont relus en base juste avant d'écrire. Avant, la fiche ouverte réécrivait sa copie : une réponse de l'élève arrivée entre-temps (« Ta prépa », test) était effacée,
+/* v451 : les réglages sont relus en base juste avant d'écrire. Avant, la fiche ouverte réécrivait sa copie : une réponse de l'élève arrivée entre-temps (« Ta prépa », test) était effacée,
    et une lecture ratée pouvait vider tous les réglages. Une seule écriture à la fois par élève. */
 var RG_ELEVE=['prepa_q','notes_prepa','test_pret'],RG_F={};
 function rgFile(em,fn){var p=(RG_F[em]||Promise.resolve()).then(fn,fn);RG_F[em]=p.then(function(){},function(){});return p}
