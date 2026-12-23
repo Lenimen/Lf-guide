@@ -4622,16 +4622,16 @@ function cpCarte(l){var el=$('#cp-map');if(!el)return;
   CP_MAP._lfp=pts;if(pts.length>1)CP_MAP.fitBounds(pts,{padding:[24,24],maxZoom:5});else if(pts.length)CP_MAP.setView(pts[0],5)}
 document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('[data-cpraz]')){CP_F='tout';CP_TE=CP_QA=false;CP_M='tout';CP_FE='tout';cpRendu()}});
 document.addEventListener('change',function(e){var b=e.target;if(b.hasAttribute&&b.hasAttribute('data-cpf')){var k=b.getAttribute('data-cpf');if(k==='teste')CP_TE=b.checked;else if(k==='qualif')CP_QA=b.checked;else CP_F=b.checked&&k!=='tout'?k:'tout';cpRendu()}else if(b.id==='cp-mois'){CP_M=b.value;cpRendu()}else if(b.id==='cp-fed'){CP_FE=b.value;cpRendu()}});
-/* Une séance à la fois : onglets par jour, ouvert sur la séance du jour (nom contenant « lundi », « mardi »…), sinon la 1re. */
+/* Une séance à la fois : onglets par jour, ouvert sur la séance conseillée (la suivante), sinon celle du jour, sinon la 1re. */
 var PJ_SEL={};
 function progOnglets(jours,f,o){if(!jours.length)return '<p class="soft" style="margin:6px 0 0">Programme vide.</p>';var JN=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'],auj=JN[new Date().getDay()];o=o||{};var cy=o.cycle||{},rot=cy.mode==='rotation',nx=-1;
   var cle=jours.map(function(j){return j.nom}).join('|'),sel=PJ_SEL[cle],jr0=-1;jours.forEach(function(j,i){if(new RegExp(auj,'i').test(j.nom)||(j.jours||[]).indexOf(new Date().getDay())>=0)jr0=i});
-  /* v232 : sans jour de la semaine dans le nom (ou cycle en rotation), la séance mise en avant est la suivante après la dernière faite */
-  if(o.SL&&(rot||jr0<0))nx=csSuivante(jours,o.SL);
-  var i1=nx>=0?nx:(jr0>=0?jr0:0),ordre=jours.map(function(j,i){return (i+i1)%jours.length});/* la séance du jour en premier (Leni 22/12) */
+  /* v480 : la séance mise en avant est toujours la suivante après la dernière faite ; celle du jour seulement tant qu'aucune n'est faite */
+  if(o.SL){nx=csSuite(jours,o.SL);if(nx<0&&(rot||jr0<0))nx=0}
+  var i1=nx>=0?nx:(jr0>=0?jr0:0),ordre=jours.map(function(j,i){return (i+i1)%jours.length});/* la séance conseillée en premier (Leni 22/12) */
   if(sel==null||sel>=jours.length)sel=i1;
-  return cycleLigne(cy,jours.length)+'<div class="pjt" data-pjk="'+esc(cle)+'"><div class="pjt-tabs" role="tablist">'+ordre.map(function(i){var j=jours[i],court=String(j.nom).replace(/\s*\((lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche)\)/i,''),jr=(j.jours&&j.jours.length?j.jours.slice().sort(function(a,b){return ((a+6)%7)-((b+6)%7)}).map(function(d){return JN[d]}).join(', '):(String(j.nom).match(/(lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche)/i)||[])[1]);
-    return '<button type="button" role="tab" data-jt="'+i+'" aria-selected="'+(i===sel)+'"><b>'+esc(court)+' <em>'+(j.exos||[]).length+'</em></b>'+(i===nx?'<i class="pjt-nx" title="À faire ensuite" aria-label="À faire ensuite">!</i>':(jr&&!rot?'<small>'+esc(jr)+(jr.toLowerCase()===auj||(j.jours||[]).indexOf(new Date().getDay())>=0?' · aujourd\'hui':'')+'</small>':''))+'</button>'}).join('')+'</div>'+
+  return cycleLigne(cy,jours.length)+'<div class="pjt" data-pjk="'+esc(cle)+'"><div class="pjt-tabs" role="tablist">'+ordre.map(function(i){var j=jours[i],court=rgNomCourt(j.nom),jr=pgJw(j).slice().sort(function(a,b){return ((a+6)%7)-((b+6)%7)}).map(function(d){return JN[d]}).join(', ');
+    return '<button type="button" role="tab" data-jt="'+i+'" aria-selected="'+(i===sel)+'"><b>'+esc(court)+' <em>'+(j.exos||[]).length+'</em></b>'+(i===nx?'<i class="pjt-nx" title="À faire ensuite" aria-label="À faire ensuite">!</i>':(jr&&!rot?'<small>'+esc(jr)+(nx<0&&pgJw(j).indexOf(new Date().getDay())>=0?' · aujourd\'hui':'')+'</small>':''))+'</button>'}).join('')+'</div>'+
     jours.map(function(j,i){return '<div class="pjt-p" role="tabpanel" data-jp="'+i+'"'+(i===sel?'':' hidden')+'><p class="soft pjt-n">'+totSeries(j)+' séries · '+(j.exos||[]).length+' exercices · ≈ '+pgDuree(j)+' min</p>'+f(j)+'</div>'}).join('')+'</div>'}
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-jt]');if(!b)return;var w=b.closest('.pjt'),i=+b.getAttribute('data-jt');PJ_SEL[w.getAttribute('data-pjk')]=i;
   $$('[data-jt]',w).forEach(function(x){x.setAttribute('aria-selected',String(+x.getAttribute('data-jt')===i))});$$('[data-jp]',w).forEach(function(x){x.hidden=+x.getAttribute('data-jp')!==i});b.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'})});
@@ -6267,8 +6267,16 @@ function csDerniere(n,SL,se,li){var k=exN(n),lk=csLieuK(li),t=function(x){return
   /* v311 (Leni 12/12) : rien dans ce lieu = perf d'ailleurs (autre salle ou sans lieu) montrée entre parenthèses, à titre indicatif */if(lk&&!sal(l).length){var sl0=l.filter(function(x){return !x.lieu}),l2=sl0.length?sl0:l,ai=l2.filter(function(x){return exN(x.seance)===exN(se)})[0]||l2[0];return Object.assign({},ai,{_ailleurs:ai.lieu||'sans lieu'})}
   if(se){var ms=l.filter(function(x){return exN(x.seance)===exN(se)});if(ms.length)return sal(ms)[0]||ms[0]}
   return sal(l)[0]||l[0]}
-function csSuivante(jours,SL){if(!jours.length)return 0;var d=(SL||[])[0];if(!d)return 0;var k=exN(d.seance),i=jours.findIndex(function(j){var n=exN(j.nom);return n&&(n===k||k.indexOf(n)>=0||n.indexOf(k)>=0)});
-  if(i<0)i=jours.findIndex(function(j){return (j.exos||[]).some(function(e){return exN(e.n)===exN(d.exercice)})});return i<0?0:(i+1)%jours.length}
+/* v480 (Leni 23/12 : « on conseille la suivante ou celle du jour ? Je pense la suivante c'est mieux ») : la séance qui suit la dernière faite, dans l'ordre du programme, même avec des jours fixes : un jour raté ou avancé ne fait sauter aucune séance.
+   Une séance placée deux jours par semaine compte deux fois dans l'ordre ; les séances d'avant disent à quel passage on en est. -1 = aucune séance reconnue. */
+function csSuite(jours,SL){var H=[],vu={};(SL||[]).forEach(function(x){var k=String(x.jour).slice(0,10)+'|'+x.seance,h=vu[k];if(!h){if(H.length>39)return;h=vu[k]={j:String(x.jour).slice(0,10),n:x.seance,e:[]};H.push(h)}if(x.exercice)h.e.push(exN(x.exercice))});
+  var W=jours.map(pgJw),Q=[];if(jours.length&&W.every(function(w){return w.length})){W.forEach(function(w,i){w.forEach(function(d){Q.push({i:i,d:(d+6)%7})})});Q.sort(function(a,b){return a.d-b.d||a.i-b.i})}else Q=jours.map(function(j,i){return {i:i,d:-1}});
+  var ids=function(f){return jours.map(function(j,i){return f(j)?i:-1}).filter(function(i){return i>=0})},qui=function(h){var k=exN(h.n),c=exN(rgNomCourt(h.n)),L;if(k){L=ids(function(j){return exN(j.nom)===k});if(!L.length)L=ids(function(j){return exN(rgNomCourt(j.nom))===c});if(!L.length)L=ids(function(j){var n=exN(rgNomCourt(j.nom));return n&&(c.indexOf(n)>=0||n.indexOf(c)>=0)}).slice(0,1);if(L.length)return L}
+    var m=0,b=-1;jours.forEach(function(j,i){var t=(j.exos||[]).filter(function(e){return h.e.indexOf(exN(e.n))>=0}).length;if(t>m){m=t;b=i}});return b>=0&&m*2>=h.e.length?[b]:[]};
+  var F=H.map(function(h){return {j:h.j,L:qui(h)}}).filter(function(h){return h.L.length});if(!F.length)return -1;
+  var n=Q.length,wd=(new Date(F[0].j+'T12:00:00').getDay()+6)%7,best=-1,sc=-1;Q.forEach(function(q,p){if(F[0].L.indexOf(q.i)<0)return;var t=0;while(t+1<F.length&&t+1<n&&F[t+1].L.indexOf(Q[((p-t-1)%n+n)%n].i)>=0)t++;t=t*2+(q.d===wd?1:0);if(t>sc){sc=t;best=p}});
+  return Q[(best+1)%n].i}
+function csSuivante(jours,SL){return Math.max(0,csSuite(jours,SL))}
 function csSeries(l){return (l||[]).filter(function(q){return !q.w}).map(function(q){return (q.cote?q.cote+' ':'')+(q.kg!=null&&q.kg!==''?nb(q.kg):'–')+' × '+(q.reps||'–')+(q.rir!=null&&q.rir!==''?' @'+q.rir:'')}).join(' · ')}
 function csMuscle(m){return (String(m||'').split(/\s*(?:,|\/|\+|;)\s*/)[0]||'Autre').trim()||'Autre'}
 /* Aperçu épuré d'une séance du programme (Leni 29/11) : exercices, séries, volume par groupe musculaire ; le détail vit dans l'écran de séance */
@@ -9529,7 +9537,7 @@ var CPP_RET=null;
 
 /* Semaine type : chaque séance porte ses jours (contenu.jours[i].jours = numéros de jour, 0 dimanche … 6 samedi). Jour sans séance = OFF. */
 var PGW_J=[[1,'Lun'],[2,'Mar'],[3,'Mer'],[4,'Jeu'],[5,'Ven'],[6,'Sam'],[0,'Dim']],PGW_N=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'];
-function pgJw(j){if(j&&Array.isArray(j.jours))return j.jours.filter(function(d){return d>=0&&d<=6});var m=String((j&&j.nom)||'').toLowerCase().match(/(lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche)/);return m?[PGW_N.indexOf(m[1])]:[]}
+function pgJw(j){if(j&&Array.isArray(j.jours))return j.jours.filter(function(d){return d>=0&&d<=6});return (String((j&&j.nom)||'').toLowerCase().match(/lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche/g)||[]).map(function(d){return PGW_N.indexOf(d)}).filter(function(d,k,A){return A.indexOf(d)===k})}/* v480 : « Pull (lundi, jeudi) » = deux jours */
 function pgJwDe(el){var v=el.getAttribute('data-pjw')||'';return v?v.split(',').map(Number):[]}
 function pgJwLit(j,c){var m=$('[data-pgc=mode]',c);if(m&&m.value==='rotation')return undefined;var L=pgJwDe(j);return L.length?L:undefined}
 function pgSemHote(el){return el.closest('.cpp-p')||el.closest('[data-email]')||document}
@@ -9684,7 +9692,7 @@ function rgTypeJour(dj,J,SL,tj){J=J||[];dj=dj||jourLocal();SL=(SL||[]).slice().s
   if(fixes){var s=J.filter(function(j){return pgJw(j).indexOf(wd)>=0})[0];return s?s.nom:'OFF'}
   var av=SL.filter(function(s){return String(s.jour).slice(0,10)<dj}),i=csSuivante(J,av);return (J[i]||J[0]).nom}
 function rgParType(o,t){var P=(o&&o.par_type)||{},d=P.defaut||{},s=(t&&P[t])||{},r={};['pas','eau','min','type','sel'].forEach(function(k){var v=s[k]!=null&&s[k]!==''?s[k]:d[k];if(v!=null&&v!=='')r[k]=v});return r}
-function rgNomCourt(n){return String(n||'').replace(/\s*\((lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche)\)/i,'')}
+function rgNomCourt(n){return String(n||'').replace(/\s*\((?:(?:lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche)(?:\s*(?:,|et|\/)\s*)?)+\)/i,'')}
 /* pastilles : en mode par type, le cardio attendu = jours des 7 derniers où le type de jour avait du cardio */
 
 /* ---- brouillon des réglages ---- */
