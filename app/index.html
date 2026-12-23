@@ -1496,13 +1496,11 @@ body.cpp-ouvert .view,body.cpp-ouvert .view>*,body.cpp-ouvert #v-coach,body.cpp-
 .cc-l{border:1px solid var(--filet);border-radius:14px;padding:12px}.cc-l h3{margin:0 0 8px;font-size:16px}
 .cc-i{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--filet)}.cc-i:first-of-type{border-top:0}
 .cc-i button.cc-ok{flex:none;width:26px;height:26px;border-radius:8px;border:2px solid var(--creme);background:none;cursor:pointer;margin-top:1px}
-.cc371-pl{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.cc371-p{display:inline-flex;align-items:center;gap:6px;padding:5px 9px;border-radius:999px;border:1px solid var(--filet);background:none;color:inherit;font:inherit;font-size:13px;cursor:pointer;text-decoration:none}.cc371-c{width:14px;height:14px;border-radius:4px;border:2px solid var(--creme);flex:none}.cc371-p.ok .cc371-c{background:var(--creme)}.cc371-p.ok{opacity:.7}.cc371-n{display:block;font-size:12px;color:var(--doux);margin-top:4px}.cc-i.fait .cc371-pl,.cc-i.fait .cc371-n{text-decoration:none}.cc371-tete{padding:8px 10px;border-radius:10px;background:rgba(235,227,208,.08);margin-bottom:6px;font-size:14px}.cc371-tete .cc-q{display:block}.cc371-g{margin:12px 0 2px;font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--doux)}
 /* v372 (Leni 18/12 17 h 22) : les cartes de contenu gardent leur hauteur, alignées en haut (la longue liste salle étirait les autres) */.cc-g{align-items:start}.cc-l{align-content:start}
 .mg-zr:has([data-voc373]) [data-mg-t]{display:none}.voc373-w{display:flex;align-items:center;gap:2px;height:30px;flex:1 1 0;min-width:0;position:relative;padding:0 6px}.voc373-w i{flex:1;height:100%;border-radius:2px;background:currentColor;opacity:.8;transform:scaleY(.08);transition:transform .06s linear}.voc373-w em{display:none;position:absolute;left:0;top:100%;font-size:11px;font-style:normal;color:#E0A060;white-space:nowrap}.voc373-w.muet em{display:block}.voc373-w.muet i{background:#E0A060}
 .scr374-a{margin:0 0 6px;font-weight:600}details.scr374{margin:4px 0 8px}details.scr374>summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--doux);list-style:revert}details.scr374 .taf-c{margin-top:6px}.scr374-p{margin:6px 0 0;font-size:14px;line-height:1.45;white-space:pre-wrap}
 /* v375 (Leni 18/12) : Nutrition coach en sombre, cartes d'équivalence lisibles et boutons − / + visibles */body[data-role=coach]:not(.clair) .cpp .cpl-eqs .cpl-al{background:rgba(235,227,208,.06);border:1px solid var(--filet)}body[data-role=coach]:not(.clair) .cpp .cpl-pm,body[data-role=coach]:not(.clair) .cpp .cpl-x{color:#EBE3D0!important;border-color:rgba(235,227,208,.3)!important;opacity:1}
 details.cc376-g{border-top:1px solid var(--filet);padding:2px 0}details.cc376-g>summary{display:flex;justify-content:space-between;align-items:center;gap:10px;cursor:pointer;padding:10px 0;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--doux)}details.cc376-g>summary b{flex:none;min-width:24px;text-align:center;padding:2px 8px;border-radius:999px;border:1px solid var(--filet);font-size:12px}details.cc376-g[open]>summary{color:inherit}
-.cc376-u .cc-q{display:none}
 /* v382 */
 /* v394 : Bilan et suivi */
 .bs394{--bso:#2E7D4F;--bsm:#C07A2C;--bsb:#B0352B;margin:0 0 18px;color:var(--creme)}body[data-role=coach]:not(.clair) :is(.bs394,.bs-rt){--bso:#83C78B;--bsm:#E8B48A;--bsb:#EC8577;--doux:#B7B09E;--carte:#1D343A;--carte-2:#26434A;--creme:#EBE3D0;--petrole:#192E33;--filet:rgba(235,227,208,.16)}
@@ -2584,7 +2582,7 @@ body[data-role=coach]:not(.clair):not(.apercu) .cpp .ph-ong button.on{background
 @media(min-width:900px){.phx-g:has(>:nth-child(4):last-child){grid-template-columns:repeat(4,minmax(0,1fr))}.phx-g:has(>:nth-child(5):last-child){grid-template-columns:repeat(5,minmax(0,1fr))}}
 .en13-plus>summary{display:flex!important;align-items:center;gap:8px;min-height:40px;list-style:none!important}.en13-plus>summary::-webkit-details-marker{display:none}.en13-plus>summary::after{content:"";width:7px;height:7px;border-right:2px solid;border-bottom:2px solid;transform:rotate(45deg);margin-top:-4px}.en13-plus[open]>summary::after{transform:rotate(-135deg);margin-top:4px}
 .cc-n:empty{display:none}body[data-role=coach]:not(.apercu) :is(.tabs,.co-tiroir) a:has(.tab-n){position:relative}body[data-role=coach]:not(.apercu) :is(.tabs,.co-tiroir) a:has(.tab-n) .ti{position:static}body[data-role=coach]:not(.apercu) :is(.tabs,.co-tiroir) .tab-n{left:auto;right:16px;top:calc(50% - 9px);box-shadow:none}
-.cc-l:not(:has(.cc-i,.cc371-tete,details)){display:grid;gap:8px}
+.cc-l:not(:has(.cc-i,.cc-b,details)){display:grid;gap:8px}
 body[data-role=coach]:not(.apercu) :is(.tabs,.co-tiroir) a:has(.tab-a) .tab-n{right:42px}
 body[data-role=coach]:not(.apercu) .co-tiroir a{position:relative;align-items:center}body[data-role=coach]:not(.apercu) .co-tiroir a .ti{position:static;display:flex;align-items:center}body[data-role=coach]:not(.apercu) .co-tiroir a :is(.tab-n,.tab-a){position:absolute;margin:0;right:16px;top:calc(50% - 9px)}
 #co-reglages textarea{margin-bottom:10px}[data-cs=reglages]>[data-deco].lien{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--filet);border-radius:999px;font-size:14px}
@@ -2597,8 +2595,18 @@ body[data-role=coach]:not(.apercu) .co-tiroir a{position:relative;align-items:ce
 @media(min-width:760px){#fiche-body .vc-f{max-width:340px;margin-inline:auto}}
 #co-contenu>h2{margin:0 0 12px}.cc-s{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:14px}.cc-s button{display:flex;align-items:center;gap:10px;min-height:56px;padding:8px 12px;border:1px solid var(--filet);border-radius:14px;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}.cc-s b{font-size:22px;line-height:1}.cc-s span{font-size:14px;font-weight:600;line-height:1.25}.cc-s small{display:block;font-size:12px;font-weight:400}.cc-s button[aria-selected=true]{background:#192E33;color:#EBE3D0;border-color:#192E33}body[data-role=coach]:not(.clair) .cc-s button[aria-selected=true]{background:#EBE3D0;color:#192E33}
 #co-contenu .cc-l{border:0;padding:0}#co-contenu .cc-2{display:grid;gap:0 28px;align-items:start}@media(min-width:900px){#co-contenu .cc-2{grid-template-columns:repeat(2,minmax(0,1fr))}}#co-contenu .cc-2>div>.cc-i{border-top:1px solid var(--filet)}.cc-l>[data-cc-tout]{margin-top:12px}
-.cc-o{display:block;font-size:12px;color:var(--doux);margin-bottom:2px}.cc-qd{margin-top:2px;font-size:13px}.cc-qd summary{cursor:pointer;color:var(--doux)}.cc-qd p{margin:6px 0 0;line-height:1.45}.cc376-g>summary small{display:block;font-size:12px;font-weight:400;text-transform:none;letter-spacing:0}
+.cc-o{display:block;font-size:12px;color:var(--doux);margin-bottom:2px}.cc-qd{margin-top:2px;font-size:13px}.cc-qd summary{cursor:pointer;color:var(--doux)}.cc-qd p{margin:6px 0 0;line-height:1.45}.cc376-g>summary>span::first-letter{text-transform:uppercase}.cc376-g>summary small{display:block;font-size:12px;font-weight:400;text-transform:none;letter-spacing:0}
 @media(min-width:900px){.va-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;align-items:start}.va-2>:has(>details[open]){grid-column:1/-1}}#co-valider .va{padding:0;border-top:1px solid var(--filet)}#co-valider .va>details>summary{padding:12px 0}#co-valider .va h4{display:inline;margin:0}#co-valider .va>details[open]{padding-bottom:16px}
+/* v471 : page d'un contenu à tourner */
+.cc-b{all:unset;box-sizing:border-box;cursor:pointer;flex:1;min-width:0;min-height:44px;display:grid;align-content:center;gap:2px;padding-right:22px;position:relative}.cc-b::after{content:"›";position:absolute;right:4px;top:50%;transform:translateY(-50%);font-size:22px;opacity:.5}.cc-i:has(>.cc-b){align-items:center}.cc-i:has(>.cc-b)>.cc-ok{margin:0}.cc-b small::first-letter{text-transform:uppercase}.cc-b small{font-size:13px;color:var(--doux);line-height:1.35}.cc-b .pa-s{display:inline-block;width:auto}.cc-b:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:8px}.cc-b .cc-t{font-weight:600}
+.cc-in{display:grid;width:100%;padding:10px 26px 10px 14px;border:1px solid var(--filet);border-radius:14px;margin-bottom:10px}.cc-in::after{right:14px}.cc-h{margin:14px 0 2px;font-size:16px}.cc-ex{margin:0 0 6px;font-size:14px}.cc-rs .cc376-g{margin-left:10px}.cc-rp{margin:0 0 10px}
+body[data-cosec=taches][data-tasub=contenu]:has(#co-contenu>.tn) #co-afaire{display:none!important}
+.tn{max-width:980px}.tn-x{min-height:44px;padding:0;font-size:15px}.tn h2{font-size:clamp(24px,6vw,34px);line-height:1.12;margin:4px 0 4px;outline:0}.tn h3{font-size:17px;margin:20px 0 8px}.tn p{margin:6px 0;line-height:1.5}.tn section{padding:0;margin:0;display:block;min-width:0}.tn-2{display:grid;gap:0 32px}@media(min-width:760px){.tn-2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tn svg{display:block;width:100%;height:auto;background:#0c171a;border-radius:16px}.tn svg text{font:600 15px Outfit,system-ui,sans-serif;fill:#EBE3D0}.tn svg .d{font-size:13px;fill:#b3c4c3}.tn svg .v{fill:#ffd84d}.tn svg .c{fill:#EBE3D0}.tn svg .p0{fill:#192E33}.tn svg .p{fill:#192E33;stroke:#EBE3D0}.tn svg .q{fill:#24404a;stroke:#EBE3D0}.tn svg .b{stroke:#EBE3D0}
+.tn-u{list-style:none;margin:10px 0 0;padding:0}.tn-u li{position:relative;padding:5px 0 5px 20px;line-height:1.4}.tn-u li::before{content:"";position:absolute;left:3px;top:13px;width:7px;height:7px;border-radius:50%;background:currentColor;opacity:.6}
+.tn-l{display:grid;gap:10px;margin-top:18px}.tn-l:empty{display:none}@media(min-width:760px){.tn-l{display:flex;flex-wrap:wrap}}.tn-l .btn{white-space:normal;text-align:center}.tn-ok{font-weight:700;font-size:18px;flex-basis:100%}
+.tn-n{font-weight:700;font-size:18px;margin:22px 0 0!important}.tn-p{all:unset;box-sizing:border-box;cursor:pointer;display:flex;gap:14px;align-items:center;width:100%;min-height:56px;padding:9px 0;border-top:1px solid var(--filet);line-height:1.4}.tn-p:focus-visible{outline:2px solid currentColor;outline-offset:2px;border-radius:8px}.tn-p i{flex:none;width:28px;height:28px;box-sizing:border-box;border:2px solid currentColor;border-radius:8px;display:grid;place-items:center}.tn-p.ok i::after{content:"";width:7px;height:13px;border:solid currentColor;border-width:0 3px 3px 0;transform:translateY(-2px) rotate(45deg)}.tn-p.ok span{text-decoration:line-through;opacity:.76}.tn-p small{display:block;font-size:14px;margin-top:2px}
+.tn-d{margin-top:16px;border-top:1px solid var(--filet);padding-top:10px}.tn-d summary{cursor:pointer;min-height:32px;font-weight:600}.tn-w{white-space:pre-line}.tn-o{margin:8px 0 0;padding-left:26px}.tn-o li{margin:8px 0;line-height:1.45}.tn-a{margin:8px 0 12px;font-size:20px;line-height:1.35;font-weight:600}
 /* étirements : photos recadrées sur le mouvement, sans le grand vide noir du haut */
 #fiche-body .et-f img{aspect-ratio:3/4;object-position:50% 100%}#fiche-body .et-f img:is([src*='4b-'],[src*='5a-'],[src*='5c-']){object-position:50% 25%}
 .hl-n{margin:0 0 12px;font-size:13px}#su-form .sq-s{margin-top:-6px}
@@ -3153,7 +3161,6 @@ lfTheme();try{matchMedia('(prefers-color-scheme: light)').addEventListener('chan
       <h1>Tes élèves</h1>
       <p class="lede"></p>
     </div>
-    <div data-cs="jour taches contenu" class="card" id="co-valider" hidden></div>
     <div data-cs="taches" class="card" id="co-afaire" hidden></div>
     <div data-cs="taches" class="card" id="co-questions" hidden></div>
     <div data-cs="jour" class="card" id="co-prepa" hidden></div>
@@ -8481,40 +8488,120 @@ document.addEventListener('click',function(e){if(!e.target.closest||MOI.role!=='
 
 /* v229 RUBRIQUE CONTENU (Leni 08/12 22 h 20) : tournages salle, tournages maison, montages que Leni fait elle-même (ordre de priorité), montages à regarder ou valider.
    Les listes vivent dans contenus cle 'contenu-coach' (JSON), tenues par le stratège contenu (contenu/tournages/) ; Leni coche et ajoute ici. */
-var CC={d:null,ch:false},CC_L=[['a_valider','À regarder ou valider'],['a_monter','Montages que tu fais toi-même'],['maison','Tournages à la maison'],['salle','Tournages à la salle']];
-function ccEsc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-function ccCharge(){if(CC.ch)return;CC.ch=true;sb.from('contenus').select('donnees,maj_le').eq('cle','contenu-coach').maybeSingle().then(function(r){if(!r||r.error){CC.ch=false;var b=$('#co-contenu');if(b&&!CC.d)b.innerHTML='<p class="soft">Tes listes ne se sont pas chargées.</p><button type="button" class="btn ghost small" data-cc-re>Réessayer</button>';return}var d=null;try{d=r.data?JSON.parse(r.data.donnees):null}catch(x){}CC.m=r.data?r.data.maj_le:null;CC.d=d||{};ccRendu()},function(){CC.ch=false})}
+var CC={d:null,ch:false,q:[]},CC_L=['maison','salle','a_monter','a_valider'];
+function ccEsc(t){return String(t==null?'':t).replace(/« /g,'«\u00a0').replace(/ »/g,'\u00a0»').replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function ccCharge(){if(CC.ch)return;CC.ch=true;sb.from('contenus').select('donnees,maj_le').eq('cle','contenu-coach').maybeSingle().then(function(r){if(!r||r.error){CC.ch=false;var b=$('#co-contenu');if(b&&!CC.d){b.innerHTML='<p class="soft">Tes listes ne se sont pas chargées.</p><button type="button" class="btn ghost small" data-cc-re>Réessayer</button><section id="co-valider" hidden></section>';vaPose()}return}ccLu(r.data);ccRendu();if(document.body.dataset.tasub==='aujourdhui')afaireAffiche()},function(){CC.ch=false})}
+function ccLu(x){var d=null;try{d=x?JSON.parse(x.donnees):null}catch(e){}CC.m=x?x.maj_le:null;CC.d=d||{};CC.lu=Date.now();CC.q.forEach(function(f){f(CC.d)})}
+/* v471 : app rouverte après un moment = listes relues (elles sont tenues ailleurs dans la journée) */
+document.addEventListener('visibilitychange',function(){if(document.hidden||MOI.role!=='coach'||!CC.d||CC.q.length||Date.now()-(CC.lu||0)<3e5)return;var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA)$/.test(a.tagName))return;CC.ch=false;ccCharge()});
+window.addEventListener('online',function(){if(CC.q.length)ccSauve()});
 document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('[data-cc-re]'))ccCharge()});
 /* v459 : les listes sont écrites en entier. Si elles ont changé ailleurs depuis l'ouverture (stratège contenu, autre appareil), on recharge au lieu d'écraser */
-function ccSauve(){return CC.f=(CC.f||Promise.resolve()).then(function(){if(!CC.d)return;CC.d.maj=new Date().toISOString();var o={cle:'contenu-coach',mime:'application/json',donnees:JSON.stringify(CC.d),base64:false,maj_le:CC.d.maj};
-  return (CC.m?sb.from('contenus').update(o).eq('cle',o.cle).eq('maj_le',CC.m):sb.from('contenus').insert(o)).select('maj_le').then(function(r){if(r&&r.error&&r.error.code!=='23505'){toast('Erreur, réessaie');return}var l=r&&r.data&&r.data[0];if(l){CC.m=l.maj_le;return}
-    CC.d=null;CC.ch=false;ccRendu();ccCharge();toast('Tes listes ont changé ailleurs, elles sont rechargées : réessaie ton dernier geste',5000)},function(){toast('Erreur, réessaie')})})}
+/* v471 : un geste (cocher un plan, ajouter) est une petite fonction gardée jusqu'à son enregistrement ; si la liste a changé ailleurs, on la relit et on refait le geste dessus, rien n'est écrasé ni perdu */
+function ccGeste(f){f(CC.d);ccRendu();return ccSauve(f)}
+function ccSauve(f){if(f)CC.q.push(f);return CC.f=(CC.f||Promise.resolve()).then(function(){return ccEcrit(0)})}
+function ccEcrit(n){if(!CC.d)return;var nb=CC.q.length,m=new Date().toISOString(),o={cle:'contenu-coach',mime:'application/json',donnees:JSON.stringify(Object.assign({},CC.d,{maj:m})),base64:false,maj_le:m};
+  return (CC.m?sb.from('contenus').update(o).eq('cle',o.cle).eq('maj_le',CC.m):sb.from('contenus').insert(o)).select('maj_le').then(function(r){if(r&&r.error&&r.error.code!=='23505'){toast('Pas enregistré, réessaie');return}var l=r&&r.data&&r.data[0];if(l){CC.m=l.maj_le;CC.q.splice(0,nb);return}
+    if(!nb||n>2){CC.q=[];CC.d=null;CC.ch=false;ccRendu();ccCharge();toast('Tes listes ont changé ailleurs, elles sont rechargées : réessaie ton dernier geste',5000);return}
+    return sb.from('contenus').select('donnees,maj_le').eq('cle','contenu-coach').maybeSingle().then(function(z){if(!z||z.error||!z.data){toast('Pas enregistré, réessaie');return}ccLu(z.data);ccRendu();return ccEcrit(n+1)})},function(){toast('Pas enregistré, réessaie')})}
 /* v445 (Leni 22/12 : « c'est très longiligne ») : une liste à la fois, choisie par sa case (nombre, prochaine date) ; « Aujourd'hui » réunit ce qui est daté d'aujourd'hui ou d'avant, toutes listes confondues. Rien n'est caché : la prochaine date de chaque liste et de chaque groupe reste écrite. */
-var CC_S=null,CC_TOUT=0,CC_N={a_valider:'À regarder',a_monter:'Montages',maison:'À la maison',salle:'À la salle'};
+var CC_S=null,CC_TOUT=0,CC_N={a_valider:'À valider',a_monter:'Montages',maison:'À la maison',salle:'À la salle'};
 /* date écrite dans le groupe ou la consigne (« Mer 23/12 », « Avant le 2/01 ») ; « après le 22/12 » n'est pas une échéance */
-function ccDate(i,l){var t=[i.groupe||'',i.quand||''].concat(l==='a_valider'?[i.t||'']:[]).join(' · '),re=/(\d{1,2})\/(\d{2})(?![\d\/])/g,m,n=new Date(),j0=jourLocal();
+/* v471 : quand la liste porte le champ « jour », lui seul compte ; sans jour, la ligne est en réserve */
+function ccDate(i,l){if(((CC.d||{})[l]||[]).some(function(x){return x&&x.jour!==undefined}))return /^\d{4}-\d{2}-\d{2}$/.test(i.jour||'')?i.jour:'';var t=[i.groupe||'',i.quand||''].concat(l==='a_valider'?[i.t||'']:[]).join(' · '),re=/(\d{1,2})\/(\d{2})(?![\d\/])/g,m,n=new Date(),j0=jourLocal();
   while((m=re.exec(t))){var j=+m[1],mo=+m[2];if(j<1||j>31||mo<1||mo>12||/après[^·,;.()]*$/i.test(t.slice(0,m.index)))continue;
     var a=n.getFullYear(),d=mo-1-n.getMonth();if(d>6)a--;else if(d<-6)a++;var x=a+'-'+('0'+mo).slice(-2)+'-'+('0'+j).slice(-2);if(l==='a_valider'&&x<j0)continue;return x}
   return ''}
 function ccTri(L,l){return L.map(function(i,k){return [ccDate(i,l)||'9',k,i]}).sort(function(a,b){return a[0]<b[0]?-1:a[0]>b[0]?1:a[1]-b[1]}).map(function(x){return x[2]})}
 function ccQuand(d){return !d?'':d<jourLocal()?'prévu '+jourCourt(d+'T12:00:00'):d===jourLocal()?'aujourd\'hui':jourCourt(d+'T12:00:00')}
-function ccConsigne(l,i){return l==='salle'?i.id==='s-ex-00':l==='maison'&&cc376Tete(i)}
-function ccRendu(){var box=$('#co-contenu');if(!box)return;if(!CC.d){box.innerHTML='<p class="soft">Chargement…</p>';return}cdCharge();var d=CC.d,j0=jourLocal(),A=[],T=[];
-  CC_L.forEach(function(L){var l=L[0],af=(d[l]||[]).filter(function(i){return !i.ok&&!ccConsigne(l,i)}),D=af.map(function(i){return ccDate(i,l)}).filter(Boolean).sort();
-    af.forEach(function(i){var x=ccDate(i,l);if(x&&x<=j0)A.push([x,l,i])});if(l==='a_valider'&&!af.length)return;/* v420 : les validations passent par « Contenu à valider » */
-    var pro=D.filter(function(x){return x>j0})[0];T.push([l,CC_N[l],af.length,pro?'prochain : '+ccQuand(pro):''])});
-  A.sort(function(a,b){return a[0]<b[0]?1:a[0]>b[0]?-1:0});if(A.length)T.unshift(['auj','Aujourd\'hui',A.length,'']);
-  if(!T.some(function(t){return t[0]===CC_S}))CC_S=T[0][0];
-  var h=cdHtml(CD.d)+'<h2>Création de contenu</h2><div class="cc-s" role="tablist">'+T.map(function(t){return '<button type="button" role="tab" aria-selected="'+(t[0]===CC_S)+'" data-cc-s="'+t[0]+'"><b>'+t[2]+'</b><span>'+t[1]+(t[3]?'<small>'+t[3]+'</small>':'')+'</span></button>'}).join('')+'</div>';
-  if(CC_S==='auj'){h+='<section class="cc-l"><div class="cc-2">'+A.map(function(x){return '<div>'+(x[1]==='salle'?cc371Item(x[2],0):ccItem(x[1],x[2],0)).replace('<div class="cc-t">','<div class="cc-t"><small class="cc-o">'+CC_N[x[1]]+(x[0]<j0?' · '+ccQuand(x[0]):'')+'</small>')+'</div>'}).join('')+'</div></section>'}
-  else{var l=CC_S,a=d[l]||[],r;
-    if(l==='salle')r=cc371Salle(a).h;else if(l==='maison')r=cc376Maison(a).h;
-    else{var af=ccTri(a.filter(function(i){return !i.ok}),l),fa=a.filter(function(i){return i.ok}),nb=CC_TOUT||af.length<9?af.length:8;
-      r='<div class="cc-2">'+af.slice(0,nb).map(function(i,k){return '<div>'+ccItem(l,i,k+1)+'</div>'}).join('')+'</div>'+(nb<af.length?'<button type="button" class="btn ghost block" data-cc-tout>Voir les '+(af.length-nb)+' autres</button>':'')+
-        (fa.length?'<details><summary class="cc-n">Fait ('+fa.length+')</summary>'+fa.map(function(i){return ccItem(l,i,0)}).join('')+'</details>':'')}
-    h+='<section class="cc-l">'+r+(l==='a_valider'?'':'<form class="cc-aj" data-cc-aj="'+l+'"><input type="text" data-cc-t placeholder="Ajouter…" aria-label="Ajouter à '+CC_N[l]+'"><button class="btn ghost" type="submit">Ajouter</button></form>')+'</section>'}
-  box.innerHTML=h;var c=$('.cd',box);if(c)c.addEventListener('toggle',function(e){if(e.target===this)CD.o=this.open})}
+function ccConsigne(l,i){return (l==='salle'||l==='maison')&&cc376Tete(i)}
+/* v471 (Leni 23/12 : « je sais pas à quoi sert Aujourd'hui », « j'ai 76 trucs à tourner ? », « une page par contenu à filmer ; pas uniquement une liste, l'outil pour réaliser les tâches ») :
+   Aujourd'hui = seulement ce qui est prévu ce jour (ou en retard), rangé par installation ; le reste de chaque liste est « en réserve », replié. Une ligne = un titre ; la toucher ouvre sa page (ccFiche). */
+var CC_F=null,CC_Y=0;
+/* après minuit, le jour du calendrier compte déjà : il tourne souvent la nuit ; le retard, lui, attend le changement de journée de l'app (vers 4 h) */
+function ccJ0(){var n=new Date();return n.getFullYear()+'-'+('0'+(n.getMonth()+1)).slice(-2)+'-'+('0'+n.getDate()).slice(-2)}
+function ccAuj(){var j0=ccJ0(),A=[];if(CC.d)CC_L.forEach(function(l){(CC.d[l]||[]).forEach(function(i){if(ccConsigne(l,i))return;var x=ccDate(i,l);if(x&&x<=j0&&(!i.ok||String(i.fait_le||'').slice(0,10)>=jourLocal()))A.push({l:l,i:i,j:x,s:ccLieu(l,i)})})});
+  var O=[];A.forEach(function(a){if(O.indexOf(a.s)<0)O.push(a.s)});return A.sort(function(a,b){return O.indexOf(a.s)-O.indexOf(b.s)})}
+function ccJour(d){return new Date(d+'T12:00:00').toLocaleDateString('fr-BE',{weekday:'long',day:'numeric',month:'long'})}
+function ccLieu(l,i){var s=i.fiche&&((CC.d||{}).setups||{})[i.fiche.setup];return s&&s.nom||CC_N[l]}
+function ccTitre(i){if(i.fiche&&i.fiche.titre)return i.fiche.titre;var t=String(i.t||'').replace(/^\d+\.\s*/,'').trim(),m=t.search(/\s*\(|[.;!?](\s|$)|\s·\s|\s:\s+accroche/i);if(m>3)t=t.slice(0,m+(/[!?]/.test(t[m])?1:0));return t.length>90?t.slice(0,t.lastIndexOf(' ',88)).replace(/[\s,:]+$/,'')+'…':t||'Sans titre'}
+/* plans à cocher : ceux de la fiche (identifiant fixe), sinon ceux de la ligne (rang) */
+function ccPlans(i){var f=i.fiche&&Array.isArray(i.fiche.plans)?i.fiche.plans:null,p=f||(Array.isArray(i.plans)?i.plans:[]);return p.filter(Boolean).map(function(x,k){return {id:f&&x.id!=null?String(x.id):'#'+k,t:x.t||'Plan '+(k+1),ok:!!x.ok,type:x.type||'muet',dire:x.dire||'',s:x.s,o:x}})}
+function ccLigne(l,i){var f=i.fiche||{},P=ccPlans(i),n=P.filter(function(p){return p.ok}).length,x=ccDate(i,l),re=x&&!i.ok&&x<jourLocal();
+  return '<div class="cc-i'+(i.ok?' fait':'')+'"><button type="button" class="cc-ok" data-cc-ok="'+l+'|'+ccEsc(i.id)+'" aria-pressed="'+!!i.ok+'" aria-label="'+(i.ok?'Remettre à faire':'Marquer fait')+' : '+ccEsc(ccTitre(i))+'"></button><button type="button" class="cc-b" data-cc-f="'+l+'|'+ccEsc(i.id)+'"><span class="cc-t">'+ccEsc(ccTitre(i))+'</span><small>'+(re?'<span class="pa-s ko">Prévu le '+jourCourt(x+'T12:00:00')+'</span> ':'')+[f.sortie,f.format,P.length?n+'/'+P.length+' plans':''].filter(Boolean).map(ccEsc).join(' · ')+'</small></button></div>'}
+function ccListe(l,a){var j0=ccJ0(),jr=jourLocal(),r=a.filter(function(i){return !ccConsigne(l,i)}),af=r.filter(function(i){return !i.ok}),fa=r.filter(function(i){return i.ok}),P=ccTri(af.filter(function(i){return ccDate(i,l)}),l),R=af.filter(function(i){return !ccDate(i,l)}),
+    li=function(i){return ccLigne(l,i)},h='',G=[],M={},n0=P.length&&ccDate(P[0],l);
+  if((l==='maison'||l==='salle')&&(a.some(function(i){return ccConsigne(l,i)})||ccSetups(l).length))h+='<button type="button" class="cc-b cc-in" data-cc-f="'+l+'|__inst"><span class="cc-t">Tes installations en schéma</span><small>Où poser la DJI, la lumière et toi</small></button>';
+  P.forEach(function(i){var x=ccDate(i,l);if(!M[x]){M[x]=[];G.push(x)}M[x].push(i)});
+  if(G.length)h+='<div class="cc-2">'+G.map(function(x,n){var k=cc376Cle(l,x),t=(String(M[x][0].groupe||'').match(/\d\/\d\d\s·\s(.+)$/)||[])[1]||'',o=k in CC376_O?CC376_O[k]:!n;
+    return '<details class="cc376-g" data-cc376="'+ccEsc(k)+'"'+(o?' open':'')+'><summary><span>'+(x<jr?'En retard, prévu le '+jourCourt(x+'T12:00:00'):x<=j0?'Aujourd\'hui':ccJour(x))+(t?'<small>'+ccEsc(t)+'</small>':'')+'</span><b>'+M[x].length+'</b></summary>'+M[x].map(li).join('')+'</details>'}).join('')+'</div>';
+  if(R.length){var k=cc376Cle(l,'reserve'),o=k in CC376_O?CC376_O[k]:!G.length,gr=l==='maison'||l==='salle';
+    h+='<details class="cc376-g cc-rs" data-cc376="'+k+'"'+(o?' open':'')+'><summary><span>'+(gr?'En réserve':'Sans date')+'<small>'+(gr?'Rien à faire aujourd\'hui : tu y pioches quand tu as du temps':'Dans l\'ordre de la liste')+'</small></span><b>'+R.length+'</b></summary>'+(gr?cc376Groupes(l,R,cc376Gm,li,'Autres tournages'):R.map(li).join(''))+'</details>'}
+  if(!af.length)h+='<p class="soft">Rien à faire dans cette liste.</p>';
+  if(fa.length)h+='<details data-cc-df><summary class="cc-n" style="cursor:pointer">Déjà fait ('+fa.length+')</summary>'+fa.map(li).join('')+'</details>';return h}
+function ccRendu(){var box=$('#co-contenu');if(!box)return;if(!CC.d){box.innerHTML='<p class="soft">Chargement…</p><section id="co-valider" hidden></section>';vaPose();return}cdCharge();var d=CC.d,j0=ccJ0(),A=ccAuj(),af0=A.filter(function(a){return !a.i.ok}),V=CC.va=MOI.role==='coach'&&AF.ok?vaListe().length:0,T=[['auj','Aujourd\'hui',af0.length,af0.length?'':'rien de prévu']];
+  if(CC_F){var it=CC_F.id==='__inst'?1:(d[CC_F.l]||[]).filter(function(i){return String(i.id)===CC_F.id})[0];if(it){box.innerHTML=it===1?ccInstal(CC_F.l):ccFiche(CC_F.l,it,A);return}CC_F=null}
+  CC_L.forEach(function(l){var af=(d[l]||[]).filter(function(i){return !i.ok&&!ccConsigne(l,i)}),D=af.map(function(i){return ccDate(i,l)}).filter(Boolean).sort(),n=D.filter(function(x){return x<=j0}).length,pro=D.filter(function(x){return x>j0})[0],rs=af.length-D.length;
+    if(l==='a_valider'){if(af.length||V)T.push([l,CC_N[l],'',[V?V+' texte'+(V>1?'s':''):'',af.length?af.length+' vidéo'+(af.length>1?'s':''):''].filter(Boolean).join(' · ')]);return}
+    T.push([l,CC_N[l],'',[n?n+' aujourd\'hui':pro?'prochain : '+ccQuand(pro):'',rs?rs+(l==='a_monter'?' à monter':' en réserve'):''].filter(Boolean).join(' · ')||'rien'])});
+  if(!T.some(function(t){return t[0]===CC_S}))CC_S=af0.length?'auj':(T.filter(function(t){return t[0]!=='auj'&&t[3]!=='rien'})[0]||T[1])[0];
+  var h=cdHtml(CD.d)+'<h2>Création de contenu</h2><div class="cc-s" role="tablist">'+T.map(function(t){return '<button type="button" role="tab" aria-selected="'+(t[0]===CC_S)+'" data-cc-s="'+t[0]+'">'+(t[2]?'<b>'+t[2]+'</b>':'')+'<span>'+t[1]+(t[3]?'<small>'+t[3]+'</small>':'')+'</span></button>'}).join('')+'</div>',l=CC_S,a=d[l]||[],r;
+  if(l==='auj'){var S=[];A.forEach(function(x){if(!x.i.ok&&S.indexOf(x.s)<0)S.push(x.s)});var fj=A.filter(function(x){return x.i.ok});
+    r='<p class="soft cc-ex">Ce qui est prévu aujourd\'hui, pris dans tes autres listes et rangé par installation. Touche un contenu pour ouvrir sa page de tournage.</p>'+(S.length?'<div class="cc-2">'+S.map(function(s){return '<div><h3 class="cc-h">'+ccEsc(s)+'</h3>'+A.filter(function(x){return x.s===s&&!x.i.ok}).map(function(x){return ccLigne(x.l,x.i)}).join('')+'</div>'}).join('')+'</div>':'<p>'+(fj.length?'Tout est fait pour aujourd\'hui.':'Rien de prévu aujourd\'hui. Tes réserves sont dans « À la maison » et « À la salle ».')+'</p>')+
+      (fj.length?'<details><summary class="cc-n" style="cursor:pointer">Fait aujourd\'hui ('+fj.length+')</summary>'+fj.map(function(x){return ccLigne(x.l,x.i)}).join('')+'</details>':'')}
+  else if(l==='a_valider'){var af=ccTri(a.filter(function(i){return !i.ok}),l),fa=a.filter(function(i){return i.ok}),nb=CC_TOUT||af.length<9?af.length:8;
+    r='<section id="co-valider" hidden></section>'+(af.length?'<h3 class="cc-h">Vidéos et miniatures à regarder · '+af.length+'</h3><div class="cc-2">'+af.slice(0,nb).map(function(i,k){return '<div>'+ccItem(l,i,k+1)+'</div>'}).join('')+'</div>':'')+(nb<af.length?'<button type="button" class="btn ghost block" data-cc-tout>Voir les '+(af.length-nb)+' autres</button>':'')+
+      (fa.length?'<details><summary class="cc-n">Fait ('+fa.length+')</summary>'+fa.map(function(i){return ccItem(l,i,0)}).join('')+'</details>':'')}
+  else r=ccListe(l,a)+'<form class="cc-aj" data-cc-aj="'+l+'"><input type="text" data-cc-t placeholder="Ajouter…" aria-label="Ajouter à '+CC_N[l]+'"><button class="btn ghost" type="submit">Ajouter</button></form>';
+  box.innerHTML=h+'<section class="cc-l">'+r+'</section>';vaPose();var c=$('.cd',box);if(c)c.addEventListener('toggle',function(e){if(e.target===this)CD.o=this.open})}
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#co-contenu [data-cc-s],#co-contenu [data-cc-tout]');if(!b)return;if(b.hasAttribute('data-cc-tout'))CC_TOUT=1;else{CC_S=b.getAttribute('data-cc-s');CC_TOUT=0}ccRendu();if(CC_TOUT)return;var n=$('#co-contenu [data-cc-s="'+CC_S+'"]');if(n)n.focus({preventScroll:true})});
+/* ===== la page d'un contenu : installation dessinée, cadre, tenue, à préparer, prompteur, plans à cocher un par un, contrôle avant de ranger, contenu suivant ===== */
+function tnLampe(x,y,r,c){return `<g transform="translate(${x} ${y}) rotate(${r})"><path d="M0 0L-46 128H46Z" fill="${c}" opacity=".16"/><rect x="-34" y="-10" width="68" height="14" rx="4" fill="${c}"/></g>`}
+var TN_V='<text x="16" y="26" class="d">Vu de dessus</text>';
+function tnDji(x,y,t){return `<rect x="${x-16}" y="${y}" width="32" height="26" rx="6" class="c"/><circle cx="${x}" cy="${y+2}" r="8" class="p0"/><text x="${x}" y="${y+50}" text-anchor="middle">${t}</text>`}
+function tnToi(x,y){return `<ellipse cx="${x}" cy="${y}" rx="38" ry="18" class="c"/><circle cx="${x}" cy="${y+2}" r="15" class="p" stroke-width="3"/>`}
+function tnSchema(k){var L='stroke="#ffd84d" stroke-width="2" stroke-dasharray="4 4"',n=k==='noir';
+  if(k==='noir'||k==='cuisine')return `<svg viewBox="0 0 400 372" role="img" aria-label="Schéma vu de dessus : toi au centre, la DJI en face, le panneau blanc à 45 degrés">${TN_V}<rect x="60" y="40" width="280" height="14" rx="3" fill="${n?'#000':'#6d8185'}" class="b" stroke-width="1.5"/><text x="200" y="74" text-anchor="middle">${n?'Fond noir':'Mur ou meubles'}</text><path d="M200 84V132" ${L}/><text x="210" y="113" class="v">1 m</text>${tnLampe(78,272,227,'#fff')}${n?tnLampe(330,136,76,'#ffb066'):''}${tnToi(200,160)}<text x="${n?200:250}" y="${n?204:166}"${n?' text-anchor="middle"':''}>Toi</text><path d="M200 ${n?214:190}V288" ${L}/>${n?'':'<text x="210" y="244" class="v">1 m</text>'}${tnDji(200,296,'DJI')}<text x="16" y="316">Panneau blanc</text><text x="16" y="335" class="v">à 45°</text>${n?'<text x="384" y="92" text-anchor="end">Lampe chaude</text>':''}</svg>`;
+  if(k==='salle-profil')return `<svg viewBox="0 0 400 300" role="img" aria-label="Schéma vu de dessus : la DJI sur ton côté, tu es de profil, la lumière vient de devant toi">${TN_V}${tnLampe(352,110,90,'#fff')}<text x="384" y="60" text-anchor="end">Lumière</text><ellipse cx="180" cy="110" rx="18" ry="38" class="c"/><circle cx="184" cy="110" r="15" class="p" stroke-width="3"/><text x="150" y="115" text-anchor="end">Toi, de profil</text><path d="M180 158V222" ${L}/>${tnDji(180,228,'DJI, elle ne bouge plus')}</svg>`;
+  if(k==='salle-face')return `<svg viewBox="0 0 400 270" role="img" aria-label="Schéma vu de dessus : la DJI en face de toi, fixe">${TN_V}${tnToi(200,76)}<text x="250" y="82">Toi, de face</text><path d="M200 106V188" ${L}/>${tnDji(200,196,'DJI, elle ne bouge plus')}</svg>`;
+  return ''}
+function tnCadre(v){var w=v?126:260,h=v?224:146,x=200-w/2,y=v?22:38,c=200,t=y+h*(v?.2:.16),r=v?20:17,b=y+h;
+  return `<svg viewBox="0 0 400 ${v?292:232}" role="img" aria-label="Le cadre : ${v?'vertical':'horizontal'}, de la tête à la ceinture"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" class="q" stroke-width="2.5"/><ellipse cx="${c}" cy="${t+r}" rx="${r*.8}" ry="${r}" class="c"/><path d="M${c-r*2.1} ${b-1.5}V${t+r*3.6}Q${c-r*2.1} ${t+r*2.5} ${c-r*.7} ${t+r*2.3}H${c+r*.7}Q${c+r*2.1} ${t+r*2.5} ${c+r*2.1} ${t+r*3.6}V${b-1.5}Z" class="c" opacity=".85"/><path d="M${x+w+6} ${y+3}h8V${t}h-8" fill="none" stroke="#ffd84d" stroke-width="2"/><text x="${x+w+20}" y="${(y+t)/2+5}" class="v">${v?'Vide ici':'Vide'}</text><text x="200" y="${b+34}" text-anchor="middle">${v?'Vertical':'Horizontal'}, de la tête à la ceinture</text></svg>`}
+function tnUl(a){return '<ul class="tn-u">'+a.map(function(x){return '<li>'+ccEsc(x)+'</li>'}).join('')+'</ul>'}
+function tnA(x){return Array.isArray(x)?x.filter(Boolean):[]}
+function ccSetups(l){var S=(CC.d||{}).setups||{};return Object.keys(S).filter(function(k){return /^salle/.test(k)===(l==='salle')&&S[k]&&tnSchema(S[k].schema)})}
+function ccRet(){return '<button type="button" class="lien tn-x" data-cc-x>‹ '+(CC_S==='auj'?'Aujourd\'hui':CC_N[CC_S]||'Mes listes')+'</button>'}
+function ccInstal(l){var S=CC.d.setups||{},T=(CC.d[l]||[]).filter(function(i){return ccConsigne(l,i)});
+  return '<div class="tn">'+ccRet()+'<h2>Tes installations '+(l==='salle'?'à la salle':'à la maison')+'</h2><div class="tn-2">'+ccSetups(l).map(function(k){var s=S[k];return '<section><h3>'+ccEsc(s.nom)+'</h3>'+tnSchema(s.schema)+tnUl(tnA(s.reglages))+(s.tenue?'<p><b>Ta tenue.</b> '+ccEsc(s.tenue)+'</p>':'')+'</section>'}).join('')+'</div>'+T.map(function(t){return '<details class="tn-d"><summary>'+ccEsc(t.quand&&t.quand!=='À lire avant'?t.quand:'Les consignes écrites')+'</summary><p class="tn-w">'+ccEsc(t.t)+'</p></details>'}).join('')+'</div>'}
+/* sans fiche : le texte de la ligne devient une accroche et des étapes numérotées */
+function ccTexte(t,ti){t=String(t||'').trim();var ac=(t.match(/accroche[^«\n]{0,60}«\s*([^»]+?)\s*»/i)||[])[1],P=t.split(/(?:^|\s)(?=\d{1,2}[.)]\s)/).map(function(x){return x.trim()}).filter(Boolean),re=/^\d{1,2}[.)]\s*/,E=P.filter(function(x){return re.test(x)}),I=P.filter(function(x){return !re.test(x)}).join(' ');
+  if(E.length<2)return (ac?'<blockquote class="tn-a">'+ccEsc(ac)+'</blockquote>':'')+'<p class="tn-w">'+ccEsc(t)+'</p>';
+  return (ac?'<blockquote class="tn-a">'+ccEsc(ac)+'</blockquote>':'')+(I&&I.replace(/[.\s]+$/,'')!==ti?'<p class="tn-w">'+ccEsc(I)+'</p>':'')+'<ol class="tn-o">'+E.map(function(x){return '<li>'+ccEsc(x.replace(re,''))+'</li>'}).join('')+'</ol>'}
+function ccSuite(l,i,A){var d=ccDate(i,l),L=A.some(function(a){return a.i===i})?A.map(function(a){return [a.l,a.i]}):d?(CC.d[l]||[]).filter(function(x){return !ccConsigne(l,x)&&ccDate(x,l)===d}).map(function(x){return [l,x]}):[],k=-1;L.forEach(function(x,n){if(x[1]===i)k=n});
+  return L.slice(k+1).concat(L.slice(0,Math.max(k,0))).filter(function(x){return !x[1].ok})[0]}
+function ccFiche(l,i,A){var f=i.fiche||{},s=((CC.d||{}).setups||{})[f.setup],P=ccPlans(i),n=P.filter(function(p){return p.ok}).length,x=ccDate(i,l),fc=s&&/^(noir|cuisine)$/.test(s.schema),nx=ccSuite(l,i,A),id=l+'|'+ccEsc(i.id),u=ccLien(i.lien),pr=ccLien(f.prompteur),sc=String(i.script||'').trim(),mat=tnA(f.materiel),
+    dl=function(t,L){return L.length?'<section><h3>'+t+'</h3>'+L.map(function(p){return '<button type="button" class="tn-p'+(p.ok?' ok':'')+'" data-cc-pl="'+id+'|'+ccEsc(p.id)+'" aria-pressed="'+p.ok+'"><i aria-hidden="true"></i><span>'+ccEsc(p.t)+(p.dire?'<small>« '+ccEsc(p.dire)+' »</small>':'')+(p.s?'<small>'+ccEsc(p.s)+' s</small>':'')+'</span></button>'}).join('')+'</section>':''},
+    pa=P.filter(function(p){return p.type==='parle'}),mu=P.filter(function(p){return p.type!=='parle'}),
+    ins=s?'<div class="tn-2"><section><h3>'+ccEsc(s.nom)+'</h3>'+tnSchema(s.schema)+tnUl(tnA(s.reglages))+'</section><section><h3>Ton cadre</h3>'+(fc?tnCadre(f.format!=='horizontal'):'<p>Toi en entier, '+(f.format==='horizontal'?'horizontal':'vertical')+', de la tête aux pieds.</p>')+(s.tenue?'<h3>Ta tenue</h3><p>'+ccEsc(s.tenue)+'</p>':'')+'</section></div>':'',
+    fin=l==='a_monter'?'monté':'tourné';
+  return '<div class="tn">'+ccRet()+'<h2>'+ccEsc(ccTitre(i))+'</h2><p class="soft tn-m">'+[x?(x<jourLocal()&&!i.ok?'En retard, prévu le '+jourCourt(x+'T12:00:00'):x<=ccJ0()?'Aujourd\'hui':ccJour(x)):'En réserve',f.sortie,f.format,f.duree].filter(Boolean).map(ccEsc).join(' · ')+'</p>'+
+    (ins?CC_F.pareil?'<details class="tn-d"><summary>Même installation que le précédent : '+ccEsc(s.nom)+'</summary>'+ins+'</details>':ins:'')+
+    (mat.length?'<section><h3>À préparer</h3>'+tnUl(mat)+'</section>':'')+
+    '<div class="tn-l">'+(pr?'<a class="btn" href="'+ccEsc(pr)+'" target="_blank" rel="noopener">Ouvrir le prompteur ↗</a>':'')+tnA(f.liens).filter(function(k){return ccLien(k.url)}).map(function(k){return '<a class="btn ghost" href="'+ccEsc(k.url)+'" target="_blank" rel="noopener">'+ccEsc(k.texte||'Ouvrir')+' ↗</a>'}).join('')+(u?'<a class="btn ghost" href="'+ccEsc(u)+'" target="_blank" rel="noopener">Ouvrir le lien ↗</a>':'')+'</div>'+
+    (i.fiche?'':'<section><h3>'+(l==='a_monter'?'Ce qu\'il faut monter':'Ce que tu fais')+'</h3>'+ccTexte(i.t,ccTitre(i))+(i.quand?'<p class="soft">'+ccEsc(i.quand)+'</p>':'')+'</section>')+
+    (P.length?'<p class="tn-n" role="status">'+n+' plan'+(n>1?'s':'')+' sur '+P.length+'</p><div class="tn-2">'+dl('Tu parles',pa)+dl(fc?'Sans parler, 5 s chacun':'Tes plans, sans parler',mu)+'</div>':'')+
+    (tnA(f.fin).length?'<section><h3>Avant de ranger, regarde</h3>'+tnUl(f.fin)+'</section>':'')+
+    '<div class="tn-l">'+(i.ok?'<p class="tn-ok">C\'est '+fin+'.</p>':'')+(nx?'<button type="button" class="btn'+(i.ok?'':' ghost')+'" data-cc-f="'+nx[0]+'|'+ccEsc(nx[1].id)+'" data-cc-nx="'+(nx[1].fiche&&f.setup===nx[1].fiche.setup?1:'')+'">Suivant : '+ccEsc(ccTitre(nx[1]))+'</button>':'')+'<button type="button" class="btn'+(i.ok||P.length?' ghost':'')+'" data-cc-ok="'+id+'">'+(i.ok?'Remettre à faire':'C\'est '+fin)+'</button></div>'+
+    (sc?'<details class="tn-d"><summary>Voir le script</summary><p class="tn-w">'+ccEsc(sc)+'</p></details>':'')+(i.fiche&&i.t?'<details class="tn-d"><summary>Le texte complet</summary>'+ccTexte(i.t)+'</details>':'')+'</div>'}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#co-contenu [data-cc-f],#co-contenu [data-cc-x]');if(!b||!CC.d)return;
+  if(b.hasAttribute('data-cc-x')){CC_F=null;ccRendu();scrollTo(0,CC_Y);return}
+  var p=b.getAttribute('data-cc-f').split('|');if(!CC_F)CC_Y=scrollY;CC_F={l:p[0],id:p.slice(1).join('|'),pareil:b.getAttribute('data-cc-nx')==='1'};ccRendu();scrollTo(0,0);var t=$('#co-contenu .tn h2');if(t){t.tabIndex=-1;t.focus({preventScroll:true})}});
+/* un geste vise la ligne par son identifiant : il peut être refait tel quel sur une liste relue */
+function ccSur(l,id,g){return function(d){(d[l]||[]).forEach(function(i){if(String(i.id)===id)g(i)})}}
+function ccFait(i,v){i.ok=v;i.fait_le=v?i.fait_le||new Date().toISOString():null}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#co-contenu [data-cc-pl]');if(!b||!CC.d)return;var p=b.getAttribute('data-cc-pl').split('|'),v=b.getAttribute('aria-pressed')!=='true';
+  ccGeste(ccSur(p[0],p[1],function(i){var P=ccPlans(i);P.forEach(function(x){if(x.id===p[2])x.o.ok=x.ok=v});ccFait(i,P.every(function(x){return x.ok})||!!(i.ok&&v))}));
+  var n=$('#co-contenu [data-cc-pl="'+CSS.escape(b.getAttribute('data-cc-pl'))+'"]');if(n)n.focus({preventScroll:true})});
 /* v245 (Leni 09/12) : chaque élément « À regarder ou valider » porte le lien direct de la vidéo (Drive ou Metricool), ouvert d'un geste. Lien obligatoire pour cette liste. */
 function ccLien(u){u=String(u||'').trim();return /^https:\/\//.test(u)?u:''}
 function ccQ(q){q=String(q||'');if(!q)return '';var c=q.length>90?q.slice(0,90).search(/[:.;!?](\s|$)/):-1;return q.length<=90?'<span class="cc-q">'+ccEsc(q)+'</span>':'<details class="cc-qd"><summary>'+ccEsc(c>20?q.slice(0,c):q.slice(0,q.slice(0,80).lastIndexOf(' ')))+'…</summary><p>'+ccEsc(q)+'</p></details>'}
@@ -8522,8 +8609,8 @@ function ccItem(l,i,n){var u=ccLien(i.lien),t=String(i.t||''),sc=String(i.script
   if(t.length>160){var c=t.search(/[.:;!?](\s|$)/),ph=c>8&&c<140;tout='<details class="scr374"><summary>Voir tout</summary><p class="scr374-p">'+ccEsc(t)+'</p></details>';t=t.slice(0,ph?c+1:120).trim()+(ph?'':'…')}
   return '<div class="cc-i'+(i.ok?' fait':'')+'"><button type="button" class="cc-ok" data-cc-ok="'+l+'|'+ccEsc(i.id)+'" aria-label="'+(i.ok?'Remettre à faire':'Marquer fait')+'"></button><div class="cc-t">'+(n?n+'. ':'')+ccEsc(t)+(/^<details/.test(q)?q+tout:tout+q)
   +(u?'<a class="cc-v" data-cc-lien href="'+ccEsc(u)+'" target="_blank" rel="noopener">Voir la vidéo ›</a>':(l==='a_valider'?'<span class="cc-sl" data-cc-sans-lien>Lien pas encore posé par ton stratège contenu</span>':''))+(sc?'<details class="scr374"><summary>Voir le script</summary><pre class="taf-c">'+ccEsc(sc)+'</pre></details>':'')+'</div></div>'}
-document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#co-contenu [data-cc-ok]');if(!b||!CC.d)return;var p=b.getAttribute('data-cc-ok').split('|'),a=CC.d[p[0]]||[];a.forEach(function(i){if(String(i.id)===p[1]){i.ok=!i.ok;i.fait_le=i.ok?new Date().toISOString():null}});ccRendu();ccSauve()});
-document.addEventListener('submit',function(e){var f=e.target.closest&&e.target.closest('#co-contenu [data-cc-aj]');if(!f)return;e.preventDefault();var inp=f.querySelector('[data-cc-t]'),t=inp.value.trim();if(!t||!CC.d)return;var l=f.getAttribute('data-cc-aj'),it={id:'l'+Date.now(),t:t,par:'leni'};(CC.d[l]=CC.d[l]||[]).push(it);ccRendu();ccSauve();toast('Ajouté')});
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#co-contenu [data-cc-ok]');if(!b||!CC.d)return;var p=b.getAttribute('data-cc-ok').split('|'),v;(CC.d[p[0]]||[]).forEach(function(i){if(String(i.id)===p[1])v=!i.ok});ccGeste(ccSur(p[0],p[1],function(i){ccFait(i,v)}))});
+document.addEventListener('submit',function(e){var f=e.target.closest&&e.target.closest('#co-contenu [data-cc-aj]');if(!f)return;e.preventDefault();var inp=f.querySelector('[data-cc-t]'),t=inp.value.trim();if(!t||!CC.d)return;var l=f.getAttribute('data-cc-aj'),it={id:'l'+Date.now(),t:t,par:'leni'};ccGeste(function(d){(d[l]=d[l]||[]).push(it)});toast('Ajouté')});
 window.addEventListener('hashchange',function(){if(location.hash==='#coach-contenu')ccCharge()});if(location.hash==='#coach-contenu')setTimeout(ccCharge,800);
 
 /* ===== v239 RÉGLAGES PAR ÉLÈVE, OBJECTIFS, QUESTIONS DU BILAN, PASTILLES, RETOUR VIDÉO (Leni 09/12, tour E) =====
@@ -11061,17 +11148,19 @@ function taFiche(x){
 function taRendu(box){var x=TA.id&&AF.l.filter(function(z){return z.id===TA.id})[0];
   if(TA.id&&!x){TA.id=null;toast('Cette tâche est déjà faite')}
   if(x){box.innerHTML=taFiche(x);box.hidden=false;document.body.dataset.tasub='fiche';return}
-  var N={};TA_SUB.forEach(function(s){N[s[0]]=taListe(s[0]).length});if(!TA.sub)TA.sub=N.aujourdhui||!TA_SUB.some(function(s){return N[s[0]]})?'aujourdhui':TA_SUB.filter(function(s){return N[s[0]]})[0][0];
+  var N={};TA_SUB.forEach(function(s){N[s[0]]=taListe(s[0]).length});N.contenu+=vaListe().length;if(!TA.sub)TA.sub=N.aujourdhui||!TA_SUB.some(function(s){return N[s[0]]})?'aujourdhui':TA_SUB.filter(function(s){return N[s[0]]})[0][0];
   var c=TA.sub,d=taListe(c),R=c==='aujourdhui'?AF.l.filter(afDu).filter(afRap):[],pt=c==='questions'?[]:AF.l.filter(function(x){return x.statut==='plus_tard'&&taCat(x)===c});AF.ordre=c==='questions'?[]:d.map(function(x){return x.id});
   box.innerHTML='<div class="taf-s" role="tablist">'+TA_SUB.map(function(s){return '<button type="button" role="tab" aria-selected="'+(s[0]===c)+'" data-taf-s="'+s[0]+'">'+s[1]+(N[s[0]]?' <b>'+N[s[0]]+'</b>':'')+'</button>'}).join('')+'</div>'+
-    (c==='questions'?'<p class="soft taf-i">Méthode, setting, contenu… Réponds quand tu as un moment ; la réponse repart au fil qui l\'a posée.</p>':'')+afRapBloc(R)+
+    (c==='questions'?'<p class="soft taf-i">Méthode, setting, contenu… Réponds quand tu as un moment ; la réponse repart au fil qui l\'a posée.</p>':'')+afRapBloc(R)+(c==='aujourdhui'?ccRappel():'')+
     (d.length?'<div class="taf-ls">'+d.map(function(x){return taLigne(x,c!=='questions')}).join('')+'</div>':c==='contenu'&&!pt.length?'':'<p class="soft" style="margin:10px 0 0">'+(c==='questions'?'Aucune question en attente.':'Rien à faire ici.')+'</p>')+
     (pt.length?'<details style="margin-top:12px"><summary class="eyebrow" style="cursor:pointer">Plus tard · '+pt.length+'</summary><div class="taf-ls">'+pt.map(function(x){return taLigne(x,false)}).join('')+'</div></details>':'');
   box.hidden=false;document.body.dataset.tasub=c||'';
   /* le plan de contenu se range sous sa liste */
   if(c==='contenu'){essaieMuet(ccCharge);var cc=$('#co-contenu');if(cc&&cc.previousElementSibling!==box)box.after(cc)}}
+/* v471 : un jour de tournage s'annonce ici et mène à sa liste */
+function ccRappel(){essaieMuet(ccCharge);var n=ccAuj().filter(function(a){return !a.i.ok}).length;return n?'<div class="taf-r cc-rp"><button type="button" class="taf-o" data-taf-s="contenu" data-cc-auj><span><b>'+n+' contenu'+(n>1?'s':'')+' à tourner ou à monter aujourd\'hui</b><small>Une page par contenu : installation, plans, prompteur</small></span><i aria-hidden="true">›</i></button></div>':''}
 function afQuestions(){var b=$('#co-questions');if(b)b.hidden=true}
-document.addEventListener('click',function(e){if(MOI.role!=='coach'||!e.target.closest)return;var s=e.target.closest('[data-taf-s]');if(s){TA.sub=s.getAttribute('data-taf-s');TA.id=null;afaireAffiche();return}
+document.addEventListener('click',function(e){if(MOI.role!=='coach'||!e.target.closest)return;var s=e.target.closest('[data-taf-s]');if(s){if(s.hasAttribute('data-cc-auj')){CC_S='auj';CC_F=null;ccRendu()}TA.sub=s.getAttribute('data-taf-s');TA.id=null;afaireAffiche();return}
   var o=e.target.closest('[data-taf]');if(o){TA.id=o.getAttribute('data-taf');afaireAffiche();scrollTo(0,0);return}
   if(e.target.closest('[data-taf-x]')){TA.id=null;afaireAffiche();return}
   var l=e.target.closest('[data-taf-lien]');if(l){try{navigator.clipboard.writeText(taLien(l.getAttribute('data-taf-lien'))).then(function(){toast('Lien copié')},function(){toast('Copie impossible')})}catch(z){toast('Copie impossible')}}});
@@ -11547,27 +11636,6 @@ function mi370Pose(){var n=CPP.node,x=cppX();if(!n||!x||x.moi||MOI.role!=='coach
 function bi370Vide(){var n=CPP.node,x=cppX();if(!n||!x||MOI.role!=='coach')return;var cb=$('.cpp-cb[data-cpp-p="bilan"]',n)||$('[data-cpp-p="bilan"]',n);if(!cb)return;var o=$('.bi370v',cb),vide=!(x._bi||[]).length;
   if(!vide){if(o)o.remove();return}if(o)return;
   cb.insertAdjacentHTML('afterbegin','<div class="card bi370v"><h3 style="margin:0 0 6px">'+(x.moi?'Tu n\u2019as pas encore envoyé de bilan':'Pas encore de bilan reçu')+'</h3><p class="soft" style="margin:0 0 10px">'+(x.moi?'Remplis-le dans ton espace athlète, onglet Ma semaine. Il arrive ici dès qu\u2019il est envoyé.':esc(x.prenom||'L\u2019élève')+' n\u2019a encore envoyé aucun bilan depuis l\u2019app.')+'</p>'+(x.moi?'<button type="button" class="btn small" data-athlete>Remplir mon bilan</button>':'')+'</div>')}
-/* v371 (Leni 18/12) : Tournages à la salle = un exercice par ligne, ses plans en sous-cases ; l'exercice se coche tout seul quand tous ses plans sont faits ; « Déjà filmé » replié ; s-ex-00 = consignes sans case. */
-var CC371_DF='Déjà filmé (Reel ou rushs)';
-function cc371Plans(i){return Array.isArray(i&&i.plans)?i.plans:[]}
-function cc371Item(i,n){var pl=cc371Plans(i),f=pl.filter(function(x){return x&&x.ok}).length;
-  var h=ccItem('salle',i,n);
-  if(!pl.length)return h;
-  var sub='<div class="cc371-pl">'+pl.map(function(x,k){return '<button type="button" class="cc371-p'+(x.ok?' ok':'')+'" data-cc-pl="salle|'+ccEsc(i.id)+'|'+k+'" aria-pressed="'+(x.ok?'true':'false')+'"><span class="cc371-c"></span>'+ccEsc(x.t||('Plan '+(k+1)))+'</button>'}).join('')+'</div><span class="cc371-n">'+f+'/'+pl.length+' plans</span>';
-  return h.replace(/<\/div><\/div>$/,sub+'</div></div>')}
-function cc371Salle(a){var h='',tete=a.filter(function(i){return i.id==='s-ex-00'})[0],r=a.filter(function(i){return i.id!=='s-ex-00'});
-  var df=r.filter(function(i){return i.ok&&i.quand===CC371_DF}),fa=r.filter(function(i){return i.ok&&i.quand!==CC371_DF}),af=r.filter(function(i){return !i.ok});
-  if(tete)h+='<div class="cc371-tete" data-cc-tete>'+(ccEsc(tete.t).length>160?'<details class="scr374"><summary><b>Consignes du tournage</b></summary><p class="scr374-p">'+ccEsc(tete.t)+'</p></details>':'<b>'+ccEsc(tete.t)+'</b>')+(tete.quand?'<span class="cc-q">'+ccEsc(tete.quand)+'</span>':'')+'</div>';
-  if(!af.length)h+='';
-  h+=cc376Groupes('salle',af,function(i){return i.groupe||i.quand||'Autres'},cc371Item);
-  if(fa.length){h+='<details><summary class="cc-n" style="cursor:pointer">Fait ('+fa.length+')</summary>';fa.forEach(function(i){h+=cc371Item(i,0)});h+='</details>'}
-  if(df.length){h+='<details data-cc-df><summary class="cc-n" style="cursor:pointer">Déjà filmé ('+df.length+')</summary>';df.forEach(function(i){h+=cc371Item(i,0)});h+='</details>'}
-  return {h:h,n:af.length}}
-document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#co-contenu [data-cc-pl]');if(!b||!CC.d)return;e.stopPropagation();
-  var p=b.getAttribute('data-cc-pl').split('|'),a=CC.d[p[0]]||[],k=+p[2];
-  a.forEach(function(i){if(String(i.id)!==p[1])return;var pl=cc371Plans(i);if(!pl[k])return;pl[k].ok=!pl[k].ok;var tous=pl.every(function(x){return x&&x.ok});
-    if(tous&&!i.ok){i.ok=true;i.fait_le=new Date().toISOString()}else if(!tous&&i.ok){i.ok=false;i.fait_le=null}});
-  ccRendu();ccSauve()},true);
 /* v371 (Leni 18/12 14 h 51, capture : « l'onglet Ma semaine donne sur la nutrition aussi ») : un changement d'onglet ne doit jamais attendre la fin d'une saisie (v348). Si une case de quantité de la Nutrition gardait le focus (iPhone), le rendu de Ma semaine était remis à plus tard et la page restait sur la Nutrition sous le titre « Ma semaine ». Nouvel onglet = on quitte la case et on redessine tout de suite. */
 var SU_ONG371='?';
 /* v373 (Leni 18/12 19 h 52 : « les vocaux dans la discussion, ça bug ») : les 3 vocaux envoyés à Maxime ce soir pesaient ~1 Ko par seconde (contre ~16 Ko/s d'habitude) : enregistrés sans son (micro absent ou mauvaise entrée, ex. Mac mini sans micro). On mesure le son pendant l'enregistrement : jauge visible, et si rien n'a été capté, le vocal n'est pas gardé et l'app le dit (avec le nom du micro utilisé). */
@@ -11594,19 +11662,13 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
    Un élément « À lire avant » (ou id …-00) s'affiche en consignes repliées, sans case. */
 var CC376_O={};
 function cc376Cle(l,g){return l+'|'+g}
-function cc376Groupes(l,af,gf,itemF,fus){var G=[],M={};ccTri(af,l).forEach(function(i){var g=String(gf(i)).replace(/^\d+\.\s*/,'');if(!M[g]){M[g]=[];G.push(g)}M[g].push(i)});
+function cc376Groupes(l,af,gf,itemF,fus){var G=[],M={};ccTri(af,l).forEach(function(i){var g=String(gf(i)).replace(/^\d+(\s*(bis|ter))?\.\s*/,'');if(!M[g]){M[g]=[];G.push(g)}M[g].push(i)});
   if(fus){var S=G.filter(function(g){return M[g].length===1&&g!=='Voix off'});if(S.length>1){var A=[];S.forEach(function(g){A=A.concat(M[g]);delete M[g]});G=G.filter(function(g){return M[g]});if(M[fus])M[fus]=M[fus].concat(A);else{M[fus]=A;G.push(fus)}}}
   var n=0,h='<div class="cc-2">';
   G.forEach(function(g){var k=cc376Cle(l,g),ouv=!!CC376_O[k],dt=M[g].map(function(i){return ccDate(i,l)}).filter(Boolean).sort()[0];var Q=M[g].map(function(i){return i.quand||''}),u=Q.every(function(q){return q===Q[0]});h+='<details class="cc376-g'+(u?' cc376-u':'')+'" data-cc376="'+ccEsc(k)+'"'+(ouv?' open':'')+'><summary><span>'+ccEsc(g)+(dt&&(dt<=jourLocal()||!/\d\/\d\d/.test(g))?'<small>'+ccQuand(dt)+'</small>':'')+'</span><b>'+M[g].length+'</b></summary>';M[g].forEach(function(i){h+=itemF(i,++n)});h+='</details>'});return h+'</div>'}
 document.addEventListener('toggle',function(e){var d=e.target;if(!d||!d.matches||!d.matches('#co-contenu details.cc376-g'))return;CC376_O[d.getAttribute('data-cc376')]=d.open},true);
 function cc376Tete(i){return i&&(/(^|-)m?00$/.test(String(i.id))||i.quand==='À lire avant')}
 function cc376Gm(i){return i.groupe||(/voix off/i.test((i.t||'')+' '+(i.quand||''))?'Voix off':(i.quand||'Autres'))}
-function cc376Maison(a){var h='',T=a.filter(function(i){return cc376Tete(i)&&!i.ok}),r=a.filter(function(i){return !cc376Tete(i)}),af=r.filter(function(i){return !i.ok}),fa=r.filter(function(i){return i.ok});
-  T.forEach(function(t){h+='<div class="cc371-tete" data-cc-tete><details class="scr374"><summary><b>'+ccEsc(t.quand&&t.quand!=='À lire avant'?t.quand:'À lire avant')+'</b></summary><p class="scr374-p">'+ccEsc(t.t)+'</p></details></div>'});
-  if(!af.length)h+='';
-  h+=cc376Groupes('maison',af,cc376Gm,function(i,n){return ccItem('maison',i,n)},'Autres tournages');
-  if(fa.length){h+='<details><summary class="cc-n" style="cursor:pointer">Fait ('+fa.length+')</summary>';fa.forEach(function(i){h+=ccItem('maison',i,0)});h+='</details>'}
-  return {h:h,n:af.length}}
 /* v378 (Leni 19/12 11 h 36 : « faut obliger à renseigner un lieu de séance la première fois ») : pas de série validée ni de séance terminée sans salle.
    Le champ Lieu est pré-rempli avec la salle habituelle (csLieuHab) ; s'il est vide, il est signalé et ✓ / Terminer demandent d'abord la salle. Les séries ne partent donc plus jamais sans lieu. */
 function cs378Vide(){var c=csCours();return !!(c&&c.exos&&!String(c.lieu||'').trim())}
@@ -12917,9 +12979,9 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
 /* v416 : anciens noms d'exercices, élève par élève quand sa page est ouverte, communs à tous sinon */
 function exa416(em){var L=CO.l||[];if(em)L=L.filter(function(x){return x.email===em});exaPose([].concat.apply([],L.map(function(x){return (x._pg||[]).map(function(p){return p.email?p:Object.assign({email:x.email},p)})})))}
 /* ===== v420 (Leni 22/12 : « pour valider les scripts, mets ça dans l'application, je ferai tous les trucs à valider pour le contenu d'un coup ») =====
-   Cartes a_faire avec extra.valider = true : réunies dans « Contenu à valider » (Aujourd'hui et Tâches), script ouvert en entier, sans tenir compte de leur date.
+   Cartes a_faire avec extra.valider = true : réunies dans Contenu, onglet « À valider », script ouvert en entier, sans tenir compte de leur date.
    Elles sortent de la liste par priorité et de la pastille. Réponse : « Je valide » (ou les boutons propres à la carte) et un champ pour les changements, gardé en brouillon sur l'appareil. */
-var VA={o:false,n:{}};try{VA.n=JSON.parse(localStorage.getItem('lf-va-n')||'{}')||{}}catch(x){}
+var VA={n:{}};try{VA.n=JSON.parse(localStorage.getItem('lf-va-n')||'{}')||{}}catch(x){}
 function vaEst(x){return !!(x&&x.extra&&x.extra.valider===true)}
 function vaListe(){return AF.l.filter(function(x){return vaEst(x)&&x.statut==='attente'}).sort(afTri)}
 function vaTexte(t){var P=String(t||'').split(/(?:^|\s)(?=\d{1,2}\)\s)/).map(function(x){return x.trim()}).filter(Boolean),re=/^\d{1,2}\)\s*/,intro=P.length&&!re.test(P[0])?P.shift():'';
@@ -12929,9 +12991,11 @@ function vaRep(x){var o=Array.isArray(x.options)?x.options:[],id=esc(x.id);
 function vaLiens(x){var e=x.extra||{},L=[];if(e.lien&&/^https:\/\//.test(e.lien))L.push({texte:e.lien_texte||'Ouvrir',url:e.lien});(Array.isArray(e.liens)?e.liens:[]).forEach(function(k){if(k&&/^https:\/\//.test(k.url))L.push(k)});
   return L.length?'<div class="row">'+L.map(function(k){return '<a class="btn ghost small" href="'+esc(k.url)+'" target="_blank" rel="noopener">'+esc(k.texte||'Ouvrir')+' ↗</a>'}).join('')+'</div>':''}
 function vaCarte(x,o){var e=x.extra||{};return '<article class="af va" data-vac="'+esc(x.id)+'"><details'+(o===false?'':' open')+'><summary><h4>'+esc(String(x.titre||'').replace(/^À valider\s*:\s*/i,'').replace(/^./,function(c){return c.toUpperCase()}))+'</h4></summary><small>'+[x.echeance?esc(jourFr(x.echeance)):'',esc(e.temps||''),esc(x.fil||'')].filter(Boolean).join(' · ')+'</small>'+vaTexte(x.contexte)+(x.reco?'<p class="reco"><b>Reco :</b> '+afLiens(esc(x.reco))+'</p>':'')+(e.copier?'<p class="va-t">'+afLiens(esc(e.copier))+'</p>':'')+vaLiens(x)+vaRep(x)+'</details></article>'}
-function vaRendu(){var b=$('#co-valider');if(!b)return;var L=MOI.role==='coach'&&AF.ok?vaListe():[];if(!L.length){b.hidden=true;b.innerHTML='';return}
+function vaRendu(){if(!CC.d)return vaPose();var n=MOI.role==='coach'&&AF.ok?vaListe().length:0;if(n!==CC.va&&!CC_F)ccRendu();else vaPose()}
+/* v471 (Leni 23/12 : « pourquoi contenu à valider est tout seul au-dessus ? ») : les textes à valider vivent dans Contenu, onglet « À valider », avant les vidéos à regarder */
+function vaPose(){var b=$('#co-valider');if(!b)return;var L=MOI.role==='coach'&&AF.ok?vaListe():[];if(!L.length){b.hidden=true;b.innerHTML='';return}
   if(VA.c&&!L.some(function(x){return x.id===VA.c}))VA.c=null;
-  b.innerHTML='<details'+(VA.o?' open':'')+'><summary class="eyebrow">Contenu à valider · '+L.length+'</summary><div class="va-2">'+L.map(function(x,i){return vaCarte(x,VA.c?VA.c===x.id:!i)}).join('')+'</div></details>';b.hidden=false;$('details',b).addEventListener('toggle',function(){VA.o=this.open})}
+  b.innerHTML='<h3 class="cc-h">Textes et choix à valider · '+L.length+'</h3><p class="soft cc-ex">Tu réponds, le suivant s\'ouvre tout seul.</p><div class="va-2">'+L.map(function(x,i){return vaCarte(x,VA.c?VA.c===x.id:!i)}).join('')+'</div>';b.hidden=false}
 /* v445 : une carte ouverte à la fois ; la suivante s'ouvre dès qu'une réponse part */
 document.addEventListener('toggle',function(e){var d=e.target;if(!d||!d.matches||!d.matches('#co-valider .va>details')||!d.open)return;VA.c=d.parentNode.getAttribute('data-vac');$$('#co-valider .va>details[open]').forEach(function(x){if(x!==d)x.open=false})},true);
 /* la fiche ouverte par son lien direct garde les mêmes réponses que le bloc */
