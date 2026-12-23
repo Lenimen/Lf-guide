@@ -1,11 +1,11 @@
--- v469 (Leni 22/12) : l'élève pose sa pause lui-même, dans son quota de 4 semaines ; symptômes facultatifs dans le bilan.
+-- v469 (Leni 22/12) : l'élève pose sa pause lui-même, dans son quota de 4 semaines par période de 6 mois (v470) ; symptômes facultatifs dans le bilan.
 alter table public.bilans add column if not exists malade jsonb;
 alter table public.bilans drop constraint if exists bilans_malade_forme;
 alter table public.bilans add constraint bilans_malade_forme check (malade is null or (jsonb_typeof(malade)='object' and length(malade::text)<200));
 
 create or replace function public.lf_pause_pose(p_du date, p_sem int, p_mot text default null) returns jsonb
 language plpgsql security definer set search_path to 'public' as $f$
-declare em text := lower(auth.jwt()->>'email'); e eleves%rowtype; l jsonb; u int; j date := (now() at time zone 'Europe/Brussels')::date; se boolean; g jsonb; d int;
+declare em text := lower(auth.jwt()->>'email'); e eleves%rowtype; l jsonb; u int; j date := (now() at time zone 'Europe/Brussels')::date; se boolean; g jsonb; d int; np int;
 begin
   if em is null then raise exception 'non connecté' using errcode='42501'; end if;
   select * into e from eleves where email=em and actif for update;
@@ -14,7 +14,11 @@ begin
   l := case when jsonb_typeof(e.reglages->'pauses')='array' then e.reglages->'pauses' else '[]'::jsonb end;
   if p_du is null or p_sem is null or p_sem<1 or p_sem>4 then raise exception 'durée' using errcode='22023'; end if;
   if p_du<j or e.date_debut is null or e.date_debut>p_du or (not se and p_du>=e.date_debut+7*coalesce(e.duree_sem,26)) then raise exception 'date' using errcode='22023'; end if;
+  -- 4 semaines par période de 6 mois (182 jours) depuis le début ; les semaines ajoutées par une pause n'ouvrent pas une nouvelle période
   select coalesce(sum((p->>'sem')::int),0) into u from jsonb_array_elements(l) p where p->>'sem' ~ '^\d{1,2}$';
+  np := case when se then 99 else greatest(1,ceil((coalesce(e.duree_sem,26)-u)/26.0)::int) end;
+  select coalesce(sum((p->>'sem')::int),0) into u from jsonb_array_elements(l) p where p->>'sem' ~ '^\d{1,2}$' and p->>'du' ~ '^\d{4}-\d\d-\d\d$'
+    and greatest(0,least(np-1,((p->>'du')::date-e.date_debut)/182)) = greatest(0,least(np-1,(p_du-e.date_debut)/182));
   if u+p_sem>4 then raise exception 'quota' using errcode='22023'; end if;
   if exists(select 1 from jsonb_array_elements(l) p where p->>'du' ~ '^\d{4}-\d\d-\d\d$' and p->>'sem' ~ '^\d{1,2}$'
     and (p->>'du')::date < p_du+7*p_sem and p_du < (p->>'du')::date+7*(p->>'sem')::int) then raise exception 'chevauche' using errcode='22023'; end if;
