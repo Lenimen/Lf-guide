@@ -1252,6 +1252,7 @@ body.clair:not([data-role=coach]),body.clair.apercu{--carte:#F4EEE1;--carte-2:#F
 .su-hist>summary::after{content:'';width:7px;height:7px;border-right:2px solid var(--doux);border-bottom:2px solid var(--doux);transform:rotate(45deg);margin:-4px 4px 0 auto;transition:transform .2s}
 .su-hist[open]>summary::after{transform:rotate(-135deg);margin-top:4px}
 @media(max-width:480px){.top:has(#retour:not([hidden])) > img{display:none}.brand small.ong{font-size:15px!important;letter-spacing:0}}
+/* v484 : sur les pages du menu, sans flèche, le titre garde toute la place (pas de logo sur téléphone) */@media(max-width:480px){body:is(.suivi,.athlete) .top>img{display:none}}
 /* v466 : à l'étroit, c'est le prénom qui se raccourcit, pas le titre de la page */
 @media(max-width:480px){body[data-role=eleve] .top>.pill{flex:0 50 auto;min-width:44px;overflow:hidden;text-overflow:ellipsis}}
 .pg-v13>div{grid-template-columns:minmax(0,10.5em) minmax(0,1fr) 26px}.pg-v13 span{white-space:normal;overflow:visible}
@@ -8502,7 +8503,9 @@ var NIV1=['accueil','appel','demarrer','formation','ressources','coach'];
 var PARENT={prepa:'accueil',paiements:'accueil',guides:'accueil',contact:'accueil',connexion:'accueil',notifs:'accueil',parametres:'notifs',bikini:'ressources',echauffement:'ressources',mobilite:'ressources',parrainage:'ressources'};
 var PILE=[];
 function sousEtat(v){if(v==='coach')return coSousRetour();if(v==='suivi'){var r=$('#cs [data-cs-reduire]'),cs=$('#cs');return r&&cs&&cs.offsetParent!==null?r:null}var sel={formation:'#lfa-home',appel:'#rdv-back'}[v],b=sel&&$(sel);return b&&b.offsetParent!==null?b:null}
-function majRetour(){var v=document.body.dataset.vue;$('#retour').hidden=(NIV1.indexOf(v)>=0||v==='guides'&&!aAcces())&&!sousEtat(v)}
+/* v484 (Leni 24/12 : « Le bouton retour en haut a gauche il sert a rien si dans le menu en lui meme ») : pas de flèche sur une page qui est dans le menu du bas (Messages, Séance, Nutrition, Ma semaine, Formation) ; un onglet masqué la garde. */
+function surMenu(){var h=location.hash||'#accueil';return $$('.tabs a[data-tab]').some(function(a){return a.getAttribute('href')===h&&a.getClientRects().length>0})}
+function majRetour(){var v=document.body.dataset.vue;$('#retour').hidden=(NIV1.indexOf(v)>=0||v==='guides'&&!aAcces()||surMenu())&&!sousEtat(v)}
 function parentDe(v){if(FICHES[v])return 'ressources';if(OUTILS[v])return ($('#outil-back').getAttribute('href')||'#guides').slice(1);return PARENT[v]||TAB_DE[v]||'accueil'}
 function retour(){
   var v=document.body.dataset.vue,s=sousEtat(v);
