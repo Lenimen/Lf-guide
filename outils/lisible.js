@@ -27,6 +27,7 @@ function mesure(opt){
   /* photos : copie de la page au moment du défaut (sans les scripts), que outils/lisible-photos.js affiche ensuite pour la regarder */
   const photo=(d,e,mode,k,cadre)=>{const n=mode+' '+k.replace(/\d+/g,'0'),V=window.__LISP=window.__LISP||new Set();if(V.has(n))return;V.add(n);e.setAttribute('data-lis','1');const c=d.documentElement.cloneNode(true);e.removeAttribute('data-lis');c.querySelectorAll('script,iframe').forEach(x=>x.remove());
     console.debug('LISPHOTO '+JSON.stringify({n:n,l:cadre?390:innerWidth,h:'<!doctype html>'+c.outerHTML}))};
+  const APPLI=!!document.getElementById('v-accueil');
   const doc=(d,mode,cadre)=>{const w=d.defaultView,G=new Map(),cs=e=>{let v=G.get(e);if(!v)G.set(e,v=w.getComputedStyle(e));return v};
     const st=d.createElement('style');st.textContent='*,*::before,*::after{transition:none!important}';d.head.appendChild(st);
     const base=mode==='clair'?[235,227,208,1]:[25,46,51,1];
@@ -47,6 +48,9 @@ function mesure(opt){
       if(vu){const r=e.getBoundingClientRect();if(r.width<2||r.height<2)continue}
       if(e.disabled||e.closest('[disabled],[aria-disabled=true]'))continue;
       if(parseFloat(s.fontSize)<1)continue;
+      /* v487 (règle de Leni, 11/12, 12/12, redite le 24/12) : côté élève, une action n'est jamais un texte souligné ni un simple texte. Sorties discrètes permises : Passer, Se déconnecter, Signaler un bug */
+      if(vu&&!cadre&&APPLI&&B.dataset.role!=='coach'){const c=e.closest('button,[role=button],summary,a.lien[href^="#"]');if(c&&!c.matches('#vs-passer,#bug-btn,[data-deco],[data-cs-passe]')){let u='';for(let x=e;;x=x.parentElement){if(/underline/.test(cs(x).textDecorationLine))u='texte souligné';if(x===c)break}
+        const z=cs(c);if(!u&&c.classList.contains('lien')&&!parseFloat(z.borderTopWidth)&&P(z.backgroundColor)[3]<.05)u='texte seul';if(u){const k=chemin(c);if(!vus.has(u+k)){vus.add(u+k);out.push({m:mode,s:u,r:0,k:k,t:t.replace(/\s+/g,' ').slice(0,50),v:B.dataset.role+' '+location.hash,c:u,h:0})}}}}
       let op=1;for(let x=e;x;x=x.parentElement){const o=+cs(x).opacity;if(o<1&&cs(x).animationName==='none'&&!(x.closest('#ja-colle')))op*=o}/* une apparition en cours compte comme finie ; #ja-colle : la barre des calories apparaît au fil du défilement, on la mesure pleine */if(op<.35)continue;/* effacé exprès */
       if((s.webkitTextFillColor||'').replace(/\s/g,'')==='rgba(0,0,0,0)')continue;
       const cc=ps?w.getComputedStyle(e,ps):s,co=P(svg?(s.fill==='none'?s.stroke:s.fill):cc.color).slice();co[3]*=op*(ps?+cc.opacity:1);
@@ -57,7 +61,6 @@ function mesure(opt){
       if(r<seuil){const k=(cadre?cadre+' ':'')+chemin(e)+(ps||''),u=k+'|'+t.slice(0,20);if(vus.has(u))continue;vus.add(u);if(opt.photos)photo(d,e,mode,k,cadre);out.push({m:mode,r:+r.toFixed(2),k:k,t:t.replace(/\s+/g,' ').slice(0,50),v:B.dataset.role+' '+location.hash,c:'texte '+co.map((x,i)=>i<3?Math.round(x):+x.toFixed(2)).join(',')+' sur '+bg.slice(0,3).map(Math.round).join(','),h:vu?0:1})}}
     st.remove()};
   const av=B.classList.contains('clair'),pose=c=>{B.classList.toggle('clair',c);try{if(window.outilTheme)outilTheme()}catch(e){}};
-  const APPLI=!!document.getElementById('v-accueil');
   for(const c of APPLI?[av,!av]:[!!opt.clair]){if(APPLI&&c!==B.classList.contains('clair'))pose(c);const m=c?'clair':'sombre';doc(document,m,'');
     document.querySelectorAll('iframe:not(.html2canvas-container)').forEach(f=>{try{const d=f.contentDocument;if(d&&d.body&&d.head&&f.getClientRects().length)doc(d,m,'['+((f.getAttribute('src')||f.id||'cadre').split('?')[0]+(f.contentWindow.location.pathname||'')).slice(-40)+']')}catch(e){}})}
   if(APPLI&&B.classList.contains('clair')!==av)pose(av);
