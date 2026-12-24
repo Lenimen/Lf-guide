@@ -1499,7 +1499,7 @@ body.en13-glisse,body.en13-glisse *{cursor:grabbing!important;-webkit-user-selec
 .cpp [data-cpp-mg] .mg-av,.cpp [data-cpp-mg] [data-mg-liste],.cpp [data-cpp-mg] .mg-nom .ic{display:none}.cpp [data-cpp-mg] .mg-nom{pointer-events:none}
 body.cpp-ouvert{overflow:hidden}
 /* v232 contournement iOS 26 (bug WebKit 297779) : après le clavier, la barre du bas et les éléments collés en bas restaient au milieu de l'écran. --ios-dy les replace. */
-.tabs,.cs-flot,.toast,.rec-barre{translate:0 var(--ios-dy,0px)}
+.tabs,.cs-flot,.cs-repos,#exq-re,.toast,.rec-barre{translate:0 var(--ios-dy,0px)}
 body.cpp-ouvert .view,body.cpp-ouvert .view>*,body.cpp-ouvert #v-coach,body.cpp-ouvert #co-list,body.cpp-ouvert main{animation:none!important;transform:none!important;filter:none!important;contain:none!important;container-type:normal!important;will-change:auto!important}
 .cpp .pg-e{grid-template-columns:repeat(4,minmax(0,1fr))}
 .cpp .pg-e .pg-f:has([data-pe=s]),.cpp .pg-e .pg-f:has([data-pe=int]),.cpp .pg-e .pg-f:has([data-pe=r]),.cpp .pg-e .pg-f:has([data-pe=rep]){grid-column:span 2}
@@ -2483,10 +2483,11 @@ body:has(>.cons-m) #bi-pb,body:not([data-role=coach]) #bi-pb{display:none!import
 .iu-pop #co-form{border:0;padding:0;background:none;box-shadow:none;margin:0}.iu-pop #co-form>.eyebrow{display:none}
 dialog.iu-pop:not([open]){display:none!important}dialog.iu-pop[open]{display:block!important}.iu-pop .stack,.iu-pop>.card{margin:0}
 .iu-pop .ja-ed{border:0!important;padding:0!important;margin:0!important;background:none!important}.iu-pop .ja-ed>b:first-child,.iu-pop .bpg>b:first-child{display:none}.iu-pop .cs-opt{border:0!important;padding:0!important;margin:0!important;background:none!important}.iu-pop .cpf-b{padding:0!important}.iu-pop .cg-d{padding:0}.iu-pop .jm-p{border:0;padding:0;margin:0}.iu-pop .nj-note>span:first-child{display:none}.iu-pop .nj-note textarea{min-height:120px;width:100%;box-sizing:border-box}.iu-pop .bpg,.iu-pop .pgv{border:0;padding:0;margin:0;background:none;box-shadow:none}.iu-pop .pgv>:is(h3,.pgv-h){display:none}
-dialog.iu-pop{border:1px solid var(--filet);border-radius:18px;padding:18px;width:min(480px,calc(100vw - 24px));max-width:none;max-height:min(720px,calc(100dvh - 48px));overflow:auto;overscroll-behavior:contain;box-sizing:border-box;background:var(--carte);color:var(--creme)}dialog.iu-pop::backdrop{background:rgba(0,0,0,.5)}
-.iu-ph{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 8px}.iu-ph h2{font-size:20px;margin:0;outline:0}.iu-ph button{flex:none;display:grid;place-items:center;width:40px;height:40px;border:1px solid var(--filet);border-radius:50%;background:none;color:inherit;cursor:pointer}
+dialog.iu-pop{border:1px solid var(--filet);border-radius:18px;padding:18px;width:min(480px,calc(100vw - 24px));max-width:none;max-height:min(720px,calc(100dvh - 48px),calc(100% - 48px));overflow:auto;overscroll-behavior:contain;box-sizing:border-box;background:var(--carte);color:var(--creme)}/* v486 : le voile couvre tout l'écran même si l'iPhone se croit encore clavier ouvert */dialog.iu-pop::backdrop{background:rgba(0,0,0,.6);inset:-60vh 0}
+/* v486 (Leni 24/12 : « le pop-up de ce que je dois filmer n'en est pas vraiment un ») : le titre et la croix restent visibles quand on descend */.iu-ph{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:-18px -18px 8px;padding:14px 18px 8px;position:sticky;top:-18px;z-index:5;background:inherit}.iu-ph h2{font-size:20px;margin:0;outline:0}.iu-ph button{flex:none;display:grid;place-items:center;width:40px;height:40px;border:1px solid var(--filet);border-radius:50%;background:none;color:inherit;cursor:pointer}
 dialog.iu-pop .card{border:0;padding:0;margin:0;background:none;box-shadow:none}dialog.iu-pop .card>.eyebrow:first-child{display:none}
-@media(max-width:600px){dialog.iu-pop{margin:auto auto 0;width:100vw;border-width:1px 0 0;border-radius:20px 20px 0 0;max-height:calc(100dvh - 56px);padding-bottom:calc(env(safe-area-inset-bottom) + 18px)}}
+@media(max-width:600px){dialog.iu-pop{margin:auto auto 0;width:100vw;border-width:1px 0 0;border-radius:20px 20px 0 0;max-height:min(calc(100dvh - 56px),calc(100% - 56px));padding-bottom:calc(env(safe-area-inset-bottom) + 18px)}}
+@media(max-width:600px){html.ios-dec dialog.iu-pop{top:auto;bottom:calc(-1*var(--ios-dy,0px));margin:0 auto}}
 @media(prefers-reduced-motion:no-preference){dialog.iu-pop.neuf{animation:iuP .2s ease-out}@keyframes iuP{from{transform:translateY(24px);opacity:0}}}
 /* Ma journée : une ligne par mesure, les curseurs dégradés restent */
 #su-jour{gap:0}#su-jour .sj-st{flex-wrap:nowrap;padding:7px 0;gap:8px}#su-jour .sj-st>span{flex:1 1 auto;font-size:15px}#su-jour .sj-st>div{flex:none;margin:0}#su-jour .sj-st input{width:64px;padding:0 4px}#su-jour .sj-st select{flex:none;width:auto;max-width:170px}
@@ -2630,7 +2631,7 @@ body[data-cosec=taches][data-tasub=contenu]:has(#co-contenu>.tn) #co-afaire{disp
 .tn-l{display:grid;gap:10px;margin-top:18px}.tn-l:empty{display:none}@media(min-width:760px){.tn-l{display:flex;flex-wrap:wrap}}.tn-l .btn{white-space:normal;text-align:center}.tn-ok{font-weight:700;font-size:18px;flex-basis:100%}
 .tn-n{font-weight:700;font-size:18px;margin:22px 0 0!important}.tn-p{all:unset;box-sizing:border-box;cursor:pointer;display:flex;gap:14px;align-items:center;width:100%;min-height:56px;padding:9px 0;border-top:1px solid var(--filet);line-height:1.4}.tn-p:focus-visible{outline:2px solid currentColor;outline-offset:2px;border-radius:8px}.tn-p i{flex:none;width:28px;height:28px;box-sizing:border-box;border:2px solid currentColor;border-radius:8px;display:grid;place-items:center}.tn-p.ok i::after{content:"";width:7px;height:13px;border:solid currentColor;border-width:0 3px 3px 0;transform:translateY(-2px) rotate(45deg)}.tn-p.ok span{text-decoration:line-through;opacity:.76}.tn-p small{display:block;font-size:14px;margin-top:2px}
 .cc-mi,.tn .cc-mi{display:inline-block;width:1.15em;height:1.15em;padding:0;border:0;border-radius:0;background:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;vertical-align:-.2em;margin:0 .4em 0 0}.cc-mi rect{fill:currentColor}.vo-p{font-size:19px;align-items:flex-start}.vo-p.ok span{text-decoration:none}.vo-p small{margin:0 0 2px;color:var(--doux)}.vo-n{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}.vo-n code{font-size:17px;font-weight:600;overflow-wrap:anywhere}
-.tn-d{margin-top:16px;border-top:1px solid var(--filet);padding-top:10px}.tn-d summary{cursor:pointer;min-height:32px;font-weight:600}.tn-w{white-space:pre-line}.tn-o{margin:8px 0 0;padding-left:26px}.tn-o li{margin:8px 0;line-height:1.45}.tn-a{margin:8px 0 12px;font-size:20px;line-height:1.35;font-weight:600}
+.tn-d{margin-top:16px;border-top:1px solid var(--filet);padding-top:10px}.tn-d summary{cursor:pointer;min-height:44px;font-weight:600;display:flex;align-items:center;gap:8px;list-style:none}.tn-d summary::-webkit-details-marker{display:none}.tn-d summary>.soft{margin-left:auto;font-weight:400}.tn-d summary::after{content:'';flex:none;width:7px;height:7px;margin:-4px 5px 0 auto;border-right:2px solid var(--doux);border-bottom:2px solid var(--doux);transform:rotate(45deg);transition:transform .2s}.tn-d summary:has(>.soft)::after{margin-left:4px}.tn-d[open]>summary::after{transform:rotate(-135deg);margin-top:4px}.tn-w{white-space:pre-line}.tn-o{margin:8px 0 0;padding-left:26px}.tn-o li{margin:8px 0;line-height:1.45}.tn-a{margin:8px 0 12px;font-size:20px;line-height:1.35;font-weight:600}
 /* étirements : photos recadrées sur le mouvement, sans le grand vide noir du haut */
 #fiche-body .et-f img{aspect-ratio:3/4;object-position:50% 100%}#fiche-body .et-f img:is([src*='4b-'],[src*='5a-'],[src*='5c-']){object-position:50% 25%}
 .hl-n{margin:0 0 12px;font-size:13px}#su-form .sq-s{margin-top:-6px}
@@ -3675,7 +3676,7 @@ function miFilmDonnees(){if(!sb||MOI.role!=='eleve'||!MOI.email||typeof suiviOk!
   return Promise.all([sb.from('programmes').select('id,nom,type,contenu').eq('email',em).eq('type','entrainement').eq('actif',true).order('version',{ascending:false}),sb.from('executions').select('exercice,video_url,cree_le').eq('email',em),schPrudent(sb.from('reperes').select('id,texte,cree_le,mesure').eq('email',em).eq('type','film_prio').eq('actif',true))])
     .then(function(r){return filmCalc(pgMien(r[0]&&r[0].data),r[1]&&r[1].data,r[2]&&r[2].data)},function(){return null})}
 /* v249 (Leni 10/12) : les exercices demandés « à filmer pour le prochain bilan » portent une pastille dans la séance, à côté du nom. */
-var FILM_P=null;function filmPrioCharge(){if(FILM_P!==null||MOI.role!=='eleve')return;FILM_P={};miFilmDonnees().then(function(F){var o={};if(F)F.L.forEach(function(x){if(x.pr&&!x.ok)o[x.k]=1});FILM_P=o;if(Object.keys(o).length&&$('#cs')&&typeof csRendu==='function')csRendu()})}
+var FILM_P=null;function filmPrioCharge(){if(FILM_P!==null||MOI.role!=='eleve')return;FILM_P={};miFilmDonnees().then(function(F){var o={};if(F)F.L.forEach(function(x){if(x.pr&&!x.ok)o[x.k]=1});FILM_P=o;if(Object.keys(o).length&&$('#cs')&&typeof csLieuMaj==='function')csLieuMaj()})}
 function filmPrio(e){return !!(FILM_P&&FILM_P[exN(e.n)]&&!(e.series||[]).some(function(q){return q.vid}))}
 function miFilmHtml(F){if(!F)return '';var libre=typeof vqRang==='function'&&vqRang(MOI.eleve,jourLocal())<=VQ_LIB;
   return '<details class="mi-film"><summary><span>Exercices à filmer'+(F.np?'<em class="mi-fp">'+F.np+' en priorité pour ton prochain bilan</em>':'')+'</span><b>'+F.f+'/'+F.N+'</b></summary><p class="soft mi-fx">Pendant ta séance, touche la caméra sur une série. La ligne se coche seule. '+(libre?'Tes '+VQ_LIB+' premières semaines sont libres : filme ce que tu veux, une vidéo par exercice.':'Tu filmes une séance par semaine, celle que tu veux, plus les exercices demandés par Leni. Une vidéo par exercice.')+'</p>'+
@@ -6463,12 +6464,12 @@ function csFlot(){var b=$('#cs-flot');if(!b)return;var c=csCours(),/* v479 : cô
   if(!rr&&b.innerHTML!==h||rr&&!$('#cs-fl-r',b))b.innerHTML=h;b.hidden=false;document.body.classList.add('a-flot')}
 setInterval(function(){if(!document.hidden)csFlot()},30000);
 document.addEventListener('click',function(e){if(!(e.target.closest&&e.target.closest('[data-cs-flot]'))||e.target.closest('[data-cs-passe]'))return;if(MOI.role==='coach'){try{sessionStorage.setItem('lf-athlete','1');localStorage.setItem('lf-athlete','1')}catch(er){toast('Indisponible sur ce navigateur');return}location.hash='#suivi-entrainement';location.reload();return}CS.mini=false;location.hash='#suivi-entrainement';setTimeout(function(){csRendu();var z=$('#cs');if(z)z.scrollIntoView({block:'start',behavior:'smooth'})},250)});
-function csRendu(){var b=$('#cs');if(b){var t=document.createElement('div');t.innerHTML=csCarte(CS.pe,CS.SL);b.replaceWith(t.firstChild);$$('#cs .cs-auto').forEach(autoH);iuCs()}var pc=$('#su-prog'),c=csCours(),cache=!!c&&!CS.mini;if(pc)pc.hidden=cache;var md=$('#su-body .su-mode');if(md)md.hidden=cache;majRetour();csFlot()}
+function csRendu(){ecQuitte();var b=$('#cs');if(b){var t=document.createElement('div');t.innerHTML=csCarte(CS.pe,CS.SL);b.replaceWith(t.firstChild);$$('#cs .cs-auto').forEach(autoH);iuCs()}var pc=$('#su-prog'),c=csCours(),cache=!!c&&!CS.mini;if(pc)pc.hidden=cache;var md=$('#su-body .su-mode');if(md)md.hidden=cache;majRetour();csFlot()}
 addEventListener('online',function(){csEnvoie()});
 function csReposMaj(){var c=csCours(),b=$('#cs-repos');if(!b){b=document.createElement('div');b.id='cs-repos';b.className='cs-repos';b.hidden=true;b.innerHTML='<span id="cs-repos-t"></span><button type="button" class="lien" data-cs-passe>Passer</button>';document.body.appendChild(b)}
   clearInterval(CS.t);var fin=c&&c.reposFin,fl=$('#cs-flot'),flr=function(on,tx){var rp=fl&&$('.cs-fl-rp',fl),nn=fl&&$('.cs-fl-n',fl);if(rp)rp.hidden=!on;if(nn)nn.hidden=!!on;if(on&&tx){var z=$('#cs-fl-r');if(z)z.textContent=tx}};if(!fin||fin<Date.now()){b.hidden=true;flr(false);return}b.hidden=!!(fl&&!fl.hidden);
   var tic=function(){var r=Math.round((fin-Date.now())/1000);if(!csCours()){clearInterval(CS.t);b.hidden=true;return}if(r<=0){clearInterval(CS.t);b.hidden=true;flr(false);var c2=csCours();if(c2){delete c2.reposFin;csEcrit(CS_K,c2)}if(navigator.vibrate)try{navigator.vibrate([200,100,200])}catch(e){}toast('Repos terminé, série suivante');return}
-    var tx='Repos '+Math.floor(r/60)+':'+String(r%60).padStart(2,'0');$('#cs-repos-t').textContent=tx;var inFl=!!(fl&&!fl.hidden);b.hidden=inFl;flr(inFl,tx)};tic();CS.t=setInterval(tic,1000)}
+    var tx='Repos '+Math.floor(r/60)+':'+String(r%60).padStart(2,'0');$('#cs-repos-t').textContent=tx;var inFl=!!(fl&&!fl.hidden);b.hidden=inFl;flr(inFl,tx);if(!inFl)ecRecale()};tic();CS.t=setInterval(tic,1000)}
 document.addEventListener('visibilitychange',function(){if(!document.hidden)csReposMaj()});
 function csResume(c){var n=0,vol=0,top=null,tv=0;c.exos.forEach(function(x){x.series.forEach(function(q){if(!q.ok||q.w)return;n++;var v=(+q.kg||0)*(+q.reps||0);vol+=v;if(v>tv){tv=v;top=x.n+' : '+nb(q.kg)+' kg × '+q.reps}})});
   return {email:c.email,seance:c.seance,jour:c.jour,duree:csDuree(c),series:n,volume:vol,top:top,ressenti:c.ressenti||null,exos:c.exos.filter(function(x){return x.series.some(function(q){return q.ok&&!q.w})}).map(function(x){return x.n+' : '+csSeries(x.series.filter(function(q){return q.ok}))})}}
@@ -8257,7 +8258,7 @@ var CLAV_T=0;/* heure d'entrée dans la dernière case (v455) */
      et que la case sort de l'écran visible (clavier compris), on la ramène au centre. La bannière de séance flottante est cachée aussi pendant la saisie. */
   /* v455 : la garde ne s'arrête plus au bout de 4 s. Elle tient tant que le clavier est ouvert et que l'élève n'a pas bougé la page lui-même (doigt qui glisse, molette) ni touché ailleurs. */
   var GC=null,H=document.documentElement;function ouvert(){var vv=window.visualViewport;return !!vv&&vv.height<innerHeight*.85}
-  function garde(){if(!GC)return;var i=GC.i;if(document.activeElement!==i||!i.offsetParent){GC=null;return}if(Date.now()-GC.t>4000&&!ouvert())return;var r=i.getBoundingClientRect(),vv=window.visualViewport,h0=vv?vv.offsetTop:0,vh=vv?vv.height:innerHeight;/* v242 : zone visible = fenêtre du clavier (offsetTop compris), sinon on recentrait une case déjà visible et la page sautait */if(r.bottom<h0||r.top>h0+vh-20){try{i.scrollIntoView({block:'center'})}catch(x){}/* centrée derrière le clavier : on la remonte dans la partie visible */r=i.getBoundingClientRect();if(r.bottom>h0+vh-20)scrollBy(0,Math.round(r.top+r.height/2-h0-vh*.45))}}
+  function garde(){if(!GC)return;var i=GC.i,t1=Date.now();if(t1-(GC.t1||0)>1200){GC.t1=t1;GC.n=0}/* v486 : 4 recentrages par seconde au plus, sinon les mesures fausses de l'iPhone la faisaient descendre en boucle */if(GC.n>3)return;if(document.activeElement!==i||!i.offsetParent){GC=null;return}if(Date.now()-GC.t>4000&&!ouvert())return;var r=i.getBoundingClientRect(),vv=window.visualViewport,h0=vv?vv.offsetTop:0,vh=vv?vv.height:innerHeight;/* v242 : zone visible = fenêtre du clavier (offsetTop compris), sinon on recentrait une case déjà visible et la page sautait */if(r.bottom<h0||r.top>h0+vh-20){GC.n++;try{i.scrollIntoView({block:'center'})}catch(x){}/* centrée derrière le clavier : on la remonte dans la partie visible */r=i.getBoundingClientRect();if(r.bottom>h0+vh-20)scrollBy(0,Math.round(r.top+r.height/2-h0-vh*.45))}}
   addEventListener('scroll',function(){if(GC)requestAnimationFrame(garde)},{passive:true});if(window.visualViewport)visualViewport.addEventListener('resize',function(){if(GC)setTimeout(garde,60)});
   ['touchmove','wheel'].forEach(function(n){addEventListener(n,function(){GC=null},{passive:true})});
   document.addEventListener('pointerdown',function(e){if(champ(e.target))H.classList.add('saisie');else GC=null},{passive:true,capture:true});
@@ -8495,7 +8496,7 @@ function routeVue(){
   if(location.hash!==ROUTE_H){ROUTE_H=location.hash;remonter()}else garderHauteur(Y0);
 }
 /* Même page redessinée (contenu rechargé) : on garde la hauteur de page le temps que le contenu revienne, sinon le navigateur remonte */
-function garderHauteur(y){var b=document.body;if(!(y>0)){b.style.minHeight='';return}if(Math.abs(scrollY-y)>3)scrollTo(0,y);var n=0,iv=setInterval(function(){n++;if(Math.abs(scrollY-y)>3&&n<6)scrollTo(0,y);if(n>25){clearInterval(iv);b.style.minHeight=''}},100);['touchstart','wheel'].forEach(function(ev){addEventListener(ev,function(){n=Math.max(n,6)},{once:true,passive:true})})}
+function garderHauteur(y){EC_H=null;var b=document.body;if(!(y>0)){b.style.minHeight='';return}if(Math.abs(scrollY-y)>3)scrollTo(0,y);var n=0,iv=setInterval(function(){n++;if(Math.abs(scrollY-y)>3&&n<6)scrollTo(0,y);if(n>25){clearInterval(iv);b.style.minHeight=''}},100);['touchstart','wheel'].forEach(function(ev){addEventListener(ev,function(){n=Math.max(n,6)},{once:true,passive:true})})}
 var ROUTE_H=null;
 /* Page « En savoir plus » (ouverte à tous le 22/12, ok de Leni) : ESP_PUBLIC=false = vue seulement par le coach (aperçu visiteur compris) tant que Leni n'a pas relu le texte ; true = ouverte à tous. */
 var ESP_PUBLIC=true;function espOuvert(){return ESP_PUBLIC||MOI.role==='coach'||MOI.vrai==='coach'}
@@ -10871,16 +10872,33 @@ var _csRendu309=csRendu;csRendu=function(){var r=_csRendu309.apply(this,argument
   $$('.cs-ex',B).forEach(function(ex){var h=$('.cs-exh[data-cs-ouv]',ex);if(!h)return;var i=+h.getAttribute('data-cs-ouv'),x=c.exos[i];if(!x)return;
     if(!$('[data-cs-g]',ex)){var g=document.createElement('span');g.className='cs-g';g.setAttribute('data-cs-g',i);g.setAttribute('role','button');g.setAttribute('aria-label','Glisser pour déplacer '+(x.n||'l\'exercice'));g.title='Glisser pour changer l\'ordre, ou lâcher sur un autre exercice pour un superset';g.innerHTML=EN13_G;h.insertBefore(g,h.firstChild)}
     var a=csLie(x)&&c.exos[i+1],b=i>0&&csLie(c.exos[i-1]);ex.classList.toggle('cs-ssa',!!a);ex.classList.toggle('cs-ssb',!!b)});return r};
-/* v232 iOS 26 : visualViewport.offsetTop ne revient pas à 0 après la fermeture du clavier (bug WebKit 297779, forums Apple 800125).
-   Quand aucun champ n'a le focus, on recale la page ; si l'écart persiste, on décale les éléments du bas du même nombre de pixels. */
+/* v232, refait en v486 (Leni 24/12, en séance : repos au milieu de l'écran, fenêtre coupée aux deux tiers, page qui descend).
+   Sur l'iPhone, l'app installée peut garder la hauteur « clavier ouvert » après sa fermeture (bug WebKit 297779) : tout ce qui est fixe se place alors dans un écran trop court.
+   Ça arrive surtout quand la case en cours de saisie est retirée de la page clavier ouvert (✓ d'une série : la séance se redessine). Donc :
+   1. ecQuitte : on quitte la case AVANT de redessiner la séance, et la page est tenue si elle part vers le bas toute seule ;
+   2. ecSoigne : clavier fermé, on compare la hauteur réelle (100dvh) à celle où les éléments fixes se placent, et on force l'iPhone à remesurer ;
+   3. ecRecale : tant que l'écart reste, --ios-dy replace la barre du bas, le repos et les fenêtres. */
+var EC_S=null,EC_T=null,EC_H=null;
+function ecSaisie(){var a=document.activeElement;return !!(a&&a.matches&&a.matches('input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=range]),textarea,select,[contenteditable=true]'))}
+function ecEcart(){var vv=window.visualViewport;if(!vv||!document.body||vv.scale>1.01)return 0;
+  if(!EC_S||!EC_S.isConnected){EC_S=document.createElement('div');EC_S.setAttribute('aria-hidden','true');EC_S.style.cssText='position:fixed;left:0;top:0;bottom:0;width:0;visibility:hidden;pointer-events:none';EC_S.innerHTML='<i style="display:block;width:0;height:100dvh"></i>';document.body.appendChild(EC_S)}
+  var app=navigator.standalone===true||matchMedia('(display-mode:standalone)').matches,bas=EC_S.getBoundingClientRect().bottom,h=app&&EC_S.firstChild.offsetHeight||vv.height;return Math.round(h+vv.offsetTop-bas)}
+function ecRecale(){var H=document.documentElement,dy=ecSaisie()?0:ecEcart(),on=Math.abs(dy)>40;H.classList.toggle('ios-dec',on);if(on)H.style.setProperty('--ios-dy',dy+'px');else H.style.removeProperty('--ios-dy');return dy}
+function ecSoigne(n){clearTimeout(EC_T);EC_T=setTimeout(function(){if(ecSaisie())return ecRecale();if(Math.abs(ecEcart())>4){var x=scrollX,y=scrollY,H=document.documentElement,m;
+    if(n<2){EC_S.style.display='none';void EC_S.offsetHeight;EC_S.style.display='';/* un défilement sur place est ignoré par l'iPhone : un pixel aller, un pixel retour */scrollTo(x,y>0?y-1:y+1);scrollTo(x,y)}
+    if(n===1&&(m=$('meta[name=viewport]'))){var c=m.content;m.content=c+',maximum-scale=1';void H.offsetHeight;m.content=c}
+    if(n===2&&!$('dialog[open]')){H.style.display='none';void H.offsetHeight;H.style.display='';scrollTo(x,y)}
+    if(n<3)setTimeout(function(){ecSoigne(n+1)},0)}
+  ecRecale()},n?350:250)}
+/* la page est tenue 1,2 s : si elle descend sans que le doigt la fasse glisser, elle revient. Jamais si une nouvelle case est ouverte */
+function ecTient(){EC_H={y:scrollY,t:Date.now()}}
+function ecQuitte(){var a=document.activeElement;if(!a||!ecSaisie()||!a.closest('#cs'))return;ecTient();a.blur()}
 (function(){var vv=window.visualViewport;if(!vv)return;
-  function saisie(){var a=document.activeElement;return !!(a&&a.matches&&a.matches('input,textarea,select,[contenteditable=true]'))}
-  function recale(){if(saisie()){document.documentElement.style.removeProperty('--ios-dy');return}
-    var dy=Math.round(vv.height+vv.offsetTop-window.innerHeight);
-    if(Math.abs(dy)>40){document.documentElement.style.setProperty('--ios-dy',dy+'px')}else document.documentElement.style.removeProperty('--ios-dy')}
-  function apresClavier(){setTimeout(function(){if(saisie())return;if(vv.offsetTop>0)window.scrollTo(window.scrollX,window.scrollY);recale()},250)}
-  vv.addEventListener('resize',recale);vv.addEventListener('scroll',recale);document.addEventListener('focusout',apresClavier);window.addEventListener('pageshow',recale);document.addEventListener('visibilitychange',function(){if(!document.hidden)apresClavier()});
-})();
+  addEventListener('scroll',function(){var h=EC_H;if(!h)return;if(Date.now()-h.t>1200||ecSaisie()){EC_H=null;return}/* un vrai saut vers le bas, pas un petit réglage */if(scrollY>h.y+innerHeight*.45)scrollTo(scrollX,h.y)},{passive:true});
+  ['touchmove','wheel','keydown'].forEach(function(n){addEventListener(n,function(){EC_H=null},{passive:true})});
+  document.addEventListener('focusout',function(e){var t=e.target;if(t&&t.closest&&t.closest('#cs .cs-ex')&&!EC_H)ecTient();ecSoigne(0)});
+  vv.addEventListener('resize',function(){ecRecale();if(!ecSaisie())ecSoigne(0)});vv.addEventListener('scroll',ecRecale);
+  addEventListener('pageshow',function(){ecSoigne(0)});document.addEventListener('visibilitychange',function(){if(!document.hidden)ecSoigne(0)})})();
 /* Mode clair / sombre (Leni 12/12) : choix dans Paramètres, gardé sur l'appareil */
 (function(){var p='auto';try{p=JSON.parse(localStorage.getItem('lf-theme')||'"auto"')||'auto'}catch(e){}
   $$('input[name=pa-theme]').forEach(function(r){r.checked=r.value===p});
@@ -13128,7 +13146,7 @@ function iuOuvre(titre,N,re,fin){N=N.filter(Boolean);if(!N.length||!window.HTMLD
   var d=document.createElement('dialog');d.className='iu-pop'+(suite?'':' neuf');d.setAttribute('aria-label',titre);/* le titre prend le focus : sinon iOS entoure la croix (Leni 22/12) */d.innerHTML='<div class="iu-ph"><h2 tabindex="-1" autofocus>'+esc(titre)+'</h2><button type="button" data-iu-x aria-label="Fermer">'+IC9.x+'</button></div>';
   N[0].before(d);N.forEach(function(n){d.appendChild(n)});IU_P={d:d,N:N,titre:titre,re:re,fin:fin,y:0};
   d.addEventListener('click',function(e){if(e.target===d||e.target.closest('[data-iu-x]')){e.stopPropagation();d.close();iuRend(d)}});d.addEventListener('scroll',function(){if(IU_P&&IU_P.d===d)IU_P.y=d.scrollTop},{passive:true});
-  d.addEventListener('close',function(e){if(e.target===d)iuRend(d)});d.showModal();d.scrollTop=y}
+  d.addEventListener('close',function(e){if(e.target===d)iuRend(d)});ecRecale();d.showModal();d.scrollTop=y}
 function iuRend(d){var P=IU_P;if(!P||P.d!==d)return;IU_P=null;var t=$('#toast',d);if(t)document.body.appendChild(t);if(!d.isConnected)return;P.N.forEach(function(n){if(n.parentNode===d)d.before(n)});d.remove();if(P.fin)P.fin()}
 function iuFerme(){var P=IU_P;if(!P)return;if(P.d.isConnected&&P.d.open){P.d.close();iuRend(P.d)}else IU_P=null}
 new MutationObserver(function(){var P=IU_P;if(!P||P.d.isConnected)return;if(!$('#toast')){var t=$('#toast',P.d);if(t)document.body.appendChild(t)}P.perdu=P.perdu||Date.now();if(P.re)P.re();/* « Chargement… » d'abord : on attend le bloc neuf */if(IU_P===P&&Date.now()-P.perdu>4000)IU_P=null}).observe(document.body,{childList:true,subtree:true});
