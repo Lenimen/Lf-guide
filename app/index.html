@@ -729,6 +729,7 @@ svg[data-sc]{touch-action:pan-y;cursor:crosshair}.sc-b{position:fixed;z-index:95
 #bi-pb textarea{flex:1;margin:0;border:0;border-radius:0;resize:none;background:transparent;color:var(--creme);font:inherit;font-size:14px;line-height:1.45;padding:8px 12px 18px;min-height:0}
 #bi-pb .pb-rs{position:absolute;right:0;bottom:0;width:26px;height:26px;cursor:nwse-resize;touch-action:none;background:linear-gradient(135deg,transparent 50%,rgba(235,227,208,.5) 50%,rgba(235,227,208,.5) 58%,transparent 58%,transparent 68%,rgba(235,227,208,.5) 68%,rgba(235,227,208,.5) 76%,transparent 76%)}
 .ac{margin-top:8px;padding:10px 12px;border:1px dashed var(--doux);border-radius:10px;font-size:14px;line-height:1.5;display:grid;gap:6px;text-align:left}.ac-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.ac-h b{font-size:13px}.ac small{font-size:11px;opacity:.85}.ac-h small{flex:1}.ac-x{margin:0;white-space:pre-line;overflow-wrap:anywhere;max-height:50vh;overflow-y:auto}.ac-f{display:flex;flex-wrap:wrap;gap:4px 14px}.ac .lien{min-height:32px;font-size:13px;padding:0}.ac textarea{width:100%;box-sizing:border-box;min-height:180px;font:inherit;font-size:16px}
+.cse{margin:12px 0;padding:12px 14px;border:1px solid var(--filet);border-radius:10px;font-size:14px;line-height:1.5;text-align:left}.cse-h{display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap}.cse h3{margin:0;font-size:16px}.cse h4{margin:12px 0 4px;font-size:13px}.cse ul{margin:0;padding-left:18px;display:grid;gap:4px}.cse li{overflow-wrap:anywhere}.cse-n{display:inline-flex;align-items:center;gap:8px;font-size:13px;white-space:nowrap}.cse-n .btn.small{min-width:44px;padding:8px}.cse-s{margin:14px 0 8px;border-top:1px solid var(--filet);padding-top:4px}.cse-s summary{cursor:pointer;font-weight:600;font-size:13px;padding:10px 0}.cse-s p{margin:0 0 8px;font-size:12px}.cse-s label{display:grid;grid-template-columns:minmax(0,1fr) 72px 92px;gap:8px;align-items:center;font-size:13px;margin-bottom:8px}.cse-s input[aria-invalid=true]{outline:2px solid currentColor}.cse small{font-size:12px}
 @media(min-width:1101px){.ac-etroit{display:none}}
 #bi-pb.min{height:auto!important}#bi-pb.min textarea,#bi-pb.min .pb-rs{display:none}
 #bi-draw{position:fixed;inset:0;width:100vw;height:100vh;z-index:45;touch-action:none;cursor:crosshair}
@@ -10285,7 +10286,7 @@ function suH(h){var m=Math.round(h*60);return Math.floor(m/60)+' h '+String(m%60
 function bi7Rentre(sansRendu){var box=$('#co-bilan')||(BI7&&BI7.box);if(!box||!box.classList.contains('bi7'))return;box.classList.remove('bi7');if(BI7&&BI7.ph&&BI7.ph.parentNode)BI7.ph.parentNode.insertBefore(box,BI7.ph.nextSibling);
   BO=null;biFerme();var sl=document.querySelector('[data-bi7]');if(sl)sl.remove();if(!sansRendu)try{bilanRendu(BL&&BL.length?BL:(CO.l||[]))}catch(z){console.error(z)}}
 /* onglet Bilan : le bilan à sa place, puis « vu par l'élève », la semaine prochaine et le mot « pas encore de bilan » */
-function bi7Pose(){bi7Place();essaieMuet(vu370Bilan);essaie(mi370Pose);essaie(bi370Vide)}
+function bi7Pose(){bi7Place();essaieMuet(vu370Bilan);essaie(mi370Pose);essaie(bi370Vide);essaie(csPose)}
 function bi7Place(){var n=CPP.node,x=cppX();if(!n||!x)return;var cb=$('.cpp-cb[data-cpp-p="bilan"]',n)||$('[data-cpp-p="bilan"]',n);if(!cb)return;
   var b=bi7Cible(x),box=$('#co-bilan'),sl=$('[data-bi7]',cb);if(!b||!box){if(sl)sl.remove();return}
   if(!BI7){var ph=document.createComment('place de co-bilan');box.parentNode.insertBefore(ph,box);BI7={ph:ph}}BI7.box=box;
@@ -13930,6 +13931,101 @@ document.addEventListener('click',function(e){var t=e.target;if(!t.closest||MOI.
     else{ed.insertAdjacentHTML('beforeend',pgJour({nom:D.nom||'Nouvelle séance',consigne:D.cons,jours:[],exos:X}));k=J.length}
     iuFerme();DIC96.t='';DIC96.n=null;EN13.i=k;en13Rendu(D.c);pgSemTout(D.c);pgTaille(D.c);essaieMuet(function(){en12Maj(D.c)});ed.dispatchEvent(new Event('change',{bubbles:true}));toast(L.length>1?L.length+' exercices ajoutés, relis puis publie':'Exercice ajouté, relis puis publie')}});
 document.addEventListener('change',function(e){if(DIC96.n&&e.target.matches&&e.target.matches('.dic96 [data-d96=n]')){dic96Garde();dic96Deux()}});
+/* ===== v501 (25/12, choix de Leni « Okk on fait ça ») : « Calculs de la semaine », sur la fiche du coach lui-même, onglet Bilan. Des faits calculés ici, sans IA et sans rien envoyer.
+   Même exercice, même salle (règle du 11/12 : jamais la perf d'une autre salle), la fois d'avant, dans la même séance si possible (règle du 09/12). Les seuils sont affichés sous les résultats ; il les corrige, le résultat se recalcule.
+   Seuils gardés dans contenus, clé « coach-seuils-bilan » (coach seul). Pas ouvert aux fiches des élèves : csLa() est le seul verrou. */
+var CSE={D:null,le:0,w:null,s:null,ko:0,ouv:false},
+ CSE_S=[['leger','Progrès ou recul compté à partir de',1.5,'% de force',0.5,10],['net','Recul « net » à partir de',4.5,'% de force',1,20],['autre','Charge trop différente pour comparer, au-delà de',30,'%',10,90],['jmin','Séance d\'avant : au moins',5,'jours avant',1,10],['jmax','Séance d\'avant : au plus',21,'jours avant',7,60],
+  ['saisie','Série douteuse : charge sous',35,'% de l\'habitude',10,60],['kcal','Journée incomplète : calories sous',50,'% de la moyenne',10,80],['perte','Perte de poids à signaler à partir de',1,'% par semaine',0.3,3],['som','Sommeil court : moyenne sous',6.5,'heures',4,9],['smin','Sommeil impossible : moins de',3,'heures',0,5],['smax','Sommeil impossible : plus de',11,'heures',9,16]];
+function csLa(x){return !!(x&&x.moi&&MOI.role==='coach'&&x.email===MOI.email&&!APERCU)}
+function csSeuils(){var o={};CSE_S.forEach(function(s){var v=CSE.s&&CSE.s[s[0]]!=null?+CSE.s[s[0]]:NaN;o[s[0]]=v>=s[4]&&v<=s[5]?v:s[2]});return o}
+function csPlus(j,n){return new Date(Date.parse(j+'T12:00:00Z')+n*864e5).toISOString().slice(0,10)}
+function csEcartJ(a,b){return Math.round((Date.parse(b)-Date.parse(a))/864e5)}
+/* D : {sl, me, sj} ; w : lundi ; auj : aujourd'hui ; b : bilan de la semaine ou null ; S : seuils ; al(jour) : semaine allégée. Rend les quatre listes de faits. */
+function csCalcul(D,w,auj,b,S,al){
+  var F={change:[],voir:[],piste:[],sais:[]},fin=csPlus(w,6),av=csPlus(w,-7),fr=function(v,n){return nb(v,n===undefined?1:n)},pl=function(n){return n>1?'s':''},dj=function(j){return j.slice(8,10)+'/'+j.slice(5,7)},
+    moy=function(a){return a.length?a.reduce(function(s,v){return s+v},0)/a.length:null},med=function(a){a=a.slice().sort(function(p,q){return p-q});var m=a.length>>1;return a.length%2?a[m]:(a[m-1]+a[m])/2},force=function(q){return q.kg*(1+q.reps/30)};
+  var sem=function(l,k,z){return D.sj.filter(function(r){return r.jour>=l&&r.jour<=csPlus(l,6)&&+r[k]>0&&(!z||r.jour<auj)})},val=function(l,k,z){return sem(l,k,z).map(function(r){return +r[k]})};
+  if(auj<=fin)F.sais.push('Semaine pas finie : ce résultat peut encore changer.');
+  /* poids */
+  var P=function(l){return D.me.filter(function(m){return m.jour>=l&&m.jour<=csPlus(l,6)&&+m.poids>0}).map(function(m){return +m.poids})},p1=P(w),p0=P(av);
+  if(p1.length&&p0.length){var m1=moy(p1),m0=moy(p0),pc=(m1/m0-1)*100;F.change.push('Poids moyen : '+fr(m0)+' kg puis '+fr(m1)+' kg ('+(pc<0?'−':'+')+fr(Math.abs(pc))+' %).');
+    if(pc<=-S.perte)F.voir.push('Perte de '+fr(-pc)+' % en une semaine.');
+    if(Math.min(p1.length,p0.length)<3)F.sais.push('Poids : '+p1.length+' pesée'+pl(p1.length)+' cette semaine, '+p0.length+' la semaine d\'avant, la moyenne est fragile.')}
+  else F.sais.push('Poids : pas de pesée sur les deux semaines, pas de comparaison.');
+  /* calories : aujourd'hui n'est pas fini, une journée très basse est écartée et dite */
+  var k0=val(av,'kcal',1),k1=sem(w,'kcal',1),mk=k0.length?med(k0):null,kb=mk?k1.filter(function(r){return +r.kcal<mk*S.kcal/100}):[];k1=k1.filter(function(r){return kb.indexOf(r)<0});if(mk)k0=k0.filter(function(v){return v>=mk*S.kcal/100});
+  if(k0.length&&k1.length)F.change.push('Calories : '+fr(moy(k0),0)+' puis '+fr(moy(k1.map(function(r){return +r.kcal})),0)+' par jour.');
+  kb.forEach(function(r){F.sais.push('Calories du '+dj(r.jour)+' : '+fr(r.kcal,0)+', journée sans doute incomplète, écartée.')});
+  /* sommeil, pas, stress, énergie */
+  var so=val(w,'sommeil_h'),sx=so.filter(function(v){return v<S.smin||v>S.smax});
+  if(!so.length)F.sais.push('Sommeil : aucune durée notée.');
+  else if(sx.length)F.sais.push('Sommeil : '+sx.length+' valeur'+pl(sx.length)+' impossible'+pl(sx.length)+' ('+sx.map(function(v){return fr(v)+' h'}).join(', ')+'), pas de moyenne.');
+  else if(so.length<4)F.sais.push('Sommeil : noté '+so.length+' nuit'+pl(so.length)+' sur 7.');
+  else if(moy(so)<S.som)F.voir.push('Sommeil : '+fr(moy(so))+' h en moyenne.');
+  var pa=val(w,'pas').length;if(pa<4&&auj>fin)F.sais.push('Pas : '+(pa?'notés '+pa+' jour'+pl(pa)+' sur 7.':'aucun jour noté.'));
+  var ra=[];[['stress','Stress',1],['energie','Énergie',-1]].forEach(function(q){var a=val(av,q[0]),c=val(w,q[0]);if(!a.length||!c.length)return;if(Math.min(a.length,c.length)<2){ra.push(q[1]);return}if((moy(c)-moy(a))*q[2]>=.5)F.voir.push(q[1]+' : '+fr(moy(a))+' puis '+fr(moy(c))+' sur 5.')});
+  if(ra.length)F.sais.push(ra.join(' et ')+' : trop peu de notes pour comparer.');
+  /* forces : une entrée par exercice et par jour */
+  var E={},jw={};
+  D.sl.forEach(function(r){var j=String(r.jour).slice(0,10),n=String(r.exercice||'').replace(/ [—–] /g,' - ').trim(),q=(r.series||[]).filter(function(s){return !s.w&&+s.kg>0&&+s.reps>0}).map(function(s){return {c:s.cote||'',kg:+s.kg,reps:+s.reps}});
+    if(j>=w&&j<=fin)jw[j]=1;if(!n||!q.length||j>fin||(al&&al(j)))return;var e=E[n]=E[n]||{n:n,g:r.groupe||'',J:{}},o=e.J[j]=e.J[j]||{j:j,l:r.lieu||'',s:r.seance||'',q:[]};if(r.groupe)e.g=r.groupe;o.q=o.q.concat(q)});
+  var tri=function(o,ref){var m=med(o.q.concat(ref||[]).map(function(q){return q.kg})),g=[],x=[];o.q.forEach(function(q){(q.kg<m*S.saisie/100?x:g).push(q)});return {g:g,x:x}},
+    avant=function(e,j){var L=Object.keys(e.J).filter(function(k){var d=csEcartJ(k,j),a=e.J[k].l,c=e.J[j].l;return d>=S.jmin&&d<=S.jmax&&(!a||!c||a===c)}).sort();return L.filter(function(k){return e.J[k].s&&e.J[k].s===e.J[j].s}).pop()||L.pop()||null},
+    /* la meilleure série de chaque côté décide ; si elle ne bouge pas, les suivantes comptent, au plus pour 2 % */
+    ecart=function(a,c){var L=[];['','G','D'].forEach(function(k){var A=a.filter(function(q){return q.c===k}).map(force),C=c.filter(function(q){return q.c===k}).map(force),n=Math.min(A.length,C.length);if(!n)return;
+      var v=(Math.max.apply(null,C)/Math.max.apply(null,A)-1)*100;if(Math.abs(v)<S.leger){var s=function(t){return t.slice(0,n).reduce(function(p,q){return p+q},0)};v=Math.max(-2,Math.min(2,(s(C)/s(A)-1)*100))}L.push(v)});return moy(L)},
+    compare=function(e,j){var k=avant(e,j);if(!k)return null;var a=tri(e.J[k]).g,t=tri(e.J[j],a),v=ecart(a,t.g);return {e:e,j:j,k:k,a:a,c:t.g,x:t.x,v:v}},
+    suite=function(e,j){var n=0,r;while((r=compare(e,j))&&r.v!=null&&r.v<=-S.leger&&r.v>=-S.autre){n++;j=r.k}return n},
+    /* le côté le plus parlant, et la première série qui a bougé */
+    montre=function(r){var u=r.a.some(function(q){return q.c}),d='',mx=-1;['','G','D'].forEach(function(k){var A=r.a.filter(function(q){return q.c===k}),C=r.c.filter(function(q){return q.c===k});if(!A.length||!C.length)return;var n=Math.min(A.length,C.length),i=0;
+        while(i<n-1&&A[i].kg===C[i].kg&&A[i].reps===C[i].reps)i++;var z=Math.abs(force(C[i])-force(A[i]));if(z<=mx)return;mx=z;var t=function(q){return fr(q.kg)+' kg × '+q.reps};d=t(A[i])+' le '+dj(r.k)+', '+t(C[i])+' le '+dj(r.j)+(i?' (série '+(i+1)+')':'')+(u&&k?' (côté '+(k==='G'?'gauche':'droit')+')':'')});return d},
+    X={},seuls=[],dif=[];
+  Object.keys(E).forEach(function(n){var e=E[n],J=Object.keys(e.J).filter(function(j){return j>=w&&j<=fin}).sort(),L=[];J.forEach(function(j){var r=compare(e,j);if(!r){return}
+      r.x.forEach(function(q){F.sais.push(n+' : une série à '+fr(q.kg)+' kg × '+q.reps+' le '+dj(j)+', sans doute une erreur de saisie, écartée.')});
+      if(r.v==null)return;if(Math.abs(r.v)>S.autre){if(dif.indexOf(n)<0)dif.push(n);return}L.push(r)});
+    if(L.length)X[n]=L;else if(J.length&&dif.indexOf(n)<0)seuls.push(n)});
+  var up=[],dn=[],st=0;Object.keys(X).forEach(function(n){var L=X[n],h=L.some(function(r){return r.v>=S.leger}),d=L.some(function(r){return r.v<=-S.leger});if(h===d){st++;return}var r=L.slice().sort(function(a,c){return Math.abs(c.v)-Math.abs(a.v)})[0];if(d){r.n=suite(r.e,r.j);dn.push(r)}else up.push(r)});
+  up.sort(function(a,c){return c.v-a.v});dn.sort(function(a,c){return c.n-a.n||a.v-c.v});var nX=Object.keys(X).length;
+  if(nX)F.change.push('Force : '+nX+' exercice'+pl(nX)+' comparé'+pl(nX)+', '+up.length+' en progrès, '+dn.length+' en recul, '+st+' stable'+pl(st)+' ou partagé'+pl(st)+'.');
+  up.slice(0,2).forEach(function(r){F.change.push('Progrès : '+r.e.n+', '+montre(r)+'.')});
+  var G={};dn.forEach(function(r){if(r.e.g)(G[r.e.g]=G[r.e.g]||[]).push(r)});Object.keys(G).filter(function(g){return G[g].length>1}).sort(function(a,c){return G[c].length-G[a].length}).forEach(function(g){F.voir.push(g+' : '+G[g].length+' exercices reculent ensemble ('+G[g].map(function(r){return r.e.n}).join(', ')+').')});
+  dn.slice(0,3).forEach(function(r){F.voir.push('Recul '+(r.v<=-S.net?'net':'léger')+' : '+r.e.n+', '+montre(r)+'. '+(r.n>1?r.n+' séances de suite en recul.':'Première fois.'))});
+  if(dif.length)F.sais.push('Charges trop différentes pour comparer : '+dif.join(', ')+'.');
+  if(seuls.length)F.sais.push(seuls.length+' exercice'+pl(seuls.length)+' sans séance récente dans la même salle : '+seuls.join(', ')+'.');
+  if(b){var nj=Object.keys(jw).length;if(b.seances&&+b.seances!==nj)F.sais.push('Séances : '+b.seances+' déclarée'+pl(+b.seances)+' au bilan, '+nj+' jour'+pl(nj)+' enregistré'+pl(nj)+'.')}
+  F.piste.push(!dn.length?'Rien ne demande de changement.':dn[0].n>1?'Un recul dure : regarder le contexte, puis l\'exécution sur une série filmée.':'Aucun recul ne dure encore : regarder d\'abord sommeil, calories et stress.');
+  return F}
+function csCharge(x){if(CSE.D&&Date.now()-CSE.le<12e4)return Promise.resolve(CSE.D);var d=csPlus(lundi(0),-26*7),em=x.email,q=function(t,c){return lfTout(function(){return sb.from(t).select(c).eq('email',em).gte('jour',d).order('jour').order(t==='suivi_jour'?'email':'id')},4000).then(function(r){if(r.error)throw r.error;return (r.data||[]).map(function(z){z.jour=String(z.jour).slice(0,10);return z})})};
+  return Promise.all([q('seances_log','jour,seance,exercice,groupe,series,lieu'),q('mesures','jour,poids'),q('suivi_jour','jour,pas,sommeil_h,kcal,stress,energie'),CSE.s?null:sb.from('contenus').select('donnees').eq('cle','coach-seuils-bilan').maybeSingle()]).then(function(r){
+    if(r[3]){if(r[3].error)throw r[3].error;try{CSE.s=JSON.parse(r[3].data&&r[3].data.donnees||'{}')||{}}catch(z){CSE.s={}}}
+    CSE.le=Date.now();return CSE.D={sl:r[0],me:r[1],sj:r[2]}})}
+function csCorps(x){var b=(x._bi||[]).filter(function(z){return String(z.semaine_du).slice(0,10)===CSE.w})[0]||null,F=csCalcul(CSE.D,CSE.w,jourLocal(),b,csSeuils(),function(j){return alEn(x,j)});
+  return [['change','Ce qui change'],['voir','À regarder'],['piste','Piste'],['sais','Ce que je ne sais pas']].map(function(t){var L=F[t[0]];return L.length?'<h4>'+t[1]+'</h4><ul>'+L.map(function(l){return '<li>'+esc(l)+'</li>'}).join('')+'</ul>':''}).join('')}
+function csHtml(){var S=csSeuils(),cur=lundi(0);
+  return '<div class="cse-h"><h3>Calculs de la semaine</h3><span class="cse-n"><button type="button" class="btn ghost small" data-cse-w="-7" aria-label="Semaine précédente"'+(CSE.w<=csPlus(cur,-22*7)?' disabled':'')+'>‹</button><b>'+esc(jourCourt(CSE.w+'T12:00:00'))+(CSE.w===cur?' · en cours':'')+'</b><button type="button" class="btn ghost small" data-cse-w="7" aria-label="Semaine suivante"'+(CSE.w>=cur?' disabled':'')+'>›</button></span></div>'+
+    '<div data-cse-r aria-live="polite"><p class="soft">'+(CSE.D?'':'Calcul en cours…')+'</p></div>'+
+    '<details class="cse-s"'+(CSE.ouv?' open':'')+'><summary>Seuils utilisés <span class="soft" data-cse-ok role="status"></span></summary><p class="soft">Une répétition de plus ou de moins vaut environ 2,5 % de force. Change un seuil, le résultat se recalcule.</p>'+
+    CSE_S.map(function(s){return '<label><span>'+esc(s[1])+'</span><input type="number" inputmode="decimal" step="0.5" min="'+s[4]+'" max="'+s[5]+'" data-cse-i="'+s[0]+'" value="'+S[s[0]]+'"><small>'+esc(s[3])+'</small></label>'}).join('')+
+    '<button type="button" class="btn ghost small" data-cse-d>Revenir aux seuils de départ</button></details><small class="soft">Calculé par l\'app, sans IA. Toi seul le vois, et seulement pour toi.</small>'}
+function csPose(){var n=CPP.node,x=cppX();if(!n)return;var cb=$('[data-cpp-p="bilan"]',n),o=cb&&$('[data-cse]',cb);if(!cb||!csLa(x)){if(o)o.remove();return}
+  var sl=$('[data-bi7]',cb),t=sl&&$('[data-bi7t]',sl),b=bi7Cible(x);
+  if(!o){o=document.createElement('section');o.className='cse';o.setAttribute('data-cse','');o.setAttribute('aria-label','Calculs de la semaine');CSE.w=b?String(b.semaine_du).slice(0,10):lundi(0);o.innerHTML=csHtml()}
+  if(t){if(t.nextSibling!==o)t.parentNode.insertBefore(o,t.nextSibling)}else if(!o.isConnected)cb.insertBefore(o,cb.firstChild);
+  csMontre()}
+function csMontre(){var x=cppX();if(!csLa(x))return;if(CSE.D)csResultat();
+  csCharge(x).then(function(){if(CSE.ko){CSE.ko=0;csRefait()}else{if(!CSE.vu){CSE.vu=1;csRefait()}else csResultat()}},function(){CSE.ko=1;var r=$('[data-cse] [data-cse-r]');if(r&&!CSE.D)r.innerHTML='<p class="soft">Pas chargé.</p><button type="button" class="btn ghost small" data-cse-re>Réessayer</button>'})}
+function csResultat(){var r=$('[data-cse] [data-cse-r]'),x=cppX();if(!r||!csLa(x)||!CSE.D)return;var h=csCorps(x);if(r._h!==h){r._h=h;r.innerHTML=h}}
+function csRefait(){var o=$('[data-cse]');if(!o)return;o.innerHTML=csHtml();csResultat()}
+function csGarde(){var ok=$('[data-cse-ok]');if(ok)ok.textContent='…';var ko=function(){var k=$('[data-cse-ok]');if(k)k.textContent='pas enregistré';toast('Seuils pas enregistrés, réessaie')};
+  attPose('cse',function(){var v=JSON.stringify(CSE.s||{});rgFile('cse',function(){return sb.from('contenus').upsert({cle:'coach-seuils-bilan',mime:'application/json',donnees:v,base64:false,maj_le:new Date().toISOString()}).then(function(r){if(r&&r.error){ko();return}var k=$('[data-cse-ok]');if(k)k.textContent='enregistré'},ko)})},700)}
+document.addEventListener('input',function(e){var t=e.target;if(!t.matches||!t.matches('[data-cse-i]')||!CSE.s)return;var s=CSE_S.filter(function(z){return z[0]===t.getAttribute('data-cse-i')})[0],v=parseFloat(String(t.value).replace(',','.')),bon=v>=s[4]&&v<=s[5],ok=$('[data-cse-ok]');t.setAttribute('aria-invalid',String(!bon));
+  if(!bon){if(ok)ok.textContent='entre '+nb(s[4])+' et '+nb(s[5]);return}CSE.s[s[0]]=v;csResultat();csGarde()});
+document.addEventListener('toggle',function(e){if(e.target.matches&&e.target.matches('.cse-s'))CSE.ouv=e.target.open},true);
+document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-cse-w],[data-cse-d],[data-cse-re]');if(!t)return;
+  if(t.hasAttribute('data-cse-re')){csMontre();return}
+  if(t.hasAttribute('data-cse-d')){if(!CSE.s)return;CSE.s={};csRefait();csGarde();return}
+  var d=t.getAttribute('data-cse-w');CSE.w=csPlus(CSE.w,+d);if(CSE.w>lundi(0))CSE.w=lundi(0);csRefait();var q=$('[data-cse-w="'+d+'"]');if(q&&!q.disabled)q.focus({preventScroll:true})});
 </script>
 <!--shell-->
 </body>
