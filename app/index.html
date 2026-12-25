@@ -2026,6 +2026,7 @@ body[data-role=coach]:not(.clair) .su8-o{border-top-color:rgba(235,227,208,.12)}
 .tabs a[data-tab="coach"]{display:none!important}
 /* v358 (Hugo E. 16/12 : « 10 460 pas, ça écrit 1046 ») : le champ était trop étroit, le dernier chiffre était caché (la valeur enregistrée était juste) */
 .sj-st input{width:100px}
+.sj-dt{display:flex;align-items:center;gap:10px;padding:0 0 10px}.sj-dt[hidden]{display:none}.sj-dt p{flex:1;min-width:0;margin:0;font-size:13px;line-height:1.4}.sj-dt .btn{flex:none}
 body.clair[data-role=coach]:not(.apercu) .dz-svg .dz{fill:rgba(25,46,51,.06);stroke:#fff}
 body.clair[data-role=coach]:not(.apercu) .dz-svg .dz-t{fill:rgba(25,46,51,.05)}
 body.clair[data-role=coach]:not(.apercu) .dz-svg .dz.v1,body.clair[data-role=coach]:not(.apercu) .vc-l .v1{fill:#E8C9A6;background:#E8C9A6}
@@ -6165,14 +6166,14 @@ function suiviDessine(){sbEcoute();assEleve();if(!JB_C&&MOI.role==='eleve'){JB_C
     else nut=nutHtml(pn,pns,jourLocal());
     JA.pns=pns;var PL8=pg.filter(function(p){return p.type==='plan'&&p.actif!==false})[0]||{};JA.plan=PL8.contenu||null;JA.avant=pl408Avant(pg,PL8);speLie(pg,1);JA.cp=(((pg.filter(function(p){return p.type==='complements'&&p.actif!==false})[0]||{}).contenu||{}).liste)||[];
     var pc=pg.filter(function(p){return p.type==='complements'&&p.actif!==false})[0],CL=((pc&&pc.contenu&&pc.contenu.liste)||[]).filter(function(o){return compDuJour(o,jourLocal(suJ()))}),eo=rgEau((pn&&pn.contenu&&pn.contenu.eau_obj)||(pc&&pc.contenu&&pc.contenu.eau_obj)),pris=sjj.complements||[];
-    var vsj=function(k){return sjj[k]==null?'':String(sjj[k]).replace('.',',')};
+    var vsj=function(k){var v=k==='sommeil_h'&&sjj[k]==null?sjj.sommeil_doute:sjj[k];return v==null?'':String(v).replace('.',',')};
     var OB=rgOB((pn&&pn.contenu)||{},jourLocal(suJ())),obTxt=objTxt(OB);
     var pasx=function(lab,k,pas,u,mode){return '<div class="sj-st"><span>'+lab+(u?' <small class="soft">('+u+')</small>':'')+'</span><div><button type="button" data-sjm="'+k+'" data-d="-'+pas+'" aria-label="Moins">−</button><input type="text" inputmode="'+(mode||'decimal')+'" data-sj="'+k+'" value="'+esc(vsj(k))+'" aria-label="'+esc(lab)+'"><button type="button" data-sjm="'+k+'" data-d="'+pas+'" aria-label="Plus">+</button></div></div>'};
     var cinq=function(lab,k,bas,haut){return '<div class="sj-5"><span>'+lab+'</span><div class="su-n5'+(k==='stress'||k==='digestion'?' inv':'')+'" data-bas="'+esc(bas)+'" data-haut="'+esc(haut)+'">'+[1,2,3,4,5].map(function(n){return '<button type="button" data-sj5="'+k+'" data-v="'+n+'" class="'+(+sjj[k]===n?'on':'')+'">'+n+'</button>'}).join('')+'</div><input type="hidden" data-sj="'+k+'" value="'+esc(vsj(k))+'"></div>'};
     var jour='<div class="card" id="su-jour" data-sjbox><div class="eyebrow">Ma journée</div>'+sjNav()+(obTxt?'<p class="sj-obj">'+obTxt+'</p>':'')+
       pasx('Pas'+(OB.pas_obj?' · objectif '+Number(OB.pas_obj).toLocaleString('fr-FR'):''),'pas',1000,'',"numeric")+pasx('Eau'+(eo?' · objectif '+nb(eo)+' L':''),'eau_l',0.5,eo?'':'L')+pasx('Cardio'+(OB.cardio_obj>0?' · objectif '+OB.cardio_obj+' min':OB.cardio_obj===0?' · pas prévu':''),'cardio_min',5,'min',"numeric")+
       '<div class="sj-st"><span>Type de cardio</span><select data-sjx="cardio_type" aria-label="Type de cardio"><option value="">–</option>'+['Marche inclinée','Vélo','Elliptique','Escalier','Rameur','Course','Autre'].map(function(o){return '<option'+(sjj.cardio_type===o?' selected':'')+'>'+o+'</option>'}).join('')+'</select></div>'+
-      pasx('Sommeil','sommeil_h',0.5,'h')+(suOpt('sel')?pasx('Sel','sel_g',1,'g'):'')+cinq('Énergie','energie','épuisé','en pleine forme')+(SCH.moral?cinq('Moral','moral','au plus bas','au top'):'')+cinq('Satiété','satiete','toujours faim','jamais faim')+cinq('Stress','stress','calme','très stressé')+(rgJOn('digestion')?cinq('Digestion','digestion','aucune gêne','très gênée'):'')+(rgJOn('plan')?cinq('Plan respecté','plan_resp','pas du tout','à la lettre'):'')+
+      pasx('Sommeil','sommeil_h',0.5,'h')+somLigne(sjj,(r[13]&&r[13].data)||[])+(suOpt('sel')?pasx('Sel','sel_g',1,'g'):'')+cinq('Énergie','energie','épuisé','en pleine forme')+(SCH.moral?cinq('Moral','moral','au plus bas','au top'):'')+cinq('Satiété','satiete','toujours faim','jamais faim')+cinq('Stress','stress','calme','très stressé')+(rgJOn('digestion')?cinq('Digestion','digestion','aucune gêne','très gênée'):'')+(rgJOn('plan')?cinq('Plan respecté','plan_resp','pas du tout','à la lettre'):'')+
       '<p class="soft" style="font-size:11px;margin:10px 0 0">Enregistré tout seul.</p></div>';
     if(SCH.cycle&&SEXF)jour+=cyBloc(CY);
     if(SCH.recharge&&RCM)jour+=rcBloc(RCM,(r[11]&&r[11].data)||[],(r[12]&&r[12].data&&r[12].data[0])||null,(me.filter(function(x){return +x.poids&&String(x.jour).slice(0,10)===jourLocal()}).pop()||{}).poids);
@@ -7211,6 +7212,16 @@ function cpInfo(nom){var o=(JA.cp||[]).filter(function(x){return x.nom===nom})[0
   d.innerHTML='<div class="ph-ov-c cpi"><span class="ph-poign"></span><b class="cpi-t">'+esc(o.nom)+'</b>'+li('Dose',o.dose)+li('Quand',[o.groupe,o.moment].filter(Boolean).join(' · '))+li('Fréquence',f>1?(f===7?'1 fois par semaine':'1 jour sur '+f):'Chaque jour')+(n>1?li('Prises',n+' par jour : touche la case à chaque prise'):'')+(lib?'<p class="cpi-c">'+esc(lib)+'</p>':'')+'<p class="cpi-n">Conseil général, pas un avis médical. Une question sur ta prise : écris à Leni.</p><button type="button" class="btn block ghost" data-phx>Fermer</button></div>';
   document.body.appendChild(d)}
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-cpinfo]');if(b){e.preventDefault();cpInfo(b.getAttribute('data-cpinfo'))}});
+/* v504 (25/12) : une nuit sous 3 h ou au-dessus de 12 h, saisie ici ou envoyée par Apple Santé, reste à part (suivi_jour.sommeil_doute)
+   et ne compte dans aucune moyenne tant que la personne n'a pas répondu. Elle n'est jamais effacée sans le dire. data-ok = valeur déjà confirmée. */
+function somDoute(v){return v>0&&(v<3||v>12)}
+function somDit(v){return suH(v)+' de sommeil, c\'est bien ça ? Ce jour ne compte pas dans ta moyenne tant que tu n\'as pas répondu. Si c\'est faux, corrige juste au-dessus.'}
+function somLigne(o,L){var d=o.sommeil_h==null&&o.sommeil_doute!=null?+o.sommeil_doute:null,j=suJ(),h='<div class="sj-dt" data-sjdt'+(o.sommeil_h!=null?' data-ok="'+(+o.sommeil_h)+'"':'')+(d==null?' hidden':'')+'><p role="status">'+(d==null?'':somDit(d))+'</p><button type="button" class="btn ghost small" data-sjoui>Oui, c\'est juste</button></div>';
+  if(j===0)L.filter(function(x){return x.sommeil_h==null&&x.sommeil_doute!=null&&String(x.jour).slice(0,10)<jourLocal()}).forEach(function(x){var k=String(x.jour).slice(0,10),n=-Math.round((new Date(jourLocal()+'T12:00:00')-new Date(k+'T12:00:00'))/864e5);
+    h+='<div class="sj-dt" data-sjdta><p>Sommeil du '+jourCourt(k)+' à confirmer : '+suH(+x.sommeil_doute)+'.</p><button type="button" class="btn ghost small" data-sjnav="'+n+'">Voir ce jour</button></div>'});return h}
+/* range la valeur saisie : confirmée dans sommeil_h, douteuse dans sommeil_doute, jamais les deux */
+function somRange(o,c){if(!('sommeil_h' in o))return;var b=$('[data-sjdt]',c),v=o.sommeil_h,d=somDoute(v)&&!(b&&b.getAttribute('data-ok')===String(v));o.sommeil_doute=d?v:null;if(d)o.sommeil_h=null;if(b){b.hidden=!d;if(d){var t=$('p',b),x=somDit(v);if(t.textContent!==x)t.textContent=x}}}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-sjoui]');if(!b)return;var w=b.closest('[data-sjdt]'),i=$('#su-jour [data-sj="sommeil_h"]'),v=i?parseFloat(String(i.value).replace(',','.')):NaN;if(isNaN(v))return;w.setAttribute('data-ok',String(v));sjSauve()});
 /* Suivi du jour (eau, pas, sommeil, compléments) : enregistré tout seul, sans bouton (reco Fitbrothers) */
 var MENS_C=[['taille','Taille','82'],['hanches','Hanches','96'],['poitrine','Poitrine','104'],['bras','Bras','38'],['cuisse','Cuisse','58'],['epaules','Épaules','120']];
 function menEcrit(m){var j=jourLocal();return sb.from('mesures').select('id').eq('email',MOI.email).eq('jour',j).order('id',{ascending:false}).limit(1).then(function(r){if(r&&r.error)return r;var id=r&&r.data&&r.data[0]&&r.data[0].id;SU_C=null;return id?sb.from('mesures').update(m).eq('id',id):sb.from('mesures').insert(Object.assign({email:MOI.email,jour:j},m))}).then(function(r){if(r&&r.error)toast('Mensurations non enregistrées, réessaie')})}
@@ -7222,6 +7233,7 @@ document.addEventListener('visibilitychange',function(){if(document.hidden)attPa
 function sjSauve(){(function(){var c=$('#su-body');if(!c||!$('[data-sjbox]',c)||!MOI.email)return;var o={email:MOI.email,jour:jourLocal(suJ())},hp=function(i){return !i.closest('[data-sjpj]')};
   $$('[data-sjx]',c).filter(hp).forEach(function(i){o[i.getAttribute('data-sjx')]=(i.value||'').trim()||null});
   $$('[data-sj]',c).filter(hp).forEach(function(i){var k=i.getAttribute('data-sj'),tx=i.value||'';if(k==='pas')tx=tx.replace(/[\s.\u00a0\u202f']/g,'');/* v353 : « 13 737 » ou « 13.737 » ne deviennent plus 13 ou 14 pas */var v=parseFloat(tx.replace(',','.'));o[k]=isNaN(v)?null:(/^(pas|cardio_min|satiete|stress|energie|moral|digestion|plan_resp)$/.test(k)?Math.round(v):v)});
+  somRange(o,c);
   if($('#su-nj',c))o.complements=$$('#su-nj [data-sjc]',c).map(function(i){var k=+i.getAttribute('data-k')||0;return i.checked?i.value:(k>0?i.value+'|'+k:null)}).filter(Boolean);
   var cp=$('#su-nj .sj-comp summary .soft',c);if(cp)cp.textContent=$$('#su-nj [data-sjc]:checked',c).length+' / '+$$('#su-nj [data-sjc]',c).length;
   attPose('sj|'+o.jour,function(){sb.from('suivi_jour').upsert(o).then(function(r){if(r&&r.error){SU_ECR92={};SU_C=null;toast('Erreur, réessaie')}})},700)})()}
@@ -7526,7 +7538,7 @@ function biNotes(x,b){var f=biFen(b),J=(x._sj||[]).filter(function(j){return j.j
   var W={energie:'Énergie',sommeil:'Sommeil',digestion:'Digestion',faim:'Faim',appreciation:'Appréciation',libido:'Libido',rapport_alim:'Alimentation'},f5=function(v){return v?v+'/5':''};
   D.forEach(function(d){if(d[0]==='satiete'&&OV.faim&&b.faim)return;var v=J.map(function(j){return j[d[0]]}).filter(function(v){return v!==null&&v!==undefined&&v!==''&&!isNaN(+v)}).map(Number);if(!v.length)return;
     var m=d[6]?v.reduce(function(t,y){return t+y},0):biMoy(v),wk=d[0]==='energie'?b.energie:d[0]==='sommeil_h'?b.sommeil:null;
-    add(d[0]==='sommeil_h'?'sommeil':d[0],d[1],nb(m,d[3])+(d[2]?' <small>'+d[2]+'</small>':''),v.length+'/7 j'+(d[6]?' · total':'')+(wk?' · bilan '+wk+'/5':''),d[4]?biCouleur(m,d[4],d[5]):'',d[0]==='energie'?f5(pr.energie):d[0]==='sommeil_h'?f5(pr.sommeil):'')});
+    add(d[0]==='sommeil_h'?'sommeil':d[0],d[1],nb(m,d[3])+(d[2]?' <small>'+d[2]+'</small>':''),v.length+'/7 j'+(d[0]==='sommeil_h'&&J.some(function(j){return j.sommeil_h==null&&j.sommeil_doute!=null})?' · nuit à confirmer':'')+(d[6]?' · total':'')+(wk?' · bilan '+wk+'/5':''),d[4]?biCouleur(m,d[4],d[5]):'',d[0]==='energie'?f5(pr.energie):d[0]==='sommeil_h'?f5(pr.sommeil):'')});
   if(b.seances!=null||b.seances_obj)add('seances','Séances',(b.seances==null?'–':b.seances)+'/'+(b.seances_obj||'–'),'bilan',b.seances_obj&&b.seances<b.seances_obj?'bas':'ok',pr.seances!=null?pr.seances+'/'+(pr.seances_obj||'–'):'');
   if(b.diete!=null)add('diete','Diète',b.diete+' %','bilan',b.diete>=90?'ok':b.diete>=80?'moy':'bas',pr.diete!=null?pr.diete+' %':'');
   Object.keys(W).forEach(function(k){if(vu[k]||!b[k])return;add(k,W[k],b[k]+'<small>/5</small>','note du bilan',k==='faim'?'':biCouleur(b[k],5),f5(pr[k]))});
@@ -8989,7 +9001,7 @@ function rgFiltre(h){if(!rgOn())return h;var g=rgDe(MOI.eleve),o=rgObj();
   var B=new DOMParser().parseFromString('<body>'+h,'text/html').body,rm=function(sel,up){[].forEach.call(B.querySelectorAll(sel),function(n){var t=up?n.closest(up):n;if(t&&t.parentNode)t.parentNode.removeChild(t)})},j=function(k){return rgJOn(k)};
   if(!rgSecOn('nutrition'))rm('#su-nut,#su-nj,#ja');if(!rgSecOn('entrainement'))rm('#cs,#su-prog,#su-mv,#su-mv0');if(!rgSecOn('bilan'))rm('#su-bil,#su-pc,#su-pgr,details.mv:not(#su-mv)');
   if(!j('seance'))rm('#cs');if(!j('poids')){rm('#su-cp');rm('#su-pj')}if(!j('transit'))rm('.su-sel-l');
-  if(!j('cardio')){rm('[data-sj="cardio_min"]','.sj-st');rm('[data-sjx="cardio_type"]','.sj-st')}if(!j('pas'))rm('[data-sj="pas"]','.sj-st');if(!j('eau'))rm('[data-sj="eau_l"]','.sj-st');if(!j('sommeil'))rm('[data-sj="sommeil_h"]','.sj-st');
+  if(!j('cardio')){rm('[data-sj="cardio_min"]','.sj-st');rm('[data-sjx="cardio_type"]','.sj-st')}if(!j('pas'))rm('[data-sj="pas"]','.sj-st');if(!j('eau'))rm('[data-sj="eau_l"]','.sj-st');if(!j('sommeil')){rm('[data-sj="sommeil_h"]','.sj-st');Array.prototype.forEach.call(B.querySelectorAll('.sj-dt'),function(n){n.remove()})}
   ['energie','moral','satiete','stress'].forEach(function(k){if(!j(k))rm('[data-sj="'+k+'"]','.sj-5')});if(!j('complements'))rm('.sj-comp');if(!j('note'))rm('.nj-t,.nj-note');
   if(!B.querySelector('#su-nj .sj-comp,#su-nj .nj-t'))rm('#su-nj');if(!B.querySelector('#su-jour .sj-st,#su-jour .sj-5'))rm('#su-jour');
   var so=B.querySelector('[data-sj="sommeil_h"]');if(so&&+o.sommeil>0){var sp=so.closest('.sj-st').querySelector('span');if(sp)sp.textContent='Sommeil · objectif '+String(o.sommeil).replace('.',',')+' h'}
@@ -13280,7 +13292,7 @@ function iuSeance(o){var J=(o.pe&&o.pe.contenu&&o.pe.contenu.jours)||[],c=csCour
   return '<div class="card iu-s"><div class="iu-l"><div><small>'+($('.pjt-nx',d)?'Prochaine séance':'Séance du jour')+'</small><b class="iu-g">'+esc(j.nom)+'</b><small>'+(j.exos||[]).length+' exercices · '+totSeries(j)+' séries · ≈ '+pgDuree(j)+' min</small></div></div><button type="button" class="btn block" data-iu-go="'+i+'">Commencer la séance</button></div>'}
 function iuNut(pn){var l=$('#iu-nut');if(!l||!sb)return;sb.from('journal_alim').select('kcal,coche').eq('email',MOI.email).eq('jour',jourLocal()).then(function(r){if(!r||r.error)return;l=$('#iu-nut');if(!l)return;var k=0;(r.data||[]).forEach(function(x){if(x.coche!==false)k+=+x.kcal||0});k=Math.round(k);
     var c=pn.contenu,m=cyM(c,jourLocal(),jourOn(c,jourLocal())),o=m?Math.round(kcal(m)):0,s=$('small',l),n=$('.iu-c',l);if(!o){s.textContent=k+' kcal notées';return}s.textContent=k>o?(k-o)+' kcal au-dessus':(o-k)+' kcal restantes';n.innerHTML=k+' <i>/ '+o+'</i>';$('.iu-b i',l).style.width=Math.min(100,Math.round(k/o*100))+'%'},function(){})}
-function iuJourTxt(b){var L=$$('input[data-sj]',b),n=L.filter(function(x){return String(x.value).trim()!==''}).length;return n===L.length&&n?'Tout est noté':n?n+' mesure'+(n>1?'s':'')+' notée'+(n>1?'s':'')+' sur '+L.length:L.length+' mesures à noter'}
+function iuJourTxt(b){if($('[data-sjdt]:not([hidden]),[data-sjdta]',b))return 'Un sommeil à confirmer';var L=$$('input[data-sj]',b),n=L.filter(function(x){return String(x.value).trim()!==''}).length;return n===L.length&&n?'Tout est noté':n?n+' mesure'+(n>1?'s':'')+' notée'+(n>1?'s':'')+' sur '+L.length:L.length+' mesures à noter'}
 function iuPose(sec,o){var vs=$('#v-suivi');if(!vs)return;if(sec!=='bilan'&&sec!=='entrainement'){iuFerme();iuSeg(null);return}
   var V=iuVues(sec),nv=mvNouv(o.ex);
   if(sec==='entrainement'){V.a.insertAdjacentHTML('beforeend','<div class="pr482" data-pr></div>');iuSeg(sec,{vid:nv});iuCs();prCharge();return}
