@@ -13931,7 +13931,7 @@ document.addEventListener('click',function(e){var t=e.target;if(!t.closest||MOI.
     else{ed.insertAdjacentHTML('beforeend',pgJour({nom:D.nom||'Nouvelle séance',consigne:D.cons,jours:[],exos:X}));k=J.length}
     iuFerme();DIC96.t='';DIC96.n=null;EN13.i=k;en13Rendu(D.c);pgSemTout(D.c);pgTaille(D.c);essaieMuet(function(){en12Maj(D.c)});ed.dispatchEvent(new Event('change',{bubbles:true}));toast(L.length>1?L.length+' exercices ajoutés, relis puis publie':'Exercice ajouté, relis puis publie')}});
 document.addEventListener('change',function(e){if(DIC96.n&&e.target.matches&&e.target.matches('.dic96 [data-d96=n]')){dic96Garde();dic96Deux()}});
-/* ===== v501 (25/12, choix de Leni « Okk on fait ça ») : « Calculs de la semaine », sur la fiche du coach lui-même, onglet Bilan. Des faits calculés ici, sans IA et sans rien envoyer.
+/* ===== v503 (25/12, choix de Leni « Okk on fait ça ») : « Calculs de la semaine », sur la fiche du coach lui-même, onglet Bilan. Des faits calculés ici, sans IA et sans rien envoyer.
    Même exercice, même salle (règle du 11/12 : jamais la perf d'une autre salle), la fois d'avant, dans la même séance si possible (règle du 09/12). Les seuils sont affichés sous les résultats ; il les corrige, le résultat se recalcule.
    Seuils gardés dans contenus, clé « coach-seuils-bilan » (coach seul). Pas ouvert aux fiches des élèves : csLa() est le seul verrou. */
 var CSE={D:null,le:0,w:null,s:null,ko:0,ouv:false},
