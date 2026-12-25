@@ -64,5 +64,19 @@ Deno.serve(async (req) => {
     }
     donnees[t] = L;
   }
+  // Réglages machine partagés : la note de l'exercice va dans la colonne « Réglage » du programme actif. Même clé que l'app (rg96K).
+  const cle = (n: unknown) => String(n || '').replace(/[—–]/g, '-').replace(/\s+/g, ' ').trim().toLowerCase().slice(0, 160);
+  const rx = await sb.from('reglages_exo').select('exo,texte').eq('email', eleve.email).limit(1000);
+  if (rx.error) return J({ erreur: 'lecture reglages_exo' }, 500);
+  const notes = new Map(rx.data.map((r) => [r.exo, r.texte]));
+  type Exo = { n?: string; reg?: string; anc?: string };
+  for (const p of donnees.programmes as { type?: string; contenu?: { jours?: { exos?: Exo[] }[] } }[]) {
+    if (p.type !== 'entrainement' || !Array.isArray(p.contenu?.jours)) continue;
+    for (const j of p.contenu.jours) for (const e of Array.isArray(j?.exos) ? j.exos : []) {
+      // un exercice renommé garde la note de son ancien nom
+      const k = [e?.n, ...String(e?.anc || '').split(';')].map(cle).find((x) => x && notes.has(x));
+      if (k) e.reg = notes.get(k);
+    }
+  }
   return J({ eleve, donnees });
 });
