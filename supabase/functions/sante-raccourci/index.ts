@@ -1,6 +1,7 @@
 // Raccourci Apple Santé (Leni 03/12) : le Raccourci iPhone de l'élève envoie pas, sommeil, poids, fréquence cardiaque au repos, VFC et calories actives du jour avec son code personnel.
 // Pas de JWT : l'authentification se fait par l'empreinte SHA-256 du code (table sante_jetons). Le code en clair n'est jamais stocké.
 // 18/12 (Leni : 297 pas enregistrés pour un jeudi à 9 641) : les pas d'un jour ne font que monter, un envoi plus petit ne remplace jamais un total plus grand.
+// 25/12 : une nuit sous 3 h ou au-dessus de 12 h est gardée à part (sommeil_doute), à confirmer dans l'app ; elle ne remplace jamais une valeur déjà là.
 import { createClient } from 'jsr:@supabase/supabase-js@2';
 
 // Clé du service : la nouvelle clé secrète Supabase si elle existe, sinon l'ancienne (les anciennes clés s'arrêtent un jour).
@@ -48,14 +49,19 @@ Deno.serve(async (req) => {
   const fait: string[] = [], err: string[] = [], garde: string[] = [];
   const sj: Record<string, unknown> = {};
   if (pas !== null && pas >= 0 && pas <= 150000) sj.pas = Math.round(pas);
-  if (som !== null && som > 0 && som <= 24) sj.sommeil_h = Math.round(som * 10) / 10;
+  if (som !== null && som > 0 && som <= 24) {
+    const v = Math.round(som * 10) / 10;
+    if (v >= 3 && v <= 12) { sj.sommeil_h = v; sj.sommeil_doute = null; }
+    else if (v > 0) sj.sommeil_doute = v;
+  }
   if (fc !== null && fc >= 25 && fc <= 220) sj.fc_repos = Math.round(fc);
   if (vfc !== null && vfc > 0 && vfc <= 400) sj.vfc_ms = Math.round(vfc * 10) / 10;
   if (kact !== null && kact > 0 && kact <= 10000) sj.kcal_actives = Math.round(kact);
-  if (sj.pas !== undefined || sj.kcal_actives !== undefined) {
-    const { data: ex } = await sb.from('suivi_jour').select('pas,kcal_actives').eq('email', email).eq('jour', jour).maybeSingle();
+  if (sj.pas !== undefined || sj.kcal_actives !== undefined || sj.sommeil_doute) {
+    const { data: ex } = await sb.from('suivi_jour').select('pas,kcal_actives,sommeil_h').eq('email', email).eq('jour', jour).maybeSingle();
     if (ex && ex.pas !== null && sj.pas !== undefined && (ex.pas as number) > (sj.pas as number)) { delete sj.pas; garde.push('pas'); }
     if (ex && ex.kcal_actives !== null && sj.kcal_actives !== undefined && (ex.kcal_actives as number) > (sj.kcal_actives as number)) { delete sj.kcal_actives; garde.push('kcal_actives'); }
+    if (ex && ex.sommeil_h !== null && sj.sommeil_doute) { delete sj.sommeil_doute; garde.push('sommeil_h'); }
   }
   if (Object.keys(sj).length) {
     const { error } = await sb.from('suivi_jour').upsert({ email, jour, ...sj }, { onConflict: 'email,jour' });
