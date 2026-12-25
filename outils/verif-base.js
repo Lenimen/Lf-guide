@@ -51,6 +51,7 @@ const COLONNES={
   recharge_modes:'id,email,debut,fin,repas,glucides,activite,poids_avant,poids_apres,look_note,look_texte,verdict,cree_le',
   recharge_reponses:'id,email,jour,type,heure,donnees,photo,cree_le',
   reglages:'email,types,frequence,push,maj_le,jour_bilan',
+  reglages_exo:'email,exo,texte,par,maj_le',
   remarques:'id,email,source,type,texte,jour,vu_le,cree_le',
   reperes:'id,email,type,texte,jour,actif,cree_le,mesure,avant',
   sante_jetons:'email,jeton_hash,cree_le,dernier_envoi',
