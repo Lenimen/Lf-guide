@@ -4416,10 +4416,12 @@ function chargerFormation(){
   if(!APERCU)try{var k='lf-academy-v1',st=JSON.parse(localStorage.getItem(k)||'{}')||{};if(MOI.email&&!st._mail){st._mail=MOI.email;localStorage.setItem(k,JSON.stringify(st))}}catch(e){}
   var urls=['https://raw.githubusercontent.com/Lenimen/Lf-guide/main/academy.html','https://cdn.jsdelivr.net/gh/Lenimen/Lf-guide@main/academy.html'];
   function get(i){return fetch(urls[i],{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.text()}).catch(function(e){if(i+1<urls.length)return get(i+1);throw e})}
+  /* v513 : un seul chargement à la fois ; le second remettait l'accueil par-dessus une leçon déjà ouverte */
+  if(root._charge)return;root._charge=1;
   get(0).then(function(html){
-    root.innerHTML=html;root.dataset.ok='1';
+    root._charge=0;root.innerHTML=html;root.dataset.ok='1';
     $$('script',root).forEach(function(old){var sc=document.createElement('script');for(var i=0;i<old.attributes.length;i++)sc.setAttribute(old.attributes[i].name,old.attributes[i].value);sc.text=old.textContent;old.parentNode.replaceChild(sc,old)});
-  }).catch(function(){root.innerHTML='<p class="soft">La formation ne s\'est pas chargée. Vérifie ta connexion et rouvre l\'onglet.</p>'});
+  }).catch(function(){root._charge=0;root.innerHTML='<p class="soft">La formation ne s\'est pas chargée. Vérifie ta connexion et rouvre l\'onglet.</p>'});
 }
 /* PDF fabriqué depuis la page elle-même : la page de l'app est la seule source, plus de PDF à tenir à jour à part.
    Sur iPhone : la feuille d'impression s'ouvre, « Enregistrer dans Fichiers » ou partager donne le PDF. */
