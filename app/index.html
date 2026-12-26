@@ -3871,7 +3871,7 @@ function store(k,v){if(APERCU){if(v===undefined)return APERCU_MEM.hasOwnProperty
    Restent muettes les écritures de fond (compteurs, marques « vu », séance en cours et séances en attente, qui repartent seules). Contrôle : outils/verif-enregistrements.js */
 var FLT={d:{},g:0,dit:0,rate:0,err:0},FLT_RX=/erreur|réessa|réseau|pas (été )?(enregistr|envoy|publi|ajout|modifi|supprim)|non enregistr|pas pu|pas possible|impossible|échou|refus|gardée?s?\b|hors ligne|connexion|coupé/i,
   FLT_FOND=/\/rest\/v1\/(stats|bilan_temps|seance_cours|seances_log|seances|alertes_vues|erreurs_app|abonnements|push_abos)(\?|$)|\/rpc\/(lf_erreur|lf_vu|mon_role|messages_lus|lf_publics)$|\/object\/(sign|list)\//,
-  FLT_VU=/^\{"(vu_coach_le|lue_le|lu|lu_le|correction_vu_le|retour_vu_le)":[^,{]*\}$/;
+  FLT_VU=/^\{"(?:(vu_coach_le|lue_le|lu|lu_le|correction_vu_le|retour_vu_le)":[^,{]*|quoi":"sonde")\}$/;/* v512 : demander si l'aide par IA est ouverte n'est pas un enregistrement ; l'app annonçait « Pas enregistré » à tort en ouvrant Nutrition */
 ['pointerdown','keydown','input','change','click'].forEach(function(n){document.addEventListener(n,function(){FLT.g=Date.now()},true)});
 function fltLu(){try{return (document.body.innerText.match(new RegExp(FLT_RX.source,'gi'))||[]).length}catch(z){return 0}}
 function fltRate(u,m,st){var t0=Date.now(),av=fltLu(),tb=(String(u).split('/v1/')[1]||'').split(/[?]/)[0].replace(/^object\/([^\/]+).*/,'$1');if(st)errNote('écriture refusée : '+m+' '+tb+' '+st,'filet');
@@ -11638,7 +11638,7 @@ function acFaits(p){var L=function(t,k){var l=p.ex.filter(function(e){return e.e
    1. L'élève garde le passage utile avec deux poignées, « du moment où tu décroches la barre jusqu'à la barre reposée » : Leni veut voir le dérack. S'il ne touche à rien, tout part.
    2. Le téléphone convertit en MP4 H.264, 720 px sur le petit côté, 60 images/s au plus, avant l'envoi. L'original reste dans l'app tant que la version légère n'est pas rangée.
    3. Au moindre doute (vieux téléphone, format inconnu, échec), l'original part comme avant. Une vidéo déjà en attente avant cette version (sans j.vc) n'est jamais convertie. */
-var VC_LIB=null,VC_COTE=720,VC_ESSAIS=3;
+var VC_INF='',VC_PC=0,VC_LIB=null,VC_COTE=720,VC_ESSAIS=3;
 function vcPeut(){return typeof VideoEncoder!=='undefined'&&typeof VideoDecoder!=='undefined'}
 function vcLib(){return VC_LIB||(VC_LIB=import('./lib/mediabunny-1.66.8.js').catch(function(e){VC_LIB=null;throw e}))}
 function vcTemps(s){s=Math.max(0,s);var m=Math.floor(s/60),r=Math.floor(s%60);return m+':'+(r<10?'0':'')+r}
@@ -11678,19 +11678,20 @@ function vcChoix(j,fi){return VC_OUV[j.id]=!vcPeut()?Promise.resolve(true):new P
 /* conversion ; rend un Blob, ou null quand l'original est déjà assez léger */
 function vcConvertit(j,prog){return vcLib().then(function(M){
   var entree=new M.Input({source:new M.BlobSource(j.blob),formats:[M.MP4,M.QTFF,M.WEBM,M.MATROSKA]}),sortie=new M.Output({format:new M.Mp4OutputFormat({fastStart:'in-memory'}),target:new M.BufferTarget()}),conv=null,garde=0,vu=Date.now();
-  return Promise.all([entree.getPrimaryVideoTrack(),entree.computeDuration()]).then(function(r){var t=r[0],duree=r[1];if(!t)throw new Error('pas de piste vidéo');
-    return Promise.all([t.computePacketStats(120),t.getDisplayWidth?t.getDisplayWidth():t.displayWidth,t.getDisplayHeight?t.getDisplayHeight():t.displayHeight]).then(function(x){var ips=x[0].averagePacketRate||30,L=x[1],H=x[2],petit=Math.min(L,H);
+  VC_INF='';return Promise.all([entree.getPrimaryVideoTrack(),entree.computeDuration()]).then(function(r){var t=r[0],duree=r[1];if(!t)throw new Error('pas de piste vidéo');
+    /* v512 : en cas d'échec, le journal dit quel format l'a causé */Promise.all([t.getCodecParameterString(),t.hasHighDynamicRange()]).then(function(q){VC_INF+=' '+q[0]+(q[1]?' HDR':'')}).catch(function(){});
+    return Promise.all([t.computePacketStats(120),t.getDisplayWidth?t.getDisplayWidth():t.displayWidth,t.getDisplayHeight?t.getDisplayHeight():t.displayHeight]).then(function(x){var ips=x[0].averagePacketRate||30,L=x[1],H=x[2],petit=Math.min(L,H);VC_INF=L+'x'+H+' '+Math.round(ips)+' i/s'+VC_INF;
       if(!j.coupe&&petit<=VC_COTE&&j.blob.size*8/duree<5e6)return null;
       var o={codec:'avc',bitrate:ips>45?6e6:4e6,keyFrameInterval:1,forceTranscode:true};if(petit>VC_COTE){if(L<H)o.width=VC_COTE;else o.height=VC_COTE}if(ips>62)o.frameRate=60;
       var opt={input:entree,output:sortie,tracks:'primary',video:o,showWarnings:false};if(j.coupe)opt.trim={start:j.coupe.a,end:Math.min(j.coupe.b,duree)};
       return M.Conversion.init(opt).then(function(c){conv=c;if(!c.isValid||!c.utilizedTracks.some(function(p){return p.type==='video'}))throw {vcNon:1};
-        c.onProgress=function(p){vu=Date.now();prog(p);if(EXQ_ANN[j.id])c.cancel()};
+        c.onProgress=function(p){vu=Date.now();VC_PC=p;prog(p);if(EXQ_ANN[j.id])c.cancel()};
         garde=setInterval(function(){if(document.hidden){vu=Date.now();return}if(Date.now()-vu>45000)c.cancel()},5000);
         return c.execute()}).then(function(){if(!sortie.target.buffer||sortie.target.buffer.byteLength<1000)throw new Error('sortie vide');var bl=new Blob([sortie.target.buffer],{type:'video/mp4'});return !j.coupe&&bl.size>=j.blob.size?null:bl})})})
     .then(function(b){clearInterval(garde);return b},function(e){clearInterval(garde);throw e})})}
 /* avant l'envoi : la version légère remplace l'original en UNE écriture, puis seulement les morceaux de l'original sont effacés */
 function vcPrepare(j){if(!j.vc||j.vcOk||j.url||!vcPeut()||!j.blob)return Promise.resolve();var cache=document.hidden,vuCache=function(){if(document.hidden)cache=true};
-  j.vcN=(j.vcN||0)+1;
+  j.vcN=(j.vcN||0)+1;VC_PC=0;
   function original(){j.vcOk=2;if(j.coupe&&!/série de/.test(j.note||''))j.note=(j.note||'')+' · série de '+vcTemps(j.coupe.a)+' à '+vcTemps(j.coupe.b);return exqMet(j).catch(function(){})}
   if(j.vcN>VC_ESSAIS)return original();
   document.addEventListener('visibilitychange',vuCache);var finir=function(){document.removeEventListener('visibilitychange',vuCache)};
@@ -11699,7 +11700,7 @@ function vcPrepare(j){if(!j.vc||j.vcOk||j.url||!vcPeut()||!j.blob)return Promise
     var av={blob:j.blob,morceaux:j.morceaux,colle:j.colle,taille:j.taille,type:j.type,ch:j.ch};
     j.blob=b;delete j.morceaux;delete j.colle;j.taille=b.size;j.type='video/mp4';j.ch=j.ch.replace(/\.[a-z0-9]+$/i,'.mp4');j.vcOk=1;
     return exqMet(j).then(function(){return exqMorceauxSuppr(j.id)},function(){Object.assign(j,av);delete j.vcOk;return original()})},
-    function(e){finir();if(EXQ_ANN[j.id])throw {annule:1};console.error('conversion vidéo',e);errNote('conversion vidéo : '+((e&&e.message)||(e&&e.vcNon?'format non pris en charge':'inconnue'))+' · '+j.type+' '+Math.round(j.taille/1048576)+' Mo','vcPrepare');if(cache&&j.vcN<VC_ESSAIS)throw new Error('conversion interrompue');return original()})}
+    function(e){finir();if(EXQ_ANN[j.id])throw {annule:1};console.error('conversion vidéo',e);errNote('conversion vidéo : '+((e&&e.message)||(e&&e.vcNon?'format non pris en charge':'inconnue'))+' · '+j.type+' '+Math.round(j.taille/1048576)+' Mo '+VC_INF+' à '+Math.round(VC_PC*100)+' %'+(cache?' app quittée':''),'vcPrepare');if(cache&&j.vcN<VC_ESSAIS)throw new Error('conversion interrompue');return original()})}
 
 /* v352 (16/12, Leni : séance Legs B enregistrée 2 fois, 16 exercices). À la salle sans réseau, la séance terminée reste en attente dans le téléphone et l'effacement de la « séance en cours » côté serveur échoue ; à la réouverture, l'app reprenait cette ancienne séance en cours (dernière série non validée) et la renvoyait une 2e fois.
    1) jamais de reprise serveur d'une séance déjà terminée (en attente d'envoi ou marquée finie sur ce téléphone) ; la copie serveur est alors effacée ;
