@@ -220,6 +220,28 @@ body.clair #lfa{--lfi:#A4581C}
 #lfa .lfi-j .ou{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft)}
 #lfa .lfi-jb{height:6px;border-radius:999px;background:var(--line);overflow:hidden;width:100%}
 #lfa .lfi-jb i{display:block;height:100%;width:0;background:var(--lfi)}
+/* atlas : posé dans une puce de liste, le bloc reprend toute la largeur de la leçon (40 px = le retrait d'origine d'une liste) */
+#lfa li>.lfi[data-lfi='atlas']{margin-left:-40px}
+#lfa .lfi-at{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+#lfa .lfi-3d{border-radius:14px;overflow:hidden;background:radial-gradient(circle at 50% 35%,#234048,#14262A 75%);color:#EBE3D0}
+/* la vue : sa hauteur est réglée par lfiAtHaut (7 de large pour 10 de haut au plus), la valeur ci-dessous ne sert qu'avant ce réglage */
+#lfa .lfi-3v{position:relative;height:min(62vh,440px);min-height:300px;touch-action:pan-y;-webkit-user-select:none;user-select:none}
+#lfa .lfi-3v canvas{position:absolute;left:0;top:0;display:block;width:100%;height:100%}
+#lfa .lfi-3a{position:absolute;left:10px;top:10px;max-width:calc(100% - 74px);background:rgba(14,29,32,.8);border-radius:14px;padding:5px 12px;font-size:13px;line-height:1.3}
+/* la bande sous le corps : la phase et la jauge de longueur. Elle ne passe jamais devant le corps, et sa hauteur ne change pas. */
+#lfa .lfi-3p{padding:9px 14px 11px;border-top:1px solid rgba(255,255,255,.1);background:rgba(14,29,32,.6);--l:1}
+#lfa .lfi-3p b{display:block;font-size:15px;font-weight:700;line-height:1.2}
+#lfa .lfi-3p small{display:block;margin-top:1px;font-size:12.5px;line-height:1.3;color:#D5D0C2;white-space:nowrap;overflow:hidden}
+#lfa .lfi-3f{position:relative;display:flex;align-items:center;height:18px;margin-top:6px}
+#lfa .lfi-3f:before{content:'';position:absolute;left:0;right:0;top:50%;height:2px;margin-top:-1px;border-radius:2px;background:rgba(255,255,255,.18)}
+#lfa .lfi-3f:after{content:'';position:absolute;right:0;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:rgba(255,255,255,.4)}
+#lfa .lfi-3f i{position:relative;display:block;width:calc(42% + 58% * var(--l));height:calc(8px + 10px * (1 - var(--l)));border-radius:999px;background:#D9483B}
+#lfa .lfi-3p.con .lfi-3f i{background:#FF5B45}
+#lfa .lfi-3p.exc .lfi-3f i{background:#B8402F}
+#lfa .lfi-3t{position:absolute;right:10px;top:10px;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:rgba(14,29,32,.8);color:#EBE3D0;display:grid;place-items:center}
+#lfa .lfi-3r{position:absolute;left:10px;bottom:10px;max-width:calc(100% - 20px);min-height:44px;padding:0 16px 0 12px;border:0;border-radius:999px;background:#EBE3D0;color:#192E33;font-weight:700;font-size:15px;line-height:1.2;text-align:left;display:flex;align-items:center;gap:6px}
+#lfa .lfi-3d svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#lfa .lfi-3r svg{fill:currentColor;stroke:none}
 /* LFI:fin */
 </style>
 </head>
@@ -708,7 +730,7 @@ body.clair #lfa{--lfi:#A4581C}
             fb:"Chaque fédération a son règlement : tests, polygraphe, catégories, tenue. Tu le lis avant de choisir ta date et tu le respectes, tu ne le devines pas et tu ne te fies pas à ce qu'a fait quelqu'un d'autre."}},
         {t:"Choisir sa catégorie",proof:'Méthode LF',html:
           "<p><b>Hommes</b> : d'abord ce qui te plaît. Ensuite ta ligne : la classic convient mieux à une silhouette longiligne, le bodybuilding à une silhouette plus trapue. Puis ton niveau de masse (le bodybuilding en demande souvent plus). Un bas du corps en retard se travaille, quelle que soit la catégorie : il compte aussi en men's physique, même si le short en cache une partie.</p>"+
-          "<p><b>Femmes</b> : les catégories changent d'une fédération à l'autre. En WNBF, de la moins musclée à la plus musclée : Fitness Model (physique équilibré, moins de masse et de sécheresse que le bikini selon la page WNBF), Bikini, Figure, Fit Body, Women's Bodybuilding.</p>"+
+          "<p><b>Femmes</b> : les catégories changent d'une fédération à l'autre. En WNBF, de la moins musclée à la plus musclée&nbsp;: Bikini, Figure, Fit Body, Women's Bodybuilding. Pour 2027, la WNBF annonce aussi un Fitness Model, placé sous le Bikini&nbsp;: un physique équilibré, avec moins de masse et de sécheresse. Ses critères complets ne sont pas encore publiés et il n'est pas dans le règlement 2026&nbsp;: vérifie que ton show le propose avant de le viser.</p>"+
           "<div style='display:flex;gap:8px;margin:6px 0 4px'><figure style='margin:0;text-align:center;flex:1;min-width:0'><img src='https://cdn.jsdelivr.net/gh/lenimen/lf-guide@main/media/posing/mp-face.jpg' alt='Men’s physique' loading='lazy' style='width:100%;height:auto;display:block'><figcaption style='font-size:13px;margin-top:4px'>Men's physique</figcaption></figure><figure style='margin:0;text-align:center;flex:1;min-width:0'><img src='https://cdn.jsdelivr.net/gh/lenimen/lf-guide@main/media/posing/cp-face.jpg' alt='Classic physique' loading='lazy' style='width:100%;height:auto;display:block'><figcaption style='font-size:13px;margin-top:4px'>Classic physique</figcaption></figure><figure style='margin:0;text-align:center;flex:1;min-width:0'><img src='https://cdn.jsdelivr.net/gh/lenimen/lf-guide@main/media/posing/bb-face.jpg' alt='Bodybuilding' loading='lazy' style='width:100%;height:auto;display:block'><figcaption style='font-size:13px;margin-top:4px'>Bodybuilding</figcaption></figure></div><p class='soft' style='font-size:13px;margin:0 0 10px'>Même athlète, trois tenues : la tenue et la pose de face changent avec la catégorie. Les jambes se montrent de moins en moins en men's physique (short), puis entièrement en classic et en bodybuilding (trunk).</p>"+
           "<p><i>Pourquoi ce ne sont pas que des goûts :</i> la catégorie fixe ce que les juges attendent (masse, ligne, bas du corps) et donc ce que tu dois construire pendant des mois. L'outil « Es-tu prêt pour ta première compétition ? » t'aide à te situer.</p>",
           quiz:{q:"Un pratiquant a un haut du corps très développé, des jambes en retard et une silhouette plutôt longiligne. Il a envie de présenter les poses de la classic. Que fait-il ?",o:["Il part en men's physique : en short, les jambes ne comptent pas","Il garde la classic comme objectif et construit ses jambes avant de fixer la date","Il part en bodybuilding : la masse du haut compensera les jambes"],a:1,
@@ -1965,9 +1987,12 @@ body.clair #lfa{--lfi:#A4581C}
      Un bloc = une relation qu'on manipule ou un geste qu'on répète, jamais une décoration.
      LFI_OU dit dans quelle leçon et après quel passage chaque bloc se pose ; le texte des leçons (MODULES) n'est pas touché.
      essai:1 = visible par le coach seul, tant que Leni n'a pas dit « tu ouvres » pour ce bloc.
+     g = le réglage de départ du bloc quand il en a un (atlas : le groupe de muscles à ouvrir).
      Une leçon peut aussi poser un bloc elle-même : <div class='lfi' data-lfi='nom'></div>.
      Un bloc qui plante se retire : la leçon reste lisible. Fiche : projets/formation-academy.md, « Blocs interactifs ». */
   var LFI_OU={
+    'S01.2':[{b:'atlas',g:'coude',apres:'Voir le muscle : biceps brachial',fin:'</details>',essai:1}],
+    'S01.3':[{b:'atlas',g:'quadri',apres:'Voir le muscle : vastes',fin:'</details>',essai:1},{b:'atlas',g:'ischios',apres:'Voir le muscle : ischio-jambiers',fin:'</details>',essai:1}],
     'S12.1':[{b:'moment',apres:'Un exemple chiffré',essai:1}],
     'S12.2':[{b:'curl',apres:'Changer la position du corps',essai:1},{b:'presse',apres:'Charge guidée sur des rails',essai:1}],
     'P01.4':[{b:'frise',apres:'Au-delà de 10 %',essai:1}],
@@ -1980,7 +2005,7 @@ body.clair #lfa{--lfi:#A4581C}
     var L=LFI_OU[code];if(!L)return html;
     L.forEach(function(o){
       if(o.essai&&!estCoach())return;
-      var d="<div class='lfi' data-lfi='"+o.b+"'"+(o.essai?" data-essai='1'":"")+"></div>";
+      var d="<div class='lfi' data-lfi='"+o.b+"'"+(o.g?" data-g='"+o.g+"'":"")+(o.essai?" data-essai='1'":"")+"></div>";
       var i=o.apres?html.indexOf(o.apres):-1,f=o.fin||'</p>',j=i<0?-1:html.indexOf(f,i);
       html=j<0?html+d:html.slice(0,j+f.length)+d+html.slice(j+f.length);
     });
@@ -2212,6 +2237,233 @@ body.clair #lfa{--lfi:#A4581C}
     }
     el.innerHTML="<p class='lfi-t'>Ton head judge, c'est ton téléphone</p><p class='lfi-c'>Il annonce chaque pose en anglais et compte le temps. Tu enchaînes comme le jour J : quarts de tour, puis les poses de ta catégorie.</p>";
     reglages();
+  };
+  /* S01.2 et S01.3 : l'atlas. Le corps entier en 3D : on touche une fonction du muscle, le bras ou la jambe la joue,
+     le muscle change de teinte (vif quand il se raccourcit, sombre quand il s'allonge) et la jauge, sous le corps, montre sa longueur.
+     Textes repris des fiches de S01. 3 groupes pour l'instant : pour en ajouter un, une entrée dans LFI_AT, ses mouvements
+     dans LFI_AM, sa longueur dans LFI_AL, puis une ligne dans LFI_OU (g = la clé du groupe).
+     Rien ne se charge avant le toucher : three.js r128 et son lecteur glTF (jsDelivr, version figée), puis media/lfi/corps.glb.
+     Un seul moteur 3D pour toute la formation : il passe dans le bloc qu'on ouvre (un seul dessin 3D à la fois).
+     Modèle : BodyParts3D, © The Database Center for Life Science, CC BY-SA 2.1 Japon, modifié ; grand dorsal et grand droit :
+     Z-Anatomy, CC BY-SA 4.0. Ces deux crédits restent affichés sous le corps, les licences l'exigent : media/lfi/corps-CREDITS.md. */
+  var LFI_AT={
+    coude:{nom:'Fléchisseurs du coude',court:'le biceps',noeuds:['biceps','brachial'],vue:.8,chefs:[
+      {id:'biceps-brachial',nom:'Biceps brachial',
+        fonc:[['Flexion du coude',"Biceps brachial, brachial, brachio-radial. Les trois fléchissent le coude."],
+          ['Supination',"Le biceps est aussi supinateur. En prise marteau, le brachio-radial est mieux placé. En pronation, le brachial fait l'essentiel du travail."],
+          ["Flexion d'épaule","Le biceps croise aussi l'épaule : il participe à sa flexion. Son étirement dépend alors de deux articulations à la fois, le coude et l'épaule."],
+          ['Tout ensemble',"Épaule, coude et rotation de l'avant-bras en même temps."]],
+        o:"la scapula, en deux points : au-dessus de l'articulation de l'épaule (chef long) et sur le processus coracoïde (chef court).",i:"le radius, juste sous le coude."}]},
+    quadri:{nom:'Quadriceps',court:'les quadriceps',noeuds:['vaste-lateral','vaste-medial','vaste-intermediaire','droit-femoral'],vue:-.8,chefs:[
+      {id:'vastes',nom:'Vastes',noeuds:['vaste-lateral','vaste-medial','vaste-intermediaire'],
+        fonc:[['Extension du genou',"Trois vastes, monoarticulaires, qui étendent le genou."]],
+        o:"le fémur, sur presque toute sa longueur.",i:"la rotule, puis le tibia par le tendon rotulien."},
+      {id:'droit-femoral',nom:'Droit fémoral',noeuds:['droit-femoral'],
+        fonc:[['Extension du genou',"Le droit fémoral, polyarticulaire, étend le genou et fléchit la hanche."],
+          ['Flexion de hanche',"Le droit fémoral croise la hanche et le genou. Son étirement dépend alors de deux articulations à la fois."],
+          ['Tout ensemble',"Hanche et genou en même temps."]],
+        o:"l'avant du bassin (épine iliaque antéro-inférieure).",i:"la rotule, puis le tibia par le tendon rotulien."}]},
+    ischios:{nom:'Ischio-jambiers',court:'les ischio-jambiers',noeuds:['ischios-biceps-femoral','ischios-semi'],vue:Math.PI+.8,chefs:[
+      {id:'ischio-jambiers',nom:'Ischio-jambiers',
+        fonc:[['Flexion du genou',"Une flexion de genou (leg curl) engage les quatre chefs."],
+          ['Extension de hanche',"L'extension de hanche charge les trois chefs qui croisent la hanche quand ils sont étirés."],
+          ['Tout ensemble',"Hanche et genou en même temps."]],
+        o:"la tubérosité ischiatique, l'os du bassin sur lequel tu t'assois.",i:"sous le genou, sur le tibia et sur la tête de la fibula."}]}
+  };
+  /* Mouvements joués sur le corps : suite de [durée en ms, pose, 1 = mise en place]. Angles en degrés : ep épaule, co coude, su pronation, ha hanche, ge genou. */
+  var LFI_AM={
+    'biceps-brachial':{'Flexion du coude':[[950,{co:130}],[950,{}]],
+      'Supination':[[750,{co:90,su:150},1],[1000,{co:90}],[1000,{co:90,su:150}],[1000,{co:90}],[1000,{co:90,su:150}],[700,{},1]],
+      "Flexion d'épaule":[[800,{ep:-35},1],[1300,{ep:75}],[1300,{ep:-35}],[700,{},1]],
+      'Tout ensemble':[[900,{ep:-35,su:150},1],[1500,{ep:75,co:130}],[1500,{ep:-35,su:150}],[800,{},1]]},
+    'vastes':{'Extension du genou':[[800,{ge:100},1],[1100,{}],[1100,{ge:100}],[1100,{}]]},
+    'droit-femoral':{'Extension du genou':[[800,{ge:100},1],[1100,{}],[1100,{ge:100}],[1100,{}]],
+      'Flexion de hanche':[[1200,{ha:70}],[1200,{}]], /* jambe tendue : si le genou pliait en même temps, le muscle s'allongerait au genou autant qu'il se raccourcit à la hanche */
+      'Tout ensemble':[[900,{ha:-15,ge:110},1],[1500,{ha:70}],[1500,{ha:-15,ge:110}],[800,{},1]]},
+    'ischio-jambiers':{'Flexion du genou':[[1100,{ge:110}],[1100,{}]],
+      'Extension de hanche':[[800,{ha:70},1],[1300,{ha:-15}],[1300,{ha:70}],[700,{},1]],
+      'Tout ensemble':[[900,{ha:70},1],[1500,{ha:-15,ge:110}],[1500,{ha:70}],[800,{},1]]}
+  };
+  /* Longueur du muscle selon la pose (plus grand = plus étiré) : elle dit si l'étape est concentrique ou excentrique. */
+  var LFI_AL={
+    'biceps-brachial':function(P){return (P.su||0)/150*.2-(P.co||0)/130*.5-(P.ep||0)/75*.3},
+    'vastes':function(P){return (P.ge||0)/100},
+    'droit-femoral':function(P){return (P.ge||0)/110*.6-(P.ha||0)/80*.4},
+    'ischio-jambiers':function(P){return (P.ha||0)/70*.5-(P.ge||0)/110*.5}
+  };
+  var LFI_A3={pret:false,lance:false,file:[],mailles:{},angle:0,cible:0,act:{},hote:null,vu:false};
+  var lfiCalme=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion:reduce)').matches);
+  function lfiA3Script(src,ok,ko){var sc=document.createElement('script');sc.src=src;sc.onload=ok;sc.onerror=ko;document.head.appendChild(sc)}
+  /* Charge la bibliothèque et le corps une seule fois ; ok() quand le moteur est prêt, ko() si quelque chose manque (on peut réessayer). */
+  function lfiA3Depart(ok,ko){
+    var A=LFI_A3;
+    if(A.pret){ok();return}
+    A.file.push([ok,ko]);if(A.lance)return;A.lance=true;
+    var fin=function(rate){A.lance=false;var f=A.file;A.file=[];f.forEach(function(x){x[rate?1:0]()})};
+    var rate=function(){fin(1)};
+    var CDN='https://cdn.jsdelivr.net/npm/three@0.128.0/';
+    var corps=function(){
+      var T=window.THREE,rendu;
+      try{rendu=new T.WebGLRenderer({antialias:true,alpha:true})}catch(e){rate();return}
+      rendu.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+      var scene=new T.Scene(),cam=new T.PerspectiveCamera(28,1,.1,20),pivot=new T.Group();scene.add(pivot);
+      scene.add(new T.HemisphereLight(0xffffff,0x1a2a2e,.95));var lum=new T.DirectionalLight(0xffffff,.75);lum.position.set(1.5,2.5,3);scene.add(lum);
+      A.groupe={};Object.keys(LFI_AT).forEach(function(k){LFI_AT[k].noeuds.forEach(function(n){A.groupe[n]=k})});
+      new T.GLTFLoader().load(LFI_MEDIA+'corps.glb',function(gltf){try{
+        gltf.scene.updateMatrixWorld(true);var tous=[];
+        gltf.scene.traverse(function(o){
+          if(!o.isMesh)return;tous.push(o);o.geometry.applyMatrix4(o.matrixWorld);o.geometry.computeVertexNormals();
+          var n=(o.name||(o.parent&&o.parent.name)||'').replace(/_\d+$/,'');
+          if(n.indexOf('peau')===0){o.material=new T.MeshStandardMaterial({color:0x9FB3B0,transparent:true,opacity:.13,depthWrite:false,roughness:1});o.renderOrder=2;return}
+          o.material=new T.MeshStandardMaterial({color:0x58707A,roughness:.65,metalness:0});A.mailles[n]=o;o.userData.n=n;
+        });
+        var tout=new T.Group();
+        tous.forEach(function(o){if(o.parent)o.parent.remove(o);o.position.set(0,0,0);o.quaternion.set(0,0,0,1);o.scale.set(1,1,1);o.updateMatrix();tout.add(o);o.userData.repos=new Float32Array(o.geometry.attributes.position.array)});
+        var box=new T.Box3().setFromObject(tout),ctr=box.getCenter(new T.Vector3()),h=box.max.y-box.min.y;
+        tout.position.set(-ctr.x,-ctr.y,-ctr.z);pivot.add(tout);
+        var cv=A.cv=rendu.domElement;
+        A.dessine=function(){pivot.rotation.y=A.angle;rendu.render(scene,cam)};
+        A.taille=function(){var b=cv.parentNode;if(!b||!document.body.contains(b))return;lfiAtHaut(b);var w=b.clientWidth,hh=b.clientHeight;if(!w||!hh)return;
+          rendu.setSize(w,hh,false);cam.aspect=w/hh;var d=(h*1.06/2)/Math.tan(cam.fov*Math.PI/360);cam.position.set(0,0,Math.max(d,d*(.7/cam.aspect)));cam.lookAt(0,0,0);cam.updateProjectionMatrix();A.dessine()};
+        window.addEventListener('resize',A.taille);
+        /* Le corps n'a pas de squelette : chaque point reçoit une part de chaque articulation selon sa place, puis tourne autour d'elle.
+           Repère : x vers la gauche du corps (on calcule sur |x|, les deux côtés sont symétriques), y vers le haut, z vers l'avant, en mètres.
+           Points relevés sur ce modèle : S épaule, E0 coude, B poignet, RA et UL axe de l'avant-bras, H hanche, K genou. */
+        var S=[.1617,1.3943,-.0242],E0=[.2074,1.1173,-.0303],B=[.2692,.7388,.0501],RA=[.2294,1.1094,-.0269],UL=[.2375,.8896,.0144],H=[.0871,.8897,-.0207],K=[.0719,.4643,-.0248];
+        var lis=function(a,b,x){var t=Math.min(1,Math.max(0,(x-a)/(b-a)));return t*t*(3-2*t)};
+        var seg=function(p,a,b){var dx=b[0]-a[0],dy=b[1]-a[1],dz=b[2]-a[2],L=Math.sqrt(dx*dx+dy*dy+dz*dz),t=((p[0]-a[0])*dx+(p[1]-a[1])*dy+(p[2]-a[2])*dz)/L,tc=Math.min(L*1.2,Math.max(0,t)),
+          ex=p[0]-a[0]-dx/L*tc,ey=p[1]-a[1]-dy/L*tc,ez=p[2]-a[2]-dz/L*tc;return [Math.sqrt(ex*ex+ey*ey+ez*ez),t]};
+        var AXS=(function(){var d=[UL[0]-RA[0],UL[1]-RA[1],UL[2]-RA[2]],L=Math.sqrt(d[0]*d[0]+d[1]*d[1]+d[2]*d[2]);return [d[0]/L,d[1]/L,d[2]/L]})();
+        tous.forEach(function(o){
+          var R=o.userData.repos,n=R.length/3,W={ep:new Float32Array(n),co:new Float32Array(n),su:new Float32Array(n),ha:new Float32Array(n),ge:new Float32Array(n)},vu=0,k,i,cote,p,sU,sF,dy,haut,avant,c;
+          for(k=0;k<n;k++){i=k*3;cote=R[i]<0?-1:1;p=[R[i]*cote,R[i+1],R[i+2]];
+            sU=seg(p,S,E0);sF=seg(p,E0,B);dy=p[1]-E0[1];
+            haut=(1-lis(.07,.09,sU[0]))*lis(.14,.17,p[0])*(dy>-.03?1:0);avant=(1-lis(.1,.12,sF[0]))*lis(.17,.19,p[0])*(sF[1]>-.08?1:0);
+            W.co[k]=avant*lis(.035,-.03,dy);W.ep[k]=Math.max(haut*lis(-.03,.07,sU[1]),W.co[k]);W.su[k]=W.co[k]*lis(.03,.2,sF[1]);
+            if(cote===1){c=lis(0,.02,p[0])*(1-Math.max(haut,avant));W.ha[k]=c*lis(H[1]+.07,H[1]-.09,p[1]);W.ge[k]=c*lis(K[1]+.05,K[1]-.05,p[1])}
+            if(W.ep[k]||W.ha[k])vu++}
+          o.userData.W=vu?W:null});
+        var rx=function(p,c,a){var cs=Math.cos(a),sn=Math.sin(a),y=p[1]-c[1],z=p[2]-c[2];p[1]=c[1]+y*cs-z*sn;p[2]=c[2]+y*sn+z*cs};
+        var rax=function(p,c,u,a){var cs=Math.cos(a),sn=Math.sin(a),x=p[0]-c[0],y=p[1]-c[1],z=p[2]-c[2],d=(u[0]*x+u[1]*y+u[2]*z)*(1-cs);
+          p[0]=c[0]+x*cs+(u[1]*z-u[2]*y)*sn+u[0]*d;p[1]=c[1]+y*cs+(u[2]*x-u[0]*z)*sn+u[1]*d;p[2]=c[2]+z*cs+(u[0]*y-u[1]*x)*sn+u[2]*d};
+        var RAD=Math.PI/180,pt=[0,0,0],CLES=['ep','co','su','ha','ge'];
+        A.pose=function(P){A.act=P;var ep=(P.ep||0)*RAD,co=(P.co||0)*RAD,su=(P.su||0)*RAD,ha=(P.ha||0)*RAD,ge=(P.ge||0)*RAD;
+          tous.forEach(function(o){var W=o.userData.W;if(!W)return;var R=o.userData.repos,pos=o.geometry.attributes.position,k,i,cote;
+            for(k=0;k<W.ep.length;k++){if(!W.ep[k]&&!W.ha[k])continue;i=k*3;cote=R[i]<0?-1:1;pt[0]=R[i]*cote;pt[1]=R[i+1];pt[2]=R[i+2];
+              if(su&&W.su[k])rax(pt,RA,AXS,su*W.su[k]);if(co&&W.co[k])rx(pt,E0,-co*W.co[k]);if(ep&&W.ep[k])rx(pt,S,-ep*W.ep[k]);
+              if(ge&&W.ge[k])rx(pt,K,ge*W.ge[k]);if(ha&&W.ha[k])rx(pt,H,-ha*W.ha[k]);
+              pos.setXYZ(k,pt[0]*cote,pt[1],pt[2])}
+            pos.needsUpdate=true;o.geometry.computeVertexNormals()});
+          A.dessine()};
+        /* La phase s'écrit dans la bande sous le corps et le muscle change de teinte : vif quand il se raccourcit, sombre quand il s'allonge. */
+        A.phase=function(ph){var hote=A.hote;if(!hote)return;var el=hote.querySelector('.lfi-3p'),ai=hote.querySelector('.lfi-3a');if(!el)return;
+          el.className='lfi-3p'+(ph?' '+ph:'');ai.hidden=!!ph||A.vu;
+          el.querySelector('b').textContent=ph==='con'?'Concentrique':ph==='exc'?'Excentrique':ph==='prep'?'Mise en place':'Au repos';
+          el.querySelector('small').textContent=ph==='con'?'Le muscle se raccourcit':ph==='exc'?"Le muscle s'allonge":ph==='prep'?'Le corps se place':'Jauge\u00a0: longueur du muscle';
+          (A.sel||[]).forEach(function(m){m.material.color.set(ph==='con'?0xFF5B45:ph==='exc'?0x9E342B:0xD9483B);m.material.emissive.set(ph==='con'?0x5a1108:ph==='exc'?0x120302:0x3a0a06)})};
+        A.mouv=function(etapes,lng){cancelAnimationFrame(A.anim);lng=lng||function(){return 0};
+          if(lfiCalme||!etapes.length){A.phase('');A.pose(lfiCalme&&etapes.length?etapes[0][1]:{});return}
+          var k=0,de=A.act,t0=performance.now(),LENT=1.45,lg=[de,{}].concat(etapes.map(function(x){return x[1]})).map(lng),lo=Math.min.apply(null,lg),hi=Math.max.apply(null,lg);
+          var quelle=function(){var d=lng(etapes[k][1])-lng(de);A.phase(etapes[k][2]?'prep':d<-.01?'con':d>.01?'exc':'prep')};quelle();
+          var pas=function(t){
+            if(!A.hote||!document.body.contains(cv))return; /* la leçon a changé : on s'arrête là */
+            var vers=etapes[k][1],u=Math.min((t-t0)/(etapes[k][0]*LENT),1),e=u*u*(3-2*u),P={},f=A.hote.querySelector('.lfi-3p');
+            CLES.forEach(function(c){P[c]=(de[c]||0)+((vers[c]||0)-(de[c]||0))*e});
+            A.pose(P);if(f)f.style.setProperty('--l',hi>lo?((lng(P)-lo)/(hi-lo)).toFixed(3):1);
+            if(u>=1){k++;de=vers;t0=t;if(k>=etapes.length){A.phase('');A.dessine();return}quelle()}
+            A.anim=requestAnimationFrame(pas)};
+          A.anim=requestAnimationFrame(pas)};
+        A.repos=function(){cancelAnimationFrame(A.anim);A.phase('');A.pose({})};
+        A.choisi=function(g,c){
+          var sel={};(LFI_AT[g].chefs[c].noeuds||LFI_AT[g].noeuds).forEach(function(n){sel[n]=1});A.sel=[];
+          Object.keys(A.mailles).forEach(function(n){var m=A.mailles[n];if(sel[n])A.sel.push(m);m.material.color.set(sel[n]?0xD9483B:A.groupe[n]?0xEBE3D0:0x58707A);m.material.emissive.set(sel[n]?0x3a0a06:0x000000)});
+          if(Math.abs(A.cible-LFI_AT[g].vue)>.01)A.tourne(LFI_AT[g].vue);else A.dessine()};
+        A.tourne=function(a){A.cible=a;var d0=A.angle,t0=performance.now();
+          if(lfiCalme){A.angle=a;A.dessine();return}
+          var pas=function(t){var k=Math.min((t-t0)/500,1);A.angle=d0+(a-d0)*(1-Math.pow(1-k,3));A.dessine();if(k<1&&document.body.contains(cv))requestAnimationFrame(pas)};requestAnimationFrame(pas)};
+        /* glisser pour tourner, toucher un muscle clair pour le choisir */
+        var dep=null,rayon=new T.Raycaster();
+        cv.addEventListener('pointerdown',function(e){dep={x:e.clientX,a:A.angle,bouge:false}});
+        cv.addEventListener('pointermove',function(e){if(!dep)return;var dx=e.clientX-dep.x;if(Math.abs(dx)>6){dep.bouge=true;A.angle=dep.a+dx/cv.clientWidth*Math.PI*1.6;A.cible=A.angle;A.dessine();A.vu=true;var ai=A.hote&&A.hote.querySelector('.lfi-3a');if(ai)ai.hidden=true}});
+        cv.addEventListener('pointerup',function(e){var d=dep;dep=null;if(!d||d.bouge||!A.touche)return;
+          var r=cv.getBoundingClientRect();rayon.setFromCamera({x:(e.clientX-r.left)/r.width*2-1,y:-((e.clientY-r.top)/r.height)*2+1},cam);
+          var L=Object.keys(A.mailles).map(function(n){var m=A.mailles[n];m.geometry.computeBoundingBox();m.geometry.computeBoundingSphere();return m});
+          var hit=rayon.intersectObjects(L)[0];if(!hit)return;var n=hit.object.userData.n,g=A.groupe[n];if(!g)return;
+          var c=0;LFI_AT[g].chefs.forEach(function(ch,k){if((ch.noeuds||[]).indexOf(n)>=0)c=k});A.touche(g,c)});
+        cv.addEventListener('pointercancel',function(){dep=null});
+        A.pret=true;fin();
+      }catch(e){rate()}},undefined,rate);
+    };
+    var lecteur=function(){if(window.THREE.GLTFLoader)corps();else lfiA3Script(CDN+'examples/js/loaders/GLTFLoader.js',corps,rate)};
+    if(window.THREE)lecteur();else lfiA3Script(CDN+'build/three.min.js',lecteur,rate);
+  }
+  /* La vue du corps est plus haute que large (7 pour 10), pour qu'un bras ou une jambe levés restent dans le cadre même sur un petit
+     téléphone ; elle ne dépasse ni 62 % de la hauteur de l'écran ni 440 px, et ne descend pas sous 300 px. */
+  function lfiAtHaut(v){v.style.height=Math.round(Math.max(300,Math.min(v.clientWidth/.7,window.innerHeight*.62,440)))+'px'}
+  /* L'affiche du bloc : un titre, une phrase, un bouton. */
+  function lfiAtAffiche(el,g){
+    var z=el.querySelector('.lfi-at');
+    z.innerHTML="<p class='lfi-t'>À toi&nbsp;: fais bouger "+LFI_AT[g].court+" sur le corps</p>"+
+      "<p class='lfi-c'>Le corps entier, en 3D. Tu touches une fonction du muscle&nbsp;: le bras ou la jambe la joue, et une jauge te montre quand le muscle se raccourcit et quand il s'allonge.</p>"+
+      "<button type='button' class='lfi-go'>Voir sur le corps</button>"+
+      "<p class='lfi-s'>Le corps se charge à ce moment-là (environ 2&nbsp;Mo).</p>";
+    z.querySelector('button').onclick=function(){lfiAtOuvre(el,g)};
+  }
+  function lfiAtOuvre(el,g0){
+    var A=LFI_A3,z=el.querySelector('.lfi-at'),ancien=A.hote;
+    if(ancien&&ancien!==el&&document.body.contains(ancien)){if(A.pret)A.repos();A.hote=null;lfiAtAffiche(ancien,LFI_AT[ancien.getAttribute('data-g')]?ancien.getAttribute('data-g'):'coude')}
+    A.hote=el;A.g=g0;A.c=0;A.f=0;
+    z.innerHTML="<div class='lfi-ch lfi-3g' role='group' aria-label='Muscles'>"+Object.keys(LFI_AT).map(function(k){return "<button type='button' data-g='"+k+"'>"+esc(LFI_AT[k].nom)+"</button>"}).join('')+"</div>"+
+      "<p class='lfi-t lfi-3n'></p>"+
+      "<div class='lfi-3d'><div class='lfi-3v'><span class='lfi-3a'>Le corps se charge…</span>"+
+        "<button type='button' class='lfi-3t' aria-label='Voir l’autre côté' hidden><svg viewBox='0 0 24 24' aria-hidden='true'><path d='M4 12a8 8 0 0 1 13.7-5.6L20 8.5M20 4v4.5h-4.5M20 12a8 8 0 0 1-13.7 5.6L4 15.5M4 20v-4.5h4.5'/></svg></button>"+
+        "<button type='button' class='lfi-3r' hidden><svg viewBox='0 0 24 24' aria-hidden='true'><path d='M8 5.5v13l11-6.5z'/></svg><span></span></button></div>"+
+        "<div class='lfi-3p'><b aria-live='polite'>Au repos</b><small>Jauge&nbsp;: longueur du muscle</small><span class='lfi-3f'><i></i></span></div></div>"+
+      "<div class='lfi-ch lfi-3c' role='group' aria-label='Chefs' hidden></div>"+
+      "<p class='lfi-s'>Ses fonctions&nbsp;: touche-en une pour la voir.</p>"+
+      "<div class='lfi-ch lfi-3o' role='group' aria-label='Fonctions'></div>"+
+      "<p class='lfi-c lfi-3x' aria-live='polite'></p>"+
+      "<details><summary>Origine et insertion</summary><p class='lfi-c lfi-3oi'></p><p class='lfi-c lfi-3oi'></p></details>"+
+      "<p class='lfi-s'>3 groupes de muscles pour l'instant&nbsp;: touche un muscle clair sur le corps pour le choisir. Les muscles gris ne sont pas encore faits.</p>"+
+      "<p class='lfi-s'>Modèle 3D&nbsp;: BodyParts3D, © The Database Center for Life Science, CC BY-SA 2.1 Japon, modifié. Grand dorsal et grand droit&nbsp;: Z-Anatomy, CC BY-SA 4.0.</p>";
+    var q=function(s){return z.querySelector(s)};
+    lfiAtHaut(q('.lfi-3v'));
+    function maj(){
+      var G=LFI_AT[A.g],chef=G.chefs[A.c],oi=z.querySelectorAll('.lfi-3oi');
+      q('.lfi-3n').textContent=chef.nom;
+      [].forEach.call(z.querySelectorAll('.lfi-3g button'),function(b){b.setAttribute('aria-pressed',b.getAttribute('data-g')===A.g)});
+      q('.lfi-3c').hidden=G.chefs.length<2;
+      q('.lfi-3c').innerHTML=G.chefs.map(function(c,k){return "<button type='button' data-c='"+k+"' aria-pressed='"+(k===A.c)+"'>"+esc(c.nom)+"</button>"}).join('');
+      q('.lfi-3o').innerHTML=chef.fonc.map(function(f,k){return "<button type='button' data-f='"+k+"' aria-pressed='"+(k===A.f)+"'>"+esc(f[0])+"</button>"}).join('');
+      q('.lfi-3x').textContent=chef.fonc[A.f][1].replace(/ :/g,'\u00a0:');
+      q('.lfi-3r span').textContent=chef.fonc[A.f][0];
+      oi[0].innerHTML='<b>Origine</b>&nbsp;: '+esc(chef.o).replace(/ :/g,'&nbsp;:');oi[1].innerHTML='<b>Insertion</b>&nbsp;: '+esc(chef.i);
+    }
+    function jouer(){if(!A.pret||A.hote!==el)return;var chef=LFI_AT[A.g].chefs[A.c];A.mouv((LFI_AM[chef.id]||{})[chef.fonc[A.f][0]]||[],LFI_AL[chef.id])}
+    function choisir(g,c){A.g=g;A.c=c||0;A.f=0;maj();if(A.pret&&A.hote===el){A.choisi(A.g,A.c);clearTimeout(A.att);A.att=setTimeout(jouer,lfiCalme?0:520)}}
+    A.touche=choisir;
+    z.onclick=function(e){
+      var b=e.target.closest?e.target.closest('button'):null;if(!b||!z.contains(b))return;
+      if(b.hasAttribute('data-g'))choisir(b.getAttribute('data-g'),0);
+      else if(b.hasAttribute('data-c'))choisir(A.g,+b.getAttribute('data-c'));
+      else if(b.hasAttribute('data-f')){A.f=+b.getAttribute('data-f');maj();jouer()}
+      else if(b.className==='lfi-3r')jouer();
+      else if(b.className==='lfi-3t'&&A.pret)A.tourne(A.cible+Math.PI);
+    };
+    maj();
+    lfiA3Depart(function(){
+      if(A.hote!==el||!document.body.contains(el))return;
+      var b=q('.lfi-3v');b.insertBefore(A.cv,b.firstChild);
+      q('.lfi-3a').textContent='Glisse pour tourner';q('.lfi-3a').hidden=A.vu;q('.lfi-3t').hidden=false;q('.lfi-3r').hidden=false;
+      A.act={};A.angle=A.cible=0;A.taille();A.pose({});A.choisi(A.g,A.c);
+      clearTimeout(A.att);A.att=setTimeout(jouer,lfiCalme?0:520);
+    },function(){
+      if(A.hote===el&&q('.lfi-3a'))q('.lfi-3a').textContent="Le corps en 3D ne s'affiche pas ici. Les fonctions restent lisibles dessous.";
+    });
+  }
+  LFI.atlas=function(el){
+    var g=el.getAttribute('data-g');if(!LFI_AT[g])g='coude';
+    el.innerHTML="<div class='lfi-at'></div>";lfiAtAffiche(el,g);
   };
   /* LFI:fin */
   function bind(){
