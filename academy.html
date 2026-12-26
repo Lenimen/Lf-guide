@@ -134,6 +134,93 @@
 #lfa .toc .draft{font-style:normal;font-size:11px;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--ink-soft);color:var(--ink-soft);padding:1px 6px;margin-left:auto}
 #lfa .toc span{font-family:var(--display);font-weight:800;color:var(--ink-soft)}
 #lfa .foot{margin-top:36px;padding-top:14px;border-top:1px solid var(--line);font-size:12px;color:var(--ink-soft)}
+/* LFI:debut — Blocs interactifs des leçons (26/12/2026). Une couleur vive (--lfi) réservée à la valeur qu'on touche ; le reste suit les couleurs de la page. */
+#lfa{--lfi:#E0913F}
+body.clair #lfa{--lfi:#A4581C}
+#lfa .lfi{margin:14px 0;padding:14px;border:1px solid var(--line);border-radius:16px;background:var(--sheet);display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+#lfa .lfi[hidden],#lfa .lfi [hidden]{display:none!important}
+#lfa .lfi p{margin:0;max-width:none}
+#lfa .lfi-e{justify-self:start;font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:var(--ink-soft);border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+#lfa .lfi-t{font-family:var(--display);font-weight:700;font-size:17px;line-height:1.2}
+#lfa .lfi-c{color:var(--ink-soft);font-size:14px;line-height:1.45}
+#lfa .lfi svg{display:block;width:100%;height:auto;overflow:visible}
+#lfa .lfi svg text{fill:var(--ink-soft);font-family:var(--body);font-size:13px}
+#lfa .lfi .s-i{stroke:var(--ink);fill:none}
+#lfa .lfi .f-i{fill:var(--ink)}
+#lfa .lfi .s-d{stroke:var(--ink-soft);fill:none}
+#lfa .lfi .s-a{stroke:var(--lfi);fill:none}
+#lfa .lfi .f-a{fill:var(--lfi)}
+#lfa .lfi .f-p{fill:#192E33}
+#lfa .lfi input[type=range]{display:block;width:100%;min-height:44px;margin:0;padding:0;border:0;border-radius:999px;background:none;accent-color:var(--lfi)}
+#lfa .lfi-b{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--ink-soft);margin-top:-8px}
+#lfa .lfi-m{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#lfa .lfi-m>div{border:1px solid var(--line);border-radius:12px;padding:8px 10px;min-width:0}
+#lfa .lfi-m small{display:block;font-size:12px;line-height:1.3;color:var(--ink-soft)}
+#lfa .lfi-m b{display:block;font-family:var(--display);font-size:24px;line-height:1.15;white-space:nowrap}
+#lfa .lfi-m b i{font-style:normal;font-size:14px;font-weight:600;margin-left:3px}
+#lfa .lfi-m .v b{color:var(--lfi)}
+#lfa .lfi-ch{display:flex;flex-wrap:wrap;gap:8px}
+#lfa .lfi-ch button,#lfa .lfi-go,#lfa .lfi-l{min-height:40px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:none;color:var(--ink);font-size:14px;font-weight:700;line-height:1.2;text-decoration:none}
+#lfa .lfi-ch button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+#lfa .lfi-go{justify-self:start;border-color:var(--ink)}
+#lfa .lfi-l{display:inline-block;min-height:0;padding:6px 12px;border-radius:12px;font-size:13px;font-weight:600;margin:6px 6px 0 0}
+#lfa .lfi-s{font-size:12px;color:var(--ink-soft);margin-bottom:-4px}
+#lfa .lfi-ph-img{position:relative;border-radius:12px;overflow:hidden;background:#192E33;touch-action:pan-y}
+#lfa .lfi-ph-img img{display:block;width:100%;height:auto;aspect-ratio:1/1}
+#lfa .lfi-ph-img svg{position:absolute;inset:0;height:100%}
+#lfa .lfi-ph-img .s-c{stroke:#EBE3D0;fill:none}
+#lfa .lfi-ph-img .f-c{fill:#EBE3D0}
+#lfa .lfi-ok{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.45}
+#lfa .lfi-ok:before{content:'';flex:none;width:18px;height:18px;margin-top:1px;border:1px solid var(--ink-soft);border-radius:50%}
+#lfa .lfi-ok.fait:before{border-color:var(--lfi);background:var(--lfi)}
+#lfa .lfi-rails{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:12px;align-items:center}
+#lfa .lfi-rails b{display:block;font-family:var(--display);font-size:34px;line-height:1;color:var(--lfi);white-space:nowrap}
+#lfa .lfi-rails small{display:block;font-size:12px;line-height:1.3;color:var(--ink-soft);margin-top:4px}
+#lfa .lfi-f{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#lfa .lfi-f label{display:grid;gap:4px;font-size:12px;color:var(--ink-soft);min-width:0}
+#lfa .lfi-f .tout{grid-column:1/-1}
+#lfa .lfi-f input{width:100%;min-width:0;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:12px;background:var(--sheet);color:var(--ink);font:inherit;font-size:16px}
+#lfa .lfi details{border-top:1px solid var(--line);padding-top:8px}
+#lfa .lfi summary{cursor:pointer;font-size:14px;font-weight:700;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:32px}
+#lfa .lfi summary::-webkit-details-marker{display:none}
+#lfa .lfi summary:after{content:'';flex:none;width:8px;height:8px;border-right:1px solid var(--ink);border-bottom:1px solid var(--ink);transform:rotate(45deg);margin:0 4px 4px 0}
+#lfa .lfi details[open]>summary:after{transform:rotate(-135deg);margin:4px 4px 0 0}
+#lfa .lfi-sh{list-style:none;margin:8px 0 0;padding:0;max-height:320px;overflow:auto;display:grid;gap:6px}
+#lfa .lfi-sh button{display:block;width:100%;text-align:left;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:none;color:var(--ink);font-size:14px;font-weight:700;line-height:1.3}
+#lfa .lfi-sh button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+#lfa .lfi-sh small{display:block;color:var(--ink-soft);font-size:12px;font-weight:400}
+#lfa .lfi-z{margin-top:8px}
+#lfa .lfi-n{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+#lfa .lfi-n b{font-family:var(--display);font-size:40px;line-height:1;color:var(--lfi)}
+#lfa .lfi-n span{font-size:14px;color:var(--ink-soft)}
+#lfa .lfi-bar{position:relative;display:flex;height:14px;border-radius:999px;overflow:hidden;background:var(--line)}
+#lfa .lfi-bar i{display:block;min-width:0}
+#lfa .lfi-barw{position:relative;padding-top:20px}
+#lfa .lfi-ici{position:absolute;top:0;bottom:-3px;width:1px;background:var(--ink)}
+#lfa .lfi-ici:before{content:'Aujourd\2019hui';position:absolute;top:0;left:5px;font-size:11px;line-height:1.3;color:var(--ink);white-space:nowrap}
+#lfa .lfi-ici.d:before{left:auto;right:5px}
+#lfa .lfi-phs{list-style:none;margin:0;padding:0}
+#lfa .lfi-phs li{border-top:1px solid var(--line)}
+#lfa .lfi-phs li>button{display:grid;grid-template-columns:12px minmax(0,1fr) auto 12px;gap:10px;align-items:center;width:100%;min-height:48px;padding:8px 0;border:0;background:none;color:var(--ink);text-align:left;font-size:15px;line-height:1.25}
+#lfa .lfi-phs .pt{width:12px;height:12px;border-radius:50%}
+#lfa .lfi-phs .nom{font-weight:700}
+#lfa .lfi-phs .nom small{display:block;font-weight:400;font-size:12px;color:var(--ink-soft)}
+#lfa .lfi-phs .dt{font-size:13px;color:var(--ink-soft);white-space:nowrap}
+#lfa .lfi-phs .cv{width:8px;height:8px;border-right:1px solid var(--ink);border-bottom:1px solid var(--ink);transform:rotate(45deg);margin-bottom:4px}
+#lfa .lfi-phs li.ouv .cv{transform:rotate(-135deg);margin:4px 0 0}
+#lfa .lfi-phs .plus{display:none;padding:0 0 12px 22px;font-size:14px;line-height:1.5}
+#lfa .lfi-phs li.ouv .plus{display:block}
+#lfa .lfi-phs li.ici .nom:after{content:'en cours';margin-left:8px;font-weight:600;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--lfi)}
+#lfa .lfi-phs li.passe .nom{color:var(--ink-soft)}
+#lfa .lfi-av{font-size:14px;line-height:1.45;border-radius:12px;padding:10px 12px;background:var(--sheet);border:1px solid var(--line)}
+#lfa .lfi-j{display:grid;gap:8px;justify-items:center;text-align:center;padding:18px 8px;border:1px solid var(--line);border-radius:14px}
+#lfa .lfi-j .en{font-family:var(--display);font-weight:800;font-size:clamp(28px,9vw,40px);line-height:1.05;text-wrap:balance}
+#lfa .lfi-j .fr{font-size:15px;color:var(--ink-soft)}
+#lfa .lfi-j .s{font-family:var(--display);font-weight:800;font-size:44px;line-height:1;color:var(--lfi);min-height:44px}
+#lfa .lfi-j .ou{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft)}
+#lfa .lfi-jb{height:6px;border-radius:999px;background:var(--line);overflow:hidden;width:100%}
+#lfa .lfi-jb i{display:block;height:100%;width:0;background:var(--lfi)}
+/* LFI:fin */
 </style>
 </head>
 <body>
@@ -1827,6 +1914,7 @@
     if(majL(id,cur)){MAJS[id+'-'+cur]=2;h+="<p class='majl'><b>Mis à jour le "+fr(L.maj[0])+".</b> "+esc(L.maj[1])+"</p>"}
     var bodyHtml=L.html;
     if(L.inline&&L.builder){var jj=0;bodyHtml=L.html.replace(/<\/li>/g,function(){if(jj>=L.builder.length)return '</li>';var kk=cur+'-'+jj,bb=L.builder[jj];jj++;var fx='';if(L.feux){fx="<div class='feux' role='group' aria-label='"+esc(bb[0])+"'>";[['vert','Vert'],['orange','Orange'],['rouge','Rouge']].forEach(function(c){fx+="<button type='button' class='fx-"+c[0]+(st.b['f'+kk]===c[0]?' on':'')+"' data-fx='"+kk+"' data-v='"+c[0]+"' aria-pressed='"+(st.b['f'+kk]===c[0])+"'>"+c[1]+"</button>"});fx+="</div>"}return fx+"<textarea class='inl' data-b='"+kk+"' aria-label='"+esc(bb[0])+"' placeholder='"+esc(bb[1])+"'>"+esc(st.b[kk]||'')+"</textarea></li>"})}
+    bodyHtml=lfiPlace(M.code+'.'+(cur+1),bodyHtml);
     var pf=/^Science (établie|débattue|observationnelle)$/.test(L.proof||'')?esc(L.proof):'';var pb=(L.action?'Action réelle':'')+(L.action&&pf?' · ':'')+pf;h+=(pb?"<span class='proof'>"+pb+"</span>":"");
     /* Leni 19/12 : une vidéo de lui se voit en lecteur, au-dessus du texte de la leçon, jamais derrière un bouton. */
     if(L.loom){var lu='https://www.loom.com/embed/'+L.loom.id+'?hideEmbedTopBar=true&hide_owner=true&hide_share=true&hide_title=true';h+="<div class='loom'><iframe id='lfa-loom' data-src='"+lu+"' src='"+lu+(L.loom.t?'&t='+L.loom.t:'')+"' allow='fullscreen' allowfullscreen loading='lazy' title='Vidéo'></iframe></div>";if(L.loom.ch){h+="<div class='chap'>";L.loom.ch.forEach(function(c){h+="<button type='button' data-t='"+c[0]+"'><b>"+Math.floor(c[0]/60)+":"+('0'+c[0]%60).slice(-2)+"</b>"+esc(c[1])+"</button>"});h+="</div>"}}
@@ -1869,7 +1957,261 @@
   }
 
   var MUSC_TXT={'erecteurs-du-rachis':[[0.2, "Dos en légère extension : les érecteurs sont raccourcis. C'est le haut d'une extension au banc à 45°."], [0.6, "Le dos s'enroule vers l'avant : les érecteurs s'allongent."], [1, "Colonne fléchie : les érecteurs sont étirés. C'est le bas de l'extension au banc, d'où part le mouvement."]],'grand-dorsal':[[0.15, "Bras le long du corps : le grand dorsal est raccourci. C'est le bas d'un tirage vertical."], [0.6, "Le bras s'écarte et monte : le grand dorsal s'allonge."], [1, "Bras levé sur le côté : le grand dorsal est étiré. C'est le haut d'un tirage vertical prise large. Le dessin s'arrête avant le bras complètement au-dessus de la tête."]],'grand-droit':[[0.2, "Tronc fléchi, côtes rapprochées du bassin : le grand droit est raccourci. C'est le bas d'un crunch à la poulie."], [0.6, "Le tronc se redresse : le grand droit s'allonge."], [1, "Tronc en légère extension : le grand droit est étiré."]],'obliques-externes':[[0.2, "Tronc fléchi, côtes rapprochées du bassin : les obliques sont raccourcis. C'est le bas d'un crunch à la poulie."], [0.6, "Le tronc se redresse : les obliques s'allongent."], [1, "Tronc en légère extension : les obliques sont étirés."]],'vastes':[[0.15, "Genou tendu : les vastes sont raccourcis. C'est le haut d'un leg extension."], [0.6, "Le genou se fléchit : les vastes s'allongent."], [1, "Genou complètement fléchi : les vastes sont étirés. La position de la hanche ne change rien pour eux, ils ne croisent que le genou."]],'fessiers':[[0.15, "Hanche en extension : le grand fessier est raccourci. C'est le haut d'un hip thrust."], [0.6, "La hanche se fléchit : le grand fessier s'allonge."], [1, "Hanche fléchie : le grand fessier est étiré. C'est le bas d'un soulevé de terre roumain ou d'une fente."]],'adducteurs':[[0.15, "Cuisse ramenée vers l'axe : les adducteurs sont raccourcis."], [0.6, "La cuisse s'écarte : les adducteurs s'allongent."], [1, "Cuisse écartée : les adducteurs sont étirés. C'est l'ouverture d'une machine à adducteurs."]],'grand-pectoral':[[0.2, "Bras à hauteur d'épaule, ramené devant toi : le grand pectoral se raccourcit. Le dessin s'arrête à mi-course."], [0.65, "Le bras s'ouvre sur le côté : le grand pectoral s'allonge."], [1, "Bras à hauteur d'épaule, coude en arrière du buste : le grand pectoral est étiré. C'est le bas d'un écarté."]],'deltoide':[[0.2, "Bras écarté du corps : le deltoïde se raccourcit. Le dessin s'arrête au début de l'élévation."], [0.65, "Le bras redescend : le deltoïde s'allonge."], [1, "Bras le long du corps : le deltoïde est allongé. C'est le bas d'une élévation latérale."]],'trapeze':[[0.2, "Omoplate serrée vers la colonne (rétraction) : le trapèze est raccourci, surtout sa partie moyenne."], [0.65, "L'omoplate s'éloigne de la colonne : le trapèze s'allonge."], [1, "Omoplate partie vers l'avant (antépulsion) : le trapèze est étiré. C'est le bas d'un tirage où tu laisses l'épaule avancer."]],'dentele-anterieur':[[0.2, "Omoplate partie vers l'avant autour des côtes (antépulsion) : le dentelé est raccourci. C'est la fin d'un pec fly où l'épaule accompagne."], [0.65, "L'omoplate revient vers la colonne : le dentelé s'allonge."], [1, "Omoplate serrée vers la colonne (rétraction) : le dentelé est étiré."]],'ischio-jambiers':[[0.15, "Hanche en extension, genou fléchi : les ischio-jambiers sont au plus raccourci. C'est le haut d'un leg curl allongé."], [0.6, "La hanche se fléchit et le genou se tend : les deux attaches s'éloignent, les ischio-jambiers s'allongent."], [1, "Hanche fléchie, genou tendu : les ischio-jambiers sont étirés aux deux articulations. C'est le bas d'un soulevé de terre jambes tendues."]],'droit-femoral':[[0.15, "Hanche fléchie, genou tendu : le droit fémoral est au plus raccourci. C'est le haut d'un leg extension assis."], [0.6, "La hanche s'ouvre et le genou se plie : les deux attaches s'éloignent, le droit fémoral s'allonge."], [1, "Hanche en extension, genou fléchi : le droit fémoral est étiré aux deux articulations. C'est le bas d'un sissy squat."]],'biceps-brachial':[[0.15, "Bras levé devant toi, coude fléchi : le biceps est au plus raccourci. C'est le haut d'un curl au pupitre."], [0.6, "Le bras redescend et le coude se tend : les deux attaches s'éloignent, le biceps s'allonge."], [1, "Bras en arrière du buste, coude tendu : le biceps est étiré aux deux articulations. C'est le bas d'un curl incliné."]],'gastrocnemiens-soleaire':[[0.15, "Genou fléchi, pointe de pied tendue : les gastrocnémiens sont au plus raccourci. Genou fléchi, ils sont détendus : sur une extension de mollets assis, c'est surtout le soléaire qui travaille."], [0.6, "Le genou se tend et la cheville se fléchit : les gastrocnémiens s'allongent. Le soléaire, lui, ne dépend que de la cheville."], [1, "Genou tendu, cheville fléchie : les gastrocnémiens sont étirés aux deux articulations. C'est le bas d'une extension de mollets debout."]],'sartorius':[[0.15, "Hanche fléchie, cuisse écartée et tournée vers l'extérieur, genou fléchi : le sartorius est au plus raccourci. C'est la position du tailleur."], [0.6, "La cuisse revient dans l'axe, la hanche et le genou se tendent : le sartorius s'allonge."], [1, "Hanche en extension, genou tendu, cuisse dans l'axe : le sartorius est étiré. Regarde son trajet : il croise la cuisse en diagonale, de l'extérieur du bassin vers l'intérieur du genou, et passe derrière l'axe du genou."]],'triceps-chef-long':[[0.12,"Bras en arrière du buste, coude tendu : le chef long est au plus raccourci. C'est la fin d'un kickback."],[0.34,"Bras le long du corps : le chef long est encore plutôt raccourci. C'est la position d'un pushdown."],[0.7,"Le bras monte vers l'avant et le coude se plie : les deux attaches s'éloignent, le chef long s'allonge."],[1,"Bras au-dessus de la tête, coude fléchi : le chef long est étiré aux deux articulations. C'est le bas d'une extension au-dessus de la tête."]]};
+  /* LFI:debut ---------- Blocs interactifs des leçons (26/12/2026) ----------
+     Un bloc = une relation qu'on manipule ou un geste qu'on répète, jamais une décoration.
+     LFI_OU dit dans quelle leçon et après quel passage chaque bloc se pose ; le texte des leçons (MODULES) n'est pas touché.
+     essai:1 = visible par le coach seul, tant que Leni n'a pas dit « tu ouvres » pour ce bloc.
+     Une leçon peut aussi poser un bloc elle-même : <div class='lfi' data-lfi='nom'></div>.
+     Un bloc qui plante se retire : la leçon reste lisible. Fiche : projets/formation-academy.md, « Blocs interactifs ». */
+  var LFI_OU={
+    'S12.1':[{b:'moment',apres:'Un exemple chiffré',essai:1}],
+    'S12.2':[{b:'curl',apres:'Changer la position du corps',essai:1},{b:'presse',apres:'Charge guidée sur des rails',essai:1}],
+    'P01.4':[{b:'frise',apres:'Au-delà de 10 %',essai:1}],
+    'P03.1':[{b:'frise',apres:'<b>Scène</b>',fin:'</ul>',essai:1}],
+    'P04.2':[{b:'juge',apres:'Pour ta prépa',essai:1}]
+  };
+  /* images : raw.githubusercontent, jamais jsDelivr (règle de formation/REGLES-REDACTION-FORMATION.md) */
+  var LFI_MEDIA='https://raw.githubusercontent.com/lenimen/lf-guide/main/media/lfi/';
+  function lfiPlace(code,html){
+    var L=LFI_OU[code];if(!L)return html;
+    L.forEach(function(o){
+      if(o.essai&&!estCoach())return;
+      var d="<div class='lfi' data-lfi='"+o.b+"'"+(o.essai?" data-essai='1'":"")+"></div>";
+      var i=o.apres?html.indexOf(o.apres):-1,f=o.fin||'</p>',j=i<0?-1:html.indexOf(f,i);
+      html=j<0?html+d:html.slice(0,j+f.length)+d+html.slice(j+f.length);
+    });
+    return html;
+  }
+  function lfiBind(){
+    app.querySelectorAll('[data-lfi]').forEach(function(el){
+      var f=LFI[el.getAttribute('data-lfi')];
+      try{if(!f)throw 0;f(el);if(el.getAttribute('data-essai'))el.insertAdjacentHTML('afterbegin',"<span class='lfi-e'>À l'essai, visible par toi seul</span>")}catch(e){el.remove()}
+    });
+  }
+  function lfiE(){return store._lfi||(store._lfi={})}
+  function lfiN(x,n){return String(Math.round(x*Math.pow(10,n||0))/Math.pow(10,n||0)).replace('.',',')}
+  var LFI={};
+
+  /* S12.1 : moment = force × bras de levier. On éloigne la charge de l'axe, on change la charge. */
+  LFI.moment=function(el){
+    var kg=10,cm=30;
+    el.innerHTML="<p class='lfi-t'>À toi : éloigne l'haltère du coude</p>"+
+      "<svg viewBox='0 0 320 132' role='img' aria-label='Un avant-bras à l’horizontale, le coude à gauche, un haltère qui glisse le long de l’avant-bras'>"+
+      "<line class='s-d' x1='44' y1='58' x2='300' y2='58' stroke-width='10' stroke-linecap='round' opacity='.35'/>"+
+      "<line class='s-d lfi-g' x1='0' y1='6' x2='0' y2='126' stroke-width='1.5' stroke-dasharray='5 6'/>"+
+      "<line class='s-a lfi-bl' x1='44' y1='84' x2='44' y2='84' stroke-width='6' stroke-linecap='round'/>"+
+      "<circle class='f-i' cx='44' cy='58' r='8'/><circle class='f-p' cx='44' cy='58' r='3'/>"+
+      "<g class='lfi-h'><rect class='f-i' x='-13' y='-17' width='26' height='34' rx='6'/><path class='s-d' d='M0 22v20m-6-8l6 8 6-8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></g>"+
+      "<text x='44' y='34' text-anchor='middle'>coude</text><text class='lfi-tb' x='44' y='104'>bras de levier</text></svg>"+
+      "<input type='range' min='5' max='35' step='1' value='30' aria-label='Distance entre le coude et l’haltère, en centimètres'>"+
+      "<div class='lfi-b'><span>Près du coude</span><span>Loin du coude</span></div>"+
+      "<div class='lfi-ch' role='group' aria-label='Charge de l’haltère'>"+[5,10,20].map(function(k){return "<button type='button' data-kg='"+k+"' aria-pressed='"+(k===kg)+"'>"+k+" kg</button>"}).join('')+"</div>"+
+      "<div class='lfi-m'><div><small>Bras de levier</small><b><span class='lfi-vb'></span><i>cm</i></b></div><div class='v'><small>Moment au coude</small><b><span class='lfi-vm'></span><i>N·m</i></b></div></div>"+
+      "<p class='lfi-c lfi-ph'></p>";
+    var r=el.querySelector('input'),g=el.querySelector('.lfi-g'),bl=el.querySelector('.lfi-bl'),h=el.querySelector('.lfi-h'),tb=el.querySelector('.lfi-tb');
+    function maj(){
+      cm=+r.value;var x=44+cm*7,m=kg*9.81*cm/100;
+      g.setAttribute('x1',x);g.setAttribute('x2',x);bl.setAttribute('x2',x);h.setAttribute('transform','translate('+x+' 58)');
+      tb.setAttribute('x',Math.min(44+(x-44)/2,214));tb.setAttribute('text-anchor',cm<14?'start':'middle');
+      el.querySelector('.lfi-vb').textContent=cm;el.querySelector('.lfi-vm').textContent=Math.round(m);
+      el.querySelector('.lfi-ph').textContent="Un haltère de "+kg+" kg pèse environ "+Math.round(kg*9.81)+" newtons. La charge ne change pas : c'est sa distance au coude qui fait le moment. Deux fois plus près, deux fois moins dur.";
+    }
+    r.oninput=maj;
+    el.querySelectorAll('[data-kg]').forEach(function(b){b.onclick=function(){kg=+b.getAttribute('data-kg');el.querySelectorAll('[data-kg]').forEach(function(x){x.setAttribute('aria-pressed',x===b)});maj()}});
+    maj();
+  };
+
+  /* S12.2 : le curl au pupitre de Leni, image par image. Le curseur suit la descente filmée ; le trait orange est le bras de levier.
+     Points relevés sur la vidéo media/demo-curl-pupitre-unilateral-halteres-profil.mp4 (recette : formation/apercus/2026-12-25-essai-interactif/). */
+  LFI.curl=function(el){
+    var K=480/560,HALT=[[314,208],[316,208],[318,209],[321,209],[325,211],[330,212],[335,214],[340,216],[346,218],[351,220],[357,223],[363,226],[370,230],[376,234],[383,240],[390,247],[397,255],[404,264],[410,275],[416,286],[421,298],[424,310],[427,322],[429,334],[430,346],[430,358],[430,370],[429,381],[428,393],[426,403],[424,414],[421,423]].map(function(p){return [p[0]*K,p[1]*K]});
+    var COUDE=[280.3*K,355.4*K],RAYON=152.4*K,N=HALT.length,FORCE=16*9.81;
+    function bras(i){return Math.max(0,(HALT[i][0]-COUDE[0])/RAYON)*30}
+    function src(i){return LFI_MEDIA+'curl-pupitre/'+('0'+(i+1)).slice(-2)+'.webp'}
+    var MAXI=0,i;for(i=1;i<N;i++)if(bras(i)>bras(MAXI))MAXI=i;
+    var PTS=HALT.map(function(_,k){return [k/(N-1)*300,66-bras(N-1-k)/bras(MAXI)*60]});
+    var d=PTS.map(function(p,k){return (k?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)}).join('');
+    el.innerHTML="<p class='lfi-t'>À toi : descends et remonte l'haltère</p>"+
+      "<div class='lfi-ph-img'><img src='"+src(N-1)+"' alt='Leni de profil au pupitre, curl avec un haltère de 16 kg' width='480' height='480' draggable='false'>"+
+      "<svg viewBox='0 0 480 480' aria-hidden='true'><line class='s-c lfi-g' y1='0' y2='480' stroke-width='2' stroke-dasharray='6 7' opacity='.85'/><line class='s-a lfi-bl' stroke-width='6' stroke-linecap='round'/>"+
+      "<circle class='f-c' cx='"+COUDE[0]+"' cy='"+COUDE[1]+"' r='7'/><circle class='s-c lfi-ch2' r='9' stroke-width='2.5'/><path class='s-c lfi-fl' d='M0 0v34m-7-9l7 9 7-9' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/></svg></div>"+
+      "<input type='range' min='0' max='"+(N-1)+"' step='1' value='0' aria-label='Position de l’haltère, du bas vers le haut'>"+
+      "<div class='lfi-b'><span>En bas</span><span>En haut</span></div>"+
+      "<div class='lfi-m'><div><small>Bras de levier</small><b><span class='lfi-vb'></span><i>cm</i></b></div><div class='v'><small>Résistance au coude</small><b><span class='lfi-vm'></span><i>N·m</i></b></div></div>"+
+      "<svg viewBox='0 0 300 80' role='img' aria-label='Courbe de résistance de ce curl, du bas vers le haut'><path class='f-a' opacity='.14' d='"+d+"L300 66L0 66Z'/><path class='s-a' stroke-width='2' stroke-linejoin='round' d='"+d+"'/>"+
+      "<line class='s-i lfi-rp' y1='4' y2='66' stroke-width='1' opacity='.5'/><circle class='f-i lfi-pt' r='5'/><text x='0' y='79'>bas</text><text x='300' y='79' text-anchor='end'>haut</text></svg>"+
+      "<p class='lfi-c'>La courbe de résistance de ce curl : plus elle est haute, plus le coude doit forcer.</p>"+
+      "<p class='lfi-ok'><span>Trouve la position où le coude force le plus, puis valide.</span></p><button type='button' class='lfi-go'>Valider</button>"+
+      "<p class='lfi-c'>Repères du dessin : haltère de 16 kg, 30 cm du coude à l'haltère. Un ordre de grandeur, pas une mesure.</p>";
+    var r=el.querySelector('input'),im=el.querySelector('img'),q=function(s){return el.querySelector(s)},ok=q('.lfi-ok'),go=q('.lfi-go'),charge=0;
+    function precharge(){if(charge)return;charge=1;for(var k=0;k<N;k++){(new Image()).src=src(k)}}
+    function maj(){
+      var k=+r.value,i=N-1-k,x=HALT[i][0],y=HALT[i][1],cm=bras(i);
+      if(k)precharge();im.src=src(i);
+      var g=q('.lfi-g');g.setAttribute('x1',x);g.setAttribute('x2',x);
+      var b=q('.lfi-bl');b.setAttribute('x1',COUDE[0]);b.setAttribute('y1',COUDE[1]);b.setAttribute('x2',x);b.setAttribute('y2',COUDE[1]);
+      var c=q('.lfi-ch2');c.setAttribute('cx',x);c.setAttribute('cy',y);q('.lfi-fl').setAttribute('transform','translate('+x+' '+Math.min(y+22,420)+')');
+      q('.lfi-vb').textContent=Math.round(cm);q('.lfi-vm').textContent=Math.round(FORCE*cm/100);
+      q('.lfi-pt').setAttribute('cx',PTS[k][0]);q('.lfi-pt').setAttribute('cy',PTS[k][1]);q('.lfi-rp').setAttribute('x1',PTS[k][0]);q('.lfi-rp').setAttribute('x2',PTS[k][0]);
+    }
+    r.oninput=maj;
+    go.onclick=function(){
+      if(bras(N-1-(+r.value))>=bras(MAXI)*.97){ok.classList.add('fait');ok.firstChild.textContent="Avant-bras à l'horizontale : l'haltère est le plus loin du coude. Au pupitre, ça arrive tôt, coude encore peu plié.";go.hidden=true}
+      else ok.firstChild.textContent="Pas encore. Cherche la position où l'haltère est le plus loin du coude, à l'horizontale, puis valide.";
+    };
+    /* le doigt peut aussi glisser sur l'image */
+    var sc=q('.lfi-ph-img'),dep=null;
+    sc.addEventListener('pointerdown',function(e){dep={x:e.clientX,v:+r.value};precharge()});
+    sc.addEventListener('pointermove',function(e){if(!dep)return;var dx=e.clientX-dep.x;if(Math.abs(dx)<6)return;r.value=Math.max(0,Math.min(N-1,Math.round(dep.v-dx/sc.offsetWidth*40)));maj()});
+    ['pointerup','pointercancel','pointerleave'].forEach(function(n){sc.addEventListener(n,function(){dep=null})});
+    if('IntersectionObserver' in window){var io=new IntersectionObserver(function(z){if(z[0].isIntersecting){precharge();io.disconnect()}});io.observe(el)}
+    maj();
+  };
+
+  /* S12.2 : charge guidée sur des rails. Seule la part du poids dans l'axe des rails s'oppose à toi (sinus de l'angle). */
+  LFI.presse=function(el){
+    el.innerHTML="<p class='lfi-t'>À toi : incline les rails de la presse</p>"+
+      "<div class='lfi-rails'><svg viewBox='0 0 180 138' role='img' aria-label='Un chariot chargé sur des rails inclinés'><line class='s-d' x1='6' y1='130' x2='174' y2='130' stroke-width='2' opacity='.5'/>"+
+      "<g class='lfi-r'><line class='s-i' x1='0' y1='0' x2='118' y2='0' stroke-width='3' stroke-linecap='round'/><rect class='f-i' x='60' y='-16' width='30' height='13' rx='3'/><circle class='s-i' cx='75' cy='-22' r='9' stroke-width='3'/></g>"+
+      "<line class='s-d lfi-rp' stroke-width='2.5' stroke-linecap='round' stroke-dasharray='1 5'/><line class='s-a lfi-ra' stroke-width='5' stroke-linecap='round'/><path class='f-a lfi-rt' d=''/></svg>"+
+      "<div><b><span class='lfi-vp'></span> %</b><small>du poids chargé</small></div></div>"+
+      "<p class='lfi-c'>C'est la part du poids qui s'oppose à toi : le trait plein. Le pointillé, c'est le poids entier.</p>"+
+      "<input type='range' min='15' max='90' step='1' value='45' aria-label='Inclinaison des rails en degrés'>"+
+      "<div class='lfi-b'><span>Presque à plat</span><span class='lfi-vd'></span><span>À la verticale</span></div>"+
+      "<p class='lfi-c'>100 kg chargés : <span class='lfi-vk'></span> kg à pousser, sans compter les frottements.</p>";
+    var r=el.querySelector('input'),q=function(s){return el.querySelector(s)};
+    function maj(){
+      var a=+r.value,t=a*Math.PI/180,s=Math.sin(t),c=Math.cos(t),pc=Math.round(s*100),L=46;
+      q('.lfi-vp').textContent=pc;q('.lfi-vk').textContent=pc;q('.lfi-vd').textContent=a+'°';
+      q('.lfi-r').setAttribute('transform','translate(46 128) rotate('+(-a)+')');
+      var cx=46+75*c,cy=128-75*s,ox=cx-22*s,oy=cy-22*c,ex=ox-L*s*c,ey=oy+L*s*s,ux=-c,uy=s,px=-uy,py=ux;
+      var p=q('.lfi-rp');p.setAttribute('x1',ox);p.setAttribute('y1',oy);p.setAttribute('x2',ox);p.setAttribute('y2',oy+L);
+      var f=q('.lfi-ra');f.setAttribute('x1',ox);f.setAttribute('y1',oy);f.setAttribute('x2',ex);f.setAttribute('y2',ey);
+      q('.lfi-rt').setAttribute('d','M'+(ex+ux*9)+' '+(ey+uy*9)+'L'+(ex+px*6)+' '+(ey+py*6)+'L'+(ex-px*6)+' '+(ey-py*6)+'Z');
+    }
+    r.oninput=maj;maj();
+  };
+
+  /* P01.4 et P03.1 : la frise de prépa, comptée à l'envers depuis le show.
+     Règles des deux leçons : 0,75 % du poids par semaine en moyenne, un diet break au-delà de 10 % à perdre, 4 semaines de fin (3 de tests de recharge, la peak week),
+     16 à 30 semaines ; sur 20 semaines, 6 + 6 + 4 de sèche. Dans l'app, le calendrier des compètes (CP) sert de liste ; hors de l'app, la date se saisit. */
+  LFI.frise=function(el){
+    var E=lfiE().frise||(lfiE().frise={poids:80,perdre:8}),JOUR=864e5;
+    var PH=[['Départ',.35,"Déficit le plus grand, beaucoup de pas, cardio léger si besoin. Tu fixes tes repères : pesée standardisée, mensurations, photos, première série de prises de sang.",[['P02',1],['P02',2],['C02',2]]],
+      ['Milieu',.55,"Le déficit diminue à mesure que tu t'approches de la cible ; premiers diet breaks ou refeeds planifiés si la fatigue et la faim montent.",[['P02',3],['P03',2],['P03',4]]],
+      ['Fin de sèche',.8,"Déficit plus petit, bilans resserrés, posing intensif avec ta vidéo envoyée au bilan, essais de tenue et de bronzage. L'objectif est d'être prêt 4 semaines avant.",[['P04',6],['P03',5],['P06',2]]],
+      ['Tests de recharge',1,"Tu es au poids de scène, au maintien ou en léger déficit. On teste les recharges et on lit ta réponse.",[['P03',3],['P05',4]]],
+      ['Peak week',0,"Dissiper la fatigue, appliquer le protocole construit sur tes tests, répéter le posing.",[['P05',2],['P05',3],['P06',1]]]];
+    var AVANT=[['P01',1],['P01',6]],APRES=[['P07',1],['P07',2]];
+    function jour(s){var p=String(s||'').split('-');return p.length===3?Date.UTC(+p[0],+p[1]-1,+p[2]):NaN}
+    function fr(t,an){var d=new Date(t);return d.getUTCDate()+(d.getUTCDate()===1?'er':'')+' '+['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'][d.getUTCMonth()]+(an?' '+d.getUTCFullYear():'')}
+    var n0=new Date(),AUJ=Date.UTC(n0.getFullYear(),n0.getMonth(),n0.getDate());
+    function iso(t){return new Date(t).toISOString().slice(0,10)}
+    function liens(L){var h='';L.forEach(function(x){var k=x[0].toLowerCase(),m=MODULES[k];if(!m||!live(k)||!m.lessons[x[1]-1])return;h+="<a class='lfi-l' href='#' data-lfa='"+x[0]+","+x[1]+"'>"+esc(m.lessons[x[1]-1].t)+" ("+x[0]+"."+x[1]+")</a>"});return h?"<br>À lire à cette étape :<br>"+h:''}
+    function calc(){var p=Math.max(40,+E.poids||0),k=Math.max(0,+E.perdre||0),perte=Math.round(k/(p*.0075)),pause=k/p>.10?2:0;return {perte:perte,pause:pause,total:perte+pause+4}}
+    function sem(){return E.manuel?E.sem:Math.max(16,Math.min(30,calc().total))}
+    function decoupe(n){var s=n-4,a=Math.round(s*6/16),c=Math.round(s*4/16);return [a,s-a-c,c,3,1]}
+    /* liste des shows : celle de l'app, si elle est ouverte à ce lecteur */
+    var SH=[];try{if(typeof CP!=='undefined'&&Array.isArray(CP)&&(estCoach()||(typeof CP_PUBLIC!=='undefined'&&CP_PUBLIC)))SH=CP.filter(function(c){return c&&c.d&&c.pr!=='mois'&&jour(c.d)>=AUJ}).sort(function(a,b){return a.d<b.d?-1:1})}catch(e){SH=[]}
+    /* la prochaine compète de « Ma prépa », si l'app en connaît une et que rien n'est encore choisi ici */
+    try{if(!E.date&&typeof MP!=='undefined'&&MP&&Array.isArray(MP.competitions)&&!MP.defaut){var c0=MP.competitions.filter(function(c){return c.date&&jour(c.date)>=AUJ}).sort(function(a,b){return a.date<b.date?-1:1})[0];if(c0){E.date=c0.date;E.nom=c0.nom||''}}}catch(e){}
+    el.innerHTML="<p class='lfi-t'>Ta frise de prépa</p><p class='lfi-c'>Mets la date de ton show, ton poids du moment et ce que tu penses avoir à perdre. La frise compte à l'envers depuis la scène.</p>"+
+      "<div class='lfi-f'><label class='tout'>Date du show<input type='date' class='lfi-d' min='"+iso(AUJ)+"' value='"+esc(E.date||'')+"'></label>"+
+      "<label>Ton poids (kg)<input type='number' class='lfi-p' inputmode='decimal' min='40' max='160' step='0.5' value='"+esc(E.poids)+"'></label>"+
+      "<label>À perdre (kg)<input type='number' class='lfi-k' inputmode='decimal' min='0' max='40' step='0.5' value='"+esc(E.perdre)+"'></label></div>"+
+      (SH.length?"<details class='lfi-dsh'><summary>Choisir dans le calendrier des compètes</summary><div class='lfi-ch lfi-z' role='group' aria-label='Pays'></div><ul class='lfi-sh'></ul></details>":"")+
+      "<div class='lfi-res'></div>"+
+      "<details><summary>Régler la durée de la sèche à la main</summary><input type='range' class='lfi-s' min='16' max='30' step='1' value='"+sem()+"' aria-label='Durée de la sèche en semaines'><div class='lfi-b'><span>16 semaines</span><span>30 semaines</span></div></details>";
+    var q=function(s){return el.querySelector(s)},res=q('.lfi-res'),ouv=-1;
+    var zone='eu',ZN=[['be','Belgique'],['fr','France'],['eu','Europe'],['tt','Partout']];
+    function dansZone(c){if(zone==='tt')return true;if(zone==='be')return c.p==='Belgique';if(zone==='fr')return c.p==='France';try{return typeof CP_ZONE==='function'?CP_ZONE(c)==='europe':true}catch(e){return true}}
+    function shows(){var ul=q('.lfi-sh');if(!ul)return;var h='',z=q('.lfi-z'),MO=['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
+      z.innerHTML=ZN.map(function(x){return "<button type='button' data-z='"+x[0]+"' aria-pressed='"+(zone===x[0])+"'>"+x[1]+"</button>"}).join('');
+      z.querySelectorAll('[data-z]').forEach(function(b){b.onclick=function(){zone=b.getAttribute('data-z');shows()}});
+      SH.forEach(function(c,i){if(!dansZone(c))return;var d=new Date(jour(c.d));
+        h+="<li><button type='button' data-sh='"+i+"' aria-pressed='"+(E.date===c.d&&E.nom===c.n)+"'><small><time datetime='"+esc(c.d)+"'>"+d.getUTCDate()+(d.getUTCDate()===1?'er':'')+' '+MO[d.getUTCMonth()]+' '+d.getUTCFullYear()+"</time>"+esc([c.v,c.p].filter(Boolean).length?' · '+[c.v,c.p].filter(Boolean).join(', '):'')+"</small>"+esc(c.n)+"</button></li>"});
+      ul.innerHTML=h||"<li><p class='lfi-c'>Aucun show à venir dans cette zone pour l'instant.</p></li>";
+      ul.querySelectorAll('[data-sh]').forEach(function(b){b.onclick=function(){var c=SH[+b.getAttribute('data-sh')];E.date=c.d;E.nom=c.n;q('.lfi-d').value=c.d;q('.lfi-dsh').open=false;save();shows();maj()}})}
+    function maj(){
+      var show=jour(E.date),h='';
+      if(isNaN(show)){res.innerHTML="<p class='lfi-av'>Pas encore de date ? Mets-en une au hasard pour voir comment une prépa se découpe.</p>";return}
+      var n=sem(),debut=show-n*7*JOUR,reste=Math.floor((show-AUJ)/JOUR/7),d=decoupe(n),avant=Math.max(0,(debut-AUJ)/JOUR/7),c=calc();
+      h+="<p class='lfi-n'><b>"+Math.max(reste,0)+"</b><span>"+(reste>1?'semaines':'semaine')+" avant la scène"+(E.nom?' · '+esc(E.nom):'')+"</span></p>";
+      h+="<div class='lfi-barw'><div class='lfi-bar' aria-hidden='true'><i style='flex:"+avant+" 0 0;background:repeating-linear-gradient(135deg,transparent 0 5px,var(--ink-soft) 5px 6px)'></i>";
+      PH.forEach(function(p,k){h+="<i style='flex:"+d[k]+" 0 0;margin-left:1px;background:"+(p[1]?"var(--ink);opacity:"+p[1]:"var(--lfi)")+"'></i>"});
+      var tot=show-Math.min(AUJ,debut),pc=Math.max(0,Math.min(100,(AUJ-Math.min(AUJ,debut))/tot*100));
+      h+="</div>"+(show>=AUJ?"<span class='lfi-ici"+(pc>60?' d':'')+"' style='left:"+pc+"%'></span>":"")+"</div><ul class='lfi-phs'>";
+      function ligne(k,nom,pt,dt,sous,txt,etat){h+="<li class='"+(etat||'')+(k===ouv?' ouv':'')+"'><button type='button' data-ph='"+k+"' aria-expanded='"+(k===ouv)+"'><span class='pt' style='"+pt+"'></span><span class='nom'>"+nom+(sous?"<small>"+sous+"</small>":"")+"</span><span class='dt'>"+dt+"</span><span class='cv'></span></button><p class='plus'>"+txt+"</p></li>"}
+      if(avant>=1)ligne(0,'Construire',"border:1px solid var(--ink-soft)","jusqu'au "+fr(debut),Math.floor(avant)+(avant>=2?' semaines':' semaine'),"Du muscle, un carnet tenu, une diète suivie. C'est ce que tu construis maintenant qui se verra sur scène."+liens(AVANT),'ici');
+      var t=debut;PH.forEach(function(p,k){var fin=t+d[k]*7*JOUR;ligne(k+1,p[0],"background:"+(p[1]?"var(--ink);opacity:"+p[1]:"var(--lfi)"),'dès le '+fr(t),d[k]+(d[k]>1?' semaines':' semaine'),p[2]+liens(p[3]),fin<=AUJ?'passe':(t<=AUJ?'ici':''));t=fin});
+      ligne(6,'Scène',"background:var(--ink)",fr(show,1),'',"Puis les premiers jours de sortie de prépa."+liens(APRES),'');
+      h+="</ul><p class='lfi-av'>"+(reste<16?"Il reste "+Math.max(reste,0)+" semaines : trop court pour une sèche au naturel. Vise un show plus loin."
+        :debut<AUJ?"Une sèche de "+n+" semaines aurait dû commencer le "+fr(debut,1)+". Raccourcis-la seulement si tu pars déjà assez sec, sinon vise un show plus loin."
+        :"Début de sèche le "+fr(debut,1)+". Mieux vaut commencer trop tôt que trop tard.")+"</p>";
+      h+="<p class='lfi-c'>Ta sèche : "+n+" semaines"+(E.manuel?" (réglée à la main). D'après ton poids, le calcul donne "+Math.max(16,Math.min(30,c.total))+".":" (d'après ton poids).")+" Calcul : environ "+c.perte+" semaines de perte à 0,75 % par semaine"+(c.pause?", 2 de diet break":"")+", puis 4 pour les tests de recharge et la peak week, soit "+c.total+" semaines"+(c.total<16?" ; on en garde 16 au minimum.":c.total>30?" ; au-delà de 30, vise un show plus loin.":".")+" C'est une trame : ta vraie timeline, on la fixe ensemble.</p>";
+      res.innerHTML=h;
+      res.querySelectorAll('[data-ph]').forEach(function(b){b.onclick=function(){var k=+b.getAttribute('data-ph');ouv=ouv===k?-1:k;maj()}});
+      res.querySelectorAll('[data-lfa]').forEach(function(a){a.onclick=function(){var x=a.getAttribute('data-lfa').split(',');if(window.lfaOpen)window.lfaOpen(x[0],+x[1]);return false}});
+      var s=q('.lfi-s');if(s&&document.activeElement!==s)s.value=n;
+    }
+    q('.lfi-d').onchange=function(){E.date=this.value;E.nom='';save();shows();maj()};
+    q('.lfi-p').oninput=function(){var v=parseFloat(String(this.value).replace(',','.'));if(v>=40&&v<=160){E.poids=v;E.manuel=0;save();maj()}};
+    q('.lfi-k').oninput=function(){var v=parseFloat(String(this.value).replace(',','.'));if(v>=0&&v<=40){E.perdre=v;E.manuel=0;save();maj()}};
+    q('.lfi-s').oninput=function(){E.sem=+this.value;E.manuel=1;save();maj()};
+    shows();maj();
+  };
+
+  /* P04.2 : le téléphone joue le head judge. Il annonce les poses en anglais (voix du téléphone), tu tiens, il passe à la suivante.
+     Listes : leçons P04.1 (ordre WNBF du bodybuilding) et P04.3 (poses de chaque catégorie). Rien ne s'enregistre. */
+  LFI.juge=function(el){
+    var QT=[['Quarter turn to the right','Quart de tour à droite : te voilà de profil'],['Quarter turn to the right','Quart de tour à droite : de dos'],['Quarter turn to the right','Quart de tour à droite : l’autre profil'],['Quarter turn to the right','Quart de tour à droite : de face']];
+    var P={fdb:['Front double biceps','Double biceps de face'],fls:['Front lat spread','Lat spread de face'],sc:['Side chest','Side chest, ton côté gauche vers les juges'],st:['Side triceps','Side triceps, ton côté gauche vers les juges'],rdb:['Rear double biceps','Double biceps de dos'],rls:['Rear lat spread','Lat spread de dos'],sc2:['Side chest','Side chest, l’autre côté'],st2:['Side triceps','Side triceps, l’autre côté'],btf:['Back to the front','Retour de face'],at:['Abs and thighs','Abdos et cuisses'],mm:['Most muscular','Most muscular']};
+    var CAT={mp:["Men's Physique",[]],cp:['Classic Physique',['fdb','sc','st','rdb','at']],bb:['Bodybuilding',['fdb','fls','sc','st','rdb','rls','sc2','st2','btf','at','mm']]};
+    var S={cat:'bb',tenue:8,ordre:'officiel'},T=null,wl=null,voix=('speechSynthesis' in window)&&typeof SpeechSynthesisUtterance!=='undefined';
+    function chips(nom,L,cle){return "<p class='lfi-s'>"+nom+"</p><div class='lfi-ch' role='group' aria-label='"+nom+"'>"+L.map(function(x){return "<button type='button' data-"+cle+"='"+x[0]+"' aria-pressed='"+(String(S[cle])===String(x[0]))+"'>"+x[1]+"</button>"}).join('')+"</div>"}
+    function dit(t){if(!voix)return;try{var u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.92;window.speechSynthesis.speak(u)}catch(e){}}
+    function suite(){var L=QT.slice(),p=CAT[S.cat][1].map(function(k){return P[k]});
+      if(S.ordre==='melange'){p=CAT[S.cat][1].filter(function(k){return k!=='btf'&&k!=='sc2'&&k!=='st2'}).map(function(k){return P[k]});for(var i=p.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),x=p[i];p[i]=p[j];p[j]=x}}
+      return L.concat(p)}
+    function stop(fin){if(T){clearTimeout(T);T=null}try{if(voix)window.speechSynthesis.cancel()}catch(e){}try{if(wl){wl.release();wl=null}}catch(e){}if(!fin)reglages()}
+    function reglages(){
+      el.querySelectorAll('.lfi-jz').forEach(function(x){x.remove()});
+      var z=document.createElement('div');z.className='lfi-jz';z.style.cssText='display:grid;gap:10px';
+      z.innerHTML=chips('Catégorie',[['mp',"Men's Physique"],['cp','Classic'],['bb','Bodybuilding']],'cat')+
+        chips('Tenue de chaque pose',[[8,'8 s, comme sur scène'],[25,'25 s, pour t’entraîner']],'tenue')+
+        (CAT[S.cat][1].length?chips('Ordre des poses',[['officiel','Dans l’ordre'],['melange','Dans le désordre']],'ordre'):'')+
+        "<button type='button' class='lfi-go'>Lancer le passage</button>"+
+        "<p class='lfi-c'>"+(voix?"Monte le son et pose ton téléphone à hauteur de hanches : il annonce les poses en anglais, comme un head judge.":"Ici, ton téléphone ne peut pas parler : lis chaque pose à l'écran.")+" "+suite().length+" annonces, environ "+Math.ceil(suite().length*(S.tenue+3)/60)+" min.</p>";
+      el.appendChild(z);
+      ['cat','tenue','ordre'].forEach(function(c){z.querySelectorAll('[data-'+c+']').forEach(function(b){b.onclick=function(){var v=b.getAttribute('data-'+c);S[c]=c==='tenue'?+v:v;reglages()}})});
+      z.querySelector('.lfi-go').onclick=lance;
+    }
+    function lance(){
+      var L=suite(),i=-1;
+      el.querySelectorAll('.lfi-jz').forEach(function(x){x.remove()});
+      var z=document.createElement('div');z.className='lfi-jz';z.style.cssText='display:grid;gap:10px';
+      z.innerHTML="<div class='lfi-j' aria-live='polite'><span class='ou'></span><span class='en'></span><span class='fr'></span><span class='s'></span><div class='lfi-jb'><i></i></div></div><button type='button' class='lfi-go'>Arrêter</button>";
+      el.appendChild(z);z.querySelector('.lfi-go').onclick=function(){stop()};
+      try{if(navigator.wakeLock)navigator.wakeLock.request('screen').then(function(w){wl=w},function(){})}catch(e){}
+      var en=z.querySelector('.en'),frz=z.querySelector('.fr'),sz=z.querySelector('.s'),ou=z.querySelector('.ou'),bar=z.querySelector('.lfi-jb i');
+      function pose(){
+        if(!document.body.contains(el)){stop(1);return}
+        i++;
+        if(i>=L.length){en.textContent='Please relax';frz.textContent='Relâche : le passage est fini.';sz.textContent='';ou.textContent='Fin';bar.style.width='100%';dit('Please relax. Thank you.');z.querySelector('.lfi-go').textContent='Recommencer';z.querySelector('.lfi-go').onclick=function(){stop()};try{if(wl){wl.release();wl=null}}catch(e){}return}
+        en.textContent=L[i][0];frz.textContent=L[i][1];ou.textContent='Annonce '+(i+1)+' sur '+L.length;dit(L[i][0]);
+        var reste=S.tenue+2;
+        (function tic(){if(!document.body.contains(el)){stop(1);return}
+          sz.textContent=reste>S.tenue?'':reste;bar.style.width=Math.max(0,Math.min(100,(1-Math.min(reste,S.tenue)/S.tenue)*100))+'%';
+          if(reste<=0){pose();return}reste--;T=setTimeout(tic,1000)})();
+      }
+      pose();
+    }
+    el.innerHTML="<p class='lfi-t'>Ton head judge, c'est ton téléphone</p><p class='lfi-c'>Il annonce chaque pose en anglais et compte le temps. Tu enchaînes comme le jour J : quarts de tour, puis les poses de ta catégorie.</p>";
+    reglages();
+  };
+  /* LFI:fin */
   function bind(){
+    lfiBind();
     app.querySelectorAll('[data-lec]').forEach(function(b){b.onclick=function(){cur=+b.getAttribute('data-lec');render();top()}});
     app.querySelectorAll('[data-t]').forEach(function(b){b.onclick=function(){var f=document.getElementById('lfa-loom');if(f)f.src=f.getAttribute('data-src')+'&t='+b.getAttribute('data-t')+'&autoplay=1'}});
     /* Démos des routines de mobilité (S11.4) : même lecteur que le guide d'échauffement. */
