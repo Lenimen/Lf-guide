@@ -3,7 +3,7 @@ insert into coachs values('leni@thelfmethod.com');
 insert into eleves(email,prenom,date_debut,duree_sem,actif,bascule,test,categories,formations) values
  ('eleve@exemple.test','Testeur',(current_date-60),26,true,true,false,'{mp}','{1}'),
  ('athlete@exemple.test','Athlete',(current_date-60),40,true,true,false,'{mp}','{1,2,3}'),
- ('neuf@exemple.test','Nouveau',current_date,26,true,true,false,'{}','{1}'),
+ ('neuf@exemple.test','Nouveau',current_date-1,26,true,true,false,'{}','{1}'),
  ('reserve@exemple.test','Reserve',(current_date+20),26,true,true,false,'{}','{1}'),
  ('leni@thelfmethod.com','Leni',(current_date-60),104,true,true,false,'{mp}','{1,2,3}'),
  ('femme@exemple.test','Testeuse',(current_date-60),26,true,true,false,'{bk}','{1}');
