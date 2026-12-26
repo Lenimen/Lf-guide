@@ -1,4 +1,4 @@
-<!-- Guide posing gratuit (Men's Physique, Classic Physique, Bodybuilding) : chaque pose avec photo de Leni, consignes, erreur fréquente et tuto ; puis entraînement et offre Correction posing. Chargé par la page guide Systeme.io avec ?g=posing, ou ouvert seul. Généré par guide-posing/build.py (dossier du projet) : modifier les poses là-bas puis relancer. -->
+<!-- Guide posing gratuit (Men's Physique, Classic Physique, Bodybuilding) : chaque pose avec photo de Leni, consignes, erreur fréquente et tuto ; puis entraînement et offre Correction posing. Chargé par la page guide Systeme.io avec ?g=posing, ou ouvert seul. Source unique : ce fichier (l'ancien générateur ne connaît ni les coches ni la version de l'app). Dans l'app, le dernier script le montre catégorie par catégorie, une pose à la fois ; ailleurs, la page reste en liste. -->
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Le guide posing</title>
 <style>/* Outfit hébergée par l'app, contours fusionnés : la police variable de Google Fonts dessinait mal certaines lettres sur Mac (« a » coupé, Leni 28/11) */@font-face{font-family:'Outfit';font-style:normal;font-weight:400;font-display:swap;src:url(https://app.thelfmethod.com/fonts/outfit-400.woff2) format('woff2')}@font-face{font-family:'Outfit';font-style:normal;font-weight:500;font-display:swap;src:url(https://app.thelfmethod.com/fonts/outfit-500.woff2) format('woff2')}@font-face{font-family:'Outfit';font-style:normal;font-weight:600;font-display:swap;src:url(https://app.thelfmethod.com/fonts/outfit-600.woff2) format('woff2')}@font-face{font-family:'Outfit';font-style:normal;font-weight:700;font-display:swap;src:url(https://app.thelfmethod.com/fonts/outfit-700.woff2) format('woff2')}@font-face{font-family:'Outfit';font-style:normal;font-weight:800;font-display:swap;src:url(https://app.thelfmethod.com/fonts/outfit-800.woff2) format('woff2')}@font-face{font-family:'Outfit';font-style:normal;font-weight:900;font-display:swap;src:url(https://app.thelfmethod.com/fonts/outfit-900.woff2) format('woff2')}</style>
@@ -70,6 +70,42 @@ body{background:#192E33;margin:0}
 .lfg .compte{font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:bold;color:var(--gold)}
 .lfg .compte.ok::after{content:" · pose validée"}
 @media (max-width:420px){.lfg .pose{grid-template-columns:96px 1fr;gap:12px;padding:12px}}
+/* v507 (Leni 26/12) : dans l'app, une catégorie puis une pose à la fois */
+.lfg.pas{--body:var(--display);font-size:16px;line-height:1.45}
+.lfg.pas .top,.lfg.pas .hero,.lfg.pas .onglets,.lfg.pas .compte,.lfg.pas .pose>img,.lfg.pas .pose>video,.lfg.pas .photos{display:none}
+.lfg.pas .wrap{padding-top:14px}.lfg.pas section{padding:0;border:0;margin:0 0 14px}.lfg.pas section>h2,.lfg.pas h3{text-transform:none;letter-spacing:0;font-size:23px;line-height:1.15}
+.lfg.pas .intro{font-size:15px}.lfg.pas .poses>.intro{display:none}
+.lfg .pz-trois,.lfg .pz-tete,.lfg .pz-scene,.lfg .pz-vig{display:none}
+.lfg.pas .pz-scene,.lfg.pas:not(.choisi) .pz-trois{position:relative;border-radius:24px;overflow:hidden;color:#EBE3D0;background:radial-gradient(ellipse 62% 58% at 50% 42%,#6C8E93 0,#365860 46%,#1D363C 100%);isolation:isolate}
+.lfg.pas .pz-scene{display:block}
+.lfg .pz-scene::after{content:"";position:absolute;left:12%;right:12%;bottom:4%;height:9%;border-radius:50%;background:#071417;filter:blur(12px);opacity:.75;z-index:-1}
+.lfg.pas:not(.choisi) .pz-trois{display:grid;grid-template-columns:repeat(3,1fr);height:min(430px,112vw);margin-top:12px;padding:0 4px}
+.lfg.pas :where(.pz-trois,.pz-scene,.pz-vig,.pz-tete) button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.lfg.pas .pz-trois button{position:relative;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;min-width:0}
+.lfg .pz-trois img{position:absolute;bottom:72px;height:calc(100% - 96px);max-width:none;filter:drop-shadow(0 6px 14px #0007)}
+.lfg .pz-trois span{position:relative;z-index:3;font-weight:600;font-size:14.5px;line-height:1.1;text-align:center;padding:9px 4px;margin:0 3px 12px;border-radius:14px;background:#EBE3D0;color:#192E33;width:calc(100% - 6px);min-height:50px;display:grid;place-items:center}
+.lfg.pas.choisi .pz-tete{display:flex;align-items:center;gap:10px;margin-bottom:10px}.lfg .pz-tete h2{flex:1;margin:0;font-size:25px;text-transform:none;letter-spacing:0}
+.lfg.pas .pz-tete button{width:44px;height:44px;border-radius:50%;background:var(--sheet);border:1px solid var(--line);display:grid;place-items:center;flex:none}
+.lfg .pz-ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.lfg.pas:not(.choisi) [data-panel],.lfg.pas:not(.choisi) .poses>.note,.lfg.pas.choisi section:not(.poses),.lfg.pas.choisi .pz-t1,.lfg.pas .poses>h2{display:none}
+.lfg .pz-defile{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;height:min(420px,108vw)}.lfg .pz-defile::-webkit-scrollbar,.lfg .pz-vig::-webkit-scrollbar{display:none}
+.lfg .pz-defile>div{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;display:grid;grid-template-rows:100%;place-items:end center;height:100%}
+.lfg .pz-defile img{height:96%;filter:drop-shadow(0 8px 18px #0007);object-fit:contain;max-width:96%}
+.lfg.pas .pz-fl{position:absolute;top:44%;z-index:3;width:46px;height:46px;border-radius:50%;background:#EBE3D0;color:#192E33;display:grid;place-items:center}.lfg .pz-fl.g{left:10px}.lfg .pz-fl.d{right:10px}.lfg .pz-fl:disabled{visibility:hidden}
+.lfg.pas .pz-tour{position:absolute;z-index:3;right:10px;top:10px;display:flex;gap:7px;align-items:center;min-height:44px;padding:0 16px;border-radius:99px;background:#EBE3D0;color:#192E33;font-weight:600;font-size:15px;white-space:nowrap}
+.lfg.pas .pz-vig{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:6px -16px 10px;padding:7px 16px}
+.lfg.pas .pz-vig button{position:relative;flex:none;width:54px;height:72px;border-radius:13px;background:#365860;overflow:hidden;display:grid;grid-template-rows:100%;place-items:end center}
+.lfg .pz-vig img{height:92%;max-width:none}.lfg.pas .pz-vig button[aria-pressed=true]{box-shadow:0 0 0 3px var(--paper),0 0 0 6px var(--ink);margin:0 5px}
+.lfg .pz-vig i{position:absolute;right:4px;top:4px;width:20px;height:20px;border-radius:50%;background:#EBE3D0;color:#192E33;display:grid;place-items:center}.lfg .pz-vig i .pz-ic{width:13px;height:13px;stroke-width:3.4}
+.lfg.pas .pose{display:none}.lfg.pas .pose.vue{display:block;border-radius:20px;padding:16px;border:0}.lfg.pas .pose ul{font-size:16px;margin-top:4px}.lfg.pas ul.check{gap:2px}
+.lfg.pas ul.check li{padding:8px 0;min-height:44px;gap:12px;align-items:flex-start}.lfg.pas ul.check li::before{flex:0 0 24px;height:24px;border-radius:8px;border-color:var(--ink-soft);margin-top:-1px}
+.lfg.pas ul.check li[aria-checked="true"]::before{background-color:#D3A55A;border-color:#D3A55A;background-size:17px}
+.lfg.pas h1{font-size:27px;font-weight:700;text-transform:none;letter-spacing:0;margin-bottom:2px}@media(max-width:350px){.lfg .pz-trois span{font-size:12px}.lfg .pz-tour span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.lfg.pas .pz-tour{padding:0 11px}}
+.lfg details.pz-d{border-top:1px solid var(--line)}.lfg details.pz-d>summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:50px;font-weight:600;cursor:pointer;font-family:var(--display);color:var(--ink)}.lfg details.pz-d>summary::-webkit-details-marker{display:none}.lfg details.pz-d[open]>summary .pz-ic{transform:rotate(180deg)}
+.lfg.pas .pose .err{border:0;padding:0 0 12px;font-size:15px;color:var(--ink)}.lfg.pas .pose .err b{display:none}
+.lfg.pas .pose video.pz-video{display:block;width:100%;max-width:300px;margin:0 auto 12px;height:auto}
+.lfg.pas .pose .tuto a{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:99px;background:var(--ink);color:var(--paper);font-weight:600;font-size:16px;text-decoration:none}
+.lfg.pas .pz-plus{background:var(--sheet);border-radius:20px;padding:0 16px;margin-bottom:14px}.lfg .pz-plus>details:first-child{border:0}.lfg .pz-plus details>ul,.lfg .pz-plus details>p{padding-bottom:16px}
 </style>
 
 <div class="lfg" id="lfg">
@@ -160,5 +196,45 @@ document.addEventListener('error',function(e){var i=e.target;if(!i||i.tagName!==
       function t(e){if(e.target.closest('a'))return;var on=li.getAttribute('aria-checked')!=='true';li.setAttribute('aria-checked',String(on));if(on)C[k]=1;else delete C[k];try{localStorage.setItem(KEY,JSON.stringify({c:C}))}catch(x){}maj()}
       li.addEventListener('click',t);li.addEventListener('keydown',function(e){if(e.key===' '||e.key==='Enter'){e.preventDefault();t(e)}})});
     maj()})});
+})();
+</script>
+<script>/* v507 (Leni 26/12, « Oui, les trois ») : dans l'app seulement (/guides/), le guide se lit une pose à la fois, avec Leni détouré (app/poses, mêmes noms que les photos). Les textes, les coches et les photos de la liste restent la source. */
+(function(){
+  if(!/\/guides\//.test(location.pathname))return;
+  var R=document.getElementById('lfg'),W=R.querySelector('.wrap'),S=R.querySelector('.onglets').closest('section'),D={cat:'',i:{},v:{},but:null},
+    ic=function(d){return '<svg class="pz-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="'+d+'"/></svg>'},CH='M6 9l6 6 6-6',
+    $=function(q,r){return (r||R).querySelector(q)},$$=function(q,r){return [].slice.call((r||R).querySelectorAll(q))},
+    U=function(n){return '../poses/'+n+'.webp'},img=function(n,a){return '<img src="'+U(n)+'" alt="'+(a||'')+'" draggable="false">'},
+    nom=function(u){return (String(u||'').match(/([^\/]+)\.(?:jpg|mp4)$/)||[])[1]||''};
+  R.classList.add('pas');S.classList.add('poses');
+  /* les conseils généraux et la règle de la fédération, repliés sous le choix de la catégorie */
+  var plus=document.createElement('div');plus.className='pz-plus';
+  $$('section',W).forEach(function(s){if(s===S||s.querySelector('.offre'))return;var d=document.createElement('details'),h=s.querySelector('h2');d.className='pz-d';d.innerHTML='<summary>'+h.innerHTML+ic(CH)+'</summary>';h.remove();while(s.firstChild)d.appendChild(s.firstChild);plus.appendChild(d);s.remove()});
+  var t=document.createElement('div');t.innerHTML=(window.parent===window?'<h1 class="pz-t1">Le guide posing</h1>':'')+'<p class="pz-t1">Touche ta catégorie.</p><div class="pz-trois">'+[['mp','mp-face'],['cp','cp-double-biceps-face'],['bb','bb-most-muscular-crab']].map(function(c){return '<button type="button" data-pzc="'+c[0]+'">'+img(c[1])+'<span>'+$('.onglets [data-cat='+c[0]+']').textContent+'</span></button>'}).join('')+'</div><div class="pz-tete"><button type="button" data-pzc="" aria-label="Changer de catégorie">'+ic('M15 6l-6 6 6 6')+'</button><h2 tabindex="-1"></h2></div>';
+  while(t.lastChild)S.insertBefore(t.lastChild,S.firstChild);S.parentNode.insertBefore(plus,S.nextSibling);
+  $$('[data-panel]').forEach(function(P){
+    var A=$$('.pose',P),V=A.map(function(a){var v=$$('img,video',a).map(function(m){return nom(m.getAttribute('src'))});return v[0]==='mp-presentation'?['mp-face','mp-profil-1','mp-dos','mp-profil-2']:v});P._v=V;P._a=A;
+    A.forEach(function(a){var e=$('.err',a),d=document.createElement('details');d.className='pz-d';d.innerHTML='<summary>L\'erreur fréquente'+ic(CH)+'</summary>';e.parentNode.insertBefore(d,e);d.appendChild(e);
+      var x=e.childNodes[1];if(x&&x.nodeType===3){x.data=x.data.trim();x.data=x.data.charAt(0).toUpperCase()+x.data.slice(1)}
+      var v=$('video',a);if(v){var z=document.createElement('details');z.className='pz-d';z.innerHTML='<summary>La voir en vidéo'+ic(CH)+'</summary>';v.className='pz-video';z.appendChild(v);d.parentNode.insertBefore(z,d)}});
+    var n=document.createElement('div');n.innerHTML='<div class="pz-scene"><div class="pz-defile" tabindex="0" role="group" aria-label="Poses, fais défiler">'+A.map(function(a,i){return '<div>'+img(V[i][0],'Leni, '+$('h3',a).textContent.replace(/"/g,''))+'</div>'}).join('')+'</div><button type="button" class="pz-fl g" data-pzp="-1" aria-label="Pose précédente">'+ic('M15 6l-6 6 6 6')+'</button><button type="button" class="pz-fl d" data-pzp="1" aria-label="Pose suivante">'+ic('M9 6l6 6-6 6')+'</button><button type="button" class="pz-tour" data-pzt>'+ic('M4 12a8 8 0 0 1 13.700-5.600L20 8.500M20 4v4.500h-4.500M20 12a8 8 0 0 1-13.700 5.600L4 15.500M4 20v-4.500h4.500')+'<span></span></button></div><div class="pz-vig">'+A.map(function(a,i){return '<button type="button" data-pzi="'+i+'">'+img(V[i][0])+'</button>'}).join('')+'</div>';
+    var intro=$('.intro',P);while(n.firstChild)P.insertBefore(n.firstChild,intro);P.appendChild(intro);
+    var f=$('.pz-defile',P);['touchstart','wheel','pointerdown','keydown'].forEach(function(t){f.addEventListener(t,function(){D.but=null},{passive:true})});f.addEventListener('scroll',function(){if(!f.clientWidth)return;/* défilement demandé par un bouton : on attend l'arrivée */if(D.but!=null){if(Math.abs(f.scrollLeft-D.but*f.clientWidth)<2)D.but=null;return}var i=Math.round(f.scrollLeft/f.clientWidth);if(i!==(D.i[D.cat]||0)&&i<A.length){D.i[D.cat]=i;pose()}},{passive:true})});
+  function panneau(){return $('[data-panel="'+D.cat+'"]')}
+  function pose(){var P=panneau(),i=D.i[D.cat]||0,V=P._v[i],k=D.cat+i,n=D.v[k]||0,h=$('h3',P._a[i]).textContent,b=$('.pz-tour',P),vg=$('.pz-vig',P);
+    P._a.forEach(function(a,j){a.classList.toggle('vue',j===i)});
+    $$('button',vg).forEach(function(x,j){var c=$('.compte',P._a[j]),ok=c&&c.classList.contains('ok'),m=$('i',x);x.setAttribute('aria-pressed',String(j===i));x.setAttribute('aria-label',$('h3',P._a[j]).textContent+(ok?', tout est coché':''));if(ok&&!m)x.insertAdjacentHTML('beforeend','<i>'+ic('M5 12.500l4.500 4.500L19 7.500')+'</i>');else if(!ok&&m)m.remove()});
+    var x=vg.children[i],g=x.offsetLeft-vg.offsetLeft-vg.clientWidth/2+27;if(vg.scrollTo)vg.scrollTo({left:g,behavior:'smooth'});
+    $('.pz-fl.g',P).disabled=!i;$('.pz-fl.d',P).disabled=i===P._a.length-1;b.hidden=V.length<2;$('span',b).textContent=/Quart|profil|Pr[ée]sent/.test(h)?'Tourner':'Changer';
+    var im=$('img',$('.pz-defile',P).children[i]);if(im.getAttribute('src')!==U(V[n]))im.src=U(V[n])}
+  function va(i,doux){var P=panneau(),f=$('.pz-defile',P);if(i<0||i>=P._a.length)return;if(Math.abs(f.scrollLeft-i*f.clientWidth)>=2)D.but=i;D.i[D.cat]=i;pose();f.scrollTo({left:i*f.clientWidth,behavior:doux?'smooth':'auto'})}
+  function haut(){try{(window.parent&&window.parent!==window?window.parent:window).scrollTo(0,0)}catch(e){}}
+  R.addEventListener('click',function(e){var b=e.target.closest('[data-pzc],[data-pzp],[data-pzi],[data-pzt],ul.check li');if(!b)return;
+    if(b.hasAttribute('data-pzc')){D.cat=b.getAttribute('data-pzc');R.classList.toggle('choisi',!!D.cat);if(D.cat){$('.onglets [data-cat='+D.cat+']').click();$('.pz-tete h2').textContent=b.textContent;va(D.i[D.cat]||0)}haut();return}
+    if(b.hasAttribute('data-pzp'))va((D.i[D.cat]||0)+ +b.getAttribute('data-pzp'),1);
+    else if(b.hasAttribute('data-pzi')){var i=+b.getAttribute('data-pzi');va(i,Math.abs(i-(D.i[D.cat]||0))<2)}
+    else if(b.hasAttribute('data-pzt')){var k=D.cat+(D.i[D.cat]||0);D.v[k]=((D.v[k]||0)+1)%panneau()._v[D.i[D.cat]||0].length;pose()}
+    else setTimeout(pose,0)});
+  addEventListener('resize',function(){if(D.cat)va(D.i[D.cat]||0)})
 })();
 </script>
