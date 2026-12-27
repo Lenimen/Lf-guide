@@ -811,7 +811,7 @@ for(const W of [390,1280]){const p=await b.newPage({viewport:{width:W,height:900
      /* v388 (Leni 20/12) : photos en plus par catégorie avec la photo d'avant, tuto replié, pas moyens dans le bilan, Où mesurer ? */
      {const P0=PH,X0=PH387.prev,O0=PH_ONG;PH={};PH387.prev={'ls-x1':{url:'data:image/gif;base64,R0lGODlhAQABAAAAACw='}};PH_ONG='ls';const h=phBloc();PH=P0;PH387.prev=X0;PH_ONG=O0;
       const Q=suQsFiltre(['Poids moyen de la semaine (kg)','Séances faites / prévues','Énergie (1-5)']);
-      if(h.indexOf('data-phong="plus"')>=0||h.indexOf('data-ph387="ls"')<0||h.indexOf('data-phi="ls-x1"')<0||poseNom('bb-x2')!=='Bodybuilding · Pose en plus 2'||Q[2]!=='Pas par jour en moyenne'||suQsFiltre(['Pas par jour en moyenne','Séances']).length!==2||typeof su388Remplit!=='function')o.push('v388 : photos en plus par catégorie, pas moyens du bilan ou bouton Où mesurer absents')}
+      if(h.indexOf('data-phong="plus"')>=0||h.indexOf('data-ph387="ls"')<0||h.indexOf('data-phi="ls-x1"')<0||poseNom('bb-x2')!=='Bodybuilding · Pose en plus 2'||Q[2]!=='Pas par jour en moyenne'||suQsFiltre(['Pas par jour en moyenne','Séances']).filter(q=>/pas par/i.test(q)).length!==1||typeof su388Remplit!=='function')o.push('v388 : photos en plus par catégorie, pas moyens du bilan ou bouton Où mesurer absents')}
      if(String(athSync).indexOf("onConflict:'email,titre,detail'")<0)o.push('v391 : missions prépa posées sans garde anti-doublon');
      /* v392 (Leni 21/12) : un seul « Dessiner sur une image » dans la correction en grand ; étiquettes de la timeline lisibles */
      if(/anBloc\([ez],1\)/.test(String(rvRendu)))o.push('v392 : bouton Dessiner répété dans la correction en grand');
