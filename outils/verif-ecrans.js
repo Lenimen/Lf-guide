@@ -1761,7 +1761,7 @@ for(const [L,W,H] of [['390',390,844],['1280',1280,900]]){const p=await b.newPag
   await p.close();if(o.length){pb++;log('✗ v420 contenu à valider '+L+' : '+o.join(' ; '))}else log('✓ v420 contenu à valider '+L+' : bloc à part, script entier, validation, changements, brouillon gardé')}
 /* v519 : une vidéo qui a sa carte « à valider » n'est montrée qu'une fois, et sa réponse la retire aussi des vidéos à regarder */
 {const p=await b.newPage({viewport:{width:390,height:844}}),errs=[];p.on('pageerror',e=>errs.push(e.message));
-  await p.goto('http://localhost:'+PORT+'/');await p.waitForTimeout(600);await p.evaluate(([fx,c,e])=>{window.LF_TOUT_COACH=0;window.sb=eval('('+fx+')')(c,e);sb=window.sb;MOI={connu:true,email:'coach@x.com',role:'coach',eleve:null};document.body.dataset.role='coach'},[FAUX.toString(),[],[]]);
+  await p.goto('http://localhost:'+PORT+'/');await p.waitForTimeout(600);await p.evaluate(([fx,c,e])=>{window.LF_TOUT_COACH=0;window.sb=eval('('+fx+')')(c,e);sb=window.sb;MOI={connu:true,email:'coach@x.com',role:'coach',eleve:null};document.body.dataset.role='coach'},[faux.toString(),contenus,ELEVES]);
   const o=await p.evaluate(async()=>{const o=[],w=n=>new Promise(r=>setTimeout(r,n)),u=x=>'https://drive.google.com/file/d/'+x+'/view',f0=sb.from;
     sb.from=n=>n!=='a_faire'?f0.call(sb,n):{select:()=>({eq:()=>Promise.resolve({data:[{extra:{valider:true,liens:[{url:u('videoAvecCarte1')}]}}]})})};
     let box=document.getElementById('co-contenu');if(!box){box=document.createElement('div');box.id='co-contenu';document.body.appendChild(box)}
