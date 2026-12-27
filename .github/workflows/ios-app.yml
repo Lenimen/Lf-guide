@@ -19,7 +19,7 @@ jobs:
       - run: npm i --no-save playwright@1 && npx playwright install --with-deps --only-shell chromium
       - run: npm run essai
   iphone:
-    runs-on: macos-26
+    runs-on: macos-26-intel # les machines arm manquent souvent : GitHub annule après 15 min d'attente
     defaults: {run: {working-directory: ios-app}}
     steps:
       - uses: actions/checkout@v4
