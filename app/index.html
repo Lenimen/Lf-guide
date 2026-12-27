@@ -1658,6 +1658,7 @@ body:not(.clair) #qp523{background:#1D343A;color:#EBE3D0;--creme:#EBE3D0;--doux:
 #qp523 .btn{width:100%}#qp523 .nu-o[aria-pressed=true]{border-color:currentColor}.qp-l{margin-top:12px}#qp523 .qp-p{display:block;margin:14px auto 0;min-height:44px;color:var(--doux)}
 .qp-r{margin:14px 0}.qp-r h3{font-size:15px;margin:0 0 6px}.qp-r dl{margin:0}.qp-r dl div{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid var(--filet,rgba(128,128,128,.25))}.qp-r dt{opacity:.75}.qp-r dd{margin:0;font-weight:600;text-align:right}
 .ph-b{display:grid;gap:8px;margin-top:16px}.ph-acc{margin-top:16px}.ph-acc p{font-size:14px;margin:0 0 8px}#sc523{margin-top:22px;padding-top:16px;border-top:1px solid rgba(128,128,128,.25)}
+.as-c{display:contents}
 .st519,.vi519{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;justify-content:space-between}.st519{margin:0 0 12px;padding:10px 14px;border-radius:14px;background:var(--carte);border:1px solid var(--filet);color:var(--creme);font-size:14px}.vi519 span{display:grid;gap:2px;flex:1 1 200px;min-width:0}.vi519 small{font-size:13px;color:var(--doux)}
 .ph519>summary{cursor:pointer;font-size:14px;padding:8px 0}.ph519.ok>summary{display:none}.el-b .el-ob{padding:7px 12px;min-height:34px;font-size:13px;white-space:nowrap}@media(min-width:1100px){.pb-rep{display:none}}
 body[data-role=coach]:not(.clair):not(.apercu) :is(.st519,.vi519){--doux:#B7B09E;--carte:#1D343A;--creme:#EBE3D0;--filet:rgba(235,227,208,.16);color:#EBE3D0}body[data-role=coach]:not(.clair):not(.apercu) .st519 .btn.plein{background:#EBE3D0!important;color:#192E33!important}
@@ -3268,7 +3269,7 @@ lfTheme();try{matchMedia('(prefers-color-scheme: light)').addEventListener('chan
       <div class="eyebrow">Compte pas encore activé</div>
       <h3>Je ne te trouve pas dans mes élèves</h3>
       <p class="soft" style="font-size:14px">Si tu viens de t'inscrire, je t'ajoute en général dans la journée. Écris-moi sur WhatsApp ou Instagram si ça bloque. Tu peux déjà profiter des guides gratuits.</p>
-      <div class="row"><a class="btn ghost" href="#accueil">Ressources gratuites</a><button class="btn ghost" type="button" data-deco>Se déconnecter</button></div>
+      <div class="row"><a class="btn ghost" href="#accueil">Ressources gratuites</a><button class="btn ghost" type="button" data-deco>Se déconnecter</button><button class="btn ghost" type="button" data-scm>Supprimer mon compte</button></div>
     </div>
     <p class="soft" style="font-size:12px;text-align:center">Pas encore de compte ? <a href="#point" style="color:var(--creme)">Crée ton compte gratuit</a> ou <a href="#appel" style="color:var(--creme)">réserve un appel découverte</a>.</p>
   </main>
@@ -4009,6 +4010,7 @@ $('#rdv-form').addEventListener('submit',function(e){stat('clic','creneau-'+(mot
   var base=LIENS[motif.agenda]||LIENS.agenda;
   /* Demande d'appel visible dans l'espace coach (go de Leni 27/11) */
   if(sb&&MOI.role==='eleve'&&MOI.email&&!APERCU)sb.from('demandes_appel').insert({email:MOI.email,motif:motif.id,reponses:v}).then(function(){},function(){});
+  if(motif.id==='fin'&&MOI.role==='eleve'){AS525.dem=1;essaieMuet(asCarte)}
   var q='name='+encodeURIComponent(v.prenom)+'&email='+encodeURIComponent(v.email)+'&notes='+encodeURIComponent(lignes.join('\n'));
   url=base+'?'+q;
   if(AGENDA_INTEGRE&&ONSITE){
@@ -8640,7 +8642,7 @@ var CP_COMPTE=true; /* Leni 03/12 : le calendrier se voit côté visiteur, débl
 function clCompte(){return MOI.role==='visiteur'&&!!MOI.email}
 function cpLibre(){return clCompte()||MOI.role==='eleve'||(MOI.role==='visiteur'&&!!window.CP_APV)} /* v215 (Leni 05/12 : « en mode client je ne vois pas le calendrier ») : les élèves le voient toujours ; en aperçu visiteur, le coach peut voir l'écran débloqué */
 function clHtml(o){
-  if(clCompte()){var c=store('lf-compte')||{};return '<div class="cl" data-clo="'+o+'"><div class="eyebrow">Ton compte gratuit</div><p style="margin:4px 0 0">Connecté'+(c.prenom?' : <b>'+esc(c.prenom)+'</b>':'')+' ('+esc(MOI.email)+'). Ton point est gardé et le calendrier des compètes 2027 est débloqué.'+'</p><button type="button" class="cl-l" data-deco="" style="margin-top:8px">Se déconnecter</button></div>'}
+  if(clCompte()){var c=store('lf-compte')||{};return '<div class="cl" data-clo="'+o+'"><div class="eyebrow">Ton compte gratuit</div><p style="margin:4px 0 0">Connecté'+(c.prenom?' : <b>'+esc(c.prenom)+'</b>':'')+' ('+esc(MOI.email)+'). Ton point est gardé et le calendrier des compètes 2027 est débloqué.'+'</p><button type="button" class="cl-l" data-deco="" style="margin-top:8px">Se déconnecter</button> <button type="button" class="cl-l" data-scm style="margin-top:8px">Supprimer mon compte</button></div>'}
   var w=store('lf-cl');
   if(w&&w.e&&Date.now()-w.t<3600000)return '<div class="cl" data-clo="'+o+'"><div class="eyebrow">Ton compte gratuit</div><h3>Recopie le code reçu</h3><p class="soft">Envoyé à <b>'+esc(w.e)+'</b>. Regarde aussi dans les spams.</p><form class="cl-f" data-clcode="" novalidate><input type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="Code à 6 chiffres" aria-label="Code reçu par e-mail"><p class="cl-err" hidden></p><button class="btn block" type="submit">Valider</button><button type="button" class="cl-l" data-clretour="">Changer d\'e-mail</button></form></div>';
   return '<div class="cl" data-clo="'+o+'"><div class="eyebrow">Gratuit · 30 secondes</div><h3>'+(o==='calendrier'?'Crée ton compte gratuit':'Garde ton résultat et ta feuille de route')+'</h3><p class="soft">Crée ton compte gratuit : tu retrouves tout ici et tu débloques le calendrier des compètes 2027. Pas de mot de passe, un code par e-mail.</p>'+
@@ -12451,7 +12453,7 @@ function no382Pose(){var n=CPP.node;if(!n)return;var fi=$('[data-cpp-p="fiche"]'
    2. Plan alimentaire dans la fiche : plus de bouton « Publier la version » ; une modification du plan allume le Publier rouge du menu Nutrition, qui publie le plan.
    3. Jour de bilan : réglé par Leni seul, dans Contrat et dates (eleves.reglages.jour_bilan) ; l'élève le voit sans pouvoir le changer. */
 document.addEventListener('change',function(e){var t=e.target;if(!t||!t.closest||MOI.role!=='coach')return;if(!t.matches('[data-k=date_debut],[data-k=duree_sem],[data-k=lien_suivi],[data-k=lien_contrat],[data-et]'))return;var c=t.closest('.cpf');if(!c)return;var b=$('[data-co="save"]',c);if(b)b.click()});
-function cojb383(x){var j=x._jb===3?3:0;return '<div class="cojb383" data-cojb="'+esc(x.email)+'"><span>Jour de bilan</span><div class="seg" role="group" aria-label="Jour de bilan">'+[[0,'Dimanche'],[3,'Mercredi']].map(function(o){return '<button type="button" data-cojbv="'+o[0]+'" class="'+(j===o[0]?'on':'')+'" aria-pressed="'+(j===o[0])+'">'+o[1]+'</button>'}).join('')+'</div></div>'+bm412Seg(x)+(athSerre(x)?'<p class="soft" style="font-size:13px;margin:4px 0 0">À moins de 12 semaines de sa compète : bilans du mercredi et du dimanche.</p>':'')}
+function cojb383(x){var j=x._jb===3?3:0;return '<div class="cojb383" data-cojb="'+esc(x.email)+'"><span>Jour de bilan</span><div class="seg" role="group" aria-label="Jour de bilan">'+[[0,'Dimanche'],[3,'Mercredi']].map(function(o){return '<button type="button" data-cojbv="'+o[0]+'" class="'+(j===o[0]?'on':'')+'" aria-pressed="'+(j===o[0])+'">'+o[1]+'</button>'}).join('')+'</div></div>'+bm412Seg(x)+asSeg(x)+(athSerre(x)?'<p class="soft" style="font-size:13px;margin:4px 0 0">À moins de 12 semaines de sa compète : bilans du mercredi et du dimanche.</p>':'')}
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-cojbv]');if(!b||MOI.role!=='coach'||!sb)return;var w=b.closest('[data-cojb]'),em=w&&w.getAttribute('data-cojb'),x=(CO.l||[]).filter(function(y){return y.email===em})[0];if(!x)return;var v=+b.getAttribute('data-cojbv');
   rgCles(x,function(g){g.jour_bilan=v}).then(function(r){if(r&&r.error){toast('Erreur, réessaie');return}x._jb=v;$$('[data-cojbv]',w).forEach(function(z){var on=+z.getAttribute('data-cojbv')===v;z.classList.toggle('on',on);z.setAttribute('aria-pressed',String(on))});toast('Bilan le '+JB_N[v]+' pour '+(x.prenom||'l\'élève'))},function(){toast('Erreur, réessaie')})});
 /* v384 (Leni 19/12) : un exercice de formation envoyé va dans « À revoir au bilan », sans notification.
@@ -13448,7 +13450,7 @@ function iuPose(sec,o){var vs=$('#v-suivi');if(!vs)return;if(sec!=='bilan'&&sec!
   V.a.insertAdjacentHTML('afterbegin','<div class="pr482" data-pr="rdv"></div>');prCharge();
   var j=$('#su-jour',V.a),t=iuSeance(o);
   if(o.bil&&$('#su-bil',V.z))t=iuLigne('data-iu-vs="sem"',bmMoi()?'Bilan du mois':'Bilan de la semaine','À envoyer à Leni','<i class="iu-d"></i>')+t;
-  if(nv)t+=iuLigne('data-iu-va="suivi-entrainement" data-iu-vv="vid"','Correction de Leni',nv>1?nv+' nouvelles vidéos corrigées':'1 nouvelle vidéo corrigée','<i class="iu-d"></i>');V.a.insertAdjacentHTML('afterbegin',t);
+  if(nv)t+=iuLigne('data-iu-va="suivi-entrainement" data-iu-vv="vid"','Correction de Leni',nv>1?nv+' nouvelles vidéos corrigées':'1 nouvelle vidéo corrigée','<i class="iu-d"></i>');V.a.insertAdjacentHTML('afterbegin',t+'<div class="as-c"></div>');essaieMuet(asCarte);
   if(o.pn&&(!rgOn()||rgSecOn('nutrition'))){var pj=$('#su-pj',V.a),h='<button type="button" class="card iu-k" id="iu-nut" data-iu-va="suivi-nutrition"><span class="iu-l"><div><b>Nutrition</b><small>Aujourd\'hui</small></div><span class="iu-c"></span>'+IU_D+'</span><span class="iu-b"><i style="width:0"></i></span></button>';if(pj)pj.insertAdjacentHTML('afterend',h);else V.a.insertAdjacentHTML('beforeend',h);iuNut(o.pn)}
   if(j){j.insertAdjacentHTML('beforebegin',iuLigne('id="iu-jour" data-iu-pop="#su-jour" data-iu-t="Ma journée"','Ma journée',iuJourTxt(j)));iuRange(j)}
   var cy=$('#su-cy',V.a);if(cy){cy.insertAdjacentHTML('beforebegin',iuLigne('data-iu-pop="#su-cy" data-iu-t="Mon cycle"','Mon cycle',esc((($('p',cy)||{}).textContent||'').split('.')[0])));iuRange(cy)}
@@ -14473,7 +14475,7 @@ function qpReste(){return QP_Q.filter(function(q){return QP.r[q.id]==null&&(!q.s
 function qpConcerne(){var e=MOI.eleve;return !!(sb&&MOI.role==='eleve'&&!APERCU&&!MOI.athlete&&!MOI.reserve&&MOI.email&&e&&(e.test||(QP_OUVERT&&e.bascule))&&suiviOk()&&(!qeConcerne()||QE_ETAT==='fini'))}
 /* prochain jour de bilan, jamais le jour même */
 function qpProch(){var d=jourLocal(),n=((jbJour()-new Date(d+'T12:00:00').getDay()+7)%7)||7;return jPlus(d,n)}
-function qpVerifie(){if(QP.en||!qpConcerne()||(navigator.webdriver&&!window.LF_TEST_QP))return;var fin=function(){QP.vu=1;essaieMuet(introAuto)};var t=store('lf-qp-tard:'+MOI.email);if(t&&jourLocal()<t)return fin();QP.en=1;var em=MOI.email;
+function qpVerifie(){if(QP.en||!qpConcerne()||(navigator.webdriver&&!window.LF_TEST_QP))return;var fin=function(){QP.vu=1;essaieMuet(introAuto);essaieMuet(asVerifie)};var t=store('lf-qp-tard:'+MOI.email);if(t&&jourLocal()<t)return fin();QP.en=1;var em=MOI.email;
   /* table absente ou réseau coupé : on ne montre rien, on réessaie à la prochaine ouverture */
   sb.from('petites_reponses').select('question,reponse').eq('email',em).then(function(r){QP.en=0;if(em!==MOI.email)return;if(!r||r.error||!Array.isArray(r.data))return fin();QP.r={};r.data.forEach(function(x){QP.r[x.question]=x.reponse});if(QE_R&&QE_R.source&&QP.r.source==null)QP.r.source=QE_R.source;
     if(qpReste().length&&!/^#seance/.test(location.hash)&&!$('dialog[open]')&&!document.body.classList.contains('rg-ouvert'))qpOuvre();else if(!qpReste().length)fin()},function(){QP.en=0})}
@@ -14517,13 +14519,40 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
 /* ===== v523 : « Supprimer mon compte » (Paramètres > Mes données) =====
    L'accès se ferme tout de suite, Leni reçoit la demande, rien ne s'efface seul. */
 var SC_OUVERT=true;
+/* v524 : compte gratuit d'un visiteur (demandé par Apple), même fonction du serveur, texte de son cas */
+var SC_VIS='<p>Tu es déconnecté tout de suite. Ton e-mail, ton prénom, ton Instagram et tes réponses sont effacés sous 30 jours, et tu reçois un e-mail quand c\'est fait. On garde seulement ce que la loi demande de garder.</p>';
 function scParams(){var c=$('#pa-rg'),o=$('#sc523');if(o)o.remove();if(!c||!SC_OUVERT||!sb||APERCU||!MOI.email||MOI.role!=='eleve')return;c.hidden=false;c.insertAdjacentHTML('beforeend','<div id="sc523"><button type="button" class="btn ghost small" data-scm>Supprimer mon compte</button></div>')}
-document.addEventListener('click',function(e){if(!(e.target.closest&&e.target.closest('[data-scm]')))return;
-  var d=fen395('<h2 id="sc523-t">Supprimer mon compte</h2><p>Ton accès se ferme tout de suite. Tes données de suivi, tes photos et tes messages sont effacés sous 30 jours, et tu reçois un e-mail quand c\'est fait. On garde seulement tes factures et la preuve de tes accords, parce que la loi le demande ou pour pouvoir les prouver.</p><p>Ton contrat et tes paiements en cours ne s\'arrêtent pas : pour ça, écris à Leni.</p><div class="ph-b"><button type="button" class="btn sc-o" data-scm-oui>Supprimer mon compte</button><button type="button" class="btn ghost" data-nu-ferme>Annuler</button></div>');d.setAttribute('aria-labelledby','sc523-t');
+document.addEventListener('click',function(e){if(!(e.target.closest&&e.target.closest('[data-scm]'))||!sb)return;
+  /* un ancien élève est vu comme un visiteur : s'il a une fiche, ou si on ne peut pas le savoir, il lit le texte de l'élève */
+  if(!clCompte()){scmFenetre(false);return}sb.from('eleves').select('email').eq('email',MOI.email).maybeSingle().then(function(r){scmFenetre(!!(r&&!r.error&&!r.data))},function(){scmFenetre(false)})});
+function scmFenetre(vi){
+  var d=fen395('<h2 id="sc523-t">Supprimer mon compte</h2>'+(vi?SC_VIS:'<p>Ton accès se ferme tout de suite. Tes données de suivi, tes photos et tes messages sont effacés sous 30 jours, et tu reçois un e-mail quand c\'est fait. On garde seulement tes factures et la preuve de tes accords, parce que la loi le demande ou pour pouvoir les prouver.</p><p>Ton contrat et tes paiements en cours ne s\'arrêtent pas : pour ça, écris à Leni.</p>')+'<div class="ph-b"><button type="button" class="btn sc-o" data-scm-oui>Supprimer mon compte</button><button type="button" class="btn ghost" data-nu-ferme>Annuler</button></div>');d.setAttribute('aria-labelledby','sc523-t');
   $('[data-scm-oui]',d).addEventListener('click',function(ev){var b=ev.currentTarget;b.disabled=true;b.textContent='Un instant…';
-    sb.rpc('lf_supprime_compte').then(function(r){if(r&&r.error)throw r.error;var fin=function(){pqGarde(null);hlEfface();hlRend();MOI={role:'visiteur',email:null,eleve:null};['#bikini-body','#fiche-body'].forEach(function(k){var z=$(k);if(z)z.dataset.ok=''});location.hash='#accueil';appliquerRole();
-        fen395('<h2>C\'est demandé</h2><p>Ton accès est fermé et Leni a reçu ta demande. Tu reçois un e-mail quand tes données sont effacées.</p><div class="ph-b"><button type="button" class="btn" data-nu-ferme>Fermer</button></div>')};return sb.auth.signOut({scope:'local'}).then(fin,fin)})
-      .then(null,function(){b.disabled=false;b.textContent='Supprimer mon compte';toast('Demande pas envoyée (connexion ?). Réessaie, ou écris à leni@thelfmethod.com.',6000)})})});
+    sb.rpc('lf_supprime_compte').then(function(r){if(r&&r.error)throw r.error;var fin=function(){try{localStorage.removeItem('lf-compte')}catch(x){}pqGarde(null);hlEfface();hlRend();MOI={role:'visiteur',email:null,eleve:null};['#bikini-body','#fiche-body'].forEach(function(k){var z=$(k);if(z)z.dataset.ok=''});location.hash='#accueil';appliquerRole();
+        fen395('<h2>C\'est demandé</h2><p>'+(vi?'':'Ton accès est fermé et ')+'Leni a reçu ta demande. Tu reçois un e-mail quand tes données sont effacées.</p><div class="ph-b"><button type="button" class="btn" data-nu-ferme>Fermer</button></div>')};return sb.auth.signOut({scope:'local'}).then(fin,fin)})
+      .then(null,function(){b.disabled=false;b.textContent='Supprimer mon compte';toast('Demande pas envoyée (connexion ?). Réessaie, ou écris à leni@thelfmethod.com.',6000)})})}
+/* ===== v525 (Leni 27/12/2026 : « La réservation, elle se fera dans l'application directement avec un pop-up qui arrive quand il ouvre l'application ») : l'appel sur la suite =====
+   À partir de 28 jours avant la fin du suivi (date de l'app, début + durée) : une fenêtre à l'ouverture et une ligne dans Ma semaine. Rien pendant une pause, sans engagement, ni une fois la durée prolongée.
+   « Plus tard » : au prochain jour de bilan. S'arrête dès que l'élève a ouvert l'agenda (demandes_appel, motif « fin ») ou que Leni a choisi « Déjà fait » (eleves.reglages.appel_suite = la fin concernée). */
+var AS_J=28,AS525={em:'',dem:0,lu:0,en:0};
+function asIso(f){return f?f.getFullYear()+'-'+('0'+(f.getMonth()+1)).slice(-2)+'-'+('0'+f.getDate()).slice(-2):''}
+function asFait(x){var g=x&&x.reglages,f=finSuivi(x);return !!(f&&g&&g.appel_suite&&g.appel_suite===asIso(f))}
+function asDu(){var e=MOI.eleve;if(!sb||MOI.role!=='eleve'||APERCU||MOI.athlete||MOI.reserve||!MOI.email||!e||!(e.test||e.bascule)||pzEn(e)||asFait(e))return null;var f=finSuivi(e),j=f?joursAvant(f):0;return j>0&&j<=AS_J?f:null}
+function asLit(){var em=MOI.email;if(AS525.em!==em)AS525={em:em,dem:0,lu:0,en:0};if(AS525.lu)return Promise.resolve(true);if(AS525.en)return AS525.en;var A=AS525,f=finSuivi(MOI.eleve);
+  A.en=Promise.resolve(sb.from('demandes_appel').select('id').eq('email',em).eq('motif','fin').gte('cree_le',jPlus(asIso(f),-45)).limit(1)).then(function(r){A.en=0;if(!r||r.error||!Array.isArray(r.data)||A!==AS525)return false;A.lu=1;if(r.data.length)A.dem=1;return true},function(){A.en=0;return false});return A.en}
+function asCarte(){var c=$('#v-suivi .as-c');if(!c)return;c.innerHTML='';if(!asDu())return;asLit().then(function(ok){c=$('#v-suivi .as-c');if(!ok||!c||!asDu())return;
+  c.innerHTML=iuLigne('data-fin="appel"','Appel sur la suite',AS525.dem?'Pas encore confirmé par e-mail ? Rouvre l\'agenda':'Choisis ton créneau, 30 min',AS525.dem?'':'<i class="iu-d"></i>')})}
+function asVerifie(){if((navigator.webdriver&&!window.LF_TEST_AS)||!asDu()||!suiviOk())return;var t=store('lf-as-tard:'+MOI.email);if(t&&jourLocal()<t)return;
+  asLit().then(function(ok){if(!ok||AS525.dem||!asDu()||VS||/^#(seance|appel)/.test(location.hash)||$('dialog[open]')||document.body.classList.contains('rg-ouvert'))return;asOuvre()})}
+function asOuvre(){var f=asDu();if(!f)return;var d=fen395('<h2 id="as525-t">On prépare la suite ?</h2><p>Ton suivi se termine le '+dateFr(f)+'. On prend 30 minutes en appel pour faire ton bilan et voir la suite ensemble.</p><div class="ph-b"><button type="button" class="btn" data-as-go>Choisir mon créneau</button><button type="button" class="btn ghost" data-nu-ferme>Plus tard</button></div>');
+  d.setAttribute('aria-labelledby','as525-t');store('lf-as-tard:'+MOI.email,qpProch());
+  $('[data-as-go]',d).addEventListener('click',function(){d.close();location.hash='#appel';setTimeout(function(){openMotif('fin')},60)})}
+/* coach, dans « Contrat et dates » : l'appel est déjà fait ou prévu ailleurs, l'app arrête de le proposer. Visible dans les 60 derniers jours. */
+function asSeg(x){var f=finSuivi(x),j=f?joursAvant(f):0;if(!f||!x.actif||j<1||j>60)return '';var v=asFait(x);return '<div class="cojb383" data-as525="'+esc(x.email)+'"><span>Appel sur la suite, fin le '+dateFr(f)+'</span><div class="seg" role="group" aria-label="Appel sur la suite">'+[['','Proposé dans l\'app'],['1','Déjà fait']].map(function(o){var on=!!o[0]===v;return '<button type="button" data-asv="'+o[0]+'" class="'+(on?'on':'')+'" aria-pressed="'+on+'">'+o[1]+'</button>'}).join('')+'</div></div>'}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-asv]');if(!b||MOI.role!=='coach'||!sb||APERCU)return;var w=b.closest('[data-as525]'),em=w.getAttribute('data-as525'),v=b.getAttribute('data-asv'),x=(CO.l||[]).filter(function(y){return y.email===em})[0];if(!x)return;
+  var B=$$('button',w),fin=function(){B.forEach(function(z){z.disabled=false})},val=asIso(finSuivi(x)),P=function(o){o=Object.assign({},o||{});o.appel_suite=v?val:null;return o};B.forEach(function(z){z.disabled=true});
+  rgFile(em,function(){return rgLit(em).then(function(g){g=P(g);if(g._brouillon&&typeof g._brouillon==='object')g._brouillon=P(g._brouillon);return sb.from('eleves').update({reglages:g}).eq('email',em)})}).then(function(u){if(!u||u.error)throw 1;x.reglages=P(x.reglages);if(x._pub)x._pub=P(x._pub);
+    B.forEach(function(z){var on=z===b;z.classList.toggle('on',on);z.setAttribute('aria-pressed',String(on))});fin();toast(v?'L\'app ne le propose plus':'L\'app le propose 4 semaines avant la fin')}).then(null,function(){fin();toast('Erreur, réessaie')})});
 </script>
 <!--shell-->
 </body>
