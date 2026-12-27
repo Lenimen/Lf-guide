@@ -3025,6 +3025,15 @@ window.coachRendu=coachRendu=function(){bilanRendu(CO.l);el396Rendu();if(CPP.nod
   o.push(...await p.evaluate(()=>CPP.em==='theo@exemple.com'&&/Plus aucun bilan à traiter/.test((document.querySelector('.st519')||{}).textContent)?[]:['fin des bilans : '+CPP.em]));
   }catch(z){o.push('parcours arrêté : '+z.message.split('\n')[0])}
   await p.close();if(o.length){pb++;log('✗ v519 '+W+' '+th+' : '+o.join(' ; '))}else log('✓ v519 '+W+' '+th+' : bilans enchaînés, retour gardé, un seul envoi, vidéos à la suite')}
+/* v533 (Leni 27/12) : head judge, revenir à l'annonce d'avant ou réécouter la même sans refaire le passage */
+for(const [W,cl] of [[1280,1],[390,0],[320,1]]){const p=await b.newPage({viewport:{width:W,height:W===320?568:844}}),o=[];p.on('pageerror',e=>o.push('erreur '+e.message));await p.goto('http://localhost:'+PORT+'/');await p.waitForTimeout(700);
+  try{await p.evaluate(cl=>{document.body.classList.toggle('clair',!!cl);MOI.role='eleve';MOI.vrai='coach';MOI.athlete=1;MOI.email='b@exemple.com';MOI.eleve={prenom:'Noah',reglages:{categorie:'bb'}};window.DI=[];window.ju514Dit=t=>{if(t)DI.push(t)};window.tp10Cats=()=>['bb'];tp10Ouvre()},cl);
+    const c=s=>p.locator('#tp10 '+s).click({timeout:3000});await c('[data-tp10m=juge]');await c('[data-tp10=go]');if(!await p.locator('[data-tp10=avant]').isDisabled())o.push('précédente active sur la première');
+    await c('[data-tp10=suite]');await c('[data-tp10=suite]');await p.evaluate(()=>{tp10Part('tient');TP.r.t-=3000});await c('[data-tp10=encore]');let r=await p.evaluate(()=>[TP.i,TP.r.f,DI.length,DI[2]===DI[3],Object.keys(TP.fait).length].join());if(r!=='2,place,4,true,1')o.push('réécouter : '+r);
+    await c('[data-tp10=pause]');await c('[data-tp10=avant]');r=await p.evaluate(()=>[TP.i,TP.r.p,DI.length].join());if(r!=='1,0,5')o.push('précédente : '+r);
+    const d=await p.evaluate(()=>{const a=document.querySelector('#tp10 .tp10-a').getBoundingClientRect();return [document.documentElement.scrollWidth>innerWidth,a.bottom>innerHeight+1].join()});if(d!=='false,false')o.push('déborde ou boutons cachés : '+d);
+    await p.screenshot({path:path.join(OUT,'v533-juge-'+W+'.png')});await p.evaluate(()=>{TP.r=null;TP.mode='tout';tp10Rendu()});await c('[data-tp10=go]');if(await p.locator('.ju533').count())o.push('boutons hors head judge')}catch(e){o.push('arrêt : '+String(e.message).split('\n')[0])}
+  await p.close();const n='v533 '+W;if(o.length){pb++;log('✗ '+n+' : '+[...new Set(o)].join(' | '))}else log('✓ '+n)}
 /* v532 (27/12) : menu de gauche du visiteur sur ordinateur, icône et nom sur la même ligne ; l'offre posing payante absente des guides publics */
 {const o=[];for(const W of [1280,390]){const p=await b.newPage({viewport:{width:W,height:844}});await p.goto('http://localhost:'+PORT+'/');await p.waitForTimeout(900);
   o.push(...await p.evaluate(W=>[...document.querySelectorAll('.tabs a')].filter(a=>a.offsetParent).filter(a=>{const s=getComputedStyle(a).display;return W>=1200?s!=='flex':s!=='grid'}).map(a=>W+' onglet mal posé : '+a.textContent.trim()),W));await p.screenshot({path:path.join(OUT,'v532-menu-'+W+'.png')});await p.close()}
