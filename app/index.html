@@ -13737,7 +13737,7 @@ function vaLiens(x){var e=x.extra||{},L=[];if(e.lien&&/^https:\/\//.test(e.lien)
 function vaCarte(x,o){var e=x.extra||{};return '<article class="af va" data-vac="'+esc(x.id)+'"><details'+(o===false?'':' open')+'><summary><h4>'+esc(String(x.titre||'').replace(/^À valider\s*:\s*/i,'').replace(/^./,function(c){return c.toUpperCase()}))+'</h4></summary><small>'+[x.echeance?esc(jourFr(x.echeance)):'',esc(e.temps||''),esc(x.fil||'')].filter(Boolean).join(' · ')+'</small>'+vaTexte(x.contexte)+(x.reco?'<p class="reco"><b>Reco :</b> '+afLiens(esc(x.reco))+'</p>':'')+(e.copier?'<p class="va-t">'+afLiens(esc(e.copier))+'</p>':'')+vaLiens(x)+vaRep(x)+'</details></article>'}
 function vaRendu(){if(!CC.d)return vaPose();var n=MOI.role==='coach'&&AF.ok?vaListe().length:0;if(n!==CC.va&&!CC_F)ccRendu();else vaPose()}
 /* v471 (Leni 23/12 : « pourquoi contenu à valider est tout seul au-dessus ? ») : les textes à valider vivent dans Contenu, onglet « À valider », avant les vidéos à regarder */
-/* v520 (Leni 27/12 : des Reels déjà validés restaient « à valider ») : une vidéo qui a sa carte n'est montrée que par la carte, ouverte ou fermée. Répondre à la carte la retire donc aussi des « Vidéos et miniatures à regarder ». */
+/* v521 (Leni 27/12 : des Reels déjà validés restaient « à valider ») : une vidéo qui a sa carte n'est montrée que par la carte, ouverte ou fermée. Répondre à la carte la retire donc aussi des « Vidéos et miniatures à regarder ». */
 var VD={v:{}};
 function vaDrive(u){var m=/\/d\/([\w-]{10,})/.exec(u||'');return m?m[1]:''}
 function vaDouble(i){return !!i&&!i.ok&&!!VD.v[vaDrive(i.lien)]}
