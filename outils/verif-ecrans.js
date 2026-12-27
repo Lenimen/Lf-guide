@@ -3025,6 +3025,11 @@ window.coachRendu=coachRendu=function(){bilanRendu(CO.l);el396Rendu();if(CPP.nod
   o.push(...await p.evaluate(()=>CPP.em==='theo@exemple.com'&&/Plus aucun bilan à traiter/.test((document.querySelector('.st519')||{}).textContent)?[]:['fin des bilans : '+CPP.em]));
   }catch(z){o.push('parcours arrêté : '+z.message.split('\n')[0])}
   await p.close();if(o.length){pb++;log('✗ v519 '+W+' '+th+' : '+o.join(' ; '))}else log('✓ v519 '+W+' '+th+' : bilans enchaînés, retour gardé, un seul envoi, vidéos à la suite')}
+/* v532 (27/12) : menu de gauche du visiteur sur ordinateur, icône et nom sur la même ligne ; l'offre posing payante absente des guides publics */
+{const o=[];for(const W of [1280,390]){const p=await b.newPage({viewport:{width:W,height:844}});await p.goto('http://localhost:'+PORT+'/');await p.waitForTimeout(900);
+  o.push(...await p.evaluate(W=>[...document.querySelectorAll('.tabs a')].filter(a=>a.offsetParent).filter(a=>{const s=getComputedStyle(a).display;return W>=1200?s!=='flex':s!=='grid'}).map(a=>W+' onglet mal posé : '+a.textContent.trim()),W));await p.screenshot({path:path.join(OUT,'v532-menu-'+W+'.png')});await p.close()}
+  for(const f of ['posing','hub','scene','correction-posing'])if(/buy\.stripe|>49 €|g=correction-posing"/.test(fs.readFileSync(path.join(APP,'..',f+'.html'),'utf8')))o.push('offre payante encore dans '+f);
+  if(o.length){pb++;log('✗ v532 : '+o.join(' | '))}else log('✓ v532 menu visiteur et guides')}
 /* v531 (Leni 27/12) : un mot facultatif avec la vidéo d'exécution ; petite fenêtre quand l'écran de coupe ne s'ouvre pas */
 for(const [W,cl] of [[1280,0],[390,1],[320,0]]){const p=await b.newPage({viewport:{width:W,height:W>900?800:700}}),o=[];p.on('pageerror',e=>o.push('erreur '+e.message));await p.goto('http://localhost:'+PORT+'/');await p.waitForTimeout(700);
   try{const lance=ex=>p.evaluate(([ex,cl])=>{document.body.classList.toggle('clair',!!cl);MOI.role='eleve';MOI.email='b@exemple.com';window.exqPompe=()=>Promise.resolve();window.J=null;const M=window.VM=window.VM||exqMet;window.exqMet=j=>{J=JSON.parse(JSON.stringify({note:j.note}));return Promise.resolve()};window.exqSuppr=()=>{window.SUP=1;return Promise.resolve()};window.SUP=0;
