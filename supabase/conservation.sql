@@ -14,7 +14,8 @@ begin
   select e.actif, coalesce(f.fin, case when coalesce(e.reglages->>'sans_engagement','')<>'true' then e.date_debut + e.duree_sem * 7 end) into v_actif, v_fin
     from eleves e left join lateral (select max(x.fin) fin from fiches_coach x where lower(x.email) = v_mail) f on true
     where lower(e.email) = v_mail;
-  if not found then raise exception 'élève introuvable'; end if;
+  /* compte gratuit d'un visiteur : pas de fiche élève, seulement sa demande */
+  if not found and not exists (select 1 from demandes_suppression d where d.email = v_mail) then raise exception 'compte introuvable'; end if;
   select count(*) into v_fichiers from storage.objects where bucket_id = 'bilan-photos' and lower(split_part(name, '/', 1)) = v_mail;
   if p_effacer then
     if v_actif then raise exception 'élève encore actif'; end if;
