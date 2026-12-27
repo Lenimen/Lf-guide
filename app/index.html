@@ -1983,6 +1983,14 @@ footer{font-size:11px;color:var(--doux);text-align:center;padding-top:4px}
 #vc .vc-d{display:flex;justify-content:space-between;font-size:14px;font-variant-numeric:tabular-nums}
 #vc .vc-x{min-width:44px;min-height:44px;border:0;background:none;color:inherit;font:inherit;font-size:15px;padding:0 4px;cursor:pointer}
 #vc .btn{background:#EBE3D0;color:#192E33}
+/* v531 : un mot facultatif avec la vidéo d'exécution */
+#vc .vc-m{display:block;font-size:14px;font-weight:600}
+#vc .vc-m small{font-weight:400;font-size:13px;color:rgba(235,227,208,.7)}
+#vc .vc-m textarea{display:block;width:100%;box-sizing:border-box;margin-top:6px;min-height:64px;padding:10px 12px;border:1px solid rgba(235,227,208,.35);border-radius:12px;background:rgba(235,227,208,.08);color:#EBE3D0;font:inherit;font-weight:400;font-size:16px;line-height:1.35;resize:none}
+#vc .vc-m textarea::placeholder{color:rgba(235,227,208,.55)}
+#vc .vc-m textarea:focus{outline:2px solid #EBE3D0;outline-offset:1px}
+#vc.seul{background:rgba(13,26,29,.72);justify-content:center}
+#vc.seul .vc-in{flex:none;max-width:440px;padding:16px;border-radius:18px;background:#192E33;box-sizing:border-box}
 #exq-rd{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center}
 #exq-rd .exq-rd-in{background:var(--card,#F4EEE1);color:inherit;width:min(100%,520px);max-height:85vh;overflow:auto;border-radius:18px 18px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom))}
 body:not(.clair) #exq-rd .exq-rd-in{background:#192E33;color:#EBE3D0}
@@ -11737,16 +11745,28 @@ function vcPeut(){return typeof VideoEncoder!=='undefined'&&typeof VideoDecoder!
 function vcLib(){return VC_LIB||(VC_LIB=import('./lib/mediabunny-1.66.8.js').catch(function(e){VC_LIB=null;throw e}))}
 function vcTemps(s){s=Math.max(0,s);var m=Math.floor(s/60),r=Math.floor(s%60);return m+':'+(r<10?'0':'')+r}
 /* écran de coupe : rend true (envoyer, avec j.coupe si le passage est réduit) ou false (annulé) ; vidéo illisible par le navigateur = envoi entier, sans écran */
-function vcChoix(j,fi){return VC_OUV[j.id]=!vcPeut()?Promise.resolve(true):new Promise(function(ok){
+/* v531 (Leni 27/12 : « Est-ce qu'on rajoute un pop-up […] pour qu'elle mette un commentaire. […] le petit bouton commentaire, il est un peu caché. Évidemment, il sera peut-être facultatif ») :
+   le mot s'écrit sur l'écran de coupe ; quand cet écran ne s'ouvre pas (vidéo courte, vieux téléphone), une petite fenêtre le demande. */
+function vcMotHtml(){return '<label class="vc-m">Un mot pour Leni ? <small>Facultatif</small><textarea data-vcm maxlength="400" rows="2" placeholder="Ex. épaule qui tire, doute sur l\'amplitude"></textarea></label>'}
+function vcMotGarde(j,o){var t=$('[data-vcm]',o),v=t?t.value.replace(/\s+/g,' ').trim():'';if(v)j.note=(j.note?j.note+' · ':'')+'Commentaire : '+v}
+function vcMot(j){if(j.ex===POSV_EX)return Promise.resolve(true);return new Promise(function(ok){var o=document.createElement('div'),retour=document.activeElement;
+  o.id='vc';o.className='seul';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-labelledby','vc-ti');
+  o.innerHTML='<div class="vc-in"><div class="vc-h"><h2 id="vc-ti">Ta vidéo est prête</h2><button type="button" class="vc-x" data-vc="non">Annuler</button></div>'+vcMotHtml()+'<button type="button" class="btn block" data-vc="oui">Envoyer à Leni</button></div>';
+  function fin(r){if(r)vcMotGarde(j,o);o.remove();if(retour&&retour.focus)try{retour.focus()}catch(e){}ok(r)}
+  o.addEventListener('click',function(e){var t=e.target.closest('[data-vc]');if(t)fin(t.getAttribute('data-vc')==='oui')});
+  o.addEventListener('keydown',function(e){if(e.key==='Escape'){e.preventDefault();e.stopPropagation();fin(false)}
+    if(e.key==='Tab'){var F=$$('button,textarea',o),i=F.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();F[F.length-1].focus()}else if(!e.shiftKey&&i===F.length-1){e.preventDefault();F[0].focus()}}});
+  document.body.appendChild(o);$('[data-vc=oui]',o).focus({preventScroll:true})})}
+function vcChoix(j,fi){return VC_OUV[j.id]=!vcPeut()?vcMot(j):new Promise(function(ok){
   var o=document.createElement('div'),u=URL.createObjectURL(fi),D=0,a=0,b=0,fini=false,retour=document.activeElement;
   o.id='vc';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-labelledby','vc-ti');
   o.innerHTML='<div class="vc-in"><div class="vc-h"><h2 id="vc-ti">'+(j.ex===POSV_EX?'Garde ton enchaînement':'Garde ta série')+'</h2><button type="button" class="vc-x" data-vc="non">Annuler</button></div>'+
     '<p>'+(j.ex===POSV_EX?'De ta première pose à la dernière.':'Du moment où tu décroches la charge jusqu\'à la charge reposée.')+' Si tu ne touches à rien, la vidéo part entière.</p>'+
     '<button type="button" class="vc-v" data-vc="lire" aria-label="Lire ou mettre en pause"><video muted playsinline preload="auto"></video><span class="vc-pl"></span></button>'+
     '<div class="vc-b"><div class="vc-z"></div><div class="vc-t"></div><button type="button" class="vc-p" role="slider" data-vcp="a" aria-label="Début"></button><button type="button" class="vc-p" role="slider" data-vcp="b" aria-label="Fin"></button></div>'+
-    '<div class="vc-d"><span data-vcd></span><span data-vcn></span></div><button type="button" class="btn block" data-vc="oui">Envoyer à Leni</button></div>';
+    '<div class="vc-d"><span data-vcd></span><span data-vcn></span></div>'+(j.ex===POSV_EX?'':vcMotHtml())+'<button type="button" class="btn block" data-vc="oui">Envoyer à Leni</button></div>';
   var v=$('video',o),B=$('.vc-b',o),pa=$('[data-vcp=a]',o),pb=$('[data-vcp=b]',o);
-  function fin(r){if(fini)return;fini=true;clearTimeout(lent);v.pause();v.removeAttribute('src');v.load();URL.revokeObjectURL(u);o.remove();if(retour&&retour.focus)try{retour.focus()}catch(e){}ok(r)}
+  function fin(r,sans){if(fini)return;fini=true;clearTimeout(lent);if(r&&!sans)vcMotGarde(j,o);v.pause();v.removeAttribute('src');v.load();URL.revokeObjectURL(u);o.remove();if(retour&&retour.focus)try{retour.focus()}catch(e){}ok(sans?vcMot(j):r)}
   function dessine(){var g=a/D*100,d=b/D*100;pa.style.left=g+'%';pb.style.left=d+'%';$('.vc-z',o).style.cssText='left:'+g+'%;right:'+(100-d)+'%';
     [[pa,a],[pb,b]].forEach(function(p){p[0].setAttribute('aria-valuemin','0');p[0].setAttribute('aria-valuemax',D.toFixed(1));p[0].setAttribute('aria-valuenow',p[1].toFixed(1));p[0].setAttribute('aria-valuetext',vcTemps(p[1]))});
     $('[data-vcd]',o).textContent=vcTemps(a)+' à '+vcTemps(b);$('[data-vcn]',o).textContent=a>0||b<D?'Gardé : '+Math.round(b-a)+' s sur '+Math.round(D)+' s':'Vidéo entière : '+Math.round(D)+' s'}
@@ -11764,10 +11784,10 @@ function vcChoix(j,fi){return VC_OUV[j.id]=!vcPeut()?Promise.resolve(true):new P
     if(k==='lire'){if(v.paused){if(v.currentTime<a||v.currentTime>=b-.1)v.currentTime=a;v.play().catch(function(){})}else v.pause();return}
     if(k==='oui'&&(a>0.05||b<D-.05))j.coupe={a:+a.toFixed(2),b:+b.toFixed(2)};fin(k==='oui')});
   o.addEventListener('keydown',function(e){if(e.key==='Escape'){e.preventDefault();fin(false)}
-    if(e.key==='Tab'){var F=$$('button',o),i=F.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();F[F.length-1].focus()}else if(!e.shiftKey&&i===F.length-1){e.preventDefault();F[0].focus()}}});
-  var lent=setTimeout(function(){fin(true)},8000);
-  v.addEventListener('error',function(){fin(true)});
-  v.addEventListener('loadedmetadata',function(){D=v.duration;if(!isFinite(D)||D<4||!v.videoWidth){fin(true);return}clearTimeout(lent);a=0;b=D;document.body.appendChild(o);dessine();$('[data-vc=oui]',o).focus({preventScroll:true});v.currentTime=.01});
+    if(e.key==='Tab'){var F=$$('button,textarea',o),i=F.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();F[F.length-1].focus()}else if(!e.shiftKey&&i===F.length-1){e.preventDefault();F[0].focus()}}});
+  var lent=setTimeout(function(){fin(true,1)},8000);
+  v.addEventListener('error',function(){fin(true,1)});
+  v.addEventListener('loadedmetadata',function(){D=v.duration;if(!isFinite(D)||D<4||!v.videoWidth){fin(true,1);return}clearTimeout(lent);a=0;b=D;document.body.appendChild(o);dessine();$('[data-vc=oui]',o).focus({preventScroll:true});v.currentTime=.01});
   v.src=u;v.load()})}
 /* conversion ; rend un Blob, ou null quand l'original est déjà assez léger */
 function vcConvertit(j,prog){return vcLib().then(function(M){
