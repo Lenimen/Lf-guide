@@ -20,3 +20,11 @@ begin
   if position(a in d) = 0 then raise exception 'condition introuvable'; end if;
   execute replace(d, a, b);
 end $do$;
+
+-- v529 (27/12) : un bilan demandé en plus (semaine_du qui n'est pas un lundi) ne remplace pas le bilan prévu dans l'alerte de 21 h.
+do $do$ declare d text; begin
+  select pg_get_functiondef('public.lf_bilan_manquant(boolean)'::regprocedure) into d;
+  if position('isodow from b.semaine_du' in d)=0 then
+    execute replace(d,'where b.email=e.email and b.cree_le','where b.email=e.email and extract(isodow from b.semaine_du)=1 and b.cree_le');
+  end if;
+end $do$;

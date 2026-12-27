@@ -3025,6 +3025,13 @@ window.coachRendu=coachRendu=function(){bilanRendu(CO.l);el396Rendu();if(CPP.nod
   o.push(...await p.evaluate(()=>CPP.em==='theo@exemple.com'&&/Plus aucun bilan à traiter/.test((document.querySelector('.st519')||{}).textContent)?[]:['fin des bilans : '+CPP.em]));
   }catch(z){o.push('parcours arrêté : '+z.message.split('\n')[0])}
   await p.close();if(o.length){pb++;log('✗ v519 '+W+' '+th+' : '+o.join(' ; '))}else log('✓ v519 '+W+' '+th+' : bilans enchaînés, retour gardé, un seul envoi, vidéos à la suite')}
+/* v530 (Leni 27/12) : la correction posing payante n'est plus proposée au visiteur ; l'appel posing gratuit prend sa place et ouvre la réservation posing */
+for(const W of [1280,390,320]){const p=await b.newPage({viewport:{width:W,height:844}}),o=[];p.on('pageerror',e=>o.push('erreur '+e.message));await p.goto('http://localhost:'+PORT+'/');await p.waitForTimeout(900);
+  try{if(await p.evaluate(()=>[...document.querySelectorAll('main')].some(m=>/correction posing|49 €/i.test(m.textContent))))o.push('correction posing payante encore là');
+    await p.evaluate(()=>{location.hash='#guides';route()});await p.waitForTimeout(600);const c=p.locator('a.card[data-posing-gratuit]');await c.scrollIntoViewIfNeeded({timeout:4000});await p.screenshot({path:path.join(OUT,'v530-carte-'+W+'.png')});
+    const d=await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth);if(d>1)o.push('déborde de '+d);await c.click();await p.waitForTimeout(900);
+    const r=await p.evaluate(()=>location.hash+' '+document.getElementById('rdv-form').hidden+' '+document.getElementById('rdv-titre').textContent);if(r!=='#appel false Mon posing')o.push('réservation posing pas ouverte : '+r);await p.screenshot({path:path.join(OUT,'v530-appel-'+W+'.png')})}catch(e){o.push('arrêt : '+String(e.message).split('\n')[0])}
+  await p.close();const n='v530 '+W;if(o.length){pb++;log('✗ '+n+' : '+[...new Set(o)].join(' | '))}else log('✓ '+n)}
 /* v529 (Leni 27/12) : un bilan demandé en plus, pour un jour précis : demande côté coach, bilan court côté élève, jamais compté comme le bilan de la semaine */
 for(const [W,cl] of [[1280,0],[1280,1],[390,1],[390,0],[320,0]]){const p=await b.newPage({viewport:{width:W,height:844}}),o=[];p.on('pageerror',e=>o.push('erreur '+e.message));await p.clock.setFixedTime(new Date('2026-12-27T12:00:00'));await p.goto('http://localhost:'+PORT+'/');await p.waitForTimeout(600);
   const ev=async f=>{try{o.push(...await p.evaluate(f[0],f[1]))}catch(e){o.push('arrêt : '+String(e.message).split('\n')[0])}},cap=n=>p.screenshot({path:path.join(OUT,'v529-'+n+'-'+W+(cl?'':'-sombre')+'.png')});
