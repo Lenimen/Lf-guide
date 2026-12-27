@@ -72,6 +72,9 @@ Deno.serve(async (req) => {
 
   if (req.headers.get("x-lf-cle") !== s.lf_cron_cle) return rep({ erreur: "refusé" }, 403);
 
+  // Contrôle de la clé Apple : une adresse inventée. Si Apple répond qu'elle n'existe pas, c'est que la clé est bonne.
+  if (corps.mode === "cle-apple") return rep({ ok: await envoyerApple("0".repeat(64), { titre: "LF Coaching", texte: "Essai", lien: "#notifs" }) === "partie" });
+
   if (corps.mode === "message") {
     const email = String(corps.email || "").toLowerCase();
     const r = (await sb.from("reglages").select("push,push_ios,types,frequence").eq("email", email).maybeSingle()).data;

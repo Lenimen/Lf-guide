@@ -1,6 +1,6 @@
 // Notifications de l'app iPhone, remises directement à Apple (APNs).
-// Secrets de la fonction : APNS_KEY_P8 (contenu du fichier .p8, collé comme il vient) et APNS_KEY_ID (10 caractères). Sans eux, rien ne part et le web continue.
-const EQUIPE = "2476L4QSCS", APP = "com.thelfmethod.coaching";
+// Secret de la fonction : APNS_KEY_P8 (contenu du fichier .p8, collé comme il vient). Sans lui, rien ne part et le web continue. CLE est son identifiant, pas secret : à changer ici si la clé change.
+const EQUIPE = "2476L4QSCS", CLE = "WD97T49DJH", APP = "com.thelfmethod.coaching";
 const HOTE = Deno.env.get("APNS_HOTE") || "https://api.push.apple.com";
 
 const b64 = (o: Uint8Array) => btoa(String.fromCharCode(...o)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
@@ -10,12 +10,11 @@ const texte = (o: unknown) => b64(new TextEncoder().encode(JSON.stringify(o)));
 let signe: { jeton: string; quand: number } | null = null;
 async function autorisation(): Promise<string | null> {
   if (signe && Date.now() - signe.quand < 40 * 60e3) return signe.jeton;
-  const id = (Deno.env.get("APNS_KEY_ID") || "").trim();
   const corps = (Deno.env.get("APNS_KEY_P8") || "").replace(/\\n/g, "").replace(/-+\s*(BEGIN|END)[A-Z ]*-+/g, "").replace(/[^A-Za-z0-9+/=]/g, "");
-  if (!id || !corps) return null;
+  if (!corps) return null;
   const cle = await crypto.subtle.importKey("pkcs8", Uint8Array.from(atob(corps), (c) => c.charCodeAt(0)), { name: "ECDSA", namedCurve: "P-256" }, false, ["sign"]);
   const quand = Date.now();
-  const debut = texte({ alg: "ES256", kid: id }) + "." + texte({ iss: EQUIPE, iat: Math.floor(quand / 1000) });
+  const debut = texte({ alg: "ES256", kid: CLE }) + "." + texte({ iss: EQUIPE, iat: Math.floor(quand / 1000) });
   const s = await crypto.subtle.sign({ name: "ECDSA", hash: "SHA-256" }, cle, new TextEncoder().encode(debut));
   signe = { jeton: debut + "." + b64(new Uint8Array(s)), quand };
   return signe.jeton;
