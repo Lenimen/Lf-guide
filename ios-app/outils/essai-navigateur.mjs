@@ -68,6 +68,8 @@ verifie(r.accord && !r.clair, 'le serveur reçoit l\'empreinte du même code, ja
 verifie(r.sync, 'premier envoi lancé juste après la connexion');
 await p.evaluate(() => document.querySelector('[data-natif-sante=stop]').click()); await p.waitForTimeout(400);
 verifie(await p.evaluate(() => APPELS.at(-1)[0] === 'deconnecter' && ECRIT.some(e => e[0] === 'sante_jetons' && e[1] === 'update')), 'déconnecter arrête l\'iPhone et annule le code côté serveur');
+await p.evaluate(() => { APPELS.length = 0; const avant = RG, test = MOI.eleve.test; MOI.eleve.test = false; RG = {version: RG_V, accepte: false}; paSante(); RG = avant; MOI.eleve.test = test; });
+verifie(await p.evaluate(() => APPELS.some(a => a[0] === 'deconnecter')), 'accord santé retiré : l\'iPhone arrête de lire');
 
 await p.evaluate(() => { document.querySelectorAll('dialog[open]').forEach(d => d.close()); location.hash = '#paiements'; }); await p.waitForTimeout(500);
 verifie(await p.evaluate(() => location.hash !== '#paiements' && ![...document.querySelectorAll('a[href="#paiements"]')].some(a => a.offsetParent)), 'aucune entrée visible vers les paiements');

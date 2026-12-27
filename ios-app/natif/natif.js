@@ -20,16 +20,19 @@
   /* ---- Apple Santé, à la place du Raccourci ---- */
   if (!S) return;
   function quand(iso) { var d = new Date(iso); return jourCourt(iso) + ' à ' + d.toTimeString().slice(0, 5); }
+  /* accord santé retiré : l'iPhone arrête aussi de lire (la base refuse déjà d'enregistrer) */
+  function sansAccord() { return MOI.role === 'eleve' && !!RG && RG.accepte === false; }
+  function arreteSansAccord() { if (sansAccord()) S.deconnecter(); }
   function dessine() {
     var b = $('#pa-sante'), r = $('#pa-r-sante'); if (!b) return;
-    var ok = MOI.role === 'eleve' && suiviOk(); b.hidden = !ok; if (!ok) return;
+    var ok = MOI.role === 'eleve' && suiviOk(); b.hidden = !ok; if (!ok) return arreteSansAccord();
     S.etat().then(function (e) {
       if (!e.disponible) { r.textContent = 'Indisponible'; b.innerHTML = '<p class="soft" style="font-size:14px">Apple Santé n\'existe pas sur cet appareil.</p>'; return; }
       r.textContent = !e.connecte ? 'Pas connecté' : e.dernier ? 'Dernier envoi : ' + jourCourt(e.dernier) : 'Connecté';
       b.innerHTML = '<h3>Pas, sommeil, poids, cœur et calories tout seuls</h3><p class="soft" style="font-size:14px">' +
         (e.connecte
           ? (e.dernier ? 'Dernier envoi : ' + quand(e.dernier) + '. ' : '') + 'L\'app lit Apple Santé toute seule et met ta journée à jour, ici et sur le web. S\'il manque une donnée : Réglages › Santé › Accès aux données et appareils › LF Coaching.'
-          : 'L\'app lit dans Apple Santé tes pas, ton sommeil, ton poids, ta fréquence cardiaque au repos, ta variabilité cardiaque et tes calories actives. Seuls les totaux du jour partent vers ton suivi, visibles par toi et par Leni. Rien n\'est écrit dans Santé, rien ne sert à de la publicité.') +
+          : 'L\'app lit dans Apple Santé tes pas, ton sommeil, ton poids, ta fréquence cardiaque au repos, ta variabilité cardiaque et tes calories actives. Elle les lit plusieurs fois par jour, même fermée, et envoie seulement la valeur du jour à Leni. Elle n\'écrit rien dans Apple Santé et rien ne sert à de la publicité. C\'est facultatif.') +
         '</p><div class="row">' + (e.connecte
           ? '<button type="button" class="btn small" data-natif-sante="sync">Mettre à jour maintenant</button><button type="button" class="btn ghost small" data-natif-sante="stop">Déconnecter</button>'
           : '<button type="button" class="btn small" data-natif-sante="go">Connecter Apple Santé</button>') + '</div>' +
@@ -68,6 +71,7 @@
 
   document.addEventListener('visibilitychange', function () {
     if (document.hidden) return;
+    if (sansAccord()) { S.deconnecter(); return; }
     S.etat().then(function (e) { if (e.connecte) return S.synchroniser().then(dessine); }).catch(function () {});
   });
   /* à la déconnexion du compte, l'iPhone arrête d'envoyer : le téléphone peut changer de main */
