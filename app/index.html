@@ -8552,7 +8552,7 @@ function afaireAffiche(){afPastilles();var box=$('#co-afaire');
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-af-mv]');if(!b||MOI.role!=='coach')return;var id=b.getAttribute('data-afid'),dv=+b.getAttribute('data-af-mv'),L=(AF.ordre||[]).slice(),i=L.indexOf(id),j=i+dv;if(i<0||j<0||j>=L.length)return;L.splice(i,1);L.splice(j,0,id);
   var W=[];L.forEach(function(k,n){var x=AF.l.filter(function(z){return z.id===k})[0];if(!x)return;var v=n+1;if(afPr(x)!==v||(x.extra||{}).priorite==null){x.extra=Object.assign({},x.extra||{},{priorite:v});W.push(sb.from('a_faire').update({extra:x.extra,maj_le:new Date().toISOString()}).eq('id',k))}});
   afaireAffiche();var c=$('[data-afc="'+id+'"]');if(c)c.scrollIntoView({block:'nearest'});Promise.all(W).then(function(R){if(R.some(function(r){return r&&r.error}))toast('Ordre pas enregistré, réessaie')},function(){toast('Ordre pas enregistré, réessaie')})});
-function afaireCharge(){if(!sb||MOI.role!=='coach')return;sb.from('a_faire').select('*').in('statut',['attente','plus_tard']).order('cree_le').then(function(r){if(!r||r.error){AF.ok=false;AF.l=[]}else{AF.ok=true;AF.l=(r.data||[]).sort(function(a,b){return (a.echeance||'')<(b.echeance||'')?-1:(a.echeance||'')>(b.echeance||'')?1:0})}afaireAffiche()},function(){AF.ok=false;afaireAffiche()})}
+function afaireCharge(){if(!sb||MOI.role!=='coach')return;vaDoubles();sb.from('a_faire').select('*').in('statut',['attente','plus_tard']).order('cree_le').then(function(r){if(!r||r.error){AF.ok=false;AF.l=[]}else{AF.ok=true;AF.l=(r.data||[]).sort(function(a,b){return (a.echeance||'')<(b.echeance||'')?-1:(a.echeance||'')>(b.echeance||'')?1:0})}afaireAffiche()},function(){AF.ok=false;afaireAffiche()})}
 document.addEventListener('click',function(e){if(MOI.role!=='coach')return;var c=e.target.closest&&e.target.closest('[data-af-copy]');if(c){var x=AF.l.filter(function(z){return z.id===c.getAttribute('data-af-copy')})[0],v=x&&x.extra&&x.extra.copier;if(v)try{navigator.clipboard.writeText(v).then(function(){toast('Copié')},function(){toast('Copie impossible')})}catch(er){toast('Copie impossible')}return}
   var b=e.target.closest&&e.target.closest('[data-af]');if(!b)return;var id=b.getAttribute('data-af'),v=b.getAttribute('data-v'),st='fait',rep=v;
   if(v==='__texte'){var t=$('[data-af-t="'+id+'"]');rep=t&&t.value.trim();if(!rep){toast('Écris ta réponse');return}}
@@ -8929,7 +8929,7 @@ function ccConsigne(l,i){return (l==='salle'||l==='maison')&&cc376Tete(i)}
 var CC_F=null,CC_Y=0;
 /* après minuit, le jour du calendrier compte déjà : il tourne souvent la nuit ; le retard, lui, attend le changement de journée de l'app (vers 4 h) */
 function ccJ0(){var n=new Date();return n.getFullYear()+'-'+('0'+(n.getMonth()+1)).slice(-2)+'-'+('0'+n.getDate()).slice(-2)}
-function ccAuj(){var j0=ccJ0(),A=[];if(CC.d)CC_L.forEach(function(l){(CC.d[l]||[]).forEach(function(i){if(ccConsigne(l,i))return;var x=ccDate(i,l);if(x&&x<=j0&&(!i.ok||String(i.fait_le||'').slice(0,10)>=jourLocal()))A.push({l:l,i:i,j:x,s:ccLieu(l,i)})})});
+function ccAuj(){var j0=ccJ0(),A=[];if(CC.d)CC_L.forEach(function(l){(CC.d[l]||[]).forEach(function(i){if(ccConsigne(l,i)||l==='a_valider'&&vaDouble(i))return;var x=ccDate(i,l);if(x&&x<=j0&&(!i.ok||String(i.fait_le||'').slice(0,10)>=jourLocal()))A.push({l:l,i:i,j:x,s:ccLieu(l,i)})})});
   var O=[];A.forEach(function(a){if(O.indexOf(a.s)<0)O.push(a.s)});return A.sort(function(a,b){return O.indexOf(a.s)-O.indexOf(b.s)})}
 function ccJour(d){return new Date(d+'T12:00:00').toLocaleDateString('fr-BE',{weekday:'long',day:'numeric',month:'long'})}
 function ccLieu(l,i){if(ccVo(i))return CC_N.voix;var s=i.fiche&&((CC.d||{}).setups||{})[i.fiche.setup];return s&&s.nom||CC_N[l]}
@@ -9012,7 +9012,7 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
 /* ===== v473 (Leni 23/12 : « différencier les voix-off des tournages ; je les trouve pas ») : une voix off est rangée dans la liste maison mais a son onglet, son micro et sa page : prompteur, accroches et phrases cochées une par une, nom et dossier du son. Sans date ou en retard, elle reste visible. Dossier de dépôt : contenu-coach.voix.depot ===== */
 var CC_MIC='<svg class="cc-mi" viewBox="0 0 24 24" aria-label="Voix off" role="img"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
 function ccVo(i){return !!i&&(i.type==='voix'||/(^|-)vo-/.test(String(i.id))||/^voix off\b/i.test(String(i.t||'')))}
-function ccOnglet(l){var d=CC.d||{};return l==='voix'||l==='maison'?(d.maison||[]).filter(function(i){return ccVo(i)===(l==='voix')}):d[l]||[]}
+function ccOnglet(l){var d=CC.d||{};return l==='voix'||l==='maison'?(d.maison||[]).filter(function(i){return ccVo(i)===(l==='voix')}):l==='a_valider'?(d[l]||[]).filter(function(i){return !vaDouble(i)}):d[l]||[]}
 /* texte de la voix : « Accroche A (préférée) : … », « 1. … », « Facultatif, … : … », « Fin. … » */
 function ccVoTexte(i){var R={a:[],p:[],x:[]},f=0;String(i.script||i.t||'').split('\n').forEach(function(l){var m;l=l.trim();if(!l)return;
   if(m=l.match(/^(?:.*?:\s*)?Accroche ([A-Z])\s*(\([^)]*\))?\s*:\s*(.+)$/))R.a.push({k:m[1],t:m[3],n:m[2]?'Ta préférée':''});
@@ -13746,9 +13746,14 @@ function vaLiens(x){var e=x.extra||{},L=[];if(e.lien&&/^https:\/\//.test(e.lien)
 function vaCarte(x,o){var e=x.extra||{};return '<article class="af va" data-vac="'+esc(x.id)+'"><details'+(o===false?'':' open')+'><summary><h4>'+esc(String(x.titre||'').replace(/^À valider\s*:\s*/i,'').replace(/^./,function(c){return c.toUpperCase()}))+'</h4></summary><small>'+[x.echeance?esc(jourFr(x.echeance)):'',esc(e.temps||''),esc(x.fil||'')].filter(Boolean).join(' · ')+'</small>'+vaTexte(x.contexte)+(x.reco?'<p class="reco"><b>Reco :</b> '+afLiens(esc(x.reco))+'</p>':'')+(e.copier?'<p class="va-t">'+afLiens(esc(e.copier))+'</p>':'')+vaLiens(x)+vaRep(x)+'</details></article>'}
 function vaRendu(){if(!CC.d)return vaPose();var n=MOI.role==='coach'&&AF.ok?vaListe().length:0;if(n!==CC.va&&!CC_F)ccRendu();else vaPose()}
 /* v471 (Leni 23/12 : « pourquoi contenu à valider est tout seul au-dessus ? ») : les textes à valider vivent dans Contenu, onglet « À valider », avant les vidéos à regarder */
+/* v521 (Leni 27/12 : des Reels déjà validés restaient « à valider ») : une vidéo qui a sa carte n'est montrée que par la carte, ouverte ou fermée. Répondre à la carte la retire donc aussi des « Vidéos et miniatures à regarder ». */
+var VD={v:{}};
+function vaDrive(u){var m=/\/d\/([\w-]{10,})/.exec(u||'');return m?m[1]:''}
+function vaDouble(i){return !!i&&!i.ok&&!!VD.v[vaDrive(i.lien)]}
+function vaDoubles(){essaieMuet(function(){sb.from('a_faire').select('extra').eq('extra->>valider','true').then(function(r){if(!r||r.error)return;var v={};(r.data||[]).forEach(function(x){var e=x.extra||{};[{url:e.lien}].concat(Array.isArray(e.liens)?e.liens:[]).forEach(function(k){var d=vaDrive(k&&k.url);if(d)v[d]=1})});VD.v=v;if(CC.d&&!CC_F)ccRendu()},function(){})})}
 function vaPose(){var b=$('#co-valider');if(!b)return;var L=MOI.role==='coach'&&AF.ok?vaListe():[];if(!L.length){b.hidden=true;b.innerHTML='';return}
   if(VA.c&&!L.some(function(x){return x.id===VA.c}))VA.c=null;
-  b.innerHTML='<h3 class="cc-h">Textes et choix à valider · '+L.length+'</h3><p class="soft cc-ex">Tu réponds, le suivant s\'ouvre tout seul.</p><div class="va-2">'+L.map(function(x,i){return vaCarte(x,VA.c?VA.c===x.id:!i)}).join('')+'</div>';b.hidden=false}
+  b.innerHTML='<h3 class="cc-h">Vidéos et textes à valider · '+L.length+'</h3><p class="soft cc-ex">Tu réponds, le suivant s\'ouvre tout seul.</p><div class="va-2">'+L.map(function(x,i){return vaCarte(x,VA.c?VA.c===x.id:!i)}).join('')+'</div>';b.hidden=false}
 /* v445 : une carte ouverte à la fois ; la suivante s'ouvre dès qu'une réponse part */
 document.addEventListener('toggle',function(e){var d=e.target;if(!d||!d.matches||!d.matches('#co-valider .va>details')||!d.open)return;VA.c=d.parentNode.getAttribute('data-vac');$$('#co-valider .va>details[open]').forEach(function(x){if(x!==d)x.open=false})},true);
 /* la fiche ouverte par son lien direct garde les mêmes réponses que le bloc */
