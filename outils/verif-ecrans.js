@@ -1155,7 +1155,7 @@ for(const W of [390,1280]){const p=await b.newPage({viewport:{width:W,height:900
       if(o2.method==='POST'){off=0;return Promise.resolve({ok:true,status:201,headers:{get:h}})}if(o2.method==='HEAD')return Promise.resolve({ok:true,status:200,headers:{get:h}});
       if(o2.method==='PATCH'){off=+o2.headers['upload-offset']+o2.body.size;if(off>=6*1024*1024&&L.cut===undefined){L.cut=1;coupe=true;return Promise.reject(new TypeError('coupé'))}return Promise.resolve({ok:true,status:204,headers:{get:h}})}};
     const f=new File([new Uint8Array(14*1024*1024)],'serie.mov',{type:'video/quicktime'});
-    await exFile(f,'Squat','0.1');await new Promise(r=>setTimeout(r,300));
+    window.vcMot=()=>Promise.resolve(true);await exFile(f,'Squat','0.1');await new Promise(r=>setTimeout(r,300));
     const b1=(document.getElementById('ex-env')||{}).textContent||'';if(!/gardée/.test(b1))out.push('coupure : bandeau ne dit pas que la vidéo est gardée ('+b1+')');
     let J=await exqTous();if(J.length!==1||!J[0].url)out.push('coupure : vidéo pas gardée dans l\'appareil ('+J.length+')');if(L.ins.length)out.push('ligne executions écrite avant la fin de l\'envoi');
     coupe=false;await exqPompe();await new Promise(r=>setTimeout(r,300));
@@ -1502,7 +1502,7 @@ for(const W of [390,1280]){const p=await b.newPage({viewport:{width:W,height:900
     if(!vu)o.push('écran de coupe absent (vidéo de '+(await p.evaluate(()=>DU.map(d=>d.toFixed(1)).join(', ')))+' s)');
     else{const r=await p.evaluate(async()=>{const o=[];await new Promise(r=>setTimeout(r,300));await exqPompe();if(V.up.length)o.push('la vidéo part avant le choix');if(document.documentElement.scrollWidth>innerWidth)o.push('écran de coupe trop large');
       for(let i=0;i<4;i++)document.querySelector('[data-vcp=a]').dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowRight',bubbles:true}));if(!/Gardé/.test(document.querySelector('[data-vcn]').textContent))o.push('poignée de début sans effet');
-      document.querySelector('[data-vc=oui]').click();await P;const u=V.up[0];if(!u||!/\.mp4$/.test(u.ch)||V.ins.length!==1||V.ins[0].video_url!==u.ch)return o.concat('vidéo convertie pas reçue');
+      const m=document.querySelector('#vc [data-vcm]');if(!m)o.push('mot pour Leni absent');else m.value=' épaule  qui tire ';document.querySelector('[data-vc=oui]').click();await P;if(V.ins[0]&&!/ · Commentaire : épaule qui tire$/.test(V.ins[0].note))o.push('mot perdu : '+V.ins[0].note);const u=V.up[0];if(!u||!/\.mp4$/.test(u.ch)||V.ins.length!==1||V.ins[0].video_url!==u.ch)return o.concat('vidéo convertie pas reçue');
       const v=document.createElement('video');v.src=URL.createObjectURL(u.bl);await new Promise(r=>{v.onloadedmetadata=v.onerror=r});if(v.videoWidth!==720||v.videoHeight!==1280)o.push('taille '+v.videoWidth+'×'+v.videoHeight);if(v.duration>3.6)o.push('passage pas coupé ('+v.duration+' s)');
       if((await exqTous()).length)o.push('vidéo restée en file');
       const vl=vcLib;vcLib=()=>Promise.reject(new Error('essai'));const j=(id,vc)=>({id,email:MOI.email,ch:'b/'+id+'.mov',ex:'Row',fk:'0.4',type:'video/mp4',taille:F.size,blob:F,url:null,cree:1,note:'n',vc});
@@ -3025,6 +3025,16 @@ window.coachRendu=coachRendu=function(){bilanRendu(CO.l);el396Rendu();if(CPP.nod
   o.push(...await p.evaluate(()=>CPP.em==='theo@exemple.com'&&/Plus aucun bilan à traiter/.test((document.querySelector('.st519')||{}).textContent)?[]:['fin des bilans : '+CPP.em]));
   }catch(z){o.push('parcours arrêté : '+z.message.split('\n')[0])}
   await p.close();if(o.length){pb++;log('✗ v519 '+W+' '+th+' : '+o.join(' ; '))}else log('✓ v519 '+W+' '+th+' : bilans enchaînés, retour gardé, un seul envoi, vidéos à la suite')}
+/* v531 (Leni 27/12) : un mot facultatif avec la vidéo d'exécution ; petite fenêtre quand l'écran de coupe ne s'ouvre pas */
+for(const [W,cl] of [[1280,0],[390,1],[320,0]]){const p=await b.newPage({viewport:{width:W,height:W>900?800:700}}),o=[];p.on('pageerror',e=>o.push('erreur '+e.message));await p.goto('http://localhost:'+PORT+'/');await p.waitForTimeout(700);
+  try{const lance=ex=>p.evaluate(([ex,cl])=>{document.body.classList.toggle('clair',!!cl);MOI.role='eleve';MOI.email='b@exemple.com';window.exqPompe=()=>Promise.resolve();window.J=null;const M=window.VM=window.VM||exqMet;window.exqMet=j=>{J=JSON.parse(JSON.stringify({note:j.note}));return Promise.resolve()};window.exqSuppr=()=>{window.SUP=1;return Promise.resolve()};window.SUP=0;
+      window.P=exFile(new File([new Uint8Array(900)],'a.mp4',{type:'video/mp4'}),ex,'0.1')},[ex,cl]);
+    await lance('Squat');await p.waitForSelector('#vc.seul',{timeout:5000});await p.screenshot({path:path.join(OUT,'v531-mot-'+W+'.png')});const c=await p.locator('#vc .vc-in').boundingBox();if(c.x<0||c.x+c.width>W+1)o.push('fenêtre trop large');
+    await p.locator('[data-vcm]').fill('doute sur l\'amplitude');await p.locator('[data-vc=oui]').click();await p.evaluate(()=>P);let n=await p.evaluate(()=>J.note);if(!/^Vidéo envoyée depuis la séance.* · Commentaire : doute sur l'amplitude$/.test(n))o.push('note : '+n);
+    await lance('Squat');await p.waitForSelector('#vc.seul');await p.locator('[data-vc=oui]').click();await p.evaluate(()=>P);n=await p.evaluate(()=>J.note);if(/Commentaire/.test(n))o.push('mot vide écrit');
+    await lance('Squat');await p.waitForSelector('#vc.seul');await p.keyboard.press('Escape');await p.evaluate(()=>P);if(!await p.evaluate(()=>SUP)||await p.locator('#vc').count())o.push('annuler sans effet');
+    await p.evaluate(()=>{window.P=vcMot({ex:POSV_EX})});if(await p.locator('#vc').count())o.push('fenêtre sur une vidéo de posing')}catch(e){o.push('arrêt : '+String(e.message).split('\n')[0])}
+  await p.close();const n='v531 '+W;if(o.length){pb++;log('✗ '+n+' : '+[...new Set(o)].join(' | '))}else log('✓ '+n)}
 /* v530 (Leni 27/12) : la correction posing payante n'est plus proposée au visiteur ; l'appel posing gratuit prend sa place et ouvre la réservation posing */
 for(const W of [1280,390,320]){const p=await b.newPage({viewport:{width:W,height:844}}),o=[];p.on('pageerror',e=>o.push('erreur '+e.message));await p.goto('http://localhost:'+PORT+'/');await p.waitForTimeout(900);
   try{if(await p.evaluate(()=>[...document.querySelectorAll('main')].some(m=>/correction posing|49 €/i.test(m.textContent))))o.push('correction posing payante encore là');
