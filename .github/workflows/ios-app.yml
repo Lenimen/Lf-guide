@@ -19,7 +19,7 @@ jobs:
       - run: npm i --no-save playwright@1 && npx playwright install --with-deps --only-shell chromium
       - run: npm run essai
   iphone:
-    runs-on: macos-26
+    runs-on: macos-26-intel # les machines arm manquent souvent : GitHub annule après 15 min d'attente
     defaults: {run: {working-directory: ios-app}}
     steps:
       - uses: actions/checkout@v4
@@ -44,13 +44,17 @@ jobs:
           echo "ID=$ID" >> "$GITHUB_ENV"
           xcrun simctl bootstatus "$ID" -b
       - name: Ouverture de l'app
-        timeout-minutes: 5
+        timeout-minutes: 12
         run: |
           xcrun simctl install "$ID" /tmp/dd/Build/Products/Debug-iphonesimulator/App.app
-          xcrun simctl launch "$ID" com.thelfmethod.coaching
-          sleep 25
+          xcrun simctl launch --console-pty "$ID" com.thelfmethod.coaching > /tmp/console.txt 2>&1 &
+          for i in $(seq 60); do grep -aqE "^en-tête [0-9]" /tmp/console.txt && break; sleep 5; done
+          sleep 15
           mkdir -p captures && xcrun simctl io "$ID" screenshot captures/ouverture.png
           xcrun simctl spawn "$ID" launchctl list | grep com.thelfmethod.coaching
+          grep -aE "^(marges|en-tête) " /tmp/console.txt | sort | uniq -c
+          grep -aqE "^marges [4-9][0-9] " /tmp/console.txt || { echo "Marges de l'écran non lues"; exit 1; }
+          grep -aqE "^en-tête [4-9][0-9]" /tmp/console.txt || { echo "L'en-tête n'est pas sous la Dynamic Island"; tail -40 /tmp/console.txt; exit 1; }
       - uses: actions/upload-artifact@v4
         if: always()
         with:
