@@ -6,9 +6,22 @@ on: workflow_dispatch
 permissions:
   contents: read
 concurrency: testflight
+env:
+  ASC_KEY_ID: W8C5FL46J2
+  ASC_ISSUER_ID: fd680dc1-78bc-4f6e-b04c-fb25ce56743a
+  APPLE_TEAM_ID: 2476L4QSCS
 jobs:
-  envoi:
+  cle:
     if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Clé acceptée par Apple
+        env: {ASC_KEY_P8: "${{ secrets.ASC_KEY_P8 }}"}
+        run: node ios-app/outils/cle.mjs
+  envoi:
+    needs: cle
     runs-on: macos-26
     timeout-minutes: 40
     defaults: {run: {working-directory: ios-app}}
@@ -21,14 +34,10 @@ jobs:
         run: outils/archive.sh "$RUNNER_TEMP/App.xcarchive" "$GITHUB_RUN_NUMBER"
       - name: Signature et dépôt
         env:
-          ASC_KEY_ID: W8C5FL46J2
-          ASC_ISSUER_ID: fd680dc1-78bc-4f6e-b04c-fb25ce56743a
           ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
-          APPLE_TEAM_ID: 2476L4QSCS
         run: |
-          : "${ASC_KEY_P8:?secret manquant}"
           CLE="$RUNNER_TEMP/cle.p8"; trap 'rm -f "$CLE"' EXIT
-          (umask 077; printf '%s\n' "$ASC_KEY_P8" > "$CLE")
+          node outils/cle.mjs "$CLE"
           exporte() {
             sed -e "s/EQUIPE/$APPLE_TEAM_ID/" -e "s/DESTINATION/$1/" outils/export.plist > "$RUNNER_TEMP/export.plist"
             xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/App.xcarchive" -exportPath "$RUNNER_TEMP/$1" -exportOptionsPlist "$RUNNER_TEMP/export.plist" \
