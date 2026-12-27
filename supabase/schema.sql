@@ -116,6 +116,8 @@ create table if not exists public.reglages(
   types jsonb not null default '{"etape":true,"leni":true,"formation":true}',
   frequence text not null default 'jour' check (frequence in ('jour','semaine','app')),
   push jsonb, maj_le timestamptz not null default now());
+-- push_ios : adresse de notification de l'app iPhone (Apple), {jeton, depuis} ; push = app web
+alter table public.reglages add column if not exists push_ios jsonb;
 
 -- Clés VAPID et clé du cron : dans le coffre (vault), noms lf_vapid_prive, lf_vapid_public, lf_vapid_sujet, lf_cron_cle.
 -- lf_secrets() (security definer, service_role seulement) les donne à la fonction notifs-push.

@@ -10,7 +10,7 @@ La page de `app/` embarquée dans une vraie app iPhone (Capacitor 9), avec la le
 | Fichier | Rôle |
 | --- | --- |
 | `outils/prepare-www.mjs` | fabrique `www/` : même assemblage que le site, bibliothèques et formation embarquées |
-| `natif/natif.js`, `natif/natif.css` | ce qui change dans l'app : Apple Santé, partage des fichiers, pas de paiement |
+| `natif/natif.js`, `natif/natif.css` | ce qui change dans l'app : Apple Santé, notifications (envoyées par `supabase/functions/notifs-push/apple.ts`), partage des fichiers, pas de paiement |
 | `plugins/lf-sante/` | lecture d'Apple Santé (Swift), envoi à la fonction `sante-raccourci`, y compris app fermée |
 | `outils/essai-navigateur.mjs` | essai de la page avec un faux pont et un faux compte |
 | `outils/verif-nuits.swift` | essai du calcul du sommeil |

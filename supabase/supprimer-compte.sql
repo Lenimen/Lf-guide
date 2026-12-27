@@ -19,7 +19,7 @@ begin
   insert into demandes_suppression(email) values (v_mail) on conflict (email) do update set quand = now();
   select prenom into v_nom from eleves where email = v_mail;
   update eleves set actif = false where email = v_mail;
-  update reglages set push = null where email = v_mail;
+  update reglages set push = null, push_ios = null where email = v_mail;
   delete from sante_jetons where email = v_mail;
   update prospects set consentement = false, consent_texte = left('Retiré le ' || to_char(now() at time zone 'Europe/Brussels', 'DD/MM/YYYY') || ' : ' || consent_texte, 400) where lower(email) = v_mail and consentement;
   v_cle := 'suppr-' || md5(v_mail || now()::text);

@@ -29,7 +29,15 @@ await p.route(u => u.hostname !== 'localhost', r => {
 await p.addInitScript(() => {
   window.APPELS = [];
   const etat = {disponible: true, connecte: false};
-  window.Capacitor = {Plugins: {LfSante: {
+  const ecoute = {};
+  window.TOUCHE = lien => ecoute.pushNotificationActionPerformed({notification: {data: {lien}}});
+  window.Capacitor = {Plugins: {PushNotifications: {
+    addListener: (q, f) => { ecoute[q] = f; },
+    checkPermissions: async () => ({receive: window.PERMIS || 'prompt'}),
+    requestPermissions: async () => ({receive: window.PERMIS = 'granted'}),
+    register: async () => { setTimeout(() => ecoute.registration({value: 'ABCD12'}), 20); },
+    unregister: async () => { APPELS.push(['push-stop']); }
+  }, LfSante: {
     etat: async () => ({...etat}),
     connecter: async o => { APPELS.push(['connecter', o]); etat.connecte = true; },
     synchroniser: async () => { APPELS.push(['synchroniser']); etat.dernier = new Date().toISOString(); return {jours: {}}; },
@@ -52,7 +60,9 @@ await p.evaluate(() => {
   const t = nom => { const o = {}; for (const k of ['select', 'eq', 'order', 'limit', 'gte', 'lte', 'in', 'is', 'not', 'or', 'neq', 'like', 'range', 'delete', 'insert']) o[k] = () => o;
     o.upsert = v => { ecrit.push([nom, 'upsert', v]); return o; }; o.update = v => { ecrit.push([nom, 'update', v]); return o; };
     o.maybeSingle = () => { o.un = 1; return o; }; o.then = (ok, e) => Promise.resolve({data: o.un ? null : [], error: null}).then(ok, e); return o; };
-  sb.from = t; sb.rpc = async () => ({data: null, error: null});
+  sb.from = nom => { const o = t(nom); if (nom === 'reglages') { const s = o.maybeSingle; o.maybeSingle = () => { s(); o.then = (ok, e) => Promise.resolve({data: {types: {}, frequence: 'jour', push: null, push_ios: window.ECRIT.filter(x => x[0] === 'reglages' && 'push_ios' in x[2]).at(-1)?.[2].push_ios || null}, error: null}).then(ok, e); return o; }; } return o; };
+  Object.defineProperty(sb, 'functions', {value: {invoke: async (f, o) => { APPELS.push([f, o.body]); return {data: {ok: true}}; }}});
+  sb.rpc = async () => ({data: null, error: null});
   MOI = {role: 'eleve', email: 'eleve@exemple.com', eleve: {prenom: 'Alex', test: true}};
   document.body.dataset.role = 'eleve';
 });
@@ -75,6 +85,21 @@ await p.evaluate(() => document.querySelector('[data-natif-sante=stop]').click()
 verifie(await p.evaluate(() => APPELS.at(-1)[0] === 'deconnecter' && ECRIT.some(e => e[0] === 'sante_jetons' && e[1] === 'update')), 'déconnecter arrête l\'iPhone et annule le code côté serveur');
 await p.evaluate(() => { APPELS.length = 0; const avant = RG, test = MOI.eleve.test; MOI.eleve.test = false; RG = {version: RG_V, accepte: false}; paSante(); RG = avant; MOI.eleve.test = test; });
 verifie(await p.evaluate(() => APPELS.some(a => a[0] === 'deconnecter')), 'accord santé retiré : l\'iPhone arrête de lire');
+
+/* notifications */
+await p.evaluate(() => { document.querySelectorAll('dialog[open]').forEach(d => d.close()); document.querySelector('#pa-d-notif').open = true; return pushRendu(); });
+verifie(await p.evaluate(() => /^Activer/.test(document.querySelector('#pa-push-t').textContent)), 'notifications : proposées dans les paramètres');
+await p.evaluate(() => document.querySelector('[data-natif-push=go]').click()); await p.waitForTimeout(500);
+verifie(await p.evaluate(() => ECRIT.some(e => e[0] === 'reglages' && e[2].push_ios?.jeton === 'ABCD12' && !('push' in e[2])) && document.querySelector('#pa-push-t').textContent === 'Notifications activées'), 'activer enregistre cet iPhone, sans toucher au réglage du web');
+await p.locator('#pa-push').scrollIntoViewIfNeeded(); await p.screenshot({path: path.join(OUT, '5-notifications.png')});
+await p.evaluate(() => document.querySelector('[data-natif-push=test]').click()); await p.waitForTimeout(300);
+verifie(await p.evaluate(() => APPELS.some(a => a[0] === 'notifs-push' && a[1].ios)), 'le test part vers l\'iPhone');
+await p.evaluate(() => document.querySelector('[data-natif-push=stop]').click()); await p.waitForTimeout(300);
+verifie(await p.evaluate(() => APPELS.some(a => a[0] === 'push-stop') && ECRIT.filter(e => e[0] === 'reglages').at(-1)[2].push_ios === null), 'désactiver efface cet iPhone');
+await p.evaluate(() => { PERMIS = 'denied'; return pushRendu(); });
+verifie(await p.evaluate(() => /bloquées/.test(document.querySelector('#pa-push-t').textContent)), 'refusées : la marche à suivre est donnée');
+await p.evaluate(() => TOUCHE('#messages')); await p.waitForTimeout(300);
+verifie(await p.evaluate(() => location.hash === '#messages'), 'toucher une notification ouvre la bonne page');
 
 await p.evaluate(() => { document.querySelectorAll('dialog[open]').forEach(d => d.close()); location.hash = '#paiements'; }); await p.waitForTimeout(500);
 verifie(await p.evaluate(() => location.hash !== '#paiements' && ![...document.querySelectorAll('a[href="#paiements"]')].some(a => a.offsetParent)), 'aucune entrée visible vers les paiements');
