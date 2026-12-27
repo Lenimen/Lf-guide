@@ -23,6 +23,8 @@ const COLONNES={
   coachs:'email',
   consentements:'id,email,objet,version,accepte,cree_le,agent',
   contenus:'cle,mime,donnees,base64,maj_le',
+  demandes_suppression:'email,quand',
+  petites_reponses:'email,question,reponse,quand',
   demandes_appel:'id,email,motif,reponses,cree_le,traite_le',
   eleves:'email,prenom,date_debut,duree_sem,actif,cree_le,lien_suivi,etapes_faites,lien_contrat,test,bascule,revision_sem,qe_ancien,categories,formations,reglages',
   erreurs_app:'id,cree_le,version,ecran,message,source,appareil,role',
