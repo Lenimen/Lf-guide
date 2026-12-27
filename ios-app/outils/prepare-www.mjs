@@ -40,6 +40,10 @@ remplace('https://cdn.jsdelivr.net/gh/Lenimen/Lf-guide@main/academy.html', 'acad
 /* avant tout le reste : la page se sait installée (pas de « ajoute-moi à l'écran d'accueil ») */
 remplace('<head>', '<head>\n<script>window.LF_NATIF=' + JSON.stringify(version) + ';try{Object.defineProperty(navigator,"standalone",{value:true})}catch(e){}</script>');
 remplace('<!--shell-->\n</body>', '<link rel="stylesheet" href="natif/natif.css">\n<script src="natif/natif.js"></script>\n<!--shell-->\n</body>');
+/* marges de l'écran : la valeur donnée par l'iPhone prend le relais quand WebKit laisse env() à zéro */
+const marges = t => t.replace(/env\(\s*safe-area-inset-(top|right|bottom|left)\s*(?:,\s*0(?:px)?\s*)?\)/g, 'max(env(safe-area-inset-$1,0px),var(--sa-$1,0px))');
+h = marges(h);
+if (/env\(safe-area-inset-\w+(?!\w*,0px\),var\(--sa-)/.test(h)) { console.error('Une marge d\'écran n\'a pas été reprise'); process.exit(1); }
 h = h.replace(/<link rel="manifest"[^>]*>\n?/, '');
 fs.writeFileSync(path.join(WWW, 'index.html'), h);
 console.log('www/ prêt depuis ' + version);

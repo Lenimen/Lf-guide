@@ -47,8 +47,10 @@ jobs:
         timeout-minutes: 5
         run: |
           xcrun simctl install "$ID" /tmp/dd/Build/Products/Debug-iphonesimulator/App.app
-          xcrun simctl launch "$ID" com.thelfmethod.coaching
+          xcrun simctl launch --console-pty "$ID" com.thelfmethod.coaching > /tmp/console.txt 2>&1 &
           sleep 25
+          grep -a "^marges" /tmp/console.txt | sort -u
+          grep -aqE "^marges [4-9][0-9] " /tmp/console.txt || { echo "Marges de l'écran non lues"; exit 1; }
           mkdir -p captures && xcrun simctl io "$ID" screenshot captures/ouverture.png
           xcrun simctl spawn "$ID" launchctl list | grep com.thelfmethod.coaching
       - uses: actions/upload-artifact@v4

@@ -3,6 +3,14 @@
   var P = window.Capacitor && window.Capacitor.Plugins, S = P && P.LfSante;
   var FONCTION = '/functions/v1/sante-raccourci';
 
+  /* ---- Marges de l'écran : l'iPhone donne les vraies (EcranViewController), la page les utilise si env() les oublie (voir prepare-www.mjs) ---- */
+  window.lfMarges = function (haut, droite, bas, gauche) {
+    var s = document.documentElement.style;
+    s.setProperty('--sa-top', haut + 'px'); s.setProperty('--sa-right', droite + 'px'); s.setProperty('--sa-bottom', bas + 'px'); s.setProperty('--sa-left', gauche + 'px');
+  };
+  function demandeMarges() { try { window.webkit.messageHandlers.marges.postMessage(0); } catch (e) {} }
+  demandeMarges(); window.addEventListener('resize', demandeMarges); document.addEventListener('visibilitychange', demandeMarges);
+
   /* ---- Paiements : la vue n'existe pas dans l'app iPhone (voir natif.css) ---- */
   function sansPaiement() { if (location.hash === '#paiements') location.replace('#accueil'); }
   window.addEventListener('hashchange', sansPaiement); sansPaiement();

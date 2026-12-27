@@ -35,12 +35,15 @@ await p.addInitScript(() => {
     synchroniser: async () => { APPELS.push(['synchroniser']); etat.dernier = new Date().toISOString(); return {jours: {}}; },
     deconnecter: async () => { APPELS.push(['deconnecter']); etat.connecte = false; delete etat.dernier; }
   }}};
+  /* Dynamic Island de 62 points, donnée par l'iPhone seul : dans ce navigateur, env() vaut zéro */
+  window.webkit = {messageHandlers: {marges: {postMessage: () => window.lfMarges(62, 0, 34, 0)}}};
   navigator.share = async o => { APPELS.push(['partage', o.files && o.files[0].name]); };
 });
 await p.goto(URL_); await p.waitForTimeout(1200);
 await p.screenshot({path: path.join(OUT, '1-accueil.png')});
 verifie(await p.evaluate(() => !!window.supabase && !!window.LF_NATIF), 'Supabase et la page native sont embarqués');
 verifie(await p.evaluate(() => document.querySelector('#install').hidden), 'pas de « mets-moi sur ton écran d\'accueil »');
+verifie(await p.evaluate(() => document.querySelector('.top').getBoundingClientRect().top >= 62), 'l\'en-tête reste sous la Dynamic Island, même sans env()');
 
 /* un élève fictif, avec son accord santé */
 await p.evaluate(() => {
@@ -54,6 +57,8 @@ await p.evaluate(() => {
   document.body.dataset.role = 'eleve';
 });
 await p.evaluate(() => { location.hash = '#parametres'; }); await p.waitForTimeout(500);
+await p.evaluate(() => scrollTo(0, 400)); await p.waitForTimeout(200);
+verifie(await p.evaluate(() => ![10, 30, 50].some(y => [60, 200, 300, 370].some(x => document.elementFromPoint(x, y)?.closest('button,a,summary')))), 'page défilée : aucun bouton sous la Dynamic Island');
 await p.evaluate(() => { document.querySelector('#pa-d-sante > summary').click(); paSante(); }); await p.waitForTimeout(600);
 await p.screenshot({path: path.join(OUT, '2-sante-avant.png')});
 await p.evaluate(() => document.querySelector('[data-natif-sante=go]').click()); await p.waitForTimeout(500);
