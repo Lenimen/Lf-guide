@@ -1,0 +1,23 @@
+{
+  "name": "lf-coaching-ios",
+  "version": "1.0.0",
+  "private": true,
+  "description": "App iPhone LF Coaching : enveloppe native de app/ (Capacitor) + Apple Santé.",
+  "scripts": {
+    "www": "node outils/prepare-www.mjs",
+    "sync": "npm run www && cap sync ios",
+    "essai": "node outils/essai-navigateur.mjs"
+  },
+  "dependencies": {
+    "@capacitor/core": "9.2.1",
+    "@capacitor/ios": "9.2.1",
+    "@supabase/supabase-js": "2.45.4",
+    "@zxing/browser": "0.1.5",
+    "html2canvas": "1.4.1",
+    "jspdf": "2.5.1",
+    "lf-sante": "file:plugins/lf-sante"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "9.2.1"
+  }
+}
