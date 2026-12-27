@@ -7,8 +7,10 @@
 //   Sans corps.texte (anciens appels), titre seulement.
 // - mode "cron" (pg_cron quotidien) : filet de sécurité (ce qui n'est pas parti) + résumé hebdomadaire pour la fréquence "semaine".
 // - mode "test" (page Paramètres, jeton de l'utilisateur connecté) : notification test.
+// Deux adresses par personne : reglages.push (app web) et reglages.push_ios (app iPhone, voir apple.ts). Chaque envoi part vers celles qui existent.
 // Les clés VAPID sont dans le coffre Supabase (vault), lues par la fonction lf_secrets() réservée au service.
 import { createClient } from "npm:@supabase/supabase-js@2.45.4";
+import { envoyerApple } from "./apple.ts";
 import webpush from "npm:web-push@3.6.7";
 
 // Clé du service : la nouvelle clé secrète Supabase si elle existe, sinon l'ancienne (les anciennes clés s'arrêtent un jour).
@@ -24,7 +26,7 @@ const sb = createClient(Deno.env.get("SUPABASE_URL")!, cleService());
 const CORS = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type, x-lf-cle", "Content-Type": "application/json" };
 const rep = (o: unknown, s = 200) => new Response(JSON.stringify(o), { status: s, headers: CORS });
 
-async function envoyer(email: string, sub: unknown, charge: Record<string, unknown>) {
+async function envoyerWeb(email: string, sub: unknown, charge: Record<string, unknown>) {
   try {
     await webpush.sendNotification(sub as webpush.PushSubscription, JSON.stringify(charge), { TTL: 86400 });
     return true;
@@ -35,6 +37,20 @@ async function envoyer(email: string, sub: unknown, charge: Record<string, unkno
     return false;
   }
 }
+
+type Adresses = { push?: unknown; push_ios?: { jeton?: string } | null };
+// chargeIos : ce que voit l'iPhone si c'est différent (Apple lit ces notifications, celles du web sont chiffrées de bout en bout).
+async function envoyer(email: string, r: Adresses, charge: Record<string, unknown>, chargeIos = charge) {
+  const jeton = r.push_ios?.jeton;
+  const [web, ios] = await Promise.all([
+    r.push ? envoyerWeb(email, r.push, charge) : false,
+    jeton ? envoyerApple(jeton, chargeIos as { titre: string; texte: string; lien: string }) : null,
+  ]);
+  // iPhone désinscrit : on oublie son adresse, sauf s'il vient d'en donner une nouvelle
+  if (ios === "partie") await sb.from("reglages").update({ push_ios: null }).eq("email", email).eq("push_ios->>jeton", jeton!);
+  return web || ios === "ok";
+}
+const joignable = (r: Adresses | null): r is Adresses => !!(r?.push || r?.push_ios?.jeton);
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return rep({});
@@ -47,9 +63,10 @@ Deno.serve(async (req) => {
     const jeton = (req.headers.get("authorization") || "").replace(/^Bearer /, "");
     const u = (await sb.auth.getUser(jeton)).data.user;
     if (!u?.email) return rep({ erreur: "non connecté" }, 401);
-    const r = (await sb.from("reglages").select("push").eq("email", u.email.toLowerCase()).maybeSingle()).data;
-    if (!r?.push) return rep({ ok: false, raison: "pas d'abonnement" });
-    const ok = await envoyer(u.email.toLowerCase(), r.push, { titre: "LF Coaching", texte: "C'est bon, les notifications marchent sur ce téléphone.", lien: "#notifs" });
+    const r = (await sb.from("reglages").select("push,push_ios").eq("email", u.email.toLowerCase()).maybeSingle()).data;
+    if (r && corps.ios) r.push = null; // demandé depuis l'app iPhone : le test ne part que là
+    if (!joignable(r)) return rep({ ok: false, raison: "pas d'abonnement" });
+    const ok = await envoyer(u.email.toLowerCase(), r, { titre: "LF Coaching", texte: "C'est bon, les notifications marchent sur ce téléphone.", lien: "#notifs" });
     return rep({ ok });
   }
 
@@ -57,8 +74,8 @@ Deno.serve(async (req) => {
 
   if (corps.mode === "message") {
     const email = String(corps.email || "").toLowerCase();
-    const r = (await sb.from("reglages").select("push,types,frequence").eq("email", email).maybeSingle()).data;
-    if (!r?.push || r.frequence === "app" || (r.types || {}).leni === false) return rep({ ok: false, raison: "coupé" });
+    const r = (await sb.from("reglages").select("push,push_ios,types,frequence").eq("email", email).maybeSingle()).data;
+    if (!joignable(r) || r.frequence === "app" || (r.types || {}).leni === false) return rep({ ok: false, raison: "coupé" });
     const lien = String(corps.lien || "#messages");
     // Taille d'une charge push limitée (~4 Ko) : texte coupé à 1500 caractères.
     let texte = corps.texte == null ? "" : String(corps.texte).trim();
@@ -66,16 +83,16 @@ Deno.serve(async (req) => {
     const charge = texte
       ? { titre: String(corps.titre || "LF Coaching"), texte, lien }
       : { titre: "LF Coaching", texte: String(corps.titre || "Nouveau message"), lien };
-    const ok = await envoyer(email, r.push, charge);
+    const ok = await envoyer(email, r, charge, texte ? { ...charge, texte: "Nouveau message, ouvre l'app pour le lire" } : charge);
     return rep({ ok });
   }
 
   if (corps.mode === "notif") {
     const n = (await sb.from("notifs").select("id,email,type,titre,lien,push_le,lue_le").eq("id", corps.id).maybeSingle()).data;
     if (!n || n.push_le || n.lue_le) return rep({ ok: false, raison: "rien à envoyer" });
-    const r = (await sb.from("reglages").select("push,types,frequence").eq("email", n.email).maybeSingle()).data;
-    if (!r?.push || (r.frequence && r.frequence !== "jour") || (r.types || {})[n.type] === false) return rep({ ok: false, raison: "coupé ou résumé hebdo" });
-    const ok = await envoyer(n.email, r.push, { titre: "LF Coaching", texte: n.titre, lien: n.lien || "#notifs" });
+    const r = (await sb.from("reglages").select("push,push_ios,types,frequence").eq("email", n.email).maybeSingle()).data;
+    if (!joignable(r) || (r.frequence && r.frequence !== "jour") || (r.types || {})[n.type] === false) return rep({ ok: false, raison: "coupé ou résumé hebdo" });
+    const ok = await envoyer(n.email, r, { titre: "LF Coaching", texte: n.titre, lien: n.lien || "#notifs" });
     if (ok) await sb.from("notifs").update({ push_le: new Date().toISOString() }).eq("id", n.id);
     return rep({ ok });
   }
@@ -84,7 +101,7 @@ Deno.serve(async (req) => {
   const depuis = new Date(Date.now() - 7 * 864e5).toISOString();
   const [{ data: notifs }, { data: regs }] = await Promise.all([
     sb.from("notifs").select("id,email,type,titre,lien,push_le,lue_le,cree_le").gte("cree_le", depuis),
-    sb.from("reglages").select("email,types,frequence,push").not("push", "is", null),
+    sb.from("reglages").select("email,types,frequence,push,push_ios").or("push.not.is.null,push_ios.not.is.null"),
   ]);
   let envoyes = 0;
   for (const r of regs || []) {
@@ -97,7 +114,7 @@ Deno.serve(async (req) => {
     const a = siens.filter((n) => !n.push_le && !n.lue_le && (r.types || {})[n.type] !== false);
     if (!a.length) continue;
     const texte = a.length === 1 ? a[0].titre : a.length + " nouveautés : " + a.slice(0, 3).map((n) => n.titre).join(" · ") + (a.length > 3 ? "…" : "");
-    const ok = await envoyer(r.email, r.push, { titre: "LF Coaching", texte, lien: a.length === 1 && a[0].lien ? a[0].lien : "#notifs" });
+    const ok = await envoyer(r.email, r, { titre: "LF Coaching", texte, lien: a.length === 1 && a[0].lien ? a[0].lien : "#notifs" });
     if (ok) { envoyes++; await sb.from("notifs").update({ push_le: new Date().toISOString() }).in("id", a.map((n) => n.id)); }
   }
   return rep({ ok: true, envoyes });

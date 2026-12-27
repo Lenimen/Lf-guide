@@ -25,6 +25,65 @@
     }).catch(function (e) { if (!e || e.name !== 'AbortError') toast('Le partage ne s\'est pas ouvert, réessaie'); });
   };
 
+  /* ---- Notifications : Apple les remet à l'app, sans le navigateur. Mêmes réglages que le web, adresse à part (reglages.push_ios) ---- */
+  var N = P && P.PushNotifications;
+  if (N) (function () {
+    var JETON = null, attente = null;
+    function enregistre(jeton) {
+      return sb.from('reglages').upsert({email: MOI.email, push_ios: jeton ? {jeton: jeton, depuis: new Date().toISOString()} : null, maj_le: new Date().toISOString()})
+        .then(function (r) { if (r && r.error) throw r.error; JETON = jeton; });
+    }
+    /* Apple répond par un événement, pas à l'appel */
+    function adresse() {
+      return new Promise(function (ok, non) {
+        attente = {ok: ok, non: non}; setTimeout(function () { non(new Error('Apple ne répond pas')); }, 15000);
+        N.register().catch(non);
+      });
+    }
+    N.addListener('registration', function (x) { if (attente) attente.ok(x.value); attente = null; });
+    N.addListener('registrationError', function (x) { if (attente) attente.non(new Error(x.error)); attente = null; });
+    N.addListener('pushNotificationActionPerformed', function (x) {
+      var l = x && x.notification && x.notification.data && x.notification.data.lien;
+      if (/^#/.test(l || '')) location.hash = l;
+    });
+    function actives() {
+      return Promise.all([N.checkPermissions(), sb.from('reglages').select('push_ios').eq('email', MOI.email).maybeSingle()]).then(function (r) {
+        if (r[1].error) throw r[1].error;
+        JETON = r[1].data && r[1].data.push_ios && r[1].data.push_ios.jeton || null;
+        return r[0].receive === 'denied' ? 'refus' : r[0].receive === 'granted' && JETON ? 'oui' : 'non';
+      });
+    }
+    window.pushRendu = function () {
+      var d = $('#pa-push-d'), b = $('#pa-push-b'), t = $('#pa-push-t'); if (!sb || !MOI.email) return;
+      return actives().then(function (e) {
+        t.textContent = e === 'refus' ? 'Notifications bloquées' : e === 'oui' ? 'Notifications activées' : 'Activer les notifications';
+        d.textContent = e === 'refus' ? 'Tu les as refusées. Pour les réactiver : Réglages de l\'iPhone, Notifications, LF Coaching.'
+          : e === 'oui' ? 'Cet iPhone te prévient dès que Leni t\'écrit ou qu\'une étape t\'attend, selon tes choix ci-dessous.'
+          : 'Pour savoir tout de suite quand Leni t\'écrit ou qu\'une étape t\'attend. Seulement quand il y a une vraie raison.';
+        b.innerHTML = e === 'refus' ? '' : e === 'oui'
+          ? '<button class="btn ghost small" type="button" data-natif-push="test">M\'envoyer un test</button><button class="btn ghost small" type="button" data-natif-push="stop">Désactiver</button>'
+          : '<button class="btn small" type="button" data-natif-push="go">Activer sur cet iPhone</button>';
+        if (e === 'oui') nt368Coche();
+      }).catch(function () { t.textContent = 'Notifications'; d.textContent = 'Réglage pas chargé, réessaie avec du réseau.'; b.innerHTML = ''; });
+    };
+    document.addEventListener('click', function (e) {
+      var t = e.target.closest && e.target.closest('[data-natif-push]'); if (!t) return;
+      var q = t.getAttribute('data-natif-push'); t.disabled = true;
+      (q === 'go' ? N.requestPermissions().then(function (r) { if (r.receive === 'granted') return adresse().then(enregistre).then(function () { toast('Notifications activées'); stat('clic', 'push-on'); }); })
+        : q === 'stop' ? enregistre(null).then(function () { return N.unregister(); }).then(function () { toast('Notifications désactivées'); })
+        : sb.functions.invoke('notifs-push', {body: {mode: 'test', ios: true}}).then(function (r) { toast(r.data && r.data.ok ? 'Envoyée : regarde ton iPhone' : 'Pas reçue : désactive puis réactive'); })
+      ).catch(function () { toast('Erreur, réessaie'); }).then(window.pushRendu);
+    });
+    /* Apple peut changer l'adresse d'un iPhone (mise à jour, nouvel appareil) : on la relit au retour dans l'app et on n'écrit que si elle a changé */
+    function aJour() {
+      if (document.hidden || !sb || !MOI.email) return;
+      actives().then(function (e) { if (e === 'oui') { var avant = JETON; return adresse().then(function (j) { if (j !== avant) return enregistre(j); }); } }).catch(function () {});
+    }
+    document.addEventListener('visibilitychange', aJour); setTimeout(aJour, 8000);
+    /* compte déconnecté : cet iPhone ne reçoit plus rien de lui (Apple refuse alors l'ancienne adresse, le serveur l'efface) */
+    if (sb && sb.auth) sb.auth.onAuthStateChange(function (ev) { if (ev === 'SIGNED_OUT') N.unregister(); });
+  })();
+
   /* ---- Apple Santé, à la place du Raccourci ---- */
   if (!S) return;
   function quand(iso) { var d = new Date(iso); return jourCourt(iso) + ' à ' + d.toTimeString().slice(0, 5); }
