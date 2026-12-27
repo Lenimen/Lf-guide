@@ -14457,8 +14457,8 @@ function exaBq(){var X={};EXA_L.forEach(function(p){if(!p||p.type!=='entrainemen
   Object.keys(EXB520).forEach(function(k){if(!X[k]&&!Object.prototype.hasOwnProperty.call(EXA,k))EXA[k]=EXB520[k]})}
 /* ===== v523 (Leni 27/12/2026) : petit questionnaire d'entrée =====
    Une question à la fois, seulement celles qui concernent l'élève et qui n'ont pas de réponse. Une question ajoutée plus tard revient seule. « Plus tard » : au prochain bilan. Ne bloque jamais.
-   Réponses dans la table petites_reponses (jamais « questionnaires » : la reprise Fitbrothers serait sautée). QP_OUVERT = false : faux élèves seulement. */
-var QP_OUVERT=false,QP={r:null,en:0,vu:0};
+   Réponses dans la table petites_reponses (jamais « questionnaires » : la reprise Fitbrothers serait sautée). QP_OUVERT : ouvert à tous les élèves (Leni 27/12, « Oui, et montre-les »). */
+var QP_OUVERT=true,QP={r:null,en:0,vu:0};
 var QP_Q=[
   {id:'source',t:'Comment tu m\'as connu ?',c:['Instagram','TikTok','YouTube','Google ou mon site','Un ami','À la salle','Autre'],libre:'Autre'},
   {id:'compet',t:'Tu veux monter sur scène un jour ?',c:['Oui, c\'est mon but','Peut-être','Non'],si:function(){return qpAnc()&&!athElEst()&&!qpAnnee()}},
@@ -14499,7 +14499,7 @@ function qpClic(e){var b=e.target.closest&&e.target.closest('button'),d=$('#qp52
 /* coach : ses réponses, dans Infos et départ */
 var QP_N={source:'Connu par',compet:'Monter sur scène',compet_annee:'Année visée',compet_cat:'Catégorie visée',nationalite:'Nationalité',residence:'Pays'};
 function qpCoach(){var n=CPP.node,x=cppX();if(!n||!x||MOI.role!=='coach'||!sb)return;var p=$('[data-cpp-p=fiche] .cpf-r',n);if(!p||$('.qp-r[data-em="'+x.email+'"]',n))return;var o=document.createElement('div');o.className='qp-r';o.setAttribute('data-em',x.email);o.hidden=true;p.after(o);
-  sb.from('petites_reponses').select('question,reponse').eq('email',x.email).then(function(r){var L=((r&&!r.error&&r.data)||[]).filter(function(z){return QP_N[z.question]});if(!L.length)return;o.hidden=false;o.innerHTML='<h3>Ses réponses d\'entrée</h3><dl>'+Object.keys(QP_N).map(function(k){var z=L.filter(function(y){return y.question===k})[0];return z?'<div><dt>'+QP_N[k]+'</dt><dd>'+esc(z.reponse)+'</dd></div>':''}).join('')+'</dl>'},function(){})}
+  sb.from('petites_reponses').select('question,reponse').eq('email',x.email).then(function(r){var L=((r&&!r.error&&r.data)||[]).filter(function(z){return QP_N[z.question]&&z.reponse!=='connu'});if(!L.length)return;o.hidden=false;o.innerHTML='<h3>Ses réponses d\'entrée</h3><dl>'+Object.keys(QP_N).map(function(k){var z=L.filter(function(y){return y.question===k})[0];return z?'<div><dt>'+QP_N[k]+'</dt><dd>'+esc(z.reponse)+'</dd></div>':''}).join('')+'</dl>'},function(){})}
 
 /* ===== v523 (Leni 27/12/2026, « Oui, valide les textes ») : un seul accord pour les photos de repas et d'étiquettes =====
    Texte 3 du consentement « ia_repas ». Demandé avant la première photo, une fois ; retiré dans Paramètres > Mes données. */
@@ -14515,8 +14515,8 @@ function phParams(){var b=$('#pa-rg-b'),o=$('#pa-rg .ph-acc');if(o)o.remove();if
   b.insertAdjacentHTML('afterend','<div class="ph-acc"><p>Tes photos de repas et d\'étiquettes peuvent être lues par l\'IA.</p><button type="button" class="btn ghost small" data-ph-retire>Retirer cet accord</button></div>')})}
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-ph-retire]');if(!b)return;b.disabled=true;phEcrit(false).then(function(){phParams();toast('Accord retiré')},function(){b.disabled=false;toast('Pas enregistré, réessaie')})});
 /* ===== v523 : « Supprimer mon compte » (Paramètres > Mes données) =====
-   L'accès se ferme tout de suite, Leni reçoit la demande, rien ne s'efface seul. SC_OUVERT passe à true une fois la fonction du serveur en place. */
-var SC_OUVERT=false;
+   L'accès se ferme tout de suite, Leni reçoit la demande, rien ne s'efface seul. */
+var SC_OUVERT=true;
 function scParams(){var c=$('#pa-rg'),o=$('#sc523');if(o)o.remove();if(!c||!SC_OUVERT||!sb||APERCU||!MOI.email||MOI.role!=='eleve')return;c.hidden=false;c.insertAdjacentHTML('beforeend','<div id="sc523"><button type="button" class="btn ghost small" data-scm>Supprimer mon compte</button></div>')}
 document.addEventListener('click',function(e){if(!(e.target.closest&&e.target.closest('[data-scm]')))return;
   var d=fen395('<h2 id="sc523-t">Supprimer mon compte</h2><p>Ton accès se ferme tout de suite. Tes données de suivi, tes photos et tes messages sont effacés sous 30 jours, et tu reçois un e-mail quand c\'est fait. On garde seulement tes factures et la preuve de tes accords, parce que la loi le demande ou pour pouvoir les prouver.</p><p>Ton contrat et tes paiements en cours ne s\'arrêtent pas : pour ça, écris à Leni.</p><div class="ph-b"><button type="button" class="btn sc-o" data-scm-oui>Supprimer mon compte</button><button type="button" class="btn ghost" data-nu-ferme>Annuler</button></div>');d.setAttribute('aria-labelledby','sc523-t');
