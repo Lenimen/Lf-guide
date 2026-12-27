@@ -3268,7 +3268,7 @@ lfTheme();try{matchMedia('(prefers-color-scheme: light)').addEventListener('chan
       <div class="eyebrow">Compte pas encore activé</div>
       <h3>Je ne te trouve pas dans mes élèves</h3>
       <p class="soft" style="font-size:14px">Si tu viens de t'inscrire, je t'ajoute en général dans la journée. Écris-moi sur WhatsApp ou Instagram si ça bloque. Tu peux déjà profiter des guides gratuits.</p>
-      <div class="row"><a class="btn ghost" href="#accueil">Ressources gratuites</a><button class="btn ghost" type="button" data-deco>Se déconnecter</button></div>
+      <div class="row"><a class="btn ghost" href="#accueil">Ressources gratuites</a><button class="btn ghost" type="button" data-deco>Se déconnecter</button><button class="btn ghost" type="button" data-scm>Supprimer mon compte</button></div>
     </div>
     <p class="soft" style="font-size:12px;text-align:center">Pas encore de compte ? <a href="#point" style="color:var(--creme)">Crée ton compte gratuit</a> ou <a href="#appel" style="color:var(--creme)">réserve un appel découverte</a>.</p>
   </main>
@@ -8640,7 +8640,7 @@ var CP_COMPTE=true; /* Leni 03/12 : le calendrier se voit côté visiteur, débl
 function clCompte(){return MOI.role==='visiteur'&&!!MOI.email}
 function cpLibre(){return clCompte()||MOI.role==='eleve'||(MOI.role==='visiteur'&&!!window.CP_APV)} /* v215 (Leni 05/12 : « en mode client je ne vois pas le calendrier ») : les élèves le voient toujours ; en aperçu visiteur, le coach peut voir l'écran débloqué */
 function clHtml(o){
-  if(clCompte()){var c=store('lf-compte')||{};return '<div class="cl" data-clo="'+o+'"><div class="eyebrow">Ton compte gratuit</div><p style="margin:4px 0 0">Connecté'+(c.prenom?' : <b>'+esc(c.prenom)+'</b>':'')+' ('+esc(MOI.email)+'). Ton point est gardé et le calendrier des compètes 2027 est débloqué.'+'</p><button type="button" class="cl-l" data-deco="" style="margin-top:8px">Se déconnecter</button></div>'}
+  if(clCompte()){var c=store('lf-compte')||{};return '<div class="cl" data-clo="'+o+'"><div class="eyebrow">Ton compte gratuit</div><p style="margin:4px 0 0">Connecté'+(c.prenom?' : <b>'+esc(c.prenom)+'</b>':'')+' ('+esc(MOI.email)+'). Ton point est gardé et le calendrier des compètes 2027 est débloqué.'+'</p><button type="button" class="cl-l" data-deco="" style="margin-top:8px">Se déconnecter</button> <button type="button" class="cl-l" data-scm style="margin-top:8px">Supprimer mon compte</button></div>'}
   var w=store('lf-cl');
   if(w&&w.e&&Date.now()-w.t<3600000)return '<div class="cl" data-clo="'+o+'"><div class="eyebrow">Ton compte gratuit</div><h3>Recopie le code reçu</h3><p class="soft">Envoyé à <b>'+esc(w.e)+'</b>. Regarde aussi dans les spams.</p><form class="cl-f" data-clcode="" novalidate><input type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="Code à 6 chiffres" aria-label="Code reçu par e-mail"><p class="cl-err" hidden></p><button class="btn block" type="submit">Valider</button><button type="button" class="cl-l" data-clretour="">Changer d\'e-mail</button></form></div>';
   return '<div class="cl" data-clo="'+o+'"><div class="eyebrow">Gratuit · 30 secondes</div><h3>'+(o==='calendrier'?'Crée ton compte gratuit':'Garde ton résultat et ta feuille de route')+'</h3><p class="soft">Crée ton compte gratuit : tu retrouves tout ici et tu débloques le calendrier des compètes 2027. Pas de mot de passe, un code par e-mail.</p>'+
@@ -14517,13 +14517,18 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
 /* ===== v523 : « Supprimer mon compte » (Paramètres > Mes données) =====
    L'accès se ferme tout de suite, Leni reçoit la demande, rien ne s'efface seul. */
 var SC_OUVERT=true;
+/* v524 : compte gratuit d'un visiteur (demandé par Apple), même fonction du serveur, texte de son cas */
+var SC_VIS='<p>Tu es déconnecté tout de suite. Ton e-mail, ton prénom, ton Instagram et tes réponses sont effacés sous 30 jours, et tu reçois un e-mail quand c\'est fait. On garde seulement ce que la loi demande de garder.</p>';
 function scParams(){var c=$('#pa-rg'),o=$('#sc523');if(o)o.remove();if(!c||!SC_OUVERT||!sb||APERCU||!MOI.email||MOI.role!=='eleve')return;c.hidden=false;c.insertAdjacentHTML('beforeend','<div id="sc523"><button type="button" class="btn ghost small" data-scm>Supprimer mon compte</button></div>')}
-document.addEventListener('click',function(e){if(!(e.target.closest&&e.target.closest('[data-scm]')))return;
-  var d=fen395('<h2 id="sc523-t">Supprimer mon compte</h2><p>Ton accès se ferme tout de suite. Tes données de suivi, tes photos et tes messages sont effacés sous 30 jours, et tu reçois un e-mail quand c\'est fait. On garde seulement tes factures et la preuve de tes accords, parce que la loi le demande ou pour pouvoir les prouver.</p><p>Ton contrat et tes paiements en cours ne s\'arrêtent pas : pour ça, écris à Leni.</p><div class="ph-b"><button type="button" class="btn sc-o" data-scm-oui>Supprimer mon compte</button><button type="button" class="btn ghost" data-nu-ferme>Annuler</button></div>');d.setAttribute('aria-labelledby','sc523-t');
+document.addEventListener('click',function(e){if(!(e.target.closest&&e.target.closest('[data-scm]'))||!sb)return;
+  /* un ancien élève est vu comme un visiteur : s'il a une fiche, ou si on ne peut pas le savoir, il lit le texte de l'élève */
+  if(!clCompte()){scmFenetre(false);return}sb.from('eleves').select('email').eq('email',MOI.email).maybeSingle().then(function(r){scmFenetre(!!(r&&!r.error&&!r.data))},function(){scmFenetre(false)})});
+function scmFenetre(vi){
+  var d=fen395('<h2 id="sc523-t">Supprimer mon compte</h2>'+(vi?SC_VIS:'<p>Ton accès se ferme tout de suite. Tes données de suivi, tes photos et tes messages sont effacés sous 30 jours, et tu reçois un e-mail quand c\'est fait. On garde seulement tes factures et la preuve de tes accords, parce que la loi le demande ou pour pouvoir les prouver.</p><p>Ton contrat et tes paiements en cours ne s\'arrêtent pas : pour ça, écris à Leni.</p>')+'<div class="ph-b"><button type="button" class="btn sc-o" data-scm-oui>Supprimer mon compte</button><button type="button" class="btn ghost" data-nu-ferme>Annuler</button></div>');d.setAttribute('aria-labelledby','sc523-t');
   $('[data-scm-oui]',d).addEventListener('click',function(ev){var b=ev.currentTarget;b.disabled=true;b.textContent='Un instant…';
-    sb.rpc('lf_supprime_compte').then(function(r){if(r&&r.error)throw r.error;var fin=function(){pqGarde(null);hlEfface();hlRend();MOI={role:'visiteur',email:null,eleve:null};['#bikini-body','#fiche-body'].forEach(function(k){var z=$(k);if(z)z.dataset.ok=''});location.hash='#accueil';appliquerRole();
-        fen395('<h2>C\'est demandé</h2><p>Ton accès est fermé et Leni a reçu ta demande. Tu reçois un e-mail quand tes données sont effacées.</p><div class="ph-b"><button type="button" class="btn" data-nu-ferme>Fermer</button></div>')};return sb.auth.signOut({scope:'local'}).then(fin,fin)})
-      .then(null,function(){b.disabled=false;b.textContent='Supprimer mon compte';toast('Demande pas envoyée (connexion ?). Réessaie, ou écris à leni@thelfmethod.com.',6000)})})});
+    sb.rpc('lf_supprime_compte').then(function(r){if(r&&r.error)throw r.error;var fin=function(){try{localStorage.removeItem('lf-compte')}catch(x){}pqGarde(null);hlEfface();hlRend();MOI={role:'visiteur',email:null,eleve:null};['#bikini-body','#fiche-body'].forEach(function(k){var z=$(k);if(z)z.dataset.ok=''});location.hash='#accueil';appliquerRole();
+        fen395('<h2>C\'est demandé</h2><p>'+(vi?'':'Ton accès est fermé et ')+'Leni a reçu ta demande. Tu reçois un e-mail quand tes données sont effacées.</p><div class="ph-b"><button type="button" class="btn" data-nu-ferme>Fermer</button></div>')};return sb.auth.signOut({scope:'local'}).then(fin,fin)})
+      .then(null,function(){b.disabled=false;b.textContent='Supprimer mon compte';toast('Demande pas envoyée (connexion ?). Réessaie, ou écris à leni@thelfmethod.com.',6000)})})}
 </script>
 <!--shell-->
 </body>

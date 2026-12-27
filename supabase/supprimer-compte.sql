@@ -1,4 +1,5 @@
 -- v523 (Leni 27/12/2026, « Oui, valide les textes ») : « Supprimer mon compte » dans Paramètres.
+-- v524 : aussi pour un compte gratuit ; son accord pour recevoir des messages passe à non. Le texte de la carte est abrégé ici.
 -- La personne connectée demande la suppression : son accès se ferme tout de suite, le coach reçoit la demande. Rien n'est effacé ici.
 create table if not exists public.demandes_suppression(
   email text primary key,
@@ -20,6 +21,7 @@ begin
   update eleves set actif = false where email = v_mail;
   update reglages set push = null where email = v_mail;
   delete from sante_jetons where email = v_mail;
+  update prospects set consentement = false, consent_texte = left('Retiré le ' || to_char(now() at time zone 'Europe/Brussels', 'DD/MM/YYYY') || ' : ' || consent_texte, 400) where lower(email) = v_mail and consentement;
   v_cle := 'suppr-' || md5(v_mail || now()::text);
   v_txt := 'Son accès est fermé. À effacer avant le ' || to_char(v_limite, 'DD/MM/YYYY') || ', après avoir vu la liste.';
   for c in select email from coachs loop
@@ -34,3 +36,7 @@ begin
 end $$;
 revoke all on function public.lf_supprime_compte() from public, anon;
 grant execute on function public.lf_supprime_compte() to authenticated;
+
+-- Un accord retiré se garde avec sa date
+alter table public.prospects drop constraint if exists prospects_consentement_check;
+alter table public.prospects add constraint prospects_consentement_check check (consentement or consent_texte like 'Retiré le %');
