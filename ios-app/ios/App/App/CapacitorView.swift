@@ -16,6 +16,14 @@ final class EcranViewController: CAPBridgeViewController, WKScriptMessageHandler
     override func capacitorDidLoad() {
         webView?.configuration.userContentController.add(Relais(self), name: "marges")
         NotificationCenter.default.addObserver(self, selector: #selector(marges), name: UIApplication.didBecomeActiveNotification, object: nil)
+        #if DEBUG
+        /* le contrôle automatique attend cette ligne : la page est affichée et son en-tête est à cette hauteur */
+        Timer.scheduledTimer(withTimeInterval: 5, repeats: true) { [weak self] _ in
+            self?.webView?.evaluateJavaScript("(e=>e&&e.offsetHeight?Math.round(e.getBoundingClientRect().top):-1)(document.querySelector('.top'))") { r, _ in
+                print("en-tête \(r ?? "absent")")
+            }
+        }
+        #endif
     }
 
     override func viewDidAppear(_ animated: Bool) { super.viewDidAppear(animated); marges() }
