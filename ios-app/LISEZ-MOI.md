@@ -15,6 +15,8 @@ La page de `app/` embarquée dans une vraie app iPhone (Capacitor 9), avec la le
 | `outils/essai-navigateur.mjs` | essai de la page avec un faux pont et un faux compte |
 | `outils/verif-nuits.swift` | essai du calcul du sommeil |
 | `.github/workflows/ios-app.yml` | fabrique l'app et l'ouvre dans un simulateur, sans compte Apple |
+| `.github/workflows/ios-testflight.yml` | version signée déposée sur TestFlight, lancée à la main depuis main (secrets listés en tête) |
+| `outils/archive.sh`, `outils/export.plist` | archive et signature |
 
 ## Règles Apple suivies
 - 2.5.2 : pas de code téléchargé. Exception connue : le détourage des photos (MediaPipe) charge encore son module depuis jsDelivr.

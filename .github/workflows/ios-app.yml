@@ -2,7 +2,7 @@
 name: App iPhone
 on:
   pull_request:
-    paths: ['ios-app/**', '.github/workflows/ios-app.yml']
+    paths: ['ios-app/**', '.github/workflows/ios-*.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -30,10 +30,10 @@ jobs:
         run: |
           swiftc -o /tmp/verif plugins/lf-sante/ios/Sources/LfSante/Nuits.swift outils/verif-nuits.swift
           /tmp/verif
-      - name: Version App Store, sans signature
+      - name: Archive App Store, sans compte Apple
         run: |
           xcodebuild -version
-          xcodebuild -quiet -project ios/App/App.xcodeproj -scheme App -configuration Release -destination 'generic/platform=iOS' -derivedDataPath /tmp/dd CODE_SIGNING_ALLOWED=NO build
+          outils/archive.sh /tmp/App.xcarchive 1
       - name: Version simulateur
         timeout-minutes: 10
         run: xcodebuild -quiet -project ios/App/App.xcodeproj -scheme App -configuration Debug -destination 'generic/platform=iOS Simulator' -derivedDataPath /tmp/dd build
