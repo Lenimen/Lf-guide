@@ -1,7 +1,7 @@
 /* Conservation : 12 mois après la fin du suivi, puis effacement.
    PAS INSTALLÉ : ce fichier est un modèle prêt, essayé sur un faux élève puis annulé. Son installation et chaque effacement demandent l'accord du coach.
    lf_effacer_eleve(mail)        : liste ce qui serait effacé, sans rien toucher.
-   lf_effacer_eleve(mail, true)  : efface. Refusé si l'élève est actif, si les 12 mois ne sont pas passés, ou s'il reste des photos et vidéos
+   lf_effacer_eleve(mail, true)  : efface. Refusé si l'élève est actif, si les 12 mois ne sont pas passés (sauf demande de l'élève), ou s'il reste des photos et vidéos
                                    (elles s'effacent d'abord par l'API de stockage, jamais en SQL).
    Gardés, avec leur propre durée : consentements (preuve d'accord), paiements et leurs factures PDF (espace « factures », 10 ans).
    Avant d'effacer : récupérer les factures depuis la fiche de l'élève, elle disparaît avec lui. */
@@ -18,7 +18,9 @@ begin
   select count(*) into v_fichiers from storage.objects where bucket_id = 'bilan-photos' and lower(split_part(name, '/', 1)) = v_mail;
   if p_effacer then
     if v_actif then raise exception 'élève encore actif'; end if;
-    if v_fin is null or v_fin + interval '12 months' > current_date then raise exception 'les 12 mois ne sont pas passés'; end if;
+    /* demande de l'élève (« Supprimer mon compte ») : pas d'attente de 12 mois */
+    if not exists (select 1 from demandes_suppression d where d.email = v_mail)
+       and (v_fin is null or v_fin + interval '12 months' > current_date) then raise exception 'les 12 mois ne sont pas passés'; end if;
     if v_fichiers > 0 then raise exception 'il reste % photos ou vidéos', v_fichiers; end if;
   end if;
   /* toutes les tables qui portent un e-mail, celles à venir comprises */

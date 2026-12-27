@@ -32,11 +32,14 @@ Deno.serve(async (req) => {
   if (!u?.email) return rep({ erreur: "non connecté" }, 401);
   const email = u.email.toLowerCase();
   // Audit 01/12 : réservé aux élèves actifs et aux coachs (une personne connectée sans être élève ne consomme pas l'IA)
-  const [{ data: el }, { data: co }] = await Promise.all([
+  const [{ data: el }, { data: co }, { data: ac }] = await Promise.all([
     sb.from("eleves").select("email").eq("email", email).eq("actif", true).maybeSingle(),
     sb.from("coachs").select("email").eq("email", email).maybeSingle(),
+    sb.from("consentements").select("accepte,version").eq("email", email).eq("objet", "ia_repas").order("cree_le", { ascending: false }).limit(1).maybeSingle(),
   ]);
   if (!el && !co) return rep({ erreur: "réservé aux élèves" }, 403);
+  // v523 : la photo ne part qu'avec l'accord qui parle aussi des étiquettes (version 3)
+  if (!ac?.accepte || (ac.version || 1) < 3) return rep({ erreur: "accord" }, 403);
   const depuis = new Date(Date.now() - 864e5).toISOString();
   const { count } = await sb.from("ia_log").select("id", { count: "exact", head: true }).eq("email", email).eq("quoi", "etiquette").gte("cree_le", depuis);
   if ((count || 0) >= 40) return rep({ erreur: "plafond" }, 429);

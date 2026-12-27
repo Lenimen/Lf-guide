@@ -1652,6 +1652,12 @@ body[data-role=coach] :is(#co-bj,#co-alertes,#co-jour,#co-revoir,#co-kpi,#co-fil
 .el-d summary>span{min-width:0}.el-d small{display:block;font-size:13px;color:var(--doux);font-weight:400}.el-n button{all:unset;cursor:pointer;font-size:16px;font-weight:600;color:var(--creme);padding:4px 0}.el-n button:hover{text-decoration:underline;text-underline-offset:3px}
 /* v522 */
 .dit520{margin:0 0 14px}.dit520>.bi{padding:0}.ob520{border:0;background:none;color:inherit;font:inherit;padding:4px 0;min-height:36px;cursor:pointer;text-align:left}.ob520 b{text-decoration:underline;text-underline-offset:3px}.ob520-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.ob520-g .nu-l{margin:0;min-width:0}.ob520-g input{width:100%;box-sizing:border-box;height:48px;margin-top:6px;padding:0 12px;border-radius:12px;border:1px solid var(--filet);background:transparent;color:inherit;font:inherit;font-size:18px;font-weight:600}.ob520-t{margin:12px 0;display:grid;gap:4px}.ob520-t b{font-size:20px}
+#qp523{border:1px solid rgba(25,46,51,.16);border-radius:18px;padding:22px;width:min(440px,calc(100vw - 24px));max-height:calc(100dvh - 40px);overflow:auto;box-sizing:border-box;background:#FFFFFF;color:#192E33;--creme:#192E33;--doux:#5E6B69;--filet:rgba(25,46,51,.18);--champ:#FFFFFF}
+body:not(.clair) #qp523{background:#1D343A;color:#EBE3D0;--creme:#EBE3D0;--doux:#B7B09E;--filet:rgba(235,227,208,.2);--champ:#152A2F}
+#qp523::backdrop{background:rgba(12,24,27,.6)}#qp523 h2{font-size:22px;margin:0 0 14px;color:inherit;outline:none}#qp523 p{font-size:14px;color:var(--doux);margin:-6px 0 14px}
+#qp523 .btn{width:100%}#qp523 .nu-o[aria-pressed=true]{border-color:currentColor}.qp-l{margin-top:12px}#qp523 .qp-p{display:block;margin:14px auto 0;min-height:44px;color:var(--doux)}
+.qp-r{margin:14px 0}.qp-r h3{font-size:15px;margin:0 0 6px}.qp-r dl{margin:0}.qp-r dl div{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid var(--filet,rgba(128,128,128,.25))}.qp-r dt{opacity:.75}.qp-r dd{margin:0;font-weight:600;text-align:right}
+.ph-b{display:grid;gap:8px;margin-top:16px}.ph-acc{margin-top:16px}.ph-acc p{font-size:14px;margin:0 0 8px}#sc523{margin-top:22px;padding-top:16px;border-top:1px solid rgba(128,128,128,.25)}
 .st519,.vi519{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;justify-content:space-between}.st519{margin:0 0 12px;padding:10px 14px;border-radius:14px;background:var(--carte);border:1px solid var(--filet);color:var(--creme);font-size:14px}.vi519 span{display:grid;gap:2px;flex:1 1 200px;min-width:0}.vi519 small{font-size:13px;color:var(--doux)}
 .ph519>summary{cursor:pointer;font-size:14px;padding:8px 0}.ph519.ok>summary{display:none}.el-b .el-ob{padding:7px 12px;min-height:34px;font-size:13px;white-space:nowrap}@media(min-width:1100px){.pb-rep{display:none}}
 body[data-role=coach]:not(.clair):not(.apercu) :is(.st519,.vi519){--doux:#B7B09E;--carte:#1D343A;--creme:#EBE3D0;--filet:rgba(235,227,208,.16);color:#EBE3D0}body[data-role=coach]:not(.clair):not(.apercu) .st519 .btn.plein{background:#EBE3D0!important;color:#192E33!important}
@@ -4705,7 +4711,7 @@ function cpJ(c){return Math.round((new Date(c.d+'T12:00:00')-new Date())/864e5)}
 function cpDate(c){var o={day:'numeric',month:'short'},a=new Date(c.d+'T12:00:00');if(c.pr==='mois')return a.toLocaleDateString('fr-BE',{month:'long',year:'numeric'});
   return (c.pr==='approx'?'≈ ':'')+a.toLocaleDateString('fr-BE',o)+(c.f?' – '+new Date(c.f+'T12:00:00').toLocaleDateString('fr-BE',o):'')+' '+a.getFullYear()}
 /* v408 (Leni 16/12) : règle WNBF du pays d'origine ; le pays vient de la nationalité donnée à Leni, rien ne s'affiche si elle n'est pas connue */
-function cp408Pays(c){if(MOI.role!=='eleve'||!/^WNBF/.test(c.fe))return false;var g=(MOI.eleve&&MOI.eleve.reglages)||{},n=sansAcc(String(g.nationalite||(typeof QE_R==='object'&&QE_R&&QE_R.nationalite)||'')),P=[['France',/^franc/],['Belgique',/^belg/],['Suisse',/^suis/],['Italie',/^ital/],['Portugal',/^portug/],['Espagne',/^espagn/],['Allemagne',/^allemand|^allemagne/],['Pays-Bas',/^neerland|^holland|^pays-bas/],['Royaume-Uni',/^brit|^angl|^royaume/]].filter(function(z){return z[1].test(n)})[0];return !!P&&c.p!==P[0]}
+function cp408Pays(c){if(MOI.role!=='eleve'||!/^WNBF/.test(c.fe))return false;var g=(MOI.eleve&&MOI.eleve.reglages)||{},n=sansAcc(String(g.nationalite||(typeof QE_R==='object'&&QE_R&&QE_R.nationalite)||'')),P=[['France',/^franc|^fr$/],['Belgique',/^belg|^be$/],['Suisse',/^suis|^ch$/],['Italie',/^ital/],['Portugal',/^portug/],['Espagne',/^espagn/],['Allemagne',/^allemand|^allemagne/],['Pays-Bas',/^neerland|^holland|^pays-bas/],['Royaume-Uni',/^brit|^angl|^royaume/]].filter(function(z){return z[1].test(n)})[0];return !!P&&c.p!==P[0]}
 function cpAvenir(){var t=jourLocal();return CP.filter(function(c){return (c.f||c.d)>=t})}
 function cpFeOk(c){return CP_FE==='tout'||(CP_FE==='WNBF*'?/^WNBF/.test(c.fe):c.fe===CP_FE)}
 /* v218 (Leni 06/12 : « lorsqu'on rajoute un filtre […] on ne peut pas appuyer dessus pour l'enlever » ; « Partout enlève tous les autres filtres, mais il n'y a pas que des lieux ») : une zone à la fois (retoucher = Partout), contrôle et Pro-qualifier combinables, chacun s'enlève d'un toucher */
@@ -4812,7 +4818,7 @@ function rgConcerne(){return !!(sb&&MOI.role==='eleve'&&MOI.email&&!(MOI.athlete
 function rgCharge(){if(!rgConcerne()){RG=null;return Promise.resolve(null)}
   return sb.from('consentements').select('version,accepte,cree_le').eq('email',MOI.email).eq('objet','sante').order('cree_le',{ascending:false}).limit(1).then(function(r){var d=r&&r.data&&r.data[0];if(r&&r.error)return RG=hlLit('rg',MOI.email);if(d&&d.accepte)hlGarde('rg',d);RG=d||{aucun:1};return RG},function(){RG=null;return null})}
 function rgVerifie(){if(MOI.reserve)return;rgCharge().then(function(e){if(!e)return;var tard=false;try{tard=sessionStorage.getItem('lf-rg-tard')==='1'}catch(x){}
-  var ok=e.accepte&&e.version>=RG_V,retire=e.accepte===false;baskRafraichit(true);if(!ok&&!retire&&!tard)rgOuvre();else if(ok)qeVerifie()})}
+  var ok=e.accepte&&e.version>=RG_V,retire=e.accepte===false;baskRafraichit(true);if(!ok&&!retire&&!tard)rgOuvre();else if(ok){qeVerifie();qpVerifie()}})}
 function rgOuvre(){var o=$('#rg');if(!o)return;$('#rg-c').checked=false;$('#rg-oui').disabled=true;$('#rg-err').hidden=true;aiaRg();o.hidden=false;document.body.classList.add('rg-ouvert')}
 function rgFerme(){$('#rg').hidden=true;document.body.classList.remove('rg-ouvert');var s=RG_SUITE;RG_SUITE=null;if(s)s(!!(RG&&RG.accepte&&RG.version>=RG_V))}
 /* v408 : avant un envoi qui contient des données de santé ; rend true si l'accord existe ou vient d'être donné, false sinon */
@@ -4842,7 +4848,8 @@ var QE=[
   ['objSec','Objectifs secondaires','txt',{opt:1}],['profil','Tu te reconnais dans…','multi',['Lifestyle','Bodybuilding','Performance','Transformation physique','Santé','Remise en forme']],
   ['morpho','Naturellement, sans faire attention, il t\'est plus facile de…','choix',['Prendre du poids','Perdre du poids','Ni l\'un ni l\'autre']],
   ['motivation','À quel point tu es motivé(e) ?','echelle'],['discipline','À quel point tu es discipliné(e) ?','echelle'],
-  ['coachPasse','Déjà suivi(e) par un coach ou un nutritionniste ?','oui',{ph:'Qui, combien de temps, ce qui a marché ou pas'}]]},
+  ['coachPasse','Déjà suivi(e) par un coach ou un nutritionniste ?','oui',{ph:'Qui, combien de temps, ce qui a marché ou pas'}],
+  ['source','Comment tu m\'as connu ?','choix',['Instagram','TikTok','YouTube','Google ou mon site','Un ami','À la salle','Autre'],{opt:1}]]},
  {t:'Ta santé',d:'Ça reste entre toi et Leni. Si tu préfères ne pas l\'écrire, choisis « J\'en parle avec Leni ».',q:[
   ['bless','Blessures ou douleurs','oui',{passe:1,ph:'Où, depuis quand, ce qui fait mal'}],['antec','Antécédents médicaux','oui',{passe:1}],['aller','Allergies ou intolérances','oui',{passe:1}],
   ['medic','Médicaments, alcool, tabac ou autres','oui',{passe:1}],['tca','Relation compliquée avec la nourriture','oui',{passe:1,ph:'Seulement ce que tu veux bien dire : ça aide Leni à bien t\'accompagner'}],
@@ -4895,7 +4902,7 @@ function qeConcerne(){var e=MOI.eleve;return !MOI.reserve&&!!(sb&&MOI.role==='el
 var QE_REVU=false,QE_CAT=[];
 function qeCats(R){var L=(R&&R.photosType==='Compétiteur'&&R.photosCat)||[];return CATS.filter(function(c){return L.indexOf(c[1])>=0}).map(function(c){return c[0]})}
 function qeCatPose(R){var a=phCats().join();QE_CAT=qeCats(R);if(phCats().join()!==a&&$('#su-phb'))phRendu()}
-function qeVerifie(){if(!qeConcerne()||QE_ETAT)return;sb.from('questionnaires').select('reponses,etape,fini_le').eq('email',MOI.email).maybeSingle().then(function(r){var d=r&&r.data;if(r&&r.error)return;if(d&&d.fini_le){QE_ETAT='fini';qeCatPose(d.reponses);if(/^#(accueil|suivi-bilan)?$/.test(location.hash))introAuto();return}
+function qeVerifie(){if(!qeConcerne()||QE_ETAT)return;sb.from('questionnaires').select('reponses,etape,fini_le').eq('email',MOI.email).maybeSingle().then(function(r){var d=r&&r.data;if(r&&r.error)return;if(d&&d.fini_le){QE_ETAT='fini';qeCatPose(d.reponses);qpVerifie();if(/^#(accueil|suivi-bilan)?$/.test(location.hash))introAuto();return}
   QE_R=(d&&d.reponses)||{};QE_I=Math.min((d&&d.etape)||0,QE.length-1);try{var l=JSON.parse(localStorage.getItem('lf-qe-'+MOI.email)||'null');if(l&&l.r&&(!d||(l.i||0)>=QE_I)){QE_R=Object.assign({},QE_R,l.r);QE_I=Math.min(l.i||0,QE.length-1)}}catch(x){}qeOuvre()},function(){})}
 function qeOuvre(){var o=$('#qe');if(!o){o=document.createElement('div');o.id='qe';o.className='qe-fond';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-labelledby','qe-t');document.body.appendChild(o)}
   QE_ETAT='ouvert';o.hidden=false;document.body.classList.add('rg-ouvert');qeRendu()}
@@ -4933,7 +4940,7 @@ function qeFin(){var R=QE_R,pn={email:MOI.email,sexe:R.sexe==='Femme'?'f':'h',na
   var po=qeNum(R.poids),auj=jourLocal();
   var q0=function(r){if(r&&r.error)throw r.error;return r};
   /* v451 : le questionnaire n'est marqué fini qu'une fois le profil, le poids et le jour de bilan enregistrés ; sinon il reste ouvert et l'élève peut renvoyer */
-  return sb.from('profil_nutri').upsert(pn).then(q0).then(function(){if(!(po>30&&po<300))return;return sb.from('mesures').select('id').eq('email',MOI.email).eq('jour',auj).then(function(r){q0(r);if(r&&r.data&&r.data.length)return;return sb.from('mesures').insert({email:MOI.email,jour:auj,poids:po,heure:new Date().toTimeString().slice(0,5)}).then(q0)})}).then(function(){if(R.jourBilan==='Mercredi'||R.jourBilan==='Dimanche'){var jb=R.jourBilan==='Mercredi'?3:0;store('lf-jb:'+MOI.email,String(jb));return sb.from('reglages').upsert({email:MOI.email,jour_bilan:jb,maj_le:new Date().toISOString()}).then(q0)}}).then(function(){return qeSauve(true)}).then(function(){JA.pr=pn;QE_REVU=false;qeCatPose(R);try{localStorage.removeItem('lf-qe-'+MOI.email)}catch(x){}})}
+  return sb.from('profil_nutri').upsert(pn).then(q0).then(function(){if(!(po>30&&po<300))return;return sb.from('mesures').select('id').eq('email',MOI.email).eq('jour',auj).then(function(r){q0(r);if(r&&r.data&&r.data.length)return;return sb.from('mesures').insert({email:MOI.email,jour:auj,poids:po,heure:new Date().toTimeString().slice(0,5)}).then(q0)})}).then(function(){if(R.jourBilan==='Mercredi'||R.jourBilan==='Dimanche'){var jb=R.jourBilan==='Mercredi'?3:0;store('lf-jb:'+MOI.email,String(jb));return sb.from('reglages').upsert({email:MOI.email,jour_bilan:jb,maj_le:new Date().toISOString()}).then(q0)}}).then(function(){return qeSauve(true)}).then(function(){if(R.source)sb.from('petites_reponses').upsert([{email:MOI.email,question:'source',reponse:R.source}]).then(null,function(){});JA.pr=pn;QE_REVU=false;qeCatPose(R);try{localStorage.removeItem('lf-qe-'+MOI.email)}catch(x){}})}
 document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('#qe [data-qk][data-qv],#qe [data-qe]');if(!t)return;
   if(t.hasAttribute('data-qv')){var k=t.getAttribute('data-qk'),v=t.getAttribute('data-qv');if(t.hasAttribute('data-qm')){var a=(QE_R[k]||[]).slice(),i=a.indexOf(v);if(i<0)a.push(v);else a.splice(i,1);QE_R[k]=a;t.classList.toggle('on',i<0);t.setAttribute('aria-pressed',i<0);if(k==='prioMuscles'||k==='photosCat'){var yo=$('.qe-boite').scrollTop;qeRendu();$('.qe-boite').scrollTop=yo;var fo=$$('#qe [data-qk="'+k+'"]').filter(function(z){return z.getAttribute('data-qv')===v})[0];if(fo)fo.focus({preventScroll:true})}}
     else{QE_R[k]=v;var rr=k==='sexe'||k==='photosType'||k==='payeur'||k==='socPays'||t.closest('.qe-q').querySelector('textarea')||v==='Oui';if(rr){var y=$('.qe-boite').scrollTop;qeRendu();$('.qe-boite').scrollTop=y;var ta=v==='Oui'&&$('#qe [data-qk="'+k+'_d"]');if(ta)ta.focus()}else{$$('.qe-c[data-qk="'+k+'"]',t.parentNode).forEach(function(b){b.classList.toggle('on',b===t);b.setAttribute('aria-pressed',b===t)})}}
@@ -4966,16 +4973,16 @@ document.addEventListener('click',function(e){var t=e.target.closest&&e.target.c
 /* Photo de repas hors plan (Leni 03/12) : réduite à 1280 px avant l'envoi */
 document.addEventListener('change',function(e){var i=e.target;if(!i.matches||!i.matches('[data-jaqph]')||!i.files||!i.files[0])return;var fi=i.files[0],n=i.closest('.ja-ph').querySelector('[data-jaqphn]');n.textContent='Préparation…';var im=new Image(),u=URL.createObjectURL(fi);im.onload=function(){var k=Math.min(1,1280/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*k);c.height=Math.round(im.naturalHeight*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(function(b){if(!b){n.textContent='Photo illisible, réessaie';return}JA.qph=b;n.textContent='Photo prête ✓';var qa=i.closest('.ja-qa'),bia=qa&&qa.querySelector('[data-jaia]');if(bia)bia.hidden=false;if(qa&&i.hasAttribute('data-jaqauto'))jaIaRepas(qa)},'image/jpeg',0.82)};im.onerror=function(){URL.revokeObjectURL(u);n.textContent='Photo illisible, réessaie'};im.src=u});
 document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-cqef]');if(!t||!sb)return;sb.storage.from('bilan-photos').createSignedUrl(t.getAttribute('data-cqef'),3600).then(function(r){if(r&&r.data&&r.data.signedUrl)window.open(r.data.signedUrl,'_blank','noopener')})});
-function rgParams(){var c=$('#pa-rg');if(!c)return;var vis=rgConcerne()||(APERCU&&MOI.vrai==='coach'&&MOI.role==='eleve');c.hidden=!vis;if(!vis)return;
+function rgParams(){var c=$('#pa-rg');if(!c)return;var vis=rgConcerne()||(APERCU&&MOI.vrai==='coach'&&MOI.role==='eleve');c.hidden=!vis;if(!vis){scParams();return}
   var d=$('#pa-rg-d'),b=$('#pa-rg-b');if(APERCU&&MOI.vrai==='coach'){d.textContent='Ici, l\'élève voit l\'état de son accord pour ses données de santé et peut le retirer.';b.innerHTML='';return}
   (RG?Promise.resolve(RG):rgCharge()).then(function(e){e=e||{aucun:1};var dt=e.cree_le?new Date(e.cree_le).toLocaleDateString('fr-BE',{day:'numeric',month:'long',year:'numeric'}):'';$('#pa-r-rg').textContent=e.accepte?'Accord donné le '+dt:e.accepte===false?'Accord retiré le '+dt:'Accord pas encore donné';
     if(e.accepte){d.textContent='Tu as accepté le traitement de tes données de santé le '+dt+'. Tu peux retirer ton accord quand tu veux : l\'app arrête alors d\'enregistrer tes données de santé.';b.innerHTML='<button class="btn ghost small" type="button" data-rg="retire">Retirer mon accord</button>'}
     else{d.textContent=(e.accepte===false?'Tu as retiré ton accord le '+dt+'. ':'Tu n\'as pas encore donné ton accord. ')+'Sans accord, rien de ta santé n\'est enregistré dans l\'app.';b.innerHTML='<button class="btn ghost small" type="button" data-rg="lire">Lire et donner mon accord</button>'}
-    b.insertAdjacentHTML('beforeend','<a class="btn ghost small" href="mailto:leni@thelfmethod.com?subject=Mes%20donn%C3%A9es">Demander mes données</a>');aiaParams()})}
+    b.insertAdjacentHTML('beforeend','<a class="btn ghost small" href="mailto:leni@thelfmethod.com?subject=Mes%20donn%C3%A9es">Demander mes données</a>');aiaParams();phParams();scParams()})}
 document.addEventListener('change',function(e){if(e.target.id==='rg-c')$('#rg-oui').disabled=!e.target.checked});
 document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('#rg-oui,#rg-tard,[data-rg]');if(!t)return;
   if(t.id==='rg-tard'){try{sessionStorage.setItem('lf-rg-tard','1')}catch(x){}rgFerme();return}
-  if(t.id==='rg-oui'){if(!$('#rg-c').checked)return;t.disabled=true;rgEcrit(true).then(aiaRgEnvoi).then(function(){rgFerme();rgParams();baskRafraichit();qeVerifie()},function(){t.disabled=false;var m=$('#rg-err');m.textContent='Pas enregistré (connexion ?). Réessaie dans un instant.';m.hidden=false});return}
+  if(t.id==='rg-oui'){if(!$('#rg-c').checked)return;t.disabled=true;rgEcrit(true).then(aiaRgEnvoi).then(function(){rgFerme();rgParams();baskRafraichit();qeVerifie();qpVerifie()},function(){t.disabled=false;var m=$('#rg-err');m.textContent='Pas enregistré (connexion ?). Réessaie dans un instant.';m.hidden=false});return}
   var a=t.getAttribute('data-rg');if(a==='lire'){rgOuvre();return}
   if(a==='retire'){t.disabled=true;rgEcrit(false).then(function(){rgParams();baskRafraichit()},function(){t.disabled=false;toast('Pas enregistré, réessaie')})}});
 /* Messagerie (Leni 28/11, étape 1 : texte + photos). Table messages ; faux élèves seulement avant la bascule (déclencheur).
@@ -7038,17 +7045,15 @@ function jaLigne(x,noms){var ed=JA.ed===x.id,m=Math.round(x.kcal||0)+' kcal · P
       '<button type="button" hidden data-jasave="'+x.id+'"></button><small class="soft ja-auto">Enregistré tout seul. Pour l\'enlever : décoche, ou glisse la ligne vers la gauche.</small></div>':'')}
 /* v197 (Leni 04/12 : « analyse IA de la photo possible et elle rentre les données dans les champs en modifiable ») : « Estimer avec l'IA » dans l'ajout rapide. Accord dédié (consentements objet ia_repas), demandé une fois ; fonction repas-ia (Claude), plafond commun 40/jour avec l'étiquette. Les valeurs remplissent les champs, modifiables avant « Ajouter ». */
 var JAIA=null;
-/* JAIA : version du texte accepté (0 = pas d'accord, 1 = photo seule, 2 = photo et description) */
+/* JAIA : version du texte accepté (0 = pas d'accord, 1 et 2 = anciens textes, 3 = photos de repas et d'étiquettes) */
 function jaIaAccord(){if(JAIA!=null)return Promise.resolve(JAIA);return sb.from('consentements').select('accepte,version').eq('email',MOI.email).eq('objet','ia_repas').order('cree_le',{ascending:false}).limit(1).then(function(r){JAIA=r&&r.data&&r.data[0]&&r.data[0].accepte?+r.data[0].version||1:0;return JAIA},function(){return 0})}
 function jaIaRepas(bx){var t=bx.querySelector('[data-jaiat]');if(!JA.qph){t.textContent='Ajoute d\'abord la photo du repas.';return}
-  t.textContent='…';jaIaAccord().then(function(ok){var ds=$('[data-jaqd]',bx),dv=ds&&ds.value.trim();if(ok>=2||(ok&&!dv)){jaIaLance(bx);return}
-    if(ok){t.innerHTML='<span class="ja-iaacc">Ta description partira à la même IA que ta photo (Claude, d\'Anthropic), pour estimer ce repas. Elle n\'y est pas conservée et ne sert pas à entraîner l\'IA. N\'y écris rien sur ta santé. Pour retirer cet accord, écris à Leni.<span class="ja-edb"><button type="button" class="btn small" data-jaiaok>J\'accepte</button><button type="button" class="btn ghost small" data-jaiaph>Photo seule</button></span></span>';return}
-    t.innerHTML='<span class="ja-iaacc">Ta photo, et la description si tu en écris une, seront envoyées à une IA (Claude, d\'Anthropic) pour estimer les calories et les macros. Elles n\'y sont pas conservées et ne servent pas à entraîner l\'IA. Tu vérifies les valeurs avant d\'ajouter. Pour retirer cet accord, écris à Leni.<span class="ja-edb"><button type="button" class="btn small" data-jaiaok>J\'accepte</button><button type="button" class="btn ghost small" data-jaiano>Non merci</button></span></span>'})}
+  phAccord().then(function(ok){if(ok)jaIaLance(bx);else t.textContent='D\'accord, aucune photo n\'est envoyée à l\'IA.'})}
 /* v505 (Leni 25/12) : description facultative envoyée avec la photo ; jamais enregistrée. Elle peut être écrite avant la photo, ou après une première estimation */
 function jaDesc(bx,lu){var b=bx&&$('[data-jaia]',bx),i=bx&&$('[data-jaqd]',bx);if(!b||!i)return;if(lu!=null)i._lu=lu;var v=i.value.replace(/\s+/g,' ').trim(),neuf=!!v&&v!==i._lu;b.textContent=neuf?'Estimer avec ma description':'Relancer l\'estimation IA';b.classList.toggle('ghost',!neuf)}
 document.addEventListener('input',function(e){var i=e.target;if(!i.matches)return;if(i.matches('[data-jaqd]'))jaDesc(i.closest('.ja-qa'));else if(i.matches('[data-jaq=nom]'))i._ia=0});
-function jaIaLance(bx,seule){var t=bx.querySelector('[data-jaiat]'),b=bx.querySelector('[data-jaia]');t.textContent='Estimation en cours…';if(b)b.disabled=true;
-  var fr=new FileReader();fr.onload=function(){var nm=$('[data-jaq=nom]',bx),ds=$('[data-jaqd]',bx),dv=ds&&!seule&&JAIA>=2?ds.value.replace(/\s+/g,' ').trim():'';
+function jaIaLance(bx){var t=bx.querySelector('[data-jaiat]'),b=bx.querySelector('[data-jaia]');t.textContent='Estimation en cours…';if(b)b.disabled=true;
+  var fr=new FileReader();fr.onload=function(){var nm=$('[data-jaq=nom]',bx),ds=$('[data-jaqd]',bx),dv=ds?ds.value.replace(/\s+/g,' ').trim():'';
     sb.functions.invoke('repas-ia',{body:{image:fr.result,type:'image/jpeg',nom:nm&&!nm._ia?nm.value.trim():'',description:dv}}).then(function(r){if(b)b.disabled=false;jaDesc(bx,dv);var st=r&&r.error&&r.error.context&&r.error.context.status,d=r&&r.data;
       if(st===503){t.textContent='L\'estimation IA n\'est pas encore activée.';return}
       if(st===429){t.textContent='Limite du jour atteinte (40 photos IA).';return}
@@ -7060,10 +7065,7 @@ function jaIaLance(bx,seule){var t=bx.querySelector('[data-jaiat]'),b=bx.querySe
       t.innerHTML='<span class="ja-iaacc">Estimation IA'+(dv?', avec ta description':'')+(d.fiabilite?' (fiabilité '+esc(d.fiabilite)+')':'')+(al?' : '+al+'.':'.')+(d.remarque?' '+esc(d.remarque):'')+' <b>Vérifie et corrige avant d\'ajouter.</b></span>'},function(){if(b)b.disabled=false;t.textContent='Pas de connexion, réessaie.'})};
   fr.onerror=function(){if(b)b.disabled=false;t.textContent='Photo illisible, réessaie.'};fr.readAsDataURL(JA.qph)}
 document.addEventListener('click',function(e){var t=e.target;if(!t.closest)return;var bx=t.closest('.ja-qa');if(!bx)return;
-  if(t.closest('[data-jaia]')){jaIaRepas(bx);return}
-  if(t.closest('[data-jaiaph]')){jaIaLance(bx,1);return}
-  if(t.closest('[data-jaiano]')){bx.querySelector('[data-jaiat]').textContent='D\'accord, aucune photo n\'est envoyée à l\'IA.';return}
-  if(t.closest('[data-jaiaok]')){var z=bx.querySelector('[data-jaiat]');z.textContent='Enregistrement de ton accord…';sb.from('consentements').insert({email:MOI.email,objet:'ia_repas',version:2,accepte:true,agent:(navigator.userAgent||'').slice(0,200)}).then(function(r){if(r&&r.error){z.textContent='Accord pas enregistré, réessaie.';return}JAIA=2;jaIaLance(bx)},function(){z.textContent='Accord pas enregistré, réessaie.'})}});
+  if(t.closest('[data-jaia]')){jaIaRepas(bx);return}});
 function jaRapide(n){return '<div class="ja-ed ja-qa"><b>Ajout rapide</b><p class="soft" style="margin:2px 0 8px;font-size:13px">Les calories et macros directement, sans créer d\'aliment (resto, plat estimé).</p><label class="q"><span>Nom</span><input type="text" data-jaq="nom" placeholder="ex. Resto"></label><div class="ja-4">'+
   ['kcal','p','g','l'].map(function(k){return '<label class="q"><span>'+(k==='kcal'?'kcal':k.toUpperCase())+'</span><input type="text" inputmode="decimal" data-jaq="'+k+'"></label>'}).join('')+'</div><div class="ja-2"><label class="q"><span>Dont saturées (g)</span><input type="text" inputmode="decimal" data-jaq="ags" placeholder="facultatif"></label><label class="q"><span>Dont sucres (g)</span><input type="text" inputmode="decimal" data-jaq="su" placeholder="facultatif"></label><label class="q"><span>Fibres (g)</span><input type="text" inputmode="decimal" data-jaq="fib" placeholder="facultatif"></label></div><div class="ja-ph"><label class="btn small">Photo + estimation IA<input type="file" accept="image/*" data-jaqph data-jaqauto hidden></label><label class="btn ghost small">Photo du repas<input type="file" accept="image/*" data-jaqph hidden></label><small class="soft" data-jaqphn>'+(JA.qph?'Photo prête ✓':'« Photo du repas » : vue par Leni seul.')+'</small></div><label class="q ja-desc"><span>Décris ton repas <small class="soft">(facultatif, pour une estimation plus juste)</small></span><textarea data-jaqd rows="2" maxlength="300" placeholder="Ex. 200 g de poulet, cuit à l\'huile d\'olive"></textarea><small class="soft">Envoyé à l\'IA avec la photo, pas gardé. Rien sur ta santé.</small></label><div class="ja-ia"><button type="button" class="btn small ghost" data-jaia'+(JA.qph?'':' hidden')+'>Relancer l\'estimation IA</button><small class="soft" data-jaiat></small></div><div class="ja-edb"><button type="button" class="btn small" data-jaqok="'+esc(n)+'">Ajouter</button><button type="button" class="btn ghost small" data-jaqa="'+esc(n)+'">Annuler</button></div></div>'}
 function jaDupForm(n,noms){var j=jaJour(),d=new Date(j+'T12:00:00');d.setDate(d.getDate()+1);var dm=d.toISOString().slice(0,10);
@@ -7200,10 +7202,12 @@ function jaScan(){var v=$('#ja-video'),z=$('#ja-scan');z.hidden=false;v.hidden=f
 function jaEtiImage(file,cb){var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var sc=Math.min(1,1600/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);c.getContext('2d').drawImage(im,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',0.85))};im.onerror=function(){cb(null)};im.src=r.result};r.readAsDataURL(file)}
 function jaEtiForm(d){var v=d.v||{},ch=[['kcal','kcal'],['p','Protéines'],['g','Glucides'],['l','Lipides'],['ags','Dont saturées'],['su','Dont sucres'],['fib','Fibres'],['sel','Sel']];JA.eti=d;
   return '<div class="ja-ed" id="ja-eti"><b>Valeurs lues pour 100 g</b><p class="soft" style="margin:2px 0 8px;font-size:12px">Vérifie et corrige si besoin avant d\'ajouter.</p><label class="q"><span>Nom</span><input type="text" data-jeti="nom" placeholder="Nom du produit" value="'+esc(jaNomOk(d.nom))+'"></label><div class="ja-2">'+ch.map(function(c){return '<label class="q"><span>'+c[1]+'</span><input type="text" inputmode="decimal" data-jeti="'+c[0]+'" value="'+(v[c[0]]==null?'':nb(v[c[0]],1))+'"></label>'}).join('')+'</div>'+(Object.keys(v).length>ch.filter(function(c){return v[c[0]]!=null}).length?'<small class="soft">+ '+(Object.keys(v).length-ch.filter(function(c){return v[c[0]]!=null}).length)+' autres valeurs lues (vitamines, minéraux…)</small>':'')+'<div class="ja-edb"><button type="button" class="btn small" id="ja-eti-ok">Utiliser</button></div></div>'}
-function jaEtiLit(file){if(!file)return;var z=$('#ja-scan');jaScanStop();z.hidden=false;var vd=$('#ja-video');if(vd)vd.hidden=true;$('#ja-scan-t').textContent='Lecture de l\'étiquette…';
+function jaEtiLit(file){if(!file)return;phAccord().then(function(ok){if(ok)jaEtiEnvoi(file);else toast('D\'accord, aucune photo n\'est envoyée à l\'IA.')})}
+function jaEtiEnvoi(file){var z=$('#ja-scan');jaScanStop();z.hidden=false;var vd=$('#ja-video');if(vd)vd.hidden=true;$('#ja-scan-t').textContent='Lecture de l\'étiquette…';
   jaEtiImage(file,function(u){if(!u){$('#ja-scan-t').textContent='Photo illisible, réessaie.';return}
     sb.functions.invoke('etiquette',{body:{image:u,type:'image/jpeg'}}).then(function(r){var st=r&&r.error&&r.error.context&&r.error.context.status,d=r&&r.data;
       if(st===503){$('#ja-scan-t').textContent='La lecture d\'étiquette n\'est pas encore activée. Utilise l\'ajout rapide.';return}
+      if(st===403){JAIA=null;$('#ja-scan-t').textContent='Accord IA introuvable, réessaie.';return}
       if(st===429){$('#ja-scan-t').textContent='Limite du jour atteinte (40 photos). Utilise l\'ajout rapide.';return}
       if(!d||!d.ok){$('#ja-scan-t').textContent='Je n\'arrive pas à lire cette étiquette. Reprends la photo bien à plat, tableau entier, sans reflet.';return}
       z.hidden=true;if(vd)vd.hidden=false;$('#ja-res').innerHTML=jaEtiForm(d)})})}
@@ -8450,7 +8454,7 @@ function aideMaj(){var b=$('#aide-b');if(!b)return;var k=vueCle();b.hidden=!(AST
 /* Intro lancée une fois toute seule à la première ouverture (élève, pas déjà faite) */
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href="#visite"]');if(!a)return;e.preventDefault();if(location.hash!=='#accueil')location.hash='#accueil';setTimeout(function(){try{vsDemarre()}catch(x){}},450)});
 /* élève suivi : pas avant la fin du consentement et du questionnaire, sinon la visite partait derrière, avec les étapes d'un élève sans suivi */
-function introAuto(){if(VS||MOI.role!=='eleve'||!aAcces()||done.tuto||store('lf-intro')||(navigator.webdriver&&!window.LF_TEST_AST)||document.body.classList.contains('rg-ouvert')||(MOI.eleve&&MOI.eleve.bascule&&!suiviOk())||(qeConcerne()&&QE_ETAT!=='fini'))return false;store('lf-intro',1);vsDemarre();return true}
+function introAuto(){if(VS||MOI.role!=='eleve'||!aAcces()||done.tuto||store('lf-intro')||(navigator.webdriver&&!window.LF_TEST_AST)||document.body.classList.contains('rg-ouvert')||(MOI.eleve&&MOI.eleve.bascule&&!suiviOk())||(qeConcerne()&&QE_ETAT!=='fini')||(qpConcerne()&&!QP.vu&&!navigator.webdriver))return false;store('lf-intro',1);vsDemarre();return true}
 function astuceVue(k,tout){
   if(VS||!k||!ASTUCES[k]||!aAcces()||MOI.role==='coach'||(!tout&&navigator.webdriver&&!window.LF_TEST_AST))return false;
   if(/^suivi-/.test(k)&&!(typeof suiviOk==='function'&&suiviOk()))return false;
@@ -9859,6 +9863,7 @@ function cycleLigne(cy,n){if(!cy||(!cy.freq&&!cy.rythme&&cy.mode!=='rotation'))r
 /* onglet Fiche, puis contrat et facturation */
 function cppFiche(){cppFicheRendu();if(typeof ctCharge==='function')essaie(function(){ctCharge();ctPose();facPose()})}
 function cppFicheRendu(){cppFicheMaj();
+  essaieMuet(qpCoach);
   essaieMuet(pubMaj);
   essaieMuet(cppSlots);
   essaie(function(){var x=cppX(),p=CPP.node&&$('[data-cpp-p=fiche]',CPP.node);if(p&&x&&!$('.b12-h',p))p.insertAdjacentHTML('beforeend',cppHistorique(x))});
@@ -14450,6 +14455,75 @@ function exbLit(){var B={},T={},P={};(BQ||[]).forEach(function(b){P[exN0(b.n)]=1
 function exaBq(){var X={};EXA_L.forEach(function(p){if(!p||p.type!=='entrainement'||p.actif===false)return;var V={};((p.contenu&&p.contenu.jours)||[]).forEach(function(j){(j.exos||[]).forEach(function(e){V[exN0(e.n)]=1})});Object.keys(V).forEach(function(k){if(EXB520[k]&&V[EXB520[k]])X[k]=1})});
   Object.keys(EXA).forEach(function(k){var n=EXA[k];if(EXB520[n]&&!X[n])EXA[k]=EXB520[n]});
   Object.keys(EXB520).forEach(function(k){if(!X[k]&&!Object.prototype.hasOwnProperty.call(EXA,k))EXA[k]=EXB520[k]})}
+/* ===== v523 (Leni 27/12/2026) : petit questionnaire d'entrée =====
+   Une question à la fois, seulement celles qui concernent l'élève et qui n'ont pas de réponse. Une question ajoutée plus tard revient seule. « Plus tard » : au prochain bilan. Ne bloque jamais.
+   Réponses dans la table petites_reponses (jamais « questionnaires » : la reprise Fitbrothers serait sautée). QP_OUVERT : ouvert à tous les élèves (Leni 27/12, « Oui, et montre-les »). */
+var QP_OUVERT=true,QP={r:null,en:0,vu:0};
+var QP_Q=[
+  {id:'source',t:'Comment tu m\'as connu ?',c:['Instagram','TikTok','YouTube','Google ou mon site','Un ami','À la salle','Autre'],libre:'Autre'},
+  {id:'compet',t:'Tu veux monter sur scène un jour ?',c:['Oui, c\'est mon but','Peut-être','Non'],si:function(){return qpAnc()&&!athElEst()&&!qpAnnee()}},
+  {id:'compet_annee',t:'Tu viserais quelle année ?',c:['2027','2028','2029 ou après','Je sais pas encore'],si:function(){return qpScene()&&!qpAnnee()}},
+  {id:'compet_cat',t:'Dans quelle catégorie ?',c:['Men\'s Physique','Classic Physique','Bodybuilding','Bikini','Je sais pas encore'],si:function(){return qpScene()&&!((MOI.eleve.categories||[]).length)}},
+  {id:'pays',t:'Ta nationalité, et le pays où tu vis ?',d:'Les règles des fédérations changent selon le pays.',txt:[['nationalite','Ta nationalité','Ex. française, belge'],['residence','Le pays où tu vis','Ex. France, Belgique']],si:function(){var g=qpRg();return qpAnc()&&(athElEst()||/^Oui/.test(QP.r.compet||''))&&!(g.nationalite&&g.residence)}}];
+function qpRg(){return (MOI.eleve&&MOI.eleve.reglages)||{}}
+function qpAnc(){return !!(MOI.eleve&&(MOI.eleve.qe_ancien||MOI.eleve.test))}
+function qpScene(){return qpAnc()&&(athElEst()||/^(Oui|Peut)/.test(QP.r.compet||''))}
+function qpAnnee(){var o=qpRg().objectif||{};return !!(o.date||o.show||/20[2-4]\d/.test(o.titre||''))}
+function qpReste(){return QP_Q.filter(function(q){return QP.r[q.id]==null&&(!q.si||q.si())})}
+function qpConcerne(){var e=MOI.eleve;return !!(sb&&MOI.role==='eleve'&&!APERCU&&!MOI.athlete&&!MOI.reserve&&MOI.email&&e&&(e.test||(QP_OUVERT&&e.bascule))&&suiviOk()&&(!qeConcerne()||QE_ETAT==='fini'))}
+/* prochain jour de bilan, jamais le jour même */
+function qpProch(){var d=jourLocal(),n=((jbJour()-new Date(d+'T12:00:00').getDay()+7)%7)||7;return jPlus(d,n)}
+function qpVerifie(){if(QP.en||!qpConcerne()||(navigator.webdriver&&!window.LF_TEST_QP))return;var fin=function(){QP.vu=1;essaieMuet(introAuto)};var t=store('lf-qp-tard:'+MOI.email);if(t&&jourLocal()<t)return fin();QP.en=1;var em=MOI.email;
+  /* table absente ou réseau coupé : on ne montre rien, on réessaie à la prochaine ouverture */
+  sb.from('petites_reponses').select('question,reponse').eq('email',em).then(function(r){QP.en=0;if(em!==MOI.email)return;if(!r||r.error||!Array.isArray(r.data))return fin();QP.r={};r.data.forEach(function(x){QP.r[x.question]=x.reponse});if(QE_R&&QE_R.source&&QP.r.source==null)QP.r.source=QE_R.source;
+    if(qpReste().length&&!/^#seance/.test(location.hash)&&!$('dialog[open]')&&!document.body.classList.contains('rg-ouvert'))qpOuvre();else if(!qpReste().length)fin()},function(){QP.en=0})}
+function qpOuvre(){var d=$('#qp523');if(!d){d=document.createElement('dialog');d.id='qp523';d.setAttribute('aria-labelledby','qp523-t');document.body.appendChild(d);
+    d.addEventListener('cancel',function(e){e.preventDefault();qpPlus()});d.addEventListener('click',qpClic)}
+  document.body.classList.add('rg-ouvert');qpRendu();if(!d.open)d.showModal();var t=$('h2',d);t.tabIndex=-1;t.focus()}
+function qpFerme(){var d=$('#qp523');if(d&&d.open)d.close();document.body.classList.remove('rg-ouvert');QP.vu=1;setTimeout(function(){essaieMuet(introAuto)},300)}
+function qpPlus(){store('lf-qp-tard:'+MOI.email,qpProch());qpFerme()}
+function qpRendu(){var d=$('#qp523'),q=qpReste()[0];if(!q){d.innerHTML='<h2 id="qp523-t">Merci, c\'est noté</h2><p class="soft">Leni voit tes réponses dans ta fiche.</p><button type="button" class="btn" data-qp-fin>Continuer</button>';return}
+  d.setAttribute('data-q',q.id);
+  d.innerHTML='<h2 id="qp523-t">'+esc(q.t)+'</h2>'+(q.d?'<p class="soft">'+esc(q.d)+'</p>':'')+
+    (q.c?'<div class="qp-c">'+q.c.map(function(c){return '<button type="button" class="nu-o" data-qp-c="'+esc(c)+'"><b>'+esc(c)+'</b></button>'}).join('')+'</div><div class="qp-l" hidden><label class="nu-l">Précise<input type="text" maxlength="120" data-qp-l></label><button type="button" class="btn" data-qp-ok>Valider</button></div>':
+     q.txt.map(function(z){return '<label class="nu-l">'+esc(z[1])+'<input type="text" maxlength="60" data-qp-t="'+z[0]+'" placeholder="'+esc(z[2])+'" value="'+esc(qpRg()[z[0]]||'')+'"></label>'}).join('')+'<button type="button" class="btn" data-qp-ok>Valider</button>')+
+    '<button type="button" class="lien qp-p" data-qp-plus>Plus tard</button>'}
+function qpEcrit(L){var d=$('#qp523');$$('button',d).forEach(function(b){b.disabled=true});
+  return sb.from('petites_reponses').upsert(L.map(function(x){return {email:MOI.email,question:x[0],reponse:x[1],quand:new Date().toISOString()}})).then(function(r){if(r&&r.error)throw r.error;L.forEach(function(x){QP.r[x[0]]=x[1]});qpRendu();var t=$('h2',d);t.tabIndex=-1;t.focus({preventScroll:true})})
+    .then(null,function(){$$('button',d).forEach(function(b){b.disabled=false});toast('Pas enregistré (connexion ?). Réessaie dans un instant.')})}
+function qpClic(e){var b=e.target.closest&&e.target.closest('button'),d=$('#qp523');if(!b)return;var q=QP_Q.filter(function(z){return z.id===d.getAttribute('data-q')})[0];
+  if(b.hasAttribute('data-qp-plus'))return qpPlus();if(b.hasAttribute('data-qp-fin'))return qpFerme();
+  if(b.hasAttribute('data-qp-c')){var c=b.getAttribute('data-qp-c');if(q.libre===c){$$('[data-qp-c]',d).forEach(function(z){z.setAttribute('aria-pressed',String(z===b))});var l=$('.qp-l',d);l.hidden=false;$('input',l).focus();return}return qpEcrit([[q.id,c]])}
+  if(b.hasAttribute('data-qp-ok')){if(q.c){var v=$('[data-qp-l]',d).value.trim();if(!v){toast('Écris un mot');return}return qpEcrit([[q.id,v]])}
+    var T=$$('[data-qp-t]',d).map(function(i){return [i.getAttribute('data-qp-t'),i.value.trim()]});if(T.some(function(z){return !z[1]})){toast('Remplis les deux');return}return qpEcrit(T.concat([[q.id,'ok']]))}}
+/* coach : ses réponses, dans Infos et départ */
+var QP_N={source:'Connu par',compet:'Monter sur scène',compet_annee:'Année visée',compet_cat:'Catégorie visée',nationalite:'Nationalité',residence:'Pays'};
+function qpCoach(){var n=CPP.node,x=cppX();if(!n||!x||MOI.role!=='coach'||!sb)return;var p=$('[data-cpp-p=fiche] .cpf-r',n);if(!p||$('.qp-r[data-em="'+x.email+'"]',n))return;var o=document.createElement('div');o.className='qp-r';o.setAttribute('data-em',x.email);o.hidden=true;p.after(o);
+  sb.from('petites_reponses').select('question,reponse').eq('email',x.email).then(function(r){var L=((r&&!r.error&&r.data)||[]).filter(function(z){return QP_N[z.question]&&z.reponse!=='connu'});if(!L.length)return;o.hidden=false;o.innerHTML='<h3>Ses réponses d\'entrée</h3><dl>'+Object.keys(QP_N).map(function(k){var z=L.filter(function(y){return y.question===k})[0];return z?'<div><dt>'+QP_N[k]+'</dt><dd>'+esc(z.reponse)+'</dd></div>':''}).join('')+'</dl>'},function(){})}
+
+/* ===== v523 (Leni 27/12/2026, « Oui, valide les textes ») : un seul accord pour les photos de repas et d'étiquettes =====
+   Texte 3 du consentement « ia_repas ». Demandé avant la première photo, une fois ; retiré dans Paramètres > Mes données. */
+var PHA_V=3;
+function phAccord(){return jaIaAccord().then(function(v){if(v>=PHA_V)return true;return new Promise(function(ok){var fait=0,fin=function(x){if(fait)return;fait=1;ok(x);if(d.open)d.close()};
+  var d=fen395('<h2 id="ph523-t">Lire ta photo avec l\'IA</h2><p>Ta photo, et la description si tu en écris une, partent à l\'IA Claude, de la société américaine Anthropic, pour lire l\'étiquette ou estimer le repas. Elle ne sert pas à entraîner l\'IA. Anthropic l\'efface sous 30 jours, sauf si la loi ou un contrôle d\'abus l\'oblige à la garder plus longtemps. Tu vérifies les valeurs avant de les ajouter. Tu peux retirer cet accord dans Paramètres.</p><div class="ph-b"><button type="button" class="btn" data-ph-oui>J\'accepte</button><button type="button" class="btn ghost" data-ph-non>Non merci</button></div>');
+  d.setAttribute('aria-labelledby','ph523-t');d.addEventListener('close',function(){fin(false)},{once:true});
+  $('[data-ph-non]',d).addEventListener('click',function(){fin(false)});
+  $('[data-ph-oui]',d).addEventListener('click',function(e){var b=e.currentTarget;b.disabled=true;phEcrit(true).then(function(){fin(true)},function(){b.disabled=false;toast('Accord pas enregistré, réessaie.')})})})})}
+function phEcrit(oui){return sb.from('consentements').insert({email:MOI.email,objet:'ia_repas',version:PHA_V,accepte:oui,agent:(navigator.userAgent||'').slice(0,200)}).then(function(r){if(r&&r.error)throw r.error;JAIA=oui?PHA_V:0})}
+/* Paramètres > Mes données : l'accord en cours et son retrait */
+function phParams(){var b=$('#pa-rg-b'),o=$('#pa-rg .ph-acc');if(o)o.remove();if(!b||!sb||APERCU||MOI.role!=='eleve')return;jaIaAccord().then(function(v){var z=$('#pa-rg .ph-acc');if(z)z.remove();if(!v||MOI.role!=='eleve')return;
+  b.insertAdjacentHTML('afterend','<div class="ph-acc"><p>Tes photos de repas et d\'étiquettes peuvent être lues par l\'IA.</p><button type="button" class="btn ghost small" data-ph-retire>Retirer cet accord</button></div>')})}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-ph-retire]');if(!b)return;b.disabled=true;phEcrit(false).then(function(){phParams();toast('Accord retiré')},function(){b.disabled=false;toast('Pas enregistré, réessaie')})});
+/* ===== v523 : « Supprimer mon compte » (Paramètres > Mes données) =====
+   L'accès se ferme tout de suite, Leni reçoit la demande, rien ne s'efface seul. */
+var SC_OUVERT=true;
+function scParams(){var c=$('#pa-rg'),o=$('#sc523');if(o)o.remove();if(!c||!SC_OUVERT||!sb||APERCU||!MOI.email||MOI.role!=='eleve')return;c.hidden=false;c.insertAdjacentHTML('beforeend','<div id="sc523"><button type="button" class="btn ghost small" data-scm>Supprimer mon compte</button></div>')}
+document.addEventListener('click',function(e){if(!(e.target.closest&&e.target.closest('[data-scm]')))return;
+  var d=fen395('<h2 id="sc523-t">Supprimer mon compte</h2><p>Ton accès se ferme tout de suite. Tes données de suivi, tes photos et tes messages sont effacés sous 30 jours, et tu reçois un e-mail quand c\'est fait. On garde seulement tes factures et la preuve de tes accords, parce que la loi le demande ou pour pouvoir les prouver.</p><p>Ton contrat et tes paiements en cours ne s\'arrêtent pas : pour ça, écris à Leni.</p><div class="ph-b"><button type="button" class="btn sc-o" data-scm-oui>Supprimer mon compte</button><button type="button" class="btn ghost" data-nu-ferme>Annuler</button></div>');d.setAttribute('aria-labelledby','sc523-t');
+  $('[data-scm-oui]',d).addEventListener('click',function(ev){var b=ev.currentTarget;b.disabled=true;b.textContent='Un instant…';
+    sb.rpc('lf_supprime_compte').then(function(r){if(r&&r.error)throw r.error;var fin=function(){pqGarde(null);hlEfface();hlRend();MOI={role:'visiteur',email:null,eleve:null};['#bikini-body','#fiche-body'].forEach(function(k){var z=$(k);if(z)z.dataset.ok=''});location.hash='#accueil';appliquerRole();
+        fen395('<h2>C\'est demandé</h2><p>Ton accès est fermé et Leni a reçu ta demande. Tu reçois un e-mail quand tes données sont effacées.</p><div class="ph-b"><button type="button" class="btn" data-nu-ferme>Fermer</button></div>')};return sb.auth.signOut({scope:'local'}).then(fin,fin)})
+      .then(null,function(){b.disabled=false;b.textContent='Supprimer mon compte';toast('Demande pas envoyée (connexion ?). Réessaie, ou écris à leni@thelfmethod.com.',6000)})})});
 </script>
 <!--shell-->
 </body>
