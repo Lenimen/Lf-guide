@@ -32,10 +32,10 @@
       b.innerHTML = '<h3>Pas, sommeil, poids, cœur et calories tout seuls</h3><p class="soft" style="font-size:14px">' +
         (e.connecte
           ? (e.dernier ? 'Dernier envoi : ' + quand(e.dernier) + '. ' : '') + 'L\'app lit Apple Santé toute seule et met ta journée à jour, ici et sur le web. S\'il manque une donnée : Réglages › Santé › Accès aux données et appareils › LF Coaching.'
-          : 'L\'app lit dans Apple Santé tes pas, ton sommeil, ton poids, ta fréquence cardiaque au repos, ta variabilité cardiaque et tes calories actives. Elle les lit plusieurs fois par jour, même fermée, et envoie seulement la valeur du jour à Leni. Elle n\'écrit rien dans Apple Santé et rien ne sert à de la publicité. C\'est facultatif.') +
+          : 'L\'app va lire dans Apple Santé tes pas, ton sommeil, ton poids, ta fréquence cardiaque au repos, ta variabilité cardiaque et tes calories actives. Elle les lit plusieurs fois par jour, même fermée, et envoie seulement la valeur du jour à Leni. Elle n\'écrit rien dans Apple Santé. C\'est facultatif.') +
         '</p><div class="row">' + (e.connecte
           ? '<button type="button" class="btn small" data-natif-sante="sync">Mettre à jour maintenant</button><button type="button" class="btn ghost small" data-natif-sante="stop">Déconnecter</button>'
-          : '<button type="button" class="btn small" data-natif-sante="go">Connecter Apple Santé</button>') + '</div>' +
+          : '<button type="button" class="btn small" data-natif-sante="go">Continuer</button>') + '</div>' +
         (e.connecte ? '' : '<p class="soft" style="font-size:12px">Tu utilisais le raccourci « LF Santé » ? Supprime son automatisation après la connexion, elle ne sert plus.</p>');
     });
   }
