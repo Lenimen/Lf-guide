@@ -51,5 +51,7 @@ jobs:
               -allowProvisioningUpdates -authenticationKeyPath "$CLE" -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID"
           }
           exporte export
-          cd "$RUNNER_TEMP/export" && unzip -q ./*.ipa && codesign -d --entitlements - --xml Payload/App.app | grep -q com.apple.developer.healthkit.background-delivery || { echo "Apple Santé absent de la version signée"; exit 1; }
+          cd "$RUNNER_TEMP/export" && unzip -q ./*.ipa && codesign -d --entitlements - --xml Payload/App.app > droits.xml
+          grep -q com.apple.developer.healthkit.background-delivery droits.xml || { echo "Apple Santé absent de la version signée"; exit 1; }
+          grep -q "<key>aps-environment</key><string>production</string>" <(tr -d '\n\t' < droits.xml) || { echo "Notifications absentes de la version signée"; exit 1; }
           cd "$GITHUB_WORKSPACE/ios-app" && exporte upload
