@@ -5475,7 +5475,12 @@ document.addEventListener('click',function(e){if(e.target.closest&&e.target.clos
   document.addEventListener('pointercancel',function(){if(G){G.g.classList.remove('glisse');G=null}},true)})();
 new MutationObserver(function(){if(document.querySelector('.seg:not([style])'))segMaj();$$('.su-n5[data-haut]:not([data-h])').forEach(function(g){g.setAttribute('data-h','1');var i=document.createElement('i');i.className='n5-h';i.textContent=g.getAttribute('data-haut');g.appendChild(i)})}).observe(document.body,{childList:true,subtree:true});
 /* Les questions « (photo) » du modèle sont remplacées par la grille des poses (un champ fichier générique n'était jamais envoyé) */
+var COURB520='Muscle encore courbaturé à la séance suivante (facultatif)';
+/* v520 (Leni 27/12) : tour de taille demandé toutes les 2 semaines. Rend {d: jour du dernier, du: vrai s'il est à refaire} ; 13 jours, pour un bilan rempli la veille */
+function taille520(M){var d='';(M||[]).forEach(function(m){var j=String(m.jour||'').slice(0,10);if(+m.taille>0&&j>d)d=j});return {d:d,du:!d||bmMoi()||d<=jourLocal(-13)}}
 function suQsFiltre(Q,av){var L=(Q||[]).filter(function(q){return !/\(photo\)/.test(q)&&(av||!/digestion|faim|satiété|fc repos/i.test(q))});
+  /* v520 (Leni 27/12, « oui ») : une question sur les courbatures, pour tous les bilans, avant les réponses écrites ; elle dit s'il faut monter ou baisser le volume */
+  if(L.length&&!L.some(function(q){return /courbatur/i.test(q)})){var c=-1;L.forEach(function(q,k){if(c<0&&/^(en une phrase|ce qui|ce que|une question)/i.test(q))c=k});L.splice(c<0?L.length:c,0,COURB520)}
   /* pas, faim, congestion et repas non traqués : ajoutés d'office après les séances (Leni peut retirer les pas élève par élève) */
   if(!L.some(function(q){return /^séances/i.test(q)})||L.some(function(q){return /pas par|nombre de pas|^pas\b/i.test(q)}))return L;
   var i=-1;L.forEach(function(q,k){if(/^séances/i.test(q))i=k});L.splice(i>=0?i+1:Math.min(1,L.length),0,'Pas par jour en moyenne');
@@ -6252,9 +6257,10 @@ function suiviDessine(){sbEcoute();assEleve();if(!JB_C&&MOI.role==='eleve'){JB_C
     pe=alPe(pe,MOI.eleve);/* après la copie hors ligne, qui garde le programme entier */
     var qv=rgQuestions(suQsFiltre(mo.questions,suOpt('qs'))),qs=qv.filter(function(q){return !/\(vidéo\)/.test(q)});POSV.on=athEst(MOI.eleve)||qv.length>qs.length;posvLu(ex);PH_DEM=(mo.questions||[]).some(function(q){return /\(photo\)/.test(q)});PH_PREPA=(mo.questions||[]).some(function(q){return /posing/i.test(q)});
     var dB=jourLocal(-6),jS={};SLx.forEach(function(x){if(String(x.jour).slice(0,10)>=dB)jS[String(x.jour).slice(0,10)]=1});var nPrev=((pe&&pe.contenu&&pe.contenu.jours)||[]).length,seB=Object.keys(jS).length?Object.keys(jS).length+(nPrev?' / '+nPrev:''):'',pB=me.filter(function(x){return x.poids&&String(x.jour).slice(0,10)>=dB}),moyB=pB.length?pB.reduce(function(a,x){return a+(+x.poids)},0)/pB.length:null;
+    var tt520=taille520(me),ic520=qs.indexOf(COURB520);/* clé à part : un brouillon commencé avant la v520 garde ses réponses à leur place */
     var champ=function(q,i){var t=/^mensurations/i.test(q)?'mens':/\(1-5\)/.test(q)?'n5':(/\((photo|vidéo)\)/.test(q)?'f':(/\((kg|%)\)|séances|pas par|minutes/i.test(q)?'nb':'tx'));
-      return '<label class="q" data-sq="'+i+'" data-t="'+t+'"'+(/^libido|nourriture|\(facultatif\)/i.test(q)?' data-opt="1"':'')+'><span>'+esc(q.replace(/\s*\((1-5|photo|vidéo)\)/,''))+'</span>'+
-        (t==='mens'?'<div class="su-mens">'+MENS_C.map(function(c){return '<label><small>'+c[1]+'</small><input type="text" inputmode="decimal" data-mm="'+c[0]+'" data-ml="'+c[1]+'" placeholder="'+c[2]+'" aria-label="'+c[1]+' en cm"></label>'}).join('')+'</div><small class="soft" style="display:block;font-size:12px;margin-top:4px">Facultatif. Au mètre ruban, le matin à jeun. Le guide te montre où mesurer.</small>':t==='n5'?'<div class="su-n5'+(/faim|stress|digestion/i.test(q)?' inv':'')+'" data-bas="'+(/^libido/i.test(q)?'basse':/nourriture/i.test(q)?'difficile':'faible')+'" data-haut="'+(/^libido/i.test(q)?'haute':/nourriture/i.test(q)?'sereine':'élevé')+'">'+[1,2,3,4,5].map(function(n){return '<button type="button" data-n5="'+n+'">'+n+'</button>'}).join('')+'</div>'+(/^libido|nourriture/i.test(q)?'<small class="soft" style="display:block;font-size:12px;margin-top:4px">Facultatif, vu par Leni seul.</small>':''):t==='f'?'<input type="file" accept="'+(/vidéo/.test(q)?'video/*':'image/*')+'" multiple>':t==='nb'?(/^poids/i.test(q)&&moyB?'<input type="text" inputmode="decimal" value="'+String(Math.round(moyB*10)/10).replace('.',',')+'"><small class="soft" style="display:block;font-size:12px;margin-top:4px">'+(pB.length>1?'Moyenne de tes '+pB.length+' pesées des 7 derniers jours, calculée toute seule.':'Ta seule pesée des 7 derniers jours. Tu peux corriger.')+'</small>':(/^séances/i.test(q)&&seB?'<input type="text" inputmode="decimal" value="'+seB+'"><small class="soft" style="display:block;font-size:12px;margin-top:4px">Compté tout seul depuis ton carnet (7 derniers jours).</small>':'<input type="text" inputmode="decimal" placeholder="'+(/^séances/i.test(q)?'Ex. 4 / 5':/%/.test(q)?'Ex. 90':/pas/i.test(q)?'Ex. 9000':/minutes/i.test(q)?'Ex. 30':'Ex. 79,2')+'">')):'<textarea maxlength="600"></textarea>')+'</label>'};
+      return '<label class="q" data-sq="'+(i===ic520?'courb':ic520>=0&&i>ic520?i-1:i)+'" data-t="'+t+'"'+(/^libido|nourriture|\(facultatif\)/i.test(q)||(t==='mens'&&!tt520.du)?' data-opt="1"':'')+'><span>'+esc(q.replace(/\s*\((1-5|photo|vidéo)\)/,''))+'</span>'+
+        (t==='mens'?'<div class="su-mens">'+MENS_C.map(function(c){var n=c[0]==='taille'?'Tour de taille':c[1];return '<label><small>'+n+'</small><input type="text" inputmode="decimal" data-mm="'+c[0]+'" data-ml="'+c[1]+'" placeholder="'+c[2]+'" aria-label="'+n+' en cm"></label>'}).join('')+'</div><small class="soft" style="display:block;font-size:12px;margin-top:4px">'+(tt520.du?'Ton tour de taille, '+(bmMoi()?'à chaque bilan':'toutes les 2 semaines')+(tt520.d?' (le dernier date du '+jourCourt(tt520.d)+')':'')+'. Le reste est facultatif.':'Rien à mesurer cette semaine : ton tour de taille date du '+jourCourt(tt520.d)+'.')+' Au mètre ruban, le matin à jeun. Le guide te montre où mesurer.</small>':t==='n5'?'<div class="su-n5'+(/faim|stress|digestion/i.test(q)?' inv':'')+'" data-bas="'+(/^libido/i.test(q)?'basse':/nourriture/i.test(q)?'difficile':'faible')+'" data-haut="'+(/^libido/i.test(q)?'haute':/nourriture/i.test(q)?'sereine':'élevé')+'">'+[1,2,3,4,5].map(function(n){return '<button type="button" data-n5="'+n+'">'+n+'</button>'}).join('')+'</div>'+(/^libido|nourriture/i.test(q)?'<small class="soft" style="display:block;font-size:12px;margin-top:4px">Facultatif, vu par Leni seul.</small>':''):t==='f'?'<input type="file" accept="'+(/vidéo/.test(q)?'video/*':'image/*')+'" multiple>':t==='nb'?(/^poids/i.test(q)&&moyB?'<input type="text" inputmode="decimal" value="'+String(Math.round(moyB*10)/10).replace('.',',')+'"><small class="soft" style="display:block;font-size:12px;margin-top:4px">'+(pB.length>1?'Moyenne de tes '+pB.length+' pesées des 7 derniers jours, calculée toute seule.':'Ta seule pesée des 7 derniers jours. Tu peux corriger.')+'</small>':(/^séances/i.test(q)&&seB?'<input type="text" inputmode="decimal" value="'+seB+'"><small class="soft" style="display:block;font-size:12px;margin-top:4px">Compté tout seul depuis ton carnet (7 derniers jours).</small>':'<input type="text" inputmode="decimal" placeholder="'+(/^séances/i.test(q)?'Ex. 4 / 5':/%/.test(q)?'Ex. 90':/pas/i.test(q)?'Ex. 9000':/minutes/i.test(q)?'Ex. 30':'Ex. 79,2')+'">')):'<textarea maxlength="600"'+(i===ic520?' rows="1" placeholder="Ex. ischios. Rien : laisse vide."':'')+'></textarea>')+'</label>'};
     OO=fait||bmMoi()?null:ooMoy(bsJours(null,{sj:(r[13]&&r[13].data)||[],log:SLx,pn:pn?[pn]:[]},jourLocal(-6),jourLocal()));
     setTimeout(suDieteAuto,0);
     var jb=jbJour(),pzB=pzMoi(),jbRet=BIL_SEM<lundi(0)&&!pzB,jbOk=jbOuvert()&&!(jb===0&&new Date().getDay()===1&&!jbRet),jbP=jbProchain();
@@ -7470,16 +7476,17 @@ function prepaLigne(x){var e=echeance(x),pr=(x._pr||[]).slice().sort(function(a,
 /* Progression à l'entraînement, méthode de Leni (methode-leni/alertes-entrainement.md) :
    meilleur 1RM estimé (Epley) par semaine et par exercice ; stagnation ou régression à partir de 2 semaines d'affilée ;
    ensuite on regarde l'étendue : exercice seul, groupe musculaire, séance, toute la semaine. */
+function mq520(se){var o={},m=-1;(se||[]).forEach(function(q){var v=e1rm([q]);if(v>m){m=v;o=q}});return o}
 function e1rm(se){return Math.max.apply(null,(se||[]).map(function(s){return (+s.kg||0)*(1+(+s.reps||0)/30)}).concat([0]))}
 function semDe(d){var t=new Date(d+'T12:00:00');t.setDate(t.getDate()-((t.getDay()+6)%7));return t.toISOString().slice(0,10)}
 function phaseDe(x){var t392=ph392(x);if(t392)return t392;var p=(x._re||[]).filter(function(r){return r.type==='phase'}).sort(function(a,b){return (a.jour||'')<(b.jour||'')?1:-1})[0];return p?p.texte:''}
 function enDeficit(x){return /s[eè]che|pr[eé]pa|d[eé]ficit|cut/i.test(phaseDe(x))}
 function progression(x){var d63=lundi(-63),sl=(x._sl||[]).filter(function(r){return r.jour>=d63&&!alEn(x,r.jour)});if(!sl.length)return null;var E={},def=enDeficit(x),SN=mg390Seuil(x);
-  sl.forEach(function(r){var e=E[r.exercice]=E[r.exercice]||{n:r.exercice,g:r.groupe||'',S:{},W:{}};e.S[r.seance||'']=1;var w=semDe(r.jour),v=e1rm(r.series);if(!e.W[w]||v>e.W[w])e.W[w]=v;(e.J=e.J||{})[w]=(e.J[w]||0)+1});
+  sl.forEach(function(r){var e=E[r.exercice]=E[r.exercice]||{n:r.exercice,g:r.groupe||'',S:{},W:{},Q:{}};e.S[r.seance||'']=1;var w=semDe(r.jour),v=e1rm(r.series);if(!e.W[w]||v>e.W[w]){e.W[w]=v;e.Q[w]=mq520(r.series)}(e.J=e.J||{})[w]=(e.J[w]||0)+1});
   /* Correction d'exécution apportée par Leni (Leni 28/11) : l'élève adapte sa charge la semaine d'après, le compteur repart de zéro à partir de cette semaine-là */
   var CR={};(x._ex||[]).filter(function(c){return c.corrige_le&&c.correction}).forEach(function(c){var d=c.corrige_le.slice(0,10);if(!CR[c.exercice]||CR[c.exercice].d<d)CR[c.exercice]={d:d,t:c.correction}});
-  var ex=Object.keys(E).map(function(k){var e=E[k],ws=Object.keys(e.W).sort(),v=ws.map(function(w){return e.W[w]}),n=0,nb2=0,best=-1,i,cr=CR[e.n],cw=cr?semDe(cr.d):null,fait=false;e.cor=cr||null;
-    for(i=0;i<v.length;i++){if(cw&&!fait&&ws[i]>cw){best=v[i];n=0;nb2=0;fait=true;continue}if(v[i]>best*1.005){best=v[i];n=0;nb2=0}else{n++;if(v[i]<best*0.98)nb2++;else nb2=0}}
+  var ex=Object.keys(E).map(function(k){var e=E[k],ws=Object.keys(e.W).sort(),v=ws.map(function(w){return e.W[w]}),n=0,nb2=0,best=-1,bq={},i,cr=CR[e.n],cw=cr?semDe(cr.d):null,fait=false;e.cor=cr||null;
+    for(i=0;i<v.length;i++){if(cw&&!fait&&ws[i]>cw){best=v[i];bq=e.Q[ws[i]];n=0;nb2=0;fait=true;continue}if(v[i]>best*1.005){best=v[i];bq=e.Q[ws[i]];n=0;nb2=0}else{n++;if(v[i]<best*0.98&&!inv520(bq,e.Q[ws[i]]))nb2++;else nb2=0}}
     e.v=v;e.ws=ws;e.ns=n;e.nr=nb2;e.freq=Math.max.apply(null,ws.map(function(w){return e.J[w]}));
     e.etat=nb2>=1&&n>=2?'baisse':(n>=2?'stagne':'hausse');e.seances=Object.keys(e.S);
     /* Règles de Leni : en sèche ou en prépa, maintenir suffit (seule la baisse compte) ; sinon bloqué au bout du nombre de semaines de son niveau
@@ -7494,10 +7501,10 @@ function progression(x){var d63=lundi(-63),sl=(x._sl||[]).filter(function(r){ret
     F.filter(function(e){return !pris[e.n]}).forEach(function(e){al.push(e.n+' : '+(e.etat==='baisse'?'baisse':'stagne')+' depuis '+e.ns+' semaines'+' : regarder l\'exécution')})}
   /* Même jour (Leni 28/11) : presque tout baisse le même jour. Une seule fois = donnée isolée (info) ; le même jour de la semaine
      2 semaines ou plus = alerte, regarder ce qu'il a mangé ce jour-là (ordre et heure des repas), le sommeil de la veille */
-  var PB={},D={},jr=[],lim=jourLocal(-28),JS=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'];
-  sl.slice().sort(function(a,b){return a.jour<b.jour?-1:1}).forEach(function(r){var w=semDe(r.jour),k=r.exercice,v=e1rm(r.series),h=PB[k]||{};
-    var av=Object.keys(h).filter(function(z){return z<w}).map(function(z){return h[z]}),bst=av.length?Math.max.apply(null,av):null;
-    if(bst&&r.jour>=lim){var d=D[r.jour]=D[r.jour]||{n:0,b:0};d.n++;if(v<bst*0.98)d.b++}if(!h[w]||v>h[w])h[w]=v;PB[k]=h});
+  var PB={},PQ={},D={},jr=[],lim=jourLocal(-28),JS=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'];
+  sl.slice().sort(function(a,b){return a.jour<b.jour?-1:1}).forEach(function(r){var w=semDe(r.jour),k=r.exercice,v=e1rm(r.series),h=PB[k]||{},hq=PQ[k]=PQ[k]||{},sq=mq520(r.series);
+    var aw=Object.keys(h).filter(function(z){return z<w}).sort(function(a,b){return h[b]-h[a]})[0],bst=aw?h[aw]:null;
+    if(bst&&r.jour>=lim){var d=D[r.jour]=D[r.jour]||{n:0,b:0};d.n++;if(v<bst*0.98&&!inv520(hq[aw],sq))d.b++}if(!h[w]||v>h[w]){h[w]=v;hq[w]=sq}PB[k]=h});
   var MJ={};Object.keys(D).sort().forEach(function(j){var d=D[j];if(d.n>=3&&d.b>=0.8*d.n){var wd=new Date(j+'T12:00:00').getDay();(MJ[wd]=MJ[wd]||[]).push(j)}});
   Object.keys(MJ).forEach(function(wd){var l=MJ[wd],sj=(x._sj||[]).filter(function(s){return l.indexOf(s.jour)>=0}),nu=sj.map(function(s){return jourCourt(s.jour)+(s.kcal?' '+s.kcal+' kcal':'')+(s.adherence?' ('+({plan:'plan suivi',macros:'macros OK',hors:'hors cible'}[s.adherence]||s.adherence)+')':'')}).join(', ');
     if(l.length>=2)al.push('Le '+JS[wd]+', '+l.length+' semaines : presque tout baisse ce jour-là. Regarder ce qu\'il mange ce jour-là (ordre et heure des repas) et son sommeil la veille'+(nu?' · nutrition : '+nu:''));
@@ -9092,7 +9099,7 @@ var RG_SEC=[['nutrition','Nutrition'],['entrainement','Entraînement'],['bilan',
 var RG_J=[['poids','Poids du jour',1],['transit','Selles (transit)',1],['seance','Carnet de séance',1],['cardio','Cardio',1],['pas','Pas',1],['eau','Eau',1],['sommeil','Sommeil',1],['energie','Énergie',1],['moral','Moral',1],['satiete','Satiété',1],['stress','Stress',1],['complements','Compléments',1],['note','Note du jour',1],['digestion','Digestion',1],['plan','Plan respecté',1]];
 var RG_P=[['pas','Pas'],['cardio','Cardio'],['sommeil','Sommeil'],['nutrition','Nutrition'],['digestion','Digestion'],['stress','Stress'],['fatigue','Fatigue']];
 var RG_TYPES=['Marche inclinée','Vélo','Elliptique','Escalier','Rameur','Course','Autre'];
-var RG_Q_LIB=['Digestion (1-5)','Stress (1-5)','Niveau de motivation (1-5)','Qualité de ton sommeil (1-5)','Cardio fait (minutes)','Pas par jour en moyenne','Une douleur ou une gêne à signaler ?','Ce que tu veux ajuster la semaine prochaine','Ta plus belle victoire de la semaine','Faim (1-5)','Congestion à l\'entraînement (1-5)','Repas non traqués cette semaine'];
+var RG_Q_LIB=['Digestion (1-5)','Stress (1-5)','Niveau de motivation (1-5)','Qualité de ton sommeil (1-5)','Cardio fait (minutes)','Pas par jour en moyenne','Une douleur ou une gêne à signaler ?','Ce que tu veux ajuster la semaine prochaine','Ta plus belle victoire de la semaine','Faim (1-5)','Congestion à l\'entraînement (1-5)','Repas non traqués cette semaine',COURB520];
 var RG_RET={},RG_MOD=null;
 function rgDe(e){var r=e&&e.reglages;return r&&typeof r==='object'&&!Array.isArray(r)?r:{}}
 function rgOn(){return MOI.role==='eleve'&&!!MOI.eleve}
@@ -9792,7 +9799,7 @@ function entWkNav(em,lab){var w=ENT.w[em]||lundi(0);return '<div class="ent-wk">
 /* Progression par exercice : meilleure série (1RM estimé) de la première et de la dernière séance de la période */
 function entProgEx(D,depuis){var E={};(D.sl||[]).forEach(function(r){var j=String(r.jour).slice(0,10);if(j<depuis)return;var q=entSer(r);if(!q.length)return;var b=null,be=-1;q.forEach(function(z){var v=e1rm([z]);if(v>be){be=v;b=z}});
   var k=exN(r.exercice),e=E[k]=E[k]||{n:r.exercice,g:r.groupe||'',P:{}};var p=e.P[j];if(!p||be>p.e)e.P[j]={j:j,e:be,kg:b.kg,reps:b.reps}});
-  return Object.keys(E).map(function(k){var e=E[k],L=Object.keys(e.P).sort().map(function(j){return e.P[j]});e.L=L;e.a=L[0];e.z=L[L.length-1];e.pc=e.a.e>0&&L.length>1?(e.z.e/e.a.e-1)*100:null;return e})}
+  return Object.keys(E).map(function(k){var e=E[k],L=Object.keys(e.P).sort().map(function(j){return e.P[j]});e.L=L;e.a=L[0];e.z=L[L.length-1];e.pc=e.a.e>0&&L.length>1?(e.z.e/e.a.e-1)*100:null;if(e.pc!==null&&e.pc<=-1&&inv520(e.a,e.z)){e.pc=null;e.inv=true}return e})}
 function entSpark(L){if(L.length<2)return '';var v=L.map(function(p){return p.e}),mn=Math.min.apply(null,v),mx=Math.max.apply(null,v),W=80,H=24;if(mx===mn){mx+=1;mn-=1}
   return '<svg class="ent-spk" viewBox="0 0 '+W+' '+H+'" aria-hidden="true"><polyline fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" points="'+v.map(function(y,i){return (2+i*(W-4)/(v.length-1)).toFixed(1)+','+(H-2-(y-mn)/(mx-mn)*(H-4)).toFixed(1)}).join(' ')+'"/></svg>'}
 function entGrEx(x,n){var k=exN(n),g='';entJours(x).forEach(function(j){(j.exos||[]).forEach(function(e){if(!g&&exN(e.n)===k)g=muscles(e.m)[0]||''})});if(!g){var b=bqTrouve(n);g=b&&b.m||''}return bqGroupeEx(g,n)}
@@ -9804,7 +9811,7 @@ function entProgr(x,D){var em=x.email,pp=ENT.pp[em]||8,dep=lundi(-7*(pp-1)),L=en
   var g0='';return per+'<div class="ent-k ent-kf" role="group" aria-label="Filtrer les exercices"><button type="button" data-ent-pf="" aria-pressed="true">Exercices<b>'+L.length+'</b></button><button type="button" data-ent-pf="up" aria-pressed="false">En progrès<b class="up">'+h+'</b></button><button type="button" data-ent-pf="st" aria-pressed="false">Stables<b>'+s+'</b></button><button type="button" data-ent-pf="ko" aria-pressed="false">En baisse<b class="ko">'+b+'</b></button></div>'+
     '<input type="search" data-ent-pq placeholder="Chercher un exercice" aria-label="Chercher un exercice" class="ent-q"><p class="soft" style="font-size:12px;margin:6px 0">Meilleure série (charge × reps) de la première séance de la période, puis de la dernière. Le pourcentage compare le 1RM estimé.</p>'+
     L.map(function(e){var gh=e.g!==g0?'<h4 class="ent-wh" data-ent-pn="'+esc(sansAcc(e.g+' '+L.filter(function(z){return z.g===e.g}).map(function(z){return z.n}).join(' ')))+'">'+esc(e.g)+'</h4>':'';g0=e.g;var cl=e.pc===null?'':e.pc>=1?'up':e.pc<=-1?'ko':'';
-      return gh+'<div class="ent-pr" data-ent-st="'+(e.pc===null?'':e.pc>=1?'up':e.pc<=-1?'ko':'st')+'" data-ent-pn="'+esc(sansAcc(e.n+' '+e.g))+'"><div class="ent-prn"><b>'+esc(e.n)+'</b><small>'+e.L.length+' séance'+(e.L.length>1?'s':'')+' · dernière le '+jourCourt(e.z.j+'T12:00:00')+'</small></div><div class="ent-prv">'+(e.L.length>1?esc(entKg(e.a.kg)+' × '+e.a.reps)+' <span aria-hidden="true">→</span> ':'')+'<b>'+esc(entKg(e.z.kg)+' × '+e.z.reps)+'</b></div><div class="ent-prc '+cl+'">'+(e.pc===null?'<small class="soft">1 séance</small>':(e.pc>0?'+':'')+nb(e.pc,0)+' %')+'</div><div class="ent-prs '+cl+'">'+entSpark(e.L)+'</div></div>'}).join('')}
+      return gh+'<div class="ent-pr" data-ent-st="'+(e.pc===null?'':e.pc>=1?'up':e.pc<=-1?'ko':'st')+'" data-ent-pn="'+esc(sansAcc(e.n+' '+e.g))+'"><div class="ent-prn"><b>'+esc(e.n)+'</b><small>'+e.L.length+' séance'+(e.L.length>1?'s':'')+' · dernière le '+jourCourt(e.z.j+'T12:00:00')+'</small></div><div class="ent-prv">'+(e.L.length>1?esc(entKg(e.a.kg)+' × '+e.a.reps)+' <span aria-hidden="true">→</span> ':'')+'<b>'+esc(entKg(e.z.kg)+' × '+e.z.reps)+'</b></div><div class="ent-prc '+cl+'">'+(e.pc===null?'<small class="soft">'+(e.inv?'charge changée':'1 séance')+'</small>':(e.pc>0?'+':'')+nb(e.pc,0)+' %')+'</div><div class="ent-prs '+cl+'">'+entSpark(e.L)+'</div></div>'}).join('')}
 /* Volume par groupe musculaire : séries faites dans la semaine (principal = 1, secondaire = ½) face au volume prévu par le programme */
 function entMusc(x,n,groupe){var k=exN(n),m=null;entJours(x).forEach(function(j){(j.exos||[]).forEach(function(e){if(!m&&exN(e.n)===k&&(e.m||e.mi))m={m:e.m,mi:e.mi}})});if(!m){var b=bqTrouve(n);if(b&&b.m)m={m:b.m,mi:b.mi}}if(!m)m={m:groupe||'',mi:''};
   var G=function(z){return bqGroupeEx(z,n)};return {p:muscles(m.m).map(G).filter(Boolean),s:muscles(m.mi).map(G).filter(Boolean)}}
@@ -12119,7 +12126,7 @@ function lbHtml(x,D){var em=x.email,J=((function(){var A=(x._pg||[]).filter(func
   var rows=exos.map(function(e){var hx=lbHaut(e.r);
     var cells=SS.map(function(s,si){var r=s.ex.filter(function(z){return exN(z.exercice)===e.k})[0];if(!r)return '<td class="lb-c lb-vide">–</td>';var q=entSer(r);
       var pr=null;for(var i=si-1;i>=0&&!pr;i--){if(lxS(s)&&lxS(SS[i])&&lxS(s)!==lxS(SS[i]))continue;pr=SS[i].ex.filter(function(z){return exN(z.exercice)===e.k})[0]||null}var pq=pr?entSer(pr):[];
-      return '<td class="lb-c">'+q.map(function(z,zi){var top=hx&&+z.reps>=hx,p=pq[zi],ev='';if(p){var a=lb392(z),b=lb392(p);ev=a>b?' lb-up':a<b?' lb-ko':''}
+      return '<td class="lb-c">'+q.map(function(z,zi){var top=hx&&+z.reps>=hx,p=pq[zi],ev='';if(p){var a=lb392(z),b=lb392(p);ev=a>b?' lb-up':a<b&&!inv520(p,z)?' lb-ko':''}
         return '<span class="lb-s'+(top?' lb-top':'')+'" '+(z.c?'tabindex="0" data-lbn="'+esc(z.c)+'"':'')+(top?' title="Haut de la fourchette atteint : monter la charge"':'')+'>'+esc(entSerieTxt(z))+(ev===' lb-up'?'<em class="lb-ar lb-pup">↑</em>':ev===' lb-ko'?'<em class="lb-ar lb-pko">↓</em>':'')+(z.c?'<i aria-hidden="true">•</i>':'')+'</span>'}).join('')+(r.note?'<small class="lb-note" tabindex="0" data-lbn="'+esc(r.note)+'">note</small>':'')+'</td>'}).join('');
     return '<tr'+(e.hors?' class="lb-hors"':'')+'><th scope="row" class="lb-ex"><b>'+esc(e.n)+'</b>'+(e.m?'<small>'+esc(e.m)+'</small>':'')+(e.hors?'<small>hors programme</small>':'')+'</th><td class="lb-ci">'+(e.r?esc(String(e.s||''))+(e.s?' × ':'')+esc(e.r):'')+(e.int?'<small>'+esc(e.int)+'</small>':'')+(e.rep?'<small>repos '+esc(e.rep)+'</small>':'')+'</td>'+cells+'</tr>'}).join('');
   var ton='<tr class="lb-ton"><th scope="row" class="lb-ex">Tonnage</th><td></td>'+SS.map(function(s,i){var p=SS[i-1],pc=p&&p.ton?Math.round((s.ton/p.ton-1)*100):null;return '<td class="lb-c"><b>'+nb(s.ton,0)+' kg</b>'+(pc!==null?'<small class="'+(pc>0?'lb-pup':pc<0?'lb-pko':'')+'">'+(pc>0?'+':'')+pc+' %</small>':'')+'</td>'}).join('')+'</tr>';
@@ -12576,7 +12583,7 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
 document.addEventListener('play',function(e){if(e.target&&e.target.closest&&e.target.closest('.ph384'))try{localStorage.setItem('lf-ph388-vu','1')}catch(z){}},true);
 function su388Remplit(){var f=document.getElementById('su-form');if(!f)return;
   $$('[data-sq][data-t="mens"]',f).forEach(function(l){if(l.dataset.mes388)return;l.dataset.mes388=1;var sm=$$('small.soft',l).filter(function(x){return /où mesurer/.test(x.textContent)})[0];
-    if(sm)sm.innerHTML='Facultatif. Au mètre ruban, le matin à jeun.<br><a class="ph387-mes" href="#formation" data-lecon="A01.2">Où mesurer ?</a>'});
+    if(sm)sm.innerHTML=esc(sm.textContent.replace(/ Le guide te montre où mesurer\.$/,''))+'<br><a class="ph387-mes" href="#formation" data-lecon="A01.2">Où mesurer ?</a>'});
   $$('[data-sq][data-t="nb"]',f).forEach(function(l){if(l.dataset.pas388)return;var q=($('span',l)||{}).textContent||'';if(!/^pas par/i.test(q))return;l.dataset.pas388=1;var inp=$('input',l);if(!inp||inp.value||!sb||!MOI.email)return;
     sb.from('suivi_jour').select('jour,pas').eq('email',MOI.email).gte('jour',jourLocal(-6)).then(function(r){var P=((r&&r.data)||[]).map(function(x){return +x.pas}).filter(function(v){return v>0});if(!P.length||inp.value)return;
       inp.value=String(Math.round(P.reduce(function(a,v){return a+v},0)/P.length));l.insertAdjacentHTML('beforeend','<small class="soft" style="display:block;font-size:12px;margin-top:4px">'+(P.length>1?'Moyenne de tes '+P.length+' jours de pas notés sur les 7 derniers jours, calculée toute seule.':'Ton seul jour de pas noté sur les 7 derniers jours. Tu peux corriger.')+'</small>')},function(){})})}
@@ -12622,14 +12629,14 @@ function mg390(x){var D=(typeof ENT!=='undefined'&&ENT.D&&ENT.D[x.email]&&ENT.D[
   var LI={},CR={};sl.forEach(function(r){LI[r.exercice]=r.lieu||''});
   /* correction d'exécution de Leni : la charge s'adapte la semaine d'après, le compteur repart de là (même règle que progression) */
   (x._ex||[]).forEach(function(c){if(!c.corrige_le||!c.correction)return;var w=semDe(String(c.corrige_le).slice(0,10));if(!CR[c.exercice]||CR[c.exercice]<w)CR[c.exercice]=w});
-  var E={};sl.forEach(function(r){if((r.lieu||'')!==LI[r.exercice])return;var e=E[r.exercice]=E[r.exercice]||{n:r.exercice,g:'',L:[]};if(r.groupe)e.g=csMuscle(r.groupe);e.L.push({j:String(r.jour).slice(0,10),w:semDe(String(r.jour).slice(0,10)),s1:mg390Score(r.series[0]),t:mg390Tot(r.series),ns:r.series.length})});
+  var E={};sl.forEach(function(r){if((r.lieu||'')!==LI[r.exercice])return;var e=E[r.exercice]=E[r.exercice]||{n:r.exercice,g:'',L:[]};if(r.groupe)e.g=csMuscle(r.groupe);e.L.push({j:String(r.jour).slice(0,10),w:semDe(String(r.jour).slice(0,10)),s1:mg390Score(r.series[0]),q:r.series[0]||{},t:mg390Tot(r.series),ns:r.series.length})});
   var ex=Object.keys(E).map(function(k){var e=E[k],W={};
     e.L.forEach(function(o){if(!W[o.w]||o.s1>W[o.w].s1)W[o.w]=o});
     var ws=Object.keys(W).sort(),best=null,last=null,cw=CR[e.n],vu=!cw,mont=null;
     ws.forEach(function(w){var o=W[w];if(!best||(!vu&&w>cw)){if(w>cw)vu=true;best=o;last=w;return}if(o.s1>best.s1*1.005&&o.t>=best.t*0.98){best=o;last=mont=w}});
     if(cw&&last&&cw>last)last=cw;
     /* régression : les deux dernières séances en baisse, chacune sous la précédente */
-    var L=cw?e.L.filter(function(o){return o.w>cw}):e.L,n=L.length,reg=n>=3&&L[n-1].s1<L[n-2].s1*0.98&&L[n-2].s1<L[n-3].s1*0.98;
+    var L=cw?e.L.filter(function(o){return o.w>cw}):e.L,n=L.length,reg=n>=3&&L[n-1].s1<L[n-2].s1*0.98&&L[n-2].s1<L[n-3].s1*0.98&&!inv520(L[n-2].q,L[n-1].q)&&!inv520(L[n-3].q,L[n-2].q);
     var sem=last?Math.round((Date.parse(auj)-Date.parse(last))/(7*864e5)):0;
     var ns=0;e.L.forEach(function(o){if(o.w===ws[ws.length-1])ns+=o.ns});
     return {n:e.n,g:e.g||'Autre',sem:sem,reg:reg,prog:mont&&mont===last&&sem<=1,ws:ws.length,ns:ns}});
@@ -12659,6 +12666,8 @@ document.addEventListener('change',function(e){var s=e.target.closest&&e.target.
   x.reglages=Object.assign({},rgDe(x),{niveau:s.value||null});rgSauve(x);var bx=s.closest('.mg390');if(bx){var d=document.createElement('div');d.innerHTML=mg390Html(x);bx.replaceWith(d.firstChild)}toast('Niveau enregistré')});
 /* v392 (note de Leni 21/12) : brouillon de correction gardé, « Validé » avec un mot qui ne compte pas comme correction, retrait d'un repas sans rouvrir le menu,
    commentaire sous le nom du repas, flèche du carnet sur la force estimée (charge × (1 + reps/30)) au lieu de charge × reps */
+/* v520 (Leni 27/12, « on est passé de 10 x 4 à 7,5 x 7 et je crois que c'est compris comme une baisse ») : charge et répétitions qui bougent en sens inverse = un autre réglage de la série, jamais compté comme un recul */
+function inv520(a,b){var k=(+b.kg||0)-(+a.kg||0),r=(+b.reps||0)-(+a.reps||0);return k*r<0}
 function lb392(z){var k=+z.kg||0,r=+z.reps||0;return k?(r?k*(1+r/30):0):r}
 function cor392Ok(t){return /^\s*(validé|parfait|nickel|top|super|impec|rien à (redire|corriger))[\s.!✓👌]*($|·)/i.test(String(t||''))}
 function rv392Garde(id,v){try{localStorage.setItem('lf-rv392-'+id,v||'')}catch(e){}}
@@ -14115,26 +14124,30 @@ function csCalcul(D,w,auj,b,S,al){
     /* la meilleure série de chaque côté décide ; si elle ne bouge pas, les suivantes comptent, au plus pour 2 % */
     ecart=function(a,c){var L=[];['','G','D'].forEach(function(k){var A=a.filter(function(q){return q.c===k}).map(force),C=c.filter(function(q){return q.c===k}).map(force),n=Math.min(A.length,C.length);if(!n)return;
       var v=(Math.max.apply(null,C)/Math.max.apply(null,A)-1)*100;if(Math.abs(v)<S.leger){var s=function(t){return t.slice(0,n).reduce(function(p,q){return p+q},0)};v=Math.max(-2,Math.min(2,(s(C)/s(A)-1)*100))}L.push(v)});return moy(L)},
-    compare=function(e,j){var k=avant(e,j);if(!k)return null;var a=tri(e.J[k]).g,t=tri(e.J[j],a),v=ecart(a,t.g);return {e:e,j:j,k:k,a:a,c:t.g,x:t.x,v:v}},
-    suite=function(e,j){var n=0,r;while((r=compare(e,j))&&r.v!=null&&r.v<=-S.leger&&r.v>=-S.autre){n++;j=r.k}return n},
+    compare=function(e,j){var k=avant(e,j);if(!k)return null;var a=tri(e.J[k]).g,t=tri(e.J[j],a),v=ecart(a,t.g);return {e:e,j:j,k:k,a:a,c:t.g,x:t.x,v:v,inv:v!=null&&v<=-S.leger?autre(a,t.g):null}},
+    /* baisse estimée alors que charge et répétitions de la meilleure série vont en sens inverse : pas un recul, à comparer à charge égale */
+    autre=function(a,c){var o=null,m=function(L){return L.slice().sort(function(p,q){return force(q)-force(p)})[0]};['','G','D'].forEach(function(k){var A=m(a.filter(function(q){return q.c===k})),C=m(c.filter(function(q){return q.c===k}));if(!A||!C||force(C)>=force(A))return;if(!inv520(A,C))o=false;else if(o===null)o=[A,C]});return o||null},
+    suite=function(e,j){var n=0,r;while((r=compare(e,j))&&r.v!=null&&!r.inv&&r.v<=-S.leger&&r.v>=-S.autre){n++;j=r.k}return n},
     /* le côté le plus parlant, et la première série qui a bougé */
     montre=function(r){var u=r.a.some(function(q){return q.c}),d='',mx=-1;['','G','D'].forEach(function(k){var A=r.a.filter(function(q){return q.c===k}),C=r.c.filter(function(q){return q.c===k});if(!A.length||!C.length)return;var n=Math.min(A.length,C.length),i=0;
         while(i<n-1&&A[i].kg===C[i].kg&&A[i].reps===C[i].reps)i++;var z=Math.abs(force(C[i])-force(A[i]));if(z<=mx)return;mx=z;var t=function(q){return fr(q.kg)+' kg × '+q.reps};d=t(A[i])+' le '+dj(r.k)+', '+t(C[i])+' le '+dj(r.j)+(i?' (série '+(i+1)+')':'')+(u&&k?' (côté '+(k==='G'?'gauche':'droit')+')':'')});return d},
-    X={},seuls=[],dif=[];
+    X={},seuls=[],dif=[],chg={};
   Object.keys(E).forEach(function(n){var e=E[n],J=Object.keys(e.J).filter(function(j){return j>=w&&j<=fin}).sort(),L=[];J.forEach(function(j){var r=compare(e,j);if(!r){return}
       r.x.forEach(function(q){F.sais.push(n+' : une série à '+fr(q.kg)+' kg × '+q.reps+' le '+dj(j)+', sans doute une erreur de saisie, écartée.')});
-      if(r.v==null)return;if(Math.abs(r.v)>S.autre){if(dif.indexOf(n)<0)dif.push(n);return}L.push(r)});
-    if(L.length)X[n]=L;else if(J.length&&dif.indexOf(n)<0)seuls.push(n)});
+      if(r.v==null)return;if(Math.abs(r.v)>S.autre){if(dif.indexOf(n)<0)dif.push(n);return}if(r.inv){chg[n]=r;return}L.push(r)});
+    if(L.length){X[n]=L;delete chg[n]}else if(J.length&&!chg[n]&&dif.indexOf(n)<0)seuls.push(n)});
   var up=[],dn=[],st=0;Object.keys(X).forEach(function(n){var L=X[n],h=L.some(function(r){return r.v>=S.leger}),d=L.some(function(r){return r.v<=-S.leger});if(h===d){st++;return}var r=L.slice().sort(function(a,c){return Math.abs(c.v)-Math.abs(a.v)})[0];if(d){r.n=suite(r.e,r.j);dn.push(r)}else up.push(r)});
   up.sort(function(a,c){return c.v-a.v});dn.sort(function(a,c){return c.n-a.n||a.v-c.v});var nX=Object.keys(X).length;
   if(nX)F.change.push('Force : '+nX+' exercice'+pl(nX)+' comparé'+pl(nX)+', '+up.length+' en progrès, '+dn.length+' en recul, '+st+' stable'+pl(st)+' ou partagé'+pl(st)+'.');
   up.slice(0,2).forEach(function(r){F.change.push('Progrès : '+r.e.n+', '+montre(r)+'.')});
   var G={};dn.forEach(function(r){if(r.e.g)(G[r.e.g]=G[r.e.g]||[]).push(r)});Object.keys(G).filter(function(g){return G[g].length>1}).sort(function(a,c){return G[c].length-G[a].length}).forEach(function(g){F.voir.push(g+' : '+G[g].length+' exercices reculent ensemble ('+G[g].map(function(r){return r.e.n}).join(', ')+').')});
   dn.slice(0,3).forEach(function(r){F.voir.push('Recul '+(r.v<=-S.net?'net':'léger')+' : '+r.e.n+', '+montre(r)+'. '+(r.n>1?r.n+' séances de suite en recul.':'Première fois.'))});
+  Object.keys(chg).forEach(function(n){var r=chg[n],t=function(q){return fr(q.kg)+' kg × '+q.reps};F.sais.push(n+' : '+t(r.inv[0])+' le '+dj(r.k)+', '+t(r.inv[1])+' le '+dj(r.j)+'. Charge changée, pas compté comme un recul : à comparer à charge égale.')});
+  if(dn.length)F.sais.push('Temps de repos : pas noté dans l\'app, un repos plus court peut expliquer un recul.');
   if(dif.length)F.sais.push('Charges trop différentes pour comparer : '+dif.join(', ')+'.');
   if(seuls.length)F.sais.push(seuls.length+' exercice'+pl(seuls.length)+' sans séance récente dans la même salle : '+seuls.join(', ')+'.');
   if(b){var nj=Object.keys(jw).length;if(b.seances&&+b.seances!==nj)F.sais.push('Séances : '+b.seances+' déclarée'+pl(+b.seances)+' au bilan, '+nj+' jour'+pl(nj)+' enregistré'+pl(nj)+'.')}
-  F.piste.push(!dn.length?'Rien ne demande de changement.':dn[0].n>1?'Un recul dure : regarder le contexte, puis l\'exécution sur une série filmée.':'Aucun recul ne dure encore : regarder d\'abord sommeil, calories et stress.');
+  F.piste.push(!dn.length?'Rien ne demande de changement.':dn[0].n>1?'Un recul dure : regarder le contexte, puis l\'exécution sur une série filmée.':'Aucun recul ne dure encore : regarder d\'abord temps de repos, sommeil, calories et stress.');
   return F}
 function csCharge(x){if(CSE.D&&Date.now()-CSE.le<12e4)return Promise.resolve(CSE.D);var d=csPlus(lundi(0),-26*7),em=x.email,q=function(t,c){return lfTout(function(){return sb.from(t).select(c).eq('email',em).gte('jour',d).order('jour').order(t==='suivi_jour'?'email':'id')},4000).then(function(r){if(r.error)throw r.error;return (r.data||[]).map(function(z){z.jour=String(z.jour).slice(0,10);return z})})};
   return Promise.all([q('seances_log','jour,seance,exercice,groupe,series,lieu'),q('mesures','jour,poids'),q('suivi_jour','jour,pas,sommeil_h,kcal,stress,energie'),CSE.s?null:sb.from('contenus').select('donnees').eq('cle','coach-seuils-bilan').maybeSingle()]).then(function(r){
