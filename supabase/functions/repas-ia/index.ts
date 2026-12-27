@@ -38,14 +38,14 @@ Deno.serve(async (req) => {
     sb.from("consentements").select("accepte,version").eq("email", email).eq("objet", "ia_repas").order("cree_le", { ascending: false }).limit(1).maybeSingle(),
   ]);
   if (!el && !co) return rep({ erreur: "réservé aux élèves" }, 403);
-  if (!ac?.accepte) return rep({ erreur: "accord" }, 403);
+  if (!ac?.accepte || (ac.version || 1) < 3) return rep({ erreur: "accord" }, 403);
   const depuis = new Date(Date.now() - 864e5).toISOString();
   const { count } = await sb.from("ia_log").select("id", { count: "exact", head: true }).eq("email", email).in("quoi", ["etiquette", "repas"]).gte("cree_le", depuis);
   if ((count || 0) >= 40) return rep({ erreur: "plafond" }, 429);
   const corps = await req.json().catch(() => ({}));
   const img = String(corps.image || "").replace(/^data:image\/\w+;base64,/, "");
-  // la description ne part que si la personne a accepté le texte qui en parle (version 2) ; la photo seule suit le premier accord
-  const desc = (ac.version || 1) >= 2 ? String(corps.description || "").replace(/[«»\s]+/g, " ").trim().slice(0, 300) : "";
+  // v523 : l'accord version 3 couvre la photo et la description
+  const desc = String(corps.description || "").replace(/[«»\s]+/g, " ").trim().slice(0, 300);
   const type = /^image\/(jpeg|png|webp)$/.test(corps.type) ? corps.type : "image/jpeg";
   if (img.length < 1000 || img.length > 7_000_000) return rep({ erreur: "image" }, 400);
   await sb.from("ia_log").insert({ email, quoi: "repas" });
