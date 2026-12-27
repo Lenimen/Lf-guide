@@ -2,7 +2,14 @@
 # TestFlight n'est pas l'App Store : l'envoi à la vérification d'Apple se fait à part, dans App Store Connect.
 # Secret du dépôt : ASC_KEY_P8 (clé App Store Connect, rôle Admin). Les trois identifiants ci-dessous ne sont pas secrets, ils ne servent à rien sans elle.
 name: App iPhone sur TestFlight
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      machine:
+        description: Machine Mac (Intel si les autres sont toutes prises)
+        type: choice
+        options: [macos-26, macos-26-intel]
+        default: macos-26
 permissions:
   contents: read
 concurrency: testflight
@@ -22,7 +29,7 @@ jobs:
         run: node ios-app/outils/cle.mjs
   envoi:
     needs: cle
-    runs-on: macos-26
+    runs-on: ${{ inputs.machine }}
     timeout-minutes: 40
     defaults: {run: {working-directory: ios-app}}
     steps:
