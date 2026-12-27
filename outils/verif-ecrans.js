@@ -1759,7 +1759,7 @@ for(const [L,W,H] of [['390',390,844],['1280',1280,900]]){const p=await b.newPag
   await p.evaluate(()=>document.querySelector('#co-valider').scrollIntoView());await p.waitForTimeout(150);await p.screenshot({path:path.join(OUT,'v420-valider-'+L+'.png')});
   if(!o.length){const r=await p.evaluate(async()=>{const c=document.querySelector('[data-vac="c"] [data-v]');c.click();await new Promise(r=>setTimeout(r,60));const v=document.querySelector('#co-valider');return !v||v.hidden});if(!r)o.push('bloc vide encore affiché')}
   await p.close();if(o.length){pb++;log('✗ v420 contenu à valider '+L+' : '+o.join(' ; '))}else log('✓ v420 contenu à valider '+L+' : bloc à part, script entier, validation, changements, brouillon gardé')}
-/* v519 : une vidéo qui a sa carte « à valider » n'est montrée qu'une fois, et sa réponse la retire aussi des vidéos à regarder */
+/* v520 : une vidéo qui a sa carte « à valider » n'est montrée qu'une fois, et sa réponse la retire aussi des vidéos à regarder */
 {const p=await b.newPage({viewport:{width:390,height:844}}),errs=[];p.on('pageerror',e=>errs.push(e.message));
   await p.goto('http://localhost:'+PORT+'/');await p.waitForTimeout(600);await p.evaluate(([fx,c,e])=>{window.LF_TOUT_COACH=0;window.sb=eval('('+fx+')')(c,e);sb=window.sb;MOI={connu:true,email:'coach@x.com',role:'coach',eleve:null};document.body.dataset.role='coach'},[faux.toString(),contenus,ELEVES]);
   const o=await p.evaluate(async()=>{const o=[],w=n=>new Promise(r=>setTimeout(r,n)),u=x=>'https://drive.google.com/file/d/'+x+'/view',f0=sb.from;
@@ -1767,7 +1767,7 @@ for(const [L,W,H] of [['390',390,844],['1280',1280,900]]){const p=await b.newPag
     let box=document.getElementById('co-contenu');if(!box){box=document.createElement('div');box.id='co-contenu';document.body.appendChild(box)}
     CC.ch=true;CC.d={a_valider:[{id:'a',t:'Reel avec carte',lien:u('videoAvecCarte1')},{id:'b',t:'Reel sans carte',lien:u('videoSansCarte2')}]};CC_S='a_valider';vaDoubles();await w(60);ccRendu();
     if(/Reel avec carte/.test(box.textContent))o.push('vidéo montrée en double de sa carte');if(!/Reel sans carte/.test(box.textContent))o.push('vidéo sans carte perdue');if(!/à regarder · 1/.test(box.textContent))o.push('nombre de vidéos faux');return o});
-  o.push(...errs);await p.close();if(o.length){pb++;log('✗ v519 doublons à valider : '+o.join(' ; '))}else log('✓ v519 : une vidéo qui a sa carte n\'est montrée qu\'une fois')}
+  o.push(...errs);await p.close();if(o.length){pb++;log('✗ v520 doublons à valider : '+o.join(' ; '))}else log('✓ v520 : une vidéo qui a sa carte n\'est montrée qu\'une fois')}
 /* v421 : photos de départ, Lifestyle ou Compétiteur, puis les poses de la catégorie */
 for(const W of [390,1280]){const p=await b.newPage({viewport:{width:W,height:900}}),o=[];p.on('pageerror',e=>o.push('erreur '+e.message));await p.goto('http://localhost:'+PORT+'/');await p.waitForTimeout(600);
   o.push(...await p.evaluate(()=>{const o=[],T=(k,v)=>document.querySelector('#qe [data-qk="'+k+'"][data-qv="'+v+'"]').click(),n=()=>document.querySelectorAll('#qe [data-qph]').length,m=()=>qeManque(QE[QE_I]).join();
