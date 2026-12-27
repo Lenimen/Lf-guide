@@ -1650,6 +1650,9 @@ body[data-role=coach] :is(#co-bj,#co-alertes,#co-jour,#co-revoir,#co-kpi,#co-fil
 .el-d>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(150px,1.4fr) minmax(80px,.7fr) minmax(130px,1fr) minmax(100px,.8fr) minmax(0,1.7fr) 16px;gap:14px;align-items:center;padding:12px 16px;font-size:15px;line-height:1.35}.el-d>summary::-webkit-details-marker{display:none}
 .el-d>summary::after{content:'';width:8px;height:8px;border-right:2px solid var(--doux);border-bottom:2px solid var(--doux);transform:rotate(45deg);justify-self:end;margin-top:-4px}.el-d[open]>summary::after{transform:rotate(-135deg);margin-top:4px}
 .el-d summary>span{min-width:0}.el-d small{display:block;font-size:13px;color:var(--doux);font-weight:400}.el-n button{all:unset;cursor:pointer;font-size:16px;font-weight:600;color:var(--creme);padding:4px 0}.el-n button:hover{text-decoration:underline;text-underline-offset:3px}
+.st519,.vi519{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;justify-content:space-between}.st519{margin:0 0 12px;padding:10px 14px;border-radius:14px;background:var(--carte);border:1px solid var(--filet);color:var(--creme);font-size:14px}.vi519 span{display:grid;gap:2px;flex:1 1 200px;min-width:0}.vi519 small{font-size:13px;color:var(--doux)}
+.ph519>summary{cursor:pointer;font-size:14px;padding:8px 0}.ph519.ok>summary{display:none}.el-b .el-ob{padding:7px 12px;min-height:34px;font-size:13px;white-space:nowrap}@media(min-width:1100px){.pb-rep{display:none}}
+body[data-role=coach]:not(.clair):not(.apercu) :is(.st519,.vi519){--doux:#B7B09E;--carte:#1D343A;--creme:#EBE3D0;--filet:rgba(235,227,208,.16);color:#EBE3D0}body[data-role=coach]:not(.clair):not(.apercu) .st519 .btn.plein{background:#EBE3D0!important;color:#192E33!important}
 .el-g{display:inline-block;font-style:normal;border-radius:99px;padding:2px 10px;font-size:13px;background:rgba(127,140,143,.18);white-space:nowrap}.el-g.w{background:rgba(232,154,98,.2);color:#E89A62}.el-g.ok{background:rgba(131,199,139,.18);color:#83C78B}.el-g.ko{background:rgba(236,133,119,.2);color:#EC8577}
 body.clair .el-g.w{color:#8F4712}body.clair .el-g.ok{color:#23672F}body.clair .el-g.ko{color:#A3281B}
 .el-j{display:block;height:5px;border-radius:9px;background:rgba(127,140,143,.25);overflow:hidden;margin:4px 0 2px;max-width:110px}.el-j em{display:block;height:100%;background:#6DB277}.el-j.w em{background:#E08A4B}
@@ -7714,11 +7717,11 @@ function biEntr(x,b){var fin=semDe(biFen(b).fin),S=[],k,i;for(i=5;i>=0;i--)S.pus
 /* Cases photos selon la catégorie de l'élève (lifestyle : 4 à 6 photos ; compète : les poses de sa catégorie), avec la pose de Leni en aperçu */
 function biPoses(x){var c=(x.categories&&x.categories.length?x.categories:['ls']),L=[];CATS.forEach(function(k){if(c.indexOf(k[0])>=0)k[2].forEach(function(p){L.push({id:p[0],nom:p[1],cat:k[1]})})});return L}
 function biPhotos(x){var L=biPoses(x),cs=(x.categories&&x.categories.length?x.categories:['ls']).map(function(k){var c=CATS.filter(function(y){return y[0]===k})[0];return c?c[1]:k}).join(', ');
-  return '<p class="soft" style="font-size:12px;margin:0 0 8px">Catégorie : <b>'+esc(cs)+'</b> · '+L.length+' poses</p><div class="bi-ph">'+L.map(function(p){return '<figure data-bph="'+esc(p.id)+'"><div class="bi-phi"><span class="bi-phv">Pas encore de photo</span><span class="bi-phx">'+poseEx(p.id)+'</span></div><figcaption>'+esc(p.nom)+'</figcaption></figure>'}).join('')+'</div>'+biCompare(x)}
+  return '<p class="soft" style="font-size:12px;margin:0 0 8px">Catégorie : <b>'+esc(cs)+'</b> · '+L.length+' poses</p><details class="ph519"><summary>Aucune photo reçue cette semaine</summary><div class="bi-ph">'+L.map(function(p){return '<figure data-bph="'+esc(p.id)+'"><div class="bi-phi"><span class="bi-phv">Pas encore de photo</span><span class="bi-phx">'+poseEx(p.id)+'</span></div><figcaption>'+esc(p.nom)+'</figcaption></figure>'}).join('')+'</div></details>'+biCompare(x)}
 /* v251 (Leni 10/12 : « pas de moyen de comparer les photos » dans le bilan d'Alex) : le comparateur de la fiche élève est aussi dans l'étape Photos du bilan, ouvert et chargé d'office */
 function biCompare(x){return coPhotos(x).replace('<details class="co-et"','<details class="co-et bi-cmp"').replace('Photos de bilan · comparer','Comparer avec ses bilans précédents')}
 function biPhotosCharge(x,b){if(!sb||!sb.storage||!sb.storage.from)return;var sem=b.semaine_du;
-  sb.from('photos_bilan').select('pose,chemin,semaine_du').eq('email',x.email).eq('semaine_du',sem).then(function(r){var L=((r&&r.data)||[]).filter(function(p){return p.chemin});if(!L.length)return;
+  sb.from('photos_bilan').select('pose,chemin,semaine_du').eq('email',x.email).eq('semaine_du',sem).then(function(r){var L=((r&&r.data)||[]).filter(function(p){return p.chemin});if(!L.length)return;var d519=$('#co-bilan .ph519');if(d519){d519.open=true;d519.classList.add('ok')}
     sb.storage.from('bilan-photos').createSignedUrls(L.map(function(p){return p.chemin}),3600).then(function(u){var U=(u&&u.data)||[];L.forEach(function(p,i){var f=$('#co-bilan [data-bph="'+p.pose+'"] .bi-phi');if(!f||!U[i]||!U[i].signedUrl)return;f.classList.add('ok');f.querySelector('.bi-phv').innerHTML='<img src="'+esc(U[i].signedUrl)+'" alt="Photo '+esc(poseNom(p.pose))+'" data-mg-zoom>'})},function(){})},function(){})}
 function biPage(x,b){var p=progression(x),nAc=(x._ex||[]).filter(function(e){return !e.corrige_le}),exs=nAc.filter(function(e){return !/^posing/i.test(e.exercice)}),pos=nAc.filter(function(e){return /^posing/i.test(e.exercice)});
   var cor=function(e){return '<div class="su-ex an-it" style="padding:6px 0"><b style="font-size:13px">'+esc(e.exercice)+'</b> <small class="soft">'+jourCourt(e.cree_le)+(e.note?' · « '+esc(e.note)+' »':'')+'</small>'+exVid(e)+anBloc(e,1)+'<div class="row"><input type="text" data-bxc="'+e.id+'" placeholder="Ta correction en une phrase" aria-label="Correction"><button class="btn ghost small" type="button" data-bxs="'+e.id+'">Envoyer</button></div></div>'};
@@ -7730,14 +7733,14 @@ function biPage(x,b){var p=progression(x),nAc=(x._ex||[]).filter(function(e){ret
     biCarte(3,'Poids de la semaine',biPoids(x,b))+
     /* v228 (Leni 08/12 : « un seul graphique où c'est moi qui décide de mettre tout ») : poids, tonnage, calories… se cochent dans le même graphique */biCarte(4,'Courbes',((x._cy||[]).length?cyCoach(x):'')+(graphe(x,x.email)||'<p class="soft bi-vide">Aucune donnée de suivi sur la période.</p>'),'bi-gr')+
     biCarte(5,'Entraînement',biEntr(x,b)+(pe?volTable(pe.contenu.jours,x,pe.contenu.cycle):'')+(p?'<p class="soft" style="font-size:12px;margin:8px 0 2px"><b style="color:var(--creme)">'+p.h+' en progrès</b> · '+p.s+' stagnent · '+p.b+' en baisse (6 semaines)</p>'+acFaits(p):''))+
-    biCarte(6,'Corrections',(exs.length?exs.map(cor).join(''):'<p class="soft bi-vide">Aucune vidéo d\'exécution en attente.</p>')+(pos.length?'<p class="bi-st">Posing à corriger pendant le bilan</p>'+pos.map(cor).join(''):'')+posAvant(x))+
-    biCarte(7,'Ton bilan','<textarea data-br="'+b.id+'" maxlength="1500" placeholder="Bilan écrit (facultatif si tu envoies une vidéo ou un vocal)" aria-label="Ta réponse" style="min-height:70px"></textarea>'+recPret(b.id)+coRetour(b)+coForm(x)+coFilm(x)+
+    biCarte(6,'Corrections',(exs.length?vid519(x,exs):'<p class="soft bi-vide">Aucune vidéo d\'exécution en attente.</p>')+(pos.length?'<p class="bi-st">Posing à corriger pendant le bilan</p>'+pos.map(cor).join(''):'')+posAvant(x))+
+    biCarte(7,'Ton bilan','<textarea data-br="'+b.id+'" maxlength="1500" placeholder="Bilan écrit (facultatif si tu envoies une vidéo ou un vocal)" aria-label="Ta réponse" style="min-height:70px"></textarea>'+recPret(b.id)+coRetour(b)+coFilm(x)+
       '<div class="bi-bt"><label class="btn ghost small"><input type="file" accept="video/*" hidden data-bv="'+b.id+'">Vidéo</label><label class="btn ghost small"><input type="file" accept="audio/*" capture hidden data-bv="'+b.id+'">Vocal</label><button class="btn small" type="button" data-bt="'+b.id+'">Envoyer et marquer traité</button></div>')+'</div>'}
 /* Pense-bête flottant (Leni 04/12) : toujours visible au scroll, déplaçable par sa barre, redimensionnable par le coin (souris, doigt ou Pencil), réductible ; taille et place gardées sur l'appareil */
 function pbPanel(b){var P=$('#bi-pb');if(!b){if(P)P.remove();return}
   var S=store('lf-pb')||{},w=innerWidth,mob=w<700;
   if(!P){P=document.createElement('div');P.id='bi-pb';P.setAttribute('role','region');P.setAttribute('aria-label','Pense-bête');
-    P.innerHTML='<div class="pb-bar"><b><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18H5zM9 8h6M9 12h6M9 16h4"/></svg>Pense-bête</b><span class="soft pb-ok"></span><button type="button" class="pb-vide" data-pbvide aria-label="Vider le pense-bête">Vider</button><button type="button" class="pb-min" data-pbmin aria-label="Réduire ou agrandir">–</button></div><textarea data-pb maxlength="9000" placeholder="Tes modifs et tes constats, au fil de l\'analyse. Il reste affiché pendant que tu descends et que tu enregistres."></textarea><i class="pb-rs" aria-hidden="true"></i>';
+    P.innerHTML='<div class="pb-bar"><b><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18H5zM9 8h6M9 12h6M9 16h4"/></svg>Pense-bête</b><span class="soft pb-ok"></span><button type="button" class="pb-vide" data-pbvide aria-label="Vider le pense-bête">Vider</button><button type="button" class="pb-vide pb-rep" data-pbrep>Répondre</button><button type="button" class="pb-min" data-pbmin aria-label="Réduire ou agrandir">–</button></div><textarea data-pb maxlength="9000" placeholder="Tes modifs et tes constats, au fil de l\'analyse. Il reste affiché pendant que tu descends et que tu enregistres."></textarea><i class="pb-rs" aria-hidden="true"></i>';
     document.body.appendChild(P);pbGestes(P)}
   var t=$('textarea',P);if(t.getAttribute('data-pb')!==String(b.id)){t.setAttribute('data-pb',b.id);t.value=b.pense_bete||''}
   var W0=Math.min(S.w||(mob?w-16:360),w-16),H0=Math.max(90,Math.min(S.h||(mob?140:200),innerHeight-120));P.style.width=W0+'px';P.style.height=H0+'px';
@@ -7745,7 +7748,7 @@ function pbPanel(b){var P=$('#bi-pb');if(!b){if(P)P.remove();return}
   var mi=S.min==null?mob:!!S.min;P.classList.toggle('min',mi);$('[data-pbmin]',P).textContent=mi?'+':'–';if(mi&&S.y==null)P.style.top=(innerHeight-130)+'px'}
 function pbSauve(P){var r=P.getBoundingClientRect(),S=store('lf-pb')||{};S.x=Math.round(r.left);S.y=Math.round(r.top);if(!P.classList.contains('min')){S.w=Math.round(r.width);S.h=Math.round(r.height)}store('lf-pb',S)}
 function pbGestes(P){var mode=null,o={};
-  P.addEventListener('pointerdown',function(e){var rs=e.target.closest('.pb-rs'),bar=e.target.closest('.pb-bar');if(e.target.closest('[data-pbmin]')||(!rs&&!bar))return;var r=P.getBoundingClientRect();mode=rs?'rs':'mv';o={x:e.clientX,y:e.clientY,l:r.left,t:r.top,w:r.width,h:r.height};P.setPointerCapture(e.pointerId);e.preventDefault()});
+  P.addEventListener('pointerdown',function(e){var rs=e.target.closest('.pb-rs'),bar=e.target.closest('.pb-bar');if(e.target.closest('[data-pbmin],[data-pbrep]')||(!rs&&!bar))return;var r=P.getBoundingClientRect();mode=rs?'rs':'mv';o={x:e.clientX,y:e.clientY,l:r.left,t:r.top,w:r.width,h:r.height};P.setPointerCapture(e.pointerId);e.preventDefault()});
   P.addEventListener('pointermove',function(e){if(!mode)return;var dx=e.clientX-o.x,dy=e.clientY-o.y;
     if(mode==='mv'){P.style.left=Math.max(0,Math.min(innerWidth-o.w,o.l+dx))+'px';P.style.top=Math.max(0,Math.min(innerHeight-40,o.t+dy))+'px'}
     else{P.style.width=Math.max(200,Math.min(innerWidth-o.l,o.w+dx))+'px';P.style.height=Math.max(90,Math.min(innerHeight-o.t,o.h+dy))+'px'}});
@@ -7867,7 +7870,7 @@ $('#co-bilan').addEventListener('click',function(e){var b=e.target.closest('[dat
 $('#co-bilan').addEventListener('click',function(e){var b=e.target.closest('[data-bt]');if(!b)return;var ta=$('[data-br="'+b.getAttribute('data-bt')+'"]'),rp=ta?ta.value.trim():'',bi=null;BL.forEach(function(x){(x._bi||[]).forEach(function(z){if(z.id===+b.getAttribute('data-bt'))bi=z})});
   /* rien d'écrit, ni vidéo, ni vocal : le bouton « Envoyer le retour » n'enverrait rien, un deuxième toucher confirme */
   if(!rp&&!(RECS[+b.getAttribute('data-bt')]||[]).length&&!(bi&&(bi.reponse||bi.retour_url))&&!b.dataset.sur){var tx=b.textContent;b.dataset.sur=1;b.textContent='Aucun retour à envoyer : touche encore pour marquer traité';setTimeout(function(){if(b.isConnected){delete b.dataset.sur;b.textContent=tx}},5000);return}
-  sb.from('bilans').update(rp?{traite_le:new Date().toISOString(),reponse:rp}:{traite_le:new Date().toISOString()}).eq('id',+b.getAttribute('data-bt')).then(function(r){toast(r&&r.error?'Erreur, réessaie':'Bilan traité');if(!(r&&r.error)){biVersDiscussion(+b.getAttribute('data-bt'),rp);recEnvoie(+b.getAttribute('data-bt'));var k=BIDS.indexOf(BO),nx=BIDS.filter(function(i){return i!==BO})[Math.max(0,k)];BO=nx||null;coachRendu()}})});
+  sb.from('bilans').update(rp?{traite_le:new Date().toISOString(),reponse:rp}:{traite_le:new Date().toISOString()}).eq('id',+b.getAttribute('data-bt')).then(function(r){toast(r&&r.error?'Erreur, réessaie':'Bilan traité');if(!(r&&r.error)){if(bi)bi.traite_le=new Date().toISOString();rt519(+b.getAttribute('data-bt'),'');RT519.env[b.getAttribute('data-bt')]=rp;biVersDiscussion(+b.getAttribute('data-bt'),rp);recEnvoie(+b.getAttribute('data-bt'));var k=BIDS.indexOf(BO),nx=BIDS.filter(function(i){return i!==BO})[Math.max(0,k)];if(!essaieSuite519(+b.getAttribute('data-bt')))BO=nx||null;coachRendu()}})});
 /* v228 (Leni 08/12 : « automatiser l'envoi du résumé de bilan dans la discussion dès que j'envoie le bilan ») : ton bilan écrit part aussi dans sa Discussion (élèves basculés). */
 /* retour de bilan envoyé : le chrono de cet élève s'arrête, le retour part dans sa Discussion, et le plan qui attendait ce retour est publié */
 function biVersDiscussion(id,rp){var E=biEleve(id),x=E&&E.x,bi=E&&E.bi;
@@ -8038,9 +8041,9 @@ document.addEventListener('click',function(e){var t=e.target;if(!t.closest)retur
   if(t.closest('[data-rvsw]')){var a0=RV.e;RV.e=RV.b;RV.b=a0;rvRendu();return}
   if(t.closest('[data-rvan]')){var v0=$('#rv video[data-rvv="0"]');if(!v0){toast('Exemple sans vidéo');return}anOuvre(v0,RV.e.id,RV.x.email);return}
   var ok=t.closest('[data-rvok]'),po=t.closest('[data-rvpouce]');if(ok||po){var tx0=(($('#rv [data-rvtx]')||{}).value||'').trim(),tx=po?'Validé ✓'+(tx0?' · '+tx0:''):tx0;if(!tx){toast('Écris ta correction');return}var id2=RV.e.id;
-    sb.from('executions').update({correction:tx,corrige_le:new Date().toISOString()}).eq('id',id2).then(function(r){if(r&&r.error){toast('Erreur, réessaie');return}corNotif(id2);rv392Garde(id2,'');RV.e.corrige_le=new Date().toISOString();RV.e.correction=tx;var nx=rvSuivante(RV.x,RV.e.id);rvFerme();coachRendu();if(nx){toast((po?'Validé':'Correction envoyée')+' · vidéo suivante ('+nx.n+' restante'+(nx.n>1?'s':'')+')');setTimeout(function(){rvOuvre(nx.e.id,nx.x.email)},250)}else toast((po?'Validé':'Correction envoyée')+' · toutes les vidéos sont corrigées')},function(){toast('Erreur, réessaie')});return}});
+    sb.from('executions').update({correction:tx,corrige_le:new Date().toISOString()}).eq('id',id2).then(function(r){if(r&&r.error){toast('Erreur, réessaie');return}corNotif(id2);rv392Garde(id2,'');RV.e.corrige_le=new Date().toISOString();RV.e.correction=tx;var nx=rvSuivante(RV.x,RV.e.id);rvFerme();coachRendu();if(nx){toast((po?'Validé':'Correction envoyée')+' · vidéo suivante ('+nx.n+' restante'+(nx.n>1?'s':'')+')');setTimeout(function(){rvOuvre(nx.e.id,nx.x.email)},250)}else toast((po?'Validé':'Correction envoyée')+(CPP.node?' · toutes ses vidéos sont corrigées':' · toutes les vidéos sont corrigées'))},function(){toast('Erreur, réessaie')});return}});
 /* v184 (Leni 04/12 02 h 20, vu dans Fitbrothers) : quand une étape est finie (correction envoyée, pouce), on passe tout seul à la suivante. Vidéos : d'abord les autres vidéos du même élève (les plus anciennes d'abord), puis l'élève suivant. */
-function rvSuivante(x,id){var L=[];var ajout=function(y){(y._ex||[]).filter(function(z){return !z.corrige_le&&z.id!==id}).sort(function(a,b){return String(a.cree_le).localeCompare(String(b.cree_le))}).forEach(function(z){L.push({e:z,x:y})})};ajout(x);(CO.l||[]).forEach(function(y){if(y.email!==x.email)ajout(y)});return L.length?{e:L[0].e,x:L[0].x,n:L.length}:null}
+function rvSuivante(x,id){var L=[];var ajout=function(y){(y._ex||[]).filter(function(z){return !z.corrige_le&&z.id!==id}).sort(function(a,b){return String(a.cree_le).localeCompare(String(b.cree_le))}).forEach(function(z){L.push({e:z,x:y})})};ajout(x);if(!(CPP.node&&CPP.em===x.email))(CO.l||[]).forEach(function(y){if(y.email!==x.email)ajout(y)});return L.length?{e:L[0].e,x:L[0].x,n:L.length}:null}
 function etapeSuivante(sel,repli){setTimeout(function(){var n=$$(sel).filter(function(i){return i.offsetParent!==null})[0];if(n){n.scrollIntoView({behavior:'smooth',block:'center'});try{n.focus({preventScroll:true})}catch(e){}}else if(repli){var r=$(repli);if(r)r.scrollIntoView({behavior:'smooth',block:'start'})}},700)}
 document.addEventListener('keydown',function(e){if(RV&&e.key==='Escape')rvFerme()});
 /* v488 : points clés corrigés après coup, enregistrés pendant la saisie */
@@ -9245,7 +9248,7 @@ function cppNav(x){var O=[['entr','Entraînement'],['nutri','Nutrition'],['obj',
     '<div class="cpp-navb"><button type="button" class="cpp-x" data-cpp-tout aria-pressed="false">Détailler les exercices</button><p>Rien n\'est visible par '+esc(x.prenom||'l\'élève')+' tant que ce n\'est pas publié.</p></div></nav>'))}
 /* Construit la page de l'élève (menu, panneaux, colonne de suivi) et l'affiche. cppOuvre la complète. */
 function cppConstruit(em,ong){var x=(CO.l||[]).filter(function(y){return y.email===em})[0];if(!x)return;CPP.em=em;if(ong)CPP.ong=ong;
-  var host=$('#co-list');if(!host)return;if(CPP.node)CPP.node.remove();
+  var host=$('#co-list');if(!host)return;if(CPP.node){essaieMuet(function(){bi7Rentre(true)});CPP.node.remove()}
   var d=document.createElement('div');d.className='cpp';d.setAttribute('data-email',em);d.setAttribute('role','dialog');d.setAttribute('aria-label','Plan de '+x.prenom);
   var pg=x._pg||[],e=pg.filter(function(p){return p.type==='entrainement'})[0],O=[['fiche','Fiche'],['obj','Objectif'],['entr','Entraînement'],['nutri','Nutrition'],['donnees','Données'],['bilan','Bilan']];
   d.innerHTML=cppNav(x)+'<div class="cpp-c">'+
@@ -9415,7 +9418,8 @@ function cppOnglet(o){
   essaie(function(){if(CPP.ong==='bilan'&&CPP.node&&CPP.node.dataset.bv!=='ph')bsPose();else{var rt=CPP.node&&$('.bs-rt',CPP.node);if(rt)rt.remove()}bsTete()});
   if(o==='obj')essaie(tl397Refait);
   essaie(bl398Pose);
-  essaie(pc408Pose)}
+  essaie(pc408Pose);
+  essaie(suite519Pose)}
 /* Fermer : demande d'abord quoi faire d'un plan alimentaire pas enregistré (cpl6Demande), qui appelle cppRetire ensuite */
 function cppFerme(){if(cpl6Sale()&&cppX()){cpl6Demande();return}cppRetire();if(!CPP.node)exa416()}
 function cppRetire(){
@@ -12833,9 +12837,9 @@ window.addEventListener('resize',function(){clearTimeout(BS.r);BS.r=setTimeout(f
 var BS_UN='<path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"/>',BS_RE='<path d="m15 14 5-5-5-5M20 9H10a6 6 0 0 0 0 12h3"/>';
 function bsBt(k,l,d){return '<button type="button" class="bs-ur" data-bs-h="'+k+'" aria-label="'+l+'" title="'+l+'"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+d+'</svg></button>'}
 function bsUr(){return bsBt('un','Annuler la dernière modification',BS_UN)+bsBt('re','Rétablir',BS_RE)}
-function bsHist(id){return BS.H[id]=BS.H[id]||{l:[''],k:0,t:0}}
+function bsHist(id){if(!BS.H[id]){var v=rt519(id);BS.H[id]=v?{l:['',v],k:1,t:0}:{l:[''],k:0,t:0}}return BS.H[id]}
 function bsZones(id){return $$('#co-bilan [data-br="'+id+'"],.bs-rt [data-bs-br="'+id+'"]')}
-function bsHMaj(id){var h=bsHist(id);$$('[data-bs-hid="'+id+'"] [data-bs-h]').forEach(function(b){b.disabled=b.getAttribute('data-bs-h')==='un'?h.k<1:h.k>=h.l.length-1})}
+function bsHMaj(id){var h=bsHist(id);env519(id,h.l[h.k]);$$('[data-bs-hid="'+id+'"] [data-bs-h]').forEach(function(b){b.disabled=b.getAttribute('data-bs-h')==='un'?h.k<1:h.k>=h.l.length-1})}
 function bsRetour(){var n=CPP.node,sd=n&&$('.cpp-side',n),ta=$('#co-bilan.bi7 [data-br]',n),o=sd&&$('.bs-rt',sd);if(!ta){if(o)o.remove();return}var id=ta.getAttribute('data-br'),h=bsHist(id),x=cppX();
   if(ta.value!==h.l[h.k]){if(ta.value&&!h.l[h.k])h.l=[ta.value],h.k=0;else ta.value=h.l[h.k]}
   if(!$('.bs-urb[data-bs-hid]',ta.parentNode))ta.insertAdjacentHTML('afterend','<div class="bs-urb" data-bs-hid="'+id+'">'+bsUr()+'</div>');
@@ -12843,10 +12847,10 @@ function bsRetour(){var n=CPP.node,sd=n&&$('.cpp-side',n),ta=$('#co-bilan.bi7 [d
   if(o){var z=$('textarea',o);if(z!==document.activeElement||z.value!==h.l[h.k])z.value=h.l[h.k]}bsHMaj(id)}
 document.addEventListener('input',function(e){var t=e.target;if(!t.matches||!t.matches('#co-bilan.bi7 [data-br],.bs-rt [data-bs-br]'))return;var id=t.getAttribute('data-br')||t.getAttribute('data-bs-br'),h=bsHist(id),n=Date.now();
   /* une frappe continue compte pour une seule étape d'annulation */
-  if(h.k===h.l.length-1&&h.k>0&&n-h.t<900)h.l[h.k]=t.value;else{h.l=h.l.slice(0,h.k+1).slice(-80);h.l.push(t.value);h.k=h.l.length-1}h.t=n;bsZones(id).forEach(function(z){if(z!==t)z.value=t.value});bsHMaj(id)});
+  if(h.k===h.l.length-1&&h.k>0&&n-h.t<900)h.l[h.k]=t.value;else{h.l=h.l.slice(0,h.k+1).slice(-80);h.l.push(t.value);h.k=h.l.length-1}h.t=n;rt519(id,t.value);bsZones(id).forEach(function(z){if(z!==t)z.value=t.value});bsHMaj(id)});
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-bs-h],[data-bs-env]');if(!b)return;
   if(b.hasAttribute('data-bs-env')){var v=$('#co-bilan [data-bt="'+b.getAttribute('data-bs-env')+'"]');if(v)v.click();return}
-  var id=b.closest('[data-bs-hid]').getAttribute('data-bs-hid'),h=bsHist(id);h.k=Math.max(0,Math.min(h.l.length-1,h.k+(b.getAttribute('data-bs-h')==='un'?-1:1)));h.t=0;bsZones(id).forEach(function(z){z.value=h.l[h.k]});bsHMaj(id)});
+  var id=b.closest('[data-bs-hid]').getAttribute('data-bs-hid'),h=bsHist(id);h.k=Math.max(0,Math.min(h.l.length-1,h.k+(b.getAttribute('data-bs-h')==='un'?-1:1)));h.t=0;rt519(id,h.l[h.k]);bsZones(id).forEach(function(z){z.value=h.l[h.k]});bsHMaj(id)});
 /* ---- Menu : « Bilan et suivi » remplace Bilan et Suivi ; le grand tableau s'ouvre depuis la page ---- */
 function bsTete(){var n=CPP.node,t=n&&CPP.ong==='tableau',c=n&&($('.cpp-cb[data-cpp-p="tableau"]',n)||$('[data-cpp-p="tableau"]',n)),p=n&&$('[data-cpp-p="tableau"]:not(.cpp-cb)',n),b=n&&$('[data-v365="bi"]',n);var z=n&&$('.bs-rp',n);if(!t){if(z)z.hidden=true;return}if(b)b.setAttribute('aria-selected','true');
   if(!z&&p){z=document.createElement('div');z.className='bs-rp';z.innerHTML='<button type="button" class="btn ghost small" data-bs-ret>‹ Bilan et suivi</button>';p.before(z)}if(z)z.hidden=false}
@@ -13006,7 +13010,7 @@ function el396Ligne(o){var x=o.x,b=el396Bilan(x,o.bj),g=o.g,ph='',em=esc(x.email
   return '<details class="el-d" data-el="'+em+'"'+(EL396.ouv[x.email]?' open':'')+'><summary>'+
     '<span class="el-n"><button type="button" data-el-f="'+em+'">'+esc(x.prenom||x.email)+'</button>'+(athSerre(x)?' <span class="ath-b">à traiter ce soir</span>':'')+'<small>'+esc(sous)+'</small></span>'+
     '<span class="el-s">'+(x._sem==null?'<small>Pas de date</small>':x._sem<1?'<small>'+coSem(x)+'</small>':fin?'Fini':'S'+x._sem+(sansEng(x)?'':' / '+x.duree_sem)+'<small>'+(sansEng(x)?'sans engagement':'semaine')+'</small>')+'</span>'+
-    '<span class="el-b">'+(x.moi||!x.actif?'':'<i class="el-g '+b[0]+'">'+esc(b[1])+'</i><small>'+esc(b[2])+'</small>')+'</span>'+
+    '<span class="el-b">'+(x.moi||!x.actif?'':(b[1]==='Bilan reçu'?'<button type="button" class="btn small el-ob" data-el-o="bilan" data-em="'+em+'">Ouvrir le bilan</button>':'<i class="el-g '+b[0]+'">'+esc(b[1])+'</i>')+'<small>'+esc(b[2])+'</small>')+'</span>'+
     '<span class="el-a">'+(o.a==null?'<small>Pas encore d\'assiduité</small>':o.a+' %<i class="el-j'+(o.a>=80?'':' w')+'"><em style="width:'+o.a+'%"></em></i><small>assiduité</small>')+'</span>'+
     '<span class="el-w">'+(g&&g.s.length&&!x.moi?(g.w?'<b>'+esc(g.s[0])+'</b><small>+ '+(g.s.length-1)+' autre'+(g.s.length>2?'s':'')+(o.t.length?' · '+o.t.length+' à faire':'')+'</small>':'<small>'+esc(g.s[0])+'</small>'):'<small>'+(o.t.length?o.t.length+' à faire':'Rien à signaler')+'</small>')+'</span></summary>'+
     '<div class="el-i"><div><small>À faire</small>'+(o.t.join('')||'<p>Rien</p>')+'</div>'+
@@ -13027,7 +13031,7 @@ document.addEventListener('toggle',function(e){var d=e.target;if(d&&d.matches&&d
 document.addEventListener('click',function(e){var t=e.target;if(MOI.role!=='coach'||!t.closest||!t.closest('#el396,#el396-c'))return;var b;
   if(b=t.closest('[data-el-c]')){EL396.f=b.getAttribute('data-el-c');$('#co-q').value='';el396Rendu();var n=$('#el396-c [data-el-c="'+EL396.f+'"]');if(n)n.focus();return}
   if(b=t.closest('[data-el-f]')){e.preventDefault();cppOuvre(b.getAttribute('data-el-f'),'fiche');return}
-  if(b=t.closest('[data-el-o]')){cppOuvre(b.getAttribute('data-em'),b.getAttribute('data-el-o'));return}
+  if(b=t.closest('[data-el-o]')){e.preventDefault();cppOuvre(b.getAttribute('data-em'),b.getAttribute('data-el-o'));return}
   if(b=t.closest('[data-el-vid]')){VI.el=b.getAttribute('data-el-vid');VI.ex='';VI.st='acorriger';viRendu();location.hash='#coach-videos';return}
   if(b=t.closest('[data-el-vu]')){var em=b.getAttribute('data-el-vu'),x=CO.l.filter(function(y){return y.email===em})[0],k=el396Sig(x).k;b.disabled=true;
     sb.from('alertes_vues').upsert({email:em,cle:k}).then(function(r){if(r&&r.error){toast('Erreur, réessaie');b.disabled=false;return}AVU[em+'|'+k]=1;toast('Vu. L\'élève revient ici si un signal change');el396Rendu()});return}
@@ -14367,6 +14371,30 @@ function fr5Maj(){var F=FR5,B=F.n,D=864e5,d=F.show.split('|'),sh=Date.parse(d[0]
 document.addEventListener('input',function(e){var i=e.target,k=FR5&&i.getAttribute&&i.getAttribute('data-fr5r');if(!k)return;FR5[k]=+i.value;if(k==='perdre')FR5.touche=1;if(k!=='sem')FR5.sem=0;fr5Garde();fr5Maj()});
 document.addEventListener('change',function(e){if(FR5&&e.target.matches&&e.target.matches('[data-fr5s]')){FR5.show=e.target.value;fr5Garde();fr5Maj()}});
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-fr5],[data-fr5p]');if(!b)return;if(b.hasAttribute('data-fr5')){fr5Ouvre();return}if(!FR5)return;var k=+b.getAttribute('data-fr5p');FR5.ouv=FR5.ouv===k?-1:k;fr5Maj();var n=$('[data-fr5p="'+k+'"]',FR5.n);if(n)n.focus({preventScroll:true})});
+/* ===== v519 (Leni 27/12/2026 : gagner du temps sur les bilans) : une fois le retour envoyé, le bilan suivant s'ouvre tout seul (methode-leni/process-bilan.md) ;
+   le retour en cours d'écriture est gardé sur l'appareil ; les vidéos d'exécution se corrigent à la suite, sans quitter le bilan. ===== */
+var RT519={env:{},de:null,vers:null,n:0};
+/* brouillon du retour : lu sans v, écrit avec v, retiré avec v vide */
+function rt519(id,v){var k='lf-rt519-'+id;try{if(v===undefined)return localStorage.getItem(k)||'';if(v)localStorage.setItem(k,v);else localStorage.removeItem(k)}catch(z){}return ''}
+/* retour déjà parti : le bouton le dit, et redevient actif dès que le texte change */
+function env519(id,t){var d=RT519.env[id],f=d!=null&&d===String(t||'').trim();$$('[data-bs-env="'+id+'"],#co-bilan [data-bt="'+id+'"]').forEach(function(b){if(f){if(!b.disabled)b._t519=b.textContent;b.disabled=true;b.textContent='Retour envoyé'}else if(b._t519){b.disabled=false;b.textContent=b._t519;b._t519=null}})}
+/* bilans encore à traiter, dans l'ordre de Mes élèves */
+function reste519(){var c=cppX();return (CO.l||[]).filter(function(x){return x.actif&&!x.moi&&(!x.test||(c&&c.test))&&bi7Attend(x)}).sort(function(a,b){return (athRang(a)-athRang(b))||String(a.prenom||'').localeCompare(String(b.prenom||''))})}
+/* renvoie vrai si la fiche s'en occupe ; un plan pas enregistré ou un enregistrement en cours : on propose sans bouger */
+function essaieSuite519(id){var x=cppX(),box=$('#co-bilan');if(!x||!box||!box.classList.contains('bi7')||!(x._bi||[]).some(function(b){return b.id===id}))return false;
+  var L=reste519(),nx=L[0];RT519.de=x.email;RT519.vers=nx?nx.email:null;RT519.n=Math.max(0,L.length-1);
+  if(nx&&nx.email!==x.email&&!cpl6Sale()&&!REC)va519(nx.email);else{cppOnglet('bilan');if(!nx)setTimeout(function(){toast('Tous les bilans reçus sont traités')},900)}return true}
+function va519(em){cppRetire();if(CPP.node)return;cppOuvre(em,'bilan');var c=CPP.node&&$('.cpp-c',CPP.node);if(c)c.scrollTop=0;scrollTo(0,0)}
+function suite519Pose(){var n=CPP.node;if(!n)return;var cb=$('.cpp-cb[data-cpp-p="bilan"]',n)||$('[data-cpp-p="bilan"]',n),o=cb&&$('.st519',cb),R=RT519,pr=function(em){return esc((athParEmail(em)||{}).prenom||'l\'élève')},h='';
+  if(cb&&CPP.ong==='bilan'&&R.de){if(CPP.em===R.de)h='<span>Retour envoyé à '+pr(R.de)+'.'+(R.vers?'':' Plus aucun bilan à traiter.')+'</span>'+(R.vers&&R.vers!==R.de?'<button type="button" class="btn small plein" data-va519="'+esc(R.vers)+'">Bilan suivant : '+pr(R.vers)+'</button>':'');
+    else if(CPP.em===R.vers)h='<span>Retour envoyé à '+pr(R.de)+'. '+(R.n?'Encore '+R.n+' bilan'+(R.n>1?'s':'')+' après celui-ci.':'C\'est le dernier bilan.')+'</span><button type="button" class="btn ghost small" data-va519="'+esc(R.de)+'">Revenir à '+pr(R.de)+'</button>'}
+  if(!h){if(o)o.remove();return}if(!o){o=document.createElement('div');o.className='st519';o.setAttribute('role','status')}if(o._h!==h){o._h=h;o.innerHTML=h}if(cb.firstChild!==o)cb.insertBefore(o,cb.firstChild)}
+/* vidéos d'exécution dans le bilan : un bouton, elles s'enchaînent en grand ; l'onglet Vidéos garde la liste (Leni 22/12) */
+function vid519(x,L){var P=L.slice().sort(function(a,b){return String(a.cree_le).localeCompare(String(b.cree_le))}),N=[];P.forEach(function(e){var n=e.exercice||'Exercice';if(N.indexOf(n)<0)N.push(n)});
+  return '<div class="vi519"><span><b>'+L.length+' vidéo'+(L.length>1?'s':'')+' d\'exécution à corriger</b><small>'+N.map(esc).join(', ')+'</small></span><button type="button" class="btn small" data-rv="'+P[0].id+'" data-rve="'+esc(x.email)+'">'+(L.length>1?'Corriger à la suite':'Corriger')+'</button></div>'}
+document.addEventListener('click',function(e){var t=e.target,b=t.closest&&t.closest('[data-va519],[data-pbrep]');if(!b)return;
+  if(b.hasAttribute('data-va519')){if(cpl6Sale()){cpl6Demande();return}if(REC){toast('Arrête d\'abord l\'enregistrement');return}va519(b.getAttribute('data-va519'));return}
+  var z=$('#co-bilan [data-br]');if(!z)return;z.scrollIntoView({block:'center'});z.focus({preventScroll:true})});
 </script>
 <!--shell-->
 </body>
