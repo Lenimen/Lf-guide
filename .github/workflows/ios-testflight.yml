@@ -1,6 +1,6 @@
 # Fabrique la version signée et la dépose sur TestFlight. Lancée à la main seulement, depuis main.
 # TestFlight n'est pas l'App Store : l'envoi à la vérification d'Apple se fait à part, dans App Store Connect.
-# Secrets du dépôt : ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_P8 (clé App Store Connect, rôle Admin), APPLE_TEAM_ID.
+# Secret du dépôt : ASC_KEY_P8 (clé App Store Connect, rôle Admin). Les trois identifiants ci-dessous ne sont pas secrets, ils ne servent à rien sans elle.
 name: App iPhone sur TestFlight
 on: workflow_dispatch
 permissions:
@@ -21,12 +21,12 @@ jobs:
         run: outils/archive.sh "$RUNNER_TEMP/App.xcarchive" "$GITHUB_RUN_NUMBER"
       - name: Signature et dépôt
         env:
-          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
-          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_ID: W8C5FL46J2
+          ASC_ISSUER_ID: fd680dc1-78bc-4f6e-b04c-fb25ce56743a
           ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
-          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          APPLE_TEAM_ID: 2476L4QSCS
         run: |
-          : "${ASC_KEY_ID:?secret manquant}" "${ASC_ISSUER_ID:?secret manquant}" "${ASC_KEY_P8:?secret manquant}" "${APPLE_TEAM_ID:?secret manquant}"
+          : "${ASC_KEY_P8:?secret manquant}"
           CLE="$RUNNER_TEMP/cle.p8"; trap 'rm -f "$CLE"' EXIT
           (umask 077; printf '%s\n' "$ASC_KEY_P8" > "$CLE")
           exporte() {
