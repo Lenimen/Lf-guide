@@ -5,6 +5,7 @@
    Usage : node outils/verif-enregistrements.js            (quelques minutes, 4 parties en parallèle ; dernière ligne « FIN 0 » = tout est bon)
            SEUL="pas|bilan" node outils/verif-enregistrements.js     (seulement les scénarios dont le nom correspond)
            DEPUIS=50 : seulement les scénarios à partir du 51e
+   Puis deux appareils ouverts en même temps (outils/enregistrements/deux-appareils.js) : le second n'efface pas le premier.
    À chaque nouveau champ ou bouton qui garde une donnée : ajouter une ligne dans scenarios.js.
    La structure de la base vient du dossier partagé (outils/app-lf/enregistrements), jamais du dépôt : après une migration, ajouter le même SQL à la fin de suite.sql dans ce dossier. */
 const KIT=process.env.LF_KIT||'/mnt/project-files/outils/app-lf/enregistrements/',W=process.env.LF_ENR||'/tmp/lf-enr';
@@ -55,4 +56,5 @@ const DIT=/erreur|réessa|réseau|pas (été )?(enregistr|envoy|publi|ajout)|non
  }catch(e){S.etat.lko='';E.push('scénario : '+String(e.message).split('\n')[0].slice(0,160))}S.etat.mode='ok';
  for(const q in P){const er=P[q]._err.splice(0).filter(x=>!/40\d|Failed|réglages non relus|42501|missions prépa/.test(x));if(er.length)E.push('JS '+er[0].slice(0,140))}
  if(E.length){ko.push(s.n);console.log('✗',s.n,'\n   '+E.join('\n   '))}else{ok++;console.log('✓',s.n)}}
+ if(K===0&&(SEUL?SEUL.test('deux appareils'):!process.env.DEPUIS)){S.etat.mode='ok';S.etat.lko='';await require('./enregistrements/deux-appareils')(S,b,AIDE,(n,e)=>{if(e){ko.push(n);console.log('✗',n,'\n   '+e)}else{ok++;console.log('✓',n)}})}
  console.log('part',K,':',ok,'ok,',ko.length,'à revoir');if(process.env.LF_SITES)require('fs').appendFileSync(process.env.LF_SITES,S.etat.log.map(x=>JSON.stringify({s:x.site,p:x.p.split('?')[0],m:x.m,c:x.s})).join('\n')+'\n');await b.close();S.arrete();process.exit(ko.length?1:0)})();
