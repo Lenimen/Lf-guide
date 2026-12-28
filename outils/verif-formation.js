@@ -25,6 +25,12 @@ for(const k in MODULES){
       const L=l.quiz.o.map(x=>x.length); if(L[l.quiz.a]>=Math.max(...L)*1.0 && L[l.quiz.a]>1.6*Math.min(...L)) warn.push('quiz : la bonne réponse est la plus longue'); }
     if(warn.length){avert+=warn.length; console.log('  (avertissement) '+M.code+'.'+(i+1)+' : '+warn.join(' ; '));}
     if(l.inline&&l.builder&&((l.html||'').match(/<\/li>/g)||[]).length<l.builder.length) err.push('exercice : moins de lignes <li> que de cadres à remplir (cadres invisibles)');
+    /* 28/12 : un tableau de 3 colonnes ou plus se lit ligne par ligne sur téléphone (classe « pile », titres dans <thead>, lignes dans <tbody>) ;
+       en colonnes, à 390 px, chaque case tient 2 ou 3 mots par ligne (Leni, 28/12/2026, sur la capture de P04.2 : « La mise en page. »). */
+    ((l.html||'')+(l.after||'')).replace(/<table([^>]*)>([\s\S]*?)<\/table>/g,(_,at,corps)=>{
+      const col=Math.max(0,...(corps.match(/<tr[\s\S]*?<\/tr>/g)||[]).map(r=>(r.match(/<t[dh][\s>]/g)||[]).length));
+      if(col>=3&&!(/class=['"][^'"]*\bpile\b/.test(at)&&corps.includes('<thead>')&&corps.includes('<tbody>'))) err.push('tableau de '+col+' colonnes sans la classe « pile », ou sans <thead> et <tbody> : illisible sur téléphone');
+    });
     if(err.length){problemes+=err.length; console.log(M.code+'.'+(i+1)+' « '+l.t+' » : '+err.join(' ; '));}
   });
 }
