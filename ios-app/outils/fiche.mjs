@@ -71,8 +71,10 @@ await etape('gratuite', async () => {
 await etape('pays', async () => {
   const d = await api('GET', `v1/apps/${app.id}/appAvailabilityV2`).catch(() => ({}));
   if (d.data) return 'déjà réglés';
-  await api('POST', 'v2/appAvailabilities', { data: { type: 'appAvailabilities', attributes: { availableInNewTerritories: false }, relationships: { app: lien('apps', app.id), territoryAvailabilities: { data: F.pays.map(p => ({ type: 'territoryAvailabilities', id: '${' + p + '}' })) } } },
-    included: F.pays.map(p => ({ type: 'territoryAvailabilities', id: '${' + p + '}', attributes: { available: true }, relationships: { territory: lien('territories', p) } })) });
+  // Apple veut tous les pays dans la demande, chacun ouvert ou fermé
+  const tous = (await api('GET', 'v1/territories?limit=200')).data.map(t => t.id), ref = p => '${' + p + '}';
+  await api('POST', 'v2/appAvailabilities', { data: { type: 'appAvailabilities', attributes: { availableInNewTerritories: false }, relationships: { app: lien('apps', app.id), territoryAvailabilities: { data: tous.map(p => ({ type: 'territoryAvailabilities', id: ref(p) })) } } },
+    included: tous.map(p => ({ type: 'territoryAvailabilities', id: ref(p), attributes: { available: F.pays.includes(p) }, relationships: { territory: lien('territories', p) } })) });
   return F.pays.join(', ');
 });
 if (build) await etape(`version d'essai ${build} rattachée`, async () => {
