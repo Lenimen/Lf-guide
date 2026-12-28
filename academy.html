@@ -216,19 +216,7 @@ body.clair #lfa{--lfi:#A4581C}
 #lfa .lfi-phs li.ici .nom:after{content:'en cours';margin-left:8px;font-weight:600;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--lfi)}
 #lfa .lfi-phs li.passe .nom{color:var(--ink-soft)}
 #lfa .lfi-av{font-size:14px;line-height:1.45;border-radius:12px;padding:10px 12px;background:var(--sheet);border:1px solid var(--line)}
-#lfa .lfi-j{display:grid;gap:8px;justify-items:center;text-align:center;padding:18px 8px;border:1px solid var(--line);border-radius:14px}
-#lfa .lfi-j .en{font-family:var(--display);font-weight:800;font-size:clamp(28px,9vw,40px);line-height:1.05;text-wrap:balance}
-#lfa .lfi-j .fr{font-size:15px;color:var(--ink-soft)}
-#lfa .lfi-j .s{font-family:var(--display);font-weight:800;font-size:44px;line-height:1;color:var(--lfi);min-height:44px}
-#lfa .lfi-j .ou{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft)}
-#lfa .lfi-j .ph{display:block;height:clamp(170px,34vh,280px);width:auto;aspect-ratio:9/16;object-fit:cover;border-radius:12px;background:var(--line)}
-#lfa .lfi-j .ph.mir{transform:scaleX(-1)}
-#lfa .lfi-jb{height:6px;border-radius:999px;background:var(--line);overflow:hidden;width:100%}
-#lfa .lfi-jb i{display:block;height:100%;width:0;background:var(--lfi)}
-#lfa .lfi-jn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-#lfa .lfi-jn button{padding:8px 4px}
-#lfa .lfi-jn button:disabled{opacity:.38}
-@media (max-width:374px){#lfa .lfi-jn{grid-template-columns:repeat(2,minmax(0,1fr))}#lfa .lfi-jn [data-j='0']{grid-column:1/-1;grid-row:1}}
+#lfa .lfi-jo{display:grid;gap:8px;justify-items:start}
 /* atlas : posé dans une puce de liste, le bloc reprend toute la largeur de la leçon (40 px = le retrait d'origine d'une liste) */
 #lfa li>.lfi[data-lfi='atlas']{margin-left:-40px}
 #lfa .lfi-at{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
@@ -2249,122 +2237,21 @@ body.clair #lfa{--lfi:#A4581C}
     shows();maj();
   };
 
-  /* P04.2 : le téléphone joue le head judge. Les annonces sont des enregistrements (media/lfi/juge/, liste dans annonces.json) ;
-     mots et ordre relevés sur des passages WNBF filmés (vidéo officielle du Classic, Worlds 2019, WNBF Germany 2025).
-     Quarts de tour, puis les poses : « relax » après chaque pose, side chest et side triceps des deux côtés, le gauche d'abord,
-     en Classic aussi (Leni, 27/12/2026). Sous l'annonce, la photo de la pose, vue depuis les juges comme dans l'outil posing de l'app :
-     les photos de side chest et de side triceps montrent le côté droit de Leni, le côté gauche est la même photo en miroir
-     (Leni, 27/12/2026 : « Tu peux miror mes poses ») ; aucune de ces photos ne porte de texte ni de logo.
-     Le son passe par un seul lecteur audio, lancé au toucher de « Lancer le passage » : un lecteur audio n'est pas coupé par
-     le bouton silencieux de l'iPhone (suivi de bogues de WebKit, 237322), ce qui n'a pas été essayé sur un vrai iPhone.
-     Si un enregistrement ne se charge pas, la voix du téléphone dit l'annonce. Listes des poses : leçons P04.1 et P04.3. Rien ne s'enregistre.
-     Pose down (Leni, 28/12/2026 : « Des fois, il y a du pose down, mais ça, c'est dans toutes les catégories. ») : annonce finale au choix,
-     éteinte au départ, dans les trois catégories ; PD secondes de posing libre (durée choisie par Claude, pas par Leni), sans photo. */
+  /* P04.2 : un seul head judge, celui de l'outil posing de l'app (Leni, 28/12/2026 : « Un seul judge, non ? »).
+     Ce bloc n'est que le bouton qui l'ouvre. headJudge() est déclarée par l'app : elle répond true quand son écran s'ouvre,
+     false quand il n'est pas ouvert à cette personne (aujourd'hui, il l'est au coach seul). Quand la fonction manque (app plus ancienne
+     restée en mémoire) ou plante, le bloc demande de recharger l'app : l'adresse #head-judge renverrait cette app-là vers l'accueil.
+     Les annonces enregistrées restent dans media/lfi/juge/ : l'app les lit.
+     Le jour où Leni dit « tu ouvres » : retirer essai:1 de la ligne P04.2 de LFI_OU au moment où l'app ouvre son écran aux élèves. */
   LFI.juge=function(el){
-    var PH=LFI_MEDIA.replace('/lfi/','/posing/'),SON=LFI_MEDIA+'juge/',PREP=2,RELAX=3,VIRAGE=3,PD=30;
-    /* les 4 positions : f de face, g côté gauche vers les juges, d de dos, r côté droit vers les juges ; [photo de la position relâchée, mots].
-       Comme dans l'app : profil-1 = côté droit vers l'appareil (Leni regarde vers la droite de l'image), profil-2 = côté gauche. */
-    var O={f:['face','de face'],g:['profil-2','ton côté gauche vers les juges'],d:['dos','de dos'],r:['profil-1','ton côté droit vers les juges']};
-    /* une pose : [enregistrement, mots du juge, traduction, photo, position] */
-    var P={fdb:['front-double-biceps','Front double biceps','Double biceps de face','double-biceps-face','f'],
-      fls:['front-lat-spread','Front lat spread','Lat spread de face','front-lat-spread','f'],
-      sc:['side-chest','Side chest','Ton côté gauche vers les juges','side-chest','g'],
-      st:['side-triceps','Side triceps','Ton côté gauche vers les juges','side-triceps','g'],
-      rdb:['rear-double-biceps','Rear double biceps','Double biceps de dos','double-biceps-dos','d'],
-      rls:['rear-lat-spread','Rear lat spread','Lat spread de dos','back-lat-spread','d'],
-      sc2:['side-chest','Side chest','Ton côté droit vers les juges','side-chest','r'],
-      st2:['side-triceps','Side triceps','Ton côté droit vers les juges','side-triceps','r'],
-      at:['abdominals-and-thighs','Abdominals and thighs','Abdos et cuisses','abdos-cuisses','f'],
-      mm:['most-muscular','Most muscular','Ta version\u00a0: classique, crab ou mains sur les hanches','most-muscular-crab','f'],
-      f1:['first-favorite-classic-pose','Your first favorite classic pose','Ta première pose libre, au choix','libre-1','f'],
-      f2:['second-favorite-classic-pose','Your second favorite classic pose','Ta deuxième pose libre, au choix','libre-2','f']};
-    /* un virage entre deux poses, rangé par position d'arrivée : [enregistrement, mots du juge, traduction] */
-    var QT=['quarter-turn-to-the-right','Quarter turn to the right','Quart de tour à droite\u00a0: '],
-      V={g:QT,r:QT,d:['face-the-rear','Face the rear','Tourne-toi dos aux juges'],f:['face-the-front','Face the front','Reviens face aux juges']};
-    /* l'ordre du premier passage ; « >g » = virage qui t'amène côté gauche vers les juges, etc. */
-    var CAT={mp:["Men's Physique",[]],
-      cp:['Classic Physique',['fdb','>g','sc','st','>d','rdb','>r','sc2','st2','>f','at','f1','f2']],
-      bb:['Bodybuilding',['fdb','fls','>g','sc','st','>d','rdb','rls','>r','sc2','st2','>f','at','mm']]};
-    var S={cat:'bb',tenue:8,ordre:'officiel',fin:'sans'},T=null,wl=null,jet=0,son=null,U=LFI.jugeSons||(LFI.jugeSons={}),
-      voix=('speechSynthesis' in window)&&typeof SpeechSynthesisUtterance!=='undefined';
-    try{son=new Audio();son.preload='auto'}catch(e){son=null}
-    function chips(nom,L,cle){return "<p class='lfi-s'>"+nom+"</p><div class='lfi-ch' role='group' aria-label='"+nom+"'>"+L.map(function(x){return "<button type='button' data-"+cle+"='"+x[0]+"' aria-pressed='"+(String(S[cle])===String(x[0]))+"'>"+x[1]+"</button>"}).join('')+"</div>"}
-    function photo(n){return PH+S.cat+'-'+(S.cat==='cp'&&n==='side-chest'?'biceps-cage':n)+'.jpg'}
-    /* les enregistrements sont gardés en mémoire dès qu'on en a besoin : l'annonce part alors sans attendre le réseau */
-    function charge(L){if(!window.fetch||!window.Blob||!window.URL||!URL.createObjectURL)return;
-      L.forEach(function(f){if(U[f])return;U[f]=1;fetch(SON+f+'.mp3').then(function(r){if(!r.ok)throw 0;return r.arrayBuffer()}).then(function(b){U[f]=URL.createObjectURL(new Blob([b],{type:'audio/mpeg'}))}).catch(function(){U[f]=0})})}
-    function synth(t){if(!voix)return;try{window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.92;window.speechSynthesis.speak(u)}catch(e){}}
-    function tais(){jet++;try{if(son)son.pause()}catch(e){}try{if(voix)window.speechSynthesis.cancel()}catch(e){}}
-    /* dire une annonce : l'enregistrement gardé en mémoire, sinon son adresse, sinon la voix du téléphone */
-    function dit(f,t){tais();var j=jet,direct=SON+f+'.mp3';
-      function essai(u){var fini=0,rate=function(){if(fini||j!==jet)return;fini=1;if(u!==direct)essai(direct);else synth(t)};
-        try{son.onerror=rate;son.src=u;var p=son.play();if(p&&p.catch)p.catch(rate)}catch(e){rate()}}
-      if(son)essai(typeof U[f]==='string'?U[f]:direct);else synth(t)}
-    function suite(){
-      var K=CAT[S.cat][1].slice(),mel=S.ordre==='melange',L=['g','d','r','f'].map(function(o){return {t:'q',son:QT[0],en:QT[1],fr:QT[2]+O[o][1],ph:O[o][0],o:o}});
-      if(mel){var lib=K.filter(function(k){return k==='f1'||k==='f2'});K=K.filter(function(k){return !/^(>.|sc2|st2|f1|f2)$/.test(k)});
-        for(var i=K.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),x=K[i];K[i]=K[j];K[j]=x}K=K.concat(lib)}
-      K.forEach(function(k){var o=k.charAt(1),p=P[k];
-        if(k.charAt(0)==='>')L.push({t:'v',son:V[o][0],en:V[o][1],fr:V[o]===QT?QT[2]+O[o][1]:V[o][2],ph:O[o][0],o:o});
-        else L.push({t:'p',son:p[0],en:p[1],fr:mel&&(k==='sc'||k==='st')?'Ton meilleur côté':p[2],ph:p[3],o:p[4],mir:!mel&&(k==='sc'||k==='st')})});
-      if(S.fin==='pd')L.push({t:'x',son:'pose-down',en:'Pose down',fr:'Posing libre\u00a0: enchaîne tes meilleures poses',ph:'',o:'f',tenue:PD});
-      return L}
-    function duree(L){var s=0;L.forEach(function(e){s+=e.t==='v'?VIRAGE:PREP+(e.tenue||S.tenue)+(e.t==='p'?RELAX:0)});return Math.max(1,Math.round(s/60))}
-    function stop(fin){if(T){clearTimeout(T);T=null}tais();try{if(wl){wl.release();wl=null}}catch(e){}if(!fin)reglages()}
-    function reglages(){
-      el.querySelectorAll('.lfi-jz').forEach(function(x){x.remove()});
-      var z=document.createElement('div'),L=suite();z.className='lfi-jz';z.style.cssText='display:grid;gap:10px';
-      z.innerHTML=chips('Catégorie',[['mp',"Men's Physique"],['cp','Classic'],['bb','Bodybuilding']],'cat')+
-        chips('Tenue de chaque pose',[[8,'8 s, comme sur scène'],[25,'25 s, pour t’entraîner']],'tenue')+
-        (CAT[S.cat][1].length?chips('Ordre des poses',[['officiel','Dans l’ordre'],['melange','Dans le désordre']],'ordre'):'')+
-        chips('Pose down à la fin',[['sans','Sans'],['pd','Avec, '+PD+'\u00a0s']],'fin')+
-        "<button type='button' class='lfi-go'>Lancer le passage</button>"+
-        "<p class='lfi-c'>"+(son||voix?"Monte le son et pose ton téléphone à hauteur de hanches&nbsp;: il annonce les poses en anglais, comme un head judge.":"Ici, ton téléphone ne peut pas parler&nbsp;: lis chaque pose à l'écran.")+" "+L.length+" annonces, environ "+duree(L)+"&nbsp;min.</p>";
-      el.appendChild(z);
-      ['cat','tenue','ordre','fin'].forEach(function(c){z.querySelectorAll('[data-'+c+']').forEach(function(b){b.onclick=function(){var v=b.getAttribute('data-'+c);S[c]=c==='tenue'?+v:v;reglages()}})});
-      z.querySelector('.lfi-go').onclick=lance;
-      if(son)charge([QT[0]]);
-    }
-    function lance(){
-      var L=suite(),i=-1,e=null;
-      el.querySelectorAll('.lfi-jz').forEach(function(x){x.remove()});
-      var z=document.createElement('div');z.className='lfi-jz';z.style.cssText='display:grid;gap:10px';
-      /* Leni, 27/12/2026 : refaire ou passer une seule annonce sans relancer tout le passage. Trois boutons sous l'annonce. */
-      z.innerHTML="<div class='lfi-j' aria-live='polite'><span class='ou'></span><span class='en'></span><span class='fr'></span><img class='ph' alt=''><span class='s'></span><div class='lfi-jb'><i></i></div></div>"+
-        "<div class='lfi-ch lfi-jn' role='group' aria-label='Changer d’annonce'><button type='button' data-j='-1'>Précédente</button><button type='button' data-j='0'>Réécouter</button><button type='button' data-j='1'>Suivante</button></div>"+
-        "<button type='button' class='lfi-go'>Arrêter</button>";
-      el.appendChild(z);var go=z.querySelector('.lfi-go'),nav=z.querySelectorAll('[data-j]');go.onclick=function(){stop()};
-      function veille(){try{if(!wl&&navigator.wakeLock)navigator.wakeLock.request('screen').then(function(w){wl=w},function(){})}catch(e){}}
-      veille();
-      var boite=z.querySelector('.lfi-j'),en=z.querySelector('.en'),frz=z.querySelector('.fr'),sz=z.querySelector('.s'),ou=z.querySelector('.ou'),bar=z.querySelector('.lfi-jb i'),ph=z.querySelector('.ph');
-      ph.onload=function(){ph.style.visibility=''};ph.onerror=function(){ph.style.visibility='hidden'};
-      /* la photo de la pose ; mir = la même photo en miroir, pour le côté gauche (les photos montrent le côté droit) */
-      function montre(n,mir,txt){ph.style.display=n?'':'none';if(!n)return;var u=photo(n);ph.classList.toggle('mir',!!mir);ph.alt='Leni, '+txt;if(ph.getAttribute('src')!==u)ph.src=u}
-      /* tout ce que le passage va dire et montrer est demandé d'avance */
-      if(son){var F=['relax','thank-you'];L.forEach(function(x){if(F.indexOf(x.son)<0)F.push(x.son)});charge(F)}
-      L.forEach(function(x){try{if(x.ph)new Image().src=photo(x.ph);new Image().src=photo(O[x.o][0])}catch(e){}});
-      /* aller à une annonce précise : le compte en cours s'arrête, l'annonce repart du début (voix et tenue) */
-      function va(k){if(T){clearTimeout(T);T=null}veille();i=Math.max(0,Math.min(L.length,k))-1;pose()}
-      nav.forEach(function(b){b.onclick=function(){va(i+ +b.getAttribute('data-j'))}});
-      function boutons(){var fin=i>=L.length;nav[0].disabled=i<=0;nav[1].disabled=fin;nav[2].disabled=fin}
-      function annonce(f,a,b,n,mir){boite.setAttribute('data-son',f);en.textContent=a;frz.textContent=b;montre(n,mir,a.toLowerCase()+' ('+b.charAt(0).toLowerCase()+b.slice(1).replace(/\.$/,'')+')');dit(f,a)}
-      function pose(){
-        if(!document.body.contains(el)){stop(1);return}
-        i++;boutons();sz.textContent='';
-        if(i>=L.length){ou.textContent='Fin';bar.style.width='100%';annonce('thank-you','Thank you','Merci\u00a0: le passage est fini.',O.f[0]);go.textContent='Recommencer';try{if(wl){wl.release();wl=null}}catch(e){}return}
-        e=L[i];go.textContent='Arrêter';ou.textContent='Annonce '+(i+1)+' sur '+L.length;annonce(e.son,e.en,e.fr,e.ph,e.mir);
-        /* un virage : le temps de tourner ; une pose ou un quart de tour : 2 s pour se placer, puis la tenue */
-        var tenue=e.t==='v'?0:(e.tenue||S.tenue),total=e.t==='v'?VIRAGE:PREP+tenue,reste=total;
-        (function tic(){if(!document.body.contains(el)){stop(1);return}
-          sz.textContent=tenue&&reste&&reste<=tenue?reste:'';bar.style.width=Math.max(0,Math.min(100,(tenue?1-Math.min(reste,tenue)/tenue:1-reste/total)*100))+'%';
-          if(reste<=0){if(e.t==='p')relache();else pose();return}reste--;T=setTimeout(tic,1000)})();
-      }
-      /* fin de la tenue d'une pose : le juge dit « relax », on revient à la position relâchée, puis l'annonce suivante */
-      function relache(){annonce('relax','Relax','Relâche, reste en place',O[e.o][0]);T=setTimeout(pose,RELAX*1000)}
-      pose();
-    }
-    el.innerHTML="<p class='lfi-t'>Ton head judge, c'est ton téléphone</p><p class='lfi-c'>Il annonce chaque pose en anglais, compte le temps et dit «&nbsp;relax&nbsp;» à la fin. Tu enchaînes comme le jour J&nbsp;: quarts de tour, puis les poses de ta catégorie, side chest et side triceps des deux côtés.</p>";
-    reglages();
+    el.innerHTML="<p class='lfi-t'>Ton head judge, c'est ton téléphone</p><p class='lfi-c'>Il annonce chaque pose en anglais, compte le temps et dit «&nbsp;relax&nbsp;» après chaque pose. Tu enchaînes comme le jour J.</p>"+
+      "<div class='lfi-jo' aria-live='polite'><button type='button' class='lfi-go'>Ouvrir le head judge</button></div>";
+    var zone=el.querySelector('.lfi-jo'),mot=null;
+    function dis(t){if(!t){if(mot){mot.remove();mot=null}return}if(!mot){mot=document.createElement('p');mot.className='lfi-c';zone.appendChild(mot)}mot.textContent=t}
+    zone.querySelector('.lfi-go').onclick=function(){
+      var ok=null;try{if(typeof window.headJudge==='function')ok=window.headJudge()===true}catch(e){ok=null}
+      dis(ok?'':ok===false?"Le head judge n'est pas encore ouvert pour toi.":"Recharge l'app pour ouvrir le head judge.");
+    };
   };
   /* S01.2 et S01.3 : l'atlas. Le corps entier en 3D : on touche une fonction du muscle, le bras ou la jambe la joue,
      le muscle change de teinte (vif quand il se raccourcit, sombre quand il s'allonge) et la jauge, sous le corps, montre sa longueur.
