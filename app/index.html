@@ -3730,7 +3730,8 @@ function bdTxt(j){return new Date(j+'T12:00:00').toLocaleDateString('fr-BE',{wee
 function bdMaj(t){return t.charAt(0).toUpperCase()+t.slice(1)}
 function bdQuoi(d){return BD_Q.filter(function(q){return d.q.indexOf(q[0])>=0}).map(function(q){return q[2]}).join(', ')}
 function bdListe(g){return (Array.isArray((g||{}).demandes)?g.demandes:[]).filter(function(d){return d&&/^\d{4}-\d\d-\d\d$/.test(d.j)&&Array.isArray(d.q)&&d.q.length}).sort(function(a,b){return a.j<b.j?-1:1})}
-function phSem(){return BD.j?bdCle(BD.j):lundi(0)}
+/* v536 : les photos vont dans la même semaine que le formulaire affiché (le lundi, le bilan en retard est celui de la veille) */
+function phSem(){return BD.j?bdCle(BD.j):BIL_SEM||lundi(0)}
 /* élève : ses demandes en attente, jusqu'à 6 jours après la date */
 function bdNote(L){(L||[]).forEach(function(b){if(bdEst(b))BD.r[String(b.semaine_du).slice(0,10)]=1})}
 function bdMiennes(){return MOI.role==='eleve'?bdListe(MOI.eleve&&MOI.eleve.reglages).filter(function(d){return d.j>=jourLocal(-6)&&!BD.r[bdCle(d.j)]}):[]}
@@ -5443,8 +5444,8 @@ function pzMoi(){return MOI.role==='eleve'&&typeof pzEn==='function'&&pzEn(MOI.e
 function bilSem(bl){var lun=new Date().getDay()===1;
   if(b2Moi())return lun&&!b2Fait(bl)?lundi(-7):lundi(0);
   if(bmMoi()){bmNote(bl);if(!bmDu(BM412.der,lundi(-7)))return lundi(0)}
-  return lun&&jbJour()===0&&!(bl||[]).some(function(b){return b.semaine_du===lundi(-7)})?lundi(-7):lundi(0)}
-var BIL_SEM=null;function bilBrCle(){return 'lf-bil-br:'+(MOI.email||'')+':'+(BIL_SEM||lundi(0))+(BD.j?':'+bdDe(BD.j).q.join('-'):'')}
+  return lun&&jbJour()===0&&String((MOI.eleve&&MOI.eleve.date_debut)||'').slice(0,10)<lundi(0)&&!(bl||[]).some(function(b){return b.semaine_du===lundi(-7)})?lundi(-7):lundi(0)}
+var BIL_SEM=null;/* la semaine change (bilan de la veille envoyé) : ses photos ne restent pas affichées dans le bilan suivant */function bilSemPose(s){if(BIL_SEM&&BIL_SEM!==s&&!BD.j)PH={};BIL_SEM=s}function bilBrCle(){return 'lf-bil-br:'+(MOI.email||'')+':'+(BIL_SEM||lundi(0))+(BD.j?':'+bdDe(BD.j).q.join('-'):'')}
 function bilBrSauve(){var f=$('#su-form');if(!f)return;var o={};$$('[data-sq]',f).forEach(function(l){var i=l.getAttribute('data-sq'),t=l.getAttribute('data-t');if(t==='f')return;if(t==='n5'){var b=$('.on',l);if(b)o[i]=b.textContent;return}if(t==='mens'){var m={};$$('[data-mm]',l).forEach(function(x){if(x.value.trim())m[x.getAttribute('data-mm')]=x.value});if(Object.keys(m).length)o[i]=m;return}var x=$('input,textarea',l);if(x&&x.value.trim())o[i]=x.value});
   try{if(Object.keys(o).length)localStorage.setItem(bilBrCle(),JSON.stringify(o));else localStorage.removeItem(bilBrCle())}catch(x){}}
 function bilBrRemet(){var f=$('#su-form');if(!f)return 0;var o=null;try{o=JSON.parse(localStorage.getItem(bilBrCle())||'null')}catch(x){}if(!o)return 0;var n=0;$$('[data-sq]',f).forEach(function(l){var v=o[l.getAttribute('data-sq')],t=l.getAttribute('data-t');if(v==null)return;n++;
@@ -6302,7 +6303,7 @@ function suiviDessine(){sbEcoute();assEleve();if(!JB_C&&MOI.role==='eleve'){JB_C
   var rate92=function(z){if(/^Chargement/.test(box.textContent))box.innerHTML='<div class="card"><p class="soft" style="margin:0">La page ne s\'est pas affichée. <button type="button" class="btn ghost small" data-re92>Réessayer</button></p></div>';setTimeout(function(){throw z})};
   var dess92=function(r){
     SCH.moral=!(r[9]&&r[9].absent);SCH.recharge=!(r[10]&&r[10].absent);var RCM=(r[10]&&r[10].data&&r[10].data[0])||null;SCH.cycle=!(r[8]&&r[8].absent);var SEXF=!!(r[7]&&r[7].data&&r[7].data.sexe==='f'),CY=(r[8]&&r[8].data)||[];
-    var mo=((r[0].data||[])[0])||{questions:[]},pg=r[1].error?hlLit('pg',em)||[]:r[1].data||[],ex=r[2].data||[],me=pqMele(r[3].data||[]),blT=rgBl(r[6].data||[]),bl=bdHebdo(blT),sjj=r[5].data||{},SLx=r[4].data||[],fait=b2Moi()?(BIL_SEM=bilSem(bl),b2Fait(bl)):bl.some(function(b){return b.semaine_du>=(BIL_SEM=bilSem(bl))}),rep=blT.filter(function(b){return b.reponse||b.retour_url})[0];
+    var mo=((r[0].data||[])[0])||{questions:[]},pg=r[1].error?hlLit('pg',em)||[]:r[1].data||[],ex=r[2].data||[],me=pqMele(r[3].data||[]),blT=rgBl(r[6].data||[]),bl=bdHebdo(blT),sjj=r[5].data||{},SLx=r[4].data||[],fait=(bilSemPose(bilSem(bl)),b2Moi())?b2Fait(bl):bl.some(function(b){return b.semaine_du>=BIL_SEM}),rep=blT.filter(function(b){return b.reponse||b.retour_url})[0];
     if(!r[6].error)bdNote(blT);var BDm=SU_ONG==='bilan'&&BD.j?bdDe(BD.j):null;if(BDm&&BD.r[bdCle(BD.j)])BDm=BD.j=null;if(BDm){BIL_SEM=bdCle(BD.j);fait=false}else if(BIL_SEM&&bdEst({semaine_du:BIL_SEM}))BIL_SEM=null;
     if(!r[1].error){if(MOI.role!=='coach')exaPose(pg);hlGarde('pg',pg.filter(function(p){return p.actif!==false}))}var pes=progActifs(pg,'entrainement'),pns=progActifs(pg,'nutrition'),pe=progChoisi(pes,'lf-prog-choisi'),pn=progChoisi(pns,'lf-diete-choisie');RG_SL=SLx;RG_PE=pe||null;
     /* hors ligne : le carnet repart de la dernière copie gardée sur le téléphone */
