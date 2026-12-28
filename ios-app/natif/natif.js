@@ -15,6 +15,14 @@
   function sansPaiement() { if (location.hash === '#paiements') location.replace('#accueil'); }
   window.addEventListener('hashchange', sansPaiement); sansPaiement();
 
+  /* ---- Compte de démonstration du relecteur d'Apple (données inventées) : il ne reçoit pas d'e-mail, son code est fixe et n'est écrit que dans App Store Connect ---- */
+  var DEMO = 'demo@thelfmethod.com';
+  if (window.sb && sb.auth && sb.auth.verifyOtp) {
+    var envoieCode = sb.auth.signInWithOtp.bind(sb.auth), verifieCode = sb.auth.verifyOtp.bind(sb.auth);
+    sb.auth.signInWithOtp = function (o) { return o.email === DEMO ? Promise.resolve({data: {}, error: null}) : envoieCode(o); };
+    sb.auth.verifyOtp = function (o) { return o.email === DEMO ? sb.auth.signInWithPassword({email: DEMO, password: o.token}) : verifieCode(o); };
+  }
+
   /* ---- Fichiers : une page embarquée ne sait pas télécharger, on ouvre la feuille de partage (Enregistrer dans Fichiers, Photos…) ---- */
   var clic = HTMLAnchorElement.prototype.click;
   HTMLAnchorElement.prototype.click = function () {
