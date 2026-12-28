@@ -2038,50 +2038,46 @@ body.clair #lfa{--lfi:#A4581C}
       try{if(!f)throw 0;f(el);if(el.getAttribute('data-essai'))el.insertAdjacentHTML('afterbegin',"<span class='lfi-e'>À l'essai, visible par toi seul</span>")}catch(e){el.remove()}
     });
   }
-  /* Questions de relecture pour Leni, posées à la fin de leur leçon, pour le coach seul (Leni, 28/12/2026 : « les 22 questions de relecture,
-     je suppose que c'est à faire quand je relis la formation »). [numéro, leçons, question], dans l'ordre de sa lecture (P puis S) : la question
-     s'affiche en entier dans la première leçon de sa liste, en rappel d'une ligne dans les suivantes. Il répond dans son vocal, avec le numéro.
-     D'où viennent ses données : cette table, recopiée des questions numérotées du fil « Essayer la formation en version interactive »
-       (27/12/2026 ; 6 et 7 sont réglées, 23 à 25 ont été ajoutées le 28/12). Ce qui la met à jour : le fil qui reçoit une réponse de Leni
-       retire la ligne, dans la même mise en ligne que la correction. Périmée quand : une question réglée s'affiche encore ; le contrôle des
-       blocs (formation-verif-blocs.js) vérifie que chaque leçon citée existe et que rien ne s'affiche pour un élève.
-     On la retire quand : la table est vide ; LFI_Q, lfiQ, LFI.question et le style .lfi-q partent ensemble. */
-  var LFI_Q=[
-    [1,['P01.2'],"J'ai ajouté ta règle sur la qualification pour concourir dans un autre pays. Le pourquoi est de moi&nbsp;: «&nbsp;selon le pays, avoir concouru une fois chez toi suffit, ou il faut un classement minimum&nbsp;». Tu valides&nbsp;?"],
-    [2,['P01.5'],"La leçon nomme «&nbsp;la Lion Cup 2027 (WNBF Belgium)&nbsp;» avec ses tarifs. Ta règle dit&nbsp;: jamais un pays précis dans un module. Je garde cet exemple, ou je retire le nom du show et du pays&nbsp;? Ma reco&nbsp;: garder les chiffres et écrire «&nbsp;un show national WNBF en 2027&nbsp;»."],
-    [3,['P01.5'],"«&nbsp;Le tan&nbsp;: 80 à 150&nbsp;€&nbsp;», «&nbsp;un slip coûte environ 40&nbsp;€&nbsp;» et «&nbsp;Le tan se fait obligatoirement avec son prestataire&nbsp;» n'ont pas de source retrouvée. Ce sont tes chiffres&nbsp;? Si oui, je les écris comme ton repère."],
-    [20,['P02.5','P07.3','S08.3'],"«&nbsp;Un médecin au plus tard après 3 mois sans règles, ou si tes cycles dépassent 45 jours de façon répétée&nbsp;» (ici, en P07.3 et en S08.3)&nbsp;: ces seuils viennent de ta méthode. Je n'ai pas vérifié leur source médicale, donc aucune étude n'est citée à côté. Tu les gardes tels quels&nbsp;? Ma reco&nbsp;: oui, et je cherche la source avant l'ouverture."],
-    [4,['P03.1'],"La consigne «&nbsp;à moins de 12 semaines du show, pas de grosse modification en une fois&nbsp;» est rangée dans la phase «&nbsp;Fin de sèche (semaines 13 à 16)&nbsp;». Dans ton exemple de 20 semaines, les 12 dernières semaines commencent en semaine 9, donc en phase «&nbsp;Milieu&nbsp;». Je la déplace dans «&nbsp;Milieu&nbsp;»&nbsp;? Ma reco&nbsp;: oui."],
-    [5,['P04.2'],"En Classic, quels mots le head judge emploie-t-il pour annoncer tes 2 poses libres&nbsp;? J'ai enregistré «&nbsp;Your first favorite classic pose&nbsp;» et «&nbsp;Your second favorite classic pose&nbsp;», sans être sûr de ces mots."],
-    [23,['P04.2'],"Le head judge ci-dessus, sur ton iPhone&nbsp;: le son sort-il aussi avec le bouton silencieux enclenché&nbsp;? Tu gardes la voix 1 ou tu veux la 2&nbsp;?"],
-    [24,['P04.2'],"«&nbsp;Relax&nbsp;» après chaque pose&nbsp;: on garde, ou sans&nbsp;? Tu en doutais. Ma reco&nbsp;: le garder, deux vidéos WNBF sous-titrées le disent après chaque pose."],
-    [25,['P04.2'],"La ligne «&nbsp;Pose down&nbsp;» du tableau et l'annonce au choix du head judge&nbsp;: la description est de moi, le règlement WNBF 2026 n'en parle pas, et j'ai mis 30&nbsp;secondes de posing libre. Le texte te va, et ça dure combien de temps sur scène&nbsp;?"],
-    [8,['P04.3'],"J'ai aligné trois points du Classic sur le règlement WNBF 2026&nbsp;: le double biceps de face asymétrique, le side triceps sans mollet à montrer, la liste des poses libres interdites. Est-ce bien ce que tu vois sur scène&nbsp;?"],
-    [9,['P04.3'],"Ta musique&nbsp;: tu la remets à qui, sous quel format et à quel moment&nbsp;?"],
-    [10,['P04.6'],"«&nbsp;Sur scène, 7 à 8 secondes par pose&nbsp;; à l'entraînement, tu tiens 20 à 30 secondes&nbsp;» et «&nbsp;10 à 15 minutes&nbsp;» de posing par jour&nbsp;: ces chiffres sont écrits à ton nom et je ne les retrouve pas dans ta méthode. Ce sont les tiens&nbsp;?"],
-    [11,['P05.4'],"J'ai ajouté tes trois pesées par jour en peak week. Le pourquoi est de moi&nbsp;: «&nbsp;l'écart entre le matin et le soir montre ce que la journée a ajouté, et celui de la nuit ce qui est reparti&nbsp;». Tu valides&nbsp;?"],
-    [12,['P05.5'],"À trancher&nbsp;: ta méthode du 04/12 dit qu'on compte l'eau absorbée par le riz et les pâtes. Le 23/12, tu as dit que les litres comptés sont des boissons. La leçon suit le 23/12. Laquelle des deux règles reste&nbsp;? Ma reco&nbsp;: celle du 23/12, plus simple à suivre, puisque les repas ne changent pas."],
-    [13,['P06.5'],"J'ai ajouté ton plan B écrit la veille au soir. Le pourquoi est de moi&nbsp;: «&nbsp;le jour J, avec le stress et peu de sommeil, on décide moins bien&nbsp;». Tu valides&nbsp;?"],
-    [14,['P06.5','P07.5'],"Comment récupères-tu le retour des juges aujourd'hui&nbsp;? Le règlement 2026 interdit d'écrire à un juge en privé, et cette leçon dit&nbsp;: «&nbsp;Je vais chercher les retours des juges après le show, et parfois entre deux passages.&nbsp;» La leçon P07.5 est concernée aussi."],
-    [15,['P07.1'],"«&nbsp;Un repas libre le soir du show, le lendemain trois vrais repas sans peser, puis ton plan de reprise&nbsp;»&nbsp;: ce n'est pas dans ta méthode. C'est bien ce que tu fais faire&nbsp;?"],
-    [16,['P07.2'],"La recovery phase est finie quand «&nbsp;ton poids est stable depuis 2 semaines, ta faim et ton sommeil sont redevenus normaux, tes charges sont revenues, tes règles ou ta libido aussi&nbsp;». Ce n'est pas dans ta méthode. Tu valides ces critères&nbsp;?"],
-    [17,['P07.5'],"Fin de la partie compétition. Leçons qui manquent, lesquelles j'écris&nbsp;: a. le contrôle antidopage le jour du show, sans aucune durée&nbsp;; b. la saison suivante, quand refaire une prépa&nbsp;; c. ta saison racontée en étude de cas&nbsp;? Pour b et c, il me faut ton récit en vocal."],
-    [18,['S01.2','S01.3','S12.1','S12.2'],"Les blocs à l'essai de la partie science&nbsp;: l'atlas (ici et en S01.3), le moment de force (S12.1), le curl et la presse (S12.2). Pour chacun, «&nbsp;tu ouvres&nbsp;» ou «&nbsp;retire&nbsp;»&nbsp;? Ma reco&nbsp;: ouvrir chaque bloc avec son module."],
-    [19,['S02.5'],"La leçon disait «&nbsp;Je perds moi-même 3 à 4 répétitions en repartant après 2 minutes&nbsp;». Ta méthode parle d'une personne, pas de toi, donc j'ai écrit «&nbsp;Certaines personnes perdent&nbsp;». C'est toi&nbsp;? Si oui, je remets «&nbsp;je&nbsp;»."],
-    [21,['S12.6'],"Hors leçons, le test public&nbsp;: je reporte sur la vraie page les corrections 14 à 21 de ma liste du 26/12, et j'y ajoute la question sur ta ligne, longiligne ou compacte&nbsp;? Ma reco&nbsp;: oui."],
-    [22,['S12.6'],"Fin de ta relecture&nbsp;: dis-moi ce que j'ouvre aux élèves, module par module ou toute la partie compétition d'un coup. Rien n'ouvre sans ton «&nbsp;tu ouvres&nbsp;»."]
-  ];
-  function lfiQ(code){return estCoach()&&LFI_Q.some(function(q){return q[1].indexOf(code)>=0})?"<div class='lfi lfi-q' data-lfi='question' data-q='"+code+"'></div>":''}
+  /* Questions de relecture pour Leni, à la fin de leur leçon, pour le coach seul (Leni, 28/12/2026 : « les 22 questions de relecture,
+     je suppose que c'est à faire quand je relis la formation »). Leur texte n'est pas dans ce fichier, qui est public. La question s'affiche
+     en entier dans la première leçon de sa liste, en rappel d'une ligne dans les suivantes ; il répond dans son vocal, avec le numéro.
+     D'où viennent ses données : la base de l'app, table contenus, clé coach-formation-questions, que la base ne donne qu'au coach ;
+       elle est lue par window.sb, le client de la base que l'app déclare. Ce qui la met à jour : le fil qui reçoit une réponse de Leni
+       retire la question de la base. Périmée quand : une question réglée s'affiche encore. On la retire quand : il n'y a plus de
+       question ; lfiQLis, lfiQ, LFI.question et le style .lfi-q partent ensemble. */
+  var LFI_QP=null;
+  function lfiQLis(){
+    if(LFI_QP)return LFI_QP;
+    var s=window.sb;
+    if(!estCoach()||!s||typeof s.from!=='function')return Promise.resolve([]);
+    LFI_QP=Promise.resolve(s.from('contenus').select('donnees').eq('cle','coach-formation-questions').maybeSingle()).then(function(r){
+      if(!r||r.error)throw 0;
+      var d=r.data&&r.data.donnees?JSON.parse(r.data.donnees):null;
+      return d&&Array.isArray(d.questions)?d.questions:[];
+    });
+    LFI_QP.then(null,function(){LFI_QP=null});
+    return LFI_QP;
+  }
+  function lfiQ(code){return estCoach()?"<div class='lfi lfi-q' data-lfi='question' data-q='"+code+"' hidden></div>":''}
   function lfiE(){return store._lfi||(store._lfi={})}
   function lfiN(x,n){return String(Math.round(x*Math.pow(10,n||0))/Math.pow(10,n||0)).replace('.',',')}
   var LFI={};
 
-  /* Les questions de relecture de la leçon (table LFI_Q) : visibles par le coach seul. */
+  /* Les questions de relecture de la leçon : visibles par le coach seul, posées en texte simple, jamais en HTML. */
   LFI.question=function(el){
-    var c=el.getAttribute('data-q'),h='';
-    LFI_Q.forEach(function(q){var i=q[1].indexOf(c);if(i<0)return;h+="<p><b>Question "+q[0]+".</b> "+(i?"Posée en "+q[1][0]+", elle concerne aussi cette leçon.":q[2])+"</p>"});
-    if(!h)throw 0;
-    el.innerHTML="<span class='lfi-e'>Visible par toi seul</span><p class='lfi-t'>À répondre dans ton vocal</p>"+h;
+    var c=el.getAttribute('data-q');
+    lfiQLis().then(function(Q){
+      var n=0;
+      el.innerHTML="<span class='lfi-e'>Visible par toi seul</span><p class='lfi-t'>À répondre dans ton vocal</p>";
+      Q.forEach(function(q){
+        var L=q&&q.lecons,i=Array.isArray(L)?L.indexOf(c):-1;if(i<0)return;
+        var p=document.createElement('p'),b=document.createElement('b');
+        b.textContent='Question '+q.n+'.';p.appendChild(b);
+        p.appendChild(document.createTextNode(' '+(i?'Posée en '+L[0]+', elle concerne aussi cette leçon.':q.texte)));
+        el.appendChild(p);n++;
+      });
+      if(n)el.hidden=false;else el.remove();
+    },function(){el.remove()});
   };
 
   /* S12.1 : moment = force × bras de levier. On éloigne la charge de l'axe, on change la charge. */
