@@ -53,6 +53,20 @@ verifie(await p.evaluate(() => !!window.supabase && !!window.LF_NATIF), 'Supabas
 verifie(await p.evaluate(() => document.querySelector('#install').hidden), 'pas de « mets-moi sur ton écran d\'accueil »');
 verifie(await p.evaluate(() => document.querySelector('.top').getBoundingClientRect().top >= 62), 'l\'en-tête reste sous la Dynamic Island, même sans env()');
 
+/* compte du relecteur d'Apple : code fixe, sans e-mail ; tout autre compte garde le code reçu par e-mail */
+const demo = await p.evaluate(async () => {
+  const vu = [], mdp = sb.auth.signInWithPassword;
+  sb.auth.signInWithPassword = async o => { vu.push(['mdp', o.email, o.password]); return {data: {}, error: {message: 'essai'}}; };
+  const saisir = (id, v) => { document.querySelector(id).value = v; };
+  saisir('#cx-email', 'Demo@thelfmethod.com'); document.querySelector('#cx-form').requestSubmit(); await new Promise(r => setTimeout(r, 200));
+  const demande = !document.querySelector('#cx-code').hidden;
+  saisir('#cx-token', '1234567890'); document.querySelector('#cx-code').requestSubmit(); await new Promise(r => setTimeout(r, 200));
+  const autre = await sb.auth.signInWithOtp({email: 'autre@exemple.com'}).catch(e => ({error: e}));
+  sb.auth.signInWithPassword = mdp; document.querySelector('#cx-retour').click();
+  return {demande, vu, autre: !!autre.error};
+});
+verifie(demo.demande && demo.vu.length === 1 && demo.vu[0].join() === 'mdp,demo@thelfmethod.com,1234567890' && demo.autre, 'compte du relecteur : code fixe, les autres comptes passent par l\'e-mail');
+
 /* un élève fictif, avec son accord santé */
 await p.evaluate(() => {
   const ecrit = [];

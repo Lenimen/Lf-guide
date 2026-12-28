@@ -1,0 +1,32 @@
+# Remplit la fiche App Store depuis ios-app/fiche/. Lancée à la main seulement, depuis main.
+# N'envoie rien à l'examen d'Apple : l'envoi se fait dans App Store Connect.
+name: Fiche App Store
+on:
+  workflow_dispatch:
+    inputs:
+      build:
+        description: Numéro de la version d'essai à rattacher (vide = aucune)
+        type: string
+permissions:
+  contents: read
+concurrency: fiche
+jobs:
+  fiche:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 24}
+      - name: Remplir la fiche
+        env:
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          ASC_KEY_ID: W8C5FL46J2
+          ASC_ISSUER_ID: fd680dc1-78bc-4f6e-b04c-fb25ce56743a
+          BUILD: ${{ inputs.build }}
+        run: |
+          CLE="$RUNNER_TEMP/cle.p8"; trap 'rm -f "$CLE"' EXIT
+          node ios-app/outils/cle.mjs "$CLE"
+          unset ASC_KEY_P8
+          node ios-app/outils/fiche.mjs "$CLE" "$BUILD"
