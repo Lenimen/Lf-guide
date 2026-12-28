@@ -1,0 +1,45 @@
+/* Deux appareils (Leni 27/12/2026) : les deux ouvrent le même écran, le premier enregistre, puis le second, qui n'a pas rechargé. Rien ne doit être perdu.
+   Lancé avec les autres enregistrements, ou seul : SEUL="deux appareils" node outils/verif-enregistrements.js
+   À chaque nouvelle liste ou page enregistrée d'un bloc : ajouter un essai ici. */
+module.exports=async(S,b,AIDE,dit)=>{
+const L='leni@thelfmethod.com',E='eleve@exemple.test',ouvre=require('./page'),J="(now()-interval '4 hours')::date";
+const q=x=>S.db.query(x),un=async x=>{const r=await q(x);return r.rows[0]?String(Object.values(r.rows[0])[0]):null};
+const neuf=async em=>{const c=await b.newContext({viewport:{width:em===L?1280:390,height:900},serviceWorkers:'block'}),p=await ouvre(c,S,em);await p.evaluate(AIDE);return p};
+const ex=(p,j)=>p.evaluate(j=>(0,eval)('(async()=>{const w=t=>new Promise(r=>setTimeout(r,t));'+j+'})()'),j);
+const rech=async(p,j)=>{await p.reload();await p.waitForTimeout(1500);await p.evaluate(()=>{const t=window.toast;window.toast=function(m){window.__toasts.push(String(m));return t.apply(this,arguments)}});await p.evaluate(AIDE);await ex(p,j)};
+const T=async(n,f)=>{let e;try{e=await f()}catch(x){e='essai : '+String(x.message).split('\n')[0].slice(0,220)}for(const p of P)for(const x of p._err.splice(0))if(!/40\d|Failed/.test(x))e=(e||'')+' JS '+x.slice(0,140);dit('deux appareils : '+n,e)};
+const a2=(ok,v)=>ok?'':String(v).slice(0,400),P=await Promise.all([neuf(L),neuf(L),neuf(E),neuf(E)]),[A,B,C,D]=P,nutri=`cppOuvre('${E}','nutri');await w(1800)`;
+await T('ma prépa',async()=>{await q(`insert into ma_prepa(email,competitions,phases) values('${L}','[{"nom":"C0","date":"2027-10-02"},{"nom":"C1","date":"2027-11-02"}]','[]') on conflict(email) do update set competitions=excluded.competitions,phases=excluded.phases`);
+ for(const p of [A,B])await ex(p,"MOI.athlete=true;MP=null;prepaCharge();await w(700)");
+ const g=n=>`mpFeuille('c:new');await w(150);V($('[data-mpf-n]'),'${n}');V($('[data-mpf-d]'),'2027-05-10');$('[data-mpf-ok]').click();await w(800)`;await ex(A,"MP.competitions=MP.competitions.filter(c=>c.nom!=='C1');"+g('CA'));await ex(B,g('CB'));
+ const r=await un(`select competitions::text from ma_prepa where email='${L}'`);return a2(/"C0"/.test(r)&&/"CA"/.test(r)&&/"CB"/.test(r)&&!/"C1"/.test(r),r)});
+await T('bibliothèques, compléments, favoris, seuils',async()=>{const K=['bib-programmes','bib-nutrition','stacks-complements','aliments-favoris','coach-seuils-bilan'],V=['{"programmes":[{"nom":"P0"}]}','{"repas":[{"id":"r0","nom":"P0"}],"menus":[]}','[{"nom":"P0","liste":[]}]','[{"nom":"P0"}]','{"zz":1}'];
+ for(let i=0;i<K.length;i++)await q(`insert into contenus(cle,mime,donnees) values('${K[i]}','application/json','${V[i]}') on conflict(cle) do update set donnees=excluded.donnees,maj_le=now()`);
+ for(const p of [A,B])await ex(p,"BPG.d=CNB.d=FAV_AL=STACKS=null;await bpgCharge();await cnbCharge();await favCharge();stacksCharge();CSE.s={zz:1};ecLu('coach-seuils-bilan',CSE.s);await w(500)");
+ for(const [p,n] of [[A,'PA'],[B,'PB']])await ex(p,`BPG.d.programmes.push({nom:'${n}'});await bpgSauve();CNB.d.repas.push({id:'${n}',nom:'${n}'});await cnbSauve();JFAV=FAV_AL;jfavBasc({nom:'${n}',kcal:1});await ecDoc('stacks-complements',STACKS.concat([{nom:'${n}',liste:[]}]));CSE.s['${n}']=2;csGarde();await w(1300)`);
+ let e='';for(const k of K){const r=await un(`select donnees from contenus where cle='${k}'`);for(const n of [k==='coach-seuils-bilan'?'zz':'P0','PA','PB'])if(!r.includes('"'+n+'"'))e+=k+' sans '+n+' ; '}return e});
+await T('objectifs de la fiche, puis publiés',async()=>{await q(`update eleves set reglages='{}' where email='${E}'`);for(const p of [A,B])await rech(p,nutri);
+ await ex(A,"F('.cpp [data-ot=defaut][data-of=pas]','9333');await w(1500)");await ex(B,"F('.cpp [data-ot=defaut][data-of=eau]','3');await w(1500)");let r=await un(`select reglages::text from eleves where email='${E}'`);if(!/9333/.test(r)||!/"eau": 3/.test(r))return r;
+ await ex(B,"const b=$('[data-rg-pub]');b.click();b.click();await w(1500)");r=await un(`select (reglages-'_brouillon')::text from eleves where email='${E}'`);return a2(/"eau": 3/.test(r),'publié '+r)});
+await T('diète corrigée',async()=>{for(const p of [A,B])await rech(p,nutri);const fin=`select string_agg(contenu::text,' ') from programmes where email='${E}' and type='plan'`;
+ const g=n=>`const E=CPL['${E}'];E.plan.repas[0].items.push({nom:'${n}',qte:10,k:100,p:1,g:1,l:1});const b=$$('.cpp button').filter(b=>/^Corriger/.test(b.textContent.trim()))[0];b.click();await w(1500);const d=$('#nu395');return !!(d&&d.open&&/ailleurs/.test(d.textContent))`;
+ if(await ex(A,g('AlimA')))return 'question posée au premier appareil';if(!await ex(B,g('AlimB')))return 'aucune question au second';let r=await un(fin);if(!/AlimA/.test(r)||/AlimB/.test(r))return 'écrit avant la réponse';
+ await ex(B,"$('#nu395 [data-nu-c=neuf]').click();await w(1800)");r=await un(fin);return a2(/AlimA/.test(r)&&/AlimB/.test(r),r)});
+await T('numéro de version du programme',async()=>{for(const p of [A,B])await rech(p,`cppOuvre('${E}','entr');await w(1800)`);
+ const g=n=>`O('.cpp [data-pj]');F('.cpp [data-pj]','${n}');$('.cpp [data-co=pg-save]').click();await w(1500)`;await ex(A,g('JourA'));await ex(B,g('JourB'));
+ const r=await un(`select string_agg(version||':'||(contenu#>>'{jours,0,nom}'),' ' order by id) from programmes where email='${E}' and type='entrainement'`),m=/(\d+):JourA.* (\d+):JourB/.exec(r);return a2(m&&+m[2]===+m[1]+1,r)});
+await T('suivi du jour',async()=>{await q(`update suivi_jour set pas=null,eau_l=null,complements=null where email='${E}'`);for(const p of [C,D])await rech(p,"location.hash='#suivi';await w(1200)");
+ await ex(C,"F('[data-sj=pas]','8123');await w(1500)");await ex(D,"F('[data-sj=eau_l]','2,7');await w(1500);F('[data-sj=eau_l]','2,9');await w(1500);F('[data-sj=eau_l]','2,7');await w(1500)");
+ const r=await un(`select coalesce(pas::text,'effacé')||' '||coalesce(eau_l::text,'vide') from suivi_jour where email='${E}' order by jour desc limit 1`);return a2(r==='8123 2.7',r)});
+await T('compléments du jour',async()=>{await q(`update suivi_jour set complements=null where email='${E}'`);for(const p of [C,D])await rech(p,"location.hash='#suivi-nutrition';await w(1500)");const n=await ex(C,"return $$('#su-nj [data-sjc]').length");
+ await q(`update suivi_jour set complements='["Autre 77"]' where email='${E}' and jour=${J}`);await ex(D,"C('#su-nj [data-sjc]');await w(1600)");const r=await un(`select complements::text from suivi_jour where email='${E}' and jour=${J}`);return a2(n>0&&/Autre 77/.test(r)&&/,/.test(r),n+' '+r)});
+await T('total du jour',async()=>{await q(`delete from journal_alim where email='${E}' and jour=${J}`);const l=(n,k)=>`insert into journal_alim(email,jour,repas,nom,qte,kcal,p,g,l,coche) values('${E}',${J},'Repas 1','${n}',100,${k},1,1,1,true)`;await q(l('X1',100));await rech(C,"location.hash='#suivi-nutrition';await w(1500)");await q(l('X2',250));await ex(C,"jaSync();await w(900)");
+ const r=await un(`select kcal::text from suivi_jour where email='${E}' and jour=${J}`);return a2(+r===350,r)});
+const va="location.hash='#suivi-entrainement';await w(1500);if($('[data-cs-go]')){$('[data-cs-go]').click();await w(600)}if($('[data-cs-lieu]'))F('[data-cs-lieu]','Salle')",serie=(i,k)=>`const L=$$('#cs [data-cs-kg]').filter(x=>!x.closest('[hidden]'));const i=L[${i}],k=i.getAttribute('data-cs-kg');V(i,'${k}');V($('[data-cs-r="'+k+'"]'),'8');$('[data-cs-ok="'+k+'"]').click();await w(2600)`,
+ fin="$('[data-cs-fin]').click();await w(500);$('[data-cs-save]').click();await w(2000)",hist=`select string_agg(series::text,' ') from seances_log where email='${E}' and jour>=current_date-1`;
+await T('séance : chacun sa série',async()=>{await q(`delete from seance_cours;delete from seances_log where email='${E}'`);await rech(C,va);await C.waitForTimeout(2200);await rech(D,va);await ex(C,serie(0,61));await ex(D,serie(1,72));
+ let r=await un('select data::text from seance_cours');if(!/"kg": 61\b/.test(r)||!/"kg": 72\b/.test(r))return 'en ligne '+r;await ex(C,"document.activeElement.blur();await csSynchro();await w(300)");await ex(C,serie(2,63).replace('L[2]',"L.find(x=>!x.value)||L[2]"));await ex(C,fin);r=await un(hist);if(!/61/.test(r)||!/72/.test(r)||!/63/.test(r))return 'historique '+r;
+ await ex(D,fin);r=await un(hist);return a2(/61/.test(r)&&/72/.test(r)&&/63/.test(r)&&(r.match(/"kg": 61\b/g)||[]).length===1,'après la 2e fin '+r)});
+await T('séance finie ailleurs : retirée ici',async()=>{await q(`delete from seance_cours;delete from seances_log where email='${E}'`);for(const p of [C,D])await ex(p,"localStorage.removeItem('lf-seances-faites');csEcrit(CS_K,null,1);csEcrit(CS_F,null,1)");await rech(C,va);await ex(C,serie(0,64));await rech(D,va);await ex(C,fin);await ex(D,"await csSynchro();await w(1200)");
+ const r=await ex(D,"return [!!csCours(),__toasts.slice(-1)[0]].join()");return a2(/^false/.test(r),r)});
+for(const p of P)await p.context().close()};
