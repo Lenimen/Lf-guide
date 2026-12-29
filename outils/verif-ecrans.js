@@ -2209,6 +2209,7 @@ for(const W of [390,1280]){const p=await b.newPage({viewport:{width:W,height:844
     for(let i=0;i<30&&$('#s-gate').hidden;i++){d.querySelectorAll('#qb .grp').forEach(g=>{const x=g.querySelector('.opt');if(x)x.click()});await w(200);if(!$('#next').hidden&&!$('#next').disabled){$('#next').scrollIntoView({block:'end'});$('#next').click();await w(80)}
       const t=$('#qt').getBoundingClientRect().top+document.querySelector('#outil-frame').getBoundingClientRect().top;if($('#s-gate').hidden&&(t<0||t>innerHeight)){o.push($('#qn').textContent+' : titre hors de l\'écran');break}}
     if($('#s-gate').hidden){o.push('le test ne va pas au bout');return o}
+    if(!$('#g-head').offsetParent||!$('#g-head').textContent.trim()||!$('#g-sub').textContent.trim())o.push('verdict absent au-dessus de la demande de contact');if($('#r-cat').offsetParent)o.push('marche à suivre visible sans contact');
     $('#g-prenom').value='Essai';$('#g-ig').value='essai';$('#g-ok').checked=true;$('#gate button[type=submit]').click();await w(200);if($('#s-road').hidden||!$('#cta-haut').offsetParent)o.push('pas de bouton d\'appel sous le verdict');else{$('#cta-haut').click();await w(200);if(location.hash!=='#appel')o.push('le bouton d\'appel n\'ouvre pas la page Appel')}return o}));
   await c.close()}
   if(o.length){pb++;log('✗ test visiteur : '+o.join(' ; '))}else log('✓ test visiteur : lisible en clair et en sombre, un geste jusqu\'à la question 1, appel sous le verdict')}
