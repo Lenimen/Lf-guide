@@ -1656,6 +1656,8 @@ body[data-role=coach] :is(#co-bj,#co-alertes,#co-jour,#co-revoir,#co-kpi,#co-fil
 body:not(.clair) #qp523{background:#1D343A;color:#EBE3D0;--creme:#EBE3D0;--doux:#B7B09E;--filet:rgba(235,227,208,.2);--champ:#152A2F}
 #qp523::backdrop{background:rgba(12,24,27,.6)}#qp523 h2{font-size:22px;margin:0 0 14px;color:inherit;outline:none}#qp523 p{font-size:14px;color:var(--doux);margin:-6px 0 14px}
 #qp523 .btn{width:100%}#qp523 .nu-o[aria-pressed=true]{border-color:currentColor}.qp-l{margin-top:12px}#qp523 .qp-p{display:block;margin:14px auto 0;min-height:44px;color:var(--doux)}
+.ac-b{display:grid;grid-template-columns:1fr 1fr;gap:10px}.ac-b .nu-o{margin:0;min-height:52px;justify-content:center;text-align:center}#qp523 .ac-n{display:block;width:100%;box-sizing:border-box;font:inherit;font-size:16px;min-height:48px;padding:8px 12px;margin:0 0 14px;border-radius:10px;border:1px solid var(--filet);background:var(--champ);color:inherit;-webkit-appearance:none;appearance:none}body:not(.clair) #qp523 .ac-n{color-scheme:dark}
+.ac-l{margin-top:16px}.ac-l p{font-size:14px;margin:0 0 8px}.ac-l b{display:block}
 .qp-r{margin:14px 0}.qp-r h3{font-size:15px;margin:0 0 6px}.qp-r dl{margin:0}.qp-r dl div{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid var(--filet,rgba(128,128,128,.25))}.qp-r dt{opacity:.75}.qp-r dd{margin:0;font-weight:600;text-align:right}
 .ph-b{display:grid;gap:8px;margin-top:16px}.ph-acc{margin-top:16px}.ph-acc p{font-size:14px;margin:0 0 8px}#sc523{margin-top:22px;padding-top:16px;border-top:1px solid rgba(128,128,128,.25)}
 .as-c{display:contents}
@@ -2751,7 +2753,7 @@ body[data-cosec=taches][data-tasub=contenu]:has(#co-contenu>.tn) #co-afaire{disp
 /* LISIBILITÉ (22/12) : textes mesurés sous un contraste de 3 dans l'un des deux modes. Contrôle : outils/lisible.js, joué par verif-ecrans.js. Aucune couleur nouvelle hors de la palette. */
 /* exemples dans les champs vides : gris du navigateur, presque invisible sur le pétrole */
 ::placeholder{color:color-mix(in srgb,currentColor 72%,transparent);opacity:1}
-.iu-kg input::placeholder{opacity:.9}#cs .cs-s input::placeholder{color:rgba(235,227,208,.6)}body.clair #cs .cs-s input::placeholder{color:rgba(25,46,51,.62)}
+.iu-kg input::placeholder{opacity:.9}#cs .cs-s input::placeholder{color:rgba(235,227,208,.6)}body.clair #cs .cs-s input::placeholder{color:rgba(25,46,51,.62)}body.clair #cs .cs-s input{background:#F8F4EB!important;border-color:rgba(25,46,51,.28)!important}
 .academy-box #lfa .builder textarea::placeholder{color:var(--doux)}
 /* séance : « Superset avec… » avait perdu son fond, le texte se confondait avec la ligne */
 #cs .cs-exh .cs-cnt.cs-ssc{background:#EBE3D0;color:#192E33}body.clair #cs .cs-exh .cs-cnt.cs-ssc{background:#192E33;color:#EBE3D0}
@@ -5024,7 +5026,7 @@ function rgParams(){var c=$('#pa-rg');if(!c)return;var vis=rgConcerne()||(APERCU
   (RG?Promise.resolve(RG):rgCharge()).then(function(e){e=e||{aucun:1};var dt=e.cree_le?new Date(e.cree_le).toLocaleDateString('fr-BE',{day:'numeric',month:'long',year:'numeric'}):'';$('#pa-r-rg').textContent=e.accepte?'Accord donné le '+dt:e.accepte===false?'Accord retiré le '+dt:'Accord pas encore donné';
     if(e.accepte){d.textContent='Tu as accepté le traitement de tes données de santé le '+dt+'. Tu peux retirer ton accord quand tu veux : l\'app arrête alors d\'enregistrer tes données de santé.';b.innerHTML='<button class="btn ghost small" type="button" data-rg="retire">Retirer mon accord</button>'}
     else{d.textContent=(e.accepte===false?'Tu as retiré ton accord le '+dt+'. ':'Tu n\'as pas encore donné ton accord. ')+'Sans accord, rien de ta santé n\'est enregistré dans l\'app.';b.innerHTML='<button class="btn ghost small" type="button" data-rg="lire">Lire et donner mon accord</button>'}
-    b.insertAdjacentHTML('beforeend','<a class="btn ghost small" href="mailto:leni@thelfmethod.com?subject=Mes%20donn%C3%A9es">Demander mes données</a>');aiaParams();phParams();scParams()})}
+    b.insertAdjacentHTML('beforeend','<a class="btn ghost small" href="mailto:leni@thelfmethod.com?subject=Mes%20donn%C3%A9es">Demander mes données</a>');aiaParams();phParams();acParams();scParams()})}
 document.addEventListener('change',function(e){if(e.target.id==='rg-c')$('#rg-oui').disabled=!e.target.checked});
 document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('#rg-oui,#rg-tard,[data-rg]');if(!t)return;
   if(t.id==='rg-tard'){try{sessionStorage.setItem('lf-rg-tard','1')}catch(x){}rgFerme();return}
@@ -14723,37 +14725,76 @@ function qpRg(){return (MOI.eleve&&MOI.eleve.reglages)||{}}
 function qpAnc(){return !!(MOI.eleve&&(MOI.eleve.qe_ancien||MOI.eleve.test))}
 function qpScene(){return qpAnc()&&(athElEst()||/^(Oui|Peut)/.test(QP.r.compet||''))}
 function qpAnnee(){var o=qpRg().objectif||{};return !!(o.date||o.show||/20[2-4]\d/.test(o.titre||''))}
-function qpReste(){return QP_Q.filter(function(q){return QP.r[q.id]==null&&(!q.si||q.si())})}
+function qpReste(){if(QP.f)return acListe();return QP_Q.filter(function(q){return QP.r[q.id]==null&&(!q.si||q.si())}).concat(acListe())}
 function qpConcerne(){var e=MOI.eleve;return !!(sb&&MOI.role==='eleve'&&!APERCU&&!MOI.athlete&&!MOI.reserve&&MOI.email&&e&&(e.test||(QP_OUVERT&&e.bascule))&&suiviOk()&&(!qeConcerne()||QE_ETAT==='fini'))}
 /* prochain jour de bilan, jamais le jour même */
 function qpProch(){var d=jourLocal(),n=((jbJour()-new Date(d+'T12:00:00').getDay()+7)%7)||7;return jPlus(d,n)}
 function qpVerifie(){if(QP.en||!qpConcerne()||(navigator.webdriver&&!window.LF_TEST_QP))return;var fin=function(){QP.vu=1;essaieMuet(introAuto);essaieMuet(asVerifie)};var t=store('lf-qp-tard:'+MOI.email);if(t&&jourLocal()<t)return fin();QP.en=1;var em=MOI.email;
   /* table absente ou réseau coupé : on ne montre rien, on réessaie à la prochaine ouverture */
-  sb.from('petites_reponses').select('question,reponse').eq('email',em).then(function(r){QP.en=0;if(em!==MOI.email)return;if(!r||r.error||!Array.isArray(r.data))return fin();QP.r={};r.data.forEach(function(x){QP.r[x.question]=x.reponse});if(QE_R&&QE_R.source&&QP.r.source==null)QP.r.source=QE_R.source;
+  sb.from('petites_reponses').select('question,reponse').eq('email',em).then(function(r){QP.en=0;if(em!==MOI.email)return;if(!r||r.error||!Array.isArray(r.data)){QP.r=null;return fin()}QP.r={};r.data.forEach(function(x){QP.r[x.question]=x.reponse});if(QE_R&&QE_R.source&&QP.r.source==null)QP.r.source=QE_R.source;return acLit()}).then(function(){if(em!==MOI.email||!QP.r)return;
     if(qpReste().length&&!/^#seance/.test(location.hash)&&!$('dialog[open]')&&!document.body.classList.contains('rg-ouvert'))qpOuvre();else if(!qpReste().length)fin()},function(){QP.en=0})}
 function qpOuvre(){var d=$('#qp523');if(!d){d=document.createElement('dialog');d.id='qp523';d.setAttribute('aria-labelledby','qp523-t');document.body.appendChild(d);
     d.addEventListener('cancel',function(e){e.preventDefault();qpPlus()});d.addEventListener('click',qpClic)}
   document.body.classList.add('rg-ouvert');qpRendu();if(!d.open)d.showModal();var t=$('h2',d);t.tabIndex=-1;t.focus()}
-function qpFerme(){var d=$('#qp523');if(d&&d.open)d.close();document.body.classList.remove('rg-ouvert');QP.vu=1;setTimeout(function(){essaieMuet(introAuto)},300)}
-function qpPlus(){store('lf-qp-tard:'+MOI.email,qpProch());qpFerme()}
+function qpFerme(){var d=$('#qp523');if(d&&d.open)d.close();document.body.classList.remove('rg-ouvert');QP.vu=1;if(QP.f){QP.f=0;acParams();return}setTimeout(function(){essaieMuet(introAuto)},300)}
+function qpPlus(){if(QP.f)return qpFerme();acTard($('#qp523').getAttribute('data-q'));store('lf-qp-tard:'+MOI.email,qpProch());qpFerme()}
 function qpRendu(){var d=$('#qp523'),q=qpReste()[0];if(!q){d.innerHTML='<h2 id="qp523-t">Merci, c\'est noté</h2><p class="soft">Leni voit tes réponses dans ta fiche.</p><button type="button" class="btn" data-qp-fin>Continuer</button>';return}
   d.setAttribute('data-q',q.id);
   d.innerHTML='<h2 id="qp523-t">'+esc(q.t)+'</h2>'+(q.d?'<p class="soft">'+esc(q.d)+'</p>':'')+
     (q.c?'<div class="qp-c">'+q.c.map(function(c){return '<button type="button" class="nu-o" data-qp-c="'+esc(c)+'"><b>'+esc(c)+'</b></button>'}).join('')+'</div><div class="qp-l" hidden><label class="nu-l">Précise<input type="text" maxlength="120" data-qp-l></label><button type="button" class="btn" data-qp-ok>Valider</button></div>':
+     q.date?'<input type="date" class="ac-n" aria-labelledby="qp523-t" min="1930-01-01" max="'+jourLocal()+'" data-ac-n><button type="button" class="btn" data-ac-nok>Valider</button>':
+     q.ac?'<div class="ac-b"><button type="button" class="nu-o" data-ac-c="1"><b>Oui, d\'accord</b></button><button type="button" class="nu-o" data-ac-c="0"><b>Non merci</b></button></div>':
      q.txt.map(function(z){return '<label class="nu-l">'+esc(z[1])+'<input type="text" maxlength="60" data-qp-t="'+z[0]+'" placeholder="'+esc(z[2])+'" value="'+esc(qpRg()[z[0]]||'')+'"></label>'}).join('')+'<button type="button" class="btn" data-qp-ok>Valider</button>')+
     '<button type="button" class="lien qp-p" data-qp-plus>Plus tard</button>'}
 function qpEcrit(L){var d=$('#qp523');$$('button',d).forEach(function(b){b.disabled=true});
   return sb.from('petites_reponses').upsert(L.map(function(x){return {email:MOI.email,question:x[0],reponse:x[1],quand:new Date().toISOString()}})).then(function(r){if(r&&r.error)throw r.error;L.forEach(function(x){QP.r[x[0]]=x[1]});qpRendu();var t=$('h2',d);t.tabIndex=-1;t.focus({preventScroll:true})})
     .then(null,function(){$$('button',d).forEach(function(b){b.disabled=false});toast('Pas enregistré (connexion ?). Réessaie dans un instant.')})}
-function qpClic(e){var b=e.target.closest&&e.target.closest('button'),d=$('#qp523');if(!b)return;var q=QP_Q.filter(function(z){return z.id===d.getAttribute('data-q')})[0];
+function qpClic(e){var b=e.target.closest&&e.target.closest('button'),d=$('#qp523');if(!b)return;if(b.hasAttribute('data-ac-c')||b.hasAttribute('data-ac-nok'))return acClic(b,d);var q=QP_Q.filter(function(z){return z.id===d.getAttribute('data-q')})[0];
   if(b.hasAttribute('data-qp-plus'))return qpPlus();if(b.hasAttribute('data-qp-fin'))return qpFerme();
   if(b.hasAttribute('data-qp-c')){var c=b.getAttribute('data-qp-c');if(q.libre===c){$$('[data-qp-c]',d).forEach(function(z){z.setAttribute('aria-pressed',String(z===b))});var l=$('.qp-l',d);l.hidden=false;$('input',l).focus();return}return qpEcrit([[q.id,c]])}
   if(b.hasAttribute('data-qp-ok')){if(q.c){var v=$('[data-qp-l]',d).value.trim();if(!v){toast('Écris un mot');return}return qpEcrit([[q.id,v]])}
     var T=$$('[data-qp-t]',d).map(function(i){return [i.getAttribute('data-qp-t'),i.value.trim()]});if(T.some(function(z){return !z[1]})){toast('Remplis les deux');return}return qpEcrit(T.concat([[q.id,'ok']]))}}
 /* coach : ses réponses, dans Infos et départ */
 var QP_N={source:'Connu par',compet:'Monter sur scène',compet_annee:'Année visée',compet_cat:'Catégorie visée',nationalite:'Nationalité',residence:'Pays'};
-function qpCoach(){var n=CPP.node,x=cppX();if(!n||!x||MOI.role!=='coach'||!sb)return;var p=$('[data-cpp-p=fiche] .cpf-r',n);if(!p||$('.qp-r[data-em="'+x.email+'"]',n))return;var o=document.createElement('div');o.className='qp-r';o.setAttribute('data-em',x.email);o.hidden=true;p.after(o);
+function qpCoach(){var n=CPP.node,x=cppX();if(!n||!x||MOI.role!=='coach'||!sb)return;acCoach(n,x);var p=$('[data-cpp-p=fiche] .cpf-r',n);if(!p||$('.qp-r:not(.ac-r)[data-em="'+x.email+'"]',n))return;var o=document.createElement('div');o.className='qp-r';o.setAttribute('data-em',x.email);o.hidden=true;p.after(o);
   sb.from('petites_reponses').select('question,reponse').eq('email',x.email).then(function(r){var L=((r&&!r.error&&r.data)||[]).filter(function(z){return QP_N[z.question]&&z.reponse!=='connu'});if(!L.length)return;o.hidden=false;o.innerHTML='<h3>Ses réponses d\'entrée</h3><dl>'+Object.keys(QP_N).map(function(k){var z=L.filter(function(y){return y.question===k})[0];return z?'<div><dt>'+QP_N[k]+'</dt><dd>'+esc(z.reponse)+'</dd></div>':''}).join('')+'</dl>'},function(){})}
+
+/* ===== v542 (Leni 30/12/2026 : « Pour toutes les autorisations, etc., on peut les mettre dans le mini-questionnaire pop-up de l'application ») : un accord par usage =====
+   ÉTEINT : « on » reste à false tant que Leni n'a pas validé le texte de cet accord. Éteint, rien n'est lu, demandé ni affiché.
+   Chaque choix = une nouvelle ligne dans « consentements » ; le dernier fait foi. Changer le texte = changer v, et l'accord est redemandé. Majeurs seulement. « Plus tard » : deux fois au plus, puis seulement dans Paramètres. */
+var AC542=[
+  {o:'execution_mac',v:1,on:false,n:'Mesure de tes vidéos d\'exécution',c:'Vidéos d\'exécution mesurées',t:'Mesurer tes vidéos d\'exécution ?',d:'Un programme sur le Mac de Leni peut compter tes reps et mesurer ta vitesse et tes angles, pour qu\'il te corrige plus précisément. Ta vidéo ne part vers aucune IA en ligne. Le programme ne cherche ni blessure, ni qui tu es. Leni garde les chiffres et une fiche, au plus 12 mois après la fin de ton suivi. Si tu dis non, il regarde tes vidéos lui-même, comme aujourd\'hui. Tu peux changer d\'avis quand tu veux dans Paramètres, Mes données, ou en écrivant à leni@thelfmethod.com après ton suivi.'},
+  {o:'poses_mac',v:1,on:false,n:'Rangement de tes photos de posing',c:'Photos de posing rangées',t:'Ranger tes photos de posing ?',d:'Un programme sur le Mac de Leni peut reconnaître la pose sur tes photos et les ranger, pour comparer la même pose d\'un mois à l\'autre. Tes photos ne partent vers aucune IA en ligne. Le programme ne juge pas ton physique et ne cherche pas qui tu es. Leni vérifie le classement. Si tu dis non, il range tes photos lui-même. Tu peux changer d\'avis quand tu veux dans Paramètres, Mes données, ou en écrivant à leni@thelfmethod.com après ton suivi.'}];
+var AC={em:'',l:null,n:null};
+function acOuv(){return AC542.filter(function(a){return a.on})}
+function acLignes(em){return sb.from('consentements').select('objet,version,accepte,cree_le').eq('email',em).in('objet',acOuv().map(function(a){return a.o})).order('cree_le',{ascending:false}).then(function(r){if(!r||r.error||!Array.isArray(r.data))throw 1;var o={};r.data.forEach(function(x){if(!o[x.objet])o[x.objet]=x});return o})}
+/* lecture ratée : AC.l reste vide, aucun accord n'est demandé */
+function acLit(){AC={em:MOI.email,l:null,n:null};if(!acOuv().length)return Promise.resolve();var em=MOI.email;return Promise.all([acLignes(em),sb.from('profil_nutri').select('naissance').eq('email',em).maybeSingle()]).then(function(z){if(em!==MOI.email||!z[1]||z[1].error)return;AC={em:em,l:z[0],n:(z[1].data&&z[1].data.naissance)||null}},function(){})}
+function acPret(){return !!(AC.l&&AC.em===MOI.email&&acOuv().length&&suiviOk())}
+function acFois(k,v){var t=String((QP.r||{})['tard_'+k]||'').split(':');return +t[0]===v?+t[1]||0:0}
+/* ce qui reste à demander ; QP.f = la question ouverte depuis Paramètres, elle passe outre « Plus tard » et un ancien non */
+function acListe(){if(!acPret())return[];var L=acOuv().filter(function(a){var x=AC.l[a.o];if(QP.f)return QP.f===a.o;return !(x&&x.version>=a.v)&&acFois(a.o,a.v)<2});if(!L.length)return[];
+  if(!AC.n)return QP.f||acFois('naissance',1)<2?[{id:'naissance',t:'Ta date de naissance ?',d:'Certaines options sont réservées aux majeurs.',date:1}]:[];
+  if(!(prAge({naissance:AC.n})>=18))return[];return L.map(function(a){return {id:a.o,t:a.t,d:a.d,ac:a}})}
+function acTard(k){var a=AC542.filter(function(z){return z.o===k})[0],v=a?a.v:k==='naissance'?1:0;if(!v)return;var x=v+':'+(acFois(k,v)+1);QP.r['tard_'+k]=x;sb.from('petites_reponses').upsert([{email:MOI.email,question:'tard_'+k,reponse:x,quand:new Date().toISOString()}]).then(function(){},function(){})}
+function acEcrit(a,oui){return sb.from('consentements').insert({email:MOI.email,objet:a.o,version:a.v,accepte:oui,agent:(navigator.userAgent||'').slice(0,200)}).then(function(r){if(!r||r.error)throw 1;if(AC.l)AC.l[a.o]={objet:a.o,version:a.v,accepte:oui,cree_le:new Date().toISOString()}})}
+function acClic(b,d){var q=qpReste()[0],p;if(!q||q.id!==d.getAttribute('data-q'))return;
+  if(q.date){var v=$('[data-ac-n]',d).value,g=v?prAge({naissance:v}):null;if(g==null||!(g>=10&&g<=100)){toast('Vérifie ta date de naissance');return}p=sb.from('profil_nutri').upsert({email:MOI.email,naissance:v}).then(function(r){if(!r||r.error)throw 1;AC.n=v;if(JA.pr)JA.pr.naissance=v})}
+  else if(q.ac)p=acEcrit(q.ac,b.getAttribute('data-ac-c')==='1').then(function(){if(QP.f)QP.f='fini'});else return;
+  $$('button',d).forEach(function(x){x.disabled=true});
+  p.then(function(){qpRendu();var t=$('h2',d);t.tabIndex=-1;t.focus({preventScroll:true})},function(){$$('button',d).forEach(function(x){x.disabled=false});toast('Pas enregistré (connexion ?). Réessaie dans un instant.')})}
+function acDate(x){return new Date(x.cree_le).toLocaleDateString('fr-BE',{day:'numeric',month:'long',year:'numeric'})}
+/* Paramètres > Mes données : une ligne par accord. Dire oui passe toujours par le texte ; retirer se fait en un appui */
+function acParams(){$$('#pa-rg .ac-l').forEach(function(z){z.remove()});if(!acOuv().length||!sb||APERCU||MOI.role!=='eleve'||MOI.athlete)return;var em=MOI.email;
+  acLit().then(function(){var b=$('#pa-rg-b');$$('#pa-rg .ac-l').forEach(function(z){z.remove()});if(!b||em!==MOI.email||!AC.l||MOI.role!=='eleve')return;var min=!suiviOk()||AC.n&&!(prAge({naissance:AC.n})>=18),h='';
+    acOuv().forEach(function(a){var x=AC.l[a.o],oui=x&&x.accepte;if(min&&!oui)return;h+='<div class="ac-l" data-ac="'+a.o+'"><p><b>'+esc(a.n)+'</b>'+(oui?'Accord donné le '+acDate(x):x?'Tu as dit non le '+acDate(x):'Pas encore répondu')+'</p><button type="button" class="btn ghost small" '+(oui?'data-ac-r>Retirer mon accord':'data-ac-l>Lire et répondre')+'</button></div>'});
+    b.insertAdjacentHTML('afterend',h)})}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-ac-r],[data-ac-l]');if(!b)return;var k=b.closest('[data-ac]').getAttribute('data-ac'),a=AC542.filter(function(z){return z.o===k})[0];
+  if(b.hasAttribute('data-ac-l')){QP.f=k;if(acListe().length)qpOuvre();else QP.f=0;return}
+  b.disabled=true;acEcrit(a,false).then(function(){acParams();toast('Accord retiré')},function(){b.disabled=false;toast('Pas enregistré, réessaie')})});
+/* fiche de l'élève, côté coach : oui, non ou pas répondu */
+function acCoach(n,x){if(!acOuv().length)return;var p=$('[data-cpp-p=fiche] .cpf-r',n);if(!p||$('.ac-r[data-em="'+x.email+'"]',n))return;var o=document.createElement('div');o.className='qp-r ac-r';o.setAttribute('data-em',x.email);o.hidden=true;p.after(o);
+  acLignes(x.email).then(function(l){o.hidden=false;o.innerHTML='<h3>Ses accords</h3><dl>'+acOuv().map(function(a){var z=l[a.o],vu=z&&(z.version>=a.v||!z.accepte);return '<div><dt>'+esc(a.c)+'</dt><dd>'+(vu?(z.accepte?'Oui':'Non')+', le '+acDate(z):'Pas répondu')+'</dd></div>'}).join('')+'</dl>'},function(){o.remove()})}
 
 /* ===== v523 (Leni 27/12/2026, « Oui, valide les textes ») : un seul accord pour les photos de repas et d'étiquettes =====
    Texte 3 du consentement « ia_repas ». Demandé avant la première photo, une fois ; retiré dans Paramètres > Mes données. */
