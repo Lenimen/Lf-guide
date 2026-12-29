@@ -206,10 +206,12 @@ body{background:#192E33;margin:0}
   <div id="s-gate" hidden>
     <section>
       <div class="big">
-        <div class="label">C'est prêt</div>
-        <h2>Ton verdict est calculé</h2>
-        <p>Ton verdict, puis ta marche à suivre (catégorie, fédération, échéance, shows, budget, prochaines étapes) et le guide. Dis-moi où je peux te répondre (Instagram ou WhatsApp) : ils s'affichent tout de suite, et je te réponds en personne avec tes réponses sous les yeux.</p>
+        <div class="label">Ton verdict</div>
+        <h2 id="g-head"></h2>
+        <p id="g-sub"></p>
       </div>
+      <h3>Ta marche à suivre est prête</h3>
+      <p class="soft">Catégorie, fédération, échéance, shows, budget et prochaines étapes. Dis-moi où te répondre&nbsp;: elle s'affiche tout de suite, et je te réponds en personne.</p>
       <form class="box" id="gate" novalidate>
         <div class="f"><label for="g-prenom">Prénom</label><input type="text" id="g-prenom" autocomplete="given-name"></div>
         <div class="f"><label for="g-ig">Ton pseudo Instagram</label><input type="text" id="g-ig" autocapitalize="none" placeholder="@"></div>
@@ -218,7 +220,7 @@ body{background:#192E33;margin:0}
         <input type="text" id="g-hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
         <label class="consent" for="g-ok"><input type="checkbox" id="g-ok"> J'accepte que LF Coaching garde mes réponses et me recontacte (Instagram, WhatsApp ou e-mail) à propos de mon test. Je peux demander l'effacement à tout moment.</label>
         <p class="priv" style="font-size:12px;margin:2px 0 10px;opacity:.8"><a href="https://app.thelfmethod.com/confidentialite.html" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">Comment tes données sont gardées</a></p>
-        <button class="btn solid" type="submit">Voir mon verdict</button>
+        <button class="btn solid" type="submit">Voir ma marche à suivre</button>
         <p class="msg" id="g-msg" role="status"></p>
       </form>
       <button class="link" id="back2" type="button">Modifier mes réponses</button>
@@ -519,7 +521,7 @@ body{background:#192E33;margin:0}
     var j=i+1;while(j<Q.length&&Q[j].only&&!Q[j].only())j++;
     if(j<Q.length){i=j;render();return}
     $('bar').style.width='100%';
-    if(S.ok||CLIENT){road()}else{show('s-gate')}
+    road(!(S.ok||CLIENT))
   }
   $('go').onclick=function(){i=0;show('s-quiz');render()};
   /* Depuis le bouton de l'app : droit aux questions, ou là où il s'était arrêté */
@@ -688,7 +690,8 @@ body{background:#192E33;margin:0}
   }
   function li(ol,html){var e=document.createElement('li');e.innerHTML=html;ol.appendChild(e)}
 
-  function road(){
+  /* avant = 1 : tout est calculé, mais seul le verdict s'affiche, au-dessus de la demande de contact */
+  function road(avant){
     var a=S.a,r=compute(),f=(a.sexe==='f');
 
     // 1. Catégorie
@@ -786,7 +789,7 @@ body{background:#192E33;margin:0}
     var DN=[['base','Ta base (muscle, point de départ)'],['suivi','Ton suivi (séances, nutrition, dépense)'],['analyse','Ton analyse et tes ajustements'],['mental','Ton projet et ton mental'],['aide','Ta façon de te faire aider'],['vie','Ton cadre de vie'],['posing','Ton posing']],dl=$('r-dom');dl.innerHTML='';
     DN.forEach(function(d){var v=r.D[d[0]],e=document.createElement('li');e.innerHTML='<span class="d"></span><span></span><span class="t"></span>';e.children[0].textContent=v>=.75?'Solide':v>=.6?'Correct':v>=.35?'À renforcer':'À construire';e.children[1].textContent=d[1];dl.appendChild(e)});
     $('r-when').textContent=when;$('r-when-p').textContent=wp;$('r-when-n').textContent=wn;$('r-when-n').hidden=!wn;
-    $('r-head').textContent=head;$('r-sub').textContent=sub;
+    $('r-head').textContent=head;$('r-sub').textContent=sub;$('g-head').textContent=head;$('g-sub').textContent=sub.replace(ALL,'').replace(r.gaps.join(' ; '),r.gaps.map(function(g){return g.split(' : ')[0]}).join(', '));
 
     // Shows : après la date réaliste, dans la zone choisie, fédération ouverte
     var ul=$('r-shows');ul.innerHTML='';var note='';
@@ -862,6 +865,7 @@ body{background:#192E33;margin:0}
     $('rv-p').textContent=(r.verdict==='pas'?"Ta marche à suivre commence par la construction : c'est le muscle bâti maintenant qui fera la différence le jour J. ":"")+"Je regarde ton résultat, tes photos et, si tu veux, ton ancien programme, puis je te propose quelque chose de correct. Tu verras ensuite si tu veux le mettre en place avec moi. C'est gratuit.";
     $('o-c').textContent="Si tu démarres mon accompagnement (payant, le prix se voit en appel) et que tu montes sur scène en 2027 dans une fédération naturelle testée, je rembourse tes frais de compète (licence, inscription, test antidopage, tan) jusqu'à 400 €, sur reçus après la scène.";
     $('o-c').hidden=tard||CLIENT;$('cta-app').hidden=CLIENT;$('r-appel').hidden=CLIENT||r.dope;
+    if(avant){show('s-gate');return r}
     show('s-road');
     /* v324 (Leni 13/12, statut athlète) : fait dans l'app par un élève connecté, le résultat (verdict, catégorie, échéance, points à renforcer) part sur sa fiche ; rien d'autre (ni santé, ni réponses brutes) */
     try{if(window.parent!==window&&window.parent.LF_TEST_PRET)window.parent.LF_TEST_PRET({verdict:r.verdict,categorie:$('r-cat').textContent,echeance:$('r-when').textContent,a_renforcer:(r.gaps||[]).join(' ; ')})}catch(err){}
