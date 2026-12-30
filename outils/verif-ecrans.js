@@ -52,7 +52,7 @@ function faux(contenus,eleves){
   return {from:q,functions:{invoke:()=>Promise.resolve({data:{ok:true}})},auth:{signOut:()=>Promise.resolve(),onAuthStateChange:()=>{}}};
 }
 const ROLES={visiteur:['accueil','appel','contact','connexion','mensurations','potentiel','posing','guide','vacuum','etirements'],eleve:['accueil','messages','suivi','suivi-nutrition','suivi-entrainement','prepa','paiements','demarrer','formation','bikini','echauffement','mobilite','parrainage','vacuum','etirements','cheatmeals','notifs','parametres'],coach:['coach','competitions','notifs']};
-(async()=>{const b=await chromium.launch();const LIS=require('./lisible').branche(b,process.env.LIS_OPT&&JSON.parse(process.env.LIS_OPT));
+(async()=>{const b=await chromium.launch();const LIS=require('./lisible').branche(b,process.env.LIS_OPT&&JSON.parse(process.env.LIS_OPT));const FLE=require('./fleches').branche(b);
 /* Aucun appel réel aux webhooks Make pendant la vérif (29/11 : l'Academy chargée ici avec x@exemple.com a déclenché « Academy suivi → journal » ~3 300 fois) */
 {const np=b.newPage.bind(b);b.newPage=async o=>{const p=await np(o);await p.addInitScript(()=>{window.LF_TOUT_COACH=1});await p.route(/make\.com|integromat/i,r=>(global.HOOKS=(global.HOOKS||0)+1,r.fulfill({status:200,contentType:'application/json',body:'{}'})));return p}}
 /* LISIBILITÉ des outils et de la formation (22/12) : chaque outil avec toutes ses étapes dépliées, chaque leçon de chaque module, mesurés en clair et en sombre par outils/lisible.js */
@@ -3485,4 +3485,6 @@ for(const [W,th] of [[390,'sombre'],[320,'clair']]){const p=await b.newPage({vie
 log("webhooks Make interceptés (aucun envoyé) : "+(global.HOOKS||0));
 /* LISIBILITÉ (22/12) : tout ce que les contrôles ci-dessus ont ouvert est aussi mesuré, en clair et en sombre (outils/lisible.js) */
 {const d=LIS.defauts();if(process.env.LIS_LOG)fs.appendFileSync(process.env.LIS_LOG,d.map(x=>JSON.stringify(x)+'\n').join(''));if(d.length){pb+=d.length;d.filter(x=>x.s).slice(0,40).forEach(x=>log('✗ action en '+x.s+', côté élève (règle de Leni : un vrai bouton) : « '+x.t+' » ['+x.k+'] '+x.v));d.filter(x=>!x.s).slice(0,25).forEach(x=>log('✗ illisible en '+x.m+' (contraste '+x.r+') : « '+x.t+' » ['+x.k+'] '+x.v+', '+x.c))}else log('✓ tout se lit en clair et en sombre')}
+/* une seule flèche par menu dépliant (Leni 30/12, outils/fleches.js) */
+{const d=FLE.defauts();pb+=d.length;d.forEach(x=>log('✗ flèches : '+x.k+' | '+x.q+' | '+x.t))}
 await b.close();srv.close();log("FIN "+pb);process.exit(pb?1:0)})();
