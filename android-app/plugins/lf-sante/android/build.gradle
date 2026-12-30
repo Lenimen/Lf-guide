@@ -1,0 +1,19 @@
+apply plugin: 'com.android.library'
+
+android {
+    namespace = 'com.thelfmethod.sante'
+    compileSdk = rootProject.ext.compileSdkVersion
+    defaultConfig { minSdkVersion rootProject.ext.minSdkVersion }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_21
+        targetCompatibility JavaVersion.VERSION_21
+    }
+}
+
+dependencies {
+    implementation project(':capacitor-android')
+    implementation "androidx.appcompat:appcompat:${rootProject.ext.androidxAppCompatVersion}"
+    implementation 'androidx.health.connect:connect-client:1.1.0'
+    implementation 'androidx.work:work-runtime-ktx:2.11.2'
+    testImplementation "junit:junit:${rootProject.ext.junitVersion}"
+}
