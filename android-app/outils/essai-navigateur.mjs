@@ -67,8 +67,8 @@ verifie(demo.demande && demo.vu.length === 1 && demo.vu[0].join() === 'mdp,demo@
 await p.evaluate(() => {
   const ecrit = [];
   window.ECRIT = ecrit;
-  const t = nom => { const o = {}; for (const k of ['select', 'eq', 'order', 'limit', 'gte', 'lte', 'in', 'is', 'not', 'or', 'neq', 'like', 'range', 'delete', 'insert']) o[k] = () => o;
-    o.upsert = v => { ecrit.push([nom, 'upsert', v]); return o; }; o.update = v => { ecrit.push([nom, 'update', v]); return o; };
+  const t = nom => { const o = {}; for (const k of ['select', 'eq', 'order', 'limit', 'gte', 'lte', 'in', 'is', 'not', 'or', 'neq', 'like', 'range', 'delete']) o[k] = () => o;
+    o.upsert = v => { ecrit.push([nom, 'upsert', v]); return o; }; o.insert = v => { if (window.PANNE === nom) { o.then = (ok, e) => Promise.resolve({data: null, error: {message: 'essai'}}).then(ok, e); return o; } ecrit.push([nom, 'insert', v, APPELS.length]); return o; }; o.update = v => { ecrit.push([nom, 'update', v]); return o; };
     o.maybeSingle = () => { o.un = 1; return o; }; o.then = (ok, e) => Promise.resolve({data: o.un ? null : [], error: null}).then(ok, e); return o; };
   sb.from = nom => { const o = t(nom); if (nom === 'reglages') { const s = o.maybeSingle; o.maybeSingle = () => { s(); o.then = (ok, e) => Promise.resolve({data: {types: {}, frequence: 'jour', push: null, push_ios: window.ECRIT.filter(x => x[0] === 'reglages' && 'push_ios' in x[2]).at(-1)?.[2].push_ios || null}, error: null}).then(ok, e); return o; }; } return o; };
   Object.defineProperty(sb, 'functions', {value: {invoke: async (f, o) => { APPELS.push([f, o.body]); return {data: {ok: true}}; }}});
@@ -79,7 +79,13 @@ await p.evaluate(() => {
 await p.evaluate(() => { location.hash = '#parametres'; }); await p.waitForTimeout(500);
 await p.evaluate(() => { document.querySelector('#pa-d-sante > summary').click(); paSante(); }); await p.waitForTimeout(600);
 await p.screenshot({path: path.join(OUT, '2-sante-avant.png')});
-await p.evaluate(() => document.querySelector('[data-natif-sante=go]').click()); await p.waitForTimeout(500);
+verifie(await p.evaluate(() => { const t = document.querySelector('#pa-sante').textContent; return t.includes('Connecter Santé Connect') && t.includes('gardées pendant ton accompagnement, puis 12 mois') && !!document.querySelector('#pa-sante a[href="https://app.thelfmethod.com/confidentialite.html"]') && !APPELS.some(a => a[0] === 'connecter'); }), 'accord affiché avant toute connexion, avec le lien de confidentialité');
+await p.evaluate(() => document.querySelector('[data-natif-sante=non]').click()); await p.waitForTimeout(200);
+verifie(await p.evaluate(() => !document.querySelector('dialog.iu-pop') && !APPELS.some(a => a[0] === 'connecter') && !ECRIT.some(e => e[0] === 'consentements')), '« Non merci » : rien n\'est connecté ni écrit');
+await p.evaluate(() => { document.querySelector('#pa-d-sante > summary').click(); window.PANNE = 'consentements'; document.querySelector('[data-natif-sante=go]').click(); }); await p.waitForTimeout(400);
+verifie(await p.evaluate(() => !APPELS.some(a => a[0] === 'connecter')), 'accord non enregistré : la fenêtre d\'Android ne s\'ouvre pas');
+await p.evaluate(() => { window.PANNE = null; document.querySelector('[data-natif-sante=go]').click(); }); await p.waitForTimeout(500);
+verifie(await p.evaluate(() => { const l = ECRIT.find(e => e[0] === 'consentements'), i = APPELS.findIndex(a => a[0] === 'connecter'); return !!l && i >= 0 && l[3] <= i && l[2].objet === 'sante_connect' && l[2].version === 1 && l[2].accepte === true && l[2].email === 'eleve@exemple.com'; }), '« J\'accepte » : la ligne « oui » est écrite avant la fenêtre d\'Android');
 await p.screenshot({path: path.join(OUT, '3-sante-connecte.png')});
 const r = await p.evaluate(async () => {
   const c = APPELS.find(a => a[0] === 'connecter')?.[1], j = ECRIT.find(e => e[0] === 'sante_jetons')?.[2];
@@ -90,7 +96,8 @@ verifie(/^https:.*\/functions\/v1\/sante-raccourci$/.test(r.url || '') && r.long
 verifie(r.accord && !r.clair, 'le serveur reçoit l\'empreinte du même code, jamais le code');
 verifie(r.sync, 'premier envoi lancé juste après la connexion');
 await p.evaluate(() => document.querySelector('[data-natif-sante=stop]').click()); await p.waitForTimeout(400);
-verifie(await p.evaluate(() => APPELS.at(-1)[0] === 'deconnecter' && ECRIT.some(e => e[0] === 'sante_jetons' && e[1] === 'update')), 'déconnecter arrête l\'iPhone et annule le code côté serveur');
+verifie(await p.evaluate(() => APPELS.at(-1)[0] === 'deconnecter' && ECRIT.some(e => e[0] === 'sante_jetons' && e[1] === 'update')), 'déconnecter arrête le téléphone et annule le code côté serveur');
+verifie(await p.evaluate(() => { const l = ECRIT.filter(e => e[0] === 'consentements').at(-1)[2]; return l.objet === 'sante_connect' && l.accepte === false; }), 'déconnecter écrit la ligne « non »');
 await p.evaluate(() => { APPELS.length = 0; const avant = RG, test = MOI.eleve.test; MOI.eleve.test = false; RG = {version: RG_V, accepte: false}; paSante(); RG = avant; MOI.eleve.test = test; });
 verifie(await p.evaluate(() => APPELS.some(a => a[0] === 'deconnecter')), 'accord santé retiré : l\'iPhone arrête de lire');
 

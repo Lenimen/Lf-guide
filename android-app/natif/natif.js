@@ -76,6 +76,20 @@
   /* accord santé retiré : le téléphone arrête aussi de lire (la base refuse déjà d'enregistrer) */
   function sansAccord() { return MOI.role === 'eleve' && !!RG && RG.accepte === false; }
   function arreteSansAccord() { if (sansAccord()) S.deconnecter(); }
+  /* Écran d'accord avant la fenêtre d'autorisation d'Android : texte validé par Leni le 30/12/2026, mot pour mot (exigé par Google et le RGPD).
+     Changer le texte = passer ACCORD_V à la version suivante. */
+  var ACCORD_V = 1;
+  var ACCORD = '<h3>Connecter Santé Connect</h3>' +
+    '<p class="soft" style="font-size:14px">LF Coaching va lire dans Santé Connect tes pas, ton sommeil, ton poids, ta fréquence cardiaque au repos et tes calories actives, même quand l\'app est fermée si tu l\'autorises.</p>' +
+    '<p class="soft" style="font-size:14px">Ça sert à Leni pour adapter ton entraînement, ta nutrition et ta récupération. Ces données de santé sont envoyées dans la base de l\'app, chez Supabase, à Francfort. Leni les voit, aucun autre élève ne les voit. Elles sont gardées pendant ton accompagnement, puis 12 mois.</p>' +
+    '<p class="soft" style="font-size:14px">C\'est facultatif. Tu peux arrêter quand tu veux ici, avec «\u00a0Déconnecter\u00a0».</p>' +
+    '<div class="row"><button type="button" class="btn small" data-natif-sante="go">J\'accepte et je connecte</button><button type="button" class="btn ghost small" data-natif-sante="non">Non merci</button></div>' +
+    '<p class="soft" style="font-size:12px"><a href="https://app.thelfmethod.com/confidentialite.html" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">Politique de confidentialité</a></p>';
+  /* preuve de l'accord ou de son retrait : une nouvelle ligne à chaque fois, la dernière fait foi */
+  function ecritAccord(oui) {
+    return sb.from('consentements').insert({email: MOI.email, objet: 'sante_connect', version: ACCORD_V, accepte: oui, agent: (navigator.userAgent || '').slice(0, 200)})
+      .then(function (r) { if (!r || r.error) throw (r && r.error) || new Error('accord non enregistré'); });
+  }
   function dessine() {
     var b = $('#pa-sante'), r = $('#pa-r-sante'); if (!b) return;
     var titre = $('#pa-d-sante > summary b'); if (titre) titre.textContent = 'Santé Connect';
@@ -89,14 +103,11 @@
         return;
       }
       r.textContent = !e.connecte ? 'Pas connecté' : e.dernier ? 'Dernier envoi : ' + jourCourt(e.dernier) : 'Connecté';
-      b.innerHTML = '<h3>Pas, sommeil, poids, cœur et calories tout seuls</h3><p class="soft" style="font-size:14px">' +
-        (e.connecte
-          ? (e.dernier ? 'Dernier envoi : ' + quand(e.dernier) + '. ' : '') + 'L\'app lit Santé Connect et met ta journée à jour, ici et sur le web. S\'il manque une donnée : Réglages du téléphone, « Santé Connect », Autorisations des applis, LF Coaching.'
-          : 'L\'app va lire dans Santé Connect tes pas, ton sommeil, ton poids, ta fréquence cardiaque au repos et tes calories actives. Elle envoie seulement la valeur du jour à Leni. Elle n\'écrit rien dans Santé Connect. C\'est facultatif.') +
-        '</p><div class="row">' + (e.connecte
-          ? '<button type="button" class="btn small" data-natif-sante="sync">Mettre à jour maintenant</button><button type="button" class="btn ghost small" data-natif-sante="stop">Déconnecter</button>'
-          : '<button type="button" class="btn small" data-natif-sante="go">Continuer</button>') + '</div>' +
-        (e.connecte ? '' : '<p class="soft" style="font-size:12px">Tu utilisais le raccourci « LF Santé » ? Supprime son automatisation après la connexion, elle ne sert plus.</p>');
+      b.innerHTML = e.connecte
+        ? '<h3>Pas, sommeil, poids, cœur et calories tout seuls</h3><p class="soft" style="font-size:14px">' +
+          (e.dernier ? 'Dernier envoi : ' + quand(e.dernier) + '. ' : '') + 'L\'app lit Santé Connect et met ta journée à jour, ici et sur le web. S\'il manque une donnée : Réglages du téléphone, « Santé Connect », Autorisations des applis, LF Coaching.</p>' +
+          '<div class="row"><button type="button" class="btn small" data-natif-sante="sync">Mettre à jour maintenant</button><button type="button" class="btn ghost small" data-natif-sante="stop">Déconnecter</button></div>'
+        : ACCORD;
     });
   }
   window.paSante = dessine;
@@ -122,10 +133,12 @@
   }
   document.addEventListener('click', function (e) {
     var t = e.target.closest && e.target.closest('[data-natif-sante]'); if (!t) return;
-    var q = t.getAttribute('data-natif-sante'); t.disabled = true;
+    var q = t.getAttribute('data-natif-sante');
+    if (q === 'non') { iuFerme(); $('#pa-d-sante').open = false; return; } /* la rubrique s'ouvre en fenêtre : on la referme */
+    t.disabled = true;
     (q === 'installer' ? S.installer()
-      : q === 'go' ? connecte().then(function () { toast('Santé Connect connecté'); })
-      : q === 'stop' ? S.deconnecter().then(function () { return empreinte(nouveauCode()); }).then(function (h) { return sb.from('sante_jetons').update({jeton_hash: h}).eq('email', MOI.email); /* l'ancien code ne vaut plus rien, côté serveur aussi */ }).then(function () { toast('Santé Connect déconnecté'); })
+      : q === 'go' ? ecritAccord(true).then(connecte) /* sans la ligne d'accord, la fenêtre d'Android ne s'ouvre pas */.then(function () { toast('Santé Connect connecté'); })
+      : q === 'stop' ? S.deconnecter().then(function () { return empreinte(nouveauCode()); }).then(function (h) { return sb.from('sante_jetons').update({jeton_hash: h}).eq('email', MOI.email); /* l'ancien code ne vaut plus rien, côté serveur aussi */ }).then(function () { return ecritAccord(false); }).then(function () { toast('Santé Connect déconnecté'); })
       : S.synchroniser().then(function () { toast('Journée mise à jour'); })
     ).catch(function () { toast('Erreur, réessaie'); }).then(dessine);
   });
