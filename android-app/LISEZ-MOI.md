@@ -10,7 +10,7 @@ La page de `app/` embarquée dans une app Android (Capacitor 9), avec la lecture
 | Fichier | Rôle |
 | --- | --- |
 | `outils/prepare-www.mjs` | fabrique `www/`, bibliothèques et formation embarquées |
-| `natif/natif.js`, `natif/natif.css` | Santé Connect, partage de fichiers, bouton retour, pas de paiement |
+| `natif/natif.js`, `natif/natif.css` | Santé Connect (écran d'accord avant connexion, `consentements` objet `sante_connect`), partage de fichiers, bouton retour, pas de paiement |
 | `plugins/lf-sante/` | lecture de Santé Connect (Kotlin), envoi à la fonction `sante-raccourci`, à peu près toutes les heures |
 | `android/` | projet Android |
 | `outils/essai-navigateur.mjs` | essai de la page avec un faux pont et un faux compte |
