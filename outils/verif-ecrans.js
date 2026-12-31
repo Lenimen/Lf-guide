@@ -3638,6 +3638,21 @@ for(const [W,th] of [[390,'sombre'],[320,'clair']]){const p=await b.newPage({vie
     exGroupe(1);if(W.length!==1||W[0][0]!==2||W[0][1]!=='2026-12-30T10:00:00+00:00')o.push('groupe mal fermé : '+JSON.stringify(W));
     const h=mvHtml([CO.l[0]._ex[1]]);if(h.indexOf('Vidéo classée')<0||/Leni :|En attente|Nouveau/.test(h))o.push('vidéo classée mal affichée');CO.l=[];return o}));
   await p.close();if(o.length){pb++;log('✗ v563 : '+o.join(' ; '))}else log('✓ v563 : une correction ferme le groupe, vidéo classée lisible')}
+/* v569 : au-delà de l'objectif, un trait à l'objectif sur toutes les jauges */
+{const o=[];for(const W of [390,1440])for(const th of ['sombre','clair']){const p=await b.newPage({viewport:{width:W,height:844}});p.on('pageerror',e=>o.push('erreur '+e.message));
+  await p.goto('http://localhost:'+PORT+'/');await p.waitForTimeout(700);
+  o.push(...await p.evaluate(([th,W])=>{const o=[];document.body.classList.toggle('clair',th==='clair');document.body.dataset.role='eleve';
+    const t={kcal:3100,p:230,g:250,l:60,n:{ags:40,su:60,fib:42,sel:7},nc:{ags:1,su:1,fib:1,sel:1},nl:1},c={kcal:2600,p:180,g:300,l:70};
+    const d=document.createElement('div');d.id='v569';d.style.cssText='position:fixed;inset:0;overflow:auto;z-index:99999;padding:14px;background:var(--petrole);color:var(--creme)';
+    d.innerHTML='<div style="max-width:520px">'+jaObj(t,c)+jaBarre('Calories',3100,2600,'kcal')+jaMini(t,c)+jaDet(t,c).replace('<details','<details open')+mi7Rendu({email:'m@x',_pg:[]},{sexe:'h',naissance:'1998-01-01'},[{jour:jourLocal(),nom:'x',qte:100,kcal:100,p:1,g:1,l:1,coche:true,nut:{vC:900,mg:600,ca:300,fe:120}}])+'<p>Loin au-delà</p>'+jaBarre('Lipides',400,70,'g')+'</div>';
+    document.body.appendChild(d);
+    const J=[...d.querySelectorAll('i.jgd')];if(J.length<10)o.push('jauges avec trait : '+J.length);
+    J.forEach(i=>{const R=i.getBoundingClientRect(),x=i.querySelector('.jx'),u=i.querySelector('u');if(!R.width)return;if(!x||!u||x.getBoundingClientRect().width<2)o.push('dépassement invisible');else{if(x.getBoundingClientRect().right>R.right+1)o.push('dépassement hors de la jauge');if(u.getBoundingClientRect().height<=R.height||u.getBoundingClientRect().left-R.left<R.width*.39)o.push('trait mal placé');if(getComputedStyle(x).backgroundColor===getComputedStyle(i.firstChild).backgroundColor)o.push('dépassement de la même couleur que la jauge')}});
+    if(!d.querySelector('.ja-b .jg-ok'))o.push('fibres au-dessus : pas en vert');if(!d.querySelector('.jo-t.m-p .jg-al'))o.push('protéines au-dessus : pas en rouge');
+    if(/jgd/.test(jaBarre('Glucides',250,300,'g')+jaBarre('Glucides',300,300,'g')+jaBarre('Glucides',300,0,'g')))o.push('trait montré sans dépassement');
+    if(d.scrollWidth>d.clientWidth+1)o.push('déborde');return o.map(x=>W+' '+th+' : '+x)},[th,W]));
+  if(W===390||th==='clair')await p.screenshot({path:path.join(OUT,'v569-'+W+'-'+th+'.png'),fullPage:false});await p.close()}
+  if(o.length){pb++;log('✗ v569 : '+[...new Set(o)].join(' ; '))}else log('✓ v569 : au-delà de l\'objectif, trait et dépassement visibles (téléphone, ordinateur, clair, sombre)')}
 log("webhooks Make interceptés (aucun envoyé) : "+(global.HOOKS||0));
 /* LISIBILITÉ (22/12) : tout ce que les contrôles ci-dessus ont ouvert est aussi mesuré, en clair et en sombre (outils/lisible.js) */
 {const d=LIS.defauts();if(process.env.LIS_LOG)fs.appendFileSync(process.env.LIS_LOG,d.map(x=>JSON.stringify(x)+'\n').join(''));if(d.length){pb+=d.length;d.filter(x=>x.s).slice(0,40).forEach(x=>log('✗ action en '+x.s+', côté élève (règle de Leni : un vrai bouton) : « '+x.t+' » ['+x.k+'] '+x.v));d.filter(x=>!x.s).slice(0,25).forEach(x=>log('✗ illisible en '+x.m+' (contraste '+x.r+') : « '+x.t+' » ['+x.k+'] '+x.v+', '+x.c))}else log('✓ tout se lit en clair et en sombre')}
