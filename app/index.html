@@ -14180,7 +14180,7 @@ function dmDem(x){if(!x||x.moi||!x.actif)return '';var F=x._f||{},ct=ctManque(x)
   var li=function(t,et,ou,fait){return '<li'+(fait?' class="ok"':'')+'>'+(et?'<button type="button" class="dm-c" data-dm-et="'+esc(et)+'" aria-pressed="'+!!fait+'" aria-label="'+(fait?'Décocher':'Cocher')+' : '+esc(t)+'">'+(fait?'✓':'')+'</button>':'<i class="dm-c" aria-hidden="true"></i>')+'<span>'+esc(t)+'</span>'+(ou?'<button type="button" class="lien" '+(ou==='admin'?'data-ct-admin':'data-cpp-o="'+ou+'"')+'>Régler</button>':'')+'</li>'};
   ct.forEach(function(m){if(m.ou&&m.k!=='contrat')toi.push(li(m.t,'',m.ou))});
   var E=ETAPES.filter(function(e){return !(x.bascule&&e.id==='appli')});/* v369 : pas d'étape Fitbrothers pour un élève passé dans l'app */
-  E.forEach(function(e){var t=DM_NOM[e.id]||e.t;if(F[e.id])faits.push(li(t,e.id,'',1));else(e.qui==='Leni'?toi:lui).push(li(t,e.id))});
+  E.forEach(function(e){var t=DM_NOM[e.id]||e.t;if(F[e.id])faits.push(li(t,e.id,'',1));else(e.qui==='Leni'?toi:lui).push(li(t,e.id,e.id==='contrat'?'admin':''))});
   ct.forEach(function(m){if(m.k==='accord santé'||(m.k==='notifications'&&F.notifs))lui.push(li(m.t,''))});
   if(!toi.length&&!lui.length)return '';var n=faits.length;
   return '<section class="dm" data-dm="dem"><div class="dm-h"><b>'+(x.bascule?'Démarrage':'Avant de passer sur l\'app')+'</b><span>'+n+' / '+E.length+'</span></div><div class="dm-bar"><i style="width:'+Math.round(n/E.length*100)+'%"></i></div>'+
@@ -14204,7 +14204,7 @@ function ctPose(){if(MOI.role!=='coach')return;var x=CPP.node&&(CO.l||[]).filter
   /* Mes élèves : seulement un élève déjà passé, et seulement l'essentiel */
   $$('#el396 .ct-m').forEach(function(z){z.remove()});$$('#el396 [data-el]').forEach(function(r){var y=(CO.l||[]).filter(function(o){return o.email===r.getAttribute('data-el')})[0];if(!y||!y.bascule||y.test||y.moi)return;
     var M=ctManque(y).filter(function(m){return m.k==='programme'||m.k==='plan alimentaire'||m.k==='accord santé'}),c=$('.el-n',r);if(M.length&&c)c.insertAdjacentHTML('beforeend','<span class="ct-m co-alerte">Il manque : '+M.map(function(m){return esc(m.k)}).join(', ')+'</span>')})}
-document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-ct-admin]');if(!b||!CPP.node)return;var d=$('[data-cpp-p=fiche] details[data-cpf=admin]',CPP.node);if(d){d.open=true;d.scrollIntoView({block:'start',behavior:'smooth'})}});
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-ct-admin]');if(!b||!CPP.node)return;var d=$('[data-cpp-p=fiche] details[data-cpf=admin]',CPP.node);if(d){if(CPP.ong!=='fiche')cppOnglet('fiche');d.open=true;d.scrollIntoView({block:'start',behavior:'smooth'})}});
 /* ===== v423 (Leni 06/12) : factures. Le coach dépose le PDF d'une échéance payée (dossier privé « factures », <adresse>/<échéance>-<heure>.pdf) ;
    l'élève l'ouvre dans « Mes paiements » à partir du 04/01/2027. La base vérifie elle-même à qui est la facture. Sans la colonne en base, rien ne s'affiche. */
 var FAC_DES='2027-01-04';
