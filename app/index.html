@@ -5450,7 +5450,7 @@ var POSES=[['face','Face','De face, bras le long du corps, pieds écartés large
 /* Leni 31/12 : une pose reconnue va dans Bodybuilding ou dans Classic Physique, jamais dans « Autres poses » ni dans un groupe commun.
    Nom sans catégorie : Bodybuilding, sauf élève inscrit en Classic et pas en Bodybuilding (PH_CL). */
 var PH_SCENE={'fdb':'fdb','side-chest':'side-chest','side-tri':'side-tri','bdb':'bdb','back-lat':'back-lat','front-lat':'front-lat','most-musc':'most-musc','abs-thighs':'abs','hoh':null},PH_CL=false;
-function phScene(id){if(!PH_SCENE.hasOwnProperty(id))return null;var s=PH_SCENE[id],c=PH_CL?'cp':'bb';if(!s)return {c:c,id:id};if(phInfo(c+'-'+s))return {c:c,id:c+'-'+s};return {c:'bb',id:phInfo('bb-'+s)?'bb-'+s:id}}
+function phScene(id){if(!PH_SCENE.hasOwnProperty(id))return null;var s=PH_SCENE[id],c=PH_CL?'cp':'bb';if(!s)return {c:'bb',id:id};/* hoh : Bodybuilding pour tous (Leni 31/12) */if(phInfo(c+'-'+s))return {c:c,id:c+'-'+s};return {c:'bb',id:phInfo('bb-'+s)?'bb-'+s:id}}
 var PH={},PH_DEM=false,PH_PREPA=false,PH_ONG=null;
 var PH_CDN='https://cdn.jsdelivr.net/gh/lenimen/lf-guide@main/media/posing/';
 /* v154 (Leni 02/12 23 h 10) : lifestyle = ses photos relâchées (media/posing/ls-*), + 2 profils bras tendus. */
@@ -5638,7 +5638,12 @@ document.addEventListener('click',function(e){var i=e.target.closest&&e.target.c
 document.addEventListener('click',function(e){var v=e.target.closest&&e.target.closest('[data-phv]');if(v){phVoir(v.getAttribute('data-phv'));return}var o=e.target.closest&&e.target.closest('.ph-ov');if(o&&(e.target===o||e.target.closest('[data-phx]')))o.remove()});
 document.addEventListener('change',function(e){var o=e.target.closest&&e.target.closest('.ph-ov');if(o&&e.target.hasAttribute('data-php'))setTimeout(function(){o.remove()},0)});
 /* cases « Photo en plus » de l'élève (<cat>-x<n>) ; prev : la même case la fois d'avant */
-var PH387={prev:{},n:{}};
+var PH387={prev:{},n:{},aj:{}};
+/* Leni 31/12 : l'élève choisit le nom de sa pose en plus ; la photo va dans la case Bodybuilding ou Classic. Affichée dans son premier onglet s'il n'a pas cette catégorie. */
+function phAjoutes(o){var mes=phCats(),C=CATS.filter(function(c){return c[0]===o})[0],vu={};return (PH387.aj[o]||[]).concat(o===mes[0]?Object.keys(PH387.prev).concat(Object.keys(PH)):[]).filter(function(id){var i=phInfo(id);if(vu[id]||!i||!/^(bb|cp)$/.test(i.c[0])||i.c[0]===o||C[2].some(function(p){return p[0]===id}))return false;if(mes.indexOf(i.c[0])>=0&&(PH387.aj[o]||[]).indexOf(id)<0)return false;return vu[id]=1}).map(function(id){var i=phInfo(id),q=i.p.slice();q[1]=i.c[1]+' · '+q[1];q[4]=1;return q})}
+function phChoixNom(o){var deja=phListe(o).map(function(p){return p[0]}),v=document.createElement('div');v.className='ph-ov';v.setAttribute('role','dialog');v.setAttribute('aria-label','Quelle pose ?');
+  v.innerHTML='<div class="ph-ov-c"><b>Quelle pose ajoutes-tu ?</b>'+['bb','cp'].map(function(k){var C=CATS.filter(function(c){return c[0]===k})[0],L=C[2].filter(function(p){return !/-(face|dos|profil-d|profil-g)$/.test(p[0])&&deja.indexOf(p[0])<0});return L.length?'<p class="soft" style="margin:10px 0 4px">'+esc(C[1])+'</p><div style="display:flex;flex-wrap:wrap;gap:6px">'+L.map(function(p){return '<button type="button" class="btn ghost small" data-phnom="'+p[0]+'" data-pho="'+o+'">'+esc(p[1])+'</button>'}).join('')+'</div>':''}).join('')+'<button type="button" class="btn block" data-phnom="" data-pho="'+o+'" style="margin-top:12px">Une autre pose</button><button type="button" class="lien" data-phx style="margin-top:10px">Fermer</button></div>';document.body.appendChild(v)}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-phnom]');if(!b)return;var o=b.getAttribute('data-pho'),id=b.getAttribute('data-phnom');var v=b.closest('.ph-ov');if(v)v.remove();if(!id){var n=ph387Poses(o).length+1;PH387.n[o]=n;id=ph387Reg(o,n)}else (PH387.aj[o]=PH387.aj[o]||[]).push(id);phVa(id)});
 function ph387Num(id){var m=String(id||'').match(/^([a-z]+)-x(\d+)$/);return m?{c:m[1],i:+m[2]}:null}
 function ph387Poses(c){var s={};Object.keys(PH387.prev).concat(Object.keys(PH)).forEach(function(k){var m=ph387Num(k);if(m&&m.c===c)s[m.i]=1});
   var nums=Object.keys(s).map(Number),n=Math.max(nums.length?Math.max.apply(null,nums):0,PH387.n[c]||0),L=[];for(var i=1;i<=n;i++)L.push(i);return L}
@@ -5648,7 +5653,7 @@ function poseNom(id){if(/^cote-/.test(id))return 'Mise de côté';var m=ph387Num
 /* v507 (Leni 26/12, « Oui, les trois ») : une pose à la fois ; Leni détouré (app/poses, mêmes noms que media/posing) sert de modèle dans le cadre, la photo de l'élève prend sa place */
 var PH_I={},PH_V=0;
 function phDet(id){var i=phInfo(id),m=i&&i.p[3];/* bras tendus : mains hors cadre sur la photo, donc pas de détourage */return m&&!/-bras$/.test(m)?'poses/'+m+'.webp':''}
-function phListe(o){var C=CATS.filter(function(c){return c[0]===o})[0];return C[2].concat(ph387Poses(o).map(function(i){var id=ph387Reg(o,i);return POSES.filter(function(x){return x[0]===id})[0]}))}
+function phListe(o){var C=CATS.filter(function(c){return c[0]===o})[0];return C[2].concat(phAjoutes(o),ph387Poses(o).map(function(i){var id=ph387Reg(o,i);return POSES.filter(function(x){return x[0]===id})[0]}))}
 /* v526 (Leni 27/12) : poses facultatives, hors du compte. Une seule des 3 versions de most muscular suffit. */
 function phFac(p){return p[4]===1}
 function phFaite(id){return !!(PH[id]||(id==='bb-most-musc'&&(PH['bb-mm-bas']||PH['bb-mm-hanches'])))}
@@ -5703,8 +5708,8 @@ document.addEventListener('click',function(e){var t=e.target.closest&&e.target.c
 function phCharge(){if(!sb||!sb.storage||!MOI.email)return;
   var liens=function(L,range){if(L.length)sb.storage.from('bilan-photos').createSignedUrls(L.map(function(x){return x.chemin}),3600).then(function(u){var U=(u&&u.data)||[];L.forEach(function(x,i){range(x,U[i]&&U[i].signedUrl)});phRendu()},function(){})};
   if($('#su-phb'))sb.from('photos_bilan').select('pose,chemin').eq('email',MOI.email).eq('semaine_du',phSem()).then(function(r){liens((r&&r.data)||[],function(x,u){PH[x.pose]={chemin:x.chemin,url:u}})},function(){});
-  essaieMuet(function(){sb.from('photos_bilan').select('pose,chemin,semaine_du').eq('email',MOI.email).lt('semaine_du',phSem()).like('pose','%-x%').order('semaine_du',{ascending:false}).limit(60).then(function(q){var vus={};
-    liens(((q&&q.data)||[]).filter(function(x){return ph387Num(x.pose)&&phPompe(x.chemin)===bdPump()&&!vus[x.pose]&&(vus[x.pose]=1)}),function(x,u){PH387.prev[x.pose]={url:u,sem:x.semaine_du}})},function(){})})}
+  essaieMuet(function(){sb.from('photos_bilan').select('pose,chemin,semaine_du').eq('email',MOI.email).lt('semaine_du',phSem()).or('pose.like.%-x%,pose.like.bb-%,pose.like.cp-%').order('semaine_du',{ascending:false}).limit(120).then(function(q){var vus={};
+    liens(((q&&q.data)||[]).filter(function(x){return (ph387Num(x.pose)||/^(bb|cp)-/.test(x.pose))&&phPompe(x.chemin)===bdPump()&&!vus[x.pose]&&(vus[x.pose]=1)}),function(x,u){PH387.prev[x.pose]={url:u,sem:x.semaine_du}})},function(){})})}
 document.addEventListener('change',function(e){var i=e.target.closest&&e.target.closest('[data-php]');if(!i||!i.files||!i.files[0])return;var pose=i.getAttribute('data-php'),fi=i.files[0],sm=phSem();if(!sb||!sb.storage){toast('Envoi indisponible');return}
   PH[pose]={envoi:1};phRendu();reduit392(fi).then(function(fr){var ch;fi=fr;
   var ext=((fi.name||'').split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'')||'jpg';ch=MOI.email+'/'+sm+'/'+(bdPump()?'pump-':'')+pose+'-'+Date.now()+'.'+ext;
@@ -12863,7 +12868,7 @@ window.addEventListener('hashchange',function(){if(location.hash!=='#formation'|
    3. plus d'onglet « Photos en plus » : dans chaque catégorie, un bouton « + Photo en plus » ; une case en plus montre en repère
       la photo de l'élève prise dans cette même case la fois d'avant (poses <cat>-x<n> dans photos_bilan) ;
    4. bilan hebdo : « Pas par jour en moyenne » pour tous les modèles (Leni peut la retirer par élève), pré-remplie avec les pas notés des 7 derniers jours. */
-document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-ph387]');if(!b)return;var c=b.getAttribute('data-ph387'),n=ph387Poses(c).length+1;PH387.n[c]=n;var id=ph387Reg(c,n);phVa(id)});
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-ph387]');if(!b)return;phChoixNom(b.getAttribute('data-ph387'))});
 document.addEventListener('play',function(e){if(e.target&&e.target.closest&&e.target.closest('.ph384'))try{localStorage.setItem('lf-ph388-vu','1')}catch(z){}},true);
 /* v526 (Leni 27/12, 13 864 pas affichés avec le dimanche d'avant) : bilan du dimanche = du lundi à la veille du bilan ; bilan du mercredi = les 7 jours finis. Le jour en cours n'est pas fini : il ne compte pas. */
 function pasFen(){var h=jourLocal(-1),w=BIL_SEM||lundi(0);if(rat537())return rat537Fen();if(BD.j||jbJour()===3||b2Moi())return {deb:jPlus(h,-6),fin:h};var f=jPlus(w,6);if(f>h)f=h;if(f<w)return {deb:jPlus(h,-6),fin:h};return {deb:w,fin:f}}
