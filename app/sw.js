@@ -35,6 +35,7 @@ self.addEventListener('fetch',function(e){
 /* Notifications push (envoyées par la fonction notifs-push) */
 self.addEventListener('push',function(e){
   var d={};try{d=e.data?e.data.json():{}}catch(x){d={texte:e.data&&e.data.text()}}
+  if(/^#(msg|messages)/.test(d.lien||'')&&self.navigator.setAppBadge)self.navigator.setAppBadge().catch(function(){});
   e.waitUntil(self.registration.showNotification(d.titre||'LF Coaching',{body:d.texte||'',icon:'icons/icon-192.png',badge:'icons/icon-192.png',tag:'lf',data:{lien:d.lien||'#notifs'}}));
 });
 self.addEventListener('notificationclick',function(e){
