@@ -5166,7 +5166,7 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
   sb.storage.from('bilan-photos').upload(chemin,au.b,{contentType:au.b.type||'audio/webm'}).then(function(r){if(r&&r.error){b.disabled=false;toast('Vocal pas envoyé, réessaie');return}row.audio=chemin;row.audio_s=au.s;MSG_URL[chemin]={u:au.u,t:Date.now()};envoie()},function(){b.disabled=false;toast('Vocal pas envoyé, réessaie')})});
 /* v541 (Leni 29/12 : « ça me renvoie sur une exécution qui a déjà été corrigée ») : une vidéo corrigée est marquée tout de suite partout. Avant, la suivante s'ouvrait avant la fin de la relecture : elle repartait d'une liste où la précédente n'était pas encore corrigée. CORF garde la marque si une lecture partie plus tôt arrive après. */
 var CORF={};
-/* v560 (Leni 31/12) : une correction ferme les autres vidéos du même exercice filmées la même semaine (séries, deux côtés). Sans texte : l'élève lit « Vidéo classée ». */
+/* v561 (Leni 31/12) : une correction ferme les autres vidéos du même exercice filmées la même semaine (séries, deux côtés). Sans texte : l'élève lit « Vidéo classée ». */
 function exGroupe(id){var L=[];(CO.l||[]).forEach(function(x){(x._ex||[]).forEach(function(e){L.push({x:x,e:e})})});if(typeof RV!=='undefined'&&RV&&RV.x)(RV.x._ex||[]).forEach(function(e){L.push({x:RV.x,e:e})});
   var o=L.filter(function(o){return String(o.e.id)===String(id)})[0];if(!o||!o.e.cree_le)return;var k=function(e){return sansAcc(e.exercice||'')+'|'+semDe(String(e.cree_le).slice(0,10))},kk=k(o.e),vu={};
   L.forEach(function(p){var e=p.e;if(p.x.email!==o.x.email||String(e.id)===String(id)||e.corrige_le||!e.exercice||!e.cree_le||k(e)!==kk)return;CORF[e.id]={tx:null,t:e.cree_le};e.corrige_le=e.cree_le;
