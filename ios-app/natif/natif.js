@@ -61,7 +61,7 @@
         return r[0].receive === 'denied' ? 'refus' : r[0].receive === 'granted' && JETON ? 'oui' : 'non';
       });
     }
-    /* v564 : la fenêtre « à activer » de la page demande l'état et lance l'activation d'ici */
+    /* v566 : la fenêtre « à activer » de la page demande l'état et lance l'activation d'ici */
     window.lfNotifEtat = actives;
     window.lfNotifActive = function () { return N.requestPermissions().then(function (r) { if (r.receive === 'granted') return adresse().then(enregistre).then(function () { toast('Notifications activées'); stat('clic', 'push-on'); }); }).catch(function () { toast('Erreur, réessaie'); }); };
     window.pushRendu = function () {
