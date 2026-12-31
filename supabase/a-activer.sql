@@ -1,4 +1,4 @@
--- v561 (Leni 31/12) : ce que chaque élève doit encore activer (notifications, Santé, écran d'accueil, accord).
+-- v563 (Leni 31/12) : ce que chaque élève doit encore activer (notifications, Santé, écran d'accueil, accord).
 -- Réservé au coach. Ne rend aucune donnée de santé : seulement « activé ou pas » et des dates techniques.
 create or replace function public.lf_a_activer()
 returns table(email text, ouverte boolean, appareil text, notifs boolean, accord boolean, sante_code boolean, sante_recu timestamptz)
