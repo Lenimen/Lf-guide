@@ -28,7 +28,7 @@ const COLONNES={
   demandes_appel:'id,email,motif,reponses,cree_le,traite_le',
   eleves:'email,prenom,date_debut,duree_sem,actif,cree_le,lien_suivi,etapes_faites,lien_contrat,test,bascule,revision_sem,qe_ancien,categories,formations,reglages',
   ia_mac:'id,de,genre,boite,repond,cree_le,traite_le,lu_le',
-  ia_mac_etat:'id,acces_empreinte,etat,vu_le',
+  ia_mac_etat:'id,acces_empreinte,etat,vu_le,bilans_vu_le',
   erreurs_app:'id,cree_le,version,ecran,message,source,appareil,role',
   etapes_eleve:'email,etape,coche,par,quand,message,lien',
   executions:'id,email,exercice,video_url,note,correction,synthese,corrige_le,cree_le,annotations,vu_coach_le,correction_vu_le',
