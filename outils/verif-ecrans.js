@@ -3593,7 +3593,7 @@ for(const [W,th] of [[390,'sombre'],[320,'clair']]){const p=await b.newPage({vie
   if(await p.evaluate(()=>!!csCours()||!EC553.some(e=>e.t==='seances_log'&&e.w==='delete')||EC553.some(e=>e.w==='insert')))o.push('suppression depuis la modification : '+await p.evaluate(()=>JSON.stringify(EC553)));
   }catch(e){o.push('arrêt : '+String(e.message).split('\n')[0])}
   await p.close();if(o.length){pb++;log('✗ v556 '+W+' '+th+' : '+o.join(' ; '))}else log('✓ v556 '+W+' '+th+' : une ligne par séance, modifier sans rien perdre, annuler n\'écrit rien')}
-/* v559 : une correction ferme le groupe (même élève, même exercice, même semaine) ; une vidéo classée sans texte se lit « Vidéo classée » */
+/* v560 : une correction ferme le groupe (même élève, même exercice, même semaine) ; une vidéo classée sans texte se lit « Vidéo classée » */
 {const p=await b.newPage({viewport:{width:390,height:844}});const o=[];p.on('pageerror',e=>o.push('erreur '+e.message));
   await p.goto('http://localhost:'+PORT+'/');await p.waitForTimeout(600);
   o.push(...await p.evaluate(()=>{const o=[],W=[];window.sb={from:()=>({update:v=>({eq:(c,id)=>({is:()=>{W.push([id,v.corrige_le]);return Promise.resolve({})}})})})};sb=window.sb;
@@ -3601,7 +3601,7 @@ for(const [W,th] of [[390,'sombre'],[320,'clair']]){const p=await b.newPage({vie
     CO.l=[{email:'a',_ex:[v(1,'Curl','2026-12-28'),v(2,'curl','2026-12-30'),v(3,'Curl','2026-12-21'),v(4,'Squat','2026-12-28'),v(5,'Curl','2026-12-29','2026-12-29T12:00:00+00:00')]},{email:'b',_ex:[v(6,'Curl','2026-12-28')]}];
     exGroupe(1);if(W.length!==1||W[0][0]!==2||W[0][1]!=='2026-12-30T10:00:00+00:00')o.push('groupe mal fermé : '+JSON.stringify(W));
     const h=mvHtml([CO.l[0]._ex[1]]);if(h.indexOf('Vidéo classée')<0||/Leni :|En attente|Nouveau/.test(h))o.push('vidéo classée mal affichée');CO.l=[];return o}));
-  await p.close();if(o.length){pb++;log('✗ v559 : '+o.join(' ; '))}else log('✓ v559 : une correction ferme le groupe, vidéo classée lisible')}
+  await p.close();if(o.length){pb++;log('✗ v560 : '+o.join(' ; '))}else log('✓ v560 : une correction ferme le groupe, vidéo classée lisible')}
 log("webhooks Make interceptés (aucun envoyé) : "+(global.HOOKS||0));
 /* LISIBILITÉ (22/12) : tout ce que les contrôles ci-dessus ont ouvert est aussi mesuré, en clair et en sombre (outils/lisible.js) */
 {const d=LIS.defauts();if(process.env.LIS_LOG)fs.appendFileSync(process.env.LIS_LOG,d.map(x=>JSON.stringify(x)+'\n').join(''));if(d.length){pb+=d.length;d.filter(x=>x.s).slice(0,40).forEach(x=>log('✗ action en '+x.s+', côté élève (règle de Leni : un vrai bouton) : « '+x.t+' » ['+x.k+'] '+x.v));d.filter(x=>!x.s).slice(0,25).forEach(x=>log('✗ illisible en '+x.m+' (contraste '+x.r+') : « '+x.t+' » ['+x.k+'] '+x.v+', '+x.c))}else log('✓ tout se lit en clair et en sombre')}
