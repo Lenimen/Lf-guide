@@ -1326,6 +1326,19 @@ for(const W of [390,1280]){const p=await b.newPage({viewport:{width:W,height:844
     q('#el396-c [data-el-c="bilan"]').click();if([...document.querySelectorAll('#el396 [data-el]')].map(e=>e.dataset.el).join()!=='r@x')o.push('liste « à faire »');return o}));
   await p.screenshot({path:path.join(OUT,'v559-pas-recu.png')});await p.evaluate(()=>{EL396.f='tous';el396Rendu()});await p.screenshot({path:path.join(OUT,'v559-tous.png'),fullPage:true});
   await p.close();if(o.length){pb++;log('✗ v559 : '+[...new Set(o)].join(' ; '))}else log('✓ v559 : « Pas reçu » sans demander de retour')}
+/* v560 (Leni 31/12) : ce que l'élève doit encore activer est écrit pour le coach (Mes élèves, fiche, bilan) */
+for(const W of [390,1280]){const p=await b.newPage({viewport:{width:W,height:900}});const o=[];p.on('pageerror',e=>o.push('erreur '+e.message));
+  await p.goto('http://localhost:'+PORT+'/');await p.waitForTimeout(700);
+  await p.evaluate(([contenus,eleves,fx])=>{window.LF_TOUT_COACH=0;window.sb=eval('('+fx+')')(contenus,eleves);sb=window.sb;const r0=sb.rpc;sb.rpc=(n,a)=>n==='lf_a_activer'?Promise.resolve({data:[{email:'b@exemple.com',ouverte:true,appareil:'ios',notifs:false,accord:true,sante_code:true,sante_recu:null},{email:'eleve.avec.un.long.email@exemple.com',ouverte:false,appareil:null,notifs:false,accord:false,sante_code:false,sante_recu:null}]}):r0(n,a);MOI.role='coach';QE_ETAT='fini';MOI.email='x@exemple.com';document.body.dataset.role='coach';if(window.appliquerRole)appliquerRole()},[contenus,ELEVES,faux.toString()]);
+  await p.evaluate(()=>{location.hash='#coach-eleves';route()});await p.waitForTimeout(1500);
+  o.push(...await p.evaluate(async()=>{const o=[],w=n=>new Promise(r=>setTimeout(r,n));const x=CO.l.find(y=>y.email==='b@exemple.com');x.bascule=true;x.actif=true;
+    const t=aaListe(x).join(' · ');if(t!=='mettre l\'app sur l\'écran d\'accueil, puis activer les notifications · finir la connexion Apple Santé (rien reçu)')o.push('liste : '+t);
+    if(aaListe(CO.l.find(y=>y.email!=='b@exemple.com')).join()!=='se connecter à l\'app (jamais ouverte)')o.push('jamais connecté mal dit');
+    const a=AA.l[x.email];a.appareil='android';a.notifs=true;if(aaListe(x).length)o.push('Android : rien à demander attendu, obtenu '+aaListe(x));a.appareil='ios';a.notifs=false;
+    cppOuvre('b@exemple.com','bilan');await w(900);const m=CPP.node&&CPP.node.querySelector('[data-cpp-slot="bilan"] .aa');if(!m||!/À lui demander/.test(m.textContent))o.push('absent du bilan de l\'élève');else m.scrollIntoView({block:'center'});
+    if(document.documentElement.scrollWidth>innerWidth+1)o.push('la page déborde');return o}));
+  await p.screenshot({path:path.join(OUT,'v560-activer-'+W+'.png')});
+  await p.close();if(o.length){pb++;log('✗ v560 '+W+' : '+[...new Set(o)].join(' ; '))}else log('✓ v560 '+W+' : ce que l\'élève doit activer est écrit pour le coach')}
 /* v397 : zoom de la Timeline, phases passées, Ma prépa lit la Timeline */
 {const p=await b.newPage({viewport:{width:1440,height:900}});const o=[];p.on('pageerror',e=>o.push('erreur '+e.message));
   await p.goto('http://localhost:'+PORT+'/');await p.waitForTimeout(700);

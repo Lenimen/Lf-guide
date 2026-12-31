@@ -2033,7 +2033,7 @@ body[data-role=coach] .co-vue,#vue-m .vue-m-f,#vue-m [data-vue-choix],#co-fin{di
 .taf-m{font-size:13px;margin:0}.taf-f .af-c,.taf-f .af-d p,.taf-f .af-ol{font-size:15px;line-height:1.5}.taf-l,.taf-b{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.taf-b textarea{width:100%;min-height:110px;box-sizing:border-box}
 .taf-c{white-space:pre-wrap;font:inherit;font-size:14px;background:rgba(25,46,51,.06);border-radius:12px;padding:12px;margin:0 0 8px;max-height:320px;overflow:auto}
 .taf-w{font-size:12px;margin:18px 0 0}.taf-x{font-size:14px}
-.bj-l{display:grid;gap:8px;margin-top:8px}.bj-r{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid var(--filet);border-radius:14px;padding:10px 12px}
+.aa{display:block;margin:4px 0 0;font-size:13px;line-height:1.4;overflow-wrap:anywhere}.bj-r>span{min-width:0}.bj-l{display:grid;gap:8px;margin-top:8px}.bj-r{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid var(--filet);border-radius:14px;padding:10px 12px}
 .bj-r span{min-width:0;display:grid;gap:2px}.bj-r small{font-size:12px;color:var(--doux)}.bj-r .btn{flex:none}
 .fg-ch{display:inline-flex;border:1px solid var(--filet);border-radius:999px;padding:3px;margin:8px 0;gap:2px}.fg-ch button{border:0;background:none;color:inherit;font:inherit;font-size:13px;font-weight:600;border-radius:999px;padding:7px 12px;cursor:pointer}
 .fg-ch button[aria-checked=true]{background:var(--petrole);color:var(--creme)}
@@ -5318,7 +5318,7 @@ $('#co-filtres').addEventListener('change',coListe);
 /* fiche : appelée par la page de l'élève (cppFicheHtml), qui montre ailleurs les missions, rappels, photos, mesures… : ces blocs ne sont pas construits */
 function coCarte(x,fiche){
       return '<div class="card co-el'+(x.actif?'':' off')+(x.email===CO.sel?' sel':'')+'" data-email="'+esc(x.email)+'"><div class="co-top"><h3>'+esc(x.prenom)+athBadge(x)+(x.test?' <span class="pa-s">faux élève</span>':'')+(reserveDe(x)?' <span class="pa-s">place réservée · début le '+esc(resDate(x.date_debut))+'</span>':'')+'</h3><small>'+esc(x.email)+'</small></div>'+(x.moi?'':'<p class="soft" style="margin:0;font-size:13px">Bilan le '+(x._jb===3?'mercredi':'dimanche')+'</p>')+
-        '<p class="soft" style="font-size:13px;margin:0">'+coSem(x)+' · '+coAct(x)+' · actif '+coAct730(x)+'</p>'+coBars(x)+coPast(x)+coFin(x)+coAss(x)+
+        '<p class="soft" style="font-size:13px;margin:0">'+coSem(x)+' · '+coAct(x)+' · actif '+coAct730(x)+'</p>'+aaHtml(x)+coBars(x)+coPast(x)+coFin(x)+coAss(x)+
         '<details class="co-gerer"'+(window.innerWidth>=1200?' open':'')+'><summary>Ouvrir sa page</summary>'+
         (function(){var bo=(x._bi||[]).filter(function(b){return !b.traite_le})[0];return '<div class="row co-fb">'+(x.actif?'<button class="btn ghost small" type="button" data-voir="'+esc(x.email)+'">Voir son app</button>':'')+(bo?'<button class="btn small" type="button" data-bof="'+bo.id+'">Faire son bilan</button>':'<span class="soft" style="font-size:12px">Pas de bilan en attente</span>')+'</div>'})()+
         '<details class="co-et"><summary>Formation : '+x._fo.length+'/'+MODULES.length+' modules terminés'+(x._foBloque?' · <span class="co-alerte">rien depuis plus de 14 j</span>':'')+'</summary><div class="stack" style="margin-top:8px;gap:4px">'+
@@ -10402,7 +10402,7 @@ CPP_IC.tableau='<path d="M4 18l5-6 4 4 7-9"/>';CPP_IC.msg='<path d="M4 5h16v11H8
 /* Infos : la fiche garde contrat, démarrage, réglages ; le reste part dans son onglet */
 
 function cppSlotHtml(x,k){var ass=function(){var t=document.createElement('div');t.innerHTML=coCarte(x);var d=$$('details.co-et',t).filter(function(z){var m=z.querySelector('summary');return m&&/^Assiduité/.test(m.textContent)})[0];return d?d.outerHTML:''};
-  if(k==='bilan')return coMissions(x);
+  if(k==='bilan')return aaHtml(x)+coMissions(x);
   if(k==='tableau')return ass()+coSuivi(x)+coCourbes(x);
   if(k==='entr')return coRappels(x).replace('<details class="co-et"','<details class="co-et" open')+coRemp(x);
   if(k==='obj')return coRecharge(x)+pkHtml(x);
@@ -12138,11 +12138,25 @@ function bjListe(){var wd=new Date(jourLocal()+'T12:00:00').getDay(),hier=(wd+6)
     if(bdHebdo(x._bi).some(function(b){return String(b.cree_le||'').slice(0,10)>=jPlus(jourLocal(),k===1?-1:0)}))return;
     L.push({x:x,k:k,t:k===1?bj559(x,wd===1?0:3):'Envoie son bilan aujourd\'hui'})});
   return L.sort(function(a,b){return (a.k-b.k)||(athRang(a.x)-athRang(b.x))||String(a.x.prenom||'').localeCompare(String(b.x.prenom||''))})}
+/* v560 (Leni 31/12 : « si je dois dire à l'élève d'activer quelque chose, faut me le dire ») : lu dans la base (lf_a_activer), jamais de donnée de santé. Sur iPhone les notifications n'existent que depuis l'écran d'accueil. */
+var AA={l:null,t:0};
+function aaCharge(){if(!sb||MOI.role!=='coach'||!sb.rpc||Date.now()-AA.t<3e5)return;AA.t=Date.now();
+  var r=sb.rpc('lf_a_activer');if(!r||!r.then)return;r.then(function(r){if(!r||r.error||!Array.isArray(r.data)){AA.t=0;return}AA.l={};r.data.forEach(function(a){AA.l[a.email]=a});bjDessine();essaieMuet(cppSlots);essaieMuet(coListe)},function(){AA.t=0})}
+function aaListe(x){var a=AA.l&&x&&AA.l[x.email],l=[];if(!a||x.actif===false)return l;
+  if(!a.ouverte)return ['se connecter à l\'app (jamais ouverte)'];
+  if(!a.accord)l.push('accepter l\'accord santé dans l\'app');
+  if(!a.notifs)l.push(a.appareil==='android'?'activer les notifications':'mettre l\'app sur l\'écran d\'accueil, puis activer les notifications');
+  if(a.appareil!=='android'&&x.bascule&&a.accord){
+    if(!a.sante_code)l.push('connecter Apple Santé');
+    else if(!a.sante_recu)l.push('finir la connexion Apple Santé (rien reçu)');
+    else if(Date.now()-new Date(a.sante_recu)>3*864e5)l.push('vérifier Apple Santé (rien depuis le '+jourCourt(a.sante_recu)+')')}
+  return l}
+function aaHtml(x){var l=aaListe(x);return l.length?'<p class="aa"><b>À lui demander :</b> '+esc(l.join(' · '))+'</p>':''}
 /* bilans du jour, rappels et temps de bilan par élève */
-function bjRendu(){bjDessine();essaie(racRendu);if(BT.db===null&&!BT.ch){BT.ch=1;btCharge(btListe)}else btListe()}
+function bjRendu(){aaCharge();bjDessine();essaie(racRendu);if(BT.db===null&&!BT.ch){BT.ch=1;btCharge(btListe)}else btListe()}
 function bjDessine(){var box=$('#co-bj');if(!box)return;if(MOI.role!=='coach'){box.hidden=true;return}var L=bjListe();
   box.innerHTML='<div class="eyebrow">Bilans du jour · '+(L.length||'aucun')+'</div>'+(L.length?'<div class="bj-l">'+L.map(function(o){var x=o.x,na=(x._ex||[]).filter(function(e){return !e.corrige_le}).length;
-    return '<div class="bj-r"><span><b>'+esc(x.prenom||x.email)+athBadge(x)+(athSerre(x)?' <span class="ath-b">à traiter ce soir</span>':'')+'</b><small>'+esc(o.t)+(na?' · '+na+' vidéo'+(na>1?'s':'')+' à corriger':'')+'</small></span><button class="btn small'+(o.k===2?' ghost':'')+'" type="button" data-bj="'+esc(x.email)+'">Faire le bilan</button></div>'}).join('')+'</div>':'<p class="soft" style="margin:6px 0 0">Personne n\'a son bilan aujourd\'hui.</p>');box.hidden=false;
+    return '<div class="bj-r"><span><b>'+esc(x.prenom||x.email)+athBadge(x)+(athSerre(x)?' <span class="ath-b">à traiter ce soir</span>':'')+'</b><small>'+esc(o.t)+(na?' · '+na+' vidéo'+(na>1?'s':'')+' à corriger':'')+'</small>'+aaHtml(x)+'</span><button class="btn small'+(o.k===2?' ghost':'')+'" type="button" data-bj="'+esc(x.email)+'">Faire le bilan</button></div>'}).join('')+'</div>':'<p class="soft" style="margin:6px 0 0">Personne n\'a son bilan aujourd\'hui.</p>');box.hidden=false;
   pastille($('.tabs a[data-tab="coach-eleves"] .ti'),L.filter(function(o){return o.k===0}).length)}
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-bj]');if(!b||MOI.role!=='coach')return;cppOuvre(b.getAttribute('data-bj'),'bilan')});
 /* 4. Finances : graphique depuis le début */
