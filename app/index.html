@@ -7817,7 +7817,7 @@ function biIco(l,v){var s=(l+' '+v).toLowerCase();return /\?/.test(v)||/question
 function biTextes(b,x){var R=biParse(b.ressenti);R.bl=R.bl.filter(function(k){return !biDeja(x,b,k)});if(!R.bl.length)return '<p class="soft bi-vide">'+(b.ressenti?'Pas de commentaire écrit cette semaine.':'Pas de texte cette semaine.')+'</p>';
   return '<div class="bi-txs">'+R.bl.map(function(k){var q=/\?/.test(k.v);return '<div class="bi-tx'+(q?' bi-q':'')+'"><span class="bi-tl">'+biIco(k.l,k.v)+' '+esc(k.l||'Commentaire')+'</span><p>'+esc(k.v)+'</p></div>'}).join('')+'</div>'+(R.src?'<p class="soft" style="font-size:11px;margin:8px 0 0">'+esc(R.src)+'</p>':'')}
 /* Cases « note moyenne + jours renseignés » (comme Fitbrothers) : saisies du jour sur les 7 jours du bilan, puis notes du bilan, puis notes reprises du Sheet */
-/* v559 (Leni 31/12) : le mot à côté du chiffre, pour ne jamais deviner le sens. digestion = GÊNE (échelle de l'app, 5 = très gênée) ; digbon = note Fitbrothers (5 = très bonne). */
+/* v560 (Leni 31/12) : le mot à côté du chiffre, pour ne jamais deviner le sens. digestion = GÊNE (échelle de l'app, 5 = très gênée) ; digbon = note Fitbrothers (5 = très bonne). */
 var NOTE_MOTS={energie:['très basse','basse','moyenne','bonne','très bonne'],satiete:['toujours faim','souvent faim','moyenne','peu faim','jamais faim'],stress:['calme','léger','moyen','fort','très fort'],digestion:['aucune','légère','moyenne','forte','très forte'],digbon:['très mauvaise','mauvaise','moyenne','bonne','très bonne'],
   plan:['pas du tout','un peu','à moitié','bien','à la lettre'],moral:['au plus bas','bas','moyen','bon','au top'],faim:['très faible','faible','moyenne','forte','très forte'],fatigue:['aucune','légère','moyenne','forte','très forte'],sommeil:['très mauvais','mauvais','moyen','bon','très bon'],appreciation:['très mauvaise','mauvaise','moyenne','bonne','très bonne']};
 function noteMot(k,v){var L=NOTE_MOTS[k],i=Math.round(+v)-1;return L&&v!==null&&v!==''&&L[i]||''}
@@ -7826,7 +7826,7 @@ function biNotes(x,b){var f=biFen(b),J=(x._sj||[]).filter(function(j){return j.j
   var add=function(k,lab,val,sous,cl,av){vu[k]=1;var nv=/^([\d,.]+)<small>\s*\/5<\/small>$/.exec(val),mk=k.replace(/^p_/,''),mot=nv?noteMot(/^genedigestive/.test(mk)?'digestion':/^digestion/.test(mk)&&k!==mk?'digbon':/^fatigue/.test(mk)?'fatigue':/^stress/.test(mk)?'stress':mk,nv[1].replace(',','.')):'';C.push('<span class="bi-n '+(cl||'')+'" data-k="'+esc(k)+'"><small>'+lab+'</small><b>'+val+'</b>'+(mot?'<em class="bi-mot"><strong>'+mot+'</strong></em>':'')+'<em>'+sous+'</em>'+(OV[k]?OV[k].h:k==='diete'&&OV.plan?OV.plan.h.replace('>ON','>Suivi sur 5 : ON'):'')+(av?'<small class="bi-av">sem. dern. '+av+'</small>':'')+'</span>')};
   var D=[['sommeil_h','Sommeil','h',1,null],['energie','Énergie','/5',1,5],['moral','Moral','/5',1,5],['stress','Stress','/5',1,5,1],['satiete','Satiété','/5',1,5],['eau_l','Eau','L',1,null],['pas','Pas','',0,null],['cardio_min','Cardio','min',0,null,0,1],['kcal','Calories','kcal',0,null]];
   var W={energie:'Énergie',sommeil:'Sommeil',digestion:'Gêne digestive',faim:'Faim',appreciation:'Appréciation',libido:'Libido',rapport_alim:'Alimentation'},f5=function(v){return v?v+'/5':''};
-  /* v559 : les moyennes des saisies du jour sont dans les cases de la semaine, juste sous la carte. Ici : ses réponses du bilan, les écarts ON / OFF, et ce que les cases du dessous n'ont pas. */
+  /* v560 : les moyennes des saisies du jour sont dans les cases de la semaine, juste sous la carte. Ici : ses réponses du bilan, les écarts ON / OFF, et ce que les cases du dessous n'ont pas. */
   D.forEach(function(d){var v=J.map(function(j){return j[d[0]]}).filter(function(v){return v!==null&&v!==undefined&&v!==''&&!isNaN(+v)}).map(Number);if(!v.length)return;
     var k=d[0]==='sommeil_h'?'sommeil':d[0],dou=k==='sommeil'&&J.some(function(j){return j.sommeil_h==null&&j.sommeil_doute!=null});jr[k]=biMoy(v);
     if(k==='moral'||dou)add(k,d[1],nb(jr[k],d[3])+(d[2]?' <small>'+d[2]+'</small>':''),v.length+'/7 j'+(dou?' · nuit à confirmer':''),d[4]?biCouleur(jr[k],d[4],d[5]):'','')});
@@ -12120,7 +12120,7 @@ function bj559(x,j){return (x.bascule?'Pas reçu':'Hors app')+' · attendu '+JB_
 function bjListe(){var wd=new Date(jourLocal()+'T12:00:00').getDay(),hier=(wd+6)%7,L=[];
   (CO.l||[]).forEach(function(x){if(x.actif===false||x.test)return;var nb0=(x._bi||[]).filter(function(b){return !b.traite_le}),r=null;
     if(nb0.length)r='Bilan reçu'+(nb0.length>1?' ('+nb0.length+')':'')+' · '+bdNom(nb0[0]);
-    else if(x._jb===hier){/* v559 (Leni 31/12) : attendu hier et rien reçu = « Pas reçu », jamais « ton retour » ; reçu puis traité = plus rien à dire */
+    else if(x._jb===hier){/* v560 (Leni 31/12) : attendu hier et rien reçu = « Pas reçu », jamais « ton retour » ; reçu puis traité = plus rien à dire */
       if(!bdHebdo(x._bi).some(function(b){return String(b.cree_le||'').slice(0,10)>=jPlus(jourLocal(),-2)})&&!(x.date_debut&&String(x.date_debut).slice(0,10)>jPlus(jourLocal(),-1)))r=bj559(x,hier)}
     else if(x._jb===wd)r='Envoie son bilan aujourd\'hui';
     if(r)L.push({x:x,t:r,k:nb0.length?0:x._jb===hier?1:2})});
@@ -13321,7 +13321,7 @@ function jb555Charge(){if(JB555.ch||!sb)return;JB555.ch=1;
     if(r[0].error)throw r[0].error;var P={};(r[0].data||[]).forEach(function(p){var k=p.email+'|'+String(p.semaine_du).slice(0,10);(P[k]=P[k]||[]).push(String(p.pose))});JB555.ph=P;if(!r[1].error)RG_MOD=r[1].data||[];el396Va();JB555.ch=0;JB555.lu=Date.now()},function(){JB555.ch=0})}
 var EL396_F=[['tous','Tous',function(o){return o.x.actif&&!o.x.test},1],['jb3','Mercredi',function(o){return jb555Groupe(o.x,3)},1],['jb0','Dimanche',function(o){return jb555Groupe(o.x,0)},1],['bilan','Bilans à faire',function(o){return o.x.actif&&!o.x.test&&o.k===0},1],['manq','Bilans manquants',function(o){return o.m}],['surv','À surveiller',function(o){return !o.x.test&&o.g&&o.g.w},1],['taches','Tâches',function(o){return o.x.actif&&!o.x.test&&!o.x.moi&&o.t.length},1],['ath','Athlètes',function(o){return o.x.actif&&!o.x.test&&athEst(o.x)},1],
   ['dem','En démarrage',function(o){return o.x.actif&&!o.x.test&&!o.x.moi&&o.x._n<ETAPES.length}],['off','Inactifs',function(o){return !o.x.actif&&!o.x.test}],['test','Faux élèves',function(o){return o.x.test}]];
-/* v559 (Leni 31/12 : « toujours mettre le bouton ouvrir le bilan là », « le texte dessus, c'est bilan complet, bilan incomplet ») : un bouton à la même place sur chaque ligne, son texte dit l'état. Plein quand un bilan attend le retour, discret sinon (il ouvre le dernier bilan). Sans aucun bilan : pas de bouton. */
+/* v560 (Leni 31/12 : « toujours mettre le bouton ouvrir le bilan là », « le texte dessus, c'est bilan complet, bilan incomplet ») : un bouton à la même place sur chaque ligne, son texte dit l'état. Plein quand un bilan attend le retour, discret sinon (il ouvre le dernier bilan). Sans aucun bilan : pas de bouton. */
 function el560(x,b){var nt=(x._bi||[]).filter(function(z){return !z.traite_le}),t=b[1]==='Bilan traité'?'Traité':b[1],s=b[2],plein=nt.length;
   if(plein){t='Bilan reçu';s=jb555Envoi(nt[0]);if(JB555.ph&&RG_MOD){var m=jb555Manque(x,nt[0]);t=m.length?'Bilan incomplet':'Bilan complet';if(m.length)s+=' · '+m.join(', ')}if(nt.length>1)t+=' ('+nt.length+')'}
   return ((x._bi||[]).length?'<button type="button" class="btn small el-ob'+(plein?' plein':' ghost'+(b[0]==='ko'?' ko':''))+'" data-el-o="bilan" data-em="'+esc(x.email)+'">'+esc(t)+'</button>':'<i class="el-g '+b[0]+'">'+esc(b[1])+'</i>')+'<small>'+esc(s)+'</small>'}
@@ -14769,7 +14769,7 @@ document.addEventListener('click',function(e){var t=e.target,b=t.closest&&t.clos
   if(b.hasAttribute('data-va519')){if(cpl6Sale()){cpl6Demande();return}if(REC){toast('Arrête d\'abord l\'enregistrement');return}va519(b.getAttribute('data-va519'));return}
   var z=$('#co-bilan [data-br]');if(!z)return;z.scrollIntoView({block:'center'});z.focus({preventScroll:true})});
 /* ===== v522 (Leni 27/12/2026) ===== */
-/* v559 (Leni 31/12 : « la carte ce qu'il dit, il faut juste la supprimer ») : plus de carte en tête ; ses réponses sont dans l'encadré de la semaine, sous les cases. */
+/* v560 (Leni 31/12 : « la carte ce qu'il dit, il faut juste la supprimer ») : plus de carte en tête ; ses réponses sont dans l'encadré de la semaine, sous les cases. */
 function dit520Pose(st,o){var a=$(':scope>.bs-dj',st)||$(':scope>.bs-ps',st);if(a){if(a.nextSibling!==o)a.after(o)}else st.appendChild(o)}
 function dit520(){var n=CPP.node;if(!n)return;var cb=$('[data-cpp-p="bilan"]',n);if(!cb)return;var o=$('.dit520',cb),t=[].filter.call($$('#bi-et-1',n),function(e){return !o||!o.contains(e)})[0],c=t&&t.closest('#co-bilan.bi7 .bi-c'),st=$(':scope>.bs394',cb);
   if(!$('#co-bilan.bi7',n)){if(o)o.remove();return}
