@@ -12140,7 +12140,7 @@ function bjListe(){var wd=new Date(jourLocal()+'T12:00:00').getDay(),hier=(wd+6)
     if(bdHebdo(x._bi).some(function(b){return String(b.cree_le||'').slice(0,10)>=jPlus(jourLocal(),k===1?-1:0)}))return;
     L.push({x:x,k:k,t:k===1?bj559(x,wd===1?0:3):'Envoie son bilan aujourd\'hui'})});
   return L.sort(function(a,b){return (a.k-b.k)||(athRang(a.x)-athRang(b.x))||String(a.x.prenom||'').localeCompare(String(b.x.prenom||''))})}
-/* v563 (Leni 31/12 : « si je dois dire à l'élève d'activer quelque chose, faut me le dire ») : lu dans la base (lf_a_activer), jamais de donnée de santé. Sur iPhone les notifications n'existent que depuis l'écran d'accueil. */
+/* v564 (Leni 31/12 : « si je dois dire à l'élève d'activer quelque chose, faut me le dire ») : lu dans la base (lf_a_activer), jamais de donnée de santé. Sur iPhone les notifications n'existent que depuis l'écran d'accueil. */
 var AA={l:null,t:0};
 function aaCharge(){if(!sb||MOI.role!=='coach'||!sb.rpc||Date.now()-AA.t<3e5)return;AA.t=Date.now();
   var r=sb.rpc('lf_a_activer');if(!r||!r.then)return;r.then(function(r){if(!r||r.error||!Array.isArray(r.data)){AA.t=0;return}AA.l={};r.data.forEach(function(a){AA.l[a.email]=a});bjDessine();essaieMuet(cppSlots);essaieMuet(coListe)},function(){AA.t=0})}
@@ -14879,7 +14879,7 @@ function qpClic(e){var b=e.target.closest&&e.target.closest('button'),d=$('#qp52
     var T=$$('[data-qp-t]',d).map(function(i){return [i.getAttribute('data-qp-t'),i.value.trim()]});if(T.some(function(z){return !z[1]})){toast('Remplis les deux');return}return qpEcrit(T.concat([[q.id,'ok']]))}}
 /* coach : ses réponses, dans Infos et départ */
 var QP_N={source:'Connu par',compet:'Monter sur scène',compet_annee:'Année visée',compet_cat:'Catégorie visée',nationalite:'Nationalité',residence:'Pays'};
-/* v563 (Leni 31/12 : « à chaque fois qu'ils ouvrent l'application un petit rappel […] j'ai pas besoin de leur envoyer des messages ») :
+/* v564 (Leni 31/12 : « à chaque fois qu'ils ouvrent l'application un petit rappel […] j'ai pas besoin de leur envoyer des messages ») :
    une seule étape par lancement, après connexion et accord santé, « Plus tard » ferme jusqu'au prochain lancement. Rien si c'est impossible sur ce téléphone (refusé, absent).
    Jamais avec une autre fenêtre, une séance en cours ou un bilan ouvert. */
 var AV={vu:0,n:0};
