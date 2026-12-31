@@ -1253,7 +1253,7 @@ for(const W of [390,1280]){const p=await b.newPage({viewport:{width:W,height:900
   o.push(...await p.evaluate(async()=>{const o=[],q=s=>document.querySelector(s),qa=s=>[...document.querySelectorAll(s)],w=n=>new Promise(r=>setTimeout(r,n));
     if(qa('#el396 [data-el]').length!==CO.l.filter(x=>x.actif&&!x.test).length)o.push('il manque des élèves dans la liste');
     for(const i of ['co-bj','co-alertes','co-jour','co-revoir','co-kpi'])if(document.getElementById(i).offsetParent)o.push(i+' encore affiché');if([...document.querySelectorAll('#co-list>*')].some(e=>e.offsetParent))o.push('ancien tableau encore affiché');
-    const d=q('#el396 [data-el="b@exemple.com"]');if(!d)return ['élève absent de la liste'];if(!/Ouvrir le bilan/.test(d.querySelector('summary').textContent))o.push('bilan reçu pas sur la ligne');
+    const d=q('#el396 [data-el="b@exemple.com"]');if(!d)return ['élève absent de la liste'];if(!/Bilan (reçu|complet|incomplet)/.test(d.querySelector('summary').textContent))o.push('bilan reçu pas sur la ligne');
     d.open=true;await w(60);el396Rendu();if(!q('#el396 [data-el="b@exemple.com"]').open)o.push('la ligne se referme quand la liste se met à jour');
     if(!/vidéo.*à corriger/.test(q('#el396 [data-el="b@exemple.com"] .el-i').textContent))o.push('vidéo à corriger absente');
     /* ordre, athlète devant dans son groupe, manquant, inactif, demande d'appel */
@@ -1281,14 +1281,14 @@ for(const W of [390,1280]){const p=await b.newPage({viewport:{width:W,height:844
   await p.evaluate(([contenus,eleves,fx])=>{window.LF_TOUT_COACH=0;window.sb=eval('('+fx+')')(contenus,eleves);sb=window.sb;MOI.role='coach';QE_ETAT='fini';MOI.email='x@exemple.com';document.body.dataset.role='coach';if(window.appliquerRole)appliquerRole()},[contenus,ELEVES,faux.toString()]);
   await p.evaluate(()=>{location.hash='#coach-eleves';route()});await p.waitForTimeout(1500);
   o.push(...await p.evaluate(async()=>{const o=[],q=s=>document.querySelector(s),qa=s=>[...document.querySelectorAll(s)],w=n=>new Promise(r=>setTimeout(r,n)),x=CO.l.find(y=>y.email==='b@exemple.com'),d=jb555Jour(3),
-      n=(e,nom,p2)=>Object.assign({},x,{email:e,prenom:nom,moi:false,reglages:{},_bi:[],_ex:[],_rm:[],_re:[],_mi:[],_sl:[],_sj:[],_me:[],_act:Date.now(),_foBloque:false,actif:true,test:false,bascule:true,date_debut:jPlus(d,-60),_jb:3},p2),
+      n=(e,nom,p2)=>Object.assign({},x,{email:e,prenom:nom,moi:false,reglages:{},_bi:[],_ex:[],_rm:[],_re:[],_mi:[],_sl:[],_sj:[],_me:[{jour:d,taille:80}],_act:Date.now(),_foBloque:false,actif:true,test:false,bascule:true,date_debut:jPlus(d,-60),_jb:3},p2),
       bil=(j,p2)=>Object.assign({id:Math.random(),semaine_du:semDe(j),cree_le:j+'T18:00:00',traite_le:null,ressenti:'Poids moyen de la semaine (kg) : 70\nCe qui a été dur cette semaine : SECRET',poids:70,sommeil:4},p2);
     RG_MOD=[{questions:['Poids moyen de la semaine (kg)','Sommeil (1-5)','Énergie (1-5)','Ce qui a été dur cette semaine','Une question pour Leni','Photos face, dos, profil (photo)']}];JB555.ph={};JB555.ph['r@x|'+semDe(d)]=['face','dos'];JB555.lu=Date.now();JB555.ch=1;
     CO.l=[n('f@x','Fait',{_bi:[bil(d,{traite_le:d+'T20:00:00'})]}),n('h@x','Hors',{bascule:false}),n('p@x','Pasrecu',{}),n('r@x','Recu',{_bi:[bil(d)]}),n('v@x','Vieux',{_bi:[bil(jPlus(d,1>0?0:0),{semaine_du:semDe(jPlus(d,-7)),traite_le:null,ressenti:'Entraînement : ok',poids:null,sommeil:null})]}),n('s@x','Sunday',{_jb:0}),n('n@x','Nouveau',{date_debut:jPlus(d,10)})];
     el396Rendu();q('#el396-c [data-el-c="jb3"]').click();
     const L=qa('#el396 [data-el]').map(e=>e.dataset.el),T=e=>q('#el396 [data-el="'+e+'"] summary').textContent.replace(/\s+/g,' ');
     if(L.indexOf('s@x')>=0)o.push('un élève du dimanche est dans le groupe du mercredi');if(L.slice(0,2).sort().join()!=='r@x,v@x')o.push('à traiter pas en tête : '+L);if(L[L.length-1]!=='n@x'||L[L.length-2]!=='f@x')o.push('ordre : '+L);
-    if(!/Ouvrir le bilan/.test(T('r@x'))||!/1 réponse vide/.test(T('r@x'))||!/photo profil absente/.test(T('r@x')))o.push('ce qui manque : '+T('r@x'));
+    if(!/Bilan incomplet/.test(T('r@x'))||!/1 réponse vide/.test(T('r@x'))||!/photo profil absente/.test(T('r@x')))o.push('ce qui manque : '+T('r@x'));
     if(!/rangé semaine du/.test(T('v@x'))||/réponse/.test(T('v@x'))||!/aucune photo/.test(T('v@x')))o.push('bilan repris ou autre semaine : '+T('v@x'));
     if(!q('#el396 [data-el="r@x"] summary [data-el-o="bilan"]'))o.push('pas de bouton Ouvrir le bilan');
     if(!/Traité/.test(T('f@x')))o.push('traité : '+T('f@x'));if(!/Hors app/.test(T('h@x')))o.push('hors app : '+T('h@x'));if(!/Pas reçu|Attendu aujourd/.test(T('p@x')))o.push('pas reçu : '+T('p@x'));if(!/Pas commencé/.test(T('n@x')))o.push('pas commencé : '+T('n@x'));
@@ -1321,6 +1321,7 @@ for(const W of [390,1280]){const p=await b.newPage({viewport:{width:W,height:844
     const T=e=>q('#el396 [data-el="'+e+'"] summary').textContent.replace(/\s+/g,' '),tout=q('#el396').textContent+JSON.stringify(bjListe().map(z=>z.t));
     if(/ton retour/i.test(tout))o.push('« ton retour » encore affiché');if(!/Pas reçu/.test(T('p@x'))||!/attendu/.test(T('p@x')))o.push('pas reçu : '+T('p@x'));
     if(!/Hors app/.test(T('h@x')))o.push('hors app : '+T('h@x'));if(/Pas reçu/.test(T('t@x')))o.push('bilan traité dit pas reçu');if(/Pas reçu/.test(T('d@x')))o.push('élève qui démarre dit pas reçu');
+    if(!q('#el396 [data-el="t@x"] summary button.el-ob.ghost')||!/Traité/.test(T('t@x')))o.push('bouton « Traité » : '+T('t@x'));if(q('#el396 [data-el="p@x"] summary button.el-ob'))o.push('bouton sans aucun bilan');if(!/1 bilan à faire/.test(q('#el396 .jb555').textContent))o.push('en-tête à faire');
     if(!/Bilans à faire 1(?!\d)/.test(q('#el396-c').textContent))o.push('compte « à faire » : '+q('#el396-c').textContent);
     q('#el396-c [data-el-c="bilan"]').click();if([...document.querySelectorAll('#el396 [data-el]')].map(e=>e.dataset.el).join()!=='r@x')o.push('liste « à faire »');return o}));
   await p.screenshot({path:path.join(OUT,'v559-pas-recu.png')});await p.evaluate(()=>{EL396.f='tous';el396Rendu()});await p.screenshot({path:path.join(OUT,'v559-tous.png'),fullPage:true});
