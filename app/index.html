@@ -1645,7 +1645,7 @@ body[data-role=coach]:not(.clair) .cpp :is(.nu-m,.nu-tete,.re395){--creme:#EBE3D
 /* v396 : Mes élèves, une ligne par élève */
 body[data-role=coach] :is(#co-bj,#co-alertes,#co-jour,#co-revoir,#co-kpi,#co-filtres,#co-list>:not(.cpp)){display:none!important}
 .co-barre:has(.el-c){display:block!important}.co-barre #co-q{width:100%;max-width:none;margin:0}
-.jb555{margin:4px 0;font-size:15px;color:var(--creme)}.el-c{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}.el-c button{all:unset;box-sizing:border-box;cursor:pointer;border:1px solid var(--filet);border-radius:99px;padding:9px 14px;font-size:14px;line-height:1.3;color:var(--creme)}.el-c button[aria-pressed=true]{background:#EBE3D0;border-color:#EBE3D0;color:#192E33;font-weight:600}body.clair .el-c button[aria-pressed=true]{background:#192E33;border-color:#192E33;color:#fff}.el-c button:focus-visible,.el-n button:focus-visible{outline:2px solid #E89A62;outline-offset:2px}
+.el-b .el-ob.ko{border-color:#E8B48A}body.clair .el-b .el-ob.plein{background:#192E33!important;color:#EBE3D0!important;border-color:#192E33!important}body:not(.clair) .el-b .el-ob.plein{background:#EBE3D0!important;color:#192E33!important}.jb555{margin:4px 0;font-size:15px;color:var(--creme)}.el-c{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}.el-c button{all:unset;box-sizing:border-box;cursor:pointer;border:1px solid var(--filet);border-radius:99px;padding:9px 14px;font-size:14px;line-height:1.3;color:var(--creme)}.el-c button[aria-pressed=true]{background:#EBE3D0;border-color:#EBE3D0;color:#192E33;font-weight:600}body.clair .el-c button[aria-pressed=true]{background:#192E33;border-color:#192E33;color:#fff}.el-c button:focus-visible,.el-n button:focus-visible{outline:2px solid #E89A62;outline-offset:2px}
 .el-l{display:grid;gap:8px}.el-l[hidden]{display:none}
 .el-d{border:1px solid var(--filet);border-radius:14px;background:linear-gradient(180deg,var(--carte-2),var(--carte) 70%);padding:0;min-width:0}
 .el-d>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(150px,1.4fr) minmax(80px,.7fr) minmax(130px,1fr) minmax(100px,.8fr) minmax(0,1.7fr) 16px;gap:14px;align-items:center;padding:12px 16px;font-size:15px;line-height:1.35}.el-d>summary::-webkit-details-marker{display:none}
@@ -12113,23 +12113,25 @@ function ta354Hash(){var h=location.hash||'',m=h.match(/^#tache-(.+)$/);
 window.addEventListener('hashchange',ta354Hash,true);ta354Hash();
 /* 3. Bilans du jour en haut de Mes élèves */
 /* bilans reçus (k 0), d'hier (1) et du jour (2) ; un élève en pause ou qui n'a pas de bilan à rendre cette semaine n'est pas attendu ; à moins de 12 semaines d'une compète, deux bilans par semaine */
+function bj559(x,j){return (x.bascule?'Pas reçu':'Hors app')+' · attendu '+JB_N[j]}
 function bjListe(){var wd=new Date(jourLocal()+'T12:00:00').getDay(),hier=(wd+6)%7,L=[];
   (CO.l||[]).forEach(function(x){if(x.actif===false||x.test)return;var nb0=(x._bi||[]).filter(function(b){return !b.traite_le}),r=null;
     if(nb0.length)r='Bilan reçu'+(nb0.length>1?' ('+nb0.length+')':'')+' · '+bdNom(nb0[0]);
-    else if(x._jb===hier)r='Bilan d\'hier ('+(hier===0?'dimanche':hier===3?'mercredi':'jour '+hier)+') : ton retour aujourd\'hui';
+    else if(x._jb===hier){/* v559 (Leni 31/12) : attendu hier et rien reçu = « Pas reçu », jamais « ton retour » ; reçu puis traité = plus rien à dire */
+      if(!bdHebdo(x._bi).some(function(b){return String(b.cree_le||'').slice(0,10)>=jPlus(jourLocal(),-2)})&&!(x.date_debut&&String(x.date_debut).slice(0,10)>jPlus(jourLocal(),-1)))r=bj559(x,hier)}
     else if(x._jb===wd)r='Envoie son bilan aujourd\'hui';
     if(r)L.push({x:x,t:r,k:nb0.length?0:x._jb===hier?1:2})});
   L=L.filter(function(o){return o.k===0||!(typeof pzEn==='function'&&pzEn(o.x))&&bmAttenduDe(o.x,o.k===1&&wd===1?lundi(-7):lundi(0))&&!athSerre(o.x)});
   (CO.l||[]).forEach(function(x){if(x.actif===false||x.test||!athSerre(x)||L.some(function(o){return o.x===x}))return;var k=wd===1||wd===4?1:wd===0||wd===3?2:0;if(!k)return;
     if(bdHebdo(x._bi).some(function(b){return String(b.cree_le||'').slice(0,10)>=jPlus(jourLocal(),k===1?-1:0)}))return;
-    L.push({x:x,k:k,t:k===1?'Bilan d\'hier ('+(wd===1?'dimanche':'mercredi')+') : ton retour aujourd\'hui':'Envoie son bilan aujourd\'hui'})});
+    L.push({x:x,k:k,t:k===1?bj559(x,wd===1?0:3):'Envoie son bilan aujourd\'hui'})});
   return L.sort(function(a,b){return (a.k-b.k)||(athRang(a.x)-athRang(b.x))||String(a.x.prenom||'').localeCompare(String(b.x.prenom||''))})}
 /* bilans du jour, rappels et temps de bilan par élève */
 function bjRendu(){bjDessine();essaie(racRendu);if(BT.db===null&&!BT.ch){BT.ch=1;btCharge(btListe)}else btListe()}
 function bjDessine(){var box=$('#co-bj');if(!box)return;if(MOI.role!=='coach'){box.hidden=true;return}var L=bjListe();
   box.innerHTML='<div class="eyebrow">Bilans du jour · '+(L.length||'aucun')+'</div>'+(L.length?'<div class="bj-l">'+L.map(function(o){var x=o.x,na=(x._ex||[]).filter(function(e){return !e.corrige_le}).length;
     return '<div class="bj-r"><span><b>'+esc(x.prenom||x.email)+athBadge(x)+(athSerre(x)?' <span class="ath-b">à traiter ce soir</span>':'')+'</b><small>'+esc(o.t)+(na?' · '+na+' vidéo'+(na>1?'s':'')+' à corriger':'')+'</small></span><button class="btn small'+(o.k===2?' ghost':'')+'" type="button" data-bj="'+esc(x.email)+'">Faire le bilan</button></div>'}).join('')+'</div>':'<p class="soft" style="margin:6px 0 0">Personne n\'a son bilan aujourd\'hui.</p>');box.hidden=false;
-  pastille($('.tabs a[data-tab="coach-eleves"] .ti'),L.filter(function(o){return o.k<2}).length)}
+  pastille($('.tabs a[data-tab="coach-eleves"] .ti'),L.filter(function(o){return o.k===0}).length)}
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-bj]');if(!b||MOI.role!=='coach')return;cppOuvre(b.getAttribute('data-bj'),'bilan')});
 /* 4. Finances : graphique depuis le début */
 var FG={l:null,mode:'pro'},FG_M={pro:'Pro',perso:'Perso',tout:'Pro + perso'};
@@ -13257,13 +13259,13 @@ function el396Bilan(x,bj){
   if(!(bj&&bj.k===0)){var l=bmMois(x.reglages)?bmDer(x._bi||[]):null,p=pzEn(x);
     if(l&&!bmDu(l,lundi(-7)))return ['ok','Bilan du mois rendu','prochain le '+jourCourt(jPlus(l,28+(x._jb===3?2:6))+'T12:00:00')];
     if(p)return ['','En pause','reprise le '+pzJ(pzFin(p))]}
+  if(bj&&bj.k===1){var a=bj.t.split(' · ');return [x.bascule&&a[1]==='attendu '+JB_N[x._jb]?'ko':'',a[0],rl495Fait(x)||a[1]]}
   if(bj&&bj.k===0)return ['w','Bilan reçu',bdNom((x._bi||[]).filter(function(b){return !b.traite_le})[0])];
   if(x._jb==null)return ['','Pas de jour',''];
   var j=jourLocal(),wd=new Date(j+'T12:00:00').getDay(),nom=x._jb===3?'mercredi':x._jb===0?'dimanche':'jour '+x._jb,d=new Date(j+'T12:00:00');
   if(bj&&bj.k===2)return ['','Bilan aujourd\'hui',nom];
   d.setDate(d.getDate()-(((wd-x._jb+6)%7)+1));d.setDate(d.getDate()-1);var lim=d.toISOString().slice(0,10),rendu=bdHebdo(x._bi).some(function(b){return String(b.cree_le||'').slice(0,10)>=lim});
   if(rendu)return ['ok','Bilan traité','prochain '+nom];
-  if(bj&&bj.k===1)return ['w','Bilan d\'hier','ton retour aujourd\'hui'];
   if(x.date_debut&&String(x.date_debut).slice(0,10)>lim)return ['','Premier bilan',nom];
   return x.bascule?['ko','Bilan manquant',rl495Fait(x)||nom+' dernier']:['','Bilan le '+nom,'hors app']}
 function el396Taches(x){var T=EL396.dem.filter(function(d){return /^(pause|presentiel)$/.test(d.motif)&&d.email===x.email}).map(function(d){var P=d.motif!=='pause';return '<div class="el-t"><span>'+(P?prTxt(d):pzTxt(d,x))+'</span>'+(P?prBt(d):pzBt(d))+'</div>'}),na=(x._ex||[]).filter(function(e){return !e.corrige_le}).length,em=esc(x.email);
@@ -13277,7 +13279,7 @@ function el396Taches(x){var T=EL396.dem.filter(function(d){return /^(pause|prese
   return T}
 function el396Liste(){var B={};bjListe().forEach(function(o){B[o.x.email]=o});
   return (CO.l||[]).map(function(x){var o={x:x,bj:x.moi?null:B[x.email],g:el396Sig(x)};o.t=el396Taches(x);if(rl495Du(x,o.bj)){o.m=1;o.t.unshift('<div class="el-t"><span>Bilan de '+rl495Jour(x)+' pas reçu</span><button type="button" class="lien" data-rl495="'+esc(x.email)+'">Relancer</button></div>')}var A=x.actif?assSemaines(x,assDonnees(x)):[];o.a=A.length?A[A.length-1].s:null;
-    o.k=x.moi?9:o.bj&&o.bj.k<2?o.bj.k:o.g&&o.g.w?2:o.t.length?3:o.bj?4:5;return o})
+    o.k=x.moi?9:o.bj&&o.bj.k===0?0:o.g&&o.g.w?2:o.t.length?3:o.bj?4:5;return o})
     .sort(function(a,b){return (a.k-b.k)||(athRang(a.x)-athRang(b.x))||String(a.x.prenom||'').localeCompare(String(b.x.prenom||''))})}
 /* v555 (Leni 31/12 : « faudrait que je puisse trier les élèves par groupe ») : un onglet par jour de bilan. On y voit, pour le dernier mercredi (ou dimanche), qui attend le retour, qui n'a rien envoyé et ce qui manque.
    Santé : on dit seulement qu'une réponse ou une photo manque et la date d'envoi, jamais le contenu. */
@@ -13292,7 +13294,8 @@ function jb555Manque(x,b){var m=[],w=String(b.semaine_du).slice(0,10),L=String(b
   if(app&&mo){var col=[[/^poids/i,'poids'],[/^séances/i,'seances'],[/^diète/i,'diete'],[/^énergie/i,'energie'],[/^sommeil/i,'sommeil'],[/^appr[ée]ciation/i,'appreciation']],q=rgDe(x).qbilan||{},re=q.retire||[],n=0;
     (mo.questions||[]).concat(q.ajout||[]).forEach(function(t){if(re.indexOf(t)>=0||/\((photo|vidéo)\)|\(facultatif\)|mensur|digestion|faim|satiété|fc repos|question pour|libido|nourriture|courbatur/i.test(t))return;
       var c=col.filter(function(y){return y[0].test(t)})[0],lib=t.replace(/\s*\((1-5|photo|vidéo)\)/,'');if(!(c&&b[c[1]]!=null)&&!L.some(function(l){return l.indexOf(lib)===0}))n++});
-    if(n)m.push(n+' réponse'+(n>1?'s':'')+' vide'+(n>1?'s':''))}
+    if(n)m.push(n+' réponse'+(n>1?'s':'')+' vide'+(n>1?'s':''));
+    var env=String(b.cree_le||'').slice(0,10);if(env&&!bdEst(b)&&!bmMois(x.reglages)&&(mo.questions||[]).some(function(t){return /^mensur/i.test(t)&&re.indexOf(t)<0})&&!(x._me||[]).some(function(z){var j=String(z.jour||'').slice(0,10);return +z.taille>0&&j>=jPlus(env,-13)&&j<=jPlus(env,1)}))m.push('tour de taille absent')}
   if(JB555.ph&&!bdEst(b)&&!bmMois(x.reglages)&&!ph528(x,w)){var P=JB555.ph[x.email+'|'+w]||[];
     if(!P.length)m.push('aucune photo');else{var V=[['face',/face|^fdb|^front/],['dos',/dos|^back|^bdb/],['profil',/profil|side/]].filter(function(v){return !P.some(function(p){return v[1].test(p)})}).map(function(v){return v[0]});if(V.length)m.push('photo '+V.join(', ')+' absente'+(V.length>1?'s':''))}}
   return m}
@@ -13313,14 +13316,18 @@ function jb555Tete(R,g){var n=[0,0,0,0,0,0];R.forEach(function(o){n[o.e.r]++});
 function jb555Charge(){if(JB555.ch||!sb)return;JB555.ch=1;
   Promise.all([sb.from('photos_bilan').select('email,semaine_du,pose').gte('semaine_du',lundi(-28)),RG_MOD?{data:RG_MOD}:sb.from('modeles_bilan').select('*').order('id')]).then(function(r){
     if(r[0].error)throw r[0].error;var P={};(r[0].data||[]).forEach(function(p){var k=p.email+'|'+String(p.semaine_du).slice(0,10);(P[k]=P[k]||[]).push(String(p.pose))});JB555.ph=P;if(!r[1].error)RG_MOD=r[1].data||[];el396Va();JB555.ch=0;JB555.lu=Date.now()},function(){JB555.ch=0})}
-var EL396_F=[['tous','Tous',function(o){return o.x.actif&&!o.x.test},1],['jb3','Mercredi',function(o){return jb555Groupe(o.x,3)},1],['jb0','Dimanche',function(o){return jb555Groupe(o.x,0)},1],['bilan','Bilans à faire',function(o){return o.x.actif&&!o.x.test&&o.k<2},1],['manq','Bilans manquants',function(o){return o.m}],['surv','À surveiller',function(o){return !o.x.test&&o.g&&o.g.w},1],['taches','Tâches',function(o){return o.x.actif&&!o.x.test&&!o.x.moi&&o.t.length},1],['ath','Athlètes',function(o){return o.x.actif&&!o.x.test&&athEst(o.x)},1],
+var EL396_F=[['tous','Tous',function(o){return o.x.actif&&!o.x.test},1],['jb3','Mercredi',function(o){return jb555Groupe(o.x,3)},1],['jb0','Dimanche',function(o){return jb555Groupe(o.x,0)},1],['bilan','Bilans à faire',function(o){return o.x.actif&&!o.x.test&&o.k===0},1],['manq','Bilans manquants',function(o){return o.m}],['surv','À surveiller',function(o){return !o.x.test&&o.g&&o.g.w},1],['taches','Tâches',function(o){return o.x.actif&&!o.x.test&&!o.x.moi&&o.t.length},1],['ath','Athlètes',function(o){return o.x.actif&&!o.x.test&&athEst(o.x)},1],
   ['dem','En démarrage',function(o){return o.x.actif&&!o.x.test&&!o.x.moi&&o.x._n<ETAPES.length}],['off','Inactifs',function(o){return !o.x.actif&&!o.x.test}],['test','Faux élèves',function(o){return o.x.test}]];
+/* v559 (Leni 31/12 : « toujours mettre le bouton ouvrir le bilan là », « le texte dessus, c'est bilan complet, bilan incomplet ») : un bouton à la même place sur chaque ligne, son texte dit l'état. Plein quand un bilan attend le retour, discret sinon (il ouvre le dernier bilan). Sans aucun bilan : pas de bouton. */
+function el560(x,b){var nt=(x._bi||[]).filter(function(z){return !z.traite_le}),t=b[1]==='Bilan traité'?'Traité':b[1],s=b[2],plein=nt.length;
+  if(plein){t='Bilan reçu';s=jb555Envoi(nt[0]);if(JB555.ph&&RG_MOD){var m=jb555Manque(x,nt[0]);t=m.length?'Bilan incomplet':'Bilan complet';if(m.length)s+=' · '+m.join(', ')}if(nt.length>1)t+=' ('+nt.length+')'}
+  return ((x._bi||[]).length?'<button type="button" class="btn small el-ob'+(plein?' plein':' ghost'+(b[0]==='ko'?' ko':''))+'" data-el-o="bilan" data-em="'+esc(x.email)+'">'+esc(t)+'</button>':'<i class="el-g '+b[0]+'">'+esc(b[1])+'</i>')+'<small>'+esc(s)+'</small>'}
 function el396Ligne(o){var x=o.x,e=o.e,b=e?[e.c,e.t,e.s]:el396Bilan(x,o.bj),g=o.g,ph='',em=esc(x.email),n=(x._fo||[]).length,m=MODULES.length;try{ph=phaseDe(x)||''}catch(z){}
   var sous=[athEst(x)?athLib(x):'',ph].filter(Boolean).join(' · ')||(x.actif?'':'Inactif'),fin=!sansEng(x)&&x._sem>x.duree_sem;
   return '<details class="el-d" data-el="'+em+'"'+(EL396.ouv[x.email]?' open':'')+'><summary>'+
     '<span class="el-n"><button type="button" data-el-f="'+em+'">'+esc(x.prenom||x.email)+'</button>'+(athSerre(x)?' <span class="ath-b">à traiter ce soir</span>':'')+'<small>'+esc(sous)+'</small></span>'+
     '<span class="el-s">'+(x._sem==null?'<small>Pas de date</small>':x._sem<1?'<small>'+coSem(x)+'</small>':fin?'Fini':'S'+x._sem+(sansEng(x)?'':' / '+x.duree_sem)+'<small>'+(sansEng(x)?'sans engagement':'semaine')+'</small>')+'</span>'+
-    '<span class="el-b">'+(x.moi||!x.actif?'':((e?e.r===0:b[1]==='Bilan reçu')?'<button type="button" class="btn small el-ob" data-el-o="bilan" data-em="'+em+'">Ouvrir le bilan</button>':'<i class="el-g '+b[0]+'">'+esc(b[1])+'</i>')+'<small>'+esc(b[2])+'</small>')+'</span>'+
+    '<span class="el-b">'+(x.moi||!x.actif?'':el560(x,b))+'</span>'+
     '<span class="el-a">'+(o.a==null?'<small>Pas encore d\'assiduité</small>':o.a+' %<i class="el-j'+(o.a>=80?'':' w')+'"><em style="width:'+o.a+'%"></em></i><small>assiduité</small>')+'</span>'+
     '<span class="el-w">'+(g&&g.s.length&&!x.moi?(g.w?'<b>'+esc(g.s[0])+'</b><small>+ '+(g.s.length-1)+' autre'+(g.s.length>2?'s':'')+(o.t.length?' · '+o.t.length+' à faire':'')+'</small>':'<small>'+esc(g.s[0])+'</small>'):'<small>'+(o.t.length?o.t.length+' à faire':'Rien à signaler')+'</small>')+'</span></summary>'+
     '<div class="el-i"><div><small>À faire</small>'+(o.t.join('')||'<p>Rien</p>')+'</div>'+
@@ -13335,7 +13342,9 @@ function el396Dessine(){var box=$('#el396'),c=$('#el396-c');if(!box||!c)return;i
   c.innerHTML=F.filter(function(z){return z.l.length||z.fixe}).map(function(z){return '<button type="button" data-el-c="'+z.k+'" aria-pressed="'+(z===f)+'">'+z.t+' '+z.l.length+'</button>'}).join('');
   var R=(q?L:f.l).filter(function(o){return !q||(o.x.prenom+' '+o.x.email).toLowerCase().indexOf(q)>=0});
   var g=!q&&/^jb\d$/.test(f.k)?+f.k.slice(2):null,tete='';
-  if(g!==null){if(!JB555.ph||Date.now()-(JB555.lu||0)>6e4)jb555Charge();R=R.map(function(o){return Object.assign({},o,{e:jb555Etat(o.x,g)})}).sort(function(a,b){return a.e.r-b.e.r});tete=jb555Tete(R,g)}
+  if(!JB555.ph||Date.now()-(JB555.lu||0)>6e4)jb555Charge();
+  if(!q&&(f.k==='tous'||f.k==='bilan')){var nf=L.filter(function(o){return o.x.actif&&!o.x.test&&o.k===0}).length;tete='<p class="jb555"><b>'+(nf?nf+' bilan'+(nf>1?'s':'')+' à faire':'Tout est fait')+'</b>'+(nf?', en tête de liste':' : aucun bilan reçu n\'attend ton retour')+'</p>'}
+  if(g!==null){R=R.map(function(o){return Object.assign({},o,{e:jb555Etat(o.x,g)})}).sort(function(a,b){return a.e.r-b.e.r});tete=jb555Tete(R,g)}
   box.innerHTML=tete+(!q&&f.k==='manq'?'<button type="button" class="btn rl-tous" data-rl495="">'+(R.length>1?'Relancer les '+R.length+', un par un':'Préparer la relance')+'</button>':'')+R.map(el396Ligne).join('')||'<p class="soft">'+(q?'Aucun élève trouvé.':'Aucun élève ici.')+'</p>'}
 var el396T=0;function el396Va(){clearTimeout(el396T);el396T=setTimeout(function(){var a=document.activeElement;if(a&&a.closest&&a.closest('#el396')&&a.matches('textarea'))return;try{el396Rendu()}catch(z){console.error(z)}},30)}
 $('#co-q').addEventListener('input',el396Va);
