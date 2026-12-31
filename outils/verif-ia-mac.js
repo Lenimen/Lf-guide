@@ -1,4 +1,4 @@
-/* v553 : conversation avec l'IA du Mac, note à Claude, analyse dans le bilan. Élèves et textes inventés, faux serveur en mémoire.
+/* v554 : conversation avec l'IA du Mac, note à Claude, analyse dans le bilan. Élèves et textes inventés, faux serveur en mémoire.
    Le « Mac » est joué ici par Node avec sa propre écriture du chiffrement : si l'app et le contrat divergent, ça casse.
    Usage : node outils/verif-ia-mac.js [dossier-captures] */
 const {chromium}=require('playwright'),http=require('http'),fs=require('fs'),path=require('path'),C=require('crypto');
@@ -15,9 +15,9 @@ const FAUX=()=>{window.DB={ia_mac:[],ia_mac_etat:[{id:1,acces_empreinte:null,eta
 const b=await chromium.launch(),ctx=await b.newContext({viewport:{width:390,height:844},serviceWorkers:'block'}),o=[],ok=(c,m)=>{if(!c)o.push(m)};
 await ctx.route(/supabase\.co|make\.com/i,r=>r.fulfill({status:200,contentType:'application/json',body:'[]'}));
 const page=async()=>{const p=await ctx.newPage();p.on('pageerror',e=>o.push('erreur '+e.message));await p.goto('http://localhost:'+PORT+'/');await p.waitForTimeout(1200);await p.evaluate(FAUX);await p.waitForTimeout(500);return p};
-const lis=p=>p.evaluate(()=>document.getElementById('co-msg').innerText),deb=async(p,n)=>{const w=await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth);ok(w<=1,n+' déborde de '+w)};
+const lis=p=>p.evaluate(()=>document.getElementById('ia5-p').innerText),deb=async(p,n)=>{const w=await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth);ok(w<=1,n+' déborde de '+w)};
 const p=await page();
-await p.click('[data-ia=ouvre]');await p.waitForTimeout(300);ok(/Colle-le ici/.test(await lis(p)),'pas d\'écran de code');await deb(p,'code');await p.screenshot({path:OUT+'/ia-code.png'});
+ok(!(await p.isVisible('#bug-btn')),'deuxième entrée en bas de page');await p.click('header.top .ia-b');await p.waitForTimeout(300);ok(/Colle-le ici/.test(await lis(p)),'pas d\'écran de code');await deb(p,'code');await p.screenshot({path:OUT+'/ia-code.png'});
 await p.fill('[data-ia-code]',CODE.slice(0,30));await p.click('[data-ia=relie]');await p.waitForTimeout(150);ok(!(await p.evaluate(()=>DB.ia_mac_etat[0].acces_empreinte)),'code incomplet accepté');
 await p.fill('[data-ia-code]',' '+CODE+'\n');await p.click('[data-ia=relie]');await p.waitForTimeout(400);
 ok(await p.evaluate(()=>DB.ia_mac_etat[0].acces_empreinte)===C.createHash('sha256').update(ACC).digest('hex'),'empreinte différente de celle du Mac');
@@ -35,15 +35,18 @@ const N=await p.evaluate(()=>iaNoms()),F=x=>p.evaluate(([x,N])=>iaFiltre(x,N),[x
 for(const x of ['Dumoulinet attend','l\'app de ZEPHYRIN','écris à a.b@c.be','appelle le 0470 12 34 56','il est malade','il a mal au genou','prise de sang à ranger','une douleur à l\'épaule'])ok(await F(x),'laisse passer : '+x);
 for(const x of ['Ajoute une case douleur dans le bilan','Le bouton de la photo de dos ne marche pas','Revoir les règles de calcul des pas','Tournage du 12 janvier à 14 h 30','Le test Leni ne s\'ouvre pas'])ok(!(await F(x)),'bloque à tort : '+x+' ('+await F(x)+')');
 await p.fill('[data-ia-nt]','Trier les élèves par jour de bilan\nUn élève est toujours en bas.');await p.evaluate(()=>{COUPE=true});await p.click('[data-ia-ok]');await p.waitForTimeout(200);ok(/Pas envoyée/.test(await p.innerText('[data-ia-r]')),'coupure pas dite');
-await p.evaluate(()=>{COUPE=false});await p.click('[data-ia-ok]');await p.waitForTimeout(400);const af=await p.evaluate(()=>DB.a_faire);ok(af.length===1&&af[0].titre==='Trier les élèves par jour de bilan'&&af[0].extra.source==='app-ia','carte fausse : '+JSON.stringify(af));t=await lis(p);ok(!/Relire et envoyer/.test(t)&&/Notes envoyées à Claude/i.test(t),'note encore à envoyer');
-await p.click('#bug-btn');await p.waitForTimeout(150);ok(await p.isVisible('[data-ia-nt]')&&/note à Claude/.test(await p.innerText('#bug-btn')),'bas de page : la note ne s\'ouvre pas');await p.click('#nu395 .nu-x');
+await p.evaluate(()=>{COUPE=false});await p.click('[data-ia-ok]');await p.waitForTimeout(400);const af=await p.evaluate(()=>DB.a_faire);ok(af.length===1&&af[0].titre==='Trier les élèves par jour de bilan'&&af[0].extra.source==='app-ia','carte fausse : '+JSON.stringify(af));t=await lis(p);ok(!/Relire et envoyer/.test(t)&&/Envoyée/.test(t),'note encore à envoyer');
+await p.click('[data-ia=ecrire]');await p.waitForTimeout(150);ok(await p.isVisible('[data-ia-nt]')&&/notes d'avant/i.test(await p.innerText('#nu395')),'la note ne s\'ouvre pas ou sans les notes d\'avant');await p.click('#nu395 .nu-x');
+/* depuis chaque écran : un bouton, un panneau, et la page intacte à la fermeture */
+await p.click('[data-ia=ferme]');for(const h of ['coach-taches','coach-discussion','coach-videos','coach-eleves','coach-paiements','coach-reglages','formation']){await p.evaluate(h=>{location.hash='#'+h},h);await p.waitForTimeout(250);await p.evaluate(()=>scrollTo(0,120));const y=await p.evaluate(()=>scrollY);const v=await p.$$('header.top .ia-b');ok(v.length===1&&await v[0].isVisible(),h+' : bouton absent ou en double');await v[0].click();await p.waitForTimeout(150);ok(await p.isVisible('#ia5-p [data-ia-t]'),h+' : panneau fermé');await p.keyboard.press('Escape');await p.waitForTimeout(80);ok(await p.evaluate(([y,h])=>scrollY===y&&location.hash==='#'+h,[y,h]),h+' : page perdue à la fermeture '+y+' '+await p.evaluate(()=>scrollY+location.hash));await deb(p,h)}
+await p.evaluate(()=>{MOI.role='eleve';document.body.dataset.role='eleve';appliquerRole();route()});await p.waitForTimeout(100);ok(!(await p.$('.ia-b'))&&await p.evaluate(()=>{iaOuvre();return !document.querySelector('#ia5-p[open]')}),'bouton ou panneau chez un élève');await p.evaluate(()=>{MOI.role='coach';document.body.dataset.role='coach';appliquerRole();location.hash='#coach-discussion';route()});await p.waitForTimeout(200);
 /* analyse dans le bilan */
 const an=await p.evaluate(async()=>{CO.l=[{email:'z@exemple.com',prenom:'Zéphyrin',_bi:[{id:77,semaine_du:'2026-12-21'},{id:78,semaine_du:'2026-12-14'}]}];const d=document.createElement('div');d.id='essai-an';d.style.cssText='position:fixed;inset:0;overflow:auto;background:var(--fond,#192E33);z-index:99;padding:16px';d.innerHTML=acHtml(CO.l[0]._bi[0])+'<i>|</i>'+acHtml(CO.l[0]._bi[1]);document.body.appendChild(d);return d.innerText});
 ok(/le dos ralentit/.test(an)&&/Appliquée · le poids redescend/.test(an)&&/Pas appliquée/.test(an)&&/probable/.test(an),'analyse incomplète : '+an);ok(!an.split('|')[1].trim(),'analyse sur la mauvaise semaine');await p.screenshot({path:OUT+'/ia-analyse.png'});
 ok(await p.evaluate(()=>{MOI.role='eleve';const h=acHtml(CO.l[0]._bi[0]);MOI.role='coach';document.getElementById('essai-an').remove();return h===''}),'analyse rendue à un élève');
 /* le retour à la liste, puis l'app rouverte : la clé est restée, la page ne peut pas l'exporter */
-await p.click('[data-ia=liste]');await p.waitForTimeout(300);ok(/L'IA de ton Mac/.test(await lis(p))&&/Zéphyrin/.test(await lis(p)),'liste perdue');await p.screenshot({path:OUT+'/ia-liste.png'});
-const D=await p.evaluate(()=>JSON.stringify(DB));await p.close();const p2=await page();await p2.evaluate(D=>{window.DB=JSON.parse(D)},D);await p2.click('[data-ia=ouvre]');await p2.waitForTimeout(400);ok(/6 jours sur 7/.test(await lis(p2)),'clé perdue à la réouverture');
+await p.screenshot({path:OUT+'/ia-liste.png'});
+const D=await p.evaluate(()=>JSON.stringify(DB));await p.close();const p2=await page();await p2.evaluate(D=>{window.DB=JSON.parse(D)},D);await p2.click('header.top .ia-b');await p2.waitForTimeout(400);ok(/6 jours sur 7/.test(await lis(p2)),'clé perdue à la réouverture');
 ok(await p2.evaluate(()=>crypto.subtle.exportKey('raw',IA5.k).then(()=>false,()=>true)),'clé exportable');
 /* code changé ailleurs, puis boîte déplacée sur un autre message */
 await p2.evaluate(()=>{const e=DB.ia_mac_etat[0];e._=e.acces_empreinte;e.acces_empreinte='0'.repeat(64);return iaCharge().then(iaRendu)});ok(/Colle-le ici/.test(await lis(p2))&&!/6 jours/.test(await lis(p2)),'ancien code encore accepté');
