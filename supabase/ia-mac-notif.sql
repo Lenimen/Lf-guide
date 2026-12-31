@@ -1,4 +1,4 @@
--- v566 (Leni, 31/12 : « est-ce que l'assistant IA il peut être proactif et m'envoyer des notifications ? ») : « Ta lecture de bilan est prête »,
+-- v567 (Leni, 31/12 : « est-ce que l'assistant IA il peut être proactif et m'envoyer des notifications ? ») : « Ta lecture de bilan est prête »,
 -- une par jour au plus, de 9 h à 22 h (Bruxelles). Déposée la nuit : elle part à 9 h, sauf si l'analyse a déjà été vue. Aucun détail sur l'écran verrouillé.
 -- Retour arrière : drop trigger ia_mac_notif on public.ia_mac; select cron.unschedule('lf-analyse-prete'); drop function public.lf_analyse_prete_trg(), public.lf_analyse_prete();
 create or replace function public.lf_analyse_prete() returns integer language plpgsql security definer set search_path to 'public' as $f$
