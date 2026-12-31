@@ -1,4 +1,4 @@
--- v550 (31/12/2026) : échanges entre Leni (app, côté coach) et l'IA de son Mac.
+-- v553 (31/12/2026) : échanges entre Leni (app, côté coach) et l'IA de son Mac.
 -- La base ne garde que des boîtes chiffrées (AES-256-GCM). La clé est sur le Mac et sur les appareils de Leni, jamais ici.
 create table if not exists public.ia_mac (
   id uuid primary key,

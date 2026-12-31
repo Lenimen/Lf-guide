@@ -1,4 +1,4 @@
-/* v550 : conversation avec l'IA du Mac, note à Claude, analyse dans le bilan. Élèves et textes inventés, faux serveur en mémoire.
+/* v553 : conversation avec l'IA du Mac, note à Claude, analyse dans le bilan. Élèves et textes inventés, faux serveur en mémoire.
    Le « Mac » est joué ici par Node avec sa propre écriture du chiffrement : si l'app et le contrat divergent, ça casse.
    Usage : node outils/verif-ia-mac.js [dossier-captures] */
 const {chromium}=require('playwright'),http=require('http'),fs=require('fs'),path=require('path'),C=require('crypto');

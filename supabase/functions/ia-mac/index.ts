@@ -1,4 +1,4 @@
-// v550 : porte du Mac de Leni vers ses échanges avec l'IA (table ia_mac). Le Mac vient chercher, rien n'est ouvert vers lui.
+// v553 : porte du Mac de Leni vers ses échanges avec l'IA (table ia_mac). Le Mac vient chercher, rien n'est ouvert vers lui.
 // Tout ce qui passe ici est déjà chiffré : cette fonction ne peut rien lire. Elle ne donne accès à aucune autre table.
 // Clé d'accès : en-tête x-lf-mac. Le serveur n'en garde que l'empreinte, enregistrée par l'app quand Leni colle son code.
 const rep = (s: number, o: unknown) => new Response(JSON.stringify(o), { status: s, headers: { "Content-Type": "application/json", "Cache-Control": "no-store" } });
