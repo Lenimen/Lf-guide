@@ -3748,9 +3748,10 @@ function bdOcc(g,a,b){var L=bdListe(g),v={},O=L.filter(function(d){return !d.h&&
 function phSem(){return BD.j?bdCle(BD.j):BIL_SEM||lundi(0)}
 /* élève : ses demandes en attente, jusqu'à 6 jours après la date */
 function bdNote(L){(L||[]).forEach(function(b){if(bdEst(b))BD.r[String(b.semaine_du).slice(0,10)]=1})}
-/* une demande de chaque semaine ne montre qu'une carte : celle qui attend, sinon la suivante à partir de la veille */
+/* une demande de chaque semaine ne montre qu'une carte : celle qui attend, sinon la suivante à partir de la veille.
+   v558 (Leni 31/12, « il ne part pas une fois que je l'ai rempli ») : la première aussi attend la veille. Avant, elle s'affichait tout de suite, donc à la place du bilan qu'on venait d'envoyer. */
 function bdMiennes(){if(MOI.role!=='eleve')return [];var g=MOI.eleve&&MOI.eleve.reglages,auj=jourLocal(),v={};
-  return bdOcc(g,jourLocal(-6),jourLocal(60)).filter(function(d){if(BD.r[bdCle(d.j)])return false;if(!d.h)return true;if(v[d.j0]||(d.j>jPlus(auj,1)&&d.j!==d.j0))return false;return v[d.j0]=1})}
+  return bdOcc(g,jourLocal(-6),jourLocal(60)).filter(function(d){if(BD.r[bdCle(d.j)])return false;if(!d.h)return true;if(v[d.j0]||d.j>jPlus(auj,1))return false;return v[d.j0]=1})}
 function bdJour(){return bdMiennes().filter(function(d){return d.j<=jourLocal()}).length}
 function bdDe(j){return bdOcc(MOI.eleve&&MOI.eleve.reglages,j,j)[0]||{j:j,q:['ph']}}
 function bmMois(r){return !!(r&&typeof r==='object'&&r.rythme_bilan==='mois')}
