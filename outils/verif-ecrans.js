@@ -1291,11 +1291,24 @@ for(const W of [390,1280]){const p=await b.newPage({viewport:{width:W,height:844
     if(!/Ouvrir le bilan/.test(T('r@x'))||!/1 réponse vide/.test(T('r@x'))||!/photo profil absente/.test(T('r@x')))o.push('ce qui manque : '+T('r@x'));
     if(!/rangé semaine du/.test(T('v@x'))||/réponse/.test(T('v@x'))||!/aucune photo/.test(T('v@x')))o.push('bilan repris ou autre semaine : '+T('v@x'));
     if(!q('#el396 [data-el="r@x"] summary [data-el-o="bilan"]'))o.push('pas de bouton Ouvrir le bilan');
-    if(!/Retour fait/.test(T('f@x')))o.push('retour fait : '+T('f@x'));if(!/Hors app/.test(T('h@x')))o.push('hors app : '+T('h@x'));if(!/Pas reçu|Attendu aujourd/.test(T('p@x')))o.push('pas reçu : '+T('p@x'));if(!/Pas commencé/.test(T('n@x')))o.push('pas commencé : '+T('n@x'));
+    if(!/Traité/.test(T('f@x')))o.push('traité : '+T('f@x'));if(!/Hors app/.test(T('h@x')))o.push('hors app : '+T('h@x'));if(!/Pas reçu|Attendu aujourd/.test(T('p@x')))o.push('pas reçu : '+T('p@x'));if(!/Pas commencé/.test(T('n@x')))o.push('pas commencé : '+T('n@x'));
     if(!/2 à traiter/.test((q('#el396 .jb554')||{}).textContent||''))o.push('résumé du groupe absent');if(q('#el396').textContent.indexOf('SECRET')>=0)o.push('une réponse d\'élève est affichée');
     if(document.documentElement.scrollWidth>innerWidth+1)o.push('la page déborde');return o}));
   await p.screenshot({path:path.join(OUT,'v554-mercredi-'+W+'.png'),fullPage:false});
   await p.close();if(o.length){pb++;log('✗ v554 '+W+' : '+[...new Set(o)].join(' ; '))}else log('✓ v554 '+W+' : élèves triés par jour de bilan')}
+/* v554 : un bilan classé sans retour n'envoie rien, et l'élève ne lit « en vidéo » que s'il y a une vidéo */
+{const p=await b.newPage({viewport:{width:390,height:844}});const o=[];p.on('pageerror',e=>o.push('erreur '+e.message));
+  await p.goto('http://localhost:'+PORT+'/');await p.waitForTimeout(700);
+  await p.evaluate(([contenus,eleves,fx])=>{window.LF_TOUT_COACH=0;window.sb=eval('('+fx+')')(contenus,eleves);sb=window.sb;MOI.role='coach';QE_ETAT='fini';MOI.email='x@exemple.com';document.body.dataset.role='coach';if(window.appliquerRole)appliquerRole()},[contenus,ELEVES,faux.toString()]);
+  await p.evaluate(()=>{location.hash='#coach-eleves';route()});await p.waitForTimeout(1500);
+  o.push(...await p.evaluate(async()=>{const o=[],w=n=>new Promise(r=>setTimeout(r,n)),q=s=>document.querySelector(s);
+    const ecrit=[],f0=sb.from;sb.from=t=>{const z=f0(t),u=z.update;z.update=v=>{ecrit.push([t,v]);return u(v)};const i=z.insert;z.insert=v=>{ecrit.push([t,v]);return i(v)};return z};
+    const s=q('#el396 [data-el="b@exemple.com"] summary [data-el-o="bilan"]');if(!s)return ['pas de bilan à ouvrir'];s.click();await w(900);
+    const bt=q('#co-bilan [data-bcl]');if(!bt)return ['bouton « Classer sans retour » absent'];ecrit.length=0;bt.click();await w(100);if(ecrit.length)o.push('classé au premier toucher');bt.click();await w(500);
+    const u=ecrit.filter(e=>e[0]==='bilans');if(u.length!==1||Object.keys(u[0][1]).join()!=='traite_le')o.push('écriture : '+JSON.stringify(u));if(ecrit.some(e=>e[0]==='messages'))o.push('un message est parti');
+    const mv=(p2)=>{const h=mbHtml([Object.assign({id:1,semaine_du:'2026-12-21',traite_le:'2026-12-28T10:00:00'},p2)]);return h};
+    if(typeof mbHtml==='function'){if(/en vidéo/.test(mv({})))o.push('« en vidéo » sans vidéo');if(!/en vidéo/.test(mv({retour_url:'https://www.loom.com/share/x'})))o.push('vidéo non signalée')}else o.push('mbHtml absente');return o}));
+  await p.close();if(o.length){pb++;log('✗ v554 classer : '+[...new Set(o)].join(' ; '))}else log('✓ v554 classer : sans message, « en vidéo » seulement avec une vidéo')}
 /* v397 : zoom de la Timeline, phases passées, Ma prépa lit la Timeline */
 {const p=await b.newPage({viewport:{width:1440,height:900}});const o=[];p.on('pageerror',e=>o.push('erreur '+e.message));
   await p.goto('http://localhost:'+PORT+'/');await p.waitForTimeout(700);
