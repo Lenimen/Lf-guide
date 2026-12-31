@@ -1338,6 +1338,32 @@ for(const W of [390,1280]){const p=await b.newPage({viewport:{width:W,height:844
     q('#el396-c [data-el-c="bilan"]').click();if([...document.querySelectorAll('#el396 [data-el]')].map(e=>e.dataset.el).join()!=='r@x')o.push('liste « à faire »');return o}));
   await p.screenshot({path:path.join(OUT,'v559-pas-recu.png')});await p.evaluate(()=>{EL396.f='tous';el396Rendu()});await p.screenshot({path:path.join(OUT,'v559-tous.png'),fullPage:true});
   await p.close();if(o.length){pb++;log('✗ v559 : '+[...new Set(o)].join(' ; '))}else log('✓ v559 : « Pas reçu » sans demander de retour')}
+/* v566 (Leni 31/12) : ce que l'élève doit encore activer est écrit pour le coach (Mes élèves, fiche, bilan) */
+for(const W of [390,1280]){const p=await b.newPage({viewport:{width:W,height:900}});const o=[];p.on('pageerror',e=>o.push('erreur '+e.message));
+  await p.goto('http://localhost:'+PORT+'/');await p.waitForTimeout(700);
+  await p.evaluate(([contenus,eleves,fx])=>{window.LF_TOUT_COACH=0;window.sb=eval('('+fx+')')(contenus,eleves);sb=window.sb;const r0=sb.rpc;sb.rpc=(n,a)=>n==='lf_a_activer'?Promise.resolve({data:[{email:'b@exemple.com',ouverte:true,appareil:'ios',notifs:false,accord:true,sante_code:true,sante_recu:null},{email:'eleve.avec.un.long.email@exemple.com',ouverte:false,appareil:null,notifs:false,accord:false,sante_code:false,sante_recu:null}]}):r0(n,a);MOI.role='coach';QE_ETAT='fini';MOI.email='x@exemple.com';document.body.dataset.role='coach';if(window.appliquerRole)appliquerRole()},[contenus,ELEVES,faux.toString()]);
+  await p.evaluate(()=>{location.hash='#coach-eleves';route()});await p.waitForTimeout(1500);
+  o.push(...await p.evaluate(async()=>{const o=[],w=n=>new Promise(r=>setTimeout(r,n));const x=CO.l.find(y=>y.email==='b@exemple.com');x.bascule=true;x.actif=true;
+    const t=aaListe(x).join(' · ');if(t!=='mettre l\'app sur l\'écran d\'accueil, puis activer les notifications · finir la connexion Apple Santé (rien reçu)')o.push('liste : '+t);
+    if(aaListe(CO.l.find(y=>y.email!=='b@exemple.com')).join()!=='se connecter à l\'app (jamais ouverte)')o.push('jamais connecté mal dit');
+    const a=AA.l[x.email];a.appareil='android';a.notifs=true;if(aaListe(x).length)o.push('Android : rien à demander attendu, obtenu '+aaListe(x));a.appareil='ios';a.notifs=false;
+    cppOuvre('b@exemple.com','bilan');await w(900);const m=CPP.node&&CPP.node.querySelector('[data-cpp-slot="bilan"] .aa');if(!m||!/À lui demander/.test(m.textContent))o.push('absent du bilan de l\'élève');else m.scrollIntoView({block:'center'});
+    if(document.documentElement.scrollWidth>innerWidth+1)o.push('la page déborde');return o}));
+  await p.screenshot({path:path.join(OUT,'v566-activer-'+W+'.png')});
+  await p.close();if(o.length){pb++;log('✗ v566 '+W+' : '+[...new Set(o)].join(' ; '))}else log('✓ v566 '+W+' : ce que l\'élève doit activer est écrit pour le coach')}
+/* v566 (Leni 31/12) : à chaque lancement, une seule étape à activer, « Plus tard », rien quand tout est fait ou impossible */
+for(const th of ['clair','sombre']){const o=[];const cx=await b.newContext({viewport:{width:390,height:844},deviceScaleFactor:2,userAgent:'Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1'});const p=await cx.newPage();p.on('pageerror',e=>o.push('erreur '+e.message));
+  await p.goto('http://localhost:'+PORT+'/');await p.waitForTimeout(700);
+  const etape=async(inst,sante,q)=>{const r=await p.evaluate(async([inst,sante,q,th])=>{const w=n=>new Promise(r=>setTimeout(r,n));avFerme();AV.vu=0;AV.n=0;document.body.classList.toggle('clair',th==='clair');
+      const Z=d=>{const z={select:()=>z,eq:()=>z,order:()=>z,limit:()=>z,maybeSingle:()=>Promise.resolve({data:d}),then:(a,b)=>Promise.resolve({data:[]}).then(a,b)};return z};
+      sb=window.sb={from:t=>Z(t==='sante_jetons'?sante:null),rpc:()=>Promise.resolve({data:null})};
+      MOI={connu:true,email:'a@exemple.com',role:'eleve',eleve:{prenom:'Test',test:true,bascule:true,reglages:{},etapes_faites:[]}};QE_ETAT='fini';window.avInstalle=()=>inst;window.pushPossible=()=>false;
+      $$('dialog[open]').forEach(x=>x.close());document.body.classList.remove('rg-ouvert');window.LF_TEST_AV=1;avVerifie();await w(400);const d=$('#ac559');return d&&d.open?d.getAttribute('data-q'):null},[inst,sante,q,th]);
+    if(r!==q)o.push('attendu '+q+', obtenu '+r);else if(q){await p.screenshot({path:path.join(OUT,'v566-'+q+'-'+th+'.png')})}};
+  await etape(false,null,'accueil');await etape(true,null,'sante');await etape(true,{cree_le:'2026-12-30',dernier_envoi:null},'sante-fin');await etape(true,{cree_le:'2026-12-30',dernier_envoi:'2026-12-31'},null);
+  await etape(true,null,'sante');await p.click('#ac559 [data-av-tard]');if(await p.evaluate(()=>!!document.querySelector('#ac559').open||document.body.classList.contains('rg-ouvert')))o.push('« Plus tard » ne ferme pas');
+  await p.evaluate(()=>{avVerifie()});await p.waitForTimeout(300);if(await p.evaluate(()=>document.querySelector('#ac559').open))o.push('revient dans le même lancement');
+  await cx.close();if(o.length){pb++;log('✗ v566 '+th+' : '+[...new Set(o)].join(' ; '))}else log('✓ v566 '+th+' : une étape à activer par lancement, « Plus tard », rien quand tout est fait')}
 /* v397 : zoom de la Timeline, phases passées, Ma prépa lit la Timeline */
 {const p=await b.newPage({viewport:{width:1440,height:900}});const o=[];p.on('pageerror',e=>o.push('erreur '+e.message));
   await p.goto('http://localhost:'+PORT+'/');await p.waitForTimeout(700);
