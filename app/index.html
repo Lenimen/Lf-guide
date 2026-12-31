@@ -12866,7 +12866,7 @@ function el385Hash(){var h=location.hash||'',m=h.match(/^#eleve-([^:]+)(?::([a-z
   if(MOI.role==='coach'){EL385={em:em,og:og,n:0};history.replaceState(null,'','#coach-eleves');el385Essai()}
   else if(MOI.vrai==='coach'){if(window.parent!==window)return;try{sessionStorage.removeItem('lf-apercu');sessionStorage.removeItem('lf-athlete');localStorage.removeItem('lf-athlete')}catch(er){}location.reload()}
   else history.replaceState(null,'','#accueil')}
-function el385Essai(){if(!EL385)return;var e=EL385;if((CO.l||[]).some(function(y){return y.email===e.em})){EL385=null;try{cppOuvre(e.em,e.og)}catch(z){console.error(z)}return}
+function el385Essai(){if(!EL385)return;var e=EL385;if((CO.l||[]).some(function(y){return y.email===e.em})){EL385=null;try{if(e.og==='analyse')iaDerniere(e.em,0);else cppOuvre(e.em,e.og)}catch(z){console.error(z)}return}
   if(++e.n<50)setTimeout(el385Essai,300);else EL385=null}
 window.addEventListener('hashchange',el385Hash,true);el385Hash();
 /* v385 (Leni 19/12, fil formation : « ça enregistre bien la page et la hauteur à laquelle il est ? ») : en revenant dans la Formation, on retrouve la hauteur où on était. */
@@ -15175,6 +15175,8 @@ function iaPrete(em){var x=(CO.l||[]).filter(function(y){return y.email===em})[0
 function iaPrHtml(em){var b=iaPrete(em);return b?'<button type="button" class="btn small ia5-pr" data-ia="analyse" data-e="'+esc(em)+'" data-b="'+b.id+'">Analyse prête</button><small>semaine du '+jourCourt(b.semaine_du)+'</small>':''}
 function iaPrPlace(x){return x.moi?'<div data-ia-pr6="'+esc(x.email)+'">'+iaPrHtml(x.email)+'</div>':''}
 function iaVersAn(em,id){var d=$('#ia5-p');if(d&&d.open)d.close();if(CPP.em!==em||!CPP.node)cppOuvre(em,'bilan');BI7_ID=id;try{bi7Rentre(true)}catch(z){}cppOnglet('bilan');var c=$('[data-bi7]',CPP.node);if(c)c.scrollIntoView({block:'start'});iaAnPose()}
+/* la notification ouvre l'analyse elle-même : la pas encore vue, sinon la plus récente */
+function iaDerniere(em,n){if(IA5.occ&&n<40){setTimeout(function(){iaDerniere(em,n+1)},150);return}iaCharge(1).then(function(){var x=(CO.l||[]).filter(function(y){return y.email===em})[0],b=iaPrete(em)||((x&&x._bi)||[]).filter(iaAn).sort(function(a,b){return a.semaine_du<b.semaine_du?1:-1})[0];if(b)iaVersAn(em,b.id);else cppOuvre(em,'bilan')})}
 function iaAnPose(){var P=function(s,f){$$('['+s+']').forEach(function(d){var h=f(d.getAttribute(s));if(d.dataset.h!==h){d.dataset.h=h;d.innerHTML=h}})},B=function(f){return function(i){var b=(biEleve(+i)||{}).bi;return b?f(b):''}};
   P('data-ia-av',B(iaAvHtml));P('data-ia-an',B(iaAnHtml));
   /* vue = vraiment à l'écran */

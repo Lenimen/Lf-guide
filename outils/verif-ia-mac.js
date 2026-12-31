@@ -74,7 +74,9 @@ ok(/semaine du/.test(V.signe)&&/data-b="81"/.test(V.signe)&&V.signeEleve===''&&/
 ok(!/Avant ta/.test(V.vide)&&/Analyse complète/.test(V.vide),'liste vide : '+V.vide);ok(/prépare l'analyse/.test(V.attente)&&V.photos.trim()===''&&V.eleve.trim()==='','attente : '+JSON.stringify([V.attente,V.photos,V.eleve]));
 ok(/n'est pas arrivée/.test(V.tard)&&/ne répond pas/.test(V.absent)&&V.eteint.trim()==='','retard : '+JSON.stringify([V.tard,V.absent,V.eteint]));
 ok(V.n===3&&!V.balise&&V.plie&&V.ordre&&/Ça se répète/.test(V.av)&&!/Quatre/.test(V.av)&&!/toujours compliqué/.test(V.av)&&/toujours compliqué/.test(V.source),'avant ta vidéo : '+JSON.stringify(V));
-ok(V.luApres&&!/data-b="81"/.test(V.signe2),'analyse vue pas marquée');await deb(p,'avant ta vidéo');await p.screenshot({path:OUT+'/ia-avant.png'});await p.evaluate(()=>document.getElementById('essai-6').remove())}
+ok(V.luApres&&!/data-b="81"/.test(V.signe2),'analyse vue pas marquée');await deb(p,'avant ta vidéo');await p.screenshot({path:OUT+'/ia-avant.png'});await p.evaluate(()=>document.getElementById('essai-6').remove())
+/* la notification ouvre l'analyse de la bonne semaine, pas le bilan le plus récent */
+await p.evaluate(()=>{DB.bilans=[[81,'2026-12-21'],[82,'2026-12-14'],[83,'2026-12-28']].map(z=>({id:z[0],email:'x@exemple.com',semaine_du:z[1],cree_le:new Date().toISOString(),traite_le:null}));window._o=[];window._a=iaVersAn;iaVersAn=(e,i)=>_o.push([e,i]);location.hash='#eleve-x@exemple.com:analyse'});await p.waitForTimeout(1500);const O6=await p.evaluate(()=>{iaVersAn=_a;return JSON.stringify([_o,location.hash])});ok(O6==='[[["x@exemple.com",82]],"#coach-eleves"]','notification : '+O6)}
 /* le retour à la liste, puis l'app rouverte : la clé est restée, la page ne peut pas l'exporter */
 await p.screenshot({path:OUT+'/ia-liste.png'});
 const D=await p.evaluate(()=>JSON.stringify(DB));await p.close();const p2=await page();await p2.evaluate(D=>{window.DB=JSON.parse(D)},D);await p2.click('header.top .ia-b');await p2.waitForTimeout(400);await p2.click('button[data-ia=fil]');ok(/6 jours sur 7/.test(await lis(p2)),'clé perdue à la réouverture');
