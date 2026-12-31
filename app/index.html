@@ -6433,7 +6433,7 @@ function suiviDessine(){sbEcoute();assEleve();if(!JB_C&&MOI.role==='eleve'){JB_C
     var corps=sec==='entrainement'?(csCours()&&!CS.mini?prog.replace('<div class="card" id="su-prog">','<div class="card" id="su-prog" hidden>'):prog)+carnet+mvHtml(ex)/* v370 (audit n° 4, go Leni 18/12) : le programme du jour et « Commencer » d'abord, le carnet replié dessous */:sec==='nutrition'?(pn?'':nut)+nutJour.replace('id="su-nj"','id="su-nj" hidden')+'<div id="ja" class="card"><p class="soft">Chargement…</p></div>':sec==='bilan'?poids+jour+bil+PCB+mbHtml(blT)+pgrHtml(me,SLx,nPrev):poids+jour+carnet+bil+PCB+pgrHtml(me,SLx,nPrev)+prog+nut+nutJour;
     if(r[1].error&&pg.length&&(sec==='nutrition'||sec==='entrainement'))corps='<p class="soft hl-n">Pas de réseau : '+(sec==='nutrition'?'ton dernier plan':'ton dernier programme')+', gardé sur ce téléphone.</p>'+corps;
     corps=rgFiltre(corps);
-    box.innerHTML=corps;
+    box.innerHTML=corps;bilAlerte(bl);
     if(sec==='nutrition'){JA.pn=pn||null;jaRendu()}
     CS.pe=pe||null;CS.SL=SLx;iuPose(sec,{pe:pe,pn:pn,SL:SLx,ex:ex,bil:(jbOk||jbRet)&&!fait&&!BDm});bdCarte(sec);csEnvoie();csSrvReprend();csReposMaj();if(sec==='entrainement')rg96Eleve(em);var md0=$('#su-body .su-mode');if(md0&&csCours())md0.hidden=true;
     bilRange();bilBrRemet();suReste();if(sec==='bilan')finPose(me,SLx,bl);pqEnvoie();if(sec!=='nutrition'&&pn)jaAvance92()};
@@ -7609,6 +7609,26 @@ function exSigne(root){var l=$$('video[data-exv],img[data-anv]',root||document).
   sb.storage.from('bilan-photos').createSignedUrls(l.map(function(v){return v.getAttribute('data-exv')||v.getAttribute('data-anv')}),3600).then(function(r){var U=(r&&r.data)||[];l.forEach(function(v,i){if(U[i]&&U[i].signedUrl)v.src=U[i].signedUrl})},function(){})}
 document.addEventListener('toggle',function(e){if(e.target&&e.target.open&&e.target.querySelector&&e.target.querySelector('video[data-exv],img[data-anv]'))exSigne(e.target)},true);
 var EXS_T=null;try{new MutationObserver(function(){clearTimeout(EXS_T);EXS_T=setTimeout(function(){if(document.querySelector('video[data-exv]:not([src]),img[data-anv]:not([src])'))exSigne()},250)}).observe(document.body,{childList:true,subtree:true})}catch(e){}
+/* v560 (Leni 31/12 : « quand il appuie sur le bouton pour envoyer son bilan, mettre bilan incomplet, ce qui manque, est-ce qu'il l'envoie quand même ? […] un petit commentaire ») : même liste que le bouton du coach (« Bilan incomplet ») */
+var BIL_INC_DEPUIS='2027-01-01';
+function bilPhotosManque(L){if(!L.length)return ['tes photos'];var V=[['de face',/face|^fdb|^front/],['de dos',/dos|^back|^bdb/],['de profil',/profil|side/]].filter(function(v){return !L.some(function(id){return v[1].test(id)})}).map(function(v){return v[0]});return V.length?['ta photo '+V.join(', ')]:[]}
+function bilManques(bd,pn5,mens){var m=[],n=0,taille=false;
+  $$('#su-form [data-sq]').forEach(function(l){var t=l.getAttribute('data-t');if(t==='mens'){if(!mens&&!l.getAttribute('data-opt'))taille=true;return}if(l.getAttribute('data-opt')||t==='f')return;var q=($('span',l)||{}).textContent||'';if(/\((photo|vidéo)\)|\(facultatif\)|digestion|faim|satiété|fc repos|question pour|libido|nourriture|courbatur/i.test(q))return;var v=t==='n5'?$('.on',l):($('input,textarea',l).value||'').trim();if(!v)n++});
+  if(n)m.push(n+' réponse'+(n>1?'s':''));
+  if(taille)m.push('tes mensurations');
+  if(bd){if(bd.q.indexOf('ph')>=0&&!pn5)m.push('tes photos')}
+  else if(!bmMoi()&&!ph528(MOI.eleve,phSem())&&$('#su-phb'))m=m.concat(bilPhotosManque(Object.keys(PH).filter(function(k){return PH[k]&&PH[k].chemin})));
+  return m}
+function bilIncomplet(mq,eb){var d=document.createElement('dialog');d.className='iu-pop';d.id='bil-inc';
+  d.innerHTML='<h3 style="margin:0 0 8px">Bilan incomplet</h3><p style="margin:0">Il manque :</p><ul style="margin:6px 0 12px;padding-left:20px">'+mq.map(function(t){return '<li>'+esc(t.charAt(0).toUpperCase()+t.slice(1))+'</li>'}).join('')+'</ul><button type="button" class="btn block plein" data-bi="fin">Compléter mon bilan</button><label for="bil-inc-q" style="display:block;margin:16px 0 6px;font-size:14px">Tu envoies quand même ? Dis pourquoi (facultatif)</label><textarea id="bil-inc-q" maxlength="300" style="width:100%;box-sizing:border-box;min-height:64px"></textarea><button type="button" class="btn ghost block" data-bi="envoi" style="margin-top:8px">Envoyer quand même</button>';
+  document.body.appendChild(d);d.addEventListener('close',function(){d.remove()});
+  d.addEventListener('click',function(e){var b=e.target.closest('[data-bi]');if(!b)return;var q=($('textarea',d).value||'').replace(/\s+/g,' ').trim(),go=b.getAttribute('data-bi')==='envoi';d.close();if(go&&eb.isConnected){eb.dataset.sur=1;if(q)eb.dataset.pq=q;eb.click()}});
+  d.showModal()}
+/* bilan envoyé sans ses photos et sans explication : une alerte, avec de quoi les ajouter ; elle disparaît quand elles sont là ou quand Leni a traité */
+function bilAlerte(bl){if(!sb||bmMoi())return;var b=(bl||[]).filter(function(x){return x.semaine_du>=BIL_SEM&&!x.traite_le&&String(x.cree_le||'')>=BIL_INC_DEPUIS})[0];if(!b||/^Pourquoi incomplet/m.test(b.ressenti||'')||ph528(MOI.eleve,b.semaine_du))return;
+  sb.from('photos_bilan').select('pose').eq('email',MOI.email).eq('semaine_du',b.semaine_du).then(function(r){if(!r||r.error)return;var m=bilPhotosManque((r.data||[]).map(function(p){return p.pose})),box=$('#su-body');if(!m.length||!box||$('#bil-al')||$('#su-phb'))return;
+    var c=document.createElement('div');c.className='card';c.id='bil-al';c.innerHTML='<div class="eyebrow">Ton bilan est incomplet</div><p style="margin:6px 0 10px">Il manque '+esc(m.join(' et '))+'. Ajoute ça dès que possible, Leni en a besoin pour te répondre.</p><button type="button" class="btn small plein" data-bal>Ajouter mes photos</button>';
+    box.insertBefore(c,box.firstChild);$('[data-bal]',c).addEventListener('click',function(){this.remove();var z=document.createElement('div');z.id='su-phb';z.innerHTML=phBloc();c.appendChild(z);phCharge()})},function(){})}
 $('#su-body').addEventListener('click',function(e){
   var rcb=e.target.closest('[data-rc]');if(rcb){rcAction(rcb.getAttribute('data-rc'),rcb);return}
   var rcm=e.target.closest('[data-rcm]');if(rcm){$$('[data-rcm]',rcm.parentNode).forEach(function(x){x.classList.toggle('on',x===rcm);x.setAttribute('aria-pressed',String(x===rcm))});return}
@@ -7633,7 +7653,7 @@ $('#su-body').addEventListener('click',function(e){
     if(ph5&&Object.keys(PH).some(function(k){return PH[k].envoi})){toast('Une photo part encore, attends un instant');return}
     if(!rep.length&&!ml&&!pn5){toast(ph5?'Ajoute au moins une photo':'Remplis au moins une réponse');return}
     /* un bilan envoyé ne se modifie plus : s'il reste des réponses, un deuxième toucher confirme */
-    var eb=e.target,rs=/^Il te reste (.+?) à remplir/.exec(($('#su-reste')||{}).textContent||'');if(ph5&&!pn5)rs=['',rs?rs[1]+' et tes photos':'tes photos'];if(bd)rep.unshift('Bilan demandé : '+bdTxt(BD.j)+', '+bdQuoi(bd));if(rs&&!eb.dataset.sur){eb.dataset.sur=1;eb.textContent='Il reste '+rs[1]+' : touche encore pour envoyer';setTimeout(function(){if(eb.isConnected){delete eb.dataset.sur;eb.textContent='Envoyer mon bilan à Leni'}},5000);return}o.ressenti=rep.join('\n');if(!SCH.cycle){delete o.libido;delete o.rapport_alim}/* colonnes créées avec la table du cycle ; sans elles, tout le bilan était refusé */
+    var eb=e.target,rs=/^Il te reste (.+?) à remplir/.exec(($('#su-reste')||{}).textContent||'');if(ph5&&!pn5)rs=['',rs?rs[1]+' et tes photos':'tes photos'];if(bd)rep.unshift('Bilan demandé : '+bdTxt(BD.j)+', '+bdQuoi(bd));var mq=eb.dataset.sur?[]:bilManques(bd,pn5,MENS);if(mq.length){bilIncomplet(mq,eb);return}if(eb.dataset.pq)rep.push('Pourquoi incomplet : '+eb.dataset.pq);delete eb.dataset.sur;delete eb.dataset.pq;o.ressenti=rep.join('\n');if(!SCH.cycle){delete o.libido;delete o.rapport_alim}/* colonnes créées avec la table du cycle ; sans elles, tout le bilan était refusé */
     var rat5=rat537();sb.from('bilans').insert(o).then(function(r){toast(r&&r.error?'Erreur, réessaie':'Bilan envoyé à Leni');if(!(r&&r.error)){if(rat5){store(rat537Cle(),'');SU_C=null}SU_ML={s:{},d:'',f:0};bilBrEfface();if(bd){BD.r[bdCle(BD.j)]=1;BD.j=null;PH={};SU_C=null;IU.bilan='auj'}else if(!rat5)BADGE.bil=true;badgesMaj();if(MENS)menEcrit(MENS,rat5?jPlus(rat5,6):null);suiviRendu()}})}});
 
 /* ===== Retours de Leni du 28/11 sur le jour de bilan ===== */
@@ -7926,12 +7946,13 @@ function biCompare(x,b){return coPhotos(x).replace('<details class="co-et"','<de
 function biPhotosCharge(x,b){if(!sb||!sb.storage||!sb.storage.from)return;var sem=b.semaine_du;
   sb.from('photos_bilan').select('pose,chemin,semaine_du').eq('email',x.email).eq('semaine_du',sem).then(function(r){var L=((r&&r.data)||[]).filter(function(p){return p.chemin});if(!L.length)return;var d519=$('#co-bilan .ph519');if(d519){d519.open=true;d519.classList.add('ok')}
     sb.storage.from('bilan-photos').createSignedUrls(L.map(function(p){return p.chemin}),3600).then(function(u){var U=(u&&u.data)||[];L.forEach(function(p,i){var f=$('#co-bilan [data-bph="'+p.pose+'"] .bi-phi');if(!f||!U[i]||!U[i].signedUrl)return;f.classList.add('ok');f.querySelector('.bi-phv').innerHTML='<img src="'+esc(U[i].signedUrl)+'" alt="Photo '+esc(poseNom(p.pose))+'" data-mg-zoom>'})},function(){})},function(){})}
+function biIncomplet(x,b){var q=/^Pourquoi incomplet : (.*)$/m.exec(String(b.ressenti||'')),m=[];try{m=jb555Manque(x,b)}catch(e){}return m.length||q?'<p class="bi-inc" style="margin:8px 0;padding:10px 12px;border:1px solid #E8B48A;border-radius:12px"><b>Bilan incomplet</b>'+(m.length?' : '+esc(m.join(', ')):'')+(q?'<br>Son explication : « '+esc(q[1])+' »':'')+'</p>':''}
 function biPage(x,b){var p=progression(x),nAc=(x._ex||[]).filter(function(e){return !e.corrige_le}),exs=nAc.filter(function(e){return !/^posing/i.test(e.exercice)}),pos=nAc.filter(function(e){return /^posing/i.test(e.exercice)});
   var cor=function(e){return '<div class="su-ex an-it" style="padding:6px 0"><b style="font-size:13px">'+esc(e.exercice)+'</b> <small class="soft">'+jourCourt(e.cree_le)+(e.note?' · « '+esc(e.note)+' »':'')+'</small>'+exVid(e)+anBloc(e,1)+'<div class="row"><input type="text" data-bxc="'+e.id+'" placeholder="Ta correction en une phrase" aria-label="Correction"><button class="btn ghost small" type="button" data-bxs="'+e.id+'">Envoyer</button></div></div>'};
   var pe=(x._pg||[]).filter(function(q){return q.type==='entrainement'})[0];
   return '<div class="bi"><div class="bi-h"><b>'+esc(x.prenom)+(x.test?' <span class="pa-s">faux élève</span>':'')+'</b><small>'+(x._sem?'S'+x._sem+' · ':'')+'semaine du '+jourCourt(b.semaine_du)+'</small></div>'+
     '<section class="bi-c bi-ctx">'+prepaLigne(x)+contexte(x)+pbAvant(x,b)+(b.traite_le?'':acHtml(b))+'</section>'+
-    biCarte(1,'Ses réponses au bilan',biTextes(b,x)+(function(n){return n?'<p class="bi-st">Ses notes du bilan</p>'+n:''})(biNotes(x,b))+dzCoach(b,x)+mlCoach(b,x)+adherence(x)+complements(x))+
+    (b.traite_le?'':biIncomplet(x,b))+biCarte(1,'Ses réponses au bilan',biTextes(b,x)+(function(n){return n?'<p class="bi-st">Ses notes du bilan</p>'+n:''})(biNotes(x,b))+dzCoach(b,x)+mlCoach(b,x)+adherence(x)+complements(x))+
     biCarte(2,'Photos',biPhotos(x,b))+
     biCarte(3,'Poids de la semaine',biPoids(x,b))+
     /* v228 (Leni 08/12 : « un seul graphique où c'est moi qui décide de mettre tout ») : poids, tonnage, calories… se cochent dans le même graphique */biCarte(4,'Courbes',((x._cy||[]).length?cyCoach(x):'')+(graphe(x,x.email)||'<p class="soft bi-vide">Aucune donnée de suivi sur la période.</p>'),'bi-gr')+
