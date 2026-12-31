@@ -5401,7 +5401,7 @@ function muscles(v){return String(v||'').split(/\s*(?:,|\/|\+|;|\bet\b)\s*/i).ma
 function musc(e){return e.m?'<div class="pg-mu">'+esc(e.m)+(e.mi?' · indirect : '+esc(e.mi):'')+'</div>':''}
 function ssWrap(l,fn){var o='',i=0;while(i<l.length){var g=[l[i]];while(l[i].ss&&i+1<l.length){i++;g.push(l[i])}i++;o+=g.length>1?'<div class="pg-ss"><span class="pg-ss-l">SUPERSET</span><div>'+g.map(fn).join('')+'</div></div>':fn(g[0])}return o}
 /* Volume par semaine et par muscle : direct = 1 série, indirect = ½ en attendant la règle du fil science */
-/* v559 : une séance prévue deux jours (« Upper », lundi et jeudi) compte deux fois dans la semaine */
+/* v560 : une séance prévue deux jours (« Upper », lundi et jeudi) compte deux fois dans la semaine */
 function pgRep(J){return (J||[]).reduce(function(a,j){for(var n=Math.max(1,pgJw(j).length);n--;)a.push(j);return a},[])}
 function volMuscle(jours){var V={};(jours||[]).forEach(function(j){(j.exos||[]).forEach(function(e){var n=nbSeries(e.s);if(!n)return;muscles(e.m).forEach(function(m){var k=m.toLowerCase();V[k]=V[k]||{n:m,d:0,i:0};V[k].d+=n});muscles(e.mi).forEach(function(m){var k=m.toLowerCase();V[k]=V[k]||{n:m,d:0,i:0};V[k].i+=n/2})})});return V}
 /* Corps coloré selon les séries par semaine (Leni 30/11) : même dessin que les douleurs, plus c'est foncé, plus il y a de volume */
