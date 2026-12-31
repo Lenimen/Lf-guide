@@ -1275,6 +1275,40 @@ for(const W of [390,1280]){const p=await b.newPage({viewport:{width:W,height:900
     await m.evaluate(cl=>{document.body.classList.toggle('clair',!!cl);location.hash='#coach-eleves';route()},cl);await m.waitForTimeout(1200);
     const r=await m.evaluate(()=>{const o=[];document.querySelectorAll('#el396 [data-el]').forEach(d=>d.open=true);if(document.documentElement.scrollWidth>innerWidth+1)o.push('la liste déborde sur téléphone');document.querySelectorAll('#el396 *').forEach(e=>{const r=e.getBoundingClientRect();if(r.width&&r.right>innerWidth+1)o.push('dépasse : '+e.className)});return o.slice(0,4)});o.push(...r);await m.close()}
   if(o.length){pb++;log('✗ v396 : '+o.join(' ; '))}else log('✓ v396 : Mes élèves en une ligne par élève (ordre, filtres, recherche, tâches, vu, boutons, téléphone)')}
+/* v555 (Leni 31/12) : Mes élèves triés par jour de bilan (à traiter, pas reçu, ce qui manque), sans montrer une réponse */
+for(const W of [390,1280]){const p=await b.newPage({viewport:{width:W,height:844}});const o=[];p.on('pageerror',e=>o.push('erreur '+e.message));
+  await p.goto('http://localhost:'+PORT+'/');await p.waitForTimeout(700);
+  await p.evaluate(([contenus,eleves,fx])=>{window.LF_TOUT_COACH=0;window.sb=eval('('+fx+')')(contenus,eleves);sb=window.sb;MOI.role='coach';QE_ETAT='fini';MOI.email='x@exemple.com';document.body.dataset.role='coach';if(window.appliquerRole)appliquerRole()},[contenus,ELEVES,faux.toString()]);
+  await p.evaluate(()=>{location.hash='#coach-eleves';route()});await p.waitForTimeout(1500);
+  o.push(...await p.evaluate(async()=>{const o=[],q=s=>document.querySelector(s),qa=s=>[...document.querySelectorAll(s)],w=n=>new Promise(r=>setTimeout(r,n)),x=CO.l.find(y=>y.email==='b@exemple.com'),d=jb555Jour(3),
+      n=(e,nom,p2)=>Object.assign({},x,{email:e,prenom:nom,moi:false,reglages:{},_bi:[],_ex:[],_rm:[],_re:[],_mi:[],_sl:[],_sj:[],_me:[],_act:Date.now(),_foBloque:false,actif:true,test:false,bascule:true,date_debut:jPlus(d,-60),_jb:3},p2),
+      bil=(j,p2)=>Object.assign({id:Math.random(),semaine_du:semDe(j),cree_le:j+'T18:00:00',traite_le:null,ressenti:'Poids moyen de la semaine (kg) : 70\nCe qui a été dur cette semaine : SECRET',poids:70,sommeil:4},p2);
+    RG_MOD=[{questions:['Poids moyen de la semaine (kg)','Sommeil (1-5)','Énergie (1-5)','Ce qui a été dur cette semaine','Une question pour Leni','Photos face, dos, profil (photo)']}];JB555.ph={};JB555.ph['r@x|'+semDe(d)]=['face','dos'];JB555.lu=Date.now();JB555.ch=1;
+    CO.l=[n('f@x','Fait',{_bi:[bil(d,{traite_le:d+'T20:00:00'})]}),n('h@x','Hors',{bascule:false}),n('p@x','Pasrecu',{}),n('r@x','Recu',{_bi:[bil(d)]}),n('v@x','Vieux',{_bi:[bil(jPlus(d,1>0?0:0),{semaine_du:semDe(jPlus(d,-7)),traite_le:null,ressenti:'Entraînement : ok',poids:null,sommeil:null})]}),n('s@x','Sunday',{_jb:0}),n('n@x','Nouveau',{date_debut:jPlus(d,10)})];
+    el396Rendu();q('#el396-c [data-el-c="jb3"]').click();
+    const L=qa('#el396 [data-el]').map(e=>e.dataset.el),T=e=>q('#el396 [data-el="'+e+'"] summary').textContent.replace(/\s+/g,' ');
+    if(L.indexOf('s@x')>=0)o.push('un élève du dimanche est dans le groupe du mercredi');if(L.slice(0,2).sort().join()!=='r@x,v@x')o.push('à traiter pas en tête : '+L);if(L[L.length-1]!=='n@x'||L[L.length-2]!=='f@x')o.push('ordre : '+L);
+    if(!/Ouvrir le bilan/.test(T('r@x'))||!/1 réponse vide/.test(T('r@x'))||!/photo profil absente/.test(T('r@x')))o.push('ce qui manque : '+T('r@x'));
+    if(!/rangé semaine du/.test(T('v@x'))||/réponse/.test(T('v@x'))||!/aucune photo/.test(T('v@x')))o.push('bilan repris ou autre semaine : '+T('v@x'));
+    if(!q('#el396 [data-el="r@x"] summary [data-el-o="bilan"]'))o.push('pas de bouton Ouvrir le bilan');
+    if(!/Traité/.test(T('f@x')))o.push('traité : '+T('f@x'));if(!/Hors app/.test(T('h@x')))o.push('hors app : '+T('h@x'));if(!/Pas reçu|Attendu aujourd/.test(T('p@x')))o.push('pas reçu : '+T('p@x'));if(!/Pas commencé/.test(T('n@x')))o.push('pas commencé : '+T('n@x'));
+    if(!/2 à traiter/.test((q('#el396 .jb555')||{}).textContent||''))o.push('résumé du groupe absent');if(q('#el396').textContent.indexOf('SECRET')>=0)o.push('une réponse d\'élève est affichée');
+    if(document.documentElement.scrollWidth>innerWidth+1)o.push('la page déborde');return o}));
+  await p.screenshot({path:path.join(OUT,'v555-mercredi-'+W+'.png'),fullPage:false});
+  await p.close();if(o.length){pb++;log('✗ v555 '+W+' : '+[...new Set(o)].join(' ; '))}else log('✓ v555 '+W+' : élèves triés par jour de bilan')}
+/* v555 : un bilan classé sans retour n'envoie rien, et l'élève ne lit « en vidéo » que s'il y a une vidéo */
+{const p=await b.newPage({viewport:{width:390,height:844}});const o=[];p.on('pageerror',e=>o.push('erreur '+e.message));
+  await p.goto('http://localhost:'+PORT+'/');await p.waitForTimeout(700);
+  await p.evaluate(([contenus,eleves,fx])=>{window.LF_TOUT_COACH=0;window.sb=eval('('+fx+')')(contenus,eleves);sb=window.sb;MOI.role='coach';QE_ETAT='fini';MOI.email='x@exemple.com';document.body.dataset.role='coach';if(window.appliquerRole)appliquerRole()},[contenus,ELEVES,faux.toString()]);
+  await p.evaluate(()=>{location.hash='#coach-eleves';route()});await p.waitForTimeout(1500);
+  o.push(...await p.evaluate(async()=>{const o=[],w=n=>new Promise(r=>setTimeout(r,n)),q=s=>document.querySelector(s);
+    const ecrit=[],f0=sb.from;sb.from=t=>{const z=f0(t),u=z.update;z.update=v=>{ecrit.push([t,v]);return u(v)};const i=z.insert;z.insert=v=>{ecrit.push([t,v]);return i(v)};return z};
+    const s=q('#el396 [data-el="b@exemple.com"] summary [data-el-o="bilan"]');if(!s)return ['pas de bilan à ouvrir'];s.click();await w(900);
+    const bt=q('#co-bilan [data-bcl]');if(!bt)return ['bouton « Classer sans retour » absent'];ecrit.length=0;bt.click();await w(100);if(ecrit.length)o.push('classé au premier toucher');bt.click();await w(500);
+    const u=ecrit.filter(e=>e[0]==='bilans');if(u.length!==1||Object.keys(u[0][1]).join()!=='traite_le')o.push('écriture : '+JSON.stringify(u));if(ecrit.some(e=>e[0]==='messages'))o.push('un message est parti');
+    const mv=(p2)=>{const h=mbHtml([Object.assign({id:1,semaine_du:'2026-12-21',traite_le:'2026-12-28T10:00:00'},p2)]);return h};
+    if(typeof mbHtml==='function'){if(/en vidéo/.test(mv({})))o.push('« en vidéo » sans vidéo');if(!/en vidéo/.test(mv({retour_url:'https://www.loom.com/share/x'})))o.push('vidéo non signalée')}else o.push('mbHtml absente');return o}));
+  await p.close();if(o.length){pb++;log('✗ v555 classer : '+[...new Set(o)].join(' ; '))}else log('✓ v555 classer : sans message, « en vidéo » seulement avec une vidéo')}
 /* v397 : zoom de la Timeline, phases passées, Ma prépa lit la Timeline */
 {const p=await b.newPage({viewport:{width:1440,height:900}});const o=[];p.on('pageerror',e=>o.push('erreur '+e.message));
   await p.goto('http://localhost:'+PORT+'/');await p.waitForTimeout(700);
@@ -1358,7 +1392,7 @@ for(const W of [390,1280]){const p=await b.newPage({viewport:{width:W,height:900
   await p.close();if(o.length){pb++;log('✗ v400 : '+o.join(' ; '))}else log('✓ v400 : pause posée par l\'élève, quota de 4 semaines, annulation, ancienne demande acceptée, fin du suivi décalée')}
 /* v469 : semaine allégée, malade dans le bilan, corrections de posing d'avant */
 {const p=await b.newPage({viewport:{width:390,height:844}});const o=[];p.on('pageerror',e=>o.push('erreur '+e.message));
-  await p.goto('http://localhost:'+PORT+'/');await p.waitForTimeout(700);
+  /* jour fixé (un mercredi) : ce contrôle échouait selon le jour de la semaine */await p.clock.setFixedTime(new Date('2026-12-23T12:00:00'));await p.goto('http://localhost:'+PORT+'/');await p.waitForTimeout(700);
   await p.evaluate(([contenus,eleves,fx])=>{window.LF_TOUT_COACH=0;window.sb=eval('('+fx+')')(contenus,eleves);sb=window.sb;const f0=sb.from;window._w=[];sb.from=n=>{const q=f0.call(sb,n);if(['bilans','eleves','notifs'].indexOf(n)<0)return q;const i0=q.insert,u0=q.update;q.insert=v=>{_w.push([n,'insert',v]);return i0?i0.call(q,v):q};q.update=v=>{_w.push([n,'update',v]);return u0?u0.call(q,v):q};return q};
     MOI.role='eleve';QE_ETAT='fini';MOI.email='b@exemple.com';MOI.eleve={prenom:'Test',date_debut:jourLocal(-60),duree_sem:26,test:true,bascule:true,reglages:{alleges:[{du:jourLocal(-2),au:jourLocal(4)}]}};document.body.dataset.role='eleve';if(window.appliquerRole)appliquerRole();location.hash='#suivi-entrainement';route()},[contenus,ELEVES,faux.toString()]);await p.waitForTimeout(1100);
   o.push(...await p.evaluate(()=>{const o=[],x=MOI.eleve,e=alExo({n:'A',s:'3',r:'10 / 8 / 6',rep:"3' / 2' / 2'",rirs:['1','0','0'],int:'Échec'});
@@ -1381,7 +1415,7 @@ for(const W of [390,1280]){const p=await b.newPage({viewport:{width:W,height:900
   await p.close();if(o.length){pb++;log('✗ v469 : '+o.join(' ; '))}else log('✓ v469 : semaine allégée, malade dans le bilan, corrections de posing d\'avant')}
 /* v470 : une correction de posing par pose, qui évolue ; l'élève la voit avec sa photo d'avant (Leni 23/12) */
 {const p=await b.newPage({viewport:{width:390,height:844}});const o=[];p.on('pageerror',e=>o.push('erreur '+e.message));
-  await p.goto('http://localhost:'+PORT+'/');await p.waitForTimeout(700);
+  /* jour fixé (un mercredi) : ce contrôle échouait selon le jour de la semaine */await p.clock.setFixedTime(new Date('2026-12-23T12:00:00'));await p.goto('http://localhost:'+PORT+'/');await p.waitForTimeout(700);
   await p.evaluate(([contenus,eleves,fx])=>{window.LF_TOUT_COACH=0;window.sb=eval('('+fx+')')(contenus,eleves);sb=window.sb;
     MOI.role='eleve';QE_ETAT='fini';MOI.email='b@exemple.com';MOI.eleve={prenom:'Test',date_debut:jourLocal(-60),duree_sem:26,test:true,bascule:true,categories:['cp'],reglages:{}};document.body.dataset.role='eleve';if(window.appliquerRole)appliquerRole();location.hash='#suivi';route()},[contenus,ELEVES,faux.toString()]);await p.waitForTimeout(1300);
   o.push(...await p.evaluate(async()=>{const o=[],w=n=>new Promise(r=>setTimeout(r,n)),im=c=>'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="300" height="400"><rect width="300" height="400" fill="'+c+'"/></svg>'),R=(id,p,j,t)=>({id,mesure:p,jour:j,texte:t,actif:true}),a=jPlus(phSem(),-7),b=jPlus(phSem(),-14);
@@ -3110,7 +3144,7 @@ for(const [W,cl] of [[390,0],[320,1]]){const p=await b.newPage({viewport:{width:
   await p.waitForTimeout(2400);await cap('carte');
   try{await p.locator('.bd529-c button').first().click({timeout:4000});await p.waitForTimeout(900);await ev(()=>{const o=[];if(!bdPump())o.push('bilan pump pas ouvert');if(![...document.querySelectorAll('.ph7>span')].some(z=>z.textContent==='Photos pump'))o.push('titre des photos');const a=phAvant('mp-face');if(!a||!phPompe(a.chemin))o.push('photo d\'avant : '+JSON.stringify(a));document.querySelector('#su-form').scrollIntoView();return o});await cap('form');
     await p.evaluate(()=>phVoir('mp-face'));await p.locator('[data-php]').first().setInputFiles({name:'a.jpg',mimeType:'image/jpeg',buffer:Buffer.from('x')},{timeout:4000});await p.waitForTimeout(400);await ev(()=>{const f=UP.filter(x=>x[0]==='fichier')[0],l=UP.filter(x=>x[0]==='photos_bilan')[0];document.querySelectorAll('.ph-ov').forEach(x=>x.remove());return f&&/\/pump-mp-face-/.test(f[1])&&l&&l[1].semaine_du==='2027-01-05'?[]:['fichier : '+JSON.stringify([f,l])]});
-    await p.locator('#su-envoi').click({timeout:4000});await p.waitForTimeout(900);if(!await p.evaluate(()=>BI.length))await p.locator('#su-envoi').click({timeout:4000});await p.waitForTimeout(900);await ev(()=>{const o=[];if(BI.length!==1||BI[0].semaine_du!=='2027-01-05')o.push('envoi : '+JSON.stringify(BI));BD.j='';if(bdMiennes().length)o.push('la semaine suivante s\'affiche déjà : '+JSON.stringify(bdMiennes()));if(bdOcc(MOI.eleve.reglages,'2027-01-12','2027-01-12').length!==1)o.push('semaine suivante perdue');return o});
+    await p.locator('#su-envoi').click({timeout:4000});await p.waitForTimeout(900);if(!await p.evaluate(()=>BI.length))await p.locator('#su-envoi').click({timeout:4000});await p.waitForTimeout(900);await ev(()=>{const o=[];if(BI.length!==1||BI[0].semaine_du!=='2027-01-05')o.push('envoi : '+JSON.stringify(BI));BD.j='';if(bdMiennes().length)o.push('la semaine suivante s\'affiche déjà : '+JSON.stringify(bdMiennes()));if(bdOcc(MOI.eleve.reglages,'2027-01-12','2027-01-12').length!==1)o.push('semaine suivante perdue');const G=MOI.eleve.reglages,H=BD.r;BD.r={};MOI.eleve.reglages={demandes:[{j:jPlus(jourLocal(),6),q:['ph'],p:1,h:1}]};if(bdMiennes().length)o.push('v558 : la première demande de chaque semaine s\'affiche trop tôt');MOI.eleve.reglages={demandes:[{j:jPlus(jourLocal(),1),q:['ph'],p:1,h:1}]};if(bdMiennes().length!==1)o.push('v558 : la carte manque la veille');MOI.eleve.reglages=G;BD.r=H;return o});
   }catch(e){o.push('arrêt : '+String(e.message).split('\n')[0])}
   await ev(async()=>{const o=[],w=n=>new Promise(r=>setTimeout(r,n)),q=s=>document.querySelector(s),ex=n=>({n:n,s:'3',r:'8',series:[{kg:null,reps:null,ok:false}]});csEcrit(CS_K,{email:'z@exemple.com',seance:'Upper',jour:jourLocal(),heure:'12:00',debut:Date.now(),exos:[ex('Rowing - Machine'),ex('Pec deck - Machine')]});CC.d=null;CC.ch=false;location.hash='#suivi-entrainement';route();await w(900);csRendu();await w(500);
     const b=q('[data-ft=h]');if(!b||!/^Plans hors programme · 2/.test(b.textContent.trim()))return o.concat('bouton hors programme : '+(b&&b.textContent));const L=ftHors(csCours()).map(i=>i.id).join();if(L!=='a,b')o.push('plans : '+L);const c=csCours();if(ftHors(Object.assign({},c,{seance:'Pull'})).map(i=>i.id).join()!=='a'||ftHorsT({seance:'Pull',exos:[]})!=='Plans pull hors programme'||ftHors(Object.assign({},c,{seance:'Legs'})).map(i=>i.id).join()!=='c')o.push('tri par séance');if(b.getBoundingClientRect().height<44)o.push('bouton trop petit');b.scrollIntoView({block:'center'});if(document.documentElement.scrollWidth>innerWidth+1)o.push('déborde');return o});
@@ -3502,6 +3536,46 @@ for(const [W,cl] of [[390,1],[390,0],[320,0]]){const p=await b.newPage({viewport
     const u=W.find(x=>x[0]==='eleves');if(!u||u[1].reglages.x!==1||u[1].reglages.demande_adresse.rue!=='Rue du Test 8')o.push('coach : écrit '+JSON.stringify(W));if(!W.some(x=>x[1]==='suppr'))o.push('coach : ancienne réponse gardée');if(!/pas encore remplie/.test(n.textContent))o.push('coach : état '+n.textContent);
     FC410.l[0].adresse='Rue du Test 8, 4000 Liège, Belgique';fc410Pose();if(bt())o.push('coach : bouton sur une adresse complète');n.remove();return o}));
   await p.close();if(o.length){pb++;log('✗ v551 adresse '+S+' : '+[...new Set(o)].join(' ; '))}else log('✓ v551 adresse '+S+' : demandée dans l\'app, questionnaire et bouton coach')}
+/* v556 (Leni 31/12, capture des dernières séances : « illisible. Au pire, on met juste le bouton modifier la séance ») : une ligne par séance, et la modifier ne perd rien */
+for(const [W,th] of [[390,'sombre'],[320,'clair']]){const p=await b.newPage({viewport:{width:W,height:844}}),o=[];p.on('pageerror',e=>o.push('erreur '+e.message));await p.goto('http://localhost:'+PORT+'/');await p.waitForTimeout(600);
+  try{
+  await p.evaluate(([fx,c,e,th])=>{localStorage.clear();store('lf-theme',th);window.LF_TOUT_COACH=0;const em='b@exemple.com',F=eval('('+fx+')')(c,e);window.EC553=[];
+    const S=(kg,n)=>Array.from({length:n},()=>({kg,reps:8,rir:0})),R=(id,jour,seance,ex,groupe,note,series)=>({id,jour,seance,exercice:ex,groupe,series,note,lieu:'Jemeppe',reglage:'Poignée neutre',programme_id:7,cree_le:jour+'T19:00:00Z'});
+    let L=[R(12,jourLocal(),'Push','Développé incliné prise neutre - Machine','Pectoraux','⇄ Superset avec « Pec deck - Machine » · Repos courts',S(64,2)),R(13,jourLocal(),'Push','Pec deck - Machine','Pectoraux','↺ Remplace « Écarté poulie »',S(93,3)),R(11,jourLocal(),'Push','Pushdown - Poulie','Triceps','Sans cuff',[{kg:13.5,reps:6,cote:'G',c:'épaule'},{kg:13.5,reps:5,cote:'D'}]),R(5,jourLocal(-2),'Legs A','Presse','Quadriceps',null,S(200,3))];
+    const PG={id:9,nom:'PPL',type:'entrainement',actif:true,version:1,email:em,contenu:{jours:[{nom:'Push',exos:[{n:'Pushdown - Poulie',s:'3',r:'8'}]},{nom:'Legs A',exos:[{n:'Presse',s:'3',r:'8'}]}]}};
+    window.sb={functions:F.functions,auth:F.auth,rpc:()=>Promise.resolve({data:null}),from:t=>{if(t!=='seances_log'&&t!=='programmes'&&t!=='seances')return F.from(t);const f={eq:{}},q={};['select','order','limit','gte','lte','lt','in','is','neq','not','or','range','like'].forEach(m=>q[m]=()=>q);
+      q.eq=(k,v)=>{f.eq[k]=v;return q};q.maybeSingle=q.single=()=>{f.one=1;return q};q.delete=()=>{f.w='delete';return q};q.insert=v=>{f.w='insert';f.v=v;return q};q.update=q.upsert=v=>{f.w='update';f.v=v;return q};
+      q.then=(a,z)=>{let d;const ok=r=>(!f.eq.jour||r.jour===f.eq.jour)&&(!f.eq.seance||r.seance===f.eq.seance);
+        if(f.w){EC553.push({t,w:f.w,v:f.v});if(t==='seances_log'){if(f.w==='delete')L=L.filter(r=>!ok(r));if(f.w==='insert')L=L.concat([].concat(f.v).map((r,i)=>Object.assign({id:100+i},r)))}d=null}
+        else d=t==='programmes'?(f.one?PG:[PG]):t==='seances'?[{ressenti:4,commentaire:'bien',duree_min:75,jour:f.eq.jour,seance:f.eq.seance}]:L.filter(ok).slice();return Promise.resolve({data:d,error:null}).then(a,z)};return q}};
+    sb=window.sb;MOI={connu:true,email:em,role:'eleve',eleve:{prenom:'Test',date_debut:jourLocal(-60),duree_sem:26,test:true,bascule:true,reglages:{},etapes_faites:[]}};QE_ETAT='fini';appliquerRole();lfTheme();location.hash='#suivi-entrainement';route()},[faux.toString(),contenus,ELEVES,th]);
+  const w=n=>p.waitForTimeout(n),ouvre=async()=>{await p.click('#cs .su-hist>summary');await w(300)};await w(1500);
+  await ouvre();const r=await p.evaluate(()=>{const D=document.querySelector('dialog.iu-pop[open]');return D?{sh:D.querySelectorAll('.cs-hl [data-cs-shp]').length,l:[...D.querySelectorAll('.cs-hl')].map(x=>x.innerText.replace(/\s+/g,' ').trim()),t:D.innerText,d:D.scrollWidth>D.clientWidth+1}:null});
+  if(!r)o.push('fenêtre des séances pas ouverte');else{if(r.l.length!==2||r.sh!==2||!/Push 3 exercices · Jemeppe Modifier/.test(r.l[0]))o.push('lignes : '+JSON.stringify(r.l));if(/Pushdown|Superset|Poignée|×/.test(r.t))o.push('détail des exercices encore affiché');if(r.d)o.push('la fenêtre déborde')}
+  await p.screenshot({path:path.join(OUT,'v556-liste-'+W+'-'+th+'.png')});
+  await p.click('dialog.iu-pop [data-cs-shp]');await w(900);
+  o.push(...await p.evaluate(()=>{const o=[],f=document.querySelector('#sc-fond');if(!f||f.hidden||document.querySelector('dialog.iu-pop[open]'))return ['partage pas ouvert'];if(!SC.d||SC.d.duree!==75||SC.d.series!==7||SC.d.ressenti!==4||SC.d.seance!=='Push'||SC.d.exos.length!==3)o.push('données partagées : '+JSON.stringify(SC.d));if(EC553.length||csCours())o.push('partager écrit quelque chose');scFerme();return o}));
+  /* le sticker d'un autre jour porte sa date et ses chiffres à lui */
+  await ouvre();await p.locator('dialog.iu-pop [data-cs-shp]').nth(1).click();await w(1200);
+  o.push(...await p.evaluate(()=>{const o=[],d=SC.d||{};if(d.jour!==jourLocal(-2)||d.seance!=='Legs A'||d.series!==3||d.volume!==4800||d.duree!==75||!/^Presse : 200/.test(d.exos[0]))o.push('sticker d\'un autre jour : '+JSON.stringify(d));return o}));
+  await p.screenshot({path:path.join(OUT,'v556-sticker-'+W+'-'+th+'.png')});await p.evaluate(()=>scFerme());
+  await ouvre();
+  await p.click('dialog.iu-pop [data-cs-edit]');await w(600);
+  if(await p.evaluate(()=>!!document.querySelector('dialog.iu-pop[open]')||!/Modification/i.test(document.querySelector('#cs').innerText)))o.push('Modifier n\'ouvre pas la séance');
+  await p.screenshot({path:path.join(OUT,'v556-modif-'+W+'-'+th+'.png')});
+  await w(4500);await p.click('#cs [data-cs-stop]');await w(600);if(await p.evaluate(()=>EC553.length||!!csCours()||!!document.querySelector('dialog.iu-pop[open]')))o.push('ouvrir puis annuler écrit quelque chose : '+await p.evaluate(()=>JSON.stringify(EC553)));
+  await ouvre();await p.click('dialog.iu-pop [data-cs-edit]');await w(600);await p.click('#cs [data-cs-fin]');await w(300);await p.click('#cs [data-cs-save]');await w(900);
+  o.push(...await p.evaluate(()=>{const o=[],I=EC553.filter(e=>e.t==='seances_log'&&e.w==='insert'),L=I.length?[].concat(I[0].v):[],s=EC553.filter(e=>e.t==='seances'&&e.w==='insert')[0];
+    if(I.length!==1||L.length!==3)return ['enregistrement : '+JSON.stringify(EC553)];const n=L.map(x=>x.exercice.split(' ')[0]).join(',');if(n!=='Pushdown,Développé,Pec')o.push('ordre : '+n);
+    if(L.some(x=>x.jour!==jourLocal()||x.lieu!=='Jemeppe'||x.programme_id!==7||x.reglage!=='Poignée neutre'))o.push('date, lieu, programme ou réglage changés');if(L.map(x=>x.groupe).join()!=='Triceps,Pectoraux,Pectoraux')o.push('muscles perdus : '+L.map(x=>x.groupe));
+    if(!/^⇄ Superset avec « Pec deck - Machine » · Repos courts$/.test(L[1].note)||L[2].note!=='↺ Remplace « Écarté poulie »'||L[0].note!=='Sans cuff')o.push('notes : '+JSON.stringify(L.map(x=>x.note)));
+    if(L[0].series.map(q=>q.cote+q.kg+'x'+q.reps+(q.c||'')).join()!=='G13.5x6épaule,D13.5x5')o.push('séries : '+JSON.stringify(L[0].series));
+    const v=s&&[].concat(s.v)[0];if(!v||v.ressenti!==4||v.commentaire!=='bien'||v.duree_min!==75)o.push('séance : '+JSON.stringify(v));return o}));
+  await p.evaluate(()=>{const c=document.querySelector('#cs [data-cs-close]');if(c)c.click()});await w(900);
+  await ouvre();await p.click('dialog.iu-pop [data-cs-edit]');await w(600);await p.evaluate(()=>{EC553=[]});await p.click('#cs .cs-supp');await w(200);await p.click('#cs .cs-supp');await w(900);
+  if(await p.evaluate(()=>!!csCours()||!EC553.some(e=>e.t==='seances_log'&&e.w==='delete')||EC553.some(e=>e.w==='insert')))o.push('suppression depuis la modification : '+await p.evaluate(()=>JSON.stringify(EC553)));
+  }catch(e){o.push('arrêt : '+String(e.message).split('\n')[0])}
+  await p.close();if(o.length){pb++;log('✗ v556 '+W+' '+th+' : '+o.join(' ; '))}else log('✓ v556 '+W+' '+th+' : une ligne par séance, modifier sans rien perdre, annuler n\'écrit rien')}
 log("webhooks Make interceptés (aucun envoyé) : "+(global.HOOKS||0));
 /* LISIBILITÉ (22/12) : tout ce que les contrôles ci-dessus ont ouvert est aussi mesuré, en clair et en sombre (outils/lisible.js) */
 {const d=LIS.defauts();if(process.env.LIS_LOG)fs.appendFileSync(process.env.LIS_LOG,d.map(x=>JSON.stringify(x)+'\n').join(''));if(d.length){pb+=d.length;d.filter(x=>x.s).slice(0,40).forEach(x=>log('✗ action en '+x.s+', côté élève (règle de Leni : un vrai bouton) : « '+x.t+' » ['+x.k+'] '+x.v));d.filter(x=>!x.s).slice(0,25).forEach(x=>log('✗ illisible en '+x.m+' (contraste '+x.r+') : « '+x.t+' » ['+x.k+'] '+x.v+', '+x.c))}else log('✓ tout se lit en clair et en sombre')}
