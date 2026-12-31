@@ -1309,6 +1309,22 @@ for(const W of [390,1280]){const p=await b.newPage({viewport:{width:W,height:844
     const mv=(p2)=>{const h=mbHtml([Object.assign({id:1,semaine_du:'2026-12-21',traite_le:'2026-12-28T10:00:00'},p2)]);return h};
     if(typeof mbHtml==='function'){if(/en vidéo/.test(mv({})))o.push('« en vidéo » sans vidéo');if(!/en vidéo/.test(mv({retour_url:'https://www.loom.com/share/x'})))o.push('vidéo non signalée')}else o.push('mbHtml absente');return o}));
   await p.close();if(o.length){pb++;log('✗ v555 classer : '+[...new Set(o)].join(' ; '))}else log('✓ v555 classer : sans message, « en vidéo » seulement avec une vidéo')}
+/* v559 (Leni 31/12) : un bilan attendu hier et pas reçu dit « Pas reçu », ne demande aucun retour et ne compte pas dans « Bilans à faire » */
+{const p=await b.newPage({viewport:{width:390,height:844}});const o=[];p.on('pageerror',e=>o.push('erreur '+e.message));
+  await p.goto('http://localhost:'+PORT+'/');await p.waitForTimeout(700);
+  await p.evaluate(([contenus,eleves,fx])=>{window.LF_TOUT_COACH=0;window.sb=eval('('+fx+')')(contenus,eleves);sb=window.sb;MOI.role='coach';QE_ETAT='fini';MOI.email='x@exemple.com';document.body.dataset.role='coach';if(window.appliquerRole)appliquerRole()},[contenus,ELEVES,faux.toString()]);
+  await p.evaluate(()=>{location.hash='#coach-eleves';route()});await p.waitForTimeout(1500);
+  o.push(...await p.evaluate(async()=>{const o=[],q=s=>document.querySelector(s),x=CO.l.find(y=>y.email==='b@exemple.com'),auj=jourLocal(),hier=(new Date(auj+'T12:00:00').getDay()+6)%7,
+      n=(e,nom,p2)=>Object.assign({},x,{email:e,prenom:nom,moi:false,reglages:{},_bi:[],_ex:[],_rm:[],_re:[],_mi:[],_sl:[],_sj:[],_me:[],_act:Date.now(),_foBloque:false,actif:true,test:false,bascule:true,date_debut:jPlus(auj,-60),_jb:hier},p2),
+      bil=p2=>Object.assign({id:1,semaine_du:semDe(jPlus(auj,-1)),cree_le:jPlus(auj,-1)+'T18:00:00',traite_le:null},p2);
+    CO.l=[n('r@x','Recu',{_bi:[bil()]}),n('p@x','Pasrecu',{}),n('h@x','Hors',{bascule:false}),n('t@x','Traite',{_bi:[bil({traite_le:auj+'T08:00:00'})]}),n('d@x','Debute',{date_debut:auj})];el396Rendu();
+    const T=e=>q('#el396 [data-el="'+e+'"] summary').textContent.replace(/\s+/g,' '),tout=q('#el396').textContent+JSON.stringify(bjListe().map(z=>z.t));
+    if(/ton retour/i.test(tout))o.push('« ton retour » encore affiché');if(!/Pas reçu/.test(T('p@x'))||!/attendu/.test(T('p@x')))o.push('pas reçu : '+T('p@x'));
+    if(!/Hors app/.test(T('h@x')))o.push('hors app : '+T('h@x'));if(/Pas reçu/.test(T('t@x')))o.push('bilan traité dit pas reçu');if(/Pas reçu/.test(T('d@x')))o.push('élève qui démarre dit pas reçu');
+    if(!/Bilans à faire 1(?!\d)/.test(q('#el396-c').textContent))o.push('compte « à faire » : '+q('#el396-c').textContent);
+    q('#el396-c [data-el-c="bilan"]').click();if([...document.querySelectorAll('#el396 [data-el]')].map(e=>e.dataset.el).join()!=='r@x')o.push('liste « à faire »');return o}));
+  await p.screenshot({path:path.join(OUT,'v559-pas-recu.png')});await p.evaluate(()=>{EL396.f='tous';el396Rendu()});await p.screenshot({path:path.join(OUT,'v559-tous.png'),fullPage:true});
+  await p.close();if(o.length){pb++;log('✗ v559 : '+[...new Set(o)].join(' ; '))}else log('✓ v559 : « Pas reçu » sans demander de retour')}
 /* v397 : zoom de la Timeline, phases passées, Ma prépa lit la Timeline */
 {const p=await b.newPage({viewport:{width:1440,height:900}});const o=[];p.on('pageerror',e=>o.push('erreur '+e.message));
   await p.goto('http://localhost:'+PORT+'/');await p.waitForTimeout(700);
