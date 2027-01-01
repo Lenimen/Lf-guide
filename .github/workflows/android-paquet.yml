@@ -1,0 +1,36 @@
+# Paquet signé de l'app Android, à déposer dans la Play Console (test interne). Lancé à la main ; n'envoie rien à Google.
+name: Paquet Android pour Google Play
+on:
+  workflow_dispatch:
+    inputs:
+      numero: {description: 'Numéro de version (plus grand que le précédent envoyé)', required: true, default: '1'}
+permissions:
+  contents: read
+jobs:
+  paquet:
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
+    defaults: {run: {working-directory: android-app}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 24}
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: 21}
+      - run: npm ci && npm run sync
+      - name: Paquet signé
+        env:
+          CLE_B64: ${{ secrets.ANDROID_CLE_B64 }}
+          CLE_MOT_DE_PASSE: ${{ secrets.ANDROID_CLE_MOT_DE_PASSE }}
+          VERSION_CODE: ${{ inputs.numero }}
+        run: |
+          test -n "$CLE_B64" || { echo "Secret ANDROID_CLE_B64 absent : lancer android-app/outils/creer-cle.sh"; exit 1; }
+          export CLE_FICHIER="$RUNNER_TEMP/envoi.p12"
+          echo "$CLE_B64" | base64 -d > "$CLE_FICHIER"
+          cd android && ./gradlew -q :app:bundleRelease
+          rm -f "$CLE_FICHIER"
+          jarsigner -verify app/build/outputs/bundle/release/app-release.aab | head -1 | grep -q verified
+      - uses: actions/upload-artifact@v4
+        with:
+          name: paquet-google-play
+          path: android-app/android/app/build/outputs/bundle/release/app-release.aab

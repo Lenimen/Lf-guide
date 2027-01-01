@@ -13,7 +13,8 @@ android {
     defaultConfig {
         applicationId "com.thelfmethod.coaching"
         minSdkVersion rootProject.ext.minSdkVersion
-        versionCode 1
+        /* Google refuse un numéro déjà envoyé : le workflow « paquet signé » donne le sien */
+        versionCode((System.getenv("VERSION_CODE") ?: "1") as int)
         versionName "1.0"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
@@ -22,8 +23,21 @@ android {
             ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
         }
     }
+    /* Clé d'envoi vers Google Play : jamais dans le dépôt, elle arrive par les secrets GitHub (outils/creer-cle.sh) */
+    def cle = System.getenv("CLE_FICHIER")
+    signingConfigs {
+        if (cle) {
+            envoi {
+                storeFile file(cle)
+                storePassword System.getenv("CLE_MOT_DE_PASSE")
+                keyAlias "envoi"
+                keyPassword System.getenv("CLE_MOT_DE_PASSE")
+            }
+        }
+    }
     buildTypes {
         release {
+            if (cle) signingConfig signingConfigs.envoi
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
