@@ -83,6 +83,18 @@ begin
 end $f$;
 revoke all on function public.lf_ig_envoyer(text,text) from public, anon, authenticated;
 
+-- Vocal ou Reel que Meta ne donne pas : ranger ce qu'Instagram affiche (transcription d'un vocal, description d'un Reel).
+-- Trouver le message : select mid, le from ig_messages join ig_contacts using(ig_id) where pseudo='x' and pieces->0->>'type'='illisible' order by le;
+create or replace function public.lf_ig_transcrire(p_mid text, p_texte text, p_type text default 'vocal') returns void
+language plpgsql security definer set search_path = public as $f$
+begin
+  if p_type not in ('vocal','reel') or btrim(coalesce(p_texte,'')) = '' then raise exception 'type vocal ou reel, texte non vide'; end if;
+  update ig_messages set texte = btrim(p_texte), pieces = jsonb_build_array(jsonb_build_object('type',p_type,'payload','{}'::jsonb))
+   where mid = p_mid and pieces->0->>'type' in ('illisible','vocal','reel');
+  if not found then raise exception 'aucun message sans contenu avec ce mid'; end if;
+end $f$;
+revoke all on function public.lf_ig_transcrire(text,text,text) from public, anon, authenticated;
+
 -- Photos, vidéos et vocaux reçus : espace privé (aucune règle d'accès ici, la fonction serveur seule y écrit).
 insert into storage.buckets(id,name,public,file_size_limit) values ('ig-medias','ig-medias',false,26214400) on conflict (id) do nothing;
 
