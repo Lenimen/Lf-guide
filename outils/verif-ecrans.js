@@ -3553,16 +3553,16 @@ for(const [W,cl] of [[390,1],[390,0],[320,0]]){const p=await b.newPage({viewport
     const u=W.find(x=>x[0]==='eleves');if(!u||u[1].reglages.x!==1||u[1].reglages.demande_adresse.rue!=='Rue du Test 8')o.push('coach : écrit '+JSON.stringify(W));if(!W.some(x=>x[1]==='suppr'))o.push('coach : ancienne réponse gardée');if(!/pas encore remplie/.test(n.textContent))o.push('coach : état '+n.textContent);
     FC410.l[0].adresse='Rue du Test 8, 4000 Liège, Belgique';fc410Pose();if(bt())o.push('coach : bouton sur une adresse complète');n.remove();return o}));
   await p.close();if(o.length){pb++;log('✗ v551 adresse '+S+' : '+[...new Set(o)].join(' ; '))}else log('✓ v551 adresse '+S+' : demandée dans l\'app, questionnaire et bouton coach')}
-/* v566 (Leni 31/12) : le nom de famille qui manque se demande dans la petite fenêtre */
+/* v573 (Leni 31/12) : le nom de famille qui manque se demande dans la petite fenêtre */
 for(const [W,cl] of [[390,1],[320,0]]){const p=await b.newPage({viewport:{width:W,height:844}}),o=[],S=W+(cl?'':'-sombre');p.on('pageerror',e=>o.push('erreur '+e.message));await p.goto('http://localhost:'+PORT+'/');await p.waitForTimeout(600);
   o.push(...await p.evaluate(async([fx,c,e,cl])=>{const o=[],w=n=>new Promise(r=>setTimeout(r,n));localStorage.clear();store('lf-theme',cl?'clair':'sombre');window.LF_TOUT_COACH=0;window.sb=eval('('+fx+')')(c,e);const f0=sb.from.bind(sb);window._pr=[{question:'source',reponse:'connu'}];
     sb.from=t=>{if(t==='petites_reponses'){const z={select:()=>z,eq:()=>z,upsert:x=>{x.forEach(y=>{_pr=_pr.filter(k=>k.question!==y.question).concat([y])});return Promise.resolve({})},then:(a,b)=>Promise.resolve({data:_pr.slice()}).then(a,b)};return z}return f0(t)};
     MOI={connu:true,email:'z@exemple.com',role:'eleve',eleve:{prenom:'Zoé',date_debut:jourLocal(-30),duree_sem:26,test:true,bascule:true,reglages:{demande_nom:true}}};RG={accepte:true,version:RG_V,cree_le:'2026-12-20T10:00:00Z'};QE_ETAT='fini';appliquerRole();lfTheme();location.hash='#accueil';route();await w(900);QP.r=null;window.LF_TEST_QP=1;AC542.forEach(a=>a.on=false);qpVerifie();await w(300);
     const d=document.querySelector('#qp523[open]');if(!d)return ['fenêtre pas ouverte'];if(!/nom de famille/.test(d.querySelector('h2').textContent))return ['question : '+d.querySelector('h2').textContent];d.querySelector('[data-qp-ok]').click();await w(100);if(_pr.length!==1)o.push('envoyé vide');return o},[faux.toString(),contenus,ELEVES,cl]));
-  await p.screenshot({path:path.join(OUT,'v566-fenetre-'+S+'.png')});
+  await p.screenshot({path:path.join(OUT,'v573-fenetre-'+S+'.png')});
   o.push(...await p.evaluate(async()=>{const o=[],w=n=>new Promise(r=>setTimeout(r,n)),d=document.querySelector('#qp523');if(!d||!d.open)return [];d.querySelector('[data-qp-t=nom_famille]').value=' Test ';d.querySelector('[data-qp-ok]').click();await w(250);
     const a=_pr.find(x=>x.question==='nom_famille');if(!a||a.reponse!=='Test')o.push('réponse : '+JSON.stringify(a));if(/nom de famille/.test(d.querySelector('h2').textContent))o.push('nom redemandé');qpFerme();return o}));
-  await p.close();if(o.length){pb++;log('✗ v566 nom '+S+' : '+[...new Set(o)].join(' ; '))}else log('✓ v566 nom '+S+' : nom de famille demandé dans la petite fenêtre')}
+  await p.close();if(o.length){pb++;log('✗ v573 nom '+S+' : '+[...new Set(o)].join(' ; '))}else log('✓ v573 nom '+S+' : nom de famille demandé dans la petite fenêtre')}
 /* v556 (Leni 31/12, capture des dernières séances : « illisible. Au pire, on met juste le bouton modifier la séance ») : une ligne par séance, et la modifier ne perd rien */
 for(const [W,th] of [[390,'sombre'],[320,'clair']]){const p=await b.newPage({viewport:{width:W,height:844}}),o=[];p.on('pageerror',e=>o.push('erreur '+e.message));await p.goto('http://localhost:'+PORT+'/');await p.waitForTimeout(600);
   try{

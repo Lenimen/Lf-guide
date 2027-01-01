@@ -1,4 +1,4 @@
--- v566 (Leni 31/12/2026) : nom de famille manquant demandé dans l'app (petite fenêtre).
+-- v573 (Leni 31/12/2026) : nom de famille manquant demandé dans l'app (petite fenêtre).
 -- Demande : eleves.reglages.demande_nom. La réponse complète fiches_coach.nom_complet (coach seul) ;
 -- petites_reponses n'en garde que « ok ».
 create or replace function public.lf_reponse_nom() returns trigger
