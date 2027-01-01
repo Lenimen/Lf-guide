@@ -173,7 +173,20 @@ async function releverMessages() {
       const echo = m.from?.username === COMPTE || String(m.from?.id) === r.compte_ig;
       const autre = echo ? m.to?.data?.[0] : m.from;
       if (!autre?.id) continue;
-      nouveaux.push({ type: "message", id: String(m.id), igId: String(autre.id), pseudo: autre.username, echo, texte: m.message || "", pieces: pieces(m), le: new Date(m.created_time).toISOString() });
+      let lu = pieces(m);
+      // Meta dit « non pris en charge » pour un groupe de photos dans la liste, mais le donne message par message
+      if (m.is_unsupported && (!lu || lu[0].type === "illisible")) {
+        const [deja] = await base(`ig_messages?mid=eq.${q(String(m.id))}&select=pieces`);
+        const illisible = deja?.pieces?.[0]?.type === "illisible";
+        if (!deja || (illisible && Date.now() - Date.parse(m.created_time) < 36e5)) {
+          try { lu = pieces({ ...m, ...(await graph(`/${q(String(m.id))}?fields=attachments,shares,story`)) }); } catch { /* reste illisible */ }
+          if (deja && lu && lu[0].type !== "illisible") {
+            await base(`ig_messages?mid=eq.${q(String(m.id))}`, { method: "PATCH", body: JSON.stringify({ pieces: lu }) }, "return=minimal");
+            await garder(String(m.id), lu);
+          }
+        } else lu = deja.pieces;
+      }
+      nouveaux.push({ type: "message", id: String(m.id), igId: String(autre.id), pseudo: autre.username, echo, texte: m.message || "", pieces: lu, le: new Date(m.created_time).toISOString() });
     }
   }
   nouveaux.sort((a, b) => a.le.localeCompare(b.le));
