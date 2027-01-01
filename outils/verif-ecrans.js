@@ -1977,8 +1977,9 @@ for(const W of [390,1280]){const p=await b.newPage({viewport:{width:W,height:900
     if(microDe(L({nom:'Épinards',nut:{mg:1}})).mg!==1||microDe(L({nom:'Épinards',nut:{mg:1}})).k!=null)o.push('valeurs existantes complétées');
     const w=microDe(L({nom:'Épinards',nut:{eau_ml:50}}));if(w.eau_ml!==50||!(w.mg>0))o.push('eau perdue');
     if(!microEst(L({nom:'Fromage frais  maigre everyday'}))||!microDe(L({nom:'Lait demi-écrémé'}))||!microDe(L({nom:'Œuf  entier (cru)'})))o.push('nom à double espace ou ajouté le 01/01 non lu');
+    const wh=microDe(L({nom:'Whey',qte:100})),om=microDe(L({nom:"Oméga-3 (capsules d'huile)",qte:3}));if(!wh||wh.ca!==469||!om||Math.abs(om.o3-.9)>.001||!microEst(L({nom:'Whey'})))o.push('valeurs classiques whey ou oméga-3 : '+JSON.stringify([wh&&wh.ca,om&&om.o3]));
     if(microDe(L({nom:'Épinards',code:null})))o.push('hors plan');if(microDe(L({nom:'Aliment inconnu'})))o.push('inconnu');if(microDe(L({nom:'Épinards',qte:0})))o.push('sans quantité');
-    const J=[e,L({nom:'Rice Krispies'}),L({nom:'Whey'}),L({nom:'Épinards',coche:false})],t=jaTot(J);if(t.nl!==3||t.ne!==1||t.nc.mg!==2||t.kcal!==300)o.push('total '+JSON.stringify([t.nl,t.ne,t.nc.mg,t.kcal]));
+    const J=[e,L({nom:'Rice Krispies'}),L({nom:'Lait noisette'}),L({nom:'Épinards',coche:false})],t=jaTot(J);if(t.nl!==3||t.ne!==1||t.nc.mg!==2||t.kcal!==300)o.push('total '+JSON.stringify([t.nl,t.ne,t.nc.mg,t.kcal]));
     const pr={sexe:'h',naissance:'1998-01-01'},jl=J.map(z=>Object.assign({jour:jourLocal()},z)),h=mi7Rendu({email:'m@x',_pg:[]},pr,jl);if(!/1 aliment estimé d'après un produit proche/.test(h))o.push('coach : estimation absente');if(!/mi8-g/.test(h))o.push('jauges');
     JA.pr=pr;JA.prEd=false;const h2=jaDet(t,{kcal:2500});if(!/1 aliment estimé/.test(h2)||!/2\/3 aliments/.test(h2))o.push('élève : estimation ou couverture absente');
     const z=document.createElement('main');z.id='z424';z.style.cssText='padding:80px 16px 16px';z.innerHTML=h2+h;z.querySelector('details').open=true;document.body.appendChild(z);[...document.body.children].forEach(c=>{if(c!==z&&!/STYLE|SCRIPT/.test(c.tagName))c.style.display='none'});if(document.documentElement.scrollWidth>innerWidth+1)o.push('déborde');return o}));
@@ -3711,7 +3712,7 @@ for(const [W,th] of [[390,'sombre'],[320,'clair']]){const p=await b.newPage({vie
     if(N.querySelector('.bs394').scrollWidth>N.querySelector('.bs394').clientWidth+1)o.push('déborde');q('.bs-xo').scrollIntoView();return o.map(z=>W+' : '+z)},W));
   await p.screenshot({path:path.join(OUT,'v577-'+W+'.png')});await p.close()}
   if(o.length){pb++;log('✗ v578 : '+[...new Set(o)].join(' ; '))}else log('✓ v578 : poids le plus bas, séance ouverte depuis le bilan, courbe d\'un exercice lisible, plus de tableau complet')}
-/* v580 (Leni 01/01 : « ça ne le retire pas ») : tout bouton de menu à deux touchers garde le menu ouvert ; vrais touchers */
+/* v583 (Leni 01/01 : « ça ne le retire pas ») : tout bouton de menu à deux touchers garde le menu ouvert ; vrais touchers */
 {const o=[];for(const W of [390,1440]){const p=await b.newPage({viewport:{width:W,height:900}});p.on('pageerror',e=>o.push('erreur '+e.message));
   await p.goto('http://localhost:'+PORT+'/');await p.waitForTimeout(700);
   await p.evaluate(([contenus,eleves,fx])=>{window.LF_TOUT_COACH=0;window.sb=eval('('+fx+')')(contenus,eleves);sb=window.sb;MOI.role='coach';MOI.email='x@exemple.com';document.body.dataset.role='coach';if(window.appliquerRole)appliquerRole();location.hash='#coach-eleves';route()},[contenus,ELEVES,faux.toString()]);await p.waitForTimeout(1400);
@@ -3722,9 +3723,9 @@ for(const [W,th] of [[390,'sombre'],[320,'clair']]){const p=await b.newPage({vie
   const e=p.locator('.cpp .pg-j.en13-on .pg-e').last();
   await e.locator('.en13-dm>summary').click();const x=e.locator('[data-en13m="x"]');await x.click();await p.waitForTimeout(300);
   if(!await x.isVisible())o.push(W+' : la question « Touche encore » est cachée');
-  else{if(!/Touche encore/.test(await x.innerText()))o.push(W+' : pas de question');await p.screenshot({path:path.join(OUT,'v580-'+W+'.png')});await x.click();await p.waitForTimeout(500);if(await nb()!==n0)o.push(W+' : exercice pas retiré au 2e toucher')}
+  else{if(!/Touche encore/.test(await x.innerText()))o.push(W+' : pas de question');await p.screenshot({path:path.join(OUT,'v583-'+W+'.png')});await x.click();await p.waitForTimeout(500);if(await nb()!==n0)o.push(W+' : exercice pas retiré au 2e toucher')}
   await p.close()}
-  if(o.length){pb++;log('✗ v580 : '+[...new Set(o)].join(' ; '))}else log('✓ v580 : « Retirer cet exercice » demande confirmation à l\'écran puis retire')}
+  if(o.length){pb++;log('✗ v583 : '+[...new Set(o)].join(' ; '))}else log('✓ v583 : « Retirer cet exercice » demande confirmation à l\'écran puis retire')}
 log("webhooks Make interceptés (aucun envoyé) : "+(global.HOOKS||0));
 /* LISIBILITÉ (22/12) : tout ce que les contrôles ci-dessus ont ouvert est aussi mesuré, en clair et en sombre (outils/lisible.js) */
 {const d=LIS.defauts();if(process.env.LIS_LOG)fs.appendFileSync(process.env.LIS_LOG,d.map(x=>JSON.stringify(x)+'\n').join(''));if(d.length){pb+=d.length;d.filter(x=>x.s).slice(0,40).forEach(x=>log('✗ action en '+x.s+', côté élève (règle de Leni : un vrai bouton) : « '+x.t+' » ['+x.k+'] '+x.v));d.filter(x=>!x.s).slice(0,25).forEach(x=>log('✗ illisible en '+x.m+' (contraste '+x.r+') : « '+x.t+' » ['+x.k+'] '+x.v+', '+x.c))}else log('✓ tout se lit en clair et en sombre')}
