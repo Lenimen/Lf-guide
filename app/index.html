@@ -3965,8 +3965,8 @@ function paiementsRendu(){
   sb.from('paiements').select('id,echeance,montant,moyen,paye_le,lien').eq('email',MOI.email).order('echeance').then(function(r){
     var l=(r&&r.data)||[];if(r&&r.error){box.innerHTML='<p class="soft">Paiements indisponibles pour le moment.</p>';return}
     if(!l.length){box.innerHTML='<div class="card"><p class="soft" style="margin:0">Aucune échéance enregistrée pour le moment.</p></div>';return}
-    var pro=l.filter(function(x){return !x.paye_le})[0];
-    box.innerHTML=(pro?'<div class="card cream" id="pa-pro"><div class="eyebrow">'+(paStatut(pro).c==='ko'?'À régler':'Prochaine échéance')+'</div><h3>'+esc(jourFr(pro.echeance))+' · '+euros(pro.montant)+'</h3>'+(paStatut(pro).c==='ko'?'<p style="margin:0">Elle est passée, règle-la dès que tu peux ou écris-moi.</p>':'')+paInstr(pro)+'</div>'
+    var du=l.filter(function(x){return !x.paye_le}),pro=du[0],ret=du.filter(function(x){return paStatut(x).c==='ko'});
+    box.innerHTML=(ret.length>1?'<div class="card cream" id="pa-pro"><div class="eyebrow">À régler</div><h3>'+ret.length+' échéances en retard · '+euros(ret.reduce(function(a,x){return a+ +x.montant},0))+'</h3><p style="margin:0">Règle-les dès que tu peux ou écris-moi.</p>'+ret.map(function(x){return '<h3 style="margin-top:16px">'+esc(jourFr(x.echeance))+' · '+euros(x.montant)+'</h3>'+paInstr(x)}).join('')+'</div>':pro?'<div class="card cream" id="pa-pro"><div class="eyebrow">'+(paStatut(pro).c==='ko'?'À régler':'Prochaine échéance')+'</div><h3>'+esc(jourFr(pro.echeance))+' · '+euros(pro.montant)+'</h3>'+(paStatut(pro).c==='ko'?'<p style="margin:0">Elle est passée, règle-la dès que tu peux ou écris-moi.</p>':'')+paInstr(pro)+'</div>'
         :'<div class="card cream"><div class="eyebrow">Paiements</div><h3>Tout est réglé</h3></div>')+
       '<div class="card"><div class="eyebrow">Tes échéances</div><div>'+l.map(function(x){var st=paStatut(x);
         return '<div class="pa-l" data-pa-l="'+x.id+'"'+(x.paye_le?' data-paye':'')+'><b>'+esc(jourFr(x.echeance))+' · '+euros(x.montant)+'</b><span class="pa-s '+st.c+'">'+st.t+'</span><small>'+esc(MOYENS[x.moyen]||x.moyen)+(x.paye_le?' · payée le '+esc(jourFr(x.paye_le)):'')+'</small></div>'}).join('')+'</div></div>';
@@ -4600,7 +4600,7 @@ var SC_GO=0;/* « Je fais le test » mène droit à la première question */
 document.addEventListener('click',function(e){if(e.target.closest('[data-ev=point-accueil],[data-ev=test-ouvre]'))SC_GO=1},true);
 function ouvrirOutil(n){
   var go=n==='scene'&&SC_GO;SC_GO=0;
-  var f=$('#outil-frame'),u='guides/'+OUTILS[n]+'?source='+(n==='guide'?'app-guide':encodeURIComponent(SRC)+'-app');if(n==='scene'&&MOI.role==='eleve'&&MOI.email)u+='&client=1';if(go)u+='&go=1'; /* v324 : un élève fait le test sans la porte prospect, son résultat part sur sa fiche */
+  var f=$('#outil-frame'),u='guides/'+OUTILS[n]+'?source='+(n==='guide'?'app-guide':encodeURIComponent(SRC)+'-app');if((n==='scene'||n==='posing')&&MOI.role==='eleve'&&MOI.email)u+='&client=1';if(go)u+='&go=1'; /* v324 : un élève fait le test sans la porte prospect, son résultat part sur sa fiche */
   $('#outil-back').href=aAcces()&&(MOI.role!=='ouvert'||store('lf-eleve'))?'#formation':'#guides';
   $('#outil-tp10').innerHTML=n==='posing'&&aAcces()?tp10Bouton():'';
   if(n==='scene'&&!aAcces())$('#outil-back').href='#accueil';
@@ -5211,6 +5211,7 @@ function msgCoach(){var box=$('#co-msg');if(!box||!sb)return;box.hidden=false;
   Promise.all([sb.from('eleves').select('email,prenom,test,actif,bascule,reglages').eq('bascule',true).eq('test',false).neq('email',MOI.email||''),sb.from('messages').select('id,email,de,cree_le,lu_le,texte,photo,audio,audio_s,retire_le').order('cree_le'),sb.from('alertes_vues').select('email,cle').like('cle','sansrep-%'),sb.from('contenus').select('donnees').eq('cle','coach-rappel-messages').maybeSingle(),schPrudent(sb.from('fiches_coach').select('email,nom_complet'))]).then(function(rr){
     var rap=rr[3]&&!rr[3].error&&rr[3].data&&/^\d+$/.test(rr[3].data.donnees||'')?+rr[3].data.donnees:null;
     ((rr[2]&&rr[2].data)||[]).forEach(function(a){var n=/^sansrep-(\d+)$/.exec(a.cle||'');if(n)MSG_SR[a.email]=Math.max(MSG_SR[a.email]||0,+n[1])});
+    if(!rr[0]||rr[0].error||!rr[1]||rr[1].error){if(!$('.mg-it,.mg-h',box))box.innerHTML='<p class="soft">Messages pas chargés. Vérifie ta connexion puis rouvre cet écran.</p>';return}
     var el=(rr[0]&&rr[0].data)||[],ms=(rr[1]&&rr[1].data)||[],C={},OK={};
     /* v225 (Leni 08/12) : plus de comptes de test dans la Discussion ; deux élèves au même prénom = prénom et initiale (v545) */
     el11F(rr[4]);el11L(el).forEach(function(e){OK[e.email]=1;C[e.email]={email:e.email,prenom:e.prenom,l:[],ath:athEst(e)}});ms.forEach(function(m){if(!OK[m.email])return;C[m.email].l.push(m)});
@@ -5302,9 +5303,9 @@ function coachCharge(){afaireCharge();msgCoach();prepaCharge();
     var BI={},ME={},EX={},PG={},RE={},SL={},SJ={},RM={};AVU={};((rr[16]&&rr[16].data)||[]).forEach(function(a){AVU[a.email+'|'+a.cle]=1});modelesRendu((rr[14]&&rr[14].data)||[]);var ma=$('#rg-accueil');if(ma&&!ma.dataset.lu&&!(rr[15]&&rr[15].error)){ma.value=(rr[15]&&rr[15].data&&rr[15].data.donnees)||'';ma.dataset.lu=1}[[10,BI],[11,ME],[12,EX],[13,PG],[17,RE],[18,SL],[19,SJ],[20,RM]].forEach(function(q){((rr[q[0]]&&rr[q[0]].data)||[]).forEach(function(x){(q[1][x.email]=q[1][x.email]||[]).push(x)})});
     var CYL={},CTR={};((rr[21]&&rr[21].data)||[]).forEach(function(c){(CYL[c.email]=CYL[c.email]||[]).push(c)});((rr[22]&&rr[22].data)||[]).forEach(function(q){EL0.forEach(function(x){if(x.email!==q.email)return;x._qe=q;if(!(x.categories||[]).length)x.categories=qeCats(q.reponses)});var t=String((q.reponses&&q.reponses.contraception)||'').trim();if(t&&!/^(non|aucune?|pas de|rien|-|—|\/)\b/i.test(t))CTR[q.email]=t.slice(0,80)});
     var PR={};((rr[6]&&rr[6].data)||[]).forEach(function(x){(PR[x.email]=PR[x.email]||[]).push(x)});
-    var PA={},pal=(rr[5]&&rr[5].data)||[];pal.forEach(function(x){(PA[x.email]=PA[x.email]||[]).push(x)});coPaieRendu(pal,ELS);bkCharge();bqCharge().then(function(){bqDepart();bqResumeTitre()});coFinRendu();
+    var PA={},pal=(rr[5]&&rr[5].data)||[];pal.forEach(function(x){(PA[x.email]=PA[x.email]||[]).push(x)});if(rr[5]&&rr[5].error){var pb=$('#co-paie');if(pb)pb.innerHTML='<p class="soft">Échéances pas chargées.</p>'}else coPaieRendu(pal,ELS);bkCharge();bqCharge().then(function(){bqDepart();bqResumeTitre()});coFinRendu();
     revoirRendu((rr[4]&&rr[4].data)||[],EL0);
-    var r=rr[0];if(r.error){box.innerHTML='<p class="soft">Liste indisponible.</p>';return}
+    var r=rr[0];if(r.error){box.innerHTML='<p class="soft">Liste indisponible.</p>';el396Va();return}
     var l=r.data||[],EE={},RG={};
     (rr[1].data||[]).forEach(function(x){(EE[x.email]=EE[x.email]||{})[x.etape]=x});
     (rr[2].data||[]).forEach(function(x){RG[x.email]=x});
@@ -13759,6 +13760,7 @@ function el396Ligne(o){var x=o.x,e=o.e,b=e?[e.c,e.t,e.s]:el396Bilan(x,o.bj),g=o.
 function el396Rendu(){el396Dessine();if(MOI.role==='coach')ctPose()}
 function el396Dessine(){var box=$('#el396'),c=$('#el396-c');if(!box||!c)return;if(MOI.role!=='coach'){box.innerHTML=c.innerHTML='';return}
   var L=el396Liste(),q=($('#co-q').value||'').trim().toLowerCase(),F=EL396_F.map(function(f){return {k:f[0],t:f[1],l:L.filter(f[2]),fixe:f[3]}});
+  if(!L.length&&CO.ko){box.innerHTML='<p class="soft">Pas chargé. Je réessaie, ne te fie pas à cet écran.</p>';c.innerHTML='';return}
   var f=F.filter(function(z){return z.k===EL396.f})[0];if(!f||(!f.l.length&&!f.fixe)){f=F[0];EL396.f='tous'}
   c.innerHTML=F.filter(function(z){return z.l.length||z.fixe}).map(function(z){return '<button type="button" data-el-c="'+z.k+'" aria-pressed="'+(z===f)+'">'+z.t+' '+z.l.length+'</button>'}).join('');
   var R=(q?L:f.l).filter(function(o){return !q||(o.x.prenom+' '+o.x.email).toLowerCase().indexOf(q)>=0});
