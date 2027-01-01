@@ -8877,6 +8877,9 @@ var POS_REST=false;
   if(p.h!==location.hash||!(p.y>0))return;
   POS_REST=true;var n=0,ok=0,stop=function(){clearInterval(iv);POS_REST=false},iv=setInterval(function(){n++;if(n>100||location.hash!==p.h)return stop();if(document.documentElement.scrollHeight>=p.y+innerHeight*.6){if(Math.abs(scrollY-p.y)>3)scrollTo(0,p.y);else if(++ok>10)stop()}},100);
   ['touchstart','wheel','keydown'].forEach(function(ev){addEventListener(ev,stop,{once:true,passive:true})})})();
+/* v576 : la page d'un élève ouverte (bilan, vidéos, plan) n'était écrite nulle part. Quand iPad ou le navigateur rechargeait l'app, elle rouvrait sur « Mes élèves ».
+   On la note sur l'appareil ; la reprise est plus bas (cppReprend), une fois les élèves chargés. */
+var CPM=null;try{CPM=JSON.parse(localStorage.getItem('lf-cpp')||'null')}catch(e){}
 var CLAV_T=0;/* heure d'entrée dans la dernière case (v455) */
 /* Clavier iPhone (Leni 29/11) : la barre du bas remontait au milieu de l'écran et la page sautait. Pendant la saisie on cache la barre, et on recale la page quand le clavier se ferme */
 (function(){if(!matchMedia('(pointer:coarse)').matches)return;var champ=function(el){return el&&el.matches&&el.matches('input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=range]),textarea,select')};
@@ -9812,6 +9815,7 @@ function cppOnglet(o){
   if(CPP.node)CPP.node.setAttribute('data-ong',CPP.ong||o);
   essaieMuet(function(){if(CPP.node&&bilan&&!CPP.node.dataset.bv)CPP.node.dataset.bv='bi';bv365Maj();btSuit()});
   if(CPP.node)CPP.node.setAttribute('data-ong370',CPP.ong||o||'');
+  cppMemo();
   if(bilan)essaieMuet(bi370Vide);
   essaieMuet(no382Pose);
   if(o==='videos')essaie(vf393);
@@ -9828,7 +9832,7 @@ function cppRetire(){
   BI7_ID=null;
   var sale=CPP.node&&CPP.node.querySelector('[data-cplsale]:not([hidden])');if(!sale)bi7Rentre();
   if(CPP.node){if(sale&&!confirmeDoux($('[data-cpp-ferme]',CPP.node),'Le plan alimentaire n\'est pas enregistré.'))return;CPP.node.remove()}
-  CPP.node=null;CPP.em=null;document.body.classList.remove('cpp-ouvert');essaieMuet(function(){if($('#co-list .co-grid'))coachAffiche()});
+  CPP.node=null;CPP.em=null;try{localStorage.removeItem('lf-cpp')}catch(z){}document.body.classList.remove('cpp-ouvert');essaieMuet(function(){if($('#co-list .co-grid'))coachAffiche()});
   if(!CPP.node){cppMgRend0();essaieMuet(function(){if(!document.body.classList.contains('bi-focus'))pbPanel(null)});bi7Rentre();btSuit()}}
 document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-cpp-ouvre],[data-cpp-ferme],[data-cpp-o],[data-cpp-tout],[data-cpp-bi]');if(!t)return;
   if(t.hasAttribute('data-cpp-ouvre')){cppOuvre(t.getAttribute('data-cpp-ouvre'));return}
@@ -9836,7 +9840,7 @@ document.addEventListener('click',function(e){var t=e.target.closest&&e.target.c
   if(t.hasAttribute('data-cpp-o')){cppOnglet(t.getAttribute('data-cpp-o'));return}
   if(t.hasAttribute('data-cpp-tout')){var on=!CPP.node.classList.contains('tout');CPP.node.classList.toggle('tout',on);t.setAttribute('aria-pressed',String(on));t.textContent=on?'Exercices en bref':'Détailler les exercices';setTimeout(function(){pgTaille(CPP.node)},20);return}
   if(t.hasAttribute('data-cpp-bi')){var id=+t.getAttribute('data-cpp-bi');CPP_RET={em:CPP.em,ong:CPP.ong};cppFerme();coAller('bilans');biOuvre(id);return}});
-document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!e.defaultPrevented&&CPP.node&&!$('dialog[open]')&&!e.target.closest('textarea,input'))cppFerme()});
+document.addEventListener('keydown',function(e){/* v576 : pas sur Bilan ni Vidéos, où Échap sert à fermer une vidéo ou la dictée et fermait toute la page */if(e.key==='Escape'&&!e.defaultPrevented&&CPP.node&&!/^(bilan|videos)$/.test(CPP.ong)&&!$('dialog[open]')&&!e.target.closest('textarea,input'))cppFerme()});
 /* la liste se redessine après chaque enregistrement : on remet la page (même nœud, rien de perdu) */
 function cppGarde(){if(!CPP.node)return;var host=$('#co-list');if(host&&CPP.node.parentNode!==host)host.appendChild(CPP.node);cppFiche()}
 
@@ -13008,6 +13012,18 @@ function el385Hash(){var h=location.hash||'',m=h.match(/^#eleve-([^:]+)(?::([a-z
 function el385Essai(){if(!EL385)return;var e=EL385;if((CO.l||[]).some(function(y){return y.email===e.em})){EL385=null;try{if(e.og==='analyse')iaDerniere(e.em,0);else cppOuvre(e.em,e.og)}catch(z){console.error(z)}return}
   if(++e.n<50)setTimeout(el385Essai,300);else EL385=null}
 window.addEventListener('hashchange',el385Hash,true);el385Hash();
+/* v575 : page d'élève notée (onglet, sous-onglet, hauteur) et rouverte après un rechargement. Un lien direct (notification) passe avant. */
+function cppMemo(){if(!CPP.node||!CPP.em||MOI.role!=='coach'||APERCU)return;try{var c=$('.cpp-c',CPP.node);localStorage.setItem('lf-cpp',JSON.stringify({em:CPP.em,ong:CPP.ong,bv:CPP.node.dataset.bv||'',y:c?Math.round(c.scrollTop):0,u:MOI.email,t:Date.now()}))}catch(z){}}
+(function(){var tm;document.addEventListener('scroll',function(e){if(e.target&&e.target.classList&&e.target.classList.contains('cpp-c')){clearTimeout(tm);tm=setTimeout(cppMemo,250)}},true);
+  addEventListener('pagehide',cppMemo);document.addEventListener('visibilitychange',function(){if(document.hidden)cppMemo()})})();
+(function cppReprend(){var m=CPM,h=location.hash;if(!m||!m.em||Date.now()-m.t>12*36e5||window.parent!==window)return;
+  if(h&&h!=='#coach'&&h!=='#coach-eleves')return;
+  var n=0,stop=0,arret=function(){stop=1};['pointerdown','keydown'].forEach(function(ev){addEventListener(ev,arret,{once:true,capture:true})});
+  (function essai(){if(stop||CPP.node||EL385)return;
+    if(MOI.role==='coach'&&!APERCU&&location.hash==='#coach-eleves'&&(CO.l||[]).some(function(y){return y.email===m.em})){if(m.u!==MOI.email)return;
+      try{if(m.ong==='bilan')BV365=m.bv||null;cppOuvre(m.em,m.ong)}catch(z){console.error(z);return}
+      var k=0,iv=setInterval(function(){var c=CPP.node&&$('.cpp-c',CPP.node);if(stop||!c||!(m.y>0)||++k>40){clearInterval(iv);return}if(c.scrollHeight-c.clientHeight>=m.y){c.scrollTop=m.y;clearInterval(iv)}},150);return}
+    if(++n<80)setTimeout(essai,200)})()})();
 /* v385 (Leni 19/12, fil formation : « ça enregistre bien la page et la hauteur à laquelle il est ? ») : en revenant dans la Formation, on retrouve la hauteur où on était. */
 var FO385Y=0;
 window.addEventListener('scroll',function(){if(location.hash==='#formation')FO385Y=window.scrollY},{passive:true});
