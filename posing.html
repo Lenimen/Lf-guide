@@ -174,6 +174,8 @@ body{background:#192E33;margin:0}
 <script>
 (function(){
   var root=document.getElementById('lfg');
+  /* élève accompagné (l'app ajoute client=1) : pas d'offre d'appel, son posing est suivi avec son accompagnement */
+  if(/[?&]client=1/.test(location.search))root.querySelectorAll('.offre').forEach(function(o){o.hidden=true;o.style.display='none'});
   var tabs=root.querySelectorAll('.onglets button');
   tabs.forEach(function(b){b.addEventListener('click',function(){
     tabs.forEach(function(x){x.setAttribute('aria-selected',x===b?'true':'false');});
