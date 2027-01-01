@@ -1,10 +1,14 @@
-// Messages et commentaires Instagram de @leni_fit_ par l'API officielle de Meta (remplace Setsmart).
-// GET : vérification du webhook par Meta. POST signé : événements de Meta. POST ?tache=envois : vide la file ig_envois
-// (que seul l'administrateur de la base peut remplir). POST ?tache=brancher : abonne le compte et renouvelle le jeton.
-// Secrets : IG_APP_SECRET (clé secrète de l'application), IG_TOKEN (jeton du compte). Rien n'est envoyé en mode « ecoute ».
+// Messages et commentaires Instagram de @leni_fit_ par l'API officielle de Meta, connexion unifiée (remplace Setsmart).
+// GET /retour : fin de la connexion (échange du code contre le jeton). GET : vérification du webhook par Meta.
+// POST signé : messages envoyés par Meta. POST ?tache=commentaires : relève les commentaires (le webhook des commentaires
+// exigerait la validation de l'application par Meta). POST ?tache=envois : vide la file ig_envois (que seul
+// l'administrateur de la base peut remplir). Secret : META_APP_SECRET (clé secrète de l'application).
+// Rien n'est envoyé en mode « ecoute ».
 import { choisir, evenements, signatureValide, type Declencheur, type Evenement } from "./regles.ts";
 
-const GRAPH = "https://graph.instagram.com/v27.0";
+const GRAPH = "https://graph.facebook.com/v27.0";
+const APP_ID = "1127685863575898";
+const COMPTE = "leni_fit_";
 const env = (n: string) => Deno.env.get(n) || "";
 const rep = (s: number, o: unknown) => new Response(typeof o === "string" ? o : JSON.stringify(o), { status: s, headers: { "Cache-Control": "no-store" } });
 const q = encodeURIComponent;
@@ -21,24 +25,20 @@ const neuf = async (table: string, cle: string, ligne: unknown) =>
   (await base(`${table}?on_conflict=${cle}`, { method: "POST", body: JSON.stringify(ligne) }, "resolution=ignore-duplicates,return=representation")).length > 0;
 const note = (o: Record<string, unknown>) => base("ig_reglages?id=eq.1", { method: "PATCH", body: JSON.stringify(o) }, "return=minimal");
 
-const empreinte = async (t: string) => [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)))].map((b) => b.toString(16).padStart(2, "0")).join("");
-async function jeton(): Promise<{ jeton: string; origine: string; renouvele_le?: string }> {
-  const secret = env("IG_TOKEN");
-  if (!secret) throw new Error("IG_TOKEN manquant");
-  const origine = await empreinte(secret);
-  const [j] = await base("ig_jeton?id=eq.1");
-  // si le secret a été remplacé à la main, c'est lui qui gagne sur le jeton renouvelé
-  return j && j.origine === origine ? j : { jeton: secret, origine };
-}
-async function graph(chemin: string, corps?: unknown) {
-  const j = await jeton();
-  const r = await fetch(GRAPH + chemin, { method: corps === undefined ? "GET" : "POST", signal: AbortSignal.timeout(8000), headers: { Authorization: "Bearer " + j.jeton, "Content-Type": "application/json" }, body: corps === undefined ? undefined : JSON.stringify(corps) });
+const reglages = async () => (await base("ig_reglages?id=eq.1"))[0];
+async function appel(chemin: string, jeton: string, corps?: unknown) {
+  const r = await fetch(GRAPH + chemin, { method: corps === undefined ? "GET" : "POST", signal: AbortSignal.timeout(8000), headers: { Authorization: "Bearer " + jeton, "Content-Type": "application/json" }, body: corps === undefined ? undefined : JSON.stringify(corps) });
   const d = await r.json().catch(() => ({}));
   if (!r.ok) throw new Error(d?.error?.message || "Instagram " + r.status);
   return d;
 }
+async function graph(chemin: string, corps?: unknown) {
+  const [j] = await base("ig_jeton?id=eq.1");
+  if (!j) throw new Error("compte Instagram pas encore branché");
+  return await appel(chemin, j.jeton, corps);
+}
 async function envoyer(igId: string, destinataire: Record<string, string>, texte: string, source: "auto" | "claude") {
-  const d = await graph("/me/messages", { recipient: destinataire, message: { text: texte } });
+  const d = await graph(`/${(await reglages()).compte_ig}/messages`, { recipient: destinataire, message: { text: texte } });
   if (d.message_id) await base("ig_messages?on_conflict=mid", { method: "POST", body: JSON.stringify({ mid: d.message_id, ig_id: d.recipient_id || igId, sens: "envoye", source, texte }) }, "resolution=merge-duplicates,return=minimal");
 }
 async function contact(igId: string, pseudo?: string) {
@@ -113,44 +113,77 @@ async function viderEnvois() {
     await base(`ig_envois?id=eq.${x.id}`, { method: "PATCH", body: JSON.stringify(fin) }, "return=minimal");
   }
 }
-async function brancher() {
-  const moi = await graph("/me?fields=user_id,username");
-  await graph("/me/subscribed_apps?subscribed_fields=comments,messages", {});
-  const j = await jeton();
-  let renouvele = j.jeton, expire: string | null = null;
-  // Meta ne renouvelle qu'un jeton d'au moins 24 h
-  try {
-    const r = await fetch(`https://graph.instagram.com/refresh_access_token?grant_type=ig_refresh_token&access_token=${q(j.jeton)}`, { signal: AbortSignal.timeout(8000) });
-    const d = await r.json();
-    if (d.access_token) { renouvele = d.access_token; expire = new Date(Date.now() + d.expires_in * 1000).toISOString(); }
-  } catch { /* on réessaiera lundi */ }
-  await base("ig_jeton?on_conflict=id", { method: "POST", body: JSON.stringify({ id: 1, jeton: renouvele, origine: j.origine, renouvele_le: new Date().toISOString(), ...(expire ? { expire_le: expire } : {}) }) }, "resolution=merge-duplicates,return=minimal");
-  await note({ compte_ig: String(moi.user_id || ""), derniere_erreur: null });
-  return { compte: moi.username, expire };
+// Les commentaires récents des 25 dernières publications ; ceux d'avant le branchement ne sont jamais traités.
+async function releverCommentaires() {
+  const r = await reglages();
+  if (!r.compte_ig || !r.commentaires_depuis) return 0;
+  const d = await graph(`/${r.compte_ig}/media?limit=25&fields=id,comments.limit(50){id,text,timestamp,username,from}`);
+  const depuis = Date.parse(r.commentaires_depuis);
+  const nouveaux: Evenement[] = [];
+  for (const media of d.data || []) {
+    for (const c of media.comments?.data || []) {
+      const pseudo = c.from?.username || c.username;
+      const igId = String(c.from?.id || "");
+      if (!igId || pseudo === COMPTE || igId === r.compte_ig || Date.parse(c.timestamp) < depuis) continue;
+      nouveaux.push({ type: "commentaire", id: String(c.id), igId, pseudo, mediaId: String(media.id), texte: c.text || "" });
+    }
+  }
+  for (const e of nouveaux) await suivre(e);
+  await note({ dernier_releve: new Date().toISOString() });
+  return nouveaux.length;
+}
+async function suivre(e: Evenement) {
+  try { await traiter(e); }
+  catch (err) { await note({ derniere_erreur: new Date().toISOString() + " " + String((err as Error).message).slice(0, 300) }); }
+}
+// Fin de la connexion unifiée : Leni autorise chez Meta, Meta le renvoie ici avec un code à usage unique.
+async function retour(url: URL) {
+  const r = await reglages();
+  if (url.searchParams.get("state") !== r.verification) return rep(403, "Lien de connexion non reconnu.");
+  const code = url.searchParams.get("code");
+  const cle = env("META_APP_SECRET");
+  if (!code) return rep(400, "Meta n'a pas donné de code : la connexion a été annulée.");
+  if (!cle) return rep(500, "Il manque la clé secrète de l'application (META_APP_SECRET) dans Supabase.");
+  const adresse = env("SUPABASE_URL") + "/functions/v1/instagram/retour";
+  const t = await (await fetch(`${GRAPH}/oauth/access_token?client_id=${APP_ID}&client_secret=${q(cle)}&redirect_uri=${q(adresse)}&code=${q(code)}`, { signal: AbortSignal.timeout(8000) })).json();
+  if (!t.access_token) return rep(502, "Meta a refusé le code : " + (t.error?.message || "raison inconnue"));
+  const info = await appel(`/debug_token?input_token=${q(t.access_token)}`, `${APP_ID}|${cle}`);
+  const ids = [...new Set<string>((info.data?.granular_scopes || []).filter((g: { scope: string }) => g.scope.startsWith("instagram_")).flatMap((g: { target_ids?: string[] }) => g.target_ids || []))];
+  let compte = "";
+  for (const id of ids) {
+    try { if ((await appel(`/${q(id)}?fields=username`, t.access_token)).username === COMPTE) { compte = id; break; } }
+    catch { /* élément qui n'est pas un compte Instagram */ }
+  }
+  if (!compte) return rep(400, `Le compte @${COMPTE} n'a pas été partagé. Recommence et coche ce compte.`);
+  await base("ig_jeton?on_conflict=id", { method: "POST", body: JSON.stringify({ id: 1, jeton: t.access_token, origine: "connexion", renouvele_le: new Date().toISOString() }) }, "resolution=merge-duplicates,return=minimal");
+  await note({ compte_ig: compte, commentaires_depuis: r.commentaires_depuis || new Date().toISOString(), derniere_erreur: null });
+  try { await appel(`/${compte}/subscribed_apps?subscribed_fields=messages`, t.access_token, {}); }
+  catch (err) {
+    await note({ derniere_erreur: new Date().toISOString() + " abonnement : " + String((err as Error).message).slice(0, 250) });
+    return rep(200, "Compte branché, mais l'abonnement aux messages a échoué. Claude va regarder.");
+  }
+  return rep(200, `C'est branché : @${COMPTE}. Tu peux fermer cette page.`);
 }
 
 Deno.serve(async (req: Request) => {
   const url = new URL(req.url);
   try {
     if (req.method === "GET") {
-      const [r] = await base("ig_reglages?id=eq.1&select=verification");
+      if (url.pathname.endsWith("/retour")) return await retour(url);
+      const r = await reglages();
       return url.searchParams.get("hub.mode") === "subscribe" && url.searchParams.get("hub.verify_token") === r.verification
         ? rep(200, url.searchParams.get("hub.challenge") || "") : rep(403, { erreur: "verification" });
     }
     if (req.method !== "POST") return rep(405, { erreur: "methode" });
     const tache = url.searchParams.get("tache");
     if (tache === "envois") { await viderEnvois(); return rep(200, { ok: true }); }
-    if (tache === "brancher") return rep(200, await brancher());
+    if (tache === "commentaires") return rep(200, { nouveaux: await releverCommentaires() });
     const corps = await req.text();
     if (corps.length > 500000) return rep(413, { erreur: "trop_long" });
-    // l'application Meta a deux clés secrètes (application et produit Instagram) : l'une ou l'autre signe
-    const cles = [env("IG_APP_SECRET"), env("META_APP_SECRET")].filter(Boolean);
+    const cles = [env("META_APP_SECRET")].filter(Boolean);
     if (!await signatureValide(corps, req.headers.get("x-hub-signature-256"), cles)) return rep(401, { erreur: "signature" });
     await note({ dernier_recu: new Date().toISOString() });
-    for (const e of evenements(JSON.parse(corps))) {
-      try { await traiter(e); }
-      catch (err) { await note({ derniere_erreur: new Date().toISOString() + " " + String((err as Error).message).slice(0, 300) }); }
-    }
+    for (const e of evenements(JSON.parse(corps))) await suivre(e);
     return rep(200, { ok: true });
   } catch (err) {
     console.error(String((err as Error).message));

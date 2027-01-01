@@ -8,8 +8,12 @@ create table if not exists public.ig_reglages (
   verification text not null default replace(gen_random_uuid()::text,'-',''),
   dernier_recu timestamptz,
   compte_ig text,
-  derniere_erreur text
+  derniere_erreur text,
+  commentaires_depuis timestamptz,   -- date du branchement : les commentaires d'avant ne sont jamais traités
+  dernier_releve timestamptz
 );
+alter table public.ig_reglages add column if not exists commentaires_depuis timestamptz;
+alter table public.ig_reglages add column if not exists dernier_releve timestamptz;
 insert into public.ig_reglages(id) values (1) on conflict (id) do nothing;
 create table if not exists public.ig_jeton (
   id int primary key default 1 check (id=1),
@@ -78,6 +82,9 @@ begin
 end $f$;
 revoke all on function public.lf_ig_envoyer(text,text) from public, anon, authenticated;
 
--- Chaque lundi : renouveler le jeton Instagram (valable 60 jours).
-select cron.schedule('lf-instagram-jeton','10 4 * * 1',
-  $c$select net.http_post(url := 'https://cjxedjshafmjgrkhdaqp.supabase.co/functions/v1/instagram?tache=brancher', body := '{}'::jsonb)$c$);
+-- Chaque minute : relever les commentaires, une fois le compte branché (aucun appel avant).
+do $$ begin
+  if exists (select 1 from cron.job where jobname='lf-instagram-jeton') then perform cron.unschedule('lf-instagram-jeton'); end if;
+end $$;
+select cron.schedule('lf-instagram-commentaires','* * * * *',
+  $c$select net.http_post(url := 'https://cjxedjshafmjgrkhdaqp.supabase.co/functions/v1/instagram?tache=commentaires', body := '{}'::jsonb) from public.ig_reglages where compte_ig is not null$c$);
