@@ -159,9 +159,16 @@ async function etat() {
   const lire = async (f: () => Promise<unknown>) => { try { return await f(); } catch (err) { return { refus: String((err as Error).message).slice(0, 200) }; } };
   return {
     publications: await lire(async () => {
-      const d = await graph(`/${r.compte_ig}/media?limit=8&fields=timestamp,comments_count,comments.limit(50){timestamp}`);
+      const d = await graph(`/${r.compte_ig}/media?limit=25&fields=id,timestamp,comments_count,permalink`);
       // deno-lint-ignore no-explicit-any
-      return (d.data || []).map((m: any) => ({ le: m.timestamp, annonces: m.comments_count, lus: m.comments?.data?.length || 0, dernier: m.comments?.data?.[0]?.timestamp }));
+      return await Promise.all((d.data || []).filter((m: any) => m.comments_count > 0).map(async (m: any) => {
+        const c = await graph(`/${m.id}/comments?limit=50&fields=timestamp,username,replies.limit(50){timestamp,username}`);
+        // deno-lint-ignore no-explicit-any
+        const tous = (c.data || []).flatMap((x: any) => [x, ...(x.replies?.data || [])]);
+        // deno-lint-ignore no-explicit-any
+        const essai = tous.filter((x: any) => x.username === "lf__coaching").map((x: any) => x.timestamp).sort().pop();
+        return { lien: m.permalink, annonces: m.comments_count, directs: c.data?.length || 0, avec_reponses: tous.length, suite: !!c.paging?.next, essai };
+      }));
     }),
     // deno-lint-ignore no-explicit-any
     conversations: await lire(async () => ((await graph(`/${r.compte_ig}/conversations?platform=instagram&limit=3&fields=updated_time`)).data || []).map((c: any) => c.updated_time)),
