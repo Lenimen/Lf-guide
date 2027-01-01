@@ -2,6 +2,7 @@
 // Tout ce qui passe ici est déjà chiffré : cette fonction ne peut rien lire. Seule exception, v566 : les bilans de semaine
 // des personnes de PERMIS (bilan.ts), Leni seul, en lecture, pour que son Mac prépare l'analyse. Toute autre adresse est refusée avant de toucher la base.
 // Action « effacer » : seulement des lectures déposées par le Mac. Action « moi » : les données de Leni pour sa conversation, et ses dernières lectures (boîtes chiffrées). Aucun élève, jamais.
+// Actions « eleves » et « eleve » (oui de Leni du 01/01/2027, Gaëtan et Alex) : pour une question de Leni sur un élève ouvert, mêmes conditions que « bilan », revérifiées à chaque lecture.
 // Clé d'accès : en-tête x-lf-mac. Le serveur n'en garde que l'empreinte, enregistrée par l'app quand Leni colle son code.
 import { donnees, jourOk, ouvert, PERMIS, permises, plan, plus, propre, vrai } from "./bilan.ts";
 const rep = (s: number, o: unknown) => new Response(JSON.stringify(o), { status: s, headers: { "Content-Type": "application/json", "Cache-Control": "no-store" } });
@@ -25,6 +26,10 @@ const permis = async (e: unknown) => {
   const [p, n, a] = await Promise.all([base(`eleves?${qui(e)}&select=actif,reglages`), base(`profil_nutri?${qui(e)}&select=naissance`), base(`consentements?${qui(e)}&objet=in.(sante,assistant_mac)&select=objet,version,accepte,cree_le&order=cree_le.desc&limit=50`)]);
   return ouvert(ajd(), p[0], n[0]?.naissance, a);
 };
+const essais = (): Promise<Record<string, string>[]> => base("eleves?reglages->>essai_ia=eq.true&actif=is.true&select=email,prenom");
+const numero = async (e: string) => { const [f] = await base(`fiches_coach?${qui(e)}&select=telephone&limit=1`), n = String(f?.telephone || "").replace(/\D/g, ""); return n.length > 8 ? n : ""; };
+const lundi = (j: string) => plus(j, -((new Date(j + "T12:00:00Z").getUTCDay() + 6) % 7));
+const lectures = (n: number) => base(`ia_mac?de=eq.mac&genre=eq.analyse&select=id,de,genre,boite,cree_le&order=cree_le.desc&limit=${n}`);
 // quinze semaines jusqu'à la fin de la semaine s
 const lit = async (e: string, s: string) => {
   const q = qui(e), j = `${q}&jour=gte.${plus(s, -98)}&jour=lte.${plus(s, 6)}&order=jour`;
@@ -52,13 +57,13 @@ Deno.serve(async (req: Request) => {
     }
     if (c.action === "bilans") {
       const l: Record<string, unknown>[] = [], ok: string[] = [], depuis = plus(new Date().toISOString().slice(0, 10), -56);
-      const essai = (await base("eleves?reglages->>essai_ia=eq.true&actif=is.true&select=email")).map((x: Record<string, string>) => x.email);
+      const essai = (await essais()).map((x) => x.email);
       for (const e of [...PERMIS, ...essai]) if (await permis(e)) ok.push(e);
       for (const e of ok) for (const b of await base(`bilans?${qui(e)}&semaine_du=gte.${depuis}&select=semaine_du,ressenti&order=semaine_du`)) if (vrai(b)) l.push({ eleve: e, semaine: String(b.semaine_du).slice(0, 10) });
       await base("ia_mac_etat?id=eq.1", { method: "PATCH", body: JSON.stringify({ vu_le: new Date().toISOString(), bilans_vu_le: new Date().toISOString() }) });
       // pour la lecture de WhatsApp sur le Mac : le numéro des seuls élèves ouverts, en chiffres
       const tel: Record<string, string> = {};
-      for (const e of ok.filter((x) => !PERMIS.includes(x))) { const [f] = await base(`fiches_coach?${qui(e)}&select=telephone&limit=1`), n = String(f?.telephone || "").replace(/\D/g, ""); if (n.length > 8) tel[e] = n; }
+      for (const e of ok.filter((x) => !PERMIS.includes(x))) { const n = await numero(e); if (n) tel[e] = n; }
       return rep(200, { ok: true, bilans: l, permis: ok, tel });
     }
     if (c.action === "bilan") {
@@ -69,10 +74,20 @@ Deno.serve(async (req: Request) => {
       await vu(); return rep(200, { ok: true, donnees: r.d });
     }
     if (c.action === "moi") {
-      const e = PERMIS[0], j = ajd(), s = plus(j, -((new Date(j + "T12:00:00Z").getUTCDay() + 6) % 7));
-      const [r, mp, an] = await Promise.all([lit(e, s), base(`ma_prepa?${qui(e)}&select=competitions,phases`), base("ia_mac?de=eq.mac&genre=eq.analyse&select=id,de,genre,boite,cree_le&order=cree_le.desc&limit=6")]);
+      const e = PERMIS[0], j = ajd(), s = lundi(j);
+      const [r, mp, an] = await Promise.all([lit(e, s), base(`ma_prepa?${qui(e)}&select=competitions,phases`), lectures(6)]);
       if (!r.d) return rep(404, { erreur: "personne" });
       await vu(); return rep(200, { ok: true, eleve: e, jour: j, donnees: r.d, plan: plan(r.pr, mp[0]), analyses: an });
+    }
+    if (c.action === "eleves") {   // qui Leni peut nommer : prénoms des seuls élèves ouverts, aucune donnée
+      const l = []; for (const x of await essais()) if (!PERMIS.includes(x.email) && await permis(x.email)) l.push({ eleve: x.email, prenom: x.prenom });
+      return rep(200, { ok: true, eleves: l });
+    }
+    if (c.action === "eleve") {
+      if (!(await permis(c.eleve)) || PERMIS.includes(c.eleve as string)) return rep(403, { erreur: "personne" });
+      const e = c.eleve as string, j = ajd(), [r, an, tel] = await Promise.all([lit(e, lundi(j)), lectures(20), numero(e)]);
+      if (!r.d) return rep(404, { erreur: "personne" });
+      await vu(); return rep(200, { ok: true, eleve: e, jour: j, donnees: r.d, plan: { ...plan(r.pr), complements: [] }, analyses: an, tel });
     }
     if (c.action === "deposer") {
       const { id, genre, boite, repond } = c as Record<string, string>;
