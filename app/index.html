@@ -15505,11 +15505,12 @@ function qpRg(){return (MOI.eleve&&MOI.eleve.reglages)||{}}
 function qpAnc(){return !!(MOI.eleve&&(MOI.eleve.qe_ancien||MOI.eleve.test))}
 function qpScene(){return qpAnc()&&(athElEst()||/^(Oui|Peut)/.test(QP.r.compet||''))}
 function qpAnnee(){var o=qpRg().objectif||{};return !!(o.date||o.show||/20[2-4]\d/.test(o.titre||''))}
-function qpReste(){if(QP.f)return acListe();return QP_Q.filter(function(q){return QP.r[q.id]==null&&(!q.si||q.si())}).concat(acListe())}
+/* v612 (Alex, 01/01 : « pas de bouton Compris ») : une information à lire passe avant les questions, et « Plus tard » sur une question ne la retarde plus. QP.seul = questions remises à plus tard, on ne montre que l'information */
+function qpReste(){if(QP.f)return acListe();var a=acListe(),i=a.filter(function(x){return x.ac&&x.ac.i});if(QP.seul)return i;return i.concat(QP_Q.filter(function(q){return QP.r[q.id]==null&&(!q.si||q.si())}),a.filter(function(x){return i.indexOf(x)<0}))}
 function qpConcerne(){var e=MOI.eleve;return !!(sb&&MOI.role==='eleve'&&!APERCU&&!MOI.athlete&&!MOI.reserve&&MOI.email&&e&&(e.test||(QP_OUVERT&&e.bascule))&&suiviOk()&&(!qeConcerne()||QE_ETAT==='fini'))}
 /* prochain jour de bilan, jamais le jour même */
 function qpProch(){var d=jourLocal(),n=((jbJour()-new Date(d+'T12:00:00').getDay()+7)%7)||7;return jPlus(d,n)}
-function qpVerifie(){if(QP.en||!qpConcerne()||(navigator.webdriver&&!window.LF_TEST_QP))return;var fin=function(){QP.vu=1;essaieMuet(introAuto);essaieMuet(asVerifie)};var t=store('lf-qp-tard:'+MOI.email);if(t&&jourLocal()<t)return fin();QP.en=1;var em=MOI.email;
+function qpVerifie(){if(QP.en||!qpConcerne()||(navigator.webdriver&&!window.LF_TEST_QP))return;var fin=function(){QP.vu=1;essaieMuet(introAuto);essaieMuet(asVerifie)};var t=store('lf-qp-tard:'+MOI.email);QP.seul=!!(t&&jourLocal()<t);if(QP.seul&&!acOuv().some(function(a){return a.i}))return fin();QP.en=1;var em=MOI.email;
   /* table absente ou réseau coupé : on ne montre rien, on réessaie à la prochaine ouverture */
   sb.from('petites_reponses').select('question,reponse').eq('email',em).then(function(r){QP.en=0;if(em!==MOI.email)return;if(!r||r.error||!Array.isArray(r.data)){QP.r=null;return fin()}QP.r={};r.data.forEach(function(x){QP.r[x.question]=x.reponse});if(QE_R&&QE_R.source&&QP.r.source==null)QP.r.source=QE_R.source;return acLit()}).then(function(){if(em!==MOI.email||!QP.r)return;
     if(qpReste().length&&!/^#seance/.test(location.hash)&&!$('dialog[open]')&&!document.body.classList.contains('rg-ouvert'))qpOuvre();else if(!qpReste().length)fin()},function(){QP.en=0})}
