@@ -4488,7 +4488,7 @@ function majSession(){
         MOI.email=APERCU.email;}
       var ath=false;try{ath=sessionStorage.getItem('lf-athlete')==='1'||localStorage.getItem('lf-athlete')==='1'}catch(er){} /* gardé d'une ouverture à l'autre (Leni 29/11 : l'app rouvrait en coach sur une page élève vide) */
       if(MOI.role==='coach'&&!APERCU&&ath){MOI.vrai='coach';MOI.athlete=1;MOI.role='eleve'}else MOI.athlete=0;
-      if(MOI.role==='eleve')return (function(q){return hlLit('eleve',MOI.email)?hlLim(q):q})(sb.from('eleves').select('prenom,date_debut,duree_sem,lien_suivi,lien_contrat,etapes_faites,test,bascule,qe_ancien,categories,formations,reglages').eq('email',MOI.email).maybeSingle()).then(function(e){if(e.error&&e.error.name==='Delai'){hlForce();MOI.roleProv=1}MOI.eleve=e.data||(e.error?hlLit('eleve',MOI.email):null);if(e.data)hlGarde('eleve',hlEleve(e.data));
+      if(MOI.role==='eleve')return (function(q){return hlLit('eleve',MOI.email)?hlLim(q):q})(sb.from('eleves').select('prenom,date_debut,duree_sem,lien_suivi,lien_contrat,etapes_faites,test,bascule,qe_ancien,categories,formations,reglages,cree_le').eq('email',MOI.email).maybeSingle()).then(function(e){if(e.error&&e.error.name==='Delai'){hlForce();MOI.roleProv=1}MOI.eleve=e.data||(e.error?hlLit('eleve',MOI.email):null);if(e.data)hlGarde('eleve',hlEleve(e.data));
         /* v336 place réservée (offre du 15/12) : avant sa date de début, l'élève lit l'app (Formation, compètes, outils) sans plan ni bilan ; rien n'est écrit */
         MOI.reserve=!MOI.athlete&&reserveDe(MOI.eleve)?1:0;if(MOI.reserve&&!sb.__ls){window.SB0=window.SB0||sb;sb=lectureSeule(sb);sb.__ls=1;window.sb=sb}
         var f=(MOI.eleve&&MOI.eleve.etapes_faites)||[],chg=0;f.forEach(function(id){if(!done[id]){done[id]=1;chg=1}});if(chg){store('lf-onboarding',done);renderSteps(false)}
@@ -4989,6 +4989,8 @@ function qeTaille(v){var t=String(v||'').toLowerCase().replace(/cm|\s/g,'').repl
 function qeBce(v){var n=String(v||'').replace(/^\s*BE/i,'').replace(/[\s.\-]/g,'');if(/^\d{9}$/.test(n))n='0'+n;return /^[01]\d{9}$/.test(n)&&97-(+n.slice(0,8))%97===+n.slice(8)?n.slice(0,4)+'.'+n.slice(4,7)+'.'+n.slice(7):''}
 var QE_MAT=['Haltères','Barres et disques','Rack à squat','Smith machine','Banc réglable','Poulies (vis-à-vis)','Presse à cuisses','Hack squat','Leg extension','Leg curl','Pendulum ou belt squat','Hip thrust (machine)','Abducteurs, adducteurs','Développé (machine)','Rowing (machine)','Tirage vertical','Pec deck','Élévations latérales (machine)','Mollets (machine)','Élastiques','Kettlebells','Cardio (tapis, vélo, stairmaster)'];
 var QE_MUS=['Pectoraux','Dos','Épaules','Biceps','Triceps','Avant-bras','Abdos','Fessiers','Quadriceps','Ischios','Adducteurs','Mollets'];
+/* un élève déjà là avant la question ne la reçoit pas : son réglage, c'est Leni qui le choisit */
+function QE_NOUVEAU(){var e=MOI.eleve;return !!(e&&(e.test||String(e.cree_le||'')>='2027-01-01T20'))}
 var QE=[
  {t:'Toi',d:'Pour adapter tes calories et tes repères.',q:[
   ['sexe','Sexe','choix',['Homme','Femme']],['naissance','Date de naissance','date'],['nationalite','Ta nationalité','txt',{ph:'Ex. française, belge'}],['residence','Le pays où tu vis','txt',{ph:'Ex. France, Australie'}],['taille','Taille','num',{u:'cm',ph:'Ex. 180',verif:function(v){return qeTaille(v)?'':'Vérifie ta taille : écris-la en centimètres, par exemple 180.'}}],['poids','Poids actuel','num',{u:'kg',verif:function(v){var x=qeNum(v);return x>30&&x<300?'':'Vérifie ton poids : écris-le en kilos, par exemple 78,5.'}}],
@@ -5017,7 +5019,9 @@ var QE=[
   ['duree','Durée possible d\'une séance','choix',['45 min','1h','1h30','2h et plus']],['creneau','Créneau habituel','choix',['Matin','Midi','Après-midi','Soir','Nuit']],['jourBilan','Ton jour de bilan préféré','choix',['Mercredi','Dimanche']],
   ['progActuel','Ton programme actuel','long',{opt:1}],['progImage','Ton programme actuel en image','fichier',{opt:1,acc:'image/*',aide:'Facultatif : une photo ou une capture de ton programme.'}],['aime','Exercices, machines ou formats que tu aimes','long',{opt:1}],['aimePas','Ceux que tu n\'aimes pas','long',{opt:1}],
   ['prioMuscles','Les muscles que tu veux développer en priorité','multi',QE_MUS.concat(['Je fais confiance à Leni']),{ordre:1,aide:'Touche-les dans l\'ordre, le plus important en premier. Tu peux aussi laisser Leni décider.'}],['moinsMuscles','Ceux qui comptent peu pour toi','multi',QE_MUS,{opt:1}],
-  ['autreSport','Un autre sport ? (lequel, combien de fois)','txt',{opt:1}]]},
+  ['autreSport','Un autre sport ? (lequel, combien de fois)','txt',{opt:1}],
+  /* Leni 01/01/2027, texte validé : posée aux nouveaux élèves seulement ; sans réponse = simplement */
+  ['expli','Comment tu préfères que je t\'explique les choses ?','choix',['Simplement, sans termes techniques','Avec les vrais termes d\'anatomie','Les vrais termes, expliqués simplement'],{opt:1,si:QE_NOUVEAU}]]},
  {t:'Ton matériel',d:'Pour que ton programme colle à ta salle.',q:[
   ['salle','Où tu t\'entraînes','choix',['En salle','À la maison','Les deux']],['salleNom','Nom de ta salle','txt',{opt:1}],
   ['materiel','Ce que tu as à disposition','multi',QE_MAT],['marques','Marques des machines, si tu les connais','txt',{opt:1,ph:'Ex. Technogym, Panatta, Hammer Strength'}],
@@ -9679,13 +9683,14 @@ function rgPVal(){return true}/* toutes les pastilles, sans choix (Leni 31/12 : 
 function rgBtn(attr,k,lab,on){return '<button type="button" '+attr+'="'+k+'" aria-pressed="'+on+'" class="'+(on?'on':'')+'">'+esc(lab)+'</button>'}
 /* Leni 01/01/2027 : les vrais termes d'anatomie pour certains, des mots simples pour les autres (simple par défaut) */
 var RG_EXPLI=[['simple','Simplement, sans termes techniques'],['anat','Avec les vrais termes d\'anatomie'],['mixte','Les vrais termes, expliqués simplement']];
+function rgExpli(x){var k=rgDe(x).expli;if(k)return k;var r=x&&x._qe&&x._qe.reponses&&x._qe.reponses.expli,o=RG_EXPLI.filter(function(y){return y[1]===r})[0];return o?o[0]:'simple'}
 document.addEventListener('change',function(e){var t=e.target;if(!t.hasAttribute||!t.hasAttribute('data-rgx'))return;var x=rgX(t);if(!x||!sb)return;var v=t.value;
   rgCles(x,function(g){g.expli=v}).then(function(r){toast(r&&r.error?'Pas enregistré, réessaie':'Enregistré')})});
 function coRgl(x){return '<details class="co-et co-rgl" data-email="'+esc(x.email)+'" data-rgl><summary>Réglages de l\'élève <small class="soft">ce qu\'il voit, objectifs, questions</small></summary><div class="stack" style="margin-top:8px;gap:12px">'+
     '<div class="co-cat"><small>Ses onglets</small><div class="ph-ong rg-w">'+RG_SEC.map(function(c){return rgBtn('data-rgs',c[0],c[1],rgSecOn(c[0],x))}).join('')+'</div></div>'+
     '<div class="co-cat"><small>Chaque jour, il note <span class="soft">touche pour afficher ou retirer</span></small><div class="rg-jl-w">'+RG_J.map(function(k){var on=rgJVal(x,k[0]);return '<button type="button" class="rg-jr'+(on?' on':'')+'" data-rgj="'+k[0]+'" aria-pressed="'+on+'" title="'+esc(RG_JX[k[0]]||'')+'">'+esc(k[1])+'</button>'}).join('')+'</div></div>'+
     '<div class="co-cat" data-rgq>'+coRglQ(x)+'</div>'+
-    '<div class="co-cat rg-expli"><label class="q"><span>Comment lui expliquer</span><select data-rgx>'+RG_EXPLI.map(function(o){return '<option value="'+o[0]+'"'+((rgDe(x).expli||'simple')===o[0]?' selected':'')+'>'+o[1]+'</option>'}).join('')+'</select></label><p class="soft" style="font-size:12px;margin:4px 0 0">Les points clés proposés après tes retours vidéo suivent ce choix. Il ne voit pas ce réglage.</p></div>'+
+    '<div class="co-cat rg-expli"><label class="q"><span>Comment lui expliquer</span><select data-rgx>'+RG_EXPLI.map(function(o){return '<option value="'+o[0]+'"'+(rgExpli(x)===o[0]?' selected':'')+'>'+o[1]+'</option>'}).join('')+'</select></label><p class="soft" style="font-size:12px;margin:4px 0 0">Les points clés proposés après tes retours vidéo suivent ce choix. Tant que tu n\'as rien choisi, c\'est sa réponse au questionnaire, sinon « simplement ».</p></div>'+
     '<p class="soft" data-rgm style="font-size:12px;margin:0">Enregistré tout seul, visible à sa prochaine ouverture.</p></div></details>'}
 function rgQLabel(t){return String(t).replace(/\s*\(1-5\)/,' (note de 1 à 5)').replace(/\s*\((photo|vidéo)\)/,' ($1)')}
 /* les questions telles que l'élève les reçoit : modèle, puis celles ajoutées d'office */
