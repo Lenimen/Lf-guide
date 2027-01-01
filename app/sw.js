@@ -1,9 +1,5 @@
 /* Hors ligne : garde l'app et les fiches en cache. Changer VERSION à chaque mise en ligne. */
-<<<<<<< HEAD
 var VERSION='lf-app-v607';
-=======
-var VERSION='lf-app-v607';
->>>>>>> 7bccc81 (Messages Instagram dans l'espace coach (à toi / à Claude, résumé, fiche, consigne, réponse))
 /* Bibliothèques à adresse versionnée : cache à part, gardé d'une version de l'app à l'autre (sinon la première ouverture hors ligne après une mise à jour n'a plus Supabase) */
 var LIBS='lf-libs';
 /* La page est demandée une seule fois puis gardée sous ses deux adresses (avant : deux téléchargements de 650 Ko à la première visite) */

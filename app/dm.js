@@ -29,12 +29,12 @@ function ligne(c){var tags=(c.marques||[]).slice();if(c.consigne&&!c.consigne_fa
   return '<button type="button" class="dm-r'+(c.ig_id===D.id?' on':'')+'" data-dm="'+esc(c.ig_id)+'"><span><b>'+esc(c.pseudo?'@'+c.pseudo:c.nom||'Sans pseudo')+'</b><small>'+quand(c.le)+'</small></span><p>'+(c.sens==='envoye'?'Toi : ':'')+esc(c.dernier||'Pièce jointe')+'</p>'+(c.qui==='leni'&&c.raison?'<p>'+esc(c.raison)+'</p>':'')+tags.map(function(t){return '<em>'+esc(t)+'</em>'}).join('')+'</button>'}
 function zone(cle,c,ph,lib){var k=c.ig_id+':'+cle,v=D.txt[k]!==undefined?D.txt[k]:(cle==='note'?c.note:'')||'';return '<textarea data-dm-z="'+cle+'" aria-label="'+lib+'" placeholder="'+ph+'" maxlength="'+(cle==='rep'?1000:2000)+'">'+esc(v)+'</textarea>'}
 /* toutes les pièces d'un message (groupe de photos, vidéo, vocal) : [{type,payload:{url,chemin,titre}}]. La copie privée (chemin) passe par une adresse signée, le lien Meta (url) expire. */
-var SIG={},NOMS={image:'Photo',video:'Vidéo',audio:'Vocal',file:'Fichier',partage:'Publication partagée',story:'Story',bouton:'Bouton',illisible:'Pièce illisible ici'};
+var SIG={},NOMS={image:'Photo',video:'Vidéo',audio:'Vocal',file:'Fichier',partage:'Publication partagée',story:'Story',bouton:'Bouton',illisible:'Contenu à voir dans Instagram'};
 function signe(ch){var s=SIG[ch];if(s&&Date.now()-s.t<3e6)return s.u;SIG[ch]={t:Date.now(),u:''};
   Promise.resolve(sb.storage.from('ig-medias').createSignedUrl(ch,3600)).then(function(r){var u=r&&r.data&&r.data.signedUrl;if(!u){delete SIG[ch];return}SIG[ch].u=u;rendu()},function(){delete SIG[ch]});return ''}
 function pieces(l){if(!Array.isArray(l))return '';return l.map(function(p){var o=p&&p.payload||{},t=p&&p.type,nom=NOMS[t]||'Pièce jointe',u=o.chemin?signe(o.chemin):o.url;
   if(t==='bouton')return o.titre?'<span class="dm-pj">['+esc(o.titre)+']</span>':'';
-  if(!u||!/^https:\/\//.test(u))return '<span class="dm-pj">'+nom+(o.chemin?' : chargement…':' : ouvre Instagram pour la voir')+'</span>';u=esc(u);
+  if(!u||!/^https:\/\//.test(u))return '<span class="dm-pj">'+nom+(o.chemin?' : chargement…':t==='illisible'?'':' : ouvre Instagram pour la voir')+'</span>';u=esc(u);
   var mime=o.mime||'',img=t==='image'||t==='story'&&/^image/.test(mime),vid=t==='video'||/^video/.test(mime)&&t!=='audio';
   return img?'<a href="'+u+'" target="_blank" rel="noopener"><img src="'+u+'" alt="'+nom+'" loading="lazy" referrerpolicy="no-referrer"></a>':vid?'<video src="'+u+'" controls playsinline preload="metadata"></video>':t==='audio'?'<audio src="'+u+'" controls preload="none"></audio>':'<a class="dm-pj" href="'+u+'" target="_blank" rel="noopener">'+nom+(o.titre?' : '+esc(o.titre):'')+' ↗</a>'}).join('')}
 function detail(c){var f=D.fil[c.ig_id]||{messages:[],envois:[]},fi=c.fiche||{},ouverte=c.recu_le&&Date.now()-new Date(c.recu_le)<864e5;
