@@ -5,7 +5,7 @@ export const PERMIS = ["leni@thelfmethod.com"];
 export const ouvert = (jour: string, e?: L, naissance?: unknown, accords: L[] = []) => {
   const der = (o: string) => accords.filter((a) => a.objet === o).sort((a, b) => a.cree_le < b.cree_le ? 1 : -1)[0];
   const n = String(naissance || "").slice(0, 10), s = der("sante"), i = der("assistant_mac");
-  return !!e?.actif && e.reglages?.essai_ia === true && jourOk(n) && `${+n.slice(0, 4) + 18}${n.slice(4)}` <= jour && !!s?.accepte && s.version >= 4 && !!i?.accepte && i.version >= 1;
+  return !!e?.actif && e.reglages?.essai_ia === true && jourOk(n) && `${+n.slice(0, 4) + 18}${n.slice(4)}` <= jour && !!s?.accepte && s.version >= 4 && !!i?.accepte && i.version >= 2;
 };
 type L = Record<string, any>;
 export const plus = (j: string, n: number) => new Date(Date.parse(j + "T12:00:00Z") + n * 864e5).toISOString().slice(0, 10);
