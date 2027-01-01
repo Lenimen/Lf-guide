@@ -3725,7 +3725,7 @@ for(const [W,th] of [[390,'sombre'],[320,'clair']]){const p=await b.newPage({vie
     if(N.querySelector('.bs394').scrollWidth>N.querySelector('.bs394').clientWidth+1)o.push('déborde');q('.bs-xo').scrollIntoView();return o.map(z=>W+' : '+z)},W));
   await p.screenshot({path:path.join(OUT,'v577-'+W+'.png')});await p.close()}
   if(o.length){pb++;log('✗ v578 : '+[...new Set(o)].join(' ; '))}else log('✓ v578 : poids le plus bas, séance ouverte depuis le bilan, courbe d\'un exercice lisible, plus de tableau complet')}
-/* v584 (Leni 01/01) : la vidéo part seule, à l'ouverture comme à la suivante ; sans autre vidéo de l'exercice, démo et fiche d'office ; un autre nom de la banque retrouve la ligne du programme */
+/* v585 (Leni 01/01) : la vidéo part seule, à l'ouverture comme à la suivante ; sans autre vidéo de l'exercice, démo et fiche d'office ; un autre nom de la banque retrouve la ligne du programme */
 {const o=[];for(const W of [390,1280]){const p=await b.newPage({viewport:{width:W,height:844}});p.on('pageerror',e=>o.push('erreur '+e.message));
   await p.route('https://essai.local/**',r=>r.fulfill({status:200,contentType:'video/webm',headers:{'access-control-allow-origin':'*'},body:fs.readFileSync(path.join(__dirname,'film-essai.webm'))}));
   await p.goto('http://localhost:'+PORT+'/');await p.waitForTimeout(600);
@@ -3746,7 +3746,7 @@ for(const [W,th] of [[390,'sombre'],[320,'clair']]){const p=await b.newPage({vie
     rvrBulle(new MediaStream());const bu=document.getElementById('rvr-bulle');if(!bu||getComputedStyle(bu).position!=='fixed'||!bu.offsetWidth)o.push('bulle pas visible');rvrStop();if(document.getElementById('rvr-bulle'))o.push('bulle restée après l\'arrêt');
     rvFerme();return o.map(z=>W+' : '+z)},[faux.toString(),contenus,ELEVES,W]));
   await p.close()}
-  if(o.length){pb++;log('✗ v578 : '+[...new Set(o)].join(' ; '))}else log('✓ v584 : lecture seule à l\'ouverture et à la suivante, démo et fiche d\'office sans autre vidéo, format illisible dit')}
+  if(o.length){pb++;log('✗ v578 : '+[...new Set(o)].join(' ; '))}else log('✓ v585 : lecture seule à l\'ouverture et à la suivante, démo et fiche d\'office sans autre vidéo, format illisible dit')}
 log("webhooks Make interceptés (aucun envoyé) : "+(global.HOOKS||0));
 /* LISIBILITÉ (22/12) : tout ce que les contrôles ci-dessus ont ouvert est aussi mesuré, en clair et en sombre (outils/lisible.js) */
 {const d=LIS.defauts();if(process.env.LIS_LOG)fs.appendFileSync(process.env.LIS_LOG,d.map(x=>JSON.stringify(x)+'\n').join(''));if(d.length){pb+=d.length;d.filter(x=>x.s).slice(0,40).forEach(x=>log('✗ action en '+x.s+', côté élève (règle de Leni : un vrai bouton) : « '+x.t+' » ['+x.k+'] '+x.v));d.filter(x=>!x.s).slice(0,25).forEach(x=>log('✗ illisible en '+x.m+' (contraste '+x.r+') : « '+x.t+' » ['+x.k+'] '+x.v+', '+x.c))}else log('✓ tout se lit en clair et en sombre')}
