@@ -162,12 +162,15 @@ async function etat() {
       const d = await graph(`/${r.compte_ig}/media?limit=25&fields=id,timestamp,comments_count,permalink`);
       // deno-lint-ignore no-explicit-any
       return await Promise.all((d.data || []).filter((m: any) => m.comments_count > 0).map(async (m: any) => {
-        const c = await graph(`/${m.id}/comments?limit=50&fields=timestamp,username,replies.limit(50){timestamp,username}`);
+        const c = await graph(`/${m.id}/comments?limit=50&fields=id,timestamp,username,from,text,replies.limit(50){timestamp,username}`);
         // deno-lint-ignore no-explicit-any
         const tous = (c.data || []).flatMap((x: any) => [x, ...(x.replies?.data || [])]);
         // deno-lint-ignore no-explicit-any
         const essai = tous.filter((x: any) => x.username === "lf__coaching").map((x: any) => x.timestamp).sort().pop();
-        return { lien: m.permalink, annonces: m.comments_count, directs: c.data?.length || 0, avec_reponses: tous.length, suite: !!c.paging?.next, essai };
+        // présence des champs seulement, jamais leur contenu
+        // deno-lint-ignore no-explicit-any
+        const recents = (c.data || []).filter((x: any) => Date.parse(x.timestamp) > Date.now() - 36e5).map((x: any) => ({ le: x.timestamp, from: !!x.from?.id, pseudo: !!(x.from?.username || x.username), texte: !!x.text, essai: (x.from?.username || x.username) === "lf__coaching" }));
+        return { recents, lien: m.permalink, annonces: m.comments_count, directs: c.data?.length || 0, avec_reponses: tous.length, suite: !!c.paging?.next, essai };
       }));
     }),
     // deno-lint-ignore no-explicit-any
