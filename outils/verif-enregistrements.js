@@ -41,7 +41,7 @@ const DIT=/erreur|réessa|réseau|pas (été )?(enregistr|envoy|publi|ajout)|non
  const prep=async(p,s)=>{if(s.prep)await p.evaluate(j=>(0,eval)('(async()=>{const w=t=>new Promise(r=>setTimeout(r,t));'+j+'})()'),s.prep);await p.waitForTimeout(150)};
  const un=async q=>{const r=await S.db.query(q);return r.rows[0]?String(Object.values(r.rows[0])[0]):null};
  const J=SC.slice(+process.env.DEPUIS||0).filter(s=>!SEUL||SEUL.test(s.n)).filter((s,i)=>i%+process.env.LF_PARTS===K);
- for(const s of J){const E=[];const bon=x=>x!=null&&(s.re?s.re.test(x):x===s.v);try{
+ for(const s of J){/* appareils neufs à chaque scénario : fiche rouverte, séance en cours et autres restes du précédent faussaient le suivant */for(const k in P){await P[k].context().close();delete P[k]}S.etat.log.length=0;const E=[];const bon=x=>x!=null&&(s.re?s.re.test(x):x===s.v);try{
   if(s.avant)await S.db.query(s.avant);
   for(const m of s.seulOk?[]:['coupe','refus']){if(m==='coupe'&&s.sansCoupe||m==='refus'&&s.repare/* la coupure s'est déjà réparée seule */)continue;const p=await ouvre(s.em);await va(p,s.vue);await prep(p,s);const av=await un(s.sql);await p.evaluate(()=>{window.__toasts=[]});const t0=await p.evaluate(()=>document.body.innerText);S.etat.mode=m;
    await p.evaluate(j=>(0,eval)('(()=>{'+j+'})()'),s.js);await p.waitForTimeout(1750);const t=await p.evaluate(()=>({t:window.__toasts,x:document.body.innerText}));S.etat.mode='ok';
@@ -55,6 +55,6 @@ const DIT=/erreur|réessa|réseau|pas (été )?(enregistr|envoy|publi|ajout)|non
   if(s.autre){const q=await ouvre(s.autre.em);await va(q,s.autre.vue);if(s.autre.prep)await prep(q,s.autre);await q.waitForTimeout(400);const r=await q.evaluate(([a,l,t])=>a?!!(0,eval)(a):LU(l,t),[s.autre.relit,s.autre.lu,s.autre.tout]);if(r!==true)E.push('pas visible de l\'autre côté ('+s.autre.em.split('@')[0]+')')}
  }catch(e){S.etat.lko='';E.push('scénario : '+String(e.message).split('\n')[0].slice(0,160))}S.etat.mode='ok';
  for(const q in P){const er=P[q]._err.splice(0).filter(x=>!/40\d|Failed|réglages non relus|42501|missions prépa/.test(x));if(er.length)E.push('JS '+er[0].slice(0,140))}
- if(E.length){ko.push(s.n);console.log('✗',s.n,'\n   '+E.join('\n   '))}else{ok++;console.log('✓',s.n)}}
+ if(E.length){const er=S.etat.log.filter(x=>x.s>=400&&!/simulé/.test(x.err||'')).map(x=>x.m+' '+x.p.slice(0,60)+' '+x.s+' '+(x.err||'').slice(0,160));if(er.length)E.push('serveur : '+[...new Set(er)].slice(-3).join(' || '));ko.push(s.n);console.log('✗',s.n,'\n   '+E.join('\n   '))}else{ok++;console.log('✓',s.n)}}
  if(K===0&&(SEUL?SEUL.test('deux appareils'):!process.env.DEPUIS)){S.etat.mode='ok';S.etat.lko='';await require('./enregistrements/deux-appareils')(S,b,AIDE,(n,e)=>{if(e){ko.push(n);console.log('✗',n,'\n   '+e)}else{ok++;console.log('✓',n)}})}
  console.log('part',K,':',ok,'ok,',ko.length,'à revoir');if(process.env.LF_SITES)require('fs').appendFileSync(process.env.LF_SITES,S.etat.log.map(x=>JSON.stringify({s:x.site,p:x.p.split('?')[0],m:x.m,c:x.s})).join('\n')+'\n');await b.close();S.arrete();process.exit(ko.length?1:0)})();
