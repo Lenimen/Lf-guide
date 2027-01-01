@@ -3805,7 +3805,7 @@ for(const [W,th] of [[390,'sombre'],[320,'clair']]){const p=await b.newPage({vie
   o.push(...await p.evaluate(async W=>{const w=n=>new Promise(r=>setTimeout(r,n));cppOnglet('nutri');await w(600);const d=CPP.node.querySelector('details.nu12');if(!d)return [W+' : tableau des objectifs absent'];d.open=true;await w(100);const h=d.querySelector('.ot-h'),sw=d.querySelector('.ot-sel .ot-sw');if(!h||!/Sel/.test(h.textContent)||!sw||!sw.offsetParent)return [W+' : colonne Sel absente du tableau'];d.scrollIntoView({block:'start'});return []},W));
   await p.waitForTimeout(200);await p.screenshot({path:path.join(OUT,'v585-nutri-'+W+'.png')});await p.close()}
   if(o.length){pb++;log('✗ v585 : '+[...new Set(o)].join(' ; '))}else log('✓ v585 : objectifs changés depuis les cases, brouillon puis « Publier », même source que Nutrition')}
-/* v598 : notes reprises de Fitbrothers rangées dans leurs cases, « Ses notes du bilan » retirées, une case « Entraînement », diète calculée (élève inventé) */
+/* v600 : notes reprises de Fitbrothers rangées dans leurs cases, « Ses notes du bilan » retirées, une case « Entraînement », diète calculée (élève inventé) */
 {const o=[];for(const W of [390,1440]){const p=await b.newPage({viewport:{width:W,height:900}});p.on('pageerror',e=>o.push('erreur '+e.message));
   await p.goto('http://localhost:'+PORT+'/');await p.waitForTimeout(700);
   await p.evaluate(([contenus,eleves,fx])=>{window.LF_TOUT_COACH=0;window.sb=eval('('+fx+')')(contenus,eleves);sb=window.sb;MOI.role='coach';MOI.email='x@exemple.com';document.body.dataset.role='coach';if(window.appliquerRole)appliquerRole();location.hash='#coach-eleves';route()},[contenus,ELEVES,faux.toString()]);await p.waitForTimeout(1400);
@@ -3823,8 +3823,8 @@ for(const [W,th] of [[390,'sombre'],[320,'clair']]){const p=await b.newPage({vie
     {const z=CPP.node.querySelector('.bs394');if(z.scrollWidth>z.clientWidth+1)o.push('déborde')}
     const auj=k=>({jour:jourLocal(-k),kcal:2000});if(!noteRepas([1,2,3,4].map(auj))||noteRepas([1,2,3].map(auj))||noteRepas([0,1,2,3].map(auj)))o.push('élève qui note ses repas mal reconnu');
     T('som').click();await w(150);q('.bs-dj').scrollIntoView();return o.map(z=>W+' : '+z)},W));
-  await p.screenshot({path:path.join(OUT,'v598-'+W+'.png')});await p.close()}
-  if(o.length){pb++;log('✗ v598 : '+[...new Set(o)].join(' ; '))}else log('✓ v598 : anciennes données rangées dans leurs cases, une case Entraînement, diète calculée quand il note ses repas')}
+  await p.screenshot({path:path.join(OUT,'v600-'+W+'.png')});await p.close()}
+  if(o.length){pb++;log('✗ v600 : '+[...new Set(o)].join(' ; '))}else log('✓ v600 : anciennes données rangées dans leurs cases, une case Entraînement, diète calculée quand il note ses repas')}
 /* v585 : plans publiés visibles avant la date de début, en lecture */
 {const p=await b.newPage({viewport:{width:390,height:900}});const o=[];p.on('pageerror',e=>o.push('erreur '+e.message));await p.goto('http://localhost:'+PORT+'/');await p.waitForTimeout(900);
   o.push(...await p.evaluate(async()=>{const o=[],w=n=>new Promise(r=>setTimeout(r,n)),L=[{id:1,type:'entrainement',nom:'Full',version:2,actif:true,contenu:{jours:[{nom:'Jambes',exos:[{n:'Hack squat',s:3,r:'8'}]}]}},{id:2,type:'plan',version:1,actif:true,contenu:{repas:[{nom:'Repas 1',titre:'Midi',items:[{nom:'Poulet',qte:150},{alt:'G',choix:[{nom:'Riz',qte:80},{nom:'Pâtes',qte:80}]}],alts:[{titre:'Sardines',items:[{nom:'Sardines',qte:100}]}]}],off:[]}}];
