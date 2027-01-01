@@ -3711,6 +3711,34 @@ for(const [W,th] of [[390,'sombre'],[320,'clair']]){const p=await b.newPage({vie
     if(N.querySelector('.bs394').scrollWidth>N.querySelector('.bs394').clientWidth+1)o.push('déborde');q('.bs-xo').scrollIntoView();return o.map(z=>W+' : '+z)},W));
   await p.screenshot({path:path.join(OUT,'v577-'+W+'.png')});await p.close()}
   if(o.length){pb++;log('✗ v578 : '+[...new Set(o)].join(' ; '))}else log('✓ v578 : poids le plus bas, séance ouverte depuis le bilan, courbe d\'un exercice lisible, plus de tableau complet')}
+/* v582 : un objectif se change en touchant sa case, avec « Publier » (élève inventé) */
+{const o=[];for(const W of [390,1440]){const p=await b.newPage({viewport:{width:W,height:900}});p.on('pageerror',e=>o.push('erreur '+e.message));
+  await p.goto('http://localhost:'+PORT+'/');await p.waitForTimeout(700);
+  await p.evaluate(([contenus,eleves,fx])=>{window.LF_TOUT_COACH=0;window.sb=eval('('+fx+')')(contenus,eleves);sb=window.sb;MOI.role='coach';MOI.email='x@exemple.com';document.body.dataset.role='coach';if(window.appliquerRole)appliquerRole();location.hash='#coach-eleves';route()},[contenus,ELEVES,faux.toString()]);await p.waitForTimeout(1400);
+  o.push(...await p.evaluate(async W=>{const o=[],w=n=>new Promise(r=>setTimeout(r,n)),x=CO.l.find(y=>y.email==='b@exemple.com'),a=bsSem(x,jourLocal()),av=jPlus(a,-7),j=k=>jPlus(av,k);
+    x._pg=[{id:1,type:'nutrition',version:1,actif:true,contenu:{pas_obj:9000,eau_obj:3,cardio_obj:20,on:{p:150,g:200,l:60}}},{id:2,type:'entrainement',actif:true,contenu:{jours:[{nom:'Jambes',exos:[]}]}}];x.reglages={};x._pub={};x._rb={};
+    BS.D[x.email]={me:[],sj:[{jour:j(0),pas:8000,eau_l:2,sel_g:4,cardio_min:10,sommeil_h:7},{jour:j(1),pas:9500,eau_l:3}],pn:x._pg.slice(0,1),bi:[],ja:[],log:[]};
+    const ecrit=[],s0=sb;sb={from:t=>{const q={};let up=null;['select','eq','order','limit','range','lt','gt','lte','or','insert','upsert','delete','maybeSingle','single','in','gte','neq','is','not'].forEach(m=>q[m]=()=>q);q.update=v=>{up=v;return q};q.then=(f,g)=>{if(up)ecrit.push(JSON.parse(JSON.stringify(up.reglages||{})));return Promise.resolve({data:t==='eleves'?{reglages:ecrit.length?ecrit[ecrit.length-1]:{}}:null,error:null}).then(f,g)};return q}};
+    BS.t[x.email]=Date.now();cppOuvre(x.email,'bilan');BS.f[x.email]=jPlus(av,6);BS.z='sem';BS.p='';BS.ob='';BS.t[x.email]=Date.now();cppOnglet('bilan');await w(500);const N=CPP.node,net=e=>e?e.textContent.replace(/[\s\u202f\u00a0]+/g,' '):'',q=s=>CPP.node.querySelector('.bs394 '+s),T=k=>q('.bs-ps [data-bs-p="'+k+'"]');
+    for(const k of ['pas','eau','sel','cardio','som']){if(!T(k)){o.push('case absente '+k);continue}T(k).click();await w(120);const z=q('.bs-ob2');if(!z||!/Objectif actuel/.test(net(z))||!z.querySelector('[data-bs-ob]'))o.push('pas de « Changer l\'objectif » sous '+k)}
+    T('pas').click();await w(120);if(!/9 000 tous les jours/.test(net(q('.bs-ob2'))))o.push('objectif actuel : '+net(q('.bs-ob2')));q('[data-bs-ob="pas"]').click();await w(120);
+    try{bsHtml(x,390)}catch(e){return ['bsHtml : '+e.stack.slice(0,300)]}
+    const ch=(t,v)=>{const i=q('[data-bs-obv="'+t+'"]');if(!i){o.push('case '+t+' absente : '+BS.p+'/'+BS.ob+' '+(q('.bs-ob2')?q('.bs-ob2').innerHTML:'rien').slice(0,400));return}i.value=v;i.dispatchEvent(new Event('change',{bubbles:true}))};
+    if(!q('[data-bs-obv]'))return o.concat(['éditeur fermé '+BS.p+'/'+BS.ob+' '+(q('.bs-dj')?q('.bs-dj').innerHTML.slice(-600):'sans détail '+q('.bs-ps').innerHTML.slice(0,200))+' / '+o.join(' | ')]).map(z=>W+' : '+z);
+    if(!q('[data-rg-pub]')||!q('[data-rg-pub]').disabled)o.push('« Publier » absent ou actif sans changement');ch('defaut','10 000');ch('Jambes','12000');await w(700);
+    const r=ecrit[ecrit.length-1]||{},br=(r._brouillon||{}).objectifs||{};
+    if(!br.par_type||br.par_type.defaut.pas!==10000||br.par_type.Jambes.pas!==12000||br.par_type.defaut.min!==20)o.push('brouillon écrit : '+JSON.stringify(r));if(r.objectifs)o.push('publié sans « Publier »');
+    if(!/9 000/.test(net(T('pas'))))o.push('la case change avant publication : '+net(T('pas')));if(q('[data-rg-pub]').disabled)o.push('« Publier » resté grisé');
+    {const z=CPP.node.querySelector('.bs394');if(z.scrollWidth>z.clientWidth+1)o.push('déborde')}
+    q('[data-rg-pub]').click();await w(100);q('[data-rg-pub]').click();await w(500);const f=ecrit[ecrit.length-1]||{};if(!f.objectifs||f._brouillon||f.objectifs.par_type.defaut.pas!==10000)o.push('publication : '+JSON.stringify(f));
+    bsPose();await w(150);if(!/Jambes : 12 000/.test(net(q('.bs-ob2')))||!/Jour OFF : 10 000/.test(net(q('.bs-ob2'))))o.push('objectifs publiés affichés : '+net(q('.bs-ob2')));if(!/10 000/.test(net(T('pas'))))o.push('case après publication : '+net(T('pas')));
+    T('cardio').click();await w(120);if(!/20 min tous les jours/.test(net(q('.bs-ob2'))))o.push('cardio effacé : '+net(q('.bs-ob2')));
+    T('som').click();await w(120);q('[data-bs-ob="som"]').click();await w(120);ch('som','8');await w(700);const so=(ecrit[ecrit.length-1]._brouillon||{}).objectifs||{};if(so.sommeil!==8||!so.par_type||so.par_type.defaut.pas!==10000)o.push('sommeil : '+JSON.stringify(so));
+    T('pas').click();await w(120);q('[data-bs-ob="pas"]').click();await w(150);q('.bs-ob2').scrollIntoView({block:'center'});sb=s0;return o.map(z=>W+' : '+z)},W));
+  await p.waitForTimeout(200);await p.screenshot({path:path.join(OUT,'v582-'+W+'.png')});
+  o.push(...await p.evaluate(async W=>{const w=n=>new Promise(r=>setTimeout(r,n));cppOnglet('nutri');await w(600);const d=CPP.node.querySelector('details.nu12');if(!d)return [W+' : tableau des objectifs absent'];d.open=true;await w(100);const h=d.querySelector('.ot-h'),sw=d.querySelector('.ot-sel .ot-sw');if(!h||!/Sel/.test(h.textContent)||!sw||!sw.offsetParent)return [W+' : colonne Sel absente du tableau'];d.scrollIntoView({block:'start'});return []},W));
+  await p.waitForTimeout(200);await p.screenshot({path:path.join(OUT,'v582-nutri-'+W+'.png')});await p.close()}
+  if(o.length){pb++;log('✗ v582 : '+[...new Set(o)].join(' ; '))}else log('✓ v582 : objectifs changés depuis les cases, brouillon puis « Publier », même source que Nutrition')}
 /* v581 : plans publiés visibles avant la date de début, en lecture */
 {const p=await b.newPage({viewport:{width:390,height:900}});const o=[];p.on('pageerror',e=>o.push('erreur '+e.message));await p.goto('http://localhost:'+PORT+'/');await p.waitForTimeout(900);
   o.push(...await p.evaluate(async()=>{const o=[],w=n=>new Promise(r=>setTimeout(r,n)),L=[{id:1,type:'entrainement',nom:'Full',version:2,actif:true,contenu:{jours:[{nom:'Jambes',exos:[{n:'Hack squat',s:3,r:'8'}]}]}},{id:2,type:'plan',version:1,actif:true,contenu:{repas:[{nom:'Repas 1',titre:'Midi',items:[{nom:'Poulet',qte:150},{alt:'G',choix:[{nom:'Riz',qte:80},{nom:'Pâtes',qte:80}]}],alts:[{titre:'Sardines',items:[{nom:'Sardines',qte:100}]}]}],off:[]}}];
