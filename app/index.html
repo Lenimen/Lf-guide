@@ -7682,7 +7682,7 @@ var MENS_C=[['taille','Taille','82'],['hanches','Hanches','96'],['poitrine','Poi
 function menEcrit(m,le){var j=le||jourLocal();return sb.from('mesures').select('id').eq('email',MOI.email).eq('jour',j).order('id',{ascending:false}).limit(1).then(function(r){if(r&&r.error)return r;var id=r&&r.data&&r.data[0]&&r.data[0].id;SU_C=null;return id?sb.from('mesures').update(m).eq('id',id):sb.from('mesures').insert(Object.assign({email:MOI.email,jour:j},m))}).then(function(r){if(r&&r.error)toast('Mensurations non enregistrées, réessaie')})}
 /* v604 (oui de Leni, 01/01, sur image) : caféine de la journée, un toucher par prise, heure et quantité modifiables. Un complément caféiné coché s'ajoute tout seul, une seule fois.
    suivi_jour.cafeine = [{h:'07:30',n:'Café',mg:80,c:nom du complément coché}] */
-var CAF_B=[['Café',80],['Thé',40],['Énergisante',80],['Pré-workout',200]];
+var CAF_T={},CAF_B=[['Café',80],['Thé',40],['Énergisante',80],['Pré-workout',200]];
 function cafL(v){return (Array.isArray(v)?v:[]).filter(function(p){return p&&typeof p==='object'})}
 function cafTot(L){return cafL(L).reduce(function(a,p){return a+(+p.mg||0)},0)}
 function cafDer(L){return cafL(L).map(function(p){return p.h||''}).sort().pop()||''}
@@ -7705,7 +7705,8 @@ document.addEventListener('change',function(e){var t=e.target;if(!t.matches)retu
   else if(t.matches('[data-cafh],[data-cafm]')){var d=t.closest('[data-cafb]'),h=t.hasAttribute('data-cafh'),i=+t.getAttribute(h?'data-cafh':'data-cafm'),p=cafL(JSON.parse(d.getAttribute('data-caf-l')))[i],v=h?t.value:Math.max(0,Math.min(1000,Math.round(parseFloat(t.value.replace(',','.'))||0)));if(!p)return;var cle=JSON.stringify(p);
     cafEcrit(d.getAttribute('data-cafb'),function(L){for(var k=0;k<L.length;k++)if(JSON.stringify(L[k])===cle){L[k]=Object.assign({},L[k]);L[k][h?'h':'mg']=v;return}})}});
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-cafb] button');if(!b)return;var d=b.closest('[data-cafb]'),j=d.getAttribute('data-cafb');
-  if(b.hasAttribute('data-caf')){var n=b.getAttribute('data-caf'),mg=+b.getAttribute('data-mg'),h=j===jourLocal()?cafHeure():'';cafEcrit(j,function(L){L.push({h:h,n:n,mg:mg})})}
+  if(b.hasAttribute('data-caf')){var n=b.getAttribute('data-caf'),q=j+n,t=Date.now();if(CAF_T[q]&&t-CAF_T[q]<800)return;CAF_T[q]=t; /* double toucher : une seule prise */
+    var mg=+b.getAttribute('data-mg'),h=j===jourLocal()?cafHeure():'';cafEcrit(j,function(L){L.push({h:h,n:n,mg:mg})})}
   else if(b.hasAttribute('data-cafx')){var p=cafL(JSON.parse(d.getAttribute('data-caf-l')))[+b.getAttribute('data-cafx')];if(!p)return;var cle=JSON.stringify(p);cafEcrit(j,function(L){for(var k=L.length-1;k>=0;k--)if(JSON.stringify(L[k])===cle){L.splice(k,1);return}})}});
 /* coach : jour par jour, le sommeil à côté de la caféine. Des faits, sans conclusion. */
 function cafTard(h){return !!h&&h>='16:00'}
