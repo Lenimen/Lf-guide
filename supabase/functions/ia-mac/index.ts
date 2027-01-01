@@ -1,8 +1,9 @@
 // v553 : porte du Mac de Leni vers ses échanges avec l'IA (table ia_mac). Le Mac vient chercher, rien n'est ouvert vers lui.
 // Tout ce qui passe ici est déjà chiffré : cette fonction ne peut rien lire. Seule exception, v566 : les bilans de semaine
 // des personnes de PERMIS (bilan.ts), Leni seul, en lecture, pour que son Mac prépare l'analyse. Toute autre adresse est refusée avant de toucher la base.
+// Action « effacer » : seulement des lectures déposées par le Mac. Action « moi » : les données de Leni pour sa conversation, et ses dernières lectures (boîtes chiffrées). Aucun élève, jamais.
 // Clé d'accès : en-tête x-lf-mac. Le serveur n'en garde que l'empreinte, enregistrée par l'app quand Leni colle son code.
-import { donnees, jourOk, PERMIS, plus, vrai } from "./bilan.ts";
+import { donnees, jourOk, ouvert, PERMIS, permises, plan, plus, propre, vrai } from "./bilan.ts";
 const rep = (s: number, o: unknown) => new Response(JSON.stringify(o), { status: s, headers: { "Content-Type": "application/json", "Cache-Control": "no-store" } });
 const sha = async (t: string) => [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)))].map((b) => b.toString(16).padStart(2, "0")).join("");
 const egal = (a: string, b: string) => { let d = a.length ^ b.length; for (let i = 0; i < a.length; i++) d |= a.charCodeAt(i) ^ b.charCodeAt(i % (b.length || 1)); return d === 0; };
@@ -15,6 +16,21 @@ const base = async (chemin: string, o: RequestInit = {}, prefer = "return=repres
 };
 // le serveur coupe à 1 000 lignes sans le dire : on lit par pages
 const tout = async (chemin: string) => { const L: unknown[] = []; for (let n = 0; n < 20; n++) { const p = await base(`${chemin}&limit=1000&offset=${n * 1000}`); L.push(...p); if (p.length < 1000) return L; } throw new Error("trop"); };
+const ajd = () => new Intl.DateTimeFormat("fr-CA", { timeZone: "Europe/Brussels", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+const qui = (e: string) => `email=eq.${encodeURIComponent(e)}`;
+// Leni, ou un élève de l'essai dont les conditions sont vraies à l'instant même
+const permis = async (e: unknown) => {
+  if (typeof e !== "string") return false;
+  if (PERMIS.includes(e)) return true;
+  const [p, n, a] = await Promise.all([base(`eleves?${qui(e)}&select=actif,reglages`), base(`profil_nutri?${qui(e)}&select=naissance`), base(`consentements?${qui(e)}&objet=in.(sante,assistant_mac)&select=objet,version,accepte,cree_le&order=cree_le.desc&limit=50`)]);
+  return ouvert(ajd(), p[0], n[0]?.naissance, a);
+};
+// quinze semaines jusqu'à la fin de la semaine s
+const lit = async (e: string, s: string) => {
+  const q = qui(e), j = `${q}&jour=gte.${plus(s, -98)}&jour=lte.${plus(s, 6)}&order=jour`;
+  const [el, se, su, me, bi, pr] = await Promise.all([base(`eleves?${q}&select=prenom,reglages`), tout(`seances_log?${j},id&select=jour,exercice,groupe,lieu,series`), base(`suivi_jour?${j}&select=jour,pas,sommeil_h,kcal,prot,stress,energie,satiete`), base(`mesures?${j}&select=jour,poids`), base(`bilans?${q}&semaine_du=gte.${plus(s, -42)}&semaine_du=lte.${s}&select=semaine_du,seances,seances_obj,diete,energie,faim,ressenti,reponse&order=semaine_du`), base(`programmes?${q}&actif=is.true&select=type,nom,contenu`)]);
+  return { el, bi, pr, d: el.length ? donnees(s, el[0], se as Record<string, unknown>[], su, me, bi, pr, PERMIS.includes(e) ? propre : permises) : null };
+};
 Deno.serve(async (req: Request) => {
   if (req.method !== "POST") return rep(405, { erreur: "methode" });
   const cle = req.headers.get("x-lf-mac") || "";
@@ -35,18 +51,25 @@ Deno.serve(async (req: Request) => {
       return rep(200, { ok: true, messages: await base("ia_mac?de=eq.leni&traite_le=is.null&select=id,de,genre,boite,cree_le&order=cree_le&limit=20") });
     }
     if (c.action === "bilans") {
-      const l: Record<string, unknown>[] = [], depuis = plus(new Date().toISOString().slice(0, 10), -56);
-      for (const e of PERMIS) for (const b of await base(`bilans?email=eq.${encodeURIComponent(e)}&semaine_du=gte.${depuis}&select=semaine_du,ressenti&order=semaine_du`)) if (vrai(b)) l.push({ eleve: e, semaine: String(b.semaine_du).slice(0, 10) });
+      const l: Record<string, unknown>[] = [], ok: string[] = [], depuis = plus(new Date().toISOString().slice(0, 10), -56);
+      const essai = (await base("eleves?reglages->>essai_ia=eq.true&actif=is.true&select=email")).map((x: Record<string, string>) => x.email);
+      for (const e of [...PERMIS, ...essai]) if (await permis(e)) ok.push(e);
+      for (const e of ok) for (const b of await base(`bilans?${qui(e)}&semaine_du=gte.${depuis}&select=semaine_du,ressenti&order=semaine_du`)) if (vrai(b)) l.push({ eleve: e, semaine: String(b.semaine_du).slice(0, 10) });
       await base("ia_mac_etat?id=eq.1", { method: "PATCH", body: JSON.stringify({ vu_le: new Date().toISOString(), bilans_vu_le: new Date().toISOString() }) });
-      return rep(200, { ok: true, bilans: l });
+      return rep(200, { ok: true, bilans: l, permis: ok });
     }
     if (c.action === "bilan") {
-      if (typeof c.eleve !== "string" || !PERMIS.includes(c.eleve)) return rep(403, { erreur: "personne" });
+      if (!(await permis(c.eleve))) return rep(403, { erreur: "personne" });
       if (!jourOk(c.semaine)) return rep(400, { erreur: "champ", champ: "semaine" });
-      const s = c.semaine, q = `email=eq.${encodeURIComponent(c.eleve)}`, j = `${q}&jour=gte.${plus(s, -98)}&jour=lte.${plus(s, 6)}&order=jour`;
-      const [e, se, su, me, bi] = await Promise.all([base(`eleves?${q}&select=prenom,reglages`), tout(`seances_log?${j},id&select=jour,exercice,groupe,lieu,series`), base(`suivi_jour?${j}&select=jour,pas,sommeil_h,kcal,prot,stress,energie,satiete`), base(`mesures?${j}&select=jour,poids`), base(`bilans?${q}&semaine_du=gte.${plus(s, -42)}&semaine_du=lte.${s}&select=semaine_du,seances,seances_obj,diete,energie,faim,ressenti,reponse&order=semaine_du`)]);
-      if (!e.length || !bi.some((b: Record<string, string>) => String(b.semaine_du).slice(0, 10) === s && vrai(b))) return rep(404, { erreur: "bilan" });
-      await vu(); return rep(200, { ok: true, donnees: donnees(s, e[0], se as Record<string, unknown>[], su, me, bi) });
+      const s = c.semaine, r = await lit(c.eleve as string, s);
+      if (!r.d || !r.bi.some((b: Record<string, string>) => String(b.semaine_du).slice(0, 10) === s && vrai(b))) return rep(404, { erreur: "bilan" });
+      await vu(); return rep(200, { ok: true, donnees: r.d });
+    }
+    if (c.action === "moi") {
+      const e = PERMIS[0], j = ajd(), s = plus(j, -((new Date(j + "T12:00:00Z").getUTCDay() + 6) % 7));
+      const [r, mp, an] = await Promise.all([lit(e, s), base(`ma_prepa?${qui(e)}&select=competitions,phases`), base("ia_mac?de=eq.mac&genre=eq.analyse&select=id,de,genre,boite,cree_le&order=cree_le.desc&limit=6")]);
+      if (!r.d) return rep(404, { erreur: "personne" });
+      await vu(); return rep(200, { ok: true, eleve: e, jour: j, donnees: r.d, plan: plan(r.pr, mp[0]), analyses: an });
     }
     if (c.action === "deposer") {
       const { id, genre, boite, repond } = c as Record<string, string>;
@@ -58,6 +81,12 @@ Deno.serve(async (req: Request) => {
       const l = await base("ia_mac?on_conflict=id", { method: "POST", body: JSON.stringify({ id, de: "mac", genre, boite, repond: repond ?? null }) }, "return=representation,resolution=ignore-duplicates");
       if (repond) await base("ia_mac?de=eq.leni&id=eq." + repond, { method: "PATCH", body: JSON.stringify({ traite_le: new Date().toISOString() }) });
       await vu(); return rep(l.length ? 201 : 200, { ok: true, cree: l.length > 0 });
+    }
+    // élève qui préfère sans, accord retiré, suivi fini : le Mac reconnaît ses lectures (boîtes chiffrées) et les fait effacer
+    if (c.action === "effacer") {
+      if (!Array.isArray(c.ids) || !c.ids.length || c.ids.length > 100 || !c.ids.every((x) => typeof x === "string" && UUID.test(x))) return rep(400, { erreur: "champ", champ: "ids" });
+      const l = await base(`ia_mac?de=eq.mac&genre=eq.analyse&id=in.(${c.ids.join(",")})`, { method: "DELETE" });
+      await vu(); return rep(200, { ok: true, effaces: l.length });
     }
     return rep(400, { erreur: "champ", champ: "action" });
   } catch { return rep(502, { erreur: "base" }); }
