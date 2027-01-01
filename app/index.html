@@ -2233,7 +2233,7 @@ body[data-role=coach]:not(.clair) .cpp .su8-o button[aria-pressed=true],body[dat
 .rv6-o{width:100%;margin:0 0 10px;justify-content:center}.rv6-o.on{background:#E07A6A;border-color:#E07A6A;color:#fff}
 .rv6{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:140;display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:center;max-width:calc(100vw - 20px);padding:8px 10px;border-radius:14px;background:#192E33;color:#EBE3D0;box-shadow:0 8px 28px rgba(0,0,0,.35)}
 .rv6 .btn{color:#EBE3D0!important;background:transparent!important;border:1px solid rgba(235,227,208,.4)!important}.rv6 .btn:not(.ghost){background:#EBE3D0!important;color:#192E33!important}.rv6 .rv-x{color:#EBE3D0;background:none;border:0;cursor:pointer}.rv6 .rv-x[disabled]{opacity:.35}
-.rv6 b{font-size:13px;margin-right:4px}body.rv6-on #maj-b{display:none}.rv6 .rec-pt{width:10px;height:10px;border-radius:50%;background:#E07A6A;display:inline-block}.rv6 .rec-pt.pa{background:#E8B48A}
+.rv6 b{font-size:13px;margin-right:4px}.rv6 .soft,.rv6 .soft span{color:#EBE3D0!important}/* la barre est sombre même en thème clair : « Envoi… 0 % » ne se lisait pas */body.rv6-on #maj-b{display:none}.rv6 .rec-pt{width:10px;height:10px;border-radius:50%;background:#E07A6A;display:inline-block}.rv6 .rec-pt.pa{background:#E8B48A}
 body.rv6-on #rec-barre{display:none}
 .cpp .bi-barre{display:none!important}
 .cons-m{position:fixed;inset:0;z-index:160;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:16px}.cons-b{max-width:520px;width:100%;max-height:85vh;overflow:auto}.cons-btn{margin-top:6px;font-size:13px}.cons-c{position:relative}.cons-ferme{position:absolute;top:6px;right:8px;background:none;border:0;color:inherit;font-size:22px;cursor:pointer;opacity:.7}
@@ -9763,7 +9763,7 @@ function cppNav(x){var O=[['entr','Entraînement'],['nutri','Nutrition'],['obj',
     '<div class="cpp-navb"><button type="button" class="cpp-x" data-cpp-tout aria-pressed="false">Détailler les exercices</button><p>Rien n\'est visible par '+esc(x.prenom||'l\'élève')+' tant que ce n\'est pas publié.</p></div></nav>'))}
 /* Construit la page de l'élève (menu, panneaux, colonne de suivi) et l'affiche. cppOuvre la complète. */
 function cppConstruit(em,ong){var x=(CO.l||[]).filter(function(y){return y.email===em})[0];if(!x)return;CPP.em=em;if(ong)CPP.ong=ong;
-  var host=$('#co-list');if(!host)return;if(CPP.node){essaieMuet(function(){bi7Rentre(true)});CPP.node.remove()}
+  var host=$('#co-list');if(!host)return;if(CPP.node){essaieMuet(function(){bi7Rentre(true)});cppMgRend0()/* la discussion rangée dans l'ancienne fiche partait avec elle : plus aucun message jusqu'au rechargement */;CPP.node.remove()}
   var d=document.createElement('div');d.className='cpp';d.setAttribute('data-email',em);d.setAttribute('role','dialog');d.setAttribute('aria-label','Plan de '+x.prenom);
   var pg=x._pg||[],e=pg.filter(function(p){return p.type==='entrainement'})[0],O=[['fiche','Fiche'],['obj','Objectif'],['entr','Entraînement'],['nutri','Nutrition'],['donnees','Données'],['bilan','Bilan']];
   d.innerHTML=cppNav(x)+'<div class="cpp-c">'+
@@ -12182,7 +12182,7 @@ function acHtml(b,cl){if(!acLa(b)||MOI.role!=='coach')return '';var m=b.analyse_
   return '<section class="ac'+(cl?' '+cl:'')+'" data-ac="'+b.id+'" data-ac-c="'+(cl||'')+'" aria-label="Analyse de Claude"><div class="ac-h"><b>Analyse de Claude</b><small data-ac-ok role="status">'+(b.analyse_claude_le?esc(jourCourt(b.analyse_claude_le)):'')+'</small>'+bt(m?'voir':'masquer',m?'Afficher':'Masquer')+'</div>'+
     (m?'':(ed?'<textarea data-ac-t maxlength="6000" aria-label="Modifier l\'analyse">'+esc(b.analyse_claude)+'</textarea>':'<p class="ac-x">'+esc(b.analyse_claude)+'</p>')+
     '<div class="ac-f">'+bt(ed?'fini':'modifier',ed?'Terminé':'Modifier')+bt('reprendre','Mettre dans mon pense-bête')+bt('supprimer','Supprimer')+'</div><small>Toi seul la vois.</small>')+'</section>'}
-function acMaj(b){$$('[data-ac="'+b.id+'"]').forEach(function(o){var d=document.createElement('div');d.innerHTML=acHtml(b,o.getAttribute('data-ac-c'));if(d.firstChild)o.replaceWith(d.firstChild);else o.remove()})}
+function acMaj(b){$$('[data-ac="'+b.id+'"]').forEach(function(o){var d=document.createElement('div');d.innerHTML=acHtml(b,o.getAttribute('data-ac-c'));var z=$('[data-ac]',d)/* acHtml entoure la case des blocs de l'IA du Mac : prendre la case, pas le premier bloc */;if(z)o.replaceWith(z);else o.remove()})}
 function acGarde(id,o){var b=(biEleve(id)||{}).bi;if(!b)return Promise.resolve();var av={};Object.keys(o).forEach(function(k){av[k]=b[k]==null?null:b[k]});acTous(id,function(y){Object.assign(y,o)});
   return rgFile('ac|'+id,function(){return sb.from('bilans_coach').upsert(Object.assign({bilan_id:id,maj_le:new Date().toISOString()},o)).then(function(r){if(r&&r.error)throw r.error;return true})}).catch(function(){acTous(id,function(y){Object.keys(av).forEach(function(k){if(y[k]===o[k])y[k]=av[k]})});toast('Pas enregistré, réessaie');return false})}
 document.addEventListener('input',function(e){var t=e.target;if(!t.matches||!t.matches('[data-ac-t]'))return;var s=t.closest('[data-ac]'),id=+s.getAttribute('data-ac'),ok=$('[data-ac-ok]',s);ok.textContent='…';
