@@ -13035,7 +13035,7 @@ function el385Hash(){var h=location.hash||'',m=h.match(/^#eleve-([^:]+)(?::([a-z
 function el385Essai(){if(!EL385)return;var e=EL385;if((CO.l||[]).some(function(y){return y.email===e.em})){EL385=null;try{if(e.og==='analyse')iaDerniere(e.em,0);else cppOuvre(e.em,e.og)}catch(z){console.error(z)}return}
   if(++e.n<50)setTimeout(el385Essai,300);else EL385=null}
 window.addEventListener('hashchange',el385Hash,true);el385Hash();
-/* v575 : page d'élève notée (onglet, sous-onglet, hauteur) et rouverte après un rechargement. Un lien direct (notification) passe avant. */
+/* v576 : page d'élève notée (onglet, sous-onglet, hauteur) et rouverte après un rechargement. Un lien direct (notification) passe avant. */
 function cppMemo(){if(!CPP.node||!CPP.em||MOI.role!=='coach'||APERCU)return;try{var c=$('.cpp-c',CPP.node);localStorage.setItem('lf-cpp',JSON.stringify({em:CPP.em,ong:CPP.ong,bv:CPP.node.dataset.bv||'',y:c?Math.round(c.scrollTop):0,u:MOI.email,t:Date.now()}))}catch(z){}}
 (function(){var tm;document.addEventListener('scroll',function(e){if(e.target&&e.target.classList&&e.target.classList.contains('cpp-c')){clearTimeout(tm);tm=setTimeout(cppMemo,250)}},true);
   addEventListener('pagehide',cppMemo);document.addEventListener('visibilitychange',function(){if(document.hidden)cppMemo()})})();
