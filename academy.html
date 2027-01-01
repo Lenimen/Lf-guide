@@ -2603,7 +2603,10 @@ body.clair #lfa{--lfi:#A4581C}
   function top(){var r=document.getElementById('lfa');if(r&&r.scrollIntoView)r.scrollIntoView({behavior:'smooth',block:'start'})}
 
   /* Raccourci depuis l'app : ouvre la leçon précise (code module + numéro), sans valider les modules précédents. */
+  /* Leçons déplacées : un ancien lien (message, notification) ouvre la nouvelle adresse. */
+  var DEPLACEES={'A04.4':['C07',1]};
   window.lfaOpen=function(code,n){
+    var dp=DEPLACEES[code+'.'+n];if(dp){code=dp[0];n=dp[1]}
     for(var k in MODULES){if(MODULES[k].code===code){if(!live(k))return false;if(M&&id&&app.querySelector('.screen'))origin={k:id,i:cur,label:M.code+'.'+(cur+1)};open(k);cur=Math.max(0,Math.min((n||1)-1,M.lessons.length-1));render();top();return true}}
     return false;
   };
