@@ -2711,6 +2711,8 @@ body:is(.reserve,[data-role=visiteur]) #v-accueil .grid2>a[href="#contact"]{min-
 main.view:has(#bikini-body:not([data-ok])) [data-pdf-page]{display:none}
 .line.motif{row-gap:2px}.line.motif>.end:empty{display:none}.line.motif>.badge{grid-row:1/3;align-self:center}
 #cs .cs-exh .cs-cnt.z{display:none}
+/* v571 : la journée en tête du bilan, sans cadre dans le cadre */
+.jb571>.eyebrow{margin:18px 0 6px;font-size:13px}.jb571>#su-jour{margin:0;padding:0;border:0;box-shadow:none;background:none}.jb571>#su-jour>.eyebrow{display:none}
 /* bilan de la semaine : le jour une seule fois, consignes de pose jamais coupées */
 .su-bil:has(.su-bil-av) .su-jb{display:none}
 /* une action n'est plus un texte souligné */
@@ -8805,7 +8807,7 @@ var ASTUCES={
     {sel:['#su-poids'],t:'Pesée',d:"Le matin, à jeun, après être passé aux toilettes. Indique si les selles étaient avant ou après la pesée."},
     {sel:['#su-pj .iu-lien'],t:'Pesée en retard',d:"Tu notes plus tard ? Ouvre ceci pour choisir l'heure, un autre jour, ou les selles."},
     {sel:['#iu-jour'],t:'Ma journée',d:"Pas, eau, cardio, sommeil, ressentis. À l'intérieur, les flèches font défiler les jours pour revoir ou compléter un autre jour."},
-    {sel:['#su-bil'],t:'Bilan de la semaine',d:"Il s'ouvre tout seul le jour de ton bilan. Tu peux le remplir avant : tes réponses restent gardées jusqu'à l'envoi."},
+    {sel:['#su-bil'],t:'Bilan de la semaine',d:"Il s'ouvre tout seul le jour de ton bilan, et commence ce jour-là par ta journée. Tu peux le remplir avant : tes réponses restent gardées jusqu'à l'envoi."},
     {sel:['#mis-box .mis-t'],t:'Mes missions',d:"Tes étapes et tes missions de la semaine. Au début de ton suivi, « Ta première semaine » te dit ce que tu reçois, ce que tu fais et quand Leni te répond."},
     {sel:['.rg-retour','#su-bil'],t:'Retour vidéo de Leni',d:"Quand Leni te répond en vidéo, le lien apparaît sous sa réponse, dans ton bilan et dans « Mes bilans passés »."},
     {sel:['#su-fin'],t:'Fin de ton suivi',d:"Ton parcours en chiffres. « Continuer avec Leni » ouvre son agenda pour parler de la suite."},
@@ -13956,13 +13958,13 @@ function iuPose(sec,o){var vs=$('#v-suivi');if(!vs)return;if(sec!=='bilan'&&sec!
   var V=iuVues(sec),nv=mvNouv(o.ex);
   if(sec==='entrainement'){V.a.insertAdjacentHTML('beforeend','<div class="pr482" data-pr></div>');iuSeg(sec,{vid:nv});iuCs();prCharge();return}
   V.a.insertAdjacentHTML('afterbegin','<div class="pr482" data-pr="rdv"></div>');prCharge();
-  var j=$('#su-jour',V.a),t=iuSeance(o);
-  if(o.bil&&$('#su-bil',V.z))t=iuLigne('data-iu-vs="sem"',bmMoi()?'Bilan du mois':'Bilan de la semaine','À envoyer à Leni','<i class="iu-d"></i>')+t;
+  var j=$('#su-jour',V.a),t=iuSeance(o),jb=jb571(o,j,$('#su-bil',V.z));
+  if(o.bil&&$('#su-bil',V.z))t=iuLigne('data-iu-vs="sem"',bmMoi()?'Bilan du mois':'Bilan de la semaine',jb?'Ta journée, puis ta semaine':'À envoyer à Leni','<i class="iu-d"></i>')+t;
   if(RAT537.va){RAT537.va=0;setTimeout(function(){var b=$('#su-bil');if(b&&b.offsetParent)scrollTo(0,Math.max(0,b.getBoundingClientRect().top+scrollY-84))},80)}
   if(RAT537.du&&!rat537()&&!BD.j)t+=iuLigne('data-rat537="1"','Rattraper la semaine passée','Ton bilan n\'est pas parti');
   if(nv)t+=iuLigne('data-iu-va="suivi-entrainement" data-iu-vv="vid"','Correction de Leni',nv>1?nv+' nouvelles vidéos corrigées':'1 nouvelle vidéo corrigée','<i class="iu-d"></i>');V.a.insertAdjacentHTML('afterbegin',t+'<div class="as-c"></div>');essaieMuet(asCarte);
   if(o.pn&&(!rgOn()||rgSecOn('nutrition'))){var pj=$('#su-pj',V.a),h='<button type="button" class="card iu-k" id="iu-nut" data-iu-va="suivi-nutrition"><span class="iu-l"><div><b>Nutrition</b><small>Aujourd\'hui</small></div><span class="iu-c"></span>'+IU_D+'</span><span class="iu-b"><i style="width:0"></i></span></button>';if(pj)pj.insertAdjacentHTML('afterend',h);else V.a.insertAdjacentHTML('beforeend',h);iuNut(o.pn)}
-  if(j){j.insertAdjacentHTML('beforebegin',iuLigne('id="iu-jour" data-iu-pop="#su-jour" data-iu-t="Ma journée"','Ma journée',iuJourTxt(j)));iuRange(j);if(o.bil&&$('#su-bil',V.z)&&new Date().getDay()===jbJour()&&!SU_J)$('#su-bil',V.z).insertAdjacentHTML('beforebegin',iuLigne('id="jb527" data-iu-pop="#su-jour" data-iu-t="Ma journée"','D\'abord, ta journée',iuJourTxt(j)))}
+  if(j&&!jb){j.insertAdjacentHTML('beforebegin',iuLigne('id="iu-jour" data-iu-pop="#su-jour" data-iu-t="Ma journée"','Ma journée',iuJourTxt(j)));iuRange(j)}
   var cy=$('#su-cy',V.a);if(cy){cy.insertAdjacentHTML('beforebegin',iuLigne('data-iu-pop="#su-cy" data-iu-t="Mon cycle"','Mon cycle',esc((($('p',cy)||{}).textContent||'').split('.')[0])));iuRange(cy)}
   var rc=$('#su-rc',V.a);if(rc){rc.insertAdjacentHTML('beforebegin',iuLigne('data-iu-pop="#su-rc" data-iu-t="Mode recharge"',$('.eyebrow',rc).textContent.replace(' · ',', '),'Pesées, digestion, selles et questionnaire du soir'));iuRange(rc)}
   iuSeg(sec,{sem:o.bil&&$('#su-bil')})}
@@ -13978,8 +13980,8 @@ function iuRend(d){var P=IU_P;if(!P||P.d!==d)return;IU_P=null;var t=$('#toast',d
 function iuFerme(){var P=IU_P;if(!P)return;if(P.d.isConnected&&P.d.open){P.d.close();iuRend(P.d)}else IU_P=null}
 new MutationObserver(function(){var P=IU_P;if(!P||P.d.isConnected)return;if(!$('#toast')){var t=$('#toast',P.d);if(t)document.body.appendChild(t)}P.perdu=P.perdu||Date.now();if(P.re)P.re();/* « Chargement… » d'abord : on attend le bloc neuf */if(IU_P===P&&Date.now()-P.perdu>4000)IU_P=null}).observe(document.body,{childList:true,subtree:true});
 /* un bloc rangé (Ma journée, pesée, cycle, recharge) */
-function iuPop(sel,titre){var n=$(sel);if(!n)return;if(sel==='#su-jour'&&JB527&&$('#jb527'))$('#jb527').after(n.parentNode);var w=n.parentNode,cache=w.hidden;if(cache)w.hidden=false;
-  iuOuvre(titre,[n],function(){iuPop(sel,titre)},function(){if(cache)w.hidden=true;var l=$('#iu-jour small');if(sel==='#su-jour'){if(l)l.textContent=iuJourTxt(n);jb527Fin(n);if(SU_J){SU_J=0;SU_C=null;suiviRendu()}}})}
+function iuPop(sel,titre){var n=$(sel);if(!n)return;var w=n.parentNode,cache=w.hidden;if(cache)w.hidden=false;
+  iuOuvre(titre,[n],function(){iuPop(sel,titre)},function(){if(cache)w.hidden=true;var l=$('#iu-jour small');if(sel==='#su-jour'){if(l)l.textContent=iuJourTxt(n);if(SU_J){SU_J=0;SU_C=null;suiviRendu()}}})}
 /* un menu dépliant qui s'ouvre en fenêtre au lieu de pousser la page */
 var IU_DET='details.nu-alt,.sj-comp,.ja-det,.su-hist,#cs .cs-lx,details.cpf-s,details.en12-org,details.opt13,details.nu12,details.b12-h,details.pa-dt,details.pz-d,details.cp-regle';
 function iuDet(d){var s=$('summary',d),t=($('b',s)||s).textContent.trim();if(d.matches('.ja-det'))t='Détail des apports';if(d.matches('.cs-lx'))t='Mes lieux';d.open=true;
@@ -15219,11 +15221,13 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
   var B=$$('button',w),fin=function(){B.forEach(function(z){z.disabled=false})},val=asIso(finSuivi(x)),P=function(o){o=Object.assign({},o||{});o.appel_suite=v?val:null;return o};B.forEach(function(z){z.disabled=true});
   rgFile(em,function(){return rgLit(em).then(function(g){g=P(g);if(g._brouillon&&typeof g._brouillon==='object')g._brouillon=P(g._brouillon);return sb.from('eleves').update({reglages:g}).eq('email',em)})}).then(function(u){if(!u||u.error)throw 1;x.reglages=P(x.reglages);if(x._pub)x._pub=P(x._pub);
     B.forEach(function(z){var on=z===b;z.classList.toggle('on',on);z.setAttribute('aria-pressed',String(on))});fin();toast(v?'L\'app ne le propose plus':'L\'app le propose 4 semaines avant la fin')}).then(null,function(){fin();toast('Erreur, réessaie')})});
-/* v527 (Leni 27/12) : le jour du bilan, la journée se note depuis le bilan. Le bloc « Ma journée » reste unique : il se pose à côté de la ligne touchée, le temps de la fenêtre. */
-var JB527=0;
-document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-iu-pop="#su-jour"]');if(b)JB527=b.id==='jb527'?1:0},true);
-/* à la fermeture : le bloc revient dans Aujourd'hui, et ce qui vient d'être noté n'est plus demandé plus bas */
-function jb527Fin(n){var b=$('#jb527'),a=$('#iu-jour'),w=n.parentNode;if(b)$('small',b).textContent=iuJourTxt(n);if(!JB527)return;if(a&&w)a.after(w);JB527=0;if(!SU_J){var y=scrollY;suiviRendu();setTimeout(function(){scrollTo(0,y)},60)}}
+/* v571 (Leni 31/12, comme Fitbrothers : « le bilan hebdomadaire prend la place du bilan journalier ») : le jour du bilan, tant qu'il n'est pas parti,
+   un seul encadré. Le bloc « Ma journée » (le même, il s'enregistre toujours tout seul dans suivi_jour) se range en tête du bilan. */
+function jb571(o,j,b){if(!o.bil||!j||!b||new Date().getDay()!==jbJour()||rat537())return false;var r=$('#su-reste',b);if(!r)return false;
+  var d=document.createElement('div');d.className='jb571';d.innerHTML='<div class="eyebrow">1. Ta journée (comme chaque jour)</div>';d.appendChild(j);d.insertAdjacentHTML('beforeend','<div class="eyebrow">2. Ta semaine (seulement au bilan)</div>');r.before(d);return true}
+/* faim, énergie, moral ou plan noté dans la journée : la semaine ne le redemande plus. Jamais pendant une saisie ni si un fichier est déjà choisi (il serait perdu). */
+function jb571Maj(ferme){var a=document.activeElement;if(ferme||!$('.jb571')||!$('#su-form .oo')||a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)||$$('#su-form input[type=file]').some(function(i){return i.files&&i.files.length}))return;var y=scrollY;SU_C=null;SU_DOUX=1;suiviRendu();setTimeout(function(){scrollTo(0,y)},60)}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.jb571 [data-sj5]');if(b&&/^(energie|moral|satiete|plan_resp)$/.test(b.getAttribute('data-sj5')))attPose('jb571',jb571Maj,1800)});
 /* v529 (Leni 27/12, repris de Fitbrothers) : un bilan demandé en plus, pour un jour précis.
    Demande : eleves.reglages.demandes = [{j:'AAAA-MM-JJ', q:['ph','mens','qs']}], écrite par Leni seul. Réponse : une ligne de « bilans » et des photos rangées à la date demandée.
    Le bilan de la semaine est toujours rangé à un lundi : une autre date = bilan demandé (un lundi demandé se range donc à la veille). Il ne compte jamais comme le bilan de la semaine. */
