@@ -215,6 +215,23 @@ async function etat() {
       for (const c of d.data || []) for (const m of (c as any).messages?.data || []) { const { id: _i, ...reste } = m; parcourir(reste, "m"); }
       return vu;
     }),
+    // forme brute des derniers messages du compte d'essai (textes et adresses masqués)
+    essai: await lire(async () => {
+      const d = await graph(`/${r.compte_ig}/conversations?platform=instagram&limit=5&fields=messages.limit(8){id,created_time,from,message,attachments,shares,story,is_unsupported}`);
+      const masquer = (v: unknown, k = ""): unknown => Array.isArray(v) ? v.map((x) => masquer(x, k)) : v && typeof v === "object" ? Object.fromEntries(Object.entries(v).map(([c, x]) => [c, masquer(x, c)]))
+        : typeof v === "string" && !["mime_type", "created_time", "type"].includes(k) ? (/^https:/.test(v) ? "adresse " + v.split("/")[2] : "texte") : v;
+      // deno-lint-ignore no-explicit-any
+      const m = (d.data || []).flatMap((c: any) => c.messages?.data || []).filter((x: any) => x.from?.username === "lf__coaching" && Date.parse(x.created_time) > Date.now() - 36e5);
+      return await Promise.all(m.map(async (x: { id: string }) => {
+        const { id, from: _f, ...liste } = x as Record<string, unknown>;
+        const seul: Record<string, unknown> = {};
+        for (const champ of ["attachments", "shares", "story"]) {
+          try { const { id: _i, ...v } = await graph(`/${id}?fields=${champ}`); Object.assign(seul, v); }
+          catch (err) { seul[champ] = "refus " + String((err as Error).message).slice(0, 120); }
+        }
+        return { liste: masquer(liste), seul: masquer(seul) };
+      }));
+    }),
     abonnement: await lire(async () => (await graph(`/${r.compte_ig}/subscribed_apps`)).data),
   };
 }
