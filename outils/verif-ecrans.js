@@ -971,7 +971,7 @@ for(const W of [390,1280]){const p=await b.newPage({viewport:{width:W,height:900
       log:[0,7].flatMap(k=>[{jour:jPlus(av,k-6),seance:'Push',exercice:'Développé couché',groupe:'pectoraux',lieu:'A',series:[{kg:k?84:80,reps:8}]},{jour:jPlus(av,k-6),seance:'Push',exercice:'Développé incliné',groupe:'pectoraux',lieu:k?'A':'B',series:[{kg:k?50:70,reps:8}]}])};
     cppOuvre(em,'bilan');await w(150);const n=CPP.node,o=n.querySelector('.bs394');if(!o)return 'v394 : page Bilan et suivi absente';
     const t=k=>(o.querySelector('[data-bs-p="'+k+'"]')||{textContent:''}).textContent.replace(/\s/g,'');
-    if(!/9000/.test(t('pas'))||!/2\/7/.test(t('pas')))L.push('moyenne de pas fausse, un jour à 0 compte ('+t('pas')+')');if(!/3L/.test(t('eauon'))||!/2L/.test(t('eauoff')))L.push('eau ON et OFF mélangées ('+t('eauon')+' '+t('eauoff')+')');
+    if(!/9000/.test(t('pas'))||!/2\/7/.test(t('pas')))L.push('moyenne de pas fausse, un jour à 0 compte ('+t('pas')+')');if(!/ON3L/.test(t('eau'))||!/OFF2L/.test(t('eau')))L.push('eau ON et OFF mélangées ('+t('eau')+')');
     if(!/81,5/.test(o.textContent)||!/−0,5 kg/.test(o.textContent))L.push('poids moyen ou écart faux');if(o.querySelectorAll('.bs-js>div').length!==7)L.push('détail jour par jour absent');
     const pc=[...o.querySelectorAll('.bs-mu')].filter(d=>/Pectoraux/.test(d.textContent))[0];if(!pc||!/Faisceau claviculaire/.test(pc.textContent)||!/\+5 %/.test(pc.querySelector('summary').textContent))L.push('progression fausse : salles mélangées ou chefs absents ('+(pc&&pc.textContent)+')');
     const nav=n.querySelector('[data-v365="bi"]');if(!/Bilan et suivi/.test(nav.textContent)||!n.querySelector('.cpp-o [data-cpp-o="tableau"]').hidden)L.push('menu : Bilan et Suivi pas réunis');
@@ -3653,6 +3653,25 @@ for(const [W,th] of [[390,'sombre'],[320,'clair']]){const p=await b.newPage({vie
     if(d.scrollWidth>d.clientWidth+1)o.push('déborde');return o.map(x=>W+' '+th+' : '+x)},[th,W]));
   if(W===390||th==='clair')await p.screenshot({path:path.join(OUT,'v569-'+W+'-'+th+'.png'),fullPage:false});await p.close()}
   if(o.length){pb++;log('✗ v569 : '+[...new Set(o)].join(' ; '))}else log('✓ v569 : au-delà de l\'objectif, trait et dépassement visibles (téléphone, ordinateur, clair, sombre)')}
+/* v572 : cases du haut regroupées (compléments, hydratation, diète et plan déclaré, noms des calories) */
+{const o=[];for(const W of [390,1440]){const p=await b.newPage({viewport:{width:W,height:900}});p.on('pageerror',e=>o.push('erreur '+e.message));
+  await p.goto('http://localhost:'+PORT+'/');await p.waitForTimeout(700);
+  await p.evaluate(([contenus,eleves,fx])=>{window.LF_TOUT_COACH=0;window.sb=eval('('+fx+')')(contenus,eleves);sb=window.sb;MOI.role='coach';MOI.email='x@exemple.com';document.body.dataset.role='coach';if(window.appliquerRole)appliquerRole();location.hash='#coach-eleves';route()},[contenus,ELEVES,faux.toString()]);await p.waitForTimeout(1400);
+  o.push(...await p.evaluate(async W=>{const o=[],w=n=>new Promise(r=>setTimeout(r,n)),x=CO.l.find(y=>y.email==='b@exemple.com'),a=bsSem(x,jourLocal()),av=jPlus(a,-7),j=k=>jPlus(av,k);
+    x._pg=[{type:'complements',version:1,actif:true,contenu:{liste:[{nom:'Créatine',dose:'5 g'},{nom:'Magnésium',dose:'250 mg'}]}}];
+    BS.D[x.email]={me:[{jour:j(0),poids:80}],sj:[{jour:j(0),type_jour:'on',eau_l:3,plan_resp:4,complements:['Créatine'],pas:9000},{jour:j(1),type_jour:'off',eau_l:2,plan_resp:3,complements:['Créatine','Oméga retiré'],kcal:2000,prot:150,gluc:200,lip:60},{jour:j(3),type_jour:'on',fc_repos:53}],pn:[{type:'nutrition',actif:true,version:1,contenu:{on:{p:180,g:250,l:70},eau_obj:3}}],bi:[],log:[],ja:[]};
+    BS.t[x.email]=Date.now();cppOuvre(x.email,'bilan');BS.f[x.email]=jPlus(av,6);BS.z='sem';BS.p='';BS.j=null;BS.t[x.email]=Date.now();cppOnglet('bilan');await w(500);const N=CPP.node,net=e=>e?e.textContent.replace(/[\s\u202f\u00a0]+/g,' '):'';
+    const T=k=>N.querySelector('.bs-ps [data-bs-p="'+k+'"]'),t=k=>net(T(k));
+    if(!T('cpl')||N.querySelectorAll('.bs-ps .bs-cp').length!==1)return ['case Compléments absente ou multiple'];if(!/2 \/ 14/.test(t('cpl'))||!/1 jamais pris/.test(t('cpl')))o.push('total des compléments : '+t('cpl'));
+    if(!T('eau')||T('eauon')||!/ON 3 L \(1\/6\) · OFF 2 L \(1\/1\)/.test(t('eau')))o.push('hydratation : '+t('eau'));
+    if(T('plan'))o.push('case Plan respecté encore là');if(!/3,5 \/ 5 déclaré/.test(t('diete')))o.push('plan déclaré absent de la diète : '+t('diete'));
+    if(!/Calories mangées/.test(t('kcal')))o.push('nom des calories');if(T('kact'))o.push('calories dépensées vides affichées');if(!T('fcr'))o.push('pouls rempli caché');
+    T('cpl').click();await w(150);const d=net(N.querySelector('.bs394>.bs-dj'));if(!/Créatine 5 g\s?2 \/ 7 j/.test(d)||!/Magnésium 250 mg\s?0 \/ 7 j\s?aucun jour/.test(d)||!/Oméga retiré plus dans la liste/.test(d))o.push('détail des compléments : '+d);
+    if(N.querySelector('.bs394').scrollWidth>N.querySelector('.bs394').clientWidth+1)o.push('déborde');
+    T('diete').click();await w(150);const s=N.querySelector('.rs-s');if(!s)o.push('nutrition fermée');else{s.querySelector('[data-rs-j="'+j(0)+'"]').click();await w(100);if(!/déclaré 4 \/ 5/.test(net(N.querySelector('.rs-det'))))o.push('jour déclaré seul : '+net(N.querySelector('.rs-det')))}
+    T('cpl').click();await w(150);N.querySelector('.bs-ps').scrollIntoView();return o.map(z=>W+' : '+z)},W));
+  await p.screenshot({path:path.join(OUT,'v572-'+W+'.png')});await p.close()}
+  if(o.length){pb++;log('✗ v572 : '+[...new Set(o)].join(' ; '))}else log('✓ v572 : compléments et hydratation en une case, plan déclaré dans la diète, vide caché seulement pour ce qui vient de Santé')}
 log("webhooks Make interceptés (aucun envoyé) : "+(global.HOOKS||0));
 /* LISIBILITÉ (22/12) : tout ce que les contrôles ci-dessus ont ouvert est aussi mesuré, en clair et en sombre (outils/lisible.js) */
 {const d=LIS.defauts();if(process.env.LIS_LOG)fs.appendFileSync(process.env.LIS_LOG,d.map(x=>JSON.stringify(x)+'\n').join(''));if(d.length){pb+=d.length;d.filter(x=>x.s).slice(0,40).forEach(x=>log('✗ action en '+x.s+', côté élève (règle de Leni : un vrai bouton) : « '+x.t+' » ['+x.k+'] '+x.v));d.filter(x=>!x.s).slice(0,25).forEach(x=>log('✗ illisible en '+x.m+' (contraste '+x.r+') : « '+x.t+' » ['+x.k+'] '+x.v+', '+x.c))}else log('✓ tout se lit en clair et en sombre')}
