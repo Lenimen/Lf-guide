@@ -28,7 +28,7 @@ const note = (o: Record<string, unknown>) => base("ig_reglages?id=eq.1", { metho
 
 const reglages = async () => (await base("ig_reglages?id=eq.1"))[0];
 async function appel(chemin: string, jeton: string, corps?: unknown) {
-  const r = await fetch(GRAPH + chemin, { method: corps === undefined ? "GET" : "POST", signal: AbortSignal.timeout(8000), headers: { Authorization: "Bearer " + jeton, "Content-Type": "application/json" }, body: corps === undefined ? undefined : JSON.stringify(corps) });
+  const r = await fetch(GRAPH + chemin, { method: corps === undefined ? "GET" : "POST", signal: AbortSignal.timeout(25000), headers: { Authorization: "Bearer " + jeton, "Content-Type": "application/json" }, body: corps === undefined ? undefined : JSON.stringify(corps) });
   const d = await r.json().catch(() => ({}));
   if (!r.ok) throw new Error(d?.error?.message || "Instagram " + r.status);
   return d;
@@ -277,7 +277,7 @@ Deno.serve(async (req: Request) => {
     if (tache === "etat") return rep(200, await etat());
     if (tache === "commentaires") {
       // messages d'abord ; un refus sur l'un n'empêche pas l'autre
-      const lire = async (f: () => Promise<number>) => { try { return await f(); } catch (err) { await note({ derniere_erreur: new Date().toISOString() + " relevé : " + String((err as Error).message).slice(0, 250) }); return -1; } };
+      const lire = async (f: () => Promise<number>) => { try { return await f(); } catch (err) { await note({ derniere_erreur: new Date().toISOString() + " relevé " + f.name + " : " + String((err as Error).message).slice(0, 250) }); return -1; } };
       const messages = await lire(releverMessages);
       return rep(200, { nouveaux: await lire(releverCommentaires), messages });
     }
