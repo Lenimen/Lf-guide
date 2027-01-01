@@ -58,13 +58,13 @@ const COLONNES={
   reglages:'email,types,frequence,push,maj_le,jour_bilan,push_ios',
   reglages_exo:'email,exo,texte,par,maj_le',
   remarques:'id,email,source,type,texte,jour,vu_le,cree_le',
-  reperes:'id,email,type,texte,jour,actif,cree_le,mesure,avant',
+  reperes:'id,email,type,texte,jour,actif,cree_le,mesure,avant,categorie',
   sante_jetons:'email,jeton_hash,cree_le,dernier_envoi',
   seance_cours:'email,data,maj_le',
   seances:'id,email,jour,seance,programme_id,ressenti,commentaire,duree_min,cree_le,lieu',
   seances_log:'id,email,jour,seance,exercice,groupe,series,cree_le,programme_id,note,reglage,lieu',
   stats:'id,quand,type,cible,source,role',
-  suivi_jour:'email,jour,eau_l,pas,sommeil_h,kcal,complements,cree_le,adherence,prot,gluc,lip,cardio_min,cardio_type,sel_g,satiete,stress,note,type_jour,energie,fc_repos,vfc_ms,kcal_actives,digestion,plan_resp'
+  suivi_jour:'email,jour,eau_l,pas,sommeil_h,kcal,complements,cree_le,adherence,prot,gluc,lip,cardio_min,cardio_type,sel_g,satiete,stress,note,type_jour,energie,fc_repos,vfc_ms,kcal_actives,digestion,plan_resp,cafeine'
 };
 /* Prévues mais pas encore créées : lues à travers schPrudent, l'app s'en passe tant qu'elles manquent. */
 const EN_ATTENTE={suivi_jour:['moral'],cycle_regles:null};
