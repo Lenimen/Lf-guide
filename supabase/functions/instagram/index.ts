@@ -151,6 +151,11 @@ async function trouverCompte(jeton: string, cle: string) {
   const ids = new Set<string>(droits.filter((g) => g.scope.startsWith("instagram_")).flatMap((g) => g.target_ids || []));
   // sans liste de comptes dans les droits : demander au portefeuille choisi
   if (!ids.size) {
+    // les comptes affectés à l'utilisateur système qui porte le jeton
+    // deno-lint-ignore no-explicit-any
+    const affectes: any = await essai("assigned_instagram_accounts", () => appel("/me/assigned_instagram_accounts?fields=id,username", jeton));
+    for (const x of affectes?.data || []) ids.add(String(x.id));
+    trace.push("affectés " + (affectes?.data?.length ?? "?"));
     // deno-lint-ignore no-explicit-any
     const moi: any = await essai("me", () => appel("/me?fields=client_business_id", jeton));
     for (const lien of moi?.client_business_id ? ["instagram_accounts", "owned_instagram_accounts"] : []) {
