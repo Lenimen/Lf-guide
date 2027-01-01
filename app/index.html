@@ -14815,8 +14815,8 @@ window.addEventListener('online',function(){setTimeout(pqEnvoie,1500)});document
 var SU_PLI={};
 function bilPli(cle,titre,repere,noeuds,rempli){var d=document.createElement('details');d.className='su-pli';d.setAttribute('data-pli',cle);d.innerHTML='<summary>'+titre+'</summary>';repere.before(d);noeuds.forEach(function(n){d.appendChild(n)});d.open=!!(rempli||SU_PLI[cle]);d.addEventListener('toggle',function(){SU_PLI[cle]=d.open});return d}
 function bilPlis(){var f=$('#su-form');if(!f||$('.su-pli',f))return;var bil=f.closest('#su-bil')||f.parentNode,plein=function(l){var x=l&&$('textarea',l);return !!(x&&x.value.trim())};
-  $$('[data-sq][data-t=tx]',f).forEach(function(l){var s=$('span',l),q=s?s.textContent:'';if(!/^En une phrase/i.test(q))return;var k=/nourriture|alimentation/i.test(q)?'ali':/appr[ée]ciation/i.test(q)?'sem':'';if(!k)return;
-    var t=k==='ali'?'Comment ça s\'est passé avec l\'alimentation ?':bmMoi()?'Comment s\'est passé ton mois ?':'Comment s\'est passée ta semaine ?';l.setAttribute('data-opt','1');s.className='su-cache';$('textarea',l).setAttribute('aria-label',t);
+  $$('[data-sq][data-t=tx]',f).forEach(function(l){var s=$('span',l),q=s?s.textContent:'';if(!/^En une phrase/i.test(q))return;var k=/nourriture|alimentation/i.test(q)?'ali':'';if(!k)return; /* v603 (oui de Leni, 01/01) : la phrase sur la semaine reste dépliée et obligatoire */
+    var t='Comment ça s\'est passé avec l\'alimentation ?';l.setAttribute('data-opt','1');s.className='su-cache';$('textarea',l).setAttribute('aria-label',t);
     var d=bilPli(k,t,l,[l],plein(l));if(l.classList.contains('sq-s')){l.classList.remove('sq-s');d.classList.add('sq-s')}});
   $$('[data-sq][data-t=mens]',f).forEach(function(l){var g=$('.su-mens',l);if(!g||!$('[data-mm=taille]',g))return;var A=[].slice.call(g.children).filter(function(c){return !$('[data-mm=taille]',c)});if(!A.length)return;var w=document.createElement('div');w.className='su-mens';A.forEach(function(c){w.appendChild(c)});g.after(w);
     bilPli('mens','Autres mensurations (facultatif)',w,[w],A.some(function(c){return $('input',c).value.trim()}))});
