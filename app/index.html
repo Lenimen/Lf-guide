@@ -14453,8 +14453,8 @@ function facEleve(){if(!sb||!MOI.email||jourLocal()<FAC_DES)return;schPrudent(sb
 var MIC_P=null,MIC_K=null;
 function microCharge(){if(LF_N)return Promise.resolve();if(MIC_P)return MIC_P;return MIC_P=fetch('lf-base-n.json').then(function(r){return r.json()}).then(function(d){if(!LF_N)LF_N=d;MIC_P=null},function(){MIC_P=null})}
 function microDe0(x){if(!x||!/^plan:/.test(x.code||'')||!(+x.qte>0))return null;for(var k in x.nut||{})if(k!=='eau_ml')return null;
-  if(!LF_N||!LF_N.p)return null;if(!MIC_K||MIC_K.d!==LF_N){MIC_K={d:LF_N,m:{}};Object.keys(LF_N.p).forEach(function(n){MIC_K.m[sansAcc(n).trim()]={v:LF_N.p[n],e:(LF_N.pe||[]).indexOf(n)>=0}})}
-  return MIC_K.m[sansAcc(x.nom).trim()]||null}
+  if(!LF_N||!LF_N.p)return null;if(!MIC_K||MIC_K.d!==LF_N){MIC_K={d:LF_N,m:{}};Object.keys(LF_N.p).forEach(function(n){MIC_K.m[sansAcc(n).replace(/\s+/g,' ').trim()]={v:LF_N.p[n],e:(LF_N.pe||[]).indexOf(n)>=0}})}
+  return MIC_K.m[sansAcc(x.nom).replace(/\s+/g,' ').trim()]||null}
 function microDe(x){var m=microDe0(x);if(!m)return x&&x.nut;var v=nutF(ciqN(LF_N,typeof m.v==='string'?LF_N.a[m.v]:m.v),(+x.qte)/100);return v?Object.assign(v,x.nut||{}):x.nut}
 function microEst(x){var m=microDe0(x);return !!(m&&m.e)}
 function microNote(n){return n?' '+n+' aliment'+(n>1?'s estimés':' estimé')+' d\'après un produit proche.':''}
