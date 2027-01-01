@@ -61,6 +61,9 @@
         return r[0].receive === 'denied' ? 'refus' : r[0].receive === 'granted' && JETON ? 'oui' : 'non';
       });
     }
+    /* v566 : la fenêtre « à activer » de la page demande l'état et lance l'activation d'ici */
+    window.lfNotifEtat = actives;
+    window.lfNotifActive = function () { return N.requestPermissions().then(function (r) { if (r.receive === 'granted') return adresse().then(enregistre).then(function () { toast('Notifications activées'); stat('clic', 'push-on'); }); }).catch(function () { toast('Erreur, réessaie'); }); };
     window.pushRendu = function () {
       var d = $('#pa-push-d'), b = $('#pa-push-b'), t = $('#pa-push-t'); if (!sb || !MOI.email) return;
       return actives().then(function (e) {
@@ -98,6 +101,8 @@
   /* accord santé retiré : l'iPhone arrête aussi de lire (la base refuse déjà d'enregistrer) */
   function sansAccord() { return MOI.role === 'eleve' && !!RG && RG.accepte === false; }
   function arreteSansAccord() { if (sansAccord()) S.deconnecter(); }
+  window.lfSanteEtat = function () { return S.etat(); };
+  window.lfSanteConnecte = function () { return connecte().then(function () { toast('Apple Santé connecté'); }).catch(function () { location.hash = '#parametres'; toast('Connexion impossible, réessaie ici'); }); };
   function dessine() {
     var b = $('#pa-sante'), r = $('#pa-r-sante'); if (!b) return;
     var ok = MOI.role === 'eleve' && suiviOk(); b.hidden = !ok; if (!ok) return arreteSansAccord();
