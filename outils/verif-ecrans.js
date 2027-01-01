@@ -971,13 +971,13 @@ for(const W of [390,1280]){const p=await b.newPage({viewport:{width:W,height:900
       log:[0,7].flatMap(k=>[{jour:jPlus(av,k-6),seance:'Push',exercice:'Développé couché',groupe:'pectoraux',lieu:'A',series:[{kg:k?84:80,reps:8}]},{jour:jPlus(av,k-6),seance:'Push',exercice:'Développé incliné',groupe:'pectoraux',lieu:k?'A':'B',series:[{kg:k?50:70,reps:8}]}])};
     cppOuvre(em,'bilan');await w(150);const n=CPP.node,o=n.querySelector('.bs394');if(!o)return 'v394 : page Bilan et suivi absente';
     const t=k=>(o.querySelector('[data-bs-p="'+k+'"]')||{textContent:''}).textContent.replace(/\s/g,'');
-    if(!/9000/.test(t('pas'))||!/2\/7/.test(t('pas')))L.push('moyenne de pas fausse, un jour à 0 compte ('+t('pas')+')');if(!/3L/.test(t('eauon'))||!/2L/.test(t('eauoff')))L.push('eau ON et OFF mélangées ('+t('eauon')+' '+t('eauoff')+')');
-    if(!/81,5/.test(o.textContent)||!/−0,5 kg/.test(o.textContent))L.push('poids moyen ou écart faux');if(o.querySelectorAll('.bs-js>div').length!==7)L.push('détail jour par jour absent');
+    if(!/9000/.test(t('pas'))||!/2\/7/.test(t('pas')))L.push('moyenne de pas fausse, un jour à 0 compte ('+t('pas')+')');if(!/ON3L/.test(t('eau'))||!/OFF2L/.test(t('eau')))L.push('eau ON et OFF mélangées ('+t('eau')+')');
+    if(o.querySelectorAll('.bs-js>div').length!==7)L.push('détail jour par jour absent');o.querySelector('.bs-ps [data-bs-p=poids]').click();await w(40);if(!/81,5/.test(o.textContent)||!/−0,5 kg/.test(o.textContent))L.push('poids moyen ou écart faux');o.querySelector('.bs-ps [data-bs-p=prog]').click();await w(40);
     const pc=[...o.querySelectorAll('.bs-mu')].filter(d=>/Pectoraux/.test(d.textContent))[0];if(!pc||!/Faisceau claviculaire/.test(pc.textContent)||!/\+5 %/.test(pc.querySelector('summary').textContent))L.push('progression fausse : salles mélangées ou chefs absents ('+(pc&&pc.textContent)+')');
     const nav=n.querySelector('[data-v365="bi"]');if(!/Bilan et suivi/.test(nav.textContent)||!n.querySelector('.cpp-o [data-cpp-o="tableau"]').hidden)L.push('menu : Bilan et Suivi pas réunis');
     const ta=n.querySelector('.bs-rt textarea'),br=n.querySelector('#co-bilan [data-br]');if(!ta||!br)L.push('« Ton retour » absent à droite');else{ta.value='un';ta.dispatchEvent(new Event('input',{bubbles:true}));bsHist('3941').t=0;ta.value='un deux';ta.dispatchEvent(new Event('input',{bubbles:true}));if(br.value!=='un deux')L.push('les deux zones de retour divergent');
       n.querySelector('.bs-rt [data-bs-h=un]').click();if(ta.value!=='un'||br.value!=='un')L.push('annuler ne revient pas en arrière');n.querySelector('.bs-rt [data-bs-h=re]').click();if(br.value!=='un deux')L.push('rétablir ne marche pas')}
-    o.querySelector('[data-bs-n="1"]').click();await w(30);if(!/Semaine du/.test(o.textContent)||BS.f[em]!==jPlus(W,6))L.push('semaine suivante');['mois','an','tout'].forEach(z=>{o.querySelector('[data-bs-z='+z+']').click();if(o.querySelector('.bs-js'))L.push('zoom '+z)});['exos','seances','global'].forEach(g=>{o.querySelector('[data-bs-g='+g+']').click();if(!o.querySelector('.bs-pg').textContent.trim())L.push('progression vide : '+g)});
+    o.querySelector('[data-bs-n="1"]').click();await w(30);if(!/Semaine du/.test(o.textContent)||BS.f[em]!==jPlus(W,6))L.push('semaine suivante');['mois','an','tout'].forEach(z=>{o.querySelector('[data-bs-z='+z+']').click();if(o.querySelector('.bs-js'))L.push('zoom '+z)});o.querySelector('.bs-ps [data-bs-p=prog]').getAttribute('aria-expanded')==='true'||o.querySelector('.bs-ps [data-bs-p=prog]').click();['exos','seances','global'].forEach(g=>{o.querySelector('[data-bs-g='+g+']').click();if(!o.querySelector('.bs-pg').textContent.trim())L.push('progression vide : '+g)});
     if(o.scrollWidth>o.clientWidth+1)L.push('la page déborde');o.querySelector('[data-bs-tab]').click();await w(100);const rt=n.querySelector('[data-bs-ret]');if(CPP.ong!=='tableau'||!rt||!rt.offsetParent)L.push('tableau complet sans retour');else{rt.click();await w(60);if(CPP.ong!=='bilan')L.push('retour du tableau')}
     cppOnglet('entr');if(n.querySelector('.bs-rt'))L.push('« Ton retour » resté hors du bilan');
     x._sj=s0.sj;x._me=s0.me;x._sl=s0.sl;x._bi=s0.bi;x._jb=s0.jb;BS.D={};BS.t={};BS.f={};BS.H={};BS.z='sem';BS.g='corps';BS.p=null;return L.length?'v394 : '+L.join(' ; '):''});if(r394)o.push(r394);
@@ -3525,7 +3525,7 @@ for(const [W,th] of [[1280,'sombre'],[1280,'clair'],[390,'sombre'],[390,'clair']
   await p.evaluate(()=>{cppOnglet('entr');cppOnglet('bilan')});await p.waitForTimeout(300);o.push(...await ord('Noah','retour sur l\'onglet'));
   await p.evaluate(()=>cppOuvre('sam@exemple.com','bilan'));await p.waitForTimeout(500);o.push(...await ord('Sam','autre élève'));
   /* 2. la valeur s'affiche par-dessus la fiche */
-  await p.evaluate(()=>{const x=cppX();BS.t[x.email]=Date.now();BS.D[x.email]={me:x._me,sj:[],ja:[],pn:[],bi:x._bi,log:[]};BS.z='mois';bsPose()});await p.waitForTimeout(150);
+  await p.evaluate(()=>{const x=cppX();BS.t[x.email]=Date.now();BS.D[x.email]={me:x._me,sj:[],ja:[],pn:[],bi:x._bi,log:[]};BS.z='mois';BS.p='poids';bsPose()});await p.waitForTimeout(150);
   const sv=await p.evaluateHandle(()=>{const v=()=>[...CPP.node.querySelectorAll('svg[data-sc]')].filter(e=>e.getBoundingClientRect().width>100)[0];if(!v())[...CPP.node.querySelectorAll('[data-cpp-p=bilan] details')].forEach(d=>{d.open=true});return v()||null});
   if(!sv.asElement())o.push('aucun graphique dans la fiche');else{await sv.asElement().evaluate(e=>e.scrollIntoView({block:'center'}));const r=await sv.asElement().boundingBox();await p.mouse.move(r.x+r.width*.3,r.y+r.height/2);await p.mouse.move(r.x+r.width*.6,r.y+r.height/2,{steps:3});await p.waitForTimeout(120);
     o.push(...await p.evaluate(()=>{const u=document.querySelector('.sc-b');if(!u||!/\d/.test(u.textContent))return ['pas de valeur sur le graphique'];const r=u.getBoundingClientRect();u.style.pointerEvents='auto';const e=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);u.style.pointerEvents='';return e&&(e===u||u.contains(e))?[]:['valeur cachée derrière la fiche']}));await p.screenshot({path:path.join(OUT,'v522-bulle-'+W+'-'+th+'.png')});await p.mouse.move(2,2)}
@@ -3636,6 +3636,62 @@ for(const [W,th] of [[390,'sombre'],[320,'clair']]){const p=await b.newPage({vie
     exGroupe(1);if(W.length!==1||W[0][0]!==2||W[0][1]!=='2026-12-30T10:00:00+00:00')o.push('groupe mal fermé : '+JSON.stringify(W));
     const h=mvHtml([CO.l[0]._ex[1]]);if(h.indexOf('Vidéo classée')<0||/Leni :|En attente|Nouveau/.test(h))o.push('vidéo classée mal affichée');CO.l=[];return o}));
   await p.close();if(o.length){pb++;log('✗ v563 : '+o.join(' ; '))}else log('✓ v563 : une correction ferme le groupe, vidéo classée lisible')}
+/* v569 : au-delà de l'objectif, un trait à l'objectif sur toutes les jauges */
+{const o=[];for(const W of [390,1440])for(const th of ['sombre','clair']){const p=await b.newPage({viewport:{width:W,height:844}});p.on('pageerror',e=>o.push('erreur '+e.message));
+  await p.goto('http://localhost:'+PORT+'/');await p.waitForTimeout(700);
+  o.push(...await p.evaluate(([th,W])=>{const o=[];document.body.classList.toggle('clair',th==='clair');document.body.dataset.role='eleve';
+    const t={kcal:3100,p:230,g:250,l:60,n:{ags:40,su:60,fib:42,sel:7},nc:{ags:1,su:1,fib:1,sel:1},nl:1},c={kcal:2600,p:180,g:300,l:70};
+    const d=document.createElement('div');d.id='v569';d.style.cssText='position:fixed;inset:0;overflow:auto;z-index:99999;padding:14px;background:var(--petrole);color:var(--creme)';
+    d.innerHTML='<div style="max-width:520px">'+jaObj(t,c)+jaBarre('Calories',3100,2600,'kcal')+jaMini(t,c)+jaDet(t,c).replace('<details','<details open')+mi7Rendu({email:'m@x',_pg:[]},{sexe:'h',naissance:'1998-01-01'},[{jour:jourLocal(),nom:'x',qte:100,kcal:100,p:1,g:1,l:1,coche:true,nut:{vC:900,mg:600,ca:300,fe:120}}])+'<p>Loin au-delà</p>'+jaBarre('Lipides',400,70,'g')+'</div>';
+    document.body.appendChild(d);
+    const J=[...d.querySelectorAll('i.jgd')];if(J.length<10)o.push('jauges avec trait : '+J.length);
+    J.forEach(i=>{const R=i.getBoundingClientRect(),x=i.querySelector('.jx'),u=i.querySelector('u');if(!R.width)return;if(!x||!u||x.getBoundingClientRect().width<2)o.push('dépassement invisible');else{if(x.getBoundingClientRect().right>R.right+1)o.push('dépassement hors de la jauge');if(u.getBoundingClientRect().height<=R.height||u.getBoundingClientRect().left-R.left<R.width*.39)o.push('trait mal placé');if(getComputedStyle(x).backgroundColor===getComputedStyle(i.firstChild).backgroundColor)o.push('dépassement de la même couleur que la jauge')}});
+    if(!d.querySelector('.ja-b .jg-ok'))o.push('fibres au-dessus : pas en vert');if(!d.querySelector('.jo-t.m-p .jg-al'))o.push('protéines au-dessus : pas en rouge');
+    if(/jgd/.test(jaBarre('Glucides',250,300,'g')+jaBarre('Glucides',300,300,'g')+jaBarre('Glucides',300,0,'g')))o.push('trait montré sans dépassement');
+    if(d.scrollWidth>d.clientWidth+1)o.push('déborde');return o.map(x=>W+' '+th+' : '+x)},[th,W]));
+  if(W===390||th==='clair')await p.screenshot({path:path.join(OUT,'v569-'+W+'-'+th+'.png'),fullPage:false});await p.close()}
+  if(o.length){pb++;log('✗ v569 : '+[...new Set(o)].join(' ; '))}else log('✓ v569 : au-delà de l\'objectif, trait et dépassement visibles (téléphone, ordinateur, clair, sombre)')}
+/* v572 : cases du haut regroupées (compléments, hydratation, diète et plan déclaré, noms des calories) */
+{const o=[];for(const W of [390,1440]){const p=await b.newPage({viewport:{width:W,height:900}});p.on('pageerror',e=>o.push('erreur '+e.message));
+  await p.goto('http://localhost:'+PORT+'/');await p.waitForTimeout(700);
+  await p.evaluate(([contenus,eleves,fx])=>{window.LF_TOUT_COACH=0;window.sb=eval('('+fx+')')(contenus,eleves);sb=window.sb;MOI.role='coach';MOI.email='x@exemple.com';document.body.dataset.role='coach';if(window.appliquerRole)appliquerRole();location.hash='#coach-eleves';route()},[contenus,ELEVES,faux.toString()]);await p.waitForTimeout(1400);
+  o.push(...await p.evaluate(async W=>{const o=[],w=n=>new Promise(r=>setTimeout(r,n)),x=CO.l.find(y=>y.email==='b@exemple.com'),a=bsSem(x,jourLocal()),av=jPlus(a,-7),j=k=>jPlus(av,k);
+    x._pg=[{type:'complements',version:1,actif:true,contenu:{liste:[{nom:'Créatine',dose:'5 g'},{nom:'Magnésium',dose:'250 mg'}]}}];
+    BS.D[x.email]={me:[{jour:j(0),poids:80}],sj:[{jour:j(0),type_jour:'on',eau_l:3,plan_resp:4,complements:['Créatine'],pas:9000},{jour:j(1),type_jour:'off',eau_l:2,plan_resp:3,complements:['Créatine','Oméga retiré'],kcal:2000,prot:150,gluc:200,lip:60},{jour:j(3),type_jour:'on',fc_repos:53}],pn:[{type:'nutrition',actif:true,version:1,contenu:{on:{p:180,g:250,l:70},eau_obj:3}}],bi:[],log:[],ja:[]};
+    BS.t[x.email]=Date.now();cppOuvre(x.email,'bilan');BS.f[x.email]=jPlus(av,6);BS.z='sem';BS.p='';BS.j=null;BS.t[x.email]=Date.now();cppOnglet('bilan');await w(500);const N=CPP.node,net=e=>e?e.textContent.replace(/[\s\u202f\u00a0]+/g,' '):'';
+    const T=k=>N.querySelector('.bs-ps [data-bs-p="'+k+'"]'),t=k=>net(T(k));
+    if(!T('cpl')||N.querySelectorAll('.bs-ps .bs-cp').length!==1)return ['case Compléments absente ou multiple'];if(!/2 \/ 14/.test(t('cpl'))||!/1 jamais pris/.test(t('cpl')))o.push('total des compléments : '+t('cpl'));
+    if(!T('eau')||T('eauon')||!/ON 3 L \(1\/6\) · OFF 2 L \(1\/1\)/.test(t('eau')))o.push('hydratation : '+t('eau'));
+    if(T('plan'))o.push('case Plan respecté encore là');if(!/3,5 \/ 5 déclaré/.test(t('diete')))o.push('plan déclaré absent de la diète : '+t('diete'));
+    if(!/Calories mangées/.test(t('kcal')))o.push('nom des calories');if(T('kact'))o.push('calories dépensées vides affichées');if(!T('fcr'))o.push('pouls rempli caché');
+    T('cpl').click();await w(150);const d=net(N.querySelector('.bs394>.bs-dj'));if(!/Créatine 5 g\s?2 \/ 7 j/.test(d)||!/Magnésium 250 mg\s?0 \/ 7 j\s?aucun jour/.test(d)||!/Oméga retiré plus dans la liste/.test(d))o.push('détail des compléments : '+d);
+    if(N.querySelector('.bs394').scrollWidth>N.querySelector('.bs394').clientWidth+1)o.push('déborde');
+    T('diete').click();await w(150);const s=N.querySelector('.rs-s');if(!s)o.push('nutrition fermée');else{s.querySelector('[data-rs-j="'+j(0)+'"]').click();await w(100);if(!/déclaré 4 \/ 5/.test(net(N.querySelector('.rs-det'))))o.push('jour déclaré seul : '+net(N.querySelector('.rs-det')))}
+    T('cpl').click();await w(150);N.querySelector('.bs-ps').scrollIntoView();return o.map(z=>W+' : '+z)},W));
+  await p.screenshot({path:path.join(OUT,'v572-'+W+'.png')});await p.close()}
+  if(o.length){pb++;log('✗ v572 : '+[...new Set(o)].join(' ; '))}else log('✓ v572 : compléments et hydratation en une case, plan déclaré dans la diète, vide caché seulement pour ce qui vient de Santé')}
+/* v575 : poids, progression, mensurations dans les cases ; comparaison à répétitions proches ; questionnaire avant la date de début */
+{const o=[];for(const W of [390,1440]){const p=await b.newPage({viewport:{width:W,height:900}});p.on('pageerror',e=>o.push('erreur '+e.message));
+  await p.goto('http://localhost:'+PORT+'/');await p.waitForTimeout(700);
+  await p.evaluate(([contenus,eleves,fx])=>{window.LF_TOUT_COACH=0;window.sb=eval('('+fx+')')(contenus,eleves);sb=window.sb;MOI.role='coach';MOI.email='x@exemple.com';document.body.dataset.role='coach';if(window.appliquerRole)appliquerRole();location.hash='#coach-eleves';route()},[contenus,ELEVES,faux.toString()]);await p.waitForTimeout(1400);
+  o.push(...await p.evaluate(async W=>{const o=[],w=n=>new Promise(r=>setTimeout(r,n)),x=CO.l.find(y=>y.email==='b@exemple.com'),a=bsSem(x,jourLocal()),av=jPlus(a,-7),j=k=>jPlus(av,k),l=(d,lieu,ex,kg,reps)=>({jour:d,seance:'Jambes',exercice:ex,groupe:'quadriceps',lieu,series:[{kg,reps}]});
+    BS.D[x.email]={me:[{jour:j(-20),poids:82,taille:84},{jour:j(0),poids:80,taille:82,bras:40},{jour:j(2),poids:81}],sj:[],pn:[],bi:[],ja:[],log:[l(j(-14),'Salle A','Hack squat',187.5,10),l(j(-7),'Salle A','Hack squat',200,6),l(j(1),'Salle A','Hack squat',211.6,3),l(j(-9),'Salle B','Hack squat',150,8)]};
+    BS.t[x.email]=Date.now();cppOuvre(x.email,'bilan');BS.f[x.email]=jPlus(av,6);BS.z='sem';BS.p='';BS.g='exos';BS.t[x.email]=Date.now();cppOnglet('bilan');await w(500);const N=CPP.node,net=e=>e?e.textContent.replace(/[\s\u202f\u00a0]+/g,' '):'';
+    const T=k=>N.querySelector('.bs-ps [data-bs-p="'+k+'"]'),D=()=>net(N.querySelector('.bs394>.bs-dj'));
+    if(!T('poids')||!T('prog')||!T('mens'))return ['case absente'];if(N.querySelector('.bs394 .bs-pg,.bs394 .bs-dj'))o.push('courbes montrées sans qu\'on les demande');
+    if(!/80,5 kg/.test(net(T('poids'))))o.push('poids : '+net(T('poids')));if(!/82 cm/.test(net(T('mens'))))o.push('mensurations : '+net(T('mens')));
+    T('poids').click();await w(150);if(!N.querySelector('.bs394>.bs-dj svg'))o.push('courbe de poids absente');
+    T('mens').click();await w(150);if(!/Taille ?82 cm ?84 cm le .*→ le .*\(−2 cm\)/.test(D())||!/Bras ?40 cm ?une seule mesure/.test(D()))o.push('détail des mensurations : '+D());
+    T('prog').click();await w(150);const d=D();if(!/3 séances à Salle A/.test(d)||!/1 dans une autre salle/.test(d)||!/répétitions trop différentes/.test(d)||!/pas comparable/.test(d)||/1 séance ?·/.test(d))o.push('hack squat : '+d);
+    if(N.querySelector('.bs394').scrollWidth>N.querySelector('.bs394').clientWidth+1)o.push('déborde');
+    BS.D[x.email].me=[];T('mens').click();await w(150);if(!/saisi aucune mensuration/.test(D()))o.push('mensurations vides pas dites');BS.D[x.email].me=[{jour:j(0),poids:80,taille:82}];T('prog').click();await w(150);return o.map(z=>W+' : '+z)},W));
+  await p.screenshot({path:path.join(OUT,'v575-'+W+'.png')});
+  /* avant la date de début : le questionnaire s'ouvre et s'enregistre, le reste n'écrit rien */
+  o.push(...await p.evaluate(async()=>{const o=[],W=[],faux={from:t=>{const q={};['select','eq','order','limit','maybeSingle','single','insert','upsert','update','delete'].forEach(m=>q[m]=()=>{if(/insert|upsert|update|delete/.test(m))W.push(t+':'+m);return q});q.then=(f,g)=>Promise.resolve({data:null}).then(f,g);return q}};const s=lectureSeule(faux);
+    await s.from('questionnaires').upsert({});await s.from('consentements').insert({});await s.from('messages').insert({});await s.from('seances_log').insert({});if(W.join()!=='questionnaires:upsert,consentements:insert')o.push('écritures avant le démarrage : '+W.join());
+    const m={role:MOI.role,e:MOI.eleve,r:MOI.reserve,em:MOI.email,rg:window.RG,qo:QE_OUVERT};MOI.role='eleve';MOI.email='n@exemple.com';MOI.reserve=1;MOI.eleve={bascule:true,date_debut:jPlus(jourLocal(),5),reglages:{}};RG={accepte:true,version:RG_V};if(!qeConcerne())o.push('questionnaire fermé avant la date de début');MOI.role=m.role;MOI.eleve=m.e;MOI.reserve=m.r;MOI.email=m.em;RG=m.rg;return o}));
+  await p.close()}
+  if(o.length){pb++;log('✗ v575 : '+[...new Set(o)].join(' ; '))}else log('✓ v575 : poids, progression et mensurations dans les cases, hack squat comparé à répétitions proches, questionnaire ouvert avant le démarrage')}
 log("webhooks Make interceptés (aucun envoyé) : "+(global.HOOKS||0));
 /* LISIBILITÉ (22/12) : tout ce que les contrôles ci-dessus ont ouvert est aussi mesuré, en clair et en sombre (outils/lisible.js) */
 {const d=LIS.defauts();if(process.env.LIS_LOG)fs.appendFileSync(process.env.LIS_LOG,d.map(x=>JSON.stringify(x)+'\n').join(''));if(d.length){pb+=d.length;d.filter(x=>x.s).slice(0,40).forEach(x=>log('✗ action en '+x.s+', côté élève (règle de Leni : un vrai bouton) : « '+x.t+' » ['+x.k+'] '+x.v));d.filter(x=>!x.s).slice(0,25).forEach(x=>log('✗ illisible en '+x.m+' (contraste '+x.r+') : « '+x.t+' » ['+x.k+'] '+x.v+', '+x.c))}else log('✓ tout se lit en clair et en sombre')}
