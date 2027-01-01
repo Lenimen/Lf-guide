@@ -3867,7 +3867,7 @@ for(const [W,th] of [[390,'sombre'],[320,'clair']]){const p=await b.newPage({vie
     const m=net(q('.rs-m .rs-n'));if(!/Bonne journée/.test(m)||/Fitbrothers ·|Caféine/.test(m))o.push('mots : '+m);
     if(T('sea'))o.push('case Séances à part');if(!/Entraînement/.test(net(T('prog'))))o.push('case Entraînement absente : '+net(T('prog')));
     if(!/Respect de la diète ?4 % d'écart ?5 \/ 7 jours notés ?protéines −10 g par jour/.test(net(T('diete'))))o.push('diète calculée : '+net(T('diete')));
-    T('som').click();await w(150);if(!/Repris de l'ancien suivi/.test(net(q('.bs-dj')))||!/Caféine ?.*200 mg/.test(net(q('.bs-dj'))))o.push('caféine sous le sommeil : '+net(q('.bs-dj')));
+    T('som').click();await w(150);if(!/Repris de l'ancien suivi/.test(net(q('.bs-dj'))))o.push('sommeil repris : '+net(q('.bs-dj')));T('caf').click();await w(150);if(!/Caféine ?.*200 mg/.test(net(q('.bs-dj'))))o.push('caféine dans sa case : '+net(q('.bs-dj')));
     T('mens').click();await w(150);if(!/Mollet droit ?.*33 cm/.test(net(q('.bs-dj'))))o.push('mollet sous les mensurations');
     T('prog').click();await w(150);if(!/LEG/.test(net(q('.bs-dj'))))o.push('séance ancienne sous Entraînement');
     {const z=CPP.node.querySelector('.bs394');if(z.scrollWidth>z.clientWidth+1)o.push('déborde')}
