@@ -15704,14 +15704,14 @@ var IA_ET={appliquee:'Appliquée',partie:'En partie',non:'Pas appliquée',inconn
 function iaAn(b){var x=(biEleve(b.id)||{}).x;if(!x)return null;return IA5.l.filter(function(m){return m.genre==='analyse'&&m.o&&m.o.eleve===x.email&&m.o.semaine===String(b.semaine_du).slice(0,10)}).pop()||null}
 var IA_NV={solide:'solide',probable:'probable',verifier:'à vérifier'};
 /* v596 (Leni, 01/01/2027 : « elles servent juste à avoir les interprétations qui, elles, peuvent me servir ») : devant, ce que ça veut dire et ce qu'elle ferait ; les constats, tes remarques et le reste sont repliés en bas. */
-function iaListe(v){return Array.isArray(v)?v.filter(function(z){return z&&typeof z==='object'}):[]}
+function iaObjs(v){return Array.isArray(v)?v.filter(function(z){return z&&typeof z==='object'}):[]}
 function iaPara(t,v){return v?'<b class="ia5-st">'+t+'</b><p class="ac-x">'+esc(v)+'</p>':''}
-function iaAnHtml(b){var m=iaAn(b);if(!m)return '';var o=m.o,av=iaListe(o.avant).filter(function(z){return z.t&&z.genre!=='change'}).slice(0,3),s=iaListe(o.suivi),h=
+function iaAnHtml(b){var m=iaAn(b);if(!m)return '';var o=m.o,av=iaObjs(o.avant).filter(function(z){return z.t&&z.genre!=='change'}).slice(0,3),s=iaObjs(o.suivi),h=
   (av.length?'<b class="ia5-st">Ce qui a attiré son attention</b><ul class="ia5-av">'+av.map(function(z){var q='<span>'+(IA_GE[z.genre]?'<small>'+IA_GE[z.genre]+'</small>':'')+esc(z.t)+'</span>';return '<li>'+(z.source?'<details><summary>'+q+'</summary><p>« '+esc(z.source)+' »</p></details>':q)+'</li>'}).join('')+'</ul>':'')+
   (s.length?'<b class="ia5-st">Tes remarques d\'avant</b><ul>'+s.map(function(z){return '<li><span>'+esc(z.remarque||'')+'</span><small>'+(z.le&&!isNaN(Date.parse(z.le))?esc(jourCourt(z.le))+' · ':'')+(IA_ET[z.etat]||IA_ET.inconnu)+(z.effet?' · '+esc(z.effet):'')+'</small></li>'}).join('')+'</ul>':'')+iaPara('À ne pas surinterpréter',o.prudence);
   return h?'<details class="ac ia5-an"><summary>Le détail de la lecture de ton Mac</summary>'+h+'</details>':''}
 var IA_GE={repete:'Ça se répète',signale:'Cette semaine',remarque:'Ta remarque, pas encore suivie'};
-function iaAvHtml(b){var m=iaAn(b),x=(biEleve(b.id)||{}).x;if(!m)return iaAtHtml(b);var o=m.o,an=iaListe(o.analyse).filter(function(z){return z.t});
+function iaAvHtml(b){var m=iaAn(b),x=(biEleve(b.id)||{}).x;if(!m)return iaAtHtml(b);var o=m.o,an=iaObjs(o.analyse).filter(function(z){return z.t});
   return '<section class="ac ia5-an ia5-in" aria-label="Interprétation de ton Mac"><div class="ac-h"><b>Interprétation de ton Mac</b><small>'+esc(iaDeQui(b,x))+'. Toi seul la vois.</small><button type="button" class="lien" data-ia="parler" data-p="'+esc((x.prenom||'')+', semaine du '+jourCourt(b.semaine_du))+'">En parler</button></div>'+(o.phrase?'<p class="ac-x ia5-ph">'+esc(o.phrase)+'</p>':'')+
   (an.length?'<ul>'+an.map(function(z){return '<li><span>'+esc(z.t)+'</span><small>'+(IA_NV[z.niveau]||IA_NV.verifier)+'</small></li>'}).join('')+'</ul>':'')+iaPara('Ce qu\'elle ferait',o.piste)+iaPara('À lui demander',o.question)+'</section>'}
 /* l'attente ne se montre que si le Mac surveille vraiment tes bilans ; passé deux heures, on le dit au lieu de se taire */
