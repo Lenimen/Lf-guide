@@ -83,6 +83,9 @@ begin
 end $f$;
 revoke all on function public.lf_ig_envoyer(text,text) from public, anon, authenticated;
 
+-- Photos, vidéos et vocaux reçus : espace privé (aucune règle d'accès ici, la fonction serveur seule y écrit).
+insert into storage.buckets(id,name,public,file_size_limit) values ('ig-medias','ig-medias',false,26214400) on conflict (id) do nothing;
+
 -- Chaque minute : relever les commentaires, une fois le compte branché (aucun appel avant).
 do $$ begin
   if exists (select 1 from cron.job where jobname='lf-instagram-jeton') then perform cron.unschedule('lf-instagram-jeton'); end if;

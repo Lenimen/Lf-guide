@@ -5,7 +5,7 @@
 // POST ?tache=envois : vide la file ig_envois (que seul
 // l'administrateur de la base peut remplir). Secret : META_APP_SECRET (clé secrète de l'application).
 // Rien n'est envoyé en mode « ecoute ».
-import { choisir, evenements, signatureValide, type Declencheur, type Evenement } from "./regles.ts";
+import { choisir, evenements, pieces, signatureValide, type Declencheur, type Evenement, type Piece } from "./regles.ts";
 
 const GRAPH = "https://graph.facebook.com/v27.0";
 const APP_ID = "1127685863575898";
@@ -59,6 +59,25 @@ async function declencheurs(canal: "commentaire" | "dm"): Promise<Declencheur[]>
   return await base(`ig_declencheurs?canal=eq.${canal}&actif=is.true${r.mode === "essai" ? "&essai=is.true" : ""}&order=priorite,id`);
 }
 
+// Les liens de Meta expirent : les photos, vidéos, vocaux et fichiers sont recopiés dans l'espace privé ig-medias.
+async function garder(mid: string, liste: Piece[]) {
+  const dossier = [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(mid)))].slice(0, 16).map((b) => b.toString(16).padStart(2, "0")).join("");
+  const k = env("SUPABASE_SERVICE_ROLE_KEY");
+  let change = false;
+  for (const [i, p] of liste.entries()) {
+    if (!["image", "video", "audio", "file", "story"].includes(p.type) || !/^https:\/\/[^/?#]+\.(fbcdn\.net|cdninstagram\.com|fbsbx\.com)\//.test(p.payload.url || "")) continue;
+    try {
+      const r = await fetch(p.payload.url!, { signal: AbortSignal.timeout(20000) });
+      const mime = (r.headers.get("content-type") || p.payload.mime || "application/octet-stream").split(";")[0];
+      if (!r.ok || Number(r.headers.get("content-length") || 0) > 26214400) continue;
+      const chemin = `${dossier}/${i}.${(mime.split("/")[1] || "bin").replace(/[^a-z0-9]/g, "").slice(0, 5)}`;
+      const envoi = await fetch(`${env("SUPABASE_URL")}/storage/v1/object/ig-medias/${chemin}`, { method: "POST", signal: AbortSignal.timeout(20000), headers: { apikey: k, Authorization: "Bearer " + k, "Content-Type": mime, "x-upsert": "true" }, body: await r.arrayBuffer() });
+      if (!envoi.ok) throw new Error("stockage " + envoi.status);
+      p.payload.chemin = chemin; p.payload.mime = mime; change = true;
+    } catch (err) { await note({ derniere_erreur: new Date().toISOString() + " pièce jointe : " + String((err as Error).message).slice(0, 200) }); }
+  }
+  if (change) await base(`ig_messages?mid=eq.${q(mid)}`, { method: "PATCH", body: JSON.stringify({ pieces: liste }) }, "return=minimal");
+}
 async function traiter(e: Evenement) {
   if (e.type === "commentaire") {
     if (!await neuf("ig_commentaires", "id", { id: e.id, ig_id: e.igId, pseudo: e.pseudo, media_id: e.mediaId, texte: e.texte })) return;
@@ -84,6 +103,7 @@ async function traiter(e: Evenement) {
   // message : « echo » = envoyé depuis le compte (par Leni dans l'app, ou par nous)
   const c = await contact(e.igId, e.pseudo);
   if (!await neuf("ig_messages", "mid", { mid: e.id, ig_id: e.igId, sens: e.echo ? "envoye" : "recu", texte: e.texte, pieces: e.pieces, le: e.le })) return;
+  if (e.pieces) await garder(e.id, e.pieces);
   if (e.echo) return;
   await base(`ig_contacts?ig_id=eq.${q(e.igId)}`, { method: "PATCH", body: JSON.stringify({ dernier_recu_le: e.le }) }, "return=minimal");
   if (c.exclu) return;
@@ -144,7 +164,7 @@ async function releverCommentaires() {
 async function releverMessages() {
   const r = await reglages();
   if (!r.compte_ig || !r.commentaires_depuis) return 0;
-  const d = await graph(`/${r.compte_ig}/conversations?platform=instagram&limit=15&fields=updated_time,messages.limit(5){id,created_time,from,to,message}`);
+  const d = await graph(`/${r.compte_ig}/conversations?platform=instagram&limit=15&fields=updated_time,messages.limit(5){id,created_time,from,to,message,attachments,shares,story,is_unsupported}`);
   const depuis = Date.parse(r.commentaires_depuis);
   const nouveaux: (Evenement & { type: "message" })[] = [];
   for (const conv of d.data || []) {
@@ -153,7 +173,7 @@ async function releverMessages() {
       const echo = m.from?.username === COMPTE || String(m.from?.id) === r.compte_ig;
       const autre = echo ? m.to?.data?.[0] : m.from;
       if (!autre?.id) continue;
-      nouveaux.push({ type: "message", id: String(m.id), igId: String(autre.id), pseudo: autre.username, echo, texte: m.message || "", pieces: null, le: new Date(m.created_time).toISOString() });
+      nouveaux.push({ type: "message", id: String(m.id), igId: String(autre.id), pseudo: autre.username, echo, texte: m.message || "", pieces: pieces(m), le: new Date(m.created_time).toISOString() });
     }
   }
   nouveaux.sort((a, b) => a.le.localeCompare(b.le));
