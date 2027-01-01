@@ -3596,7 +3596,7 @@ for(const [W,cl] of [[390,1],[320,0]]){const p=await b.newPage({viewport:{width:
   await p.screenshot({path:path.join(OUT,'v573-fenetre-'+S+'.png')});
   o.push(...await p.evaluate(async()=>{const o=[],w=n=>new Promise(r=>setTimeout(r,n)),d=document.querySelector('#qp523');if(!d||!d.open)return [];d.querySelector('[data-qp-t=nom_famille]').value=' Test ';d.querySelector('[data-qp-ok]').click();await w(250);
     const a=_pr.find(x=>x.question==='nom_famille');if(!a||a.reponse!=='Test')o.push('réponse : '+JSON.stringify(a));if(/nom de famille/.test(d.querySelector('h2').textContent))o.push('nom redemandé');qpFerme();return o}));
-  await p.close();if(o.length){pb++;log('✗ v573 nom '+S+' : '+[...new Set(o)].join(' ; '))}else log('✓ v573 nom '+S+' : nom de famille demandé dans la petite fenêtre')}
+  await p.close();if(o.length){pb++;log('✗ v576 nom '+S+' : '+[...new Set(o)].join(' ; '))}else log('✓ v576 nom '+S+' : nom de famille demandé dans la petite fenêtre')}
 /* v556 (Leni 31/12, capture des dernières séances : « illisible. Au pire, on met juste le bouton modifier la séance ») : une ligne par séance, et la modifier ne perd rien */
 for(const [W,th] of [[390,'sombre'],[320,'clair']]){const p=await b.newPage({viewport:{width:W,height:844}}),o=[];p.on('pageerror',e=>o.push('erreur '+e.message));await p.goto('http://localhost:'+PORT+'/');await p.waitForTimeout(600);
   try{
