@@ -75,7 +75,7 @@ ok(!/Avant ta/.test(V.vide)&&/Analyse complète/.test(V.vide),'liste vide : '+V.
 ok(/n'est pas arrivée/.test(V.tard)&&/ne répond pas/.test(V.absent)&&V.eteint.trim()==='','retard : '+JSON.stringify([V.tard,V.absent,V.eteint]));
 ok(V.n===3&&!V.balise&&V.plie&&V.ordre&&/Ça se répète/.test(V.av)&&!/Quatre/.test(V.av)&&!/toujours compliqué/.test(V.av)&&/toujours compliqué/.test(V.source),'avant ta vidéo : '+JSON.stringify(V));
 ok(V.luApres&&!/data-b="81"/.test(V.signe2),'analyse vue pas marquée');await deb(p,'avant ta vidéo');await p.screenshot({path:OUT+'/ia-avant.png'});await p.evaluate(()=>document.getElementById('essai-6').remove())
-/* v573 : « À savoir pour ce bilan », élève inventé : annonces, moment daté, à garder, date pour la Timeline */
+/* v574 : « À savoir pour ce bilan », élève inventé : annonces, moment daté, à garder, date pour la Timeline */
 {const V=await p.evaluate(async()=>{const R={},w=n=>new Promise(r=>setTimeout(r,n||80)),re=(id,type,texte,jour,mesure)=>({id,email:'z@exemple.com',type,texte,jour,mesure:mesure||null,actif:true});
   const L=[re(1,'annonce','On repart en déficit <b>x</b>','2026-12-18'),re(2,'annonce','Plus tard','2027-01-20'),re(3,'savoir','En France, 2 séances prévues','2027-01-04','2027-01-09'),re(4,'savoir','Debout 39 h par semaine','2026-12-01'),
     re(5,'date_prop','Déménagement','2027-03-15'),re(6,'date_prop','WNBF France (septembre 2027)','2027-09-01'),re(7,'savoir','Fini','2026-12-01','2026-12-05')];
