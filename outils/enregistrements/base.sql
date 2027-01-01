@@ -1,5 +1,5 @@
 create role anon nologin; create role authenticated nologin; create role service_role nologin bypassrls; create role authenticator login noinherit password 'x'; grant anon,authenticated,service_role to authenticator;
-create schema auth; create schema storage; create schema net; create schema vault; create schema extensions; create extension pgcrypto schema extensions; create extension "uuid-ossp" schema extensions;
+create schema auth; create schema storage; create schema net; create schema vault; create schema extensions; create schema cron; create function cron.schedule(text,text,text) returns bigint language sql as $$ select 1::bigint $$; create extension pgcrypto schema extensions; create extension "uuid-ossp" schema extensions;
 grant usage on schema auth,storage,extensions,public to anon,authenticated,service_role;
 create function auth.jwt() returns jsonb language sql stable as $$ select coalesce(nullif(current_setting('request.jwt.claims',true),''),'{}')::jsonb $$;
 create function auth.uid() returns uuid language sql stable as $$ select (auth.jwt()->>'sub')::uuid $$;
