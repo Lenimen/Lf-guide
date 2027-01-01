@@ -3747,7 +3747,7 @@ for(const [W,th] of [[390,'sombre'],[320,'clair']]){const p=await b.newPage({vie
     if(N.querySelector('.bs394').scrollWidth>N.querySelector('.bs394').clientWidth+1)o.push('déborde');q('.bs-xo').scrollIntoView();return o.map(z=>W+' : '+z)},W));
   await p.screenshot({path:path.join(OUT,'v577-'+W+'.png')});await p.close()}
   if(o.length){pb++;log('✗ v578 : '+[...new Set(o)].join(' ; '))}else log('✓ v578 : poids le plus bas, séance ouverte depuis le bilan, courbe d\'un exercice lisible, plus de tableau complet')}
-/* v586 (Leni 01/01) : la vidéo part seule, à l'ouverture comme à la suivante ; sans autre vidéo de l'exercice, démo et fiche d'office ; un autre nom de la banque retrouve la ligne du programme */
+/* v588 (Leni 01/01) : la vidéo part seule, à l'ouverture comme à la suivante ; sans autre vidéo de l'exercice, démo et fiche d'office ; un autre nom de la banque retrouve la ligne du programme */
 {const o=[];for(const W of [390,1280]){const p=await b.newPage({viewport:{width:W,height:844}});p.on('pageerror',e=>o.push('erreur '+e.message));
   await p.route('https://essai.local/**',r=>r.fulfill({status:200,contentType:'video/webm',headers:{'access-control-allow-origin':'*'},body:fs.readFileSync(path.join(__dirname,'film-essai.webm'))}));
   await p.goto('http://localhost:'+PORT+'/');await p.waitForTimeout(600);
@@ -3764,11 +3764,16 @@ for(const [W,th] of [[390,'sombre'],[320,'clair']]){const p=await b.newPage({vie
     document.querySelector('#rv [data-rvpouce]').click();await w(1200);if(!RV||RV.e.id!==72)o.push('pas passé à la suivante : '+(RV&&RV.e.id)+' '+[...document.querySelectorAll('.toast,#toast')].map(z=>z.textContent).join('/'));else if(!joue())o.push('la suivante ne part pas seule');
     else{document.querySelector('#rv [data-rva=play]').click();await w(100);rvRendu();await w(500);if(V().some(v=>!v.paused))o.push('relancée après une pause')}
     
-    /* v580 : onglet filmé = bulle visible, retirée à l'arrêt */
-    rvrBulle(new MediaStream());const bu=document.getElementById('rvr-bulle');if(!bu||getComputedStyle(bu).position!=='fixed'||!bu.offsetWidth)o.push('bulle pas visible');rvrStop();if(document.getElementById('rvr-bulle'))o.push('bulle restée après l\'arrêt');
+    /* v587 : un seul enregistreur, la barre du bilan sert à la correction (dessin, bulle, envoi à la vidéo corrigée) */
+    rvOuvre(71,x.email);await w(500);const ios=BI_IOS;BI_IOS=false;document.querySelector('#rv [data-rvr]').click();await w(300);const bar=()=>(document.querySelector('#rv6')||{}).textContent||'';
+    if(!/Enregistrer l'écran/.test(bar())||!/Dessiner/.test(bar())||!/bulle/.test(bar())||/Voir son app/.test(bar())||document.getElementById('rvr'))o.push('barre de correction : '+bar());
+    document.querySelector('#rv6 [data-rv6="draw"]').click();await w(100);const dc=document.getElementById('bi-draw');if(!dc||+getComputedStyle(dc).zIndex<=+getComputedStyle(document.getElementById('rv')).zIndex)o.push('dessin pas au-dessus de la correction');
+    RECS['rv71']=[{part:1,u:URL.createObjectURL(new Blob(['x'],{type:'video/mp4'})),s:12,mime:'video/mp4'}];rv6Barre();if(!/Vidéo prête \(12 s\)/.test(bar())||!/Envoyer à/.test(bar()))o.push('vidéo prête : '+bar());
+    let up=null;const F=sb.from.bind(sb),S=sb.storage;sb.from=n=>{const z=F(n);if(n==='executions'){z.update=v=>{if(v.annotations)up=v;return{eq:()=>Promise.resolve({data:null}),in:()=>Promise.resolve({data:null})}}}return z};sb.storage={from:()=>({upload:()=>Promise.resolve({data:{}})})};
+    document.querySelector('#rv6 [data-rv6="env"]').click();await w(600);if(!up||!/annotation\/\d+\.mp4$/.test(up.annotations.join()))o.push('retour pas rattaché à la vidéo : '+JSON.stringify(up));if(document.getElementById('rv6')||document.getElementById('bi-draw'))o.push('barre ou dessin restés après l\'envoi');sb.from=F;sb.storage=S;BI_IOS=ios;
     rvFerme();return o.map(z=>W+' : '+z)},[faux.toString(),contenus,ELEVES,W]));
   await p.close()}
-  if(o.length){pb++;log('✗ v578 : '+[...new Set(o)].join(' ; '))}else log('✓ v586 : lecture seule à l\'ouverture et à la suivante, démo et fiche d\'office sans autre vidéo, format illisible dit')}
+  if(o.length){pb++;log('✗ v578 : '+[...new Set(o)].join(' ; '))}else log('✓ v588 : lecture seule à l\'ouverture et à la suivante, démo et fiche d\'office sans autre vidéo, format illisible dit')}
 /* v585 : un objectif se change en touchant sa case, avec « Publier » (élève inventé) */
 {const o=[];for(const W of [390,1440]){const p=await b.newPage({viewport:{width:W,height:900}});p.on('pageerror',e=>o.push('erreur '+e.message));
   await p.goto('http://localhost:'+PORT+'/');await p.waitForTimeout(700);
@@ -3804,6 +3809,20 @@ for(const [W,th] of [[390,'sombre'],[320,'clair']]){const p=await b.newPage({vie
     resCarte();await w(120);const z=document.querySelector('#res-plans'),t=z?z.textContent:'';if(!/Hack squat/.test(t)||!/Poulet · 150 g/.test(t)||!/Riz · 80 g/.test(t)||!/Sardines/.test(t))o.push('plans absents avant le démarrage : '+t.slice(0,200));if(z&&z.querySelector('input,textarea,[data-jaadd]'))o.push('saisie possible avant le démarrage');
     L.length=0;resCarte();await w(120);if(z.textContent.trim())o.push('sans plan publié, le bloc n\'est pas vide');MOI.reserve=0;resCarte();await w(60);if(document.querySelector('#res-plans'))o.push('bloc resté après le démarrage');sb=s0;MOI.role=m.r;MOI.email=m.e;MOI.eleve=m.el;MOI.reserve=m.res;return o}));
   await p.close();if(o.length){pb++;log('✗ v585 : '+o.join(' ; '))}else log('✓ v585 : programme et diète publiés lisibles avant la date de début, sans saisie')}
+/* v589 (Leni 01/01 : « ça ne le retire pas ») : tout bouton de menu à deux touchers garde le menu ouvert ; vrais touchers */
+{const o=[];for(const W of [390,1440]){const p=await b.newPage({viewport:{width:W,height:900}});p.on('pageerror',e=>o.push('erreur '+e.message));
+  await p.goto('http://localhost:'+PORT+'/');await p.waitForTimeout(700);
+  await p.evaluate(([contenus,eleves,fx])=>{window.LF_TOUT_COACH=0;window.sb=eval('('+fx+')')(contenus,eleves);sb=window.sb;MOI.role='coach';MOI.email='x@exemple.com';document.body.dataset.role='coach';if(window.appliquerRole)appliquerRole();location.hash='#coach-eleves';route()},[contenus,ELEVES,faux.toString()]);await p.waitForTimeout(1400);
+  await p.evaluate(()=>cppOuvre('b@exemple.com','entr'));await p.waitForTimeout(800);
+  const nb=()=>p.evaluate(()=>document.querySelectorAll('.cpp .pg-j.en13-on .pg-e').length);
+  const n0=await nb();await p.click('.cpp .pg-j.en13-on [data-co="pg-exo"]');await p.waitForTimeout(500);
+  if(await nb()!==n0+1)o.push(W+' : ajout d\'un exercice');
+  const e=p.locator('.cpp .pg-j.en13-on .pg-e').last();
+  await e.locator('.en13-dm>summary').click();const x=e.locator('[data-en13m="x"]');await x.click();await p.waitForTimeout(300);
+  if(!await x.isVisible())o.push(W+' : la question « Touche encore » est cachée');
+  else{if(!/Touche encore/.test(await x.innerText()))o.push(W+' : pas de question');await p.screenshot({path:path.join(OUT,'v589-'+W+'.png')});await x.click();await p.waitForTimeout(500);if(await nb()!==n0)o.push(W+' : exercice pas retiré au 2e toucher')}
+  await p.close()}
+  if(o.length){pb++;log('✗ v589 : '+[...new Set(o)].join(' ; '))}else log('✓ v589 : « Retirer cet exercice » demande confirmation à l\'écran puis retire')}
 log("webhooks Make interceptés (aucun envoyé) : "+(global.HOOKS||0));
 /* LISIBILITÉ (22/12) : tout ce que les contrôles ci-dessus ont ouvert est aussi mesuré, en clair et en sombre (outils/lisible.js) */
 {const d=LIS.defauts();if(process.env.LIS_LOG)fs.appendFileSync(process.env.LIS_LOG,d.map(x=>JSON.stringify(x)+'\n').join(''));if(d.length){pb+=d.length;d.filter(x=>x.s).slice(0,40).forEach(x=>log('✗ action en '+x.s+', côté élève (règle de Leni : un vrai bouton) : « '+x.t+' » ['+x.k+'] '+x.v));d.filter(x=>!x.s).slice(0,25).forEach(x=>log('✗ illisible en '+x.m+' (contraste '+x.r+') : « '+x.t+' » ['+x.k+'] '+x.v+', '+x.c))}else log('✓ tout se lit en clair et en sombre')}
