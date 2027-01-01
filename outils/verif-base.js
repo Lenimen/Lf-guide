@@ -22,6 +22,7 @@ const COLONNES={
   bilans_coach:'bilan_id,pense_bete,contexte_wa,maj_le,analyse_claude,analyse_claude_etat,analyse_claude_le',
   coachs:'email',
   consentements:'id,email,objet,version,accepte,cree_le,agent',
+  mesures_video:'execution_id,email,boite,cree_le',
   contenus:'cle,mime,donnees,base64,maj_le',
   demandes_suppression:'email,quand',
   petites_reponses:'email,question,reponse,quand',
