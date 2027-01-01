@@ -1979,7 +1979,7 @@ for(const W of [390,1280]){const p=await b.newPage({viewport:{width:W,height:900
     const P=me.map(m=>({d:m.jour,v:m.poids}));for(const [k,f] of [['courbe',()=>courbe(P,'Tour de taille')],['courbe2',()=>courbe2(P,'Poids','kg')],['courbePoids',()=>courbePoids(x)],['courbe courte',()=>courbe(P.slice(-2),'Bras')]]){let t='';try{t=f()}catch(e){o.push(k+' '+e.message)}h.innerHTML=t;mesure(k)}
     return {o:[...new Set(o)],n}});o.push(...r.o);if(r.n<20)o.push('seulement '+r.n+' graphiques vus');
   await p.screenshot({path:path.join(OUT,'v423-graphiques-'+W+'.png')});await p.close();if(o.length){pb++;log('✗ v423 graphiques '+W+' ('+r.n+' vus) : '+o.slice(0,25).join(' ; '))}else log('✓ v423 graphiques '+W+' : '+r.n+' tracés, tous dans leur cadre')}
-/* v424 : micronutriments des aliments du plan lus par leur nom */
+/* v424 : micronutriments des aliments du plan lus par leur nom (liste complétée le 01/01/2027) */
 for(const W of [390,1280]){const p=await b.newPage({viewport:{width:W,height:900}}),o=[];p.on('pageerror',e=>o.push('erreur '+e.message));await p.goto('http://localhost:'+PORT+'/');await p.waitForTimeout(600);
   await p.evaluate(([fx,c,e])=>{window.sb=eval('('+fx+')')(c,e);MOI={connu:true,email:'coach@x.com',role:'coach',eleve:null};document.body.dataset.role='coach'},[faux.toString(),contenus,ELEVES]);await p.waitForTimeout(500);
   o.push(...await p.evaluate(async()=>{const o=[];await microCharge();if(!LF_N||!LF_N.p)return ['liste absente'];
@@ -1988,6 +1988,7 @@ for(const W of [390,1280]){const p=await b.newPage({viewport:{width:W,height:900
     if(!d||Math.abs(d.mg-r100*2)>.01)o.push('épinards : '+JSON.stringify(d));if(JSON.stringify(e)!==av)o.push('ligne modifiée');
     if(microDe(L({nom:'Épinards',nut:{mg:1}})).mg!==1||microDe(L({nom:'Épinards',nut:{mg:1}})).k!=null)o.push('valeurs existantes complétées');
     const w=microDe(L({nom:'Épinards',nut:{eau_ml:50}}));if(w.eau_ml!==50||!(w.mg>0))o.push('eau perdue');
+    if(!microEst(L({nom:'Fromage frais  maigre everyday'}))||!microDe(L({nom:'Lait demi-écrémé'}))||!microDe(L({nom:'Œuf  entier (cru)'})))o.push('nom à double espace ou ajouté le 01/01 non lu');
     if(microDe(L({nom:'Épinards',code:null})))o.push('hors plan');if(microDe(L({nom:'Aliment inconnu'})))o.push('inconnu');if(microDe(L({nom:'Épinards',qte:0})))o.push('sans quantité');
     const J=[e,L({nom:'Rice Krispies'}),L({nom:'Whey'}),L({nom:'Épinards',coche:false})],t=jaTot(J);if(t.nl!==3||t.ne!==1||t.nc.mg!==2||t.kcal!==300)o.push('total '+JSON.stringify([t.nl,t.ne,t.nc.mg,t.kcal]));
     const pr={sexe:'h',naissance:'1998-01-01'},jl=J.map(z=>Object.assign({jour:jourLocal()},z)),h=mi7Rendu({email:'m@x',_pg:[]},pr,jl);if(!/1 aliment estimé d'après un produit proche/.test(h))o.push('coach : estimation absente');if(!/mi8-g/.test(h))o.push('jauges');
