@@ -9675,10 +9675,15 @@ function rgRetourLien(b){if(b&&rgRetourFichier(b.retour_url))return '<button typ
 function rgJVal(x,k){var j=rgDe(x).journal;if(j&&typeof j[k]==='boolean')return j[k];var d=RG_J.filter(function(c){return c[0]===k})[0];return d?!!d[2]:true}
 function rgPVal(){return true}/* toutes les pastilles, sans choix (Leni 31/12 : retirer les répétitions) */
 function rgBtn(attr,k,lab,on){return '<button type="button" '+attr+'="'+k+'" aria-pressed="'+on+'" class="'+(on?'on':'')+'">'+esc(lab)+'</button>'}
+/* Leni 01/01/2027 : les vrais termes d'anatomie pour certains, des mots simples pour les autres (simple par défaut) */
+var RG_EXPLI=[['simple','Simplement, sans termes techniques'],['anat','Avec les vrais termes d\'anatomie'],['mixte','Les vrais termes, expliqués simplement']];
+document.addEventListener('change',function(e){var t=e.target;if(!t.hasAttribute||!t.hasAttribute('data-rgx'))return;var x=rgX(t);if(!x||!sb)return;var v=t.value;
+  rgCles(x,function(g){g.expli=v}).then(function(r){toast(r&&r.error?'Pas enregistré, réessaie':'Enregistré')})});
 function coRgl(x){return '<details class="co-et co-rgl" data-email="'+esc(x.email)+'" data-rgl><summary>Réglages de l\'élève <small class="soft">ce qu\'il voit, objectifs, questions</small></summary><div class="stack" style="margin-top:8px;gap:12px">'+
     '<div class="co-cat"><small>Ses onglets</small><div class="ph-ong rg-w">'+RG_SEC.map(function(c){return rgBtn('data-rgs',c[0],c[1],rgSecOn(c[0],x))}).join('')+'</div></div>'+
     '<div class="co-cat"><small>Chaque jour, il note <span class="soft">touche pour afficher ou retirer</span></small><div class="rg-jl-w">'+RG_J.map(function(k){var on=rgJVal(x,k[0]);return '<button type="button" class="rg-jr'+(on?' on':'')+'" data-rgj="'+k[0]+'" aria-pressed="'+on+'" title="'+esc(RG_JX[k[0]]||'')+'">'+esc(k[1])+'</button>'}).join('')+'</div></div>'+
     '<div class="co-cat" data-rgq>'+coRglQ(x)+'</div>'+
+    '<div class="co-cat rg-expli"><label class="q"><span>Comment lui expliquer</span><select data-rgx>'+RG_EXPLI.map(function(o){return '<option value="'+o[0]+'"'+((rgDe(x).expli||'simple')===o[0]?' selected':'')+'>'+o[1]+'</option>'}).join('')+'</select></label><p class="soft" style="font-size:12px;margin:4px 0 0">Les points clés proposés après tes retours vidéo suivent ce choix. Il ne voit pas ce réglage.</p></div>'+
     '<p class="soft" data-rgm style="font-size:12px;margin:0">Enregistré tout seul, visible à sa prochaine ouverture.</p></div></details>'}
 function rgQLabel(t){return String(t).replace(/\s*\(1-5\)/,' (note de 1 à 5)').replace(/\s*\((photo|vidéo)\)/,' ($1)')}
 /* les questions telles que l'élève les reçoit : modèle, puis celles ajoutées d'office */
