@@ -42,12 +42,14 @@ Deno.serve(async (req) => {
   // L'élève doit avoir accepté l'accord santé v5 : sinon rien n'est envoyé, même si l'interrupteur est ouvert. Son e-mail ne sert qu'à cette vérification, il n'est jamais envoyé aux prestataires.
   const eleve = (req.headers.get("x-eleve") || "").toLowerCase().trim();
   if (!eleve) return rep({ erreur: "eleve" }, 400);
-  const [{ data: el }, { data: ac }] = await Promise.all([
+  const [{ data: el }, { data: ac }, { data: ia }] = await Promise.all([
     sb.from("eleves").select("email").eq("email", eleve).eq("actif", true).maybeSingle(),
     sb.from("consentements").select("accepte,version").eq("email", eleve).eq("objet", "sante").order("cree_le", { ascending: false }).limit(1).maybeSingle(),
+    sb.from("consentements").select("accepte").eq("email", eleve).eq("objet", "ia_retour").order("cree_le", { ascending: false }).limit(1).maybeSingle(),
   ]);
   if (!el) return rep({ erreur: "eleve" }, 404);
-  if (!ac?.accepte || (ac.version || 0) < VERSION_ACCORD_MIN) return rep({ erreur: "accord" }, 403);
+  // Deux accords : la santé en version 5 ET l'accord propre à cet usage de l'IA (objet « ia_retour », comme « ia_repas »).
+  if (!ac?.accepte || (ac.version || 0) < VERSION_ACCORD_MIN || !ia?.accepte) return rep({ erreur: "accord" }, 403);
   const depuis = new Date(Date.now() - 864e5).toISOString();
   const { count } = await sb.from("ia_log").select("id", { count: "exact", head: true }).eq("email", email).eq("quoi", "resume_retour").gte("cree_le", depuis);
   if ((count || 0) >= PLAFOND_JOUR) return rep({ erreur: "plafond" }, 429);
@@ -70,10 +72,11 @@ Deno.serve(async (req) => {
   const r = await fetch("https://api.anthropic.com/v1/messages", {
     method: "POST",
     headers: { "x-api-key": cleA, "anthropic-version": "2023-06-01", "content-type": "application/json" },
-    body: JSON.stringify({ model: "claude-sonnet-5-5", max_tokens: 1500, system: consigne(prenom), messages: [{ role: "user", content: `Transcription :\n${texte.slice(0, 30000)}` }] }),
+    body: JSON.stringify({ model: "claude-sonnet-5-5", max_tokens: 6000, system: consigne(prenom), messages: [{ role: "user", content: `Transcription :\n${texte.slice(0, 30000)}` }] }),
   });
   if (!r.ok) { console.log("anthropic", r.status); return rep({ erreur: "ia" }, 502); }
   const d = await r.json();
+  if (d.stop_reason === "max_tokens") { console.log("anthropic coupé"); return rep({ erreur: "illisible" }); }
   const m = (d.content || []).map((c: { text?: string }) => c.text || "").join("").match(/\{[\s\S]*\}/);
   if (!m) return rep({ erreur: "illisible" });
   try {
