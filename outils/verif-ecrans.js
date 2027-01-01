@@ -1296,6 +1296,7 @@ for(const W of [390,1280]){const p=await b.newPage({viewport:{width:W,height:844
     /* Leni 01/01 : un ancien bilan sans retour ne repasse pas « à traiter » après le retour sur un plus récent ; arrivé après le retour, il reste à traiter */
     const vieux=(cree,autre)=>n('e@x','Eva',{_bi:[bil(d,Object.assign({traite_le:d+'T23:00:00'},autre)),bil(d,{semaine_du:semDe(jPlus(d,-7)),cree_le:cree})]}),e1=vieux(d+'T20:00:00');
     if(bilAttend(e1).length||jb555Etat(e1,3).t!=='Traité'||/incomplet|reçu/.test(el560(e1,['ok','Traité','']).split('<small>')[0]))o.push('ancien bilan : la ligne traitée repasse à traiter : '+jb555Etat(e1,3).t);
+    {const h=cppHistorique(e1);if(h.indexOf(' · sans retour')<0||h.indexOf(' · à traiter')>=0)o.push('historique : ancien bilan encore dit à traiter')}
     if(bilAttend(vieux(jPlus(d,1)+'T08:00:00')).length!==1)o.push('bilan en retard arrivé après le retour : caché');
     if(bilAttend(vieux(d+'T20:00:00',{traite_le:null})).length!==2)o.push('deux bilans sans retour : un est caché');
     if(document.documentElement.scrollWidth>innerWidth+1)o.push('la page déborde');return o}));
