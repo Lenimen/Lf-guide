@@ -1,5 +1,4 @@
 /* Hors ligne : garde l'app et les fiches en cache. Changer VERSION à chaque mise en ligne. */
-
 var VERSION='lf-app-v584';
 /* Bibliothèques à adresse versionnée : cache à part, gardé d'une version de l'app à l'autre (sinon la première ouverture hors ligne après une mise à jour n'a plus Supabase) */
 var LIBS='lf-libs';
