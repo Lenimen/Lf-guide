@@ -8,7 +8,7 @@ begin
   if not exists (select 1 from ia_mac where genre='analyse' and de='mac' and lu_le is null and cree_le > greatest(now() - interval '24 hours', (select max(lu_le) from ia_mac where genre='analyse'))) -- pas pour une version remplacée, restée non lue
   then return 0; end if;
   insert into notifs(email,type,cle,titre,texte,lien)
-    select c.email,'auto','analyse-'||to_char(t,'YYYY-MM-DD'),'Ta lecture de bilan est prête','Ton Mac l''a préparée. Toi seul la vois.','#eleve-'||c.email||':analyse' from coachs c
+    select c.email,'auto','analyse-'||to_char(t,'YYYY-MM-DD'),'Ta lecture de bilan est prête','C''est ton bilan à toi, pas celui d''un élève. Toi seul la vois.','#eleve-'||c.email||':analyse' from coachs c
     on conflict (email,cle) do nothing;
   get diagnostics n = row_count; return n;
 end $f$;
