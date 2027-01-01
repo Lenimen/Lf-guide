@@ -1,0 +1,6 @@
+// Bannière 1024 x 500 de la fiche Play Store. Usage, depuis la racine du dépôt : node android-app/outils/fiche-banniere.cjs
+const {chromium}=require('playwright'),fs=require('fs');
+(async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:1024,height:500}});
+const u=f=>'data:'+(f.endsWith('png')?'image/png':'font/woff2')+';base64,'+fs.readFileSync(f).toString('base64');
+await p.setContent(`<style>@font-face{font-family:O;font-weight:800;src:url(${u('app/fonts/outfit-800.woff2')})}@font-face{font-family:O;font-weight:500;src:url(${u('app/fonts/outfit-500.woff2')})}body{margin:0;width:1024px;height:500px;background:#192E33;color:#EBE3D0;font-family:O;display:flex;align-items:center;gap:56px;padding:0 80px;box-sizing:border-box}img{width:260px;height:260px;border-radius:56px;box-shadow:0 20px 50px #0006}h1{margin:0;font-size:76px;font-weight:800;white-space:nowrap}p{margin:12px 0 0;font-size:32px;font-weight:500;line-height:1.35;opacity:.85}</style><img src="${u('android-app/fiche/icone-512.png')}"><div><h1>LF Coaching</h1><p>Musculation naturelle,<br>du premier programme à la scène.</p></div>`);
+await p.evaluate(()=>document.fonts.ready);await p.screenshot({path:'android-app/fiche/banniere-1024x500.png'});await b.close()})();
