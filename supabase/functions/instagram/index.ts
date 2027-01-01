@@ -1,7 +1,8 @@
 // Messages et commentaires Instagram de @leni_fit_ par l'API officielle de Meta, connexion unifiée (remplace Setsmart).
 // GET /retour : fin de la connexion (échange du code contre le jeton). GET : vérification du webhook par Meta.
 // POST signé : messages envoyés par Meta. POST ?tache=commentaires : relève les commentaires (le webhook des commentaires
-// exigerait la validation de l'application par Meta). POST ?tache=envois : vide la file ig_envois (que seul
+// exigerait la validation de l'application par Meta). POST ?tache=reprendre : termine un branchement resté incomplet.
+// POST ?tache=envois : vide la file ig_envois (que seul
 // l'administrateur de la base peut remplir). Secret : META_APP_SECRET (clé secrète de l'application).
 // Rien n'est envoyé en mode « ecoute ».
 import { choisir, evenements, signatureValide, type Declencheur, type Evenement } from "./regles.ts";
@@ -136,16 +137,9 @@ async function suivre(e: Evenement) {
   try { await traiter(e); }
   catch (err) { await note({ derniere_erreur: new Date().toISOString() + " " + String((err as Error).message).slice(0, 300) }); }
 }
-// Page lisible : Supabase force le HTML en texte brut (code sur fond noir), une image SVG s'affiche correctement.
-function page(s: number, titre: string, texte: string) {
-  const lignes: string[] = [""];
-  for (const mot of texte.replace(/[<>&]/g, " ").split(" ")) {
-    if ((lignes[lignes.length - 1] + " " + mot).length > 34 && lignes[lignes.length - 1]) lignes.push(mot);
-    else lignes[lignes.length - 1] = (lignes[lignes.length - 1] + " " + mot).trim();
-  }
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" width="100%" height="100%" font-family="-apple-system,Helvetica,Arial,sans-serif" text-anchor="middle"><rect x="-2000" y="-2000" width="5000" height="5000" fill="#192E33"/><text x="200" y="200" font-size="30" font-weight="700" fill="#EBE3D0">${titre}</text>${lignes.map((l, i) => `<text x="200" y="${260 + i * 30}" font-size="20" fill="#EBE3D0">${l}</text>`).join("")}</svg>`;
-  return new Response(svg, { status: s, headers: { "Content-Type": "image/svg+xml; charset=utf-8", "Cache-Control": "no-store" } });
-}
+// Réponse lue par Leni dans son navigateur. Toujours en texte et en 200 : Supabase force le HTML en texte, et propose
+// en téléchargement les images SVG, ce que Chrome affiche comme « Ce site est inaccessible ».
+const page = (titre: string, texte: string) => new Response(`\n   ${titre.toUpperCase()}\n\n   ${texte}\n`, { status: 200, headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" } });
 // Les comptes Instagram que Meta a réellement partagés. Le détail est gardé (sans jeton) pour comprendre un échec.
 async function trouverCompte(jeton: string, cle: string) {
   const trace: string[] = [];
@@ -174,33 +168,50 @@ async function trouverCompte(jeton: string, cle: string) {
   }
   return { compte: "", trace: trace.join(" ; ") };
 }
+// Le jeton est gardé même si le compte n'est pas reconnu : ?tache=reprendre réessaie sans redemander Leni.
+async function finir(jeton: string, cle: string): Promise<"ok" | "compte" | "abonnement"> {
+  const r = await reglages();
+  await base("ig_jeton?on_conflict=id", { method: "POST", body: JSON.stringify({ id: 1, jeton, origine: "connexion", renouvele_le: new Date().toISOString() }) }, "resolution=merge-duplicates,return=minimal");
+  const { compte, trace } = await trouverCompte(jeton, cle);
+  if (!compte) {
+    await note({ derniere_erreur: new Date().toISOString() + " compte non trouvé : " + trace.slice(0, 900) });
+    return "compte";
+  }
+  await note({ compte_ig: compte, commentaires_depuis: r.commentaires_depuis || new Date().toISOString(), derniere_erreur: null });
+  try { await appel(`/${compte}/subscribed_apps?subscribed_fields=messages`, jeton, {}); }
+  catch (err) {
+    await note({ derniere_erreur: new Date().toISOString() + " abonnement : " + String((err as Error).message).slice(0, 250) });
+    return "abonnement";
+  }
+  return "ok";
+}
+const FINS = {
+  ok: ["C'est branché", `Le compte @${COMPTE} est relié. Tu peux fermer cette page.`],
+  compte: ["Autorisation reçue", "Claude termine le branchement, tu n'as rien à refaire."],
+  abonnement: ["Compte relié", "Il reste un réglage que Claude va faire, tu n'as rien à refaire."],
+};
 // Fin de la connexion unifiée : Leni autorise chez Meta, Meta le renvoie ici avec un code à usage unique.
 async function retour(url: URL) {
   const r = await reglages();
-  if (url.searchParams.get("state") !== r.verification) return page(403, "Lien non reconnu", "Reprends le lien de connexion d'origine.");
+  if (url.searchParams.get("state") !== r.verification) return page("Lien non reconnu", "Reprends le lien de connexion d'origine.");
   const code = url.searchParams.get("code");
   const cle = env("META_APP_SECRET");
-  if (!code) return page(400, "Connexion annulée", "Meta n'a pas donné de code.");
-  if (!cle) return page(500, "Il manque la clé", "La clé secrète META_APP_SECRET n'est pas dans Supabase.");
+  if (!code) return page("Connexion annulée", "Meta n'a pas donné de code. Reprends le lien de connexion.");
+  if (!cle) return page("Il manque la clé", "La clé secrète META_APP_SECRET n'est pas dans Supabase.");
   const adresse = env("SUPABASE_URL") + "/functions/v1/instagram/retour";
   const t = await (await fetch(`${GRAPH}/oauth/access_token?client_id=${APP_ID}&client_secret=${q(cle)}&redirect_uri=${q(adresse)}&code=${q(code)}`, { signal: AbortSignal.timeout(8000) })).json();
   if (!t.access_token) {
+    // page rechargée : le code a déjà servi, on redit ce qui s'est passé sans effacer la trace
+    if (String(t.error?.message).includes("has been used")) return page(...(r.compte_ig ? FINS.ok : FINS.compte) as [string, string]);
     await note({ derniere_erreur: new Date().toISOString() + " code refusé : " + String(t.error?.message).slice(0, 250) });
-    return page(502, "Meta a refusé", t.error?.message || "raison inconnue");
+    return page("Meta a refusé", "Envoie une photo de cet écran à Claude. Raison : " + (t.error?.message || "inconnue"));
   }
-  const { compte, trace } = await trouverCompte(t.access_token, cle);
-  if (!compte) {
-    await note({ derniere_erreur: new Date().toISOString() + " compte non trouvé : " + trace.slice(0, 900) });
-    return page(400, "Compte pas partagé", `Meta n'a pas partagé @${COMPTE}. Envoie une photo à Claude.`);
-  }
-  await base("ig_jeton?on_conflict=id", { method: "POST", body: JSON.stringify({ id: 1, jeton: t.access_token, origine: "connexion", renouvele_le: new Date().toISOString() }) }, "resolution=merge-duplicates,return=minimal");
-  await note({ compte_ig: compte, commentaires_depuis: r.commentaires_depuis || new Date().toISOString(), derniere_erreur: null });
-  try { await appel(`/${compte}/subscribed_apps?subscribed_fields=messages`, t.access_token, {}); }
-  catch (err) {
-    await note({ derniere_erreur: new Date().toISOString() + " abonnement : " + String((err as Error).message).slice(0, 250) });
-    return page(200, "Presque", "Compte branché, mais l'abonnement aux messages a échoué. Claude va regarder.");
-  }
-  return page(200, "C'est branché", `Compte @${COMPTE}. Tu peux fermer cette page.`);
+  return page(...FINS[await finir(t.access_token, cle)] as [string, string]);
+}
+async function reprendre() {
+  const [j] = await base("ig_jeton?id=eq.1");
+  if (!j) return { fin: "aucun jeton" };
+  return { fin: await finir(j.jeton, env("META_APP_SECRET")) };
 }
 
 Deno.serve(async (req: Request) => {
@@ -215,6 +226,7 @@ Deno.serve(async (req: Request) => {
     if (req.method !== "POST") return rep(405, { erreur: "methode" });
     const tache = url.searchParams.get("tache");
     if (tache === "envois") { await viderEnvois(); return rep(200, { ok: true }); }
+    if (tache === "reprendre") return rep(200, await reprendre());
     if (tache === "commentaires") return rep(200, { nouveaux: await releverCommentaires() });
     const corps = await req.text();
     if (corps.length > 500000) return rep(413, { erreur: "trop_long" });
