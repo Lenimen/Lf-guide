@@ -1293,6 +1293,12 @@ for(const W of [390,1280]){const p=await b.newPage({viewport:{width:W,height:844
     if(!q('#el396 [data-el="r@x"] summary [data-el-o="bilan"]'))o.push('pas de bouton Ouvrir le bilan');
     if(!/Traité/.test(T('f@x')))o.push('traité : '+T('f@x'));if(!/Hors app/.test(T('h@x')))o.push('hors app : '+T('h@x'));if(!/Pas reçu|Attendu aujourd/.test(T('p@x')))o.push('pas reçu : '+T('p@x'));if(!/Pas commencé/.test(T('n@x')))o.push('pas commencé : '+T('n@x'));
     if(!/2 à traiter/.test((q('#el396 .jb555')||{}).textContent||''))o.push('résumé du groupe absent');if(q('#el396').textContent.indexOf('SECRET')>=0)o.push('une réponse d\'élève est affichée');
+    /* Leni 01/01 : un ancien bilan sans retour ne repasse pas « à traiter » après le retour sur un plus récent ; arrivé après le retour, il reste à traiter */
+    const vieux=(cree,autre)=>n('e@x','Eva',{_bi:[bil(d,Object.assign({traite_le:d+'T23:00:00'},autre)),bil(d,{semaine_du:semDe(jPlus(d,-7)),cree_le:cree})]}),e1=vieux(d+'T20:00:00');
+    if(bilAttend(e1).length||jb555Etat(e1,3).t!=='Traité'||/incomplet|reçu/.test(el560(e1,['ok','Traité','']).split('<small>')[0]))o.push('ancien bilan : la ligne traitée repasse à traiter : '+jb555Etat(e1,3).t);
+    {const h=cppHistorique(e1);if(h.indexOf(' · sans retour')<0||h.indexOf(' · à traiter')>=0)o.push('historique : ancien bilan encore dit à traiter')}
+    if(bilAttend(vieux(jPlus(d,1)+'T08:00:00')).length!==1)o.push('bilan en retard arrivé après le retour : caché');
+    if(bilAttend(vieux(d+'T20:00:00',{traite_le:null})).length!==2)o.push('deux bilans sans retour : un est caché');
     if(document.documentElement.scrollWidth>innerWidth+1)o.push('la page déborde');return o}));
   await p.screenshot({path:path.join(OUT,'v555-mercredi-'+W+'.png'),fullPage:false});
   await p.close();if(o.length){pb++;log('✗ v555 '+W+' : '+[...new Set(o)].join(' ; '))}else log('✓ v555 '+W+' : élèves triés par jour de bilan')}
@@ -1977,8 +1983,9 @@ for(const W of [390,1280]){const p=await b.newPage({viewport:{width:W,height:900
     if(microDe(L({nom:'Épinards',nut:{mg:1}})).mg!==1||microDe(L({nom:'Épinards',nut:{mg:1}})).k!=null)o.push('valeurs existantes complétées');
     const w=microDe(L({nom:'Épinards',nut:{eau_ml:50}}));if(w.eau_ml!==50||!(w.mg>0))o.push('eau perdue');
     if(!microEst(L({nom:'Fromage frais  maigre everyday'}))||!microDe(L({nom:'Lait demi-écrémé'}))||!microDe(L({nom:'Œuf  entier (cru)'})))o.push('nom à double espace ou ajouté le 01/01 non lu');
+    const wh=microDe(L({nom:'Whey',qte:100})),om=microDe(L({nom:"Oméga-3 (capsules d'huile)",qte:3}));if(!wh||wh.ca!==469||!om||Math.abs(om.o3-.9)>.001||!microEst(L({nom:'Whey'})))o.push('valeurs classiques whey ou oméga-3 : '+JSON.stringify([wh&&wh.ca,om&&om.o3]));
     if(microDe(L({nom:'Épinards',code:null})))o.push('hors plan');if(microDe(L({nom:'Aliment inconnu'})))o.push('inconnu');if(microDe(L({nom:'Épinards',qte:0})))o.push('sans quantité');
-    const J=[e,L({nom:'Rice Krispies'}),L({nom:'Whey'}),L({nom:'Épinards',coche:false})],t=jaTot(J);if(t.nl!==3||t.ne!==1||t.nc.mg!==2||t.kcal!==300)o.push('total '+JSON.stringify([t.nl,t.ne,t.nc.mg,t.kcal]));
+    const J=[e,L({nom:'Rice Krispies'}),L({nom:'Lait noisette'}),L({nom:'Épinards',coche:false})],t=jaTot(J);if(t.nl!==3||t.ne!==1||t.nc.mg!==2||t.kcal!==300)o.push('total '+JSON.stringify([t.nl,t.ne,t.nc.mg,t.kcal]));
     const pr={sexe:'h',naissance:'1998-01-01'},jl=J.map(z=>Object.assign({jour:jourLocal()},z)),h=mi7Rendu({email:'m@x',_pg:[]},pr,jl);if(!/1 aliment estimé d'après un produit proche/.test(h))o.push('coach : estimation absente');if(!/mi8-g/.test(h))o.push('jauges');
     JA.pr=pr;JA.prEd=false;const h2=jaDet(t,{kcal:2500});if(!/1 aliment estimé/.test(h2)||!/2\/3 aliments/.test(h2))o.push('élève : estimation ou couverture absente');
     const z=document.createElement('main');z.id='z424';z.style.cssText='padding:80px 16px 16px';z.innerHTML=h2+h;z.querySelector('details').open=true;document.body.appendChild(z);[...document.body.children].forEach(c=>{if(c!==z&&!/STYLE|SCRIPT/.test(c.tagName))c.style.display='none'});if(document.documentElement.scrollWidth>innerWidth+1)o.push('déborde');return o}));
@@ -3172,6 +3179,13 @@ for(const [W,cl] of [[1280,1],[390,0],[320,1]]){const p=await b.newPage({viewpor
   await cap('envoi');lache();
   await ev(async()=>{const o=[],w=n=>new Promise(r=>setTimeout(r,n)),q=s=>document.querySelector(s);const n=await R539;await w(150);const s=q('#rec-st');if(n!==1||!s||!/Retour vidéo arrivé/.test(s.textContent)||!/discussion de Noah, à 12 h 00/.test(s.textContent)||recVa())o.push('arrivée : '+n+' '+(s&&s.textContent));if(M539.length!==1||!/^b@exemple.com\/retour\/7-1\.mp4#1$/.test(M539[0].audio))o.push('message : '+JSON.stringify(M539));return o});
   if(!env.some(e=>e[0]==='POST'&&e[1]==='b%40exemple.com/retour/7-1.mp4.0'&&e[2]==='true'))o.push('envoi direct : '+JSON.stringify(env));await cap('arrive');
+  await ev(async()=>{const o=[],w=n=>new Promise(r=>setTimeout(r,n)),q=s=>document.querySelector(s);const vrai=recEssai,mo=REC_MO,att=REC_ATT,P=[];REC_MO=1000;REC_ATT=[10,10];let coupe=true;
+    window.recEssai=(p,b)=>{P.push(p.slice(-1));return Promise.resolve(coupe&&p.slice(-1)==='1'?{error:{}}:{})};delete RST[7];RECS[7]=[{part:2,u:URL.createObjectURL(new Blob([new Uint8Array(2500)],{type:'video/mp4'})),mime:'video/mp4',s:4}];const m0=M539.length;
+    let n=await recEnvoie(7);const t=(q('#rec-st')||{}).textContent||'';if(n!==0||P.join('')!=='0111'||M539.length!==m0)o.push('coupure : essais '+P.join('')+' messages '+(M539.length-m0));if(!/connexion n'a pas tenu/.test(t)||!/Renvoyer/.test(t))o.push('coupure : '+t);
+    if(!/data-rec-env="7\|2"/.test(recPret(7)))o.push('bouton Renvoyer absent de la liste');coupe=false;P.length=0;q('[data-rst-re="7"]').click();await w(300);if(P.join('')!=='12'||M539.length!==m0+1||!/7-2\.mp4#3$/.test((M539[M539.length-1]||{}).audio))o.push('reprise : morceaux '+P.join('')+' '+JSON.stringify(M539.slice(m0)));
+    window.recEssai=vrai;REC_MO=mo;REC_ATT=att;
+    const bo=BO;BO=7;RECS[7]=[{part:3,u:'blob:x',mime:'video/mp4',s:452}];RV6=true;rv6Barre();const b=(q('#rv6')||{}).textContent||'';if(!/Vidéo prête \(8 min\)/.test(b)||!/Envoyer à Noah/.test(b)||!/Revoir/.test(b)||!/Refaire/.test(b)||/Enregistrer/.test(b))o.push('barre à l\'arrêt : '+b);
+    q('[data-rv6="x"]').click();await w(100);if(q('#rv6'))o.push('barre pas fermée');RECS[7]=[];BO=bo;return o});
   await ev(async()=>{const o=[],w=n=>new Promise(r=>setTimeout(r,n)),q=s=>document.querySelector(s),x=CO.l[0];q('[data-rst-x]').click();if(q('#rec-st'))o.push('suivi pas fermé');recDit(8,{nom:'Noah',et:'ko'});if(!q('[data-rst-re="8"]'))o.push('réessayer absent');delete RST[8];recEtat();
     x._ex=[{id:40,email:x.email,exercice:'Élévation latérale - Haltères',cree_le:'2026-12-21T17:00:00Z',video_url:'https://exemple.invalid/a.mp4',vu_coach_le:'x'},{id:44,email:x.email,exercice:'Élévation latérale - Haltères',cree_le:'2026-12-21T17:00:00Z',video_url:'https://exemple.invalid/b.mp4',vu_coach_le:'x'}];x._sl=[];x._pg=[{id:1,type:'entrainement',actif:true,titre:'P',contenu:{jours:[{nom:'Épaules bras',exos:['Développé épaules - Machine','Élévation latérale - Haltères','French press - Poulie','Pushdown unilatéral - Poulie'].map(n=>({n:n,s:3,r:'10'}))},{nom:'Jambes',exos:[{n:'Presse - Machine',s:3,r:'10'}]}]}}];
     rvOuvre(40,x.email);await w(200);q('#rv [data-rvtx]').value='Coude plus haut';const b=q('[data-rvex]');if(!b)return o.concat('bouton absent');if(q('#rv').scrollWidth>q('#rv').clientWidth+1)o.push('titre déborde');b.click();await w(200);const T=[...document.querySelectorAll('#nu395 .nu-o')].map(z=>z.textContent);if(T.join('|')!=='Développé épaules - Machine|French press - Poulie|Pushdown unilatéral - Poulie')o.push('choix : '+T.join('|'));return o});
@@ -3597,7 +3611,7 @@ for(const [W,cl] of [[390,1],[320,0]]){const p=await b.newPage({viewport:{width:
   await p.screenshot({path:path.join(OUT,'v573-fenetre-'+S+'.png')});
   o.push(...await p.evaluate(async()=>{const o=[],w=n=>new Promise(r=>setTimeout(r,n)),d=document.querySelector('#qp523');if(!d||!d.open)return [];d.querySelector('[data-qp-t=nom_famille]').value=' Test ';d.querySelector('[data-qp-ok]').click();await w(250);
     const a=_pr.find(x=>x.question==='nom_famille');if(!a||a.reponse!=='Test')o.push('réponse : '+JSON.stringify(a));if(/nom de famille/.test(d.querySelector('h2').textContent))o.push('nom redemandé');qpFerme();return o}));
-  await p.close();if(o.length){pb++;log('✗ v580 nom '+S+' : '+[...new Set(o)].join(' ; '))}else log('✓ v580 nom '+S+' : nom de famille demandé dans la petite fenêtre')}
+  await p.close();if(o.length){pb++;log('✗ v585 nom '+S+' : '+[...new Set(o)].join(' ; '))}else log('✓ v585 nom '+S+' : nom de famille demandé dans la petite fenêtre')}
 /* v556 (Leni 31/12, capture des dernières séances : « illisible. Au pire, on met juste le bouton modifier la séance ») : une ligne par séance, et la modifier ne perd rien */
 for(const [W,th] of [[390,'sombre'],[320,'clair']]){const p=await b.newPage({viewport:{width:W,height:844}}),o=[];p.on('pageerror',e=>o.push('erreur '+e.message));await p.goto('http://localhost:'+PORT+'/');await p.waitForTimeout(600);
   try{
