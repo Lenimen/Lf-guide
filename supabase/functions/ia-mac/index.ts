@@ -80,7 +80,12 @@ Deno.serve(async (req: Request) => {
       await vu(); return rep(200, { ok: true, eleve: e, jour: j, donnees: r.d, plan: plan(r.pr, mp[0]), analyses: an });
     }
     if (c.action === "eleves") {   // qui Leni peut nommer : prénoms des seuls élèves ouverts, aucune donnée
-      const l = []; for (const x of await essais()) if (!PERMIS.includes(x.email) && await permis(x.email)) l.push({ eleve: x.email, prenom: x.prenom });
+      const l = [], un = (x: unknown) => String(x || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim().toLowerCase().split(/\s/)[0];
+      const tous = await base("eleves?actif=is.true&test=not.is.true&select=email,prenom");   // reste ici : sert seulement à dire « deux élèves ont ce prénom »
+      for (const x of await essais()) if (!PERMIS.includes(x.email) && await permis(x.email)) {
+        const [f] = await base(`fiches_coach?${qui(x.email)}&select=nom_complet&limit=1`), nom = String(f?.nom_complet || "").trim().split(/\s+/).slice(1).join(" ");
+        l.push({ eleve: x.email, prenom: x.prenom, initiale: nom.slice(0, 1).toUpperCase(), homonyme: tous.some((y: Record<string, string>) => y.email !== x.email && un(y.prenom) === un(x.prenom)) });
+      }
       return rep(200, { ok: true, eleves: l });
     }
     if (c.action === "eleve") {
