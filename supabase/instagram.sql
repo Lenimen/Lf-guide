@@ -14,6 +14,7 @@ create table if not exists public.ig_reglages (
 );
 alter table public.ig_reglages add column if not exists commentaires_depuis timestamptz;
 alter table public.ig_reglages add column if not exists dernier_releve timestamptz;
+alter table public.ig_reglages add column if not exists compteurs jsonb not null default '{}';  -- commentaires par publication au dernier relevé
 insert into public.ig_reglages(id) values (1) on conflict (id) do nothing;
 create table if not exists public.ig_jeton (
   id int primary key default 1 check (id=1),

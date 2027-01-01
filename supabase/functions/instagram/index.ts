@@ -118,19 +118,26 @@ async function viderEnvois() {
 async function releverCommentaires() {
   const r = await reglages();
   if (!r.compte_ig || !r.commentaires_depuis) return 0;
-  const d = await graph(`/${r.compte_ig}/media?limit=25&fields=id,comments.limit(50){id,text,timestamp,username,from}`);
+  const d = await graph(`/${r.compte_ig}/media?limit=25&fields=id,comments_count`);
   const depuis = Date.parse(r.commentaires_depuis);
+  const vus: Record<string, number> = r.compteurs || {}, compteurs: Record<string, number> = {};
   const nouveaux: Evenement[] = [];
-  for (const media of d.data || []) {
-    for (const c of media.comments?.data || []) {
+  // on ne lit que les publications dont le nombre de commentaires a bougé ; demandés un par un à Meta, car la liste
+  // glissée dans la réponse des publications en oublie
+  // deno-lint-ignore no-explicit-any
+  await Promise.all((d.data || []).map(async (media: any) => {
+    compteurs[media.id] = media.comments_count;
+    if (!media.comments_count || vus[media.id] === media.comments_count) return;
+    const liste = await graph(`/${media.id}/comments?limit=50&fields=id,text,timestamp,username,from`);
+    for (const c of liste.data || []) {
       const pseudo = c.from?.username || c.username;
       const igId = String(c.from?.id || "");
       if (!igId || pseudo === COMPTE || igId === r.compte_ig || Date.parse(c.timestamp) < depuis) continue;
       nouveaux.push({ type: "commentaire", id: String(c.id), igId, pseudo, mediaId: String(media.id), texte: c.text || "" });
     }
-  }
+  }));
   for (const e of nouveaux) await suivre(e);
-  await note({ dernier_releve: new Date().toISOString() });
+  await note({ dernier_releve: new Date().toISOString(), compteurs });
   return nouveaux.length;
 }
 // En accès standard, Meta n'envoie pas les messages de tout le monde au webhook : on relève aussi les conversations.
