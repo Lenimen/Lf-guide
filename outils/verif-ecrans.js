@@ -978,7 +978,7 @@ for(const W of [390,1280]){const p=await b.newPage({viewport:{width:W,height:900
     const ta=n.querySelector('.bs-rt textarea'),br=n.querySelector('#co-bilan [data-br]');if(!ta||!br)L.push('« Ton retour » absent à droite');else{ta.value='un';ta.dispatchEvent(new Event('input',{bubbles:true}));bsHist('3941').t=0;ta.value='un deux';ta.dispatchEvent(new Event('input',{bubbles:true}));if(br.value!=='un deux')L.push('les deux zones de retour divergent');
       n.querySelector('.bs-rt [data-bs-h=un]').click();if(ta.value!=='un'||br.value!=='un')L.push('annuler ne revient pas en arrière');n.querySelector('.bs-rt [data-bs-h=re]').click();if(br.value!=='un deux')L.push('rétablir ne marche pas')}
     o.querySelector('[data-bs-n="1"]').click();await w(30);if(!/Semaine du/.test(o.textContent)||BS.f[em]!==jPlus(W,6))L.push('semaine suivante');['mois','an','tout'].forEach(z=>{o.querySelector('[data-bs-z='+z+']').click();if(o.querySelector('.bs-js'))L.push('zoom '+z)});o.querySelector('.bs-ps [data-bs-p=prog]').getAttribute('aria-expanded')==='true'||o.querySelector('.bs-ps [data-bs-p=prog]').click();['exos','seances','global'].forEach(g=>{o.querySelector('[data-bs-g='+g+']').click();if(!o.querySelector('.bs-pg').textContent.trim())L.push('progression vide : '+g)});
-    if(o.scrollWidth>o.clientWidth+1)L.push('la page déborde');o.querySelector('[data-bs-tab]').click();await w(100);const rt=n.querySelector('[data-bs-ret]');if(CPP.ong!=='tableau'||!rt||!rt.offsetParent)L.push('tableau complet sans retour');else{rt.click();await w(60);if(CPP.ong!=='bilan')L.push('retour du tableau')}
+    if(o.scrollWidth>o.clientWidth+1)L.push('la page déborde');if(o.querySelector('[data-bs-tab]'))L.push('« Tableau complet » encore là');
     cppOnglet('entr');if(n.querySelector('.bs-rt'))L.push('« Ton retour » resté hors du bilan');
     x._sj=s0.sj;x._me=s0.me;x._sl=s0.sl;x._bi=s0.bi;x._jb=s0.jb;BS.D={};BS.t={};BS.f={};BS.H={};BS.z='sem';BS.g='corps';BS.p=null;return L.length?'v394 : '+L.join(' ; '):''});if(r394)o.push(r394);
   /* v395 : Nutrition du coach (maquette validée le 22/12) */
@@ -1967,7 +1967,7 @@ for(const W of [390,1280]){const p=await b.newPage({viewport:{width:W,height:900
     const P=me.map(m=>({d:m.jour,v:m.poids}));for(const [k,f] of [['courbe',()=>courbe(P,'Tour de taille')],['courbe2',()=>courbe2(P,'Poids','kg')],['courbePoids',()=>courbePoids(x)],['courbe courte',()=>courbe(P.slice(-2),'Bras')]]){let t='';try{t=f()}catch(e){o.push(k+' '+e.message)}h.innerHTML=t;mesure(k)}
     return {o:[...new Set(o)],n}});o.push(...r.o);if(r.n<20)o.push('seulement '+r.n+' graphiques vus');
   await p.screenshot({path:path.join(OUT,'v423-graphiques-'+W+'.png')});await p.close();if(o.length){pb++;log('✗ v423 graphiques '+W+' ('+r.n+' vus) : '+o.slice(0,25).join(' ; '))}else log('✓ v423 graphiques '+W+' : '+r.n+' tracés, tous dans leur cadre')}
-/* v424 : micronutriments des aliments du plan lus par leur nom */
+/* v424 : micronutriments des aliments du plan lus par leur nom (liste complétée le 01/01/2027) */
 for(const W of [390,1280]){const p=await b.newPage({viewport:{width:W,height:900}}),o=[];p.on('pageerror',e=>o.push('erreur '+e.message));await p.goto('http://localhost:'+PORT+'/');await p.waitForTimeout(600);
   await p.evaluate(([fx,c,e])=>{window.sb=eval('('+fx+')')(c,e);MOI={connu:true,email:'coach@x.com',role:'coach',eleve:null};document.body.dataset.role='coach'},[faux.toString(),contenus,ELEVES]);await p.waitForTimeout(500);
   o.push(...await p.evaluate(async()=>{const o=[];await microCharge();if(!LF_N||!LF_N.p)return ['liste absente'];
@@ -1976,6 +1976,7 @@ for(const W of [390,1280]){const p=await b.newPage({viewport:{width:W,height:900
     if(!d||Math.abs(d.mg-r100*2)>.01)o.push('épinards : '+JSON.stringify(d));if(JSON.stringify(e)!==av)o.push('ligne modifiée');
     if(microDe(L({nom:'Épinards',nut:{mg:1}})).mg!==1||microDe(L({nom:'Épinards',nut:{mg:1}})).k!=null)o.push('valeurs existantes complétées');
     const w=microDe(L({nom:'Épinards',nut:{eau_ml:50}}));if(w.eau_ml!==50||!(w.mg>0))o.push('eau perdue');
+    if(!microEst(L({nom:'Fromage frais  maigre everyday'}))||!microDe(L({nom:'Lait demi-écrémé'}))||!microDe(L({nom:'Œuf  entier (cru)'})))o.push('nom à double espace ou ajouté le 01/01 non lu');
     if(microDe(L({nom:'Épinards',code:null})))o.push('hors plan');if(microDe(L({nom:'Aliment inconnu'})))o.push('inconnu');if(microDe(L({nom:'Épinards',qte:0})))o.push('sans quantité');
     const J=[e,L({nom:'Rice Krispies'}),L({nom:'Whey'}),L({nom:'Épinards',coche:false})],t=jaTot(J);if(t.nl!==3||t.ne!==1||t.nc.mg!==2||t.kcal!==300)o.push('total '+JSON.stringify([t.nl,t.ne,t.nc.mg,t.kcal]));
     const pr={sexe:'h',naissance:'1998-01-01'},jl=J.map(z=>Object.assign({jour:jourLocal()},z)),h=mi7Rendu({email:'m@x',_pg:[]},pr,jl);if(!/1 aliment estimé d'après un produit proche/.test(h))o.push('coach : estimation absente');if(!/mi8-g/.test(h))o.push('jauges');
@@ -3596,7 +3597,7 @@ for(const [W,cl] of [[390,1],[320,0]]){const p=await b.newPage({viewport:{width:
   await p.screenshot({path:path.join(OUT,'v573-fenetre-'+S+'.png')});
   o.push(...await p.evaluate(async()=>{const o=[],w=n=>new Promise(r=>setTimeout(r,n)),d=document.querySelector('#qp523');if(!d||!d.open)return [];d.querySelector('[data-qp-t=nom_famille]').value=' Test ';d.querySelector('[data-qp-ok]').click();await w(250);
     const a=_pr.find(x=>x.question==='nom_famille');if(!a||a.reponse!=='Test')o.push('réponse : '+JSON.stringify(a));if(/nom de famille/.test(d.querySelector('h2').textContent))o.push('nom redemandé');qpFerme();return o}));
-  await p.close();if(o.length){pb++;log('✗ v576 nom '+S+' : '+[...new Set(o)].join(' ; '))}else log('✓ v576 nom '+S+' : nom de famille demandé dans la petite fenêtre')}
+  await p.close();if(o.length){pb++;log('✗ v580 nom '+S+' : '+[...new Set(o)].join(' ; '))}else log('✓ v580 nom '+S+' : nom de famille demandé dans la petite fenêtre')}
 /* v556 (Leni 31/12, capture des dernières séances : « illisible. Au pire, on met juste le bouton modifier la séance ») : une ligne par séance, et la modifier ne perd rien */
 for(const [W,th] of [[390,'sombre'],[320,'clair']]){const p=await b.newPage({viewport:{width:W,height:844}}),o=[];p.on('pageerror',e=>o.push('erreur '+e.message));await p.goto('http://localhost:'+PORT+'/');await p.waitForTimeout(600);
   try{
@@ -3702,6 +3703,24 @@ for(const [W,th] of [[390,'sombre'],[320,'clair']]){const p=await b.newPage({vie
     const m={role:MOI.role,e:MOI.eleve,r:MOI.reserve,em:MOI.email,rg:window.RG,qo:QE_OUVERT};MOI.role='eleve';MOI.email='n@exemple.com';MOI.reserve=1;MOI.eleve={bascule:true,date_debut:jPlus(jourLocal(),5),reglages:{}};RG={accepte:true,version:RG_V};if(!qeConcerne())o.push('questionnaire fermé avant la date de début');MOI.role=m.role;MOI.eleve=m.e;MOI.reserve=m.r;MOI.email=m.em;RG=m.rg;return o}));
   await p.close()}
   if(o.length){pb++;log('✗ v575 : '+[...new Set(o)].join(' ; '))}else log('✓ v575 : poids, progression et mensurations dans les cases, hack squat comparé à répétitions proches, questionnaire ouvert avant le démarrage')}
+/* v578 : une séance s'ouvre depuis le bilan, la courbe d'un exercice dit « max estimé », gauche et droite regroupés */
+{const o=[];for(const W of [390,1440]){const p=await b.newPage({viewport:{width:W,height:900}});p.on('pageerror',e=>o.push('erreur '+e.message));
+  await p.goto('http://localhost:'+PORT+'/');await p.waitForTimeout(700);
+  await p.evaluate(([contenus,eleves,fx])=>{window.LF_TOUT_COACH=0;window.sb=eval('('+fx+')')(contenus,eleves);sb=window.sb;MOI.role='coach';MOI.email='x@exemple.com';document.body.dataset.role='coach';if(window.appliquerRole)appliquerRole();location.hash='#coach-eleves';route()},[contenus,ELEVES,faux.toString()]);await p.waitForTimeout(1400);
+  o.push(...await p.evaluate(async W=>{const o=[],w=n=>new Promise(r=>setTimeout(r,n)),x=CO.l.find(y=>y.email==='b@exemple.com'),a=bsSem(x,jourLocal()),av=jPlus(a,-7),j=k=>jPlus(av,k),uni=(kg,r)=>r.flatMap(v=>[{kg,reps:v,cote:'G'},{kg,reps:v,cote:'D'}]),l=(d,s)=>({jour:d,seance:'Jambes',exercice:'Leg curl unilatéral',groupe:'ischios',lieu:'Salle A',series:s}),
+      log=[l(j(-7),uni(15,[12,11])),l(j(1),uni(15.8,[13,11,10]))];
+    if(bsSerG(uni(15.8,[13,11,10]))!=='15,8 kg × G/D 13/13, 11/11, 10/10')o.push('séries : '+bsSerG(uni(15.8,[13,11,10])));
+    x._sl=log;x._ex=[{exercice:'Leg curl unilatéral',corrige_le:j(1),cree_le:j(0),correction:'Garde le bassin posé'}];BS.D[x.email]={me:[{jour:j(0),poids:80},{jour:j(3),poids:79.2}],sj:[],pn:[],bi:[],ja:[],log};ENT.D[x.email]={se:[{jour:j(1),seance:'Jambes',ressenti:4,duree_min:55}],sl:log};
+    BS.t[x.email]=Date.now();cppOuvre(x.email,'bilan');BS.f[x.email]=jPlus(av,6);BS.z='sem';BS.p='';BS.g='exos';BS.s='';BS.x='';BS.t[x.email]=Date.now();cppOnglet('bilan');await w(500);const N=CPP.node,net=e=>e?e.textContent.replace(/[\u202f\u00a0]/g,' ').replace(/\s+/g,' '):'',q=s=>N.querySelector('.bs394 '+s),D=()=>net(N.querySelector('.bs394>.bs-dj'));
+    if(q('[data-bs-tab]'))o.push('tableau complet encore là');
+    q('.bs-ps [data-bs-p=poids]').click();await w(120);if(!q('.bs-dj circle.bs-bas-s')||!/plus bas 79,2 kg/.test(D()))o.push('poids le plus bas : '+D());
+    q('.bs-ps [data-bs-p=sea]').click();await w(150);if(!q('[data-bs-s]'))return o.concat(['séance pas proposée : '+D()]);q('[data-bs-s]').click();await w(150);if(!/Leg curl unilatéral/.test(D())||!/G\/D 13\/13/.test(D())||!/La fois d'avant/.test(D())||!/55 min/.test(D()))o.push('séance ouverte : '+D());
+    q('.bs-ps [data-bs-p=prog]').click();await w(150);q('[data-bs-x]').click();await w(150);const s=q('.bs-xo svg[data-sc]');if(!s||!/max estimé/.test(D())||s.querySelector('text+line,line[stroke-dasharray]')||!s.querySelector('polygon.cpx-m'))o.push('courbe de l\'exercice : '+D());else{const t=JSON.parse(s.getAttribute('data-sc')).map(z=>z[2]).join('|');if(!/G\/D/.test(t)||!/Correction du/.test(t))o.push('détail au passage : '+t)}
+    q('.bs-xo [data-bs-s]').click();await w(150);if(!q('.bs-xo .bs-sx'))o.push('séance pas ouverte depuis l\'exercice');
+    x._pg=[{type:'entrainement',actif:true,contenu:{jours:[{nom:'Jambes',exos:[]},{nom:'Antérieur',exos:[]},{nom:'Bras',exos:[]}]}}];BS.D[x.email].log=log.concat([{jour:jPlus(a,-42),seance:'Antérieur',exercice:'Squat',groupe:'quadriceps',lieu:'Salle A',series:[{kg:100,reps:8}]}]);ENT.D[x.email].sl=BS.D[x.email].log;q('[data-bs-g=seances]').click();await w(150);if(!/Antérieur ?Pas faite depuis le/.test(D())||!/Bras ?Jamais faite/.test(D()))o.push('séances sans comparaison : '+D());q('[data-bs-sn="'+entNomJ('Antérieur')+'"]').click();await w(150);if(!q('[data-bs-sn]+b')&&!q('.bs-xo [data-bs-s]'))o.push('ancienne séance pas ouvrable');
+    if(N.querySelector('.bs394').scrollWidth>N.querySelector('.bs394').clientWidth+1)o.push('déborde');q('.bs-xo').scrollIntoView();return o.map(z=>W+' : '+z)},W));
+  await p.screenshot({path:path.join(OUT,'v577-'+W+'.png')});await p.close()}
+  if(o.length){pb++;log('✗ v578 : '+[...new Set(o)].join(' ; '))}else log('✓ v578 : poids le plus bas, séance ouverte depuis le bilan, courbe d\'un exercice lisible, plus de tableau complet')}
 log("webhooks Make interceptés (aucun envoyé) : "+(global.HOOKS||0));
 /* LISIBILITÉ (22/12) : tout ce que les contrôles ci-dessus ont ouvert est aussi mesuré, en clair et en sombre (outils/lisible.js) */
 {const d=LIS.defauts();if(process.env.LIS_LOG)fs.appendFileSync(process.env.LIS_LOG,d.map(x=>JSON.stringify(x)+'\n').join(''));if(d.length){pb+=d.length;d.filter(x=>x.s).slice(0,40).forEach(x=>log('✗ action en '+x.s+', côté élève (règle de Leni : un vrai bouton) : « '+x.t+' » ['+x.k+'] '+x.v));d.filter(x=>!x.s).slice(0,25).forEach(x=>log('✗ illisible en '+x.m+' (contraste '+x.r+') : « '+x.t+' » ['+x.k+'] '+x.v+', '+x.c))}else log('✓ tout se lit en clair et en sombre')}
