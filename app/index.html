@@ -3394,6 +3394,8 @@ lfTheme();try{matchMedia('(prefers-color-scheme: light)').addEventListener('chan
     <div data-cs="taches" class="card" id="co-afaire" hidden></div>
     <div data-cs="taches" class="card" id="co-questions" hidden></div>
     <div data-cs="jour" class="card" id="co-prepa" hidden></div>
+    <div data-cs="dm" class="page-head dm-titre"><div class="eyebrow">Espace coach</div><h1>Messages Instagram</h1></div>
+    <div data-cs="dm" id="co-dm" hidden></div>
     <div data-cs="discussion" class="card mg" id="co-li" hidden></div>
     <div data-cs="discussion" class="card mg" id="co-msg" hidden></div>
     <div data-cs="jour" class="co-kpi" id="co-kpi" hidden></div>
@@ -3611,6 +3613,7 @@ lfTheme();try{matchMedia('(prefers-color-scheme: light)').addEventListener('chan
   <a href="#coach-discussion" data-tab="coach-discussion" class="tab-coach"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>Discussion</a>
   <a href="#coach-videos" data-tab="coach-videos" class="tab-coach"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="14" height="14" rx="2"/><path d="M16 10l6-4v12l-6-4z"/></svg></span>Vidéos</a>
   <a href="#coach-eleves" data-tab="coach-eleves" class="tab-coach"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg></span>Mes élèves</a>
+  <a href="#coach-dm" data-tab="coach-dm" class="tab-coach"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg></span>Messages Insta</a>
   <a href="#coach-paiements" data-tab="coach-paiements" class="tab-coach tab-co-l"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></span>Finances</a>
   <a href="#coach-reglages" data-tab="coach-reglages" class="tab-coach"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg></span><span class="l-ord">Réglages</span><span class="l-mob">Plus</span></a>
   <a href="#coach-reglages" data-vue-choix class="tab-co"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span>Vue élève</a>
@@ -9273,7 +9276,7 @@ function routeVue(){
   if(location.hash==='#guides'&&aAcces()&&!MOI.reserve){location.replace('#formation');return}
   if(MOI.reserve&&['messages','suivi','prepa','paiements','demarrer','parrainage','parametres','notifs','bilan'].indexOf(location.hash.slice(1).replace(/-.*/,''))>=0){location.replace('#accueil');return}
   if(rgBloque(location.hash)){location.replace('#accueil');return}
-  var v=(location.hash||'').replace('#',''),su=v.match(/^suivi-(entrainement|nutrition|bilan)$/);if(su){if(SU_JV!==su[1]){SU_J=0;SU_JV=su[1]}SU_ONG=su[1];v='suivi'}else if(v==='suivi')SU_ONG=null;var cse=v.match(/^coach-(discussion|bilans|taches|videos|contenu|eleves|paiements|reglages)$/);if(cse){CO_SEC=cse[1];v='coach'}else if(v==='coach')CO_SEC='jour';if(window.LF_TOUT_COACH)delete document.body.dataset.cosec;else document.body.dataset.cosec=CO_SEC;if(v==='coach')afaireAffiche();if(VUES.indexOf(v)<0)v='accueil';
+  var v=(location.hash||'').replace('#',''),su=v.match(/^suivi-(entrainement|nutrition|bilan)$/);if(su){if(SU_JV!==su[1]){SU_J=0;SU_JV=su[1]}SU_ONG=su[1];v='suivi'}else if(v==='suivi')SU_ONG=null;var cse=v.match(/^coach-(discussion|bilans|taches|videos|contenu|eleves|paiements|reglages|dm)$/);if(cse){CO_SEC=cse[1];v='coach'}else if(v==='coach')CO_SEC='jour';if(window.LF_TOUT_COACH)delete document.body.dataset.cosec;else document.body.dataset.cosec=CO_SEC;if(v==='coach')afaireAffiche();if(VUES.indexOf(v)<0)v='accueil';
   if(v==='point'){v='accueil';PT_VA=1}
   if(v==='messages'&&MOI.role==='coach'){location.replace('#coach-discussion');return}/* v478 : « Messages » est la page de l'élève */
   if(v==='en-savoir-plus'&&!espOuvert()){location.replace('#accueil');return}
@@ -15865,6 +15868,7 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
   var av=x.reglages,o=fuCopie(tlD(cppObjD(x)));o.reperes.push({nom:r.texte,jour:r.jour,s:shSem(x,o,r.jour)});o.maj=jourLocal();x.reglages=Object.assign({},av||{},{objectif:o});
   rgEcritBase(x,rgStocke).then(function(z){if(z&&z.error){x.reglages=av;throw z.error}return svEcrit(r,{actif:false}).then(null,function(){})}).then(function(){fin('Ajouté à la Timeline')},ko)});
 </script>
+<script src="dm.js"></script>
 <!--shell-->
 </body>
 </html>
