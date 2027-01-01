@@ -8432,13 +8432,8 @@ function rvRendu(){if(!RV)return;var f=$('#rv');if(!f){f=document.createElement(
     '<div class="rv-vs'+(b?' deux':'')+'">'+vid(e,0)+(b?vid(b,1):'')+'</div>'+
     '<div class="rv-c"><button type="button" data-rva="debut" aria-label="Revenir au début">'+IC11.deb+'</button>'+bt('s-',IC11.rec,' Reculer d\'1 seconde')+'<button type="button" data-rva="im-" aria-label="Image précédente">'+IC11.im1+'</button><button type="button" class="rv-play" data-rva="play" aria-label="Lire ou mettre en pause">▶</button><button type="button" data-rva="im+" aria-label="Image suivante">'+IC11.im2+'</button>'+bt('s+',IC11.ava,'Avancer d\'1 seconde')+
     '<div class="seg rv-sp" role="group" aria-label="Vitesse">'+[.25,.5,1,1.5,2].map(function(v){return '<button type="button" data-rvs="'+v+'" class="'+(RV.v===v?'on':'')+'">'+String(v).replace('.',',')+'×</button>'}).join('')+'</div></div>'+
-<<<<<<< HEAD
     '<div data-rvmes></div><div class="rv-cmp">'+rv357Cmp()+'</div>'+
-    '<div class="rv-b">'+rvParams(x,e.exercice)+'<button type="button" class="btn ghost small rv-ex" data-rvex>Changer d\'exercice</button>'+(e.note?'<p class="rv-n">« '+esc(e.note)+' »</p>':'')+
-=======
-    '<div class="rv-cmp">'+rv357Cmp()+'</div>'+
     '<div class="rv-b">'+rvParams(x,e.exercice)+(fi?'<details class="rv-hi rv-fi"'+(RV.L.length<2?' open':'')+'><summary>Fiche de l\'exercice</summary><p>'+esc(fi)+'</p></details>':'')+'<button type="button" class="btn ghost small rv-ex" data-rvex>Changer d\'exercice</button>'+(e.note?'<p class="rv-n">« '+esc(e.note)+' »</p>':'')+
->>>>>>> origin/main
     (pc.length?'<details class="rv-hi"><summary>'+pc.length+' correction'+(pc.length>1?'s':'')+' précédente'+(pc.length>1?'s':'')+'</summary>'+pc.map(function(z){return '<p><small class="soft">'+jourCourt(z.cree_le)+'</small> '+esc(z.correction||'Image annotée')+'</p>'+anBloc(z,0)}).join('')+'</details>':'')+
     (e.corrige_le?'<p class="rv-ok">✓ Ta correction : '+esc(e.correction||'')+'</p>':'')+anBloc(e,0)+(pcVid(e)?pcChamp(e):'')+
     '<label class="q"><span>'+(e.corrige_le?'Nouvelle correction':'Ta correction')+'</span><textarea data-rvtx rows="3" placeholder="Ce que tu vois, ce qu\'il faut changer…"></textarea></label>'+
