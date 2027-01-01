@@ -13898,7 +13898,7 @@ function fc410Charge(){if(FC410.l||FC410.p)return FC410.p||Promise.resolve();
 function fc410De(em){return (FC410.l||[]).filter(function(f){return f.email===em})[0]}
 function fc410Eleve(em){return em?(CO.l||[]).filter(function(x){return x.email===em})[0]:null}
 function fc410Resume(f){var T=[f.nom_complet,f.telephone?'+'+f.telephone:'',fc410Lib(FC410.ET,f.etape),f.tarif!=null?euros(f.tarif)+(f.moyen?' par '+fc410Lib(FC410.MO,f.moyen).toLowerCase():''):fc410Lib(FC410.MO,f.moyen),f.renouvellement?'renouvellement le '+fc410Date(f.renouvellement):''].filter(Boolean).join(' · ');
-  return '<p>'+esc(T)+'</p>'+(f.prochaine_action?'<p class="soft">À suivre'+(f.prochaine_action_le?' le '+fc410Date(f.prochaine_action_le):'')+' : '+esc(f.prochaine_action)+'</p>':'')}
+  return '<p>'+esc(T)+'</p>'+(f.prochaine_action?'<p class="soft">À suivre'+(f.prochaine_action_le?' le '+fc410Date(f.prochaine_action_le):'')+' : '+esc(f.prochaine_action)+'</p>':'')+(f.notes?'<p class="soft" style="white-space:pre-wrap;overflow-wrap:anywhere">'+esc(f.notes)+'</p>':'')}
 /* v450 : la société donnée au questionnaire d'entrée, à reprendre dans le contrat et la facture (lue dans questionnaires, jamais recopiée seule) */
 function soc450(em){if(!em||em in FC410.s)return FC410.s[em]||null;FC410.s[em]=null;
   sb.from('questionnaires').select('reponses').eq('email',em).maybeSingle().then(function(r){if(!r||r.error){delete FC410.s[em];return}var R=r.data&&r.data.reponses;if(R&&R.payeur==='Ma société'){FC410.s[em]=R;fc410Pose()}},function(){delete FC410.s[em]});return null}
