@@ -3797,6 +3797,20 @@ for(const [W,th] of [[390,'sombre'],[320,'clair']]){const p=await b.newPage({vie
     resCarte();await w(120);const z=document.querySelector('#res-plans'),t=z?z.textContent:'';if(!/Hack squat/.test(t)||!/Poulet · 150 g/.test(t)||!/Riz · 80 g/.test(t)||!/Sardines/.test(t))o.push('plans absents avant le démarrage : '+t.slice(0,200));if(z&&z.querySelector('input,textarea,[data-jaadd]'))o.push('saisie possible avant le démarrage');
     L.length=0;resCarte();await w(120);if(z.textContent.trim())o.push('sans plan publié, le bloc n\'est pas vide');MOI.reserve=0;resCarte();await w(60);if(document.querySelector('#res-plans'))o.push('bloc resté après le démarrage');sb=s0;MOI.role=m.r;MOI.email=m.e;MOI.eleve=m.el;MOI.reserve=m.res;return o}));
   await p.close();if(o.length){pb++;log('✗ v585 : '+o.join(' ; '))}else log('✓ v585 : programme et diète publiés lisibles avant la date de début, sans saisie')}
+/* v589 (Leni 01/01 : « ça ne le retire pas ») : tout bouton de menu à deux touchers garde le menu ouvert ; vrais touchers */
+{const o=[];for(const W of [390,1440]){const p=await b.newPage({viewport:{width:W,height:900}});p.on('pageerror',e=>o.push('erreur '+e.message));
+  await p.goto('http://localhost:'+PORT+'/');await p.waitForTimeout(700);
+  await p.evaluate(([contenus,eleves,fx])=>{window.LF_TOUT_COACH=0;window.sb=eval('('+fx+')')(contenus,eleves);sb=window.sb;MOI.role='coach';MOI.email='x@exemple.com';document.body.dataset.role='coach';if(window.appliquerRole)appliquerRole();location.hash='#coach-eleves';route()},[contenus,ELEVES,faux.toString()]);await p.waitForTimeout(1400);
+  await p.evaluate(()=>cppOuvre('b@exemple.com','entr'));await p.waitForTimeout(800);
+  const nb=()=>p.evaluate(()=>document.querySelectorAll('.cpp .pg-j.en13-on .pg-e').length);
+  const n0=await nb();await p.click('.cpp .pg-j.en13-on [data-co="pg-exo"]');await p.waitForTimeout(500);
+  if(await nb()!==n0+1)o.push(W+' : ajout d\'un exercice');
+  const e=p.locator('.cpp .pg-j.en13-on .pg-e').last();
+  await e.locator('.en13-dm>summary').click();const x=e.locator('[data-en13m="x"]');await x.click();await p.waitForTimeout(300);
+  if(!await x.isVisible())o.push(W+' : la question « Touche encore » est cachée');
+  else{if(!/Touche encore/.test(await x.innerText()))o.push(W+' : pas de question');await p.screenshot({path:path.join(OUT,'v589-'+W+'.png')});await x.click();await p.waitForTimeout(500);if(await nb()!==n0)o.push(W+' : exercice pas retiré au 2e toucher')}
+  await p.close()}
+  if(o.length){pb++;log('✗ v589 : '+[...new Set(o)].join(' ; '))}else log('✓ v589 : « Retirer cet exercice » demande confirmation à l\'écran puis retire')}
 log("webhooks Make interceptés (aucun envoyé) : "+(global.HOOKS||0));
 /* LISIBILITÉ (22/12) : tout ce que les contrôles ci-dessus ont ouvert est aussi mesuré, en clair et en sombre (outils/lisible.js) */
 {const d=LIS.defauts();if(process.env.LIS_LOG)fs.appendFileSync(process.env.LIS_LOG,d.map(x=>JSON.stringify(x)+'\n').join(''));if(d.length){pb+=d.length;d.filter(x=>x.s).slice(0,40).forEach(x=>log('✗ action en '+x.s+', côté élève (règle de Leni : un vrai bouton) : « '+x.t+' » ['+x.k+'] '+x.v));d.filter(x=>!x.s).slice(0,25).forEach(x=>log('✗ illisible en '+x.m+' (contraste '+x.r+') : « '+x.t+' » ['+x.k+'] '+x.v+', '+x.c))}else log('✓ tout se lit en clair et en sombre')}
