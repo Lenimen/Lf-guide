@@ -2252,6 +2252,35 @@ body.rv6-on #rec-barre{display:none}
 .rg-jr em{font-style:normal;font-size:12px;color:var(--doux)}.rg-jr i{width:30px;height:18px;border-radius:9px;background:rgba(235,227,208,.2);position:relative}.rg-jr i::after{content:'';position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:var(--creme);transition:left .15s}
 .rg-jr.on{opacity:1;background:rgba(235,227,208,.05)}.rg-jr.on i{background:#2f6b45}.rg-jr.on i::after{left:14px}
 .cpf-b>.co-rgl>summary{display:none}
+/* Fiche élève (Leni 31/12) : encadrés Démarrage et Formation, réglages en pastilles, plus aucun texte collé au bord */
+body .cpp [data-cpp-p=fiche] .cpf .cpf-b .co-cat.co-cat,body[data-role=coach]:not(.clair):not(.apercu) .cpp [data-cpp-p=fiche] .cpf .cpf-b .co-cat.co-cat{background:transparent!important;border:0!important;padding:0!important;margin:0}
+.co-catx{font-size:12px;margin:6px 0 0}
+body .cpp [data-cpp-p=fiche] .cpf .cpf-b .co-et.co-rgl,body[data-role=coach]:not(.clair):not(.apercu) .cpp [data-cpp-p=fiche] .cpf .cpf-b .co-et.co-rgl{background:transparent!important;border:0!important;padding:0!important}
+body .cpp .cpp-no382 .cpl-n{padding:12px!important;border-radius:12px}
+body[data-role=coach]:not(.clair):not(.apercu) .cpp [data-cpp-p=fiche] .cpf .cpf-b .rg-jl-w button.rg-jr.on{background:#EBE3D0!important;color:#192E33!important;-webkit-text-fill-color:#192E33}
+body[data-role=coach]:not(.clair):not(.apercu) .cpp [data-cpp-p=fiche] .cpf .cpf-b .rg-jl-w button.rg-jr:not(.on){color:#EBE3D0!important;-webkit-text-fill-color:#EBE3D0;background:transparent!important;border:1px solid rgba(235,227,208,.3)!important}
+body[data-role] .cpp .cpp-p .cpp-d.cpp-d:not(.opt13),body[data-role] .cpp .cpp-p .su7,body[data-role] .cpp .cpp-p .cpp-slot{padding-left:12px;padding-right:12px;border-radius:12px}
+.cpf-b .rg-jl-w{display:flex;flex-wrap:wrap;gap:6px}
+.cpf-b .rg-jl-w .rg-jr{display:inline-block;padding:6px 12px;border-radius:999px;font-size:13px;opacity:.6}
+.cpf-b .rg-jl-w .rg-jr.on{opacity:1;background:var(--creme);color:var(--petrole);border-color:var(--creme);font-weight:600}
+body.clair .cpp .cpf-b .rg-jl-w .rg-jr.on{background:#192E33;color:#EBE3D0;border-color:#192E33}
+body[data-role=coach]:not(.clair):not(.apercu) .cpp .cpf-b .rg-jl-w .rg-jr.on{color:#192E33!important;-webkit-text-fill-color:#192E33}
+.rg-plus>summary{cursor:pointer;font-size:13px;font-weight:600;margin-top:6px}
+.dm-z{display:grid;gap:8px;flex:none}.dm-z:empty{display:none}
+.dm{border:1px solid rgba(127,140,130,.35);border-radius:12px;padding:12px;font-size:13px;line-height:1.35;min-width:0}
+.dm-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.dm-h b{font-size:15px}
+.dm-bar{display:block;height:6px;border-radius:3px;background:rgba(127,140,130,.3);margin:6px 0 0}.dm-bar i{display:block;height:6px;border-radius:3px;background:#3d9a66}
+.dm-t{font-size:11px;letter-spacing:.05em;text-transform:uppercase;font-weight:700;margin:10px 0 0}
+.dm ul{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:2px}
+.dm li{display:flex;gap:8px;align-items:flex-start;padding:3px 0}.dm li>span{flex:1;min-width:0}.dm li small{display:block;font-size:11px}
+.dm .dm-c{all:unset;box-sizing:border-box;flex:none;width:18px;height:18px;border-radius:50%;border:1.5px solid rgba(127,140,130,.8);display:grid;place-items:center;font-size:11px;font-style:normal;line-height:1}
+.dm button.dm-c{cursor:pointer}.dm button.dm-c:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.dm li.ok .dm-c{background:#2f7d52;border-color:#2f7d52;color:#fff}
+.dm details>summary{cursor:pointer;list-style:none}.dm details>summary::-webkit-details-marker{display:none}
+.dm [data-dm-d=faits]>summary{margin-top:8px;font-weight:600}.dm [data-dm-d=faits]>summary::before{content:'▸ '}.dm [data-dm-d=faits][open]>summary::before{content:'▾ '}
+.dm [data-dm-d=fo]>summary{display:block}.dm [data-dm-d=fo]>summary>span{display:flex}.dm [data-dm-d=fo]>summary>.dm-bar{display:block}.dm-al{display:block!important;font-size:12px;margin-top:6px}
+.cpp-p .dm-bil{margin:0 0 12px}@media(min-width:1101px){.cpp .dm-bil{display:none}}
+@media(min-width:1101px){.cpp .bs-h{padding-left:12px;padding-right:12px}}
 .cpf-leg{font-size:12px;margin:0}.cpf-leg i{display:inline-block;width:9px;height:9px;border-radius:50%;margin:0 2px 0 4px;vertical-align:middle}.cpf-leg i[data-s=ok]{background:#4caf73}.cpf-leg i[data-s=mid]{background:#e0a84a}.cpf-leg i[data-s=ko]{background:#d0603f}
 .tdb{min-width:100%}.tdb-vide{margin:0 0 10px;padding:10px 14px;border:1px dashed var(--filet);border-radius:12px;font-size:14px}.ot-t{max-width:900px}
 .cpp-cb{margin-top:16px}.cpp-vol{margin-top:16px}
@@ -5382,7 +5411,8 @@ function coRemp(x){var R={},L=[];(x._sl||[]).forEach(function(r){var m=/^↺ Rem
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-co-remp]');if(!b||!sb)return;var w=b.closest('[data-email]'),em=w&&w.getAttribute('data-email'),x=(CO.l||[]).filter(function(y){return y.email===em})[0];if(!x)return;
   var de=b.getAttribute('data-co-remp'),par=b.getAttribute('data-co-par'),pg=(x._pg||[]).filter(function(p){return p.type==='entrainement'})[0];if(!pg)return;var c2=JSON.parse(JSON.stringify(pg.contenu||{})),n=0;(c2.jours||[]).forEach(function(j){(j.exos||[]).forEach(function(z){if(exN(z.n)===exN(de)){z.n=par;delete z.reg;n++}})});if(!n)return;
   pgInsere({email:em,type:'entrainement',nom:pg.nom,version:(pg.version||0)+1,debut:jourLocal(),contenu:c2}).then(function(r){toast(r&&r.error?'Erreur, réessaie':'Programme mis à jour : '+par);if(!(r&&r.error))coachRendu()})});
-function coCats(x){var m=x.categories||[],r=x.reglages||{},q=(x._qe&&x._qe.reponses)||{};return '<div class="co-cat" data-email="'+esc(x.email)+'"><small>Catégorie (photos de bilan)</small><div class="ph-ong">'+CATS.filter(function(c){return c[0]!=='plus'}).map(function(c){return '<button type="button" data-cocat="'+c[0]+'" aria-pressed="'+(m.indexOf(c[0])>=0)+'" class="'+(m.indexOf(c[0])>=0?'on':'')+'">'+esc(c[1])+'</button>'}).join('')+'</div></div>'+
+function coCats(x){var m=x.categories||[],r=x.reglages||{},q=(x._qe&&x._qe.reponses)||{};return '<div class="co-cat" data-email="'+esc(x.email)+'"><small>Catégorie</small><div class="ph-ong">'+CATS.filter(function(c){return c[0]!=='plus'}).map(function(c){return '<button type="button" data-cocat="'+c[0]+'" aria-pressed="'+(m.indexOf(c[0])>=0)+'" class="'+(m.indexOf(c[0])>=0?'on':'')+'">'+esc(c[1])+'</button>'}).join('')+'</div></div>'+
+  '<p class="soft co-catx">Choisit les poses demandées à son bilan et dans «\u00a0M\'entraîner au posing\u00a0». Rien de coché\u00a0: les photos de base, sans entraînement au posing (sauf réponse au questionnaire).</p>'+
   '<div class="co-cat co-nat" data-email="'+esc(x.email)+'"><small>Nationalité et pays où il vit (règle WNBF du pays)</small><div class="row" style="gap:8px;flex-wrap:wrap;margin-top:4px"><input type="text" data-conat="nationalite" placeholder="Nationalité" value="'+esc(r.nationalite||q.nationalite||'')+'" style="flex:1 1 140px"><input type="text" data-conat="residence" placeholder="Pays où il vit" value="'+esc(r.residence||q.residence||'')+'" style="flex:1 1 140px"></div></div>'}
 document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-cocat]');if(!t||!sb)return;var w=t.closest('[data-email]'),em=w&&w.getAttribute('data-email'),k=t.getAttribute('data-cocat');if(!em)return;var x=(CO.l||[]).filter(function(y){return y.email===em})[0];if(!x)return;
   var m=(x.categories||[]).slice(),i=m.indexOf(k);if(i>=0)m.splice(i,1);else m.push(k);sb.from('eleves').update({categories:m}).eq('email',em).then(function(r){if(r&&r.error){toast('Erreur, réessaie');return}x.categories=m;t.classList.toggle('on',m.indexOf(k)>=0);t.setAttribute('aria-pressed',String(m.indexOf(k)>=0));toast(m.length?'Catégorie enregistrée':'Sans catégorie : lifestyle par défaut')})});
@@ -9515,32 +9545,34 @@ function rgRetourLien(b){if(b&&rgRetourFichier(b.retour_url))return '<button typ
 
 /* ----- côté coach : panneau de réglages dans la fiche de l'élève ----- */
 function rgJVal(x,k){var j=rgDe(x).journal;if(j&&typeof j[k]==='boolean')return j[k];var d=RG_J.filter(function(c){return c[0]===k})[0];return d?!!d[2]:true}
-function rgPVal(x,k){var p=rgDe(x).pastilles;return !Array.isArray(p)||p.indexOf(k)>=0}
+function rgPVal(){return true}/* toutes les pastilles, sans choix (Leni 31/12 : retirer les répétitions) */
 function rgBtn(attr,k,lab,on){return '<button type="button" '+attr+'="'+k+'" aria-pressed="'+on+'" class="'+(on?'on':'')+'">'+esc(lab)+'</button>'}
 function coRgl(x){return '<details class="co-et co-rgl" data-email="'+esc(x.email)+'" data-rgl><summary>Réglages de l\'élève <small class="soft">ce qu\'il voit, objectifs, questions</small></summary><div class="stack" style="margin-top:8px;gap:12px">'+
-    '<div class="co-cat"><small>Onglets de son app</small><div class="ph-ong rg-w">'+RG_SEC.map(function(c){return rgBtn('data-rgs',c[0],c[1],rgSecOn(c[0],x))}).join('')+'</div></div>'+
-    '<div class="co-cat"><small>Son journal du jour <span class="soft">ce qu\'il remplit chaque jour, dans cet ordre. Touche une ligne pour l\'afficher ou la retirer.</span></small><div class="rg-jl-w">'+RG_J.map(function(k){var on=rgJVal(x,k[0]);return '<button type="button" class="rg-jr'+(on?' on':'')+'" data-rgj="'+k[0]+'" aria-pressed="'+on+'"><span>'+esc(k[1])+'</span><em>'+esc(RG_JX[k[0]]||'')+'</em><i aria-hidden="true"></i></button>'}).join('')+'</div></div>'+
-    '<div class="co-cat"><small>Objectifs du jour</small><p class="soft" style="font-size:13px;margin:4px 0 0">Pas, eau, cardio et sommeil se règlent par type de jour dans l\'onglet Nutrition.</p><button type="button" class="btn ghost small" data-cpp-o="nutri" style="justify-self:start;margin-top:6px">Régler ses objectifs</button></div>'+
-    '<div class="co-cat"><small>Pastilles en tête de sa fiche <span class="soft">résumé de ses 7 derniers jours, vu par toi seul</span></small><div class="ph-ong rg-w">'+RG_P.map(function(c){return rgBtn('data-rgp',c[0],c[1],rgPVal(x,c[0]))}).join('')+'</div></div>'+
+    '<div class="co-cat"><small>Ses onglets</small><div class="ph-ong rg-w">'+RG_SEC.map(function(c){return rgBtn('data-rgs',c[0],c[1],rgSecOn(c[0],x))}).join('')+'</div></div>'+
+    '<div class="co-cat"><small>Chaque jour, il note <span class="soft">touche pour afficher ou retirer</span></small><div class="rg-jl-w">'+RG_J.map(function(k){var on=rgJVal(x,k[0]);return '<button type="button" class="rg-jr'+(on?' on':'')+'" data-rgj="'+k[0]+'" aria-pressed="'+on+'" title="'+esc(RG_JX[k[0]]||'')+'">'+esc(k[1])+'</button>'}).join('')+'</div></div>'+
     '<div class="co-cat" data-rgq>'+coRglQ(x)+'</div>'+
-    '<p class="soft" data-rgm style="font-size:12px;margin:0">Enregistré tout seul. L\'élève le voit à sa prochaine ouverture de l\'app. Le bouton « Voir son app » montre ce qu\'il voit.</p></div></details>'}
+    '<p class="soft" data-rgm style="font-size:12px;margin:0">Enregistré tout seul, visible à sa prochaine ouverture.</p></div></details>'}
 function rgQLabel(t){return String(t).replace(/\s*\(1-5\)/,' (note de 1 à 5)').replace(/\s*\((photo|vidéo)\)/,' ($1)')}
-function coRglQ(x){var base=(RG_MOD&&RG_MOD[0]&&RG_MOD[0].questions)||[],q=rgDe(x).qbilan||{},re=q.retire||[],aj=q.ajout||[],lib=[];
+/* les questions telles que l'élève les reçoit : modèle, puis celles ajoutées d'office */
+function rgQBase(){return suQsFiltre((RG_MOD&&RG_MOD[0]&&RG_MOD[0].questions)||[])}
+function coRglQ(x){var base=rgQBase(),q=rgDe(x).qbilan||{},re=q.retire||[],aj=q.ajout||[],lib=[];
   (RG_MOD||[]).forEach(function(mo){(mo.questions||[]).forEach(function(t){lib.push(t)})});RG_Q_LIB.forEach(function(t){lib.push(t)});
   lib=lib.filter(function(t,i){return lib.indexOf(t)===i&&base.indexOf(t)<0&&aj.indexOf(t)<0&&!/\((photo|vidéo)\)/.test(t)});
-  return '<small>Questions de son bilan hebdomadaire</small>'+(RG_MOD?'':'<p class="soft" style="font-size:12px;margin:4px 0">Chargement du modèle…</p>')+
-    base.map(function(t,i){return '<label class="rg-q"><input type="checkbox" data-rgqb="'+i+'"'+(re.indexOf(t)<0?' checked':'')+'><span>'+esc(rgQLabel(t))+'</span></label>'}).join('')+
+  var deux={};
+  base.forEach(function(t,i){var m=/^(appr[ée]ciation[^(]*)\(1-5\)/i.test(t);if(m)base.forEach(function(u,k){if(/^en une phrase\s*:.*appr[ée]ciation/i.test(u))deux[i]=k})});
+  var pris=Object.keys(deux).map(function(i){return deux[i]});
+  return '<small>Chaque semaine, son bilan demande</small>'+(RG_MOD?'':'<p class="soft" style="font-size:12px;margin:4px 0">Chargement du modèle…</p>')+
+    base.map(function(t,i){if(/\(vidéo\)/.test(t)||pris.indexOf(i)>=0)return '';var d=deux[i];return '<label class="rg-q"><input type="checkbox" data-rgqb="'+i+'"'+(d!=null?' data-rgqb2="'+d+'"':'')+(re.indexOf(t)<0?' checked':'')+'><span>'+esc(d!=null?t.replace(/\s*\(1-5\)/,'')+'\u00a0: note + une phrase':rgQLabel(t))+'</span></label>'}).join('')+
     aj.map(function(t,i){return '<div class="rg-q rg-qa"><span>'+esc(rgQLabel(t))+' <small class="soft">ajoutée</small></span><button type="button" class="lien" data-rgqx="'+i+'">Retirer</button></div>'}).join('')+
-    '<label class="q" style="margin-top:6px"><span>Ajouter depuis la bibliothèque</span><select data-rgql aria-label="Bibliothèque de questions"><option value="">Choisir une question…</option>'+lib.map(function(t){return '<option value="'+esc(t)+'">'+esc(rgQLabel(t))+'</option>'}).join('')+'</select></label>'+
-    '<div class="row rg-qn"><input type="text" data-rgqt maxlength="120" placeholder="Ou écris ta question" aria-label="Question personnalisée"><select data-rgqk aria-label="Type de réponse"><option value="">Texte</option><option value=" (1-5)">Note de 1 à 5</option></select><button class="btn ghost small" type="button" data-rgqadd>Ajouter</button></div>'}
+    '<details class="rg-plus"><summary>+ Ajouter une question</summary><label class="q" style="margin-top:6px"><span>Depuis la bibliothèque</span><select data-rgql aria-label="Bibliothèque de questions"><option value="">Choisir une question…</option>'+lib.map(function(t){return '<option value="'+esc(t)+'">'+esc(rgQLabel(t))+'</option>'}).join('')+'</select></label>'+
+    '<div class="row rg-qn"><input type="text" data-rgqt maxlength="120" placeholder="Ou écris ta question" aria-label="Question personnalisée"><select data-rgqk aria-label="Type de réponse"><option value="">Texte</option><option value=" (1-5)">Note de 1 à 5</option></select><button class="btn ghost small" type="button" data-rgqadd>Ajouter</button></div></details>'}
 function rgX(el){var w=el.closest('[data-email]'),em=w&&w.getAttribute('data-email');return (window.CO&&CO.l||[]).filter(function(y){return y.email===em})[0]||null}
 var RG_T={};
-function rgLis(box,x){var g=Object.assign({},rgDe(x)),s={},j={},p=[],obj=g.objectifs;/* les objectifs se règlent dans l'onglet Nutrition : gardés tels quels */
+function rgLis(box,x){var g=Object.assign({},rgDe(x)),s={},j={},obj=g.objectifs;/* les objectifs se règlent dans l'onglet Nutrition : gardés tels quels */
   $$('[data-rgs]',box).forEach(function(b){if(b.getAttribute('aria-pressed')!=='true')s[b.getAttribute('data-rgs')]=false});
   $$('[data-rgj]',box).forEach(function(b){var k=b.getAttribute('data-rgj'),on=b.getAttribute('aria-pressed')==='true',d=RG_J.filter(function(c){return c[0]===k})[0];if(on!==!!d[2])j[k]=on});
-  $$('[data-rgp]',box).forEach(function(b){if(b.getAttribute('aria-pressed')==='true')p.push(b.getAttribute('data-rgp'))});
-  ['sections','journal','objectifs','pastilles'].forEach(function(k){delete g[k]});
-  if(Object.keys(s).length)g.sections=s;if(Object.keys(j).length)g.journal=j;if(p.length<RG_P.length)g.pastilles=p;if(obj)g.objectifs=obj;
+  ['sections','journal','objectifs'].forEach(function(k){delete g[k]});
+  if(Object.keys(s).length)g.sections=s;if(Object.keys(j).length)g.journal=j;if(obj)g.objectifs=obj;
   return g}
 function rgChange(el){var x=rgX(el),box=el.closest('[data-rgl]');if(!x||!box)return;x.reglages=rgLis(box,x);rgSauve(x);
   $$('[data-email="'+x.email+'"] .co-pastilles').forEach(function(n){n.outerHTML=coPast(x)})}
@@ -9549,8 +9581,8 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
   if(ad){var w=ad.closest('[data-rgq]'),t=($('[data-rgqt]',w).value||'').trim().replace(/\s*\((1-5|photo|vidéo)\)\s*$/,''),k=$('[data-rgqk]',w).value;if(!t){toast('Écris la question');return}t=t+k;if(q.ajout.indexOf(t)<0)q.ajout.push(t)}else q.ajout.splice(+xx.getAttribute('data-rgqx'),1);
   g.qbilan=q;x.reglages=g;var pz=e.target.closest('[data-rgq]');pz.innerHTML=coRglQ(x);rgSauve(x)});
 document.addEventListener('change',function(e){var t=e.target;if(!t.closest||!t.closest('[data-rgl]'))return;
-  var x=rgX(t);if(!x)return;var g=Object.assign({},rgDe(x)),q=Object.assign({retire:[],ajout:[]},g.qbilan||{}),base=(RG_MOD&&RG_MOD[0]&&RG_MOD[0].questions)||[];
-  if(t.hasAttribute('data-rgqb')){var tx=base[+t.getAttribute('data-rgqb')];q.retire=(q.retire||[]).filter(function(y){return y!==tx});if(!t.checked)q.retire.push(tx);g.qbilan=q;x.reglages=g;rgSauve(x);return}
+  var x=rgX(t);if(!x)return;var g=Object.assign({},rgDe(x)),q=Object.assign({retire:[],ajout:[]},g.qbilan||{}),base=rgQBase();
+  if(t.hasAttribute('data-rgqb')){var tx=base[+t.getAttribute('data-rgqb')];q.retire=(q.retire||[]).filter(function(y){return y!==tx});if(!t.checked)q.retire.push(tx);if(t.hasAttribute('data-rgqb2')){var t2=base[+t.getAttribute('data-rgqb2')];q.retire=q.retire.filter(function(y){return y!==t2});if(!t.checked)q.retire.push(t2)}g.qbilan=q;x.reglages=g;rgSauve(x);return}
   if(t.hasAttribute('data-rgql')&&t.value){q.ajout=(q.ajout||[]).slice();if(q.ajout.indexOf(t.value)<0)q.ajout.push(t.value);g.qbilan=q;x.reglages=g;t.closest('[data-rgq]').innerHTML=coRglQ(x);rgSauve(x)}});;
 document.addEventListener('toggle',function(e){var d=e.target;if(!d||!d.hasAttribute||!d.hasAttribute('data-rgl')||!d.open||RG_MOD||!sb)return;RG_MOD=[];
   sb.from('modeles_bilan').select('*').order('id').then(function(r){RG_MOD=(r&&r.data)||[];$$('[data-rgq]').forEach(function(z){var x=rgX(z);if(x)z.innerHTML=coRglQ(x)})},function(){RG_MOD=null})},true);
@@ -9600,7 +9632,7 @@ function cppSide(x){var J=['D','L','M','M','J','V','S'],h='',i,sl=x._sl||[],sj=x
     pas=sj.filter(function(y){return y.pas&&y.jour>=jourLocal(-7)}),pa=pas.length?Math.round(pas.reduce(function(a,y){return a+(+y.pas||0)},0)/pas.length):0,
     cm=sl.filter(function(r){return r.note&&!/^↺/.test(r.note)&&r.jour>=jourLocal(-13)}).slice(0,4),b=(x._bi||[]).slice().sort(function(a,c){return (a.semaine_du||'')<(c.semaine_du||'')?1:-1})[0];
   racCharge();
-  return '<aside class="cpp-side" aria-label="Suivi de '+esc(x.prenom)+'"><p class="cpp-t">Cette semaine</p><div class="cpp-7">'+h+'</div>'+
+  return '<aside class="cpp-side" aria-label="Suivi de '+esc(x.prenom)+'"><div class="dm-z">'+dmHtml(x)+'</div><p class="cpp-t">Cette semaine</p><div class="cpp-7">'+h+'</div>'+
     '<div class="cpp-k"><div><b>'+(pm?nb(pm,1)+' kg':'–')+'</b><span>poids moyen'+(pm&&pm2?' ('+(pm-pm2>0?'+':'')+nb(pm-pm2,1)+')':'')+'</span></div><div><b>'+(pa?pa.toLocaleString('fr-FR'):'–')+'</b><span>pas / jour</span></div></div>'+
     racBloc(x)+'<p class="cpp-t">Dernier bilan</p><div class="cpp-cm">'+(b?'Semaine du '+jourCourt(b.semaine_du+'T12:00:00')+(b.traite_le?'':' · <b>à traiter</b>'):'Pas encore de bilan')+'</div>'+
     '<p class="cpp-t">Commentaires de séance</p><div data-sec>'+secHtml(x)+'</div>'+(cm.length?cm.map(function(r){return '<div class="cpp-cm"><small>'+esc(jourCourt(r.jour+'T12:00:00'))+' · '+esc(r.exercice||'')+'</small>'+esc(String(r.note).slice(0,160))+'</div>'}).join(''):x._sec&&x._sec.length?'':'<div class="cpp-cm soft" data-sec0>Aucun pour l\'instant.</div>')+'</aside>'}
@@ -9794,6 +9826,7 @@ function cppOnglet(o){
   if(o==='videos')essaie(vf393);
   essaie(function(){if(CPP.ong==='bilan'&&CPP.node&&CPP.node.dataset.bv!=='ph')bsPose();else{var rt=CPP.node&&$('.bs-rt',CPP.node);if(rt)rt.remove()}bsTete()});
   if(o==='obj')essaie(tl397Refait);
+  essaie(dmPose);
   essaie(pc408Pose);
   essaie(dit520);
   essaie(suite519Pose)}
@@ -10247,12 +10280,12 @@ function cppFicheHtml(x){var t=document.createElement('div');t.innerHTML=coCarte
   if(!x.moi){fc410Charge();admin='<div class="fc410" data-fc410="'+esc(x.email)+'">'+fc410Bloc(x.email)+'</div>'+cojb383(x)+admin}
   return '<div class="card co-el cpf'+(x.actif?'':' off')+' sel" data-email="'+esc(x.email)+'">'+
     '<div class="cpf-h"><div class="cpf-qui">'+q('.co-top')+'<p class="soft">'+(x.moi?'':(bmMois(x.reglages)?'Bilan chaque mois, le ':'Bilan le ')+(x._jb===3?'mercredi':'dimanche')+' · ')+coSem(x)+' · '+coAct(x)+'</p></div>'+(enreg?enreg.outerHTML:'')+'</div>'+
-    '<div class="cpf-r">'+q('.co-bars')+q('.co-pastilles')+(C.querySelector('.co-pastilles:not([hidden])')?coPastLeg():'')+q('.co-fin')+'</div>'+
+    '<div class="cpf-r">'+(sansEng(x)?'':'<div class="co-bars">'+coBar('Suivi',x._sem===null?0:Math.max(0,Math.min(x._sem,x.duree_sem||26)),x.duree_sem||26)+'</div>')+q('.co-pastilles')+(C.querySelector('.co-pastilles:not([hidden])')?coPastLeg():'')+q('.co-fin')+'</div>'+
     '<div class="cpf-g"><div class="cpf-col">'+
       bloc('admin','Contrat et dates','coordonnées, début, durée, paiements',admin)+
-      bloc('demarrage','Démarrage','étapes, formation, catégorie, nationalité',det(/^Étapes/)+det(/^Formation :/)+coForm(x)+coCats(x))+
+      bloc('demarrage','Son profil','statut, formation ouverte, catégorie, pays',coForm(x)+coCats(x))+
     '</div><div class="cpf-col">'+
-      bloc('reglages','Réglages de l\'élève','son journal, ses onglets, questions du bilan',coRgl(x).replace('<details class="co-et co-rgl"','<details class="co-et co-rgl" open'))+
+      bloc('reglages','Réglages de son app','ce qu\'il voit et ce qu\'il remplit',coRgl(x).replace('<details class="co-et co-rgl"','<details class="co-et co-rgl" open'))+
     '</div></div></div>'}
 /* v320 (Leni 12/12 23 h 08 : « si je filme un bilan ou un onboarding et que je passe sur voir son app, ça s'arrête pas ? ») :
    pendant un enregistrement d'écran de l'app (REC) ou avec la bulle caméra (CAM), « Voir son app » ne recharge plus la page (ce qui coupait tout) :
@@ -14299,14 +14332,35 @@ function ctManque(x){if(!CT.d||!x||x.moi||!x.actif)return [];var a=function(t){r
   f(a('entrainement'),'programme','Programme d\'entraînement actif','entr');f(a('plan')||a('nutrition'),'plan alimentaire','Plan alimentaire actif','nutri');
   f((x._f||{}).contrat,'contrat','Contrat signé','admin');f((x.reglages&&x.reglages.jour_bilan!=null)||CT.d.j[x.email],'jour de bilan','Jour de bilan choisi','admin','Dimanche par défaut.');
   f(CT.d.c[x.email],'accord santé','Accord santé','','Il le donne lui-même à sa première ouverture.');f(x._push,'notifications','Notifications activées','','Il les active lui-même depuis son app.');return M}
-function ctHtml(x){var M=ctManque(x);if(!M.length)return '';
-  return '<section class="ct-b" data-ct="'+esc(x.email)+'"><b>'+(x.bascule?'Il manque encore à '+esc(x.prenom):'Avant de passer '+esc(x.prenom)+' sur l\'app')+' · '+M.length+'</b><ul>'+M.map(function(m){return '<li><span>'+m.t+(m.d?'<small class="soft">'+m.d+'</small>':'')+'</span>'+(m.ou?'<button type="button" class="btn ghost small" '+(m.ou==='admin'?'data-ct-admin':'data-cpp-o="'+m.ou+'"')+'>Régler</button>':'')+'</li>'}).join('')+'</ul></section>'}
+function dmDem(x){if(!x||x.moi||!x.actif)return '';var F=x._f||{},ct=ctManque(x),toi=[],lui=[],faits=[];
+  var li=function(t,et,ou,fait){return '<li'+(fait?' class="ok"':'')+'>'+(et?'<button type="button" class="dm-c" data-dm-et="'+esc(et)+'" aria-pressed="'+!!fait+'" aria-label="'+(fait?'Décocher':'Cocher')+' : '+esc(t)+'">'+(fait?'✓':'')+'</button>':'<i class="dm-c" aria-hidden="true"></i>')+'<span>'+esc(t)+'</span>'+(ou?'<button type="button" class="lien" '+(ou==='admin'?'data-ct-admin':'data-cpp-o="'+ou+'"')+'>Régler</button>':'')+'</li>'};
+  ct.forEach(function(m){if(m.ou&&m.k!=='contrat')toi.push(li(m.t,'',m.ou))});
+  var E=ETAPES.filter(function(e){return !(x.bascule&&e.id==='appli')});/* v369 : pas d'étape Fitbrothers pour un élève passé dans l'app */
+  E.forEach(function(e){var t=DM_NOM[e.id]||e.t;if(F[e.id])faits.push(li(t,e.id,'',1));else(e.qui==='Leni'?toi:lui).push(li(t,e.id,e.id==='contrat'?'admin':''))});
+  ct.forEach(function(m){if(m.k==='accord santé'||(m.k==='notifications'&&F.notifs))lui.push(li(m.t,''))});
+  if(!toi.length&&!lui.length)return '';var n=faits.length;
+  return '<section class="dm" data-dm="dem"><div class="dm-h"><b>'+(x.bascule?'Démarrage':'Avant de passer sur l\'app')+'</b><span>'+n+' / '+E.length+'</span></div><div class="dm-bar"><i style="width:'+Math.round(n/E.length*100)+'%"></i></div>'+
+    (toi.length?'<p class="dm-t">À toi</p><ul>'+toi.join('')+'</ul>':'')+(lui.length?'<p class="dm-t">À lui</p><ul>'+lui.join('')+'</ul>':'')+
+    (n?'<details data-dm-d="faits"'+(DM_OUV.faits?' open':'')+'><summary>Déjà fait · '+n+'</summary><ul>'+faits.join('')+'</ul></details>':'')+'</section>'}
+function dmForm(x){if(!x||x.moi)return '';var fo=x._fo||[];
+  return '<section class="dm" data-dm="fo"><details data-dm-d="fo"'+(DM_OUV.fo?' open':'')+'><summary><span class="dm-h"><b>Formation</b><span>'+fo.length+' / '+MODULES.length+'</span></span><span class="dm-bar"><i style="width:'+Math.round(fo.length/MODULES.length*100)+'%"></i></span>'+(x._foBloque?'<span class="co-alerte dm-al">Rien depuis plus de 14 j</span>':'')+'</summary><ul>'+
+    MODULES.map(function(m){var f=fo.filter(function(y){return y.module===m.c})[0];return '<li'+(f?' class="ok"':'')+'><i class="dm-c" aria-hidden="true">'+(f?'✓':'')+'</i><span>'+esc(m.c)+' · '+esc(m.t)+(f&&f.fait_le?'<small>le '+new Date(f.fait_le).toLocaleDateString('fr-BE',{day:'numeric',month:'numeric'})+(f.envoye_le?' · exercice envoyé':'')+'</small>':'')+'</span></li>'}).join('')+'</ul></details></section>'}
+var DM_OUV={};
+/* les étapes dites du côté du coach */
+var DM_NOM={tuto:"Visite de l'app",notifs:'Notifications activées',contrat:'Contrat signé',start:'«\u00a0LF START\u00a0» sur WhatsApp',bienvenue:'Vidéo de bienvenue',academy:'Academy C01 à C03',appli:'App de suivi installée',depart:'Questionnaire de départ',mesures:'Mensurations',video:'Sa vidéo perso du plan',go:'Photos de départ, 1re séance'};
+function dmHtml(x){return dmDem(x)+dmForm(x)}
+/* redessine les deux encadrés là où ils sont : colonne de droite, et haut de « Bilan et suivi » quand la colonne est cachée */
+function dmPose(){var n=CPP.node,x=cppX();if(!n||!x||MOI.role!=='coach')return;var h=dmHtml(x),s=$('.cpp-side .dm-z',n);if(s&&s._h!==h){s._h=h;s.innerHTML=h}
+  var p=$('.cpp-p[data-cpp-p=bilan]',n);if(!p)return;var z=$(':scope>.dm-z',p);if(!z){z=document.createElement('div');z.className='dm-z dm-bil';p.insertBefore(z,p.firstChild)}else if(p.firstChild!==z)p.insertBefore(z,p.firstChild);if(z._h!==h){z._h=h;z.innerHTML=h}}
+document.addEventListener('toggle',function(e){var d=e.target;if(d&&d.matches&&d.matches('[data-dm-d]'))DM_OUV[d.getAttribute('data-dm-d')]=d.open},true);
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-dm-et]');if(!b||MOI.role!=='coach'||APERCU||!sb)return;var x=cppX();if(!x)return;var id=b.getAttribute('data-dm-et'),on=b.getAttribute('aria-pressed')!=='true';b.disabled=true;
+  sb.from('etapes_eleve').upsert({email:x.email,etape:id,coche:on,par:'coach',quand:new Date().toISOString(),message:null,lien:null}).then(function(r){b.disabled=false;if(r&&r.error){toast('Pas enregistré, réessaie');return}x._f=x._f||{};x._m=x._m||{};if(on)x._f[id]=1;else delete x._f[id];x._m[id]={par:'coach',coche:on,quand:new Date().toISOString()};x._n=ETAPES.filter(function(z){return x._f[z.id]}).length;dmPose()},function(){b.disabled=false;toast('Pas enregistré, réessaie')})});
 function ctPose(){if(MOI.role!=='coach')return;var x=CPP.node&&(CO.l||[]).filter(function(y){return y.email===CPP.em})[0],p=x&&$('[data-cpp-p=fiche]',CPP.node);
-  if(p){var h=ctHtml(x),w=$('.cpp-no382',CPP.node);$$('.ct-b',CPP.node).forEach(function(o){o.remove()});if(h)(w&&!w.hidden?w:p).insertAdjacentHTML('afterbegin',h)}
+  $$('.ct-b',CPP.node||document).forEach(function(o){o.remove()});essaie(dmPose);/* « Il manque encore » vit dans l'encadré Démarrage (Leni 31/12) */
   /* Mes élèves : seulement un élève déjà passé, et seulement l'essentiel */
   $$('#el396 .ct-m').forEach(function(z){z.remove()});$$('#el396 [data-el]').forEach(function(r){var y=(CO.l||[]).filter(function(o){return o.email===r.getAttribute('data-el')})[0];if(!y||!y.bascule||y.test||y.moi)return;
     var M=ctManque(y).filter(function(m){return m.k==='programme'||m.k==='plan alimentaire'||m.k==='accord santé'}),c=$('.el-n',r);if(M.length&&c)c.insertAdjacentHTML('beforeend','<span class="ct-m co-alerte">Il manque : '+M.map(function(m){return esc(m.k)}).join(', ')+'</span>')})}
-document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-ct-admin]');if(!b||!CPP.node)return;var d=$('[data-cpp-p=fiche] details[data-cpf=admin]',CPP.node);if(d){d.open=true;d.scrollIntoView({block:'start',behavior:'smooth'})}});
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-ct-admin]');if(!b||!CPP.node)return;var d=$('[data-cpp-p=fiche] details[data-cpf=admin]',CPP.node);if(d){if(CPP.ong!=='fiche')cppOnglet('fiche');d.open=true;d.scrollIntoView({block:'start',behavior:'smooth'})}});
 /* ===== v423 (Leni 06/12) : factures. Le coach dépose le PDF d'une échéance payée (dossier privé « factures », <adresse>/<échéance>-<heure>.pdf) ;
    l'élève l'ouvre dans « Mes paiements » à partir du 04/01/2027. La base vérifie elle-même à qui est la facture. Sans la colonne en base, rien ne s'affiche. */
 var FAC_DES='2027-01-04';
