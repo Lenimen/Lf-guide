@@ -133,6 +133,21 @@ async function releverCommentaires() {
   await note({ dernier_releve: new Date().toISOString() });
   return nouveaux.length;
 }
+// Diagnostic sans aucun contenu : ce que Meta laisse lire (des nombres et des heures).
+async function etat() {
+  const r = await reglages();
+  const lire = async (f: () => Promise<unknown>) => { try { return await f(); } catch (err) { return { refus: String((err as Error).message).slice(0, 200) }; } };
+  return {
+    publications: await lire(async () => {
+      const d = await graph(`/${r.compte_ig}/media?limit=8&fields=timestamp,comments_count,comments.limit(50){timestamp}`);
+      // deno-lint-ignore no-explicit-any
+      return (d.data || []).map((m: any) => ({ le: m.timestamp, annonces: m.comments_count, lus: m.comments?.data?.length || 0, dernier: m.comments?.data?.[0]?.timestamp }));
+    }),
+    // deno-lint-ignore no-explicit-any
+    conversations: await lire(async () => ((await graph(`/${r.compte_ig}/conversations?platform=instagram&limit=3&fields=updated_time`)).data || []).map((c: any) => c.updated_time)),
+    abonnement: await lire(async () => (await graph(`/${r.compte_ig}/subscribed_apps`)).data),
+  };
+}
 async function suivre(e: Evenement) {
   try { await traiter(e); }
   catch (err) { await note({ derniere_erreur: new Date().toISOString() + " " + String((err as Error).message).slice(0, 300) }); }
@@ -232,6 +247,7 @@ Deno.serve(async (req: Request) => {
     const tache = url.searchParams.get("tache");
     if (tache === "envois") { await viderEnvois(); return rep(200, { ok: true }); }
     if (tache === "reprendre") return rep(200, await reprendre());
+    if (tache === "etat") return rep(200, await etat());
     if (tache === "commentaires") return rep(200, { nouveaux: await releverCommentaires() });
     const corps = await req.text();
     if (corps.length > 500000) return rep(413, { erreur: "trop_long" });
