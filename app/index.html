@@ -9556,7 +9556,7 @@ function cppSide(x){var J=['D','L','M','M','J','V','S'],h='',i,sl=x._sl||[],sj=x
   var me=(x._me||[]).filter(function(m){return m.poids&&m.jour>=jourLocal(-7)}),pm=me.length?me.reduce(function(a,m){return a+(+m.poids||0)},0)/me.length:0,
     me2=(x._me||[]).filter(function(m){return m.poids&&m.jour>=jourLocal(-14)&&m.jour<jourLocal(-7)}),pm2=me2.length?me2.reduce(function(a,m){return a+(+m.poids||0)},0)/me2.length:0,
     pas=sj.filter(function(y){return y.pas&&y.jour>=jourLocal(-7)}),pa=pas.length?Math.round(pas.reduce(function(a,y){return a+(+y.pas||0)},0)/pas.length):0,
-    cm=sl.filter(function(r){return r.note&&!/^↺/.test(r.note)}).slice(0,4),b=(x._bi||[]).slice().sort(function(a,c){return (a.semaine_du||'')<(c.semaine_du||'')?1:-1})[0];
+    cm=sl.filter(function(r){return r.note&&!/^↺/.test(r.note)&&r.jour>=jourLocal(-13)}).slice(0,4),b=(x._bi||[]).slice().sort(function(a,c){return (a.semaine_du||'')<(c.semaine_du||'')?1:-1})[0];
   racCharge();
   return '<aside class="cpp-side" aria-label="Suivi de '+esc(x.prenom)+'"><p class="cpp-t">Cette semaine</p><div class="cpp-7">'+h+'</div>'+
     '<div class="cpp-k"><div><b>'+(pm?nb(pm,1)+' kg':'–')+'</b><span>poids moyen'+(pm&&pm2?' ('+(pm-pm2>0?'+':'')+nb(pm-pm2,1)+')':'')+'</span></div><div><b>'+(pa?pa.toLocaleString('fr-FR'):'–')+'</b><span>pas / jour</span></div></div>'+
