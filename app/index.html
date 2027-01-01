@@ -5316,7 +5316,7 @@ function coachCharge(){afaireCharge();msgCoach();prepaCharge();
     var PR={};((rr[6]&&rr[6].data)||[]).forEach(function(x){(PR[x.email]=PR[x.email]||[]).push(x)});
     var PA={},pal=(rr[5]&&rr[5].data)||[];pal.forEach(function(x){(PA[x.email]=PA[x.email]||[]).push(x)});if(rr[5]&&rr[5].error){var pb=$('#co-paie');if(pb)pb.innerHTML='<p class="soft">Échéances pas chargées.</p>'}else coPaieRendu(pal,ELS);bkCharge();bqCharge().then(function(){bqDepart();bqResumeTitre()});coFinRendu();
     revoirRendu((rr[4]&&rr[4].data)||[],EL0);
-    var r=rr[0];if(r.error){box.innerHTML='<p class="soft">Liste indisponible.</p>';el396Va();return}
+    var r=rr[0];if(r.error){coPeint(box,'<p class="soft">Liste indisponible.</p>');el396Va();return}
     var l=r.data||[],EE={},RG={};
     (rr[1].data||[]).forEach(function(x){(EE[x.email]=EE[x.email]||{})[x.etape]=x});
     (rr[2].data||[]).forEach(function(x){RG[x.email]=x});
@@ -5410,6 +5410,9 @@ document.addEventListener('change',function(e){var t=e.target;if(!t.closest||!t.
 /* liste des élèves, puis tout ce qui s'y accroche : la fiche ouverte, les missions des athlètes, la nouvelle liste, les bilans à compléter, la facturation */
 function coachAffiche(){coListe();cppGarde();essaieMuet(function(){(CO.l||[]).filter(athEst).forEach(function(x){athSync(x)})});essaieMuet(shSync);
   if(typeof el396Va!=='function')return;el396Va();clearTimeout(BN.t);BN.t=setTimeout(bnComplete,2500);essaie(pc408Pose);essaie(function(){ctCharge();ctPose();facPose()})}
+/* La liste se redessine aussi en arrière-plan (rappel à activer, recherche) : la fiche ouverte reste en place, jamais retirée.
+   box.innerHTML l'effaçait et Leni se retrouvait dans « Mes élèves » au milieu d'un bilan (01/01). */
+function coPeint(box,h){Array.prototype.slice.call(box.childNodes).forEach(function(n){if(n!==CPP.node)box.removeChild(n)});box.insertAdjacentHTML('afterbegin',h)}
 function coListe(){try{viRendu()}catch(e){}
   var box=$('#co-list'),q=($('#co-q').value||'').trim().toLowerCase(),f=(($$('[name=co-f]').filter(function(i){return i.checked})[0])||{}).value||'actifs';
   var l=CO.l.filter(function(x){
@@ -5426,16 +5429,16 @@ function coListe(){try{viRendu()}catch(e){}
     return true});
   var cle={prenom:function(x){return x.prenom.toLowerCase()},debut:function(x){return -(x.date_debut?Date.parse(x.date_debut):0)},etapes:function(x){return x._n},fo:function(x){return x._fo.length},act:function(x){return -x._act}}[CO.tri]||function(){return 0};
   l.sort(function(a,b){if(a.moi!==b.moi)return a.moi?-1:1;var ra=athRang(a),rb=athRang(b);if(ra!==rb)return ra-rb;var u=cle(a),v=cle(b);return u<v?-1:(u>v?1:0)});
-  if(!CO.l.length){box.innerHTML='<p class="soft">Aucun élève pour l\'instant.</p>';return}
-  if(!l.length){box.innerHTML='<p class="soft">Aucun élève dans ce filtre.</p>';return}
+  if(!CO.l.length){coPeint(box,'<p class="soft">Aucun élève pour l\'instant.</p>');return}
+  if(!l.length){coPeint(box,'<p class="soft">Aucun élève dans ce filtre.</p>');return}
   if(!CO.sel||!l.some(function(x){return x.email===CO.sel}))CO.sel=l[0].email;
   var th=function(k,t){return '<th'+(k?' data-tri="'+k+'"'+(CO.tri===k?' class="on"':''):'')+'>'+t+'</th>'};
-  box.innerHTML='<div class="sec-head"><h2>'+l.length+' élève'+(l.length>1?'s':'')+'</h2></div><div class="co-grid">'+
+  coPeint(box,'<div class="sec-head"><h2>'+l.length+' élève'+(l.length>1?'s':'')+'</h2></div><div class="co-grid">'+
     '<div class="co-tbl-wrap"><table class="co-tbl"><thead><tr>'+th('prenom','Élève')+th('debut','Début')+th('','Semaine')+th('etapes','Étapes')+th('fo','Formation')+th('act','Dernière activité')+th('','Actif 7 j / 30 j')+th('','Notifs')+'</tr></thead><tbody>'+
     l.map(function(x){return '<tr data-sel="'+esc(x.email)+'" class="'+(x.email===CO.sel?'sel':'')+(x.actif?'':' off')+'"><td><b>'+esc(x.prenom)+athBadge(x)+'</b><small>'+esc(x.email)+(x.moi?'':' · bilan le '+(x._jb===3?'mercredi':'dimanche'))+'</small></td>'+
       '<td>'+(x.date_debut?new Date(x.date_debut).toLocaleDateString('fr-BE',{day:'numeric',month:'short',year:'2-digit'}):'<span class="soft">À poser</span>')+'</td><td>'+coSem(x)+'</td>'+
       '<td><span class="co-jauge"><i><b style="width:'+Math.round(x._n/ETAPES.length*100)+'%"></b></i>'+x._n+'/'+ETAPES.length+'</span></td><td>'+coFo(x)+'</td><td>'+coAct(x)+'</td><td>'+coAct730(x)+'</td><td>'+(x._push?'Oui':'<span class="soft">Non</span>')+'</td></tr>'}).join('')+
-    '</tbody></table></div><div class="co-cards stack">'+l.map(coCarte).join('')+'</div></div>';
+    '</tbody></table></div><div class="co-cards stack">'+l.map(coCarte).join('')+'</div></div>');
 }
 $('#co-q').addEventListener('input',coListe);
 $('#co-filtres').addEventListener('change',coListe);
