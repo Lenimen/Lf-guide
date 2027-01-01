@@ -176,12 +176,25 @@ async function etat() {
         const essai = tous.filter((x: any) => x.username === "lf__coaching").map((x: any) => x.timestamp).sort().pop();
         // présence des champs seulement, jamais leur contenu
         // deno-lint-ignore no-explicit-any
-        const recents = (c.data || []).filter((x: any) => Date.parse(x.timestamp) > Date.now() - 36e5).map((x: any) => ({ le: x.timestamp, from: !!x.from?.id, pseudo: !!(x.from?.username || x.username), texte: !!x.text, essai: (x.from?.username || x.username) === "lf__coaching" }));
+        const recents = (c.data || []).filter((x: any) => Date.parse(x.timestamp) > Date.now() - 36e5).map((x: any) => ({ le: x.timestamp, from: !!x.from?.id, pseudo: !!(x.from?.username || x.username), texte: !!x.text, essai: (x.from?.username || x.username) === "lf__coaching", moi: (x.from?.username || x.username) === COMPTE || String(x.from?.id) === r.compte_ig }));
         return { recents, lien: m.permalink, annonces: m.comments_count, directs: c.data?.length || 0, avec_reponses: tous.length, suite: !!c.paging?.next, essai };
       }));
     }),
     // deno-lint-ignore no-explicit-any
     conversations: await lire(async () => ((await graph(`/${r.compte_ig}/conversations?platform=instagram&limit=3&fields=updated_time`)).data || []).map((c: any) => c.updated_time)),
+    // noms des champs des pièces jointes, sans aucune valeur
+    pieces: await lire(async () => {
+      const d = await graph(`/${r.compte_ig}/conversations?platform=instagram&limit=15&fields=messages.limit(15){attachments,shares,story,is_unsupported}`);
+      const vu: Record<string, number> = {};
+      const parcourir = (v: unknown, chemin: string) => {
+        if (Array.isArray(v)) v.forEach((x) => parcourir(x, chemin + "[]"));
+        else if (v && typeof v === "object") for (const [k, x] of Object.entries(v)) parcourir(x, chemin + "." + k);
+        else { const cle = chemin + (chemin.endsWith(".mime_type") ? "=" + v : ""); vu[cle] = (vu[cle] || 0) + 1; }
+      };
+      // deno-lint-ignore no-explicit-any
+      for (const c of d.data || []) for (const m of (c as any).messages?.data || []) { const { id: _i, ...reste } = m; parcourir(reste, "m"); }
+      return vu;
+    }),
     abonnement: await lire(async () => (await graph(`/${r.compte_ig}/subscribed_apps`)).data),
   };
 }
