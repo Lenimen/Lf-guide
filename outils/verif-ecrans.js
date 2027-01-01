@@ -1293,6 +1293,11 @@ for(const W of [390,1280]){const p=await b.newPage({viewport:{width:W,height:844
     if(!q('#el396 [data-el="r@x"] summary [data-el-o="bilan"]'))o.push('pas de bouton Ouvrir le bilan');
     if(!/Traité/.test(T('f@x')))o.push('traité : '+T('f@x'));if(!/Hors app/.test(T('h@x')))o.push('hors app : '+T('h@x'));if(!/Pas reçu|Attendu aujourd/.test(T('p@x')))o.push('pas reçu : '+T('p@x'));if(!/Pas commencé/.test(T('n@x')))o.push('pas commencé : '+T('n@x'));
     if(!/2 à traiter/.test((q('#el396 .jb555')||{}).textContent||''))o.push('résumé du groupe absent');if(q('#el396').textContent.indexOf('SECRET')>=0)o.push('une réponse d\'élève est affichée');
+    /* Leni 01/01 : un ancien bilan sans retour ne repasse pas « à traiter » après le retour sur un plus récent ; arrivé après le retour, il reste à traiter */
+    const vieux=(cree,autre)=>n('e@x','Eva',{_bi:[bil(d,Object.assign({traite_le:d+'T23:00:00'},autre)),bil(d,{semaine_du:semDe(jPlus(d,-7)),cree_le:cree})]}),e1=vieux(d+'T20:00:00');
+    if(bilAttend(e1).length||jb555Etat(e1,3).t!=='Traité'||/incomplet|reçu/.test(el560(e1,['ok','Traité','']).split('<small>')[0]))o.push('ancien bilan : la ligne traitée repasse à traiter : '+jb555Etat(e1,3).t);
+    if(bilAttend(vieux(jPlus(d,1)+'T08:00:00')).length!==1)o.push('bilan en retard arrivé après le retour : caché');
+    if(bilAttend(vieux(d+'T20:00:00',{traite_le:null})).length!==2)o.push('deux bilans sans retour : un est caché');
     if(document.documentElement.scrollWidth>innerWidth+1)o.push('la page déborde');return o}));
   await p.screenshot({path:path.join(OUT,'v555-mercredi-'+W+'.png'),fullPage:false});
   await p.close();if(o.length){pb++;log('✗ v555 '+W+' : '+[...new Set(o)].join(' ; '))}else log('✓ v555 '+W+' : élèves triés par jour de bilan')}
