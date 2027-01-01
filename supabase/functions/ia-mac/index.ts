@@ -56,7 +56,10 @@ Deno.serve(async (req: Request) => {
       for (const e of [...PERMIS, ...essai]) if (await permis(e)) ok.push(e);
       for (const e of ok) for (const b of await base(`bilans?${qui(e)}&semaine_du=gte.${depuis}&select=semaine_du,ressenti&order=semaine_du`)) if (vrai(b)) l.push({ eleve: e, semaine: String(b.semaine_du).slice(0, 10) });
       await base("ia_mac_etat?id=eq.1", { method: "PATCH", body: JSON.stringify({ vu_le: new Date().toISOString(), bilans_vu_le: new Date().toISOString() }) });
-      return rep(200, { ok: true, bilans: l, permis: ok });
+      // pour la lecture de WhatsApp sur le Mac : le numéro des seuls élèves ouverts, en chiffres
+      const tel: Record<string, string> = {};
+      for (const e of ok.filter((x) => !PERMIS.includes(x))) { const [f] = await base(`fiches_coach?${qui(e)}&select=telephone&limit=1`), n = String(f?.telephone || "").replace(/\D/g, ""); if (n.length > 8) tel[e] = n; }
+      return rep(200, { ok: true, bilans: l, permis: ok, tel });
     }
     if (c.action === "bilan") {
       if (!(await permis(c.eleve))) return rep(403, { erreur: "personne" });
