@@ -82,7 +82,7 @@ async function traiter(e: Evenement) {
     return;
   }
   // message : « echo » = envoyé depuis le compte (par Leni dans l'app, ou par nous)
-  const c = await contact(e.igId);
+  const c = await contact(e.igId, e.pseudo);
   if (!await neuf("ig_messages", "mid", { mid: e.id, ig_id: e.igId, sens: e.echo ? "envoye" : "recu", texte: e.texte, pieces: e.pieces, le: e.le })) return;
   if (e.echo) return;
   await base(`ig_contacts?ig_id=eq.${q(e.igId)}`, { method: "PATCH", body: JSON.stringify({ dernier_recu_le: e.le }) }, "return=minimal");
@@ -131,6 +131,26 @@ async function releverCommentaires() {
   }
   for (const e of nouveaux) await suivre(e);
   await note({ dernier_releve: new Date().toISOString() });
+  return nouveaux.length;
+}
+// En accès standard, Meta n'envoie pas les messages de tout le monde au webhook : on relève aussi les conversations.
+async function releverMessages() {
+  const r = await reglages();
+  if (!r.compte_ig || !r.commentaires_depuis) return 0;
+  const d = await graph(`/${r.compte_ig}/conversations?platform=instagram&limit=15&fields=updated_time,messages.limit(5){id,created_time,from,to,message}`);
+  const depuis = Date.parse(r.commentaires_depuis);
+  const nouveaux: (Evenement & { type: "message" })[] = [];
+  for (const conv of d.data || []) {
+    for (const m of conv.messages?.data || []) {
+      if (!m.id || Date.parse(m.created_time) < depuis) continue;
+      const echo = m.from?.username === COMPTE || String(m.from?.id) === r.compte_ig;
+      const autre = echo ? m.to?.data?.[0] : m.from;
+      if (!autre?.id) continue;
+      nouveaux.push({ type: "message", id: String(m.id), igId: String(autre.id), pseudo: autre.username, echo, texte: m.message || "", pieces: null, le: new Date(m.created_time).toISOString() });
+    }
+  }
+  nouveaux.sort((a, b) => a.le.localeCompare(b.le));
+  for (const e of nouveaux) await suivre(e);
   return nouveaux.length;
 }
 // Diagnostic sans aucun contenu : ce que Meta laisse lire (des nombres et des heures).
@@ -248,7 +268,12 @@ Deno.serve(async (req: Request) => {
     if (tache === "envois") { await viderEnvois(); return rep(200, { ok: true }); }
     if (tache === "reprendre") return rep(200, await reprendre());
     if (tache === "etat") return rep(200, await etat());
-    if (tache === "commentaires") return rep(200, { nouveaux: await releverCommentaires() });
+    if (tache === "commentaires") {
+      // messages d'abord ; un refus sur l'un n'empêche pas l'autre
+      const lire = async (f: () => Promise<number>) => { try { return await f(); } catch (err) { await note({ derniere_erreur: new Date().toISOString() + " relevé : " + String((err as Error).message).slice(0, 250) }); return -1; } };
+      const messages = await lire(releverMessages);
+      return rep(200, { nouveaux: await lire(releverCommentaires), messages });
+    }
     const corps = await req.text();
     if (corps.length > 500000) return rep(413, { erreur: "trop_long" });
     const cles = [env("META_APP_SECRET")].filter(Boolean);

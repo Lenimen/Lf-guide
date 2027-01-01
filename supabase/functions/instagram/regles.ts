@@ -2,7 +2,7 @@
 export type Declencheur = { id: number; mots: string[]; message: string; suite: string | null; reponses_publiques: string[]; priorite: number; une_fois_jours: number };
 export type Evenement =
   | { type: "commentaire"; id: string; igId: string; pseudo?: string; mediaId?: string; texte: string }
-  | { type: "message"; id: string; igId: string; echo: boolean; texte: string; pieces: unknown; le: string };
+  | { type: "message"; id: string; igId: string; pseudo?: string; echo: boolean; texte: string; pieces: unknown; le: string };
 
 const simple = (t: string) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 
