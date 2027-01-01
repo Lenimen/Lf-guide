@@ -136,33 +136,71 @@ async function suivre(e: Evenement) {
   try { await traiter(e); }
   catch (err) { await note({ derniere_erreur: new Date().toISOString() + " " + String((err as Error).message).slice(0, 300) }); }
 }
+// Page lisible : Supabase force le HTML en texte brut (code sur fond noir), une image SVG s'affiche correctement.
+function page(s: number, titre: string, texte: string) {
+  const lignes: string[] = [""];
+  for (const mot of texte.replace(/[<>&]/g, " ").split(" ")) {
+    if ((lignes[lignes.length - 1] + " " + mot).length > 34 && lignes[lignes.length - 1]) lignes.push(mot);
+    else lignes[lignes.length - 1] = (lignes[lignes.length - 1] + " " + mot).trim();
+  }
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" width="100%" height="100%" font-family="-apple-system,Helvetica,Arial,sans-serif" text-anchor="middle"><rect x="-2000" y="-2000" width="5000" height="5000" fill="#192E33"/><text x="200" y="200" font-size="30" font-weight="700" fill="#EBE3D0">${titre}</text>${lignes.map((l, i) => `<text x="200" y="${260 + i * 30}" font-size="20" fill="#EBE3D0">${l}</text>`).join("")}</svg>`;
+  return new Response(svg, { status: s, headers: { "Content-Type": "image/svg+xml; charset=utf-8", "Cache-Control": "no-store" } });
+}
+// Les comptes Instagram que Meta a réellement partagés. Le détail est gardé (sans jeton) pour comprendre un échec.
+async function trouverCompte(jeton: string, cle: string) {
+  const trace: string[] = [];
+  const essai = async (quoi: string, f: () => Promise<unknown>) => { try { return await f(); } catch (err) { trace.push(quoi + " : " + String((err as Error).message).slice(0, 80)); return null; } };
+  // deno-lint-ignore no-explicit-any
+  const info: any = await essai("debug_token", () => appel(`/debug_token?input_token=${q(jeton)}`, `${APP_ID}|${cle}`));
+  const droits: { scope: string; target_ids?: string[] }[] = info?.data?.granular_scopes || [];
+  trace.push("droits " + (droits.map((g) => g.scope + "=" + (g.target_ids || []).join("+")).join(", ") || "aucun"));
+  const ids = new Set<string>(droits.filter((g) => g.scope.startsWith("instagram_")).flatMap((g) => g.target_ids || []));
+  // sans liste de comptes dans les droits : demander au portefeuille choisi
+  if (!ids.size) {
+    // deno-lint-ignore no-explicit-any
+    const moi: any = await essai("me", () => appel("/me?fields=client_business_id", jeton));
+    for (const lien of moi?.client_business_id ? ["instagram_accounts", "owned_instagram_accounts"] : []) {
+      // deno-lint-ignore no-explicit-any
+      const d: any = await essai(lien, () => appel(`/${moi.client_business_id}/${lien}?fields=id,username`, jeton));
+      for (const x of d?.data || []) ids.add(String(x.id));
+    }
+    if (moi?.client_business_id) trace.push("portefeuille " + moi.client_business_id);
+  }
+  for (const id of ids) {
+    // deno-lint-ignore no-explicit-any
+    const c: any = await essai(id, () => appel(`/${q(id)}?fields=username`, jeton));
+    if (c?.username) trace.push(id + " = @" + c.username);
+    if (c?.username === COMPTE) return { compte: id, trace: trace.join(" ; ") };
+  }
+  return { compte: "", trace: trace.join(" ; ") };
+}
 // Fin de la connexion unifiée : Leni autorise chez Meta, Meta le renvoie ici avec un code à usage unique.
 async function retour(url: URL) {
   const r = await reglages();
-  if (url.searchParams.get("state") !== r.verification) return rep(403, "Lien de connexion non reconnu.");
+  if (url.searchParams.get("state") !== r.verification) return page(403, "Lien non reconnu", "Reprends le lien de connexion d'origine.");
   const code = url.searchParams.get("code");
   const cle = env("META_APP_SECRET");
-  if (!code) return rep(400, "Meta n'a pas donné de code : la connexion a été annulée.");
-  if (!cle) return rep(500, "Il manque la clé secrète de l'application (META_APP_SECRET) dans Supabase.");
+  if (!code) return page(400, "Connexion annulée", "Meta n'a pas donné de code.");
+  if (!cle) return page(500, "Il manque la clé", "La clé secrète META_APP_SECRET n'est pas dans Supabase.");
   const adresse = env("SUPABASE_URL") + "/functions/v1/instagram/retour";
   const t = await (await fetch(`${GRAPH}/oauth/access_token?client_id=${APP_ID}&client_secret=${q(cle)}&redirect_uri=${q(adresse)}&code=${q(code)}`, { signal: AbortSignal.timeout(8000) })).json();
-  if (!t.access_token) return rep(502, "Meta a refusé le code : " + (t.error?.message || "raison inconnue"));
-  const info = await appel(`/debug_token?input_token=${q(t.access_token)}`, `${APP_ID}|${cle}`);
-  const ids = [...new Set<string>((info.data?.granular_scopes || []).filter((g: { scope: string }) => g.scope.startsWith("instagram_")).flatMap((g: { target_ids?: string[] }) => g.target_ids || []))];
-  let compte = "";
-  for (const id of ids) {
-    try { if ((await appel(`/${q(id)}?fields=username`, t.access_token)).username === COMPTE) { compte = id; break; } }
-    catch { /* élément qui n'est pas un compte Instagram */ }
+  if (!t.access_token) {
+    await note({ derniere_erreur: new Date().toISOString() + " code refusé : " + String(t.error?.message).slice(0, 250) });
+    return page(502, "Meta a refusé", t.error?.message || "raison inconnue");
   }
-  if (!compte) return rep(400, `Le compte @${COMPTE} n'a pas été partagé. Recommence et coche ce compte.`);
+  const { compte, trace } = await trouverCompte(t.access_token, cle);
+  if (!compte) {
+    await note({ derniere_erreur: new Date().toISOString() + " compte non trouvé : " + trace.slice(0, 900) });
+    return page(400, "Compte pas partagé", `Meta n'a pas partagé @${COMPTE}. Envoie une photo à Claude.`);
+  }
   await base("ig_jeton?on_conflict=id", { method: "POST", body: JSON.stringify({ id: 1, jeton: t.access_token, origine: "connexion", renouvele_le: new Date().toISOString() }) }, "resolution=merge-duplicates,return=minimal");
   await note({ compte_ig: compte, commentaires_depuis: r.commentaires_depuis || new Date().toISOString(), derniere_erreur: null });
   try { await appel(`/${compte}/subscribed_apps?subscribed_fields=messages`, t.access_token, {}); }
   catch (err) {
     await note({ derniere_erreur: new Date().toISOString() + " abonnement : " + String((err as Error).message).slice(0, 250) });
-    return rep(200, "Compte branché, mais l'abonnement aux messages a échoué. Claude va regarder.");
+    return page(200, "Presque", "Compte branché, mais l'abonnement aux messages a échoué. Claude va regarder.");
   }
-  return rep(200, `C'est branché : @${COMPTE}. Tu peux fermer cette page.`);
+  return page(200, "C'est branché", `Compte @${COMPTE}. Tu peux fermer cette page.`);
 }
 
 Deno.serve(async (req: Request) => {
