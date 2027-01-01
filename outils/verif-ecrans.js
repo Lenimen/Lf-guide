@@ -3735,7 +3735,7 @@ for(const [W,th] of [[390,'sombre'],[320,'clair']]){const p=await b.newPage({vie
     if(N.querySelector('.bs394').scrollWidth>N.querySelector('.bs394').clientWidth+1)o.push('déborde');q('.bs-xo').scrollIntoView();return o.map(z=>W+' : '+z)},W));
   await p.screenshot({path:path.join(OUT,'v577-'+W+'.png')});await p.close()}
   if(o.length){pb++;log('✗ v578 : '+[...new Set(o)].join(' ; '))}else log('✓ v578 : poids le plus bas, séance ouverte depuis le bilan, courbe d\'un exercice lisible, plus de tableau complet')}
-/* v586 (Leni 01/01) : la vidéo part seule, à l'ouverture comme à la suivante ; sans autre vidéo de l'exercice, démo et fiche d'office ; un autre nom de la banque retrouve la ligne du programme */
+/* v588 (Leni 01/01) : la vidéo part seule, à l'ouverture comme à la suivante ; sans autre vidéo de l'exercice, démo et fiche d'office ; un autre nom de la banque retrouve la ligne du programme */
 {const o=[];for(const W of [390,1280]){const p=await b.newPage({viewport:{width:W,height:844}});p.on('pageerror',e=>o.push('erreur '+e.message));
   await p.route('https://essai.local/**',r=>r.fulfill({status:200,contentType:'video/webm',headers:{'access-control-allow-origin':'*'},body:fs.readFileSync(path.join(__dirname,'film-essai.webm'))}));
   await p.goto('http://localhost:'+PORT+'/');await p.waitForTimeout(600);
@@ -3752,11 +3752,16 @@ for(const [W,th] of [[390,'sombre'],[320,'clair']]){const p=await b.newPage({vie
     document.querySelector('#rv [data-rvpouce]').click();await w(1200);if(!RV||RV.e.id!==72)o.push('pas passé à la suivante : '+(RV&&RV.e.id)+' '+[...document.querySelectorAll('.toast,#toast')].map(z=>z.textContent).join('/'));else if(!joue())o.push('la suivante ne part pas seule');
     else{document.querySelector('#rv [data-rva=play]').click();await w(100);rvRendu();await w(500);if(V().some(v=>!v.paused))o.push('relancée après une pause')}
     
-    /* v580 : onglet filmé = bulle visible, retirée à l'arrêt */
-    rvrBulle(new MediaStream());const bu=document.getElementById('rvr-bulle');if(!bu||getComputedStyle(bu).position!=='fixed'||!bu.offsetWidth)o.push('bulle pas visible');rvrStop();if(document.getElementById('rvr-bulle'))o.push('bulle restée après l\'arrêt');
+    /* v587 : un seul enregistreur, la barre du bilan sert à la correction (dessin, bulle, envoi à la vidéo corrigée) */
+    rvOuvre(71,x.email);await w(500);const ios=BI_IOS;BI_IOS=false;document.querySelector('#rv [data-rvr]').click();await w(300);const bar=()=>(document.querySelector('#rv6')||{}).textContent||'';
+    if(!/Enregistrer l'écran/.test(bar())||!/Dessiner/.test(bar())||!/bulle/.test(bar())||/Voir son app/.test(bar())||document.getElementById('rvr'))o.push('barre de correction : '+bar());
+    document.querySelector('#rv6 [data-rv6="draw"]').click();await w(100);const dc=document.getElementById('bi-draw');if(!dc||+getComputedStyle(dc).zIndex<=+getComputedStyle(document.getElementById('rv')).zIndex)o.push('dessin pas au-dessus de la correction');
+    RECS['rv71']=[{part:1,u:URL.createObjectURL(new Blob(['x'],{type:'video/mp4'})),s:12,mime:'video/mp4'}];rv6Barre();if(!/Vidéo prête \(12 s\)/.test(bar())||!/Envoyer à/.test(bar()))o.push('vidéo prête : '+bar());
+    let up=null;const F=sb.from.bind(sb),S=sb.storage;sb.from=n=>{const z=F(n);if(n==='executions'){z.update=v=>{if(v.annotations)up=v;return{eq:()=>Promise.resolve({data:null}),in:()=>Promise.resolve({data:null})}}}return z};sb.storage={from:()=>({upload:()=>Promise.resolve({data:{}})})};
+    document.querySelector('#rv6 [data-rv6="env"]').click();await w(600);if(!up||!/annotation\/\d+\.mp4$/.test(up.annotations.join()))o.push('retour pas rattaché à la vidéo : '+JSON.stringify(up));if(document.getElementById('rv6')||document.getElementById('bi-draw'))o.push('barre ou dessin restés après l\'envoi');sb.from=F;sb.storage=S;BI_IOS=ios;
     rvFerme();return o.map(z=>W+' : '+z)},[faux.toString(),contenus,ELEVES,W]));
   await p.close()}
-  if(o.length){pb++;log('✗ v578 : '+[...new Set(o)].join(' ; '))}else log('✓ v586 : lecture seule à l\'ouverture et à la suivante, démo et fiche d\'office sans autre vidéo, format illisible dit')}
+  if(o.length){pb++;log('✗ v578 : '+[...new Set(o)].join(' ; '))}else log('✓ v588 : lecture seule à l\'ouverture et à la suivante, démo et fiche d\'office sans autre vidéo, format illisible dit')}
 /* v585 : un objectif se change en touchant sa case, avec « Publier » (élève inventé) */
 {const o=[];for(const W of [390,1440]){const p=await b.newPage({viewport:{width:W,height:900}});p.on('pageerror',e=>o.push('erreur '+e.message));
   await p.goto('http://localhost:'+PORT+'/');await p.waitForTimeout(700);
