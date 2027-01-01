@@ -3401,8 +3401,8 @@ for(const [W,cl] of [[1280,1],[390,1],[390,0],[320,0]]){const p=await b.newPage(
     md.getUserMedia=()=>Promise.reject(new DOMException('x','NotReadableError'));camBulle();await w(300);if(!/ne répond pas/.test(q('#nu395').textContent)||!q('#nu395 [data-cam528]'))o.push('raison absente');if(document.documentElement.scrollWidth>innerWidth+1)o.push('déborde');return o}]);
   await cap('camera');
   await p.close();const n='v528 '+W+(cl?' clair':' sombre');if(o.length){pb++;log('✗ '+n+' : '+[...new Set(o)].join(' ; '))}else log('✓ '+n+' : caméra, trait droit, photos une semaine sur deux, autre côté, digestion')}
-/* v571 (Leni 31/12) : le jour du bilan, un seul encadré : le bilan commence par la journée, et ce qui y est noté n'est plus redemandé */
-for(const [W,cl] of [[1280,1],[390,1],[390,0],[320,0]]){const p=await b.newPage({viewport:{width:W,height:844}}),o=[],cap=n=>p.screenshot({path:path.join(OUT,'v571-'+n+'-'+W+(cl?'':'-sombre')+'.png')});p.on('pageerror',e=>o.push('erreur '+e.message));await p.goto('http://localhost:'+PORT+'/');await p.waitForTimeout(600);
+/* v572 (Leni 31/12) : le jour du bilan, un seul encadré : le bilan commence par la journée, et ce qui y est noté n'est plus redemandé */
+for(const [W,cl] of [[1280,1],[390,1],[390,0],[320,0]]){const p=await b.newPage({viewport:{width:W,height:844}}),o=[],cap=n=>p.screenshot({path:path.join(OUT,'v572-'+n+'-'+W+(cl?'':'-sombre')+'.png')});p.on('pageerror',e=>o.push('erreur '+e.message));await p.goto('http://localhost:'+PORT+'/');await p.waitForTimeout(600);
   const ev=(f,a)=>p.evaluate(f,a).then(x=>o.push(...(x||[])));
   try{
   await ev(async([fx,c,e,cl])=>{const o=[],w=n=>new Promise(r=>setTimeout(r,n)),q=s=>document.querySelector(s);localStorage.clear();store('lf-theme',cl?'clair':'sombre');localStorage.setItem('lf-ph388-vu','1');window.LF_TOUT_COACH=0;window.sb=eval('('+fx+')')(c,e);const f0=sb.from.bind(sb);
@@ -3419,7 +3419,7 @@ for(const [W,cl] of [[1280,1],[390,1],[390,0],[320,0]]){const p=await b.newPage(
     q('.jb571 [data-sjnav="-1"]').click();await w(900);if(!q('#su-bil #su-jour'))o.push('journée perdue en changeant de jour');
     window.jbJour=()=>(new Date().getDay()+6)%7;suiviRendu();await w(900);if(q('.jb571'))o.push('fusion un autre jour que le bilan');q('#iu-seg [data-iu-s=auj]').click();await w(150);const l=q('#iu-jour');if(!l||!l.offsetParent)o.push('« Ma journée » absente un autre jour');else{l.click();await w(250);const d=q('dialog.iu-pop[open]');if(!d||!d.querySelector('#su-jour'))o.push('la journée ne s\'ouvre plus');else d.querySelector('[data-iu-x]').click()}return o})}
   }catch(e){o.push('arrêt : '+String(e.message).split('\n')[0])}
-  await p.close();const n='v571 jour de bilan '+W+(cl?' clair':' sombre');if(o.length){pb++;log('✗ '+n+' : '+[...new Set(o)].join(' ; '))}else log('✓ '+n+' : un seul encadré, rien de redemandé, brouillon gardé')}
+  await p.close();const n='v572 jour de bilan '+W+(cl?' clair':' sombre');if(o.length){pb++;log('✗ '+n+' : '+[...new Set(o)].join(' ; '))}else log('✓ '+n+' : un seul encadré, rien de redemandé, brouillon gardé')}
 /* v526 (Leni 27/12) : pas de la semaine du bilan, faim et énergie déjà notées, poses facultatives, photo d'avant à côté de la nouvelle */
 for(const [W,cl] of [[1280,1],[390,1],[390,0],[320,0]]){const p=await b.newPage({viewport:{width:W,height:844}}),o=[],cap=n=>p.screenshot({path:path.join(OUT,'v526-'+n+'-'+W+(cl?'':'-sombre')+'.png')});p.on('pageerror',e=>o.push('erreur '+e.message));await p.goto('http://localhost:'+PORT+'/');await p.waitForTimeout(600);
   const ev=(f,a)=>p.evaluate(f,a).then(x=>o.push(...(x||[])));
