@@ -12,6 +12,8 @@ create table if not exists public.ig_dm (
   marques text[] not null default '{}',
   qui_le timestamptz not null default now()
 );
+-- choix posé par le coach : le passage de Claude ne le change plus (Leni 02/01)
+alter table public.ig_dm add column if not exists verrou boolean not null default false;
 -- ce qui a été écrit depuis l'écran (pour le distinguer des envois de Claude dans le fil)
 create table if not exists public.ig_dm_envois (id bigint primary key, ig_id text not null, texte text not null);
 do $$ declare t text; begin
@@ -60,6 +62,7 @@ begin
   insert into ig_dm(ig_id) values (p_ig) on conflict (ig_id) do nothing;
   update ig_dm set
     qui = coalesce(p->>'qui', qui), qui_le = case when p ? 'qui' then now() else qui_le end,
+    verrou = case when p ? 'qui' then p->>'qui' <> 'fini' else verrou end,
     note = case when p ? 'note' then nullif(left(p->>'note',2000),'') else note end,
     consigne = case when p ? 'consigne' then nullif(left(p->>'consigne',2000),'') else consigne end,
     consigne_le = case when p ? 'consigne' then now() else consigne_le end,
@@ -93,7 +96,8 @@ begin
   if v_ig is null then raise exception 'pseudo inconnu : %', p_pseudo; end if;
   insert into ig_dm(ig_id) values (v_ig) on conflict (ig_id) do nothing;
   update ig_dm set
-    qui = coalesce(p->>'qui', qui), qui_le = case when p ? 'qui' then now() else qui_le end,
+    qui = case when verrou then qui else coalesce(p->>'qui', qui) end,
+    qui_le = case when p ? 'qui' and not verrou then now() else qui_le end,
     raison = case when p ? 'raison' then p->>'raison' else raison end,
     resume = case when p ? 'resume' then p->>'resume' else resume end,
     fiche = case when p ? 'fiche' then fiche || (p->'fiche') else fiche end,
@@ -106,7 +110,12 @@ language sql stable security definer set search_path = public as $f$
   select c.pseudo, d.consigne, d.consigne_le, c.dernier_recu_le from ig_dm d join ig_contacts c using (ig_id)
   where d.consigne is not null and d.consigne_faite_le is null order by d.consigne_le $f$;
 
-revoke all on function public.lf_dm_coach(), public.lf_dm_liste(), public.lf_dm_fil(text), public.lf_dm_noter(text,jsonb), public.lf_dm_envoyer(text,text), public.lf_dm_ranger(text,jsonb), public.lf_dm_a_faire() from public, anon, authenticated;
+-- discussions que Claude ne touche pas : ni réponse de sa part, ni IA Setsmart
+create or replace function public.lf_dm_a_moi() returns table(pseudo text, pris_le timestamptz, choisi_par_le_coach boolean)
+language sql stable security definer set search_path = public as $f$
+  select c.pseudo, d.qui_le, d.verrou from ig_dm d join ig_contacts c using (ig_id) where d.qui='leni' order by d.qui_le desc $f$;
+
+revoke all on function public.lf_dm_a_moi(), public.lf_dm_coach(), public.lf_dm_liste(), public.lf_dm_fil(text), public.lf_dm_noter(text,jsonb), public.lf_dm_envoyer(text,text), public.lf_dm_ranger(text,jsonb), public.lf_dm_a_faire() from public, anon, authenticated;
 grant execute on function public.lf_dm_liste(), public.lf_dm_fil(text), public.lf_dm_noter(text,jsonb), public.lf_dm_envoyer(text,text) to authenticated;
 
 -- Photos, vidéos et vocaux recopiés par la fonction instagram dans le bucket privé ig-medias : lecture coach seule.

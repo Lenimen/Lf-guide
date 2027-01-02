@@ -1,13 +1,20 @@
 /* Messages Instagram, côté coach (Leni 01/01/2027) : « à toi » / « à Claude » / « classés », résumé et fiche au-dessus du fil,
    note, consigne pour Claude et réponse. Données : supabase/dm-app.sql. Rien n'est lu ni envoyé hors de l'espace coach. */
 (function(){
-var D={choisi:false,l:null,releve:null,err:false,onglet:'leni',id:null,fil:{},txt:{},t:0,envoi:false};
-var ONG={leni:'À toi',claude:'À Claude',fini:'Classés'},MARQUES=['Chaud','À rappeler','Appel prévu','À relancer'];
+var D={choisi:false,l:null,releve:null,err:false,onglet:'leni',id:null,fil:{},txt:{},t:0,envoi:false,marq:false};
+var ONG={leni:'À toi',claude:'À Claude',fini:'Classés'},MARQUES=['Chaud','À rappeler','Appel prévu','À relancer'],EPINGLE='Épinglé',MARQUE='Marqué';
+function a_(c,m){return (c.marques||[]).indexOf(m)>=0}
+function marquee(c){return (c.marques||[]).some(function(m){return m!==EPINGLE})}
+/* épinglées en haut, le reste garde l'ordre du plus récent */
+function liste(){return (D.l||[]).filter(function(c){return c.qui===D.onglet&&(!D.marq||marquee(c))}).sort(function(a,b){return (a_(b,EPINGLE)?1:0)-(a_(a,EPINGLE)?1:0)})}
+function bascule(c,m){var l=(c.marques||[]).slice(),i=l.indexOf(m);if(i<0)l.push(m);else l.splice(i,1);return l}
+function acts(c){var i=' data-dm-i="'+esc(c.ig_id)+'"';return '<div class="dm-la"><button type="button" data-dm-qui="'+(c.qui==='leni'?'claude':'leni')+'"'+i+'>'+(c.qui==='leni'?'Passer à Claude':'Passer à toi')+'</button><button type="button" data-dm-m="'+EPINGLE+'"'+i+' aria-pressed="'+a_(c,EPINGLE)+'">'+(a_(c,EPINGLE)?'Désépingler':'Épingler')+'</button><button type="button" data-dm-m="'+MARQUE+'"'+i+' aria-pressed="'+a_(c,MARQUE)+'">'+(a_(c,MARQUE)?'★ Marquée':'☆ Marquer')+'</button></div>'}
 var FICHE=[['objectif','Objectif'],['blocage','Blocage'],['paie','Qui paie'],['etape','Étape']];
 var css='body[data-cosec=dm] #v-coach>[data-cs]:not([data-cs~=dm]){display:none!important}body:not([data-cosec=dm]) #co-dm,body:not([data-cosec=dm]) #v-coach>.dm-titre{display:none!important}'
 +'#co-dm{display:flex;flex-direction:column;gap:12px;min-width:0}.dm-on{display:flex;gap:6px}.dm-on button,.dm-m button{flex:1;min-height:44px;border:1px solid var(--filet);border-radius:999px;background:none;color:var(--doux);font:inherit;font-size:14px;font-weight:600;cursor:pointer;padding:6px 12px}'
 +'.dm-on button[aria-pressed=true],.dm-m button[aria-pressed=true]{background:var(--creme);border-color:var(--creme);color:var(--petrole)}'
-+'.dm-l{display:flex;flex-direction:column;border:1px solid var(--filet);border-radius:16px;overflow:hidden}.dm-r{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--filet);color:var(--creme);font:inherit;padding:12px 14px;cursor:pointer;min-width:0}.dm-r:last-child{border-bottom:0}.dm-r.on{background:var(--champ)}'
++'.dm-l{display:flex;flex-direction:column;border:1px solid var(--filet);border-radius:16px;overflow:hidden}.dm-r{display:block;width:100%;text-align:left;background:none;border:0;color:var(--creme);font:inherit;padding:12px 14px 8px;cursor:pointer;min-width:0}'
++'.dm-lg{border-bottom:1px solid var(--filet)}.dm-lg:last-child{border-bottom:0}.dm-lg.on{background:var(--champ)}.dm-la{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 10px}.dm-la button,.dm-fm{min-height:36px;border:1px solid var(--filet);border-radius:999px;background:none;color:var(--creme);font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;padding:4px 11px}.dm-la button[aria-pressed=true],.dm-fm[aria-pressed=true]{background:var(--creme);border-color:var(--creme);color:var(--petrole)}.dm-tl{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px}'
 +'.dm-r span{display:flex;justify-content:space-between;gap:10px}.dm-r b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dm-r small{color:var(--doux);font-size:12.5px;white-space:nowrap}.dm-r p{margin:3px 0 0;font-size:13.5px;color:var(--doux);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dm-r em{display:inline-block;margin:6px 6px 0 0;font-style:normal;font-size:11.5px;font-weight:600;border:1px solid var(--filet);border-radius:999px;padding:2px 8px}'
 +'.dm-f{display:flex;flex-direction:column;gap:12px;min-width:0}.dm-h{display:flex;align-items:center;gap:10px}.dm-h b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:18px}.dm-h button,.dm-h a{flex:none;min-height:44px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--filet);border-radius:999px;padding:0 14px;background:none;color:var(--creme);font:inherit;font-size:13.5px;font-weight:600;text-decoration:none;cursor:pointer}'
 +'.dm-b{border:1px solid var(--filet);border-radius:16px;padding:12px 14px}.dm-b h3{margin:0 0 6px;font-size:13px;color:var(--doux);font-weight:600}.dm-b p{margin:0;font-size:14.5px;white-space:pre-wrap;overflow-wrap:anywhere}.dm-b dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;margin:8px 0 0;font-size:14px}.dm-b dt{color:var(--doux)}.dm-b dd{margin:0;overflow-wrap:anywhere}'
@@ -27,8 +34,8 @@ function fil(){var id=D.id;if(!id||!coach())return;appel('lf_dm_fil',{p_ig:id}).
 function attend(){return (D.l||[]).filter(function(c){return c.qui==='leni'&&c.sens==='recu'}).length}
 function pastille(){var el=document.querySelector('.tabs a[data-tab="coach-dm"] .ti');if(!el)return;var n=attend(),b=el.querySelector('.tab-a');if(!n){if(b)b.remove();return}if(!b){b=document.createElement('b');b.className='tab-a';el.appendChild(b)}b.textContent=n>9?'9+':n}
 
-function ligne(c){var tags=(c.marques||[]).slice();if(c.consigne&&!c.consigne_faite_le)tags.unshift('Consigne en attente');if(c.sens==='recu'&&c.qui!=='fini')tags.unshift('Attend une réponse');
-  return '<button type="button" class="dm-r'+(c.ig_id===D.id?' on':'')+'" data-dm="'+esc(c.ig_id)+'"><span><b>'+esc(c.pseudo?'@'+c.pseudo:c.nom||'Sans pseudo')+'</b><small>'+quand(c.le)+'</small></span><p>'+(c.sens==='envoye'?'Toi : ':'')+esc(c.dernier||'Pièce jointe')+'</p>'+(c.qui==='leni'&&c.raison?'<p>'+esc(c.raison)+'</p>':'')+tags.map(function(t){return '<em>'+esc(t)+'</em>'}).join('')+'</button>'}
+function ligne(c){var tags=(c.marques||[]).filter(function(m){return m!==MARQUE&&m!==EPINGLE});if(a_(c,EPINGLE))tags.unshift(EPINGLE);if(c.consigne&&!c.consigne_faite_le)tags.unshift('Consigne en attente');if(c.sens==='recu'&&c.qui!=='fini')tags.unshift('Attend une réponse');
+  return '<div class="dm-lg'+(c.ig_id===D.id?' on':'')+'"><button type="button" class="dm-r" data-dm="'+esc(c.ig_id)+'"><span><b>'+esc(c.pseudo?'@'+c.pseudo:c.nom||'Sans pseudo')+'</b><small>'+quand(c.le)+'</small></span><p>'+(c.sens==='envoye'?'Toi : ':'')+esc(c.dernier||'Pièce jointe')+'</p>'+(c.qui==='leni'&&c.raison?'<p>'+esc(c.raison)+'</p>':'')+tags.map(function(t){return '<em>'+esc(t)+'</em>'}).join('')+'</button>'+acts(c)+'</div>'}
 function zone(cle,c,ph,lib){var k=c.ig_id+':'+cle,v=D.txt[k]!==undefined?D.txt[k]:(cle==='note'?c.note:'')||'';return '<textarea data-dm-z="'+cle+'" aria-label="'+lib+'" placeholder="'+ph+'" maxlength="'+(cle==='rep'?1000:2000)+'">'+esc(v)+'</textarea>'}
 /* toutes les pièces d'un message (groupe de photos, vidéo, vocal) : [{type,payload:{url,chemin,titre}}]. La copie privée (chemin) passe par une adresse signée, le lien Meta (url) expire. */
 var SIG={},NOMS={image:'Photo',video:'Vidéo',audio:'Vocal',file:'Fichier',partage:'Publication partagée',story:'Story',bouton:'Bouton',illisible:'Vocal ou Reel, à lire dans Instagram',vocal:'Vocal (transcrit)',reel:'Reel partagé'};
@@ -44,6 +51,8 @@ function pieces(l){if(!Array.isArray(l))return '';return l.map(function(p){var o
 function detail(c){SIG.pseudo=c.pseudo;var f=D.fil[c.ig_id]||{messages:[],envois:[]},fi=c.fiche||{},ouverte=c.recu_le&&Date.now()-new Date(c.recu_le)<864e5;
   var dl=FICHE.filter(function(k){return fi[k[0]]}).map(function(k){return '<dt>'+k[1]+'</dt><dd>'+esc(fi[k[0]])+'</dd>'}).join('');
   var h='<div class="dm-h"><button type="button" data-dm-retour aria-label="Retour à la liste">←</button><b>'+esc(c.pseudo?'@'+c.pseudo:c.nom||'Sans pseudo')+'</b>'+(c.pseudo?'<a href="https://ig.me/m/'+encodeURIComponent(c.pseudo)+'" target="_blank" rel="noopener">Instagram ↗</a>':'')+'</div>';
+  h+='<div class="dm-m" role="group" aria-label="Qui s\'en occupe">'+Object.keys(ONG).map(function(k){return '<button type="button" data-dm-qui="'+k+'" aria-pressed="'+(c.qui===k)+'">'+(k==='leni'?'À toi':k==='claude'?'À Claude':'Classer')+'</button>'}).join('')+'</div>';
+  h+='<div class="dm-m">'+[[EPINGLE,'Épingler','Épinglée'],[MARQUE,'☆ Marquer','★ Marquée']].map(function(m){return '<button type="button" data-dm-m="'+m[0]+'" aria-pressed="'+a_(c,m[0])+'">'+(a_(c,m[0])?m[2]:m[1])+'</button>'}).join('')+'</div>';
   if(c.qui==='leni'&&c.raison)h+='<div class="dm-b"><h3>Pourquoi c\'est à toi</h3><p>'+esc(c.raison)+'</p></div>';
   h+='<div class="dm-b"><h3>En bref</h3><p>'+esc(c.resume||'Claude n\'a pas encore résumé cette discussion.')+'</p>'+(dl?'<dl>'+dl+'</dl>':'')+'</div>';
   h+='<div class="dm-msgs" data-dm-msgs>'+f.messages.map(function(m){var moi=m.sens==='envoye',par=!moi?'':m.source==='app'?'toi, depuis l\'app · ':m.source==='claude'?'Claude · ':m.source==='auto'?'automatique · ':'';
@@ -53,19 +62,18 @@ function detail(c){SIG.pseudo=c.pseudo;var f=D.fil[c.ig_id]||{messages:[],envois
   h+='<div class="dm-b"><h3>Consigne pour Claude</h3>'+(c.consigne?'<p class="dm-s" style="margin-bottom:8px">'+(c.consigne_faite_le?'Faite le '+quand(c.consigne_faite_le):'En attente depuis '+quand(c.consigne_le))+' : '+esc(c.consigne)+'</p>':'')+zone('consigne',c,'Dis à Claude quoi faire ou quoi répondre','Consigne pour Claude')+'<div class="dm-act"><button type="button" class="btn small" data-dm-confier>Confier à Claude</button></div></div>';
   h+='<div class="dm-b"><h3>Ta note (toi seul)</h3>'+zone('note',c,'Ce que tu veux garder en tête','Ta note')+'</div>';
   h+='<div class="dm-m" role="group" aria-label="Marquer">'+MARQUES.map(function(m){return '<button type="button" data-dm-m="'+m+'" aria-pressed="'+((c.marques||[]).indexOf(m)>=0)+'">'+m+'</button>'}).join('')+'</div>';
-  h+='<div class="dm-m" role="group" aria-label="Qui s\'en occupe">'+Object.keys(ONG).map(function(k){return '<button type="button" data-dm-qui="'+k+'" aria-pressed="'+(c.qui===k)+'">'+(k==='leni'?'Je m\'en occupe':k==='claude'?'À Claude':'Classer')+'</button>'}).join('')+'</div>';
   return h}
 function rendu(){var box=document.getElementById('co-dm');if(!box)return;if(!coach()||!ici()){box.hidden=true;return}box.hidden=false;
   var a=document.activeElement,k=a&&box.contains(a)&&a.getAttribute('data-dm-z'),sel=k?[a.selectionStart,a.selectionEnd]:null;
   /* on ne reconstruit jamais pendant une saisie : le clavier de l'iPhone se fermerait */
   if(k&&box.dataset.id===String(D.id))return;
   var c=x();box.dataset.id=D.id;box.classList.toggle('ouvert',!!c);
-  var n=function(o){return (D.l||[]).filter(function(z){return z.qui===o}).length},L=(D.l||[]).filter(function(z){return z.qui===D.onglet});
+  var n=function(o){return (D.l||[]).filter(function(z){return z.qui===o}).length},L=liste();
   var vieux=D.releve&&Date.now()-new Date(D.releve)>10*6e4;
   var old=box.querySelector('[data-dm-msgs]'),bas=!old||old.scrollHeight-old.scrollTop-old.clientHeight<40,y=old?old.scrollTop:0;
   box.innerHTML='<div class="dm-tete"><div class="dm-on" role="group" aria-label="Qui répond">'+Object.keys(ONG).map(function(o){return '<button type="button" data-dm-o="'+o+'" aria-pressed="'+(D.onglet===o)+'">'+ONG[o]+(D.l?' · '+n(o):'')+'</button>'}).join('')+'</div>'+
-    '<p class="dm-s" style="margin-top:8px">'+(D.err?'Messages pas chargés. <button type="button" class="btn small ghost" data-dm-re>Réessayer</button>':D.releve?(vieux?'Relevé arrêté : dernier passage ':'Relevé ')+quand(D.releve):'')+'</p></div>'+
-    '<div class="dm-g">'+(D.l===null?(D.err?'':'<p class="soft">Chargement…</p>'):L.length?'<div class="dm-l">'+L.map(ligne).join('')+'</div>':'<p class="soft">'+(D.onglet==='leni'?'Rien qui attende toi.':D.onglet==='claude'?'Rien chez Claude.':'Rien de classé.')+'</p>')+'</div>'+
+    '<div class="dm-tl"><p class="dm-s">'+(D.err?'Messages pas chargés. <button type="button" class="btn small ghost" data-dm-re>Réessayer</button>':D.releve?(vieux?'Relevé arrêté : dernier passage ':'Relevé ')+quand(D.releve):'')+'</p><button type="button" class="dm-fm" data-dm-fm aria-pressed="'+D.marq+'">★ Marquées</button></div></div>'+
+    '<div class="dm-g">'+(D.l===null?(D.err?'':'<p class="soft">Chargement…</p>'):L.length?'<div class="dm-l">'+L.map(ligne).join('')+'</div>':'<p class="soft">'+(D.marq?'Aucune discussion marquée ici.':D.onglet==='leni'?'Rien qui attende toi.':D.onglet==='claude'?'Rien chez Claude.':'Rien de classé.')+'</p>')+'</div>'+
     (c?'<div class="dm-f">'+detail(c)+'</div>':'');
   var m=box.querySelector('[data-dm-msgs]');if(m)m.scrollTop=bas?m.scrollHeight:y;
   if(k){var z=box.querySelector('[data-dm-z="'+k+'"]');if(z){z.focus({preventScroll:true});z.setSelectionRange(sel[0],sel[1])}}}
@@ -79,10 +87,13 @@ document.addEventListener('click',function(e){var t=e.target.closest&&e.target.c
   if(t.hasAttribute('data-dm')){D.id=a('data-dm');rendu();fil();if(innerWidth<1200)scrollTo(0,0);return}
   if(t.hasAttribute('data-dm-retour')){D.id=null;rendu();return}
   if(t.hasAttribute('data-dm-re')){charge();return}
+  if(t.hasAttribute('data-dm-fm')){D.marq=!D.marq;D.id=null;rendu();return}
+  /* boutons d'une ligne de la liste : ils visent leur discussion, pas celle qui est ouverte */
+  if(t.hasAttribute('data-dm-i'))c=(D.l||[]).filter(function(z){return z.ig_id===a('data-dm-i')})[0];
   if(!c)return;var id=c.ig_id;
   if(t.hasAttribute('data-dm-br')){D.txt[id+':rep']=c.brouillon||'';rendu();return}
-  if(t.hasAttribute('data-dm-m')){var m=(c.marques||[]).slice(),i=m.indexOf(a('data-dm-m'));if(i<0)m.push(a('data-dm-m'));else m.splice(i,1);noter(id,{marques:m});return}
-  if(t.hasAttribute('data-dm-qui')){noter(id,{qui:a('data-dm-qui')},{leni:'C\'est à toi',claude:'Rendu à Claude',fini:'Classé'}[a('data-dm-qui')]);return}
+  if(t.hasAttribute('data-dm-m')){noter(id,{marques:bascule(c,a('data-dm-m'))});return}
+  if(t.hasAttribute('data-dm-qui')){noter(id,{qui:a('data-dm-qui')},{leni:'C\'est à toi',claude:'Passée à Claude',fini:'Classé'}[a('data-dm-qui')]);return}
   if(t.hasAttribute('data-dm-confier')){var v=(D.txt[id+':consigne']||'').trim();if(!v){toast('Écris d\'abord ta consigne');return}delete D.txt[id+':consigne'];noter(id,{consigne:v,qui:'claude'},'Confié à Claude');return}
   if(t.hasAttribute('data-dm-envoi')){var r=(D.txt[id+':rep']||'').trim();if(!r){toast('Écris d\'abord ta réponse');return}if(D.envoi)return;D.envoi=true;t.disabled=true;
     var ko=function(z){D.envoi=false;t.disabled=false;toast(z&&/24 h|déjà/.test(z.message||'')?z.message:'Pas envoyé, réessaie')};
